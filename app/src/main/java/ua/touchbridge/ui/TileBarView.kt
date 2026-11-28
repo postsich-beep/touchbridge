@@ -13,9 +13,11 @@ import ua.touchbridge.core.Act
 import kotlin.math.abs
 
 /**
- * Верхняя панель плиток («тачбар»): небольшие белые значки с подписями.
- * Набор и порядок настраиваются как плитки в шторке телефона. Если плиток больше, чем помещается, —
- * листаются страницами (свайп по панели влево/вправо). Долгое нажатие — редактор плиток.
+ * Панель плиток: небольшие белые значки с подписями. Таких панелей две — верхняя (редкие действия)
+ * и нижняя, под большим пальцем (режимы, навигация, громкость). Набор и порядок настраиваются,
+ * как плитки в шторке телефона. В ряду до 6 плиток (на планшете больше); неполный ряд растягивается
+ * на всю ширину — кнопки получаются крупнее. Если плиток больше, чем помещается, — листаются
+ * страницами (свайп по панели). Долгое нажатие — редактор плиток.
  */
 class TileBarView(ctx: Context) : View(ctx) {
     var tiles: List<Act> = emptyList()
@@ -42,19 +44,25 @@ class TileBarView(ctx: Context) : View(ctx) {
     private var pressed = -1
     private var downX = 0f
     private var downY = 0f
-    private var downT = 0L
     private var longFired = false
     private val longRunnable = Runnable { longFired = true; pressed = -1; invalidate(); onLong() }
 
     private val rowH: Float get() = (if (labels) 62f else 50f) * d
-    private val cols: Int get() = (width / (62 * d)).toInt().coerceIn(4, 8)
+    private fun colsFor(w: Int): Int = if (w >= 600 * d) (w / (70 * d)).toInt().coerceIn(6, 10) else 6
+    private val cols: Int get() = colsFor(width)
     private val perPage: Int get() = rows * cols
     private val pages: Int get() = if (tiles.isEmpty()) 1 else (tiles.size + perPage - 1) / perPage
     private val dotsH: Float get() = if (pages > 1) 10 * d else 0f
 
+    /** Сколько плиток на текущей странице. */
+    private fun onPage(): Int = (tiles.size - page * perPage).coerceIn(0, perPage)
+
+    /** Сколько плиток в ряду r текущей страницы. */
+    private fun inRow(r: Int): Int = (onPage() - r * cols).coerceIn(0, cols)
+
     override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
         val w = MeasureSpec.getSize(widthMeasureSpec)
-        val c = (w / (62 * d)).toInt().coerceIn(4, 8)
+        val c = colsFor(w)
         val pp = rows * c
         val n = if (tiles.isEmpty()) 1 else (tiles.size + pp - 1) / pp
         val usedRows = if (n > 1) rows else ((tiles.size + c - 1) / c).coerceIn(1, rows)
@@ -65,19 +73,19 @@ class TileBarView(ctx: Context) : View(ctx) {
     private fun icon(name: String) = icons.getOrPut(name) { IconDrawable(context, name) }
 
     private fun index(x: Float, y: Float): Int {
-        val cw = width / cols.toFloat()
-        val c = (x / cw).toInt().coerceIn(0, cols - 1)
         val r = ((y - 3 * d) / rowH).toInt()
-        if (r < 0 || r >= rows) return -1
-        val i = page * perPage + r * cols + c
-        return if (i < tiles.size) i else -1
+        if (y < 3 * d || r < 0 || r >= rows) return -1
+        val n = inRow(r)
+        if (n == 0) return -1
+        val c = (x / (width / n.toFloat())).toInt().coerceIn(0, n - 1)
+        return page * perPage + r * cols + c
     }
 
     @SuppressLint("ClickableViewAccessibility")
     override fun onTouchEvent(e: MotionEvent): Boolean {
         when (e.actionMasked) {
             MotionEvent.ACTION_DOWN -> {
-                downX = e.x; downY = e.y; downT = e.eventTime; longFired = false
+                downX = e.x; downY = e.y; longFired = false
                 pressed = index(e.x, e.y)
                 postDelayed(longRunnable, 650)
                 invalidate()
@@ -108,37 +116,47 @@ class TileBarView(ctx: Context) : View(ctx) {
         return true
     }
 
+    /** Плитки-режимы рисуются кружками: выбранный — залит белым, остальные — тонким контуром. */
+    private fun isMode(a: Act) = a == Act.MODE1 || a == Act.MODE2 || a == Act.TIKTOK
+
     override fun onDraw(c: Canvas) {
-        val cw = width / cols.toFloat()
         val dim = if (night) 0.35f else 1f
         val start = page * perPage
-        for (k in 0 until perPage) {
+        val count = onPage()
+        for (k in 0 until count) {
             val i = start + k
-            if (i >= tiles.size) break
             val a = tiles[i]
             val r = k / cols
             val col = k % cols
+            val cw = width / inRow(r).toFloat()
             cell.set(col * cw, 3 * d + r * rowH, (col + 1) * cw, 3 * d + (r + 1) * rowH)
             val cx = cell.centerX()
             val iconY = cell.top + (if (labels) 22f else 25f) * d
             val active = isActive(a)
             val enabled = isEnabled(a)
             val alpha = ((if (enabled) 1f else 0.3f) * dim * 255).toInt()
-            // подложка: нажата — серая, включённый переключатель — белая, голос — с голубым кольцом
             if (pressed == i) {
                 fill.style = Paint.Style.FILL; fill.color = C.CARD2
-                c.drawCircle(cx, iconY, 21 * d, fill)
+                c.drawCircle(cx, iconY, 22 * d, fill)
             }
-            if (active) {
-                fill.style = Paint.Style.FILL; fill.color = C.TEXT; fill.alpha = alpha
-                c.drawCircle(cx, iconY, 19 * d, fill)
-            } else if (a == Act.VOICE) {
-                fill.style = Paint.Style.STROKE; fill.strokeWidth = 1.6f * d; fill.color = C.ACCENT; fill.alpha = alpha
-                c.drawCircle(cx, iconY, 19 * d, fill)
+            when {
+                active -> {
+                    fill.style = Paint.Style.FILL; fill.color = C.TEXT; fill.alpha = alpha
+                    c.drawCircle(cx, iconY, 19 * d, fill)
+                }
+                a == Act.VOICE -> {
+                    fill.style = Paint.Style.STROKE; fill.strokeWidth = 1.6f * d; fill.color = C.ACCENT; fill.alpha = alpha
+                    c.drawCircle(cx, iconY, 19 * d, fill)
+                }
+                isMode(a) -> {
+                    fill.style = Paint.Style.STROKE; fill.strokeWidth = 1.3f * d; fill.color = C.DIM; fill.alpha = (alpha * 0.8f).toInt()
+                    c.drawCircle(cx, iconY, 19 * d, fill)
+                }
             }
             val ic = icon(iconFor(a))
             ic.color = if (active) C.BG else if (a == Act.VOICE) C.ACCENT else C.TEXT
             ic.background = if (active) C.TEXT else C.BG
+            ic.strokeWidth = if (isMode(a) && a != Act.TIKTOK) 2.1f else 1.7f
             ic.alpha = alpha
             val s = (22 * d).toInt()
             ic.setBounds((cx - s / 2).toInt(), (iconY - s / 2).toInt(), (cx + s / 2).toInt(), (iconY + s / 2).toInt())

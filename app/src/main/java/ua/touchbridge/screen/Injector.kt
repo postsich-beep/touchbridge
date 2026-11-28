@@ -19,8 +19,10 @@ class Injector(private val svc: AccessibilityService, private val main: Handler,
 
     private var stream: Stream? = null
 
-    private fun clampX(x: Float) = x.coerceIn(1f, (size()[0] - 2).toFloat())
-    private fun clampY(y: Float) = y.coerceIn(1f, (size()[1] - 2).toFloat())
+    // Целые пиксели: система сверяет конец одного кусочка штриха с началом следующего точно,
+    // и дробная координата после округления могла бы «не сойтись» — палец бы на миг отрывался.
+    private fun clampX(x: Float) = Math.round(x).toFloat().coerceIn(1f, (size()[0] - 2).toFloat())
+    private fun clampY(y: Float) = Math.round(y).toFloat().coerceIn(1f, (size()[1] - 2).toFloat())
 
     @TargetApi(24)
     private fun dispatch(vararg strokes: GestureDescription.StrokeDescription, done: (() -> Unit)? = null): Boolean {

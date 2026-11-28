@@ -31,6 +31,8 @@ class Rec : GestureOut {
     val log = ArrayList<String>()
     var moved = 0f
     var scrolled = 0f
+    var scrolledX = 0f
+    var lastAnchored = floatArrayOf(0f, 0f)
     override fun move(dx: Float, dy: Float, dtMs: Long) { moved += dx; log.add("move") }
     override fun click() { log.add("click") }
     override fun longPress() { log.add("long") }
@@ -38,14 +40,16 @@ class Rec : GestureOut {
     override fun dragMove(dx: Float, dy: Float) { log.add("dragMove") }
     override fun dragEnd() { log.add("dragEnd") }
     override fun scrollStart() { log.add("scrollStart") }
-    override fun scroll(dx: Float, dy: Float) { scrolled += dy; log.add("scroll") }
+    override fun scroll(dx: Float, dy: Float) { scrolled += dy; scrolledX += dx; log.add("scroll") }
     override fun scrollEnd() { log.add("scrollEnd") }
     override fun pinch(scale: Float) { log.add("pinch") }
     override fun gesture(g: Gest) { log.add(g.id) }
+    override fun aim(x: Float, y: Float) { log.add("aim") }
     override fun direct(phase: Int, x: Float, y: Float) { log.add("direct$phase") }
-    override fun feed(kind: Int) { log.add("feed$kind") }
+    override fun anchored(phase: Int, kind: Int, dx: Float, dy: Float) { lastAnchored = floatArrayOf(dx, dy); log.add("a$phase:$kind") }
     override fun feedback(kind: Int) {}
-    fun events() = log.filter { it != "move" && it != "scroll" && it != "dragMove" && !it.startsWith("direct1") }
+    /** Без промежуточных движений. */
+    fun events() = log.filter { it != "move" && it != "scroll" && it != "dragMove" && it != "direct1" && !it.startsWith("a1:") }
 }
 
 class GestureEngineTest {
@@ -98,7 +102,7 @@ class GestureEngineTest {
         for (i in 1..10) { at(i * 16L); e.onMove(i * 16L, one(i * 5f, 0f)) }
         at(200); e.onUp(200, 50f, 0f)
         at(2000)
-        assertEquals(50f, r.moved, 0.01f)
+        assertEquals(40f, r.moved, 0.01f) // первые 10 dp (до порога) не отправляются — без рывка на старте
         assertEquals(listOf<String>(), r.events())
     }
 
@@ -122,6 +126,7 @@ class GestureEngineTest {
     }
 
     @Test fun twoFingerRightIsBackGesture() {
+        e.panHorizontal = false
         at(0); e.onDown(0, 100f, 300f)
         at(20); e.onPointerDown(20, two(100f, 300f))
         for (i in 1..6) { at(20 + i * 16L); e.onMove(20 + i * 16L, two(100f + i * 12f, 300f)) }
@@ -131,6 +136,7 @@ class GestureEngineTest {
     }
 
     @Test fun twoFingerLeftIsForwardGesture() {
+        e.panHorizontal = false
         at(0); e.onDown(0, 300f, 300f)
         at(10); e.onPointerDown(10, two(300f, 300f))
         for (i in 1..6) { at(10 + i * 16L); e.onMove(10 + i * 16L, two(300f - i * 12f, 302f)) }
@@ -171,18 +177,91 @@ class GestureEngineTest {
         assertEquals(listOf("three_tap"), r.events())
     }
 
-    @Test fun directModeStreamsTouch() {
-        e.directMode = true
-        at(0); e.onDown(0, 10f, 10f)
-        at(100)
-        at(110); e.onMove(110, one(10f, 60f))
-        at(200); e.onUp(200, 10f, 60f)
-        assertEquals(listOf("direct0", "direct2"), r.events())
+    @Test fun twoFingerHorizontalFlipsPagesLive() {
+        at(0); e.onDown(0, 300f, 300f)
+        at(10); e.onPointerDown(10, two(300f, 300f))
+        for (i in 1..6) { at(10 + i * 16L); e.onMove(10 + i * 16L, two(300f - i * 12f, 303f)) }
+        at(200); e.onPointerUp(200, one(228f, 300f)); e.onUp(210, 228f, 300f)
+        assertEquals(listOf("scrollStart", "scrollEnd"), r.events())
+        assertEquals(-72f, r.scrolledX, 0.01f)
+        assertEquals(0f, r.scrolled, 0.01f) // ось зафиксирована
+    }
 
+    // ---- режим ① «Палец»
+
+    @Test fun fingerQuickFlickIsRealSwipe() {
+        e.mode = GestureEngine.MODE_FINGER
+        at(0); e.onDown(0, 100f, 300f)
+        for (i in 1..6) { at(i * 10L); e.onMove(i * 10L, one(100f, 300f - i * 12f)) }
+        at(80); e.onUp(80, 100f, 228f)
+        assertEquals(listOf("direct0", "direct2"), r.events())
+    }
+
+    @Test fun fingerRestThenSlideAimsAndTapClicks() {
+        e.mode = GestureEngine.MODE_FINGER
+        at(0); e.onDown(0, 50f, 50f)
+        at(210); e.onMove(210, one(50f, 70f))   // сначала приложил, потом повёл — стрелка
+        at(260); e.onMove(260, one(60f, 90f))
+        at(400); e.onUp(400, 60f, 90f)
+        assertEquals(listOf("aim", "aim"), r.events())
+        tap(1000, 200f, 200f)                    // тап где угодно — нажатие там, где стрелка
+        assertEquals(listOf("aim", "aim", "click"), r.events())
+    }
+
+    @Test fun fingerHoldBringsPointerUnderFinger() {
+        e.mode = GestureEngine.MODE_FINGER
+        at(0); e.onDown(0, 50f, 50f)
+        at(500); e.onUp(500, 50f, 50f)
+        assertEquals(listOf("aim"), r.events())
+    }
+
+    @Test fun fingerDoubleTapAndTapHoldDrag() {
+        e.mode = GestureEngine.MODE_FINGER
+        tap(0); tap(150)
+        assertEquals(listOf("click", "click"), r.events())
         r.log.clear()
-        at(1000); e.onDown(1000, 10f, 10f)
-        at(1030); e.onUp(1030, 10f, 10f)
-        assertTrue(r.log == listOf("direct0", "direct2"))
+        tap(2000)
+        at(2150); e.onDown(2150, 100f, 100f)
+        at(2500); e.onMove(2500, one(140f, 100f))
+        at(2600); e.onUp(2600, 140f, 100f)
+        assertEquals(listOf("click", "dragStart", "dragEnd"), r.events())
+    }
+
+    // ---- режим TikTok
+
+    @Test fun tiktokSwipesAreLiveFingerFromAnAnchor() {
+        e.mode = GestureEngine.MODE_FEED
+        // вверх — следующее видео
+        at(0); e.onDown(0, 100f, 300f)
+        for (i in 1..5) { at(i * 16L); e.onMove(i * 16L, one(100f, 300f - i * 15f)) }
+        at(120); e.onUp(120, 100f, 225f)
+        assertEquals(listOf("a0:1", "a2:1"), r.events())
+        assertEquals(-75f, r.lastAnchored[1], 0.01f)
+        // вниз, влево (профиль), вправо (назад)
+        r.log.clear()
+        at(1000); e.onDown(1000, 100f, 200f)
+        for (i in 1..5) { at(1000 + i * 16L); e.onMove(1000 + i * 16L, one(102f, 200f + i * 15f)) }
+        at(1120); e.onUp(1120, 102f, 275f)
+        at(2000); e.onDown(2000, 300f, 300f)
+        for (i in 1..5) { at(2000 + i * 16L); e.onMove(2000 + i * 16L, one(300f - i * 20f, 302f)) }
+        at(2120); e.onUp(2120, 200f, 302f)
+        at(3000); e.onDown(3000, 50f, 300f)
+        for (i in 1..5) { at(3000 + i * 16L); e.onMove(3000 + i * 16L, one(50f + i * 20f, 302f)) }
+        at(3120); e.onUp(3120, 150f, 302f)
+        assertEquals(listOf("a0:2", "a2:2", "a0:3", "a2:3", "a0:4", "a2:4"), r.events())
+    }
+
+    @Test fun tiktokTapDoubleTapAndHold() {
+        e.mode = GestureEngine.MODE_FEED
+        tap(0); tap(150)                          // пауза, а два подряд — лайк
+        assertEquals(listOf("a0:0", "a2:0", "a0:0", "a2:0"), r.events())
+        r.log.clear()
+        at(1000); e.onDown(1000, 50f, 50f)        // держим — палец на краю видео (×2), пока не отпустим
+        at(1900)
+        assertEquals(listOf("a0:5"), r.events())
+        e.onMove(1900, one(90f, 60f))             // движение при удержании не превращается в свайп
+        at(2500); e.onUp(2500, 90f, 60f)
+        assertEquals(listOf("a0:5", "a2:5"), r.events())
     }
 
     @Test fun scrollThenThirdFingerEndsScroll() {
@@ -193,26 +272,5 @@ class GestureEngineTest {
         at(60); e.onPointerUp(60, two(100f, 280f)); e.onPointerUp(70, one(100f, 280f)); e.onUp(80, 100f, 280f)
         assertEquals("scrollStart", r.events().first())
         assertTrue(r.events().contains("scrollEnd"))
-    }
-
-    @Test fun feedModeLikeTikTok() {
-        e.feedMode = true
-        // палец вверх — следующее видео
-        at(0); e.onDown(0, 100f, 300f)
-        for (i in 1..5) { at(i * 16L); e.onMove(i * 16L, one(100f, 300f - i * 15f)) }
-        at(120); e.onUp(120, 100f, 225f)
-        // палец вниз — предыдущее
-        at(1000); e.onDown(1000, 100f, 200f)
-        for (i in 1..5) { at(1000 + i * 16L); e.onMove(1000 + i * 16L, one(102f, 200f + i * 15f)) }
-        at(1120); e.onUp(1120, 102f, 275f)
-        // тап — пауза, два тапа — два нажатия (на экране это лайк)
-        tap(2000); tap(2150)
-        // удержание
-        at(3000); e.onDown(3000, 50f, 50f); at(3700); e.onUp(3700, 50f, 50f)
-        // вправо — назад
-        at(4000); e.onDown(4000, 50f, 300f)
-        for (i in 1..5) { at(4000 + i * 16L); e.onMove(4000 + i * 16L, one(50f + i * 20f, 302f)) }
-        at(4120); e.onUp(4120, 150f, 302f)
-        assertEquals(listOf("feed1", "feed2", "feed0", "feed0", "feed5", "feed4"), r.events())
     }
 }

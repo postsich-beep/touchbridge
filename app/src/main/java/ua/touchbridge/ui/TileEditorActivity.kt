@@ -130,41 +130,72 @@ class TileGridView(ctx: Context, private val active: Boolean) : View(ctx) {
     }
 }
 
-/** Редактор плиток верхней панели — как плитки в шторке телефона. */
+/** Редактор плиток — как плитки в шторке телефона. Две панели: верхняя и нижняя (под большим пальцем). */
 class TileEditorActivity : Base() {
     private lateinit var top: TileGridView
     private lateinit var bottom: TileGridView
+    private lateinit var free: TileGridView
+    private lateinit var target: LinearLayout
+    private var addToBottom = true
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        prefs.migrateTiles()
         val col = Ui.column(this, 18f)
         col.add(Ui.title(this, tr("Плитки", "Плитки", "Tiles")))
         col.add(Ui.caption(this, tr(
-            "Нажмите плитку, чтобы убрать или добавить. Удерживайте и тяните, чтобы поменять порядок. Первые плитки — на первой странице панели.",
-            "Натисніть плитку, щоб прибрати або додати. Утримуйте й тягніть, щоб змінити порядок. Перші плитки — на першій сторінці панелі.",
-            "Tap a tile to remove or add it. Hold and drag to reorder. The first tiles are on the first page.",
+            "Нажмите плитку, чтобы убрать или добавить. Удерживайте и тяните, чтобы поменять порядок. В ряду до 6 плиток.",
+            "Натисніть плитку, щоб прибрати або додати. Утримуйте й тягніть, щоб змінити порядок. У ряду до 6 плиток.",
+            "Tap a tile to remove or add it. Hold and drag to reorder. Up to 6 tiles per row.",
         )), 6f)
-        col.add(sectionTitle(tr("На панели", "На панелі", "On the bar")))
+        col.add(sectionTitle(tr("Верхняя панель", "Верхня панель", "Top bar")))
         top = TileGridView(this, true)
         col.add(top)
-        col.add(sectionTitle(tr("Можно добавить", "Можна додати", "Available")))
-        bottom = TileGridView(this, false)
+        col.add(sectionTitle(tr("Нижняя панель — под большим пальцем", "Нижня панель — під великим пальцем", "Bottom bar — under the thumb")))
+        bottom = TileGridView(this, true)
         col.add(bottom)
+        col.add(sectionTitle(tr("Можно добавить", "Можна додати", "Available")))
+        target = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+        col.add(target)
+        free = TileGridView(this, false)
+        col.add(free, 8f)
         col.add(Ui.button(this, tr("Как было по умолчанию", "Як було за замовчуванням", "Reset to default"), "refresh") {
             prefs.tiles = Act.defaultTiles
+            prefs.bottomTiles = Act.defaultBottomTiles
             load()
         }, 18f)
         col.add(LinearLayout(this), 30f)
         setContentView(Ui.scroll(this, col))
         top.onTap = { a -> prefs.tiles = prefs.tiles - a; load() }
         top.onReorder = { prefs.tiles = top.items.toList() }
-        bottom.onTap = { a -> prefs.tiles = prefs.tiles + a; load() }
+        bottom.onTap = { a -> prefs.bottomTiles = prefs.bottomTiles - a; load() }
+        bottom.onReorder = { prefs.bottomTiles = bottom.items.toList() }
+        free.onTap = { a ->
+            if (addToBottom) prefs.bottomTiles = prefs.bottomTiles + a else prefs.tiles = prefs.tiles + a
+            load()
+        }
         load()
     }
 
+    /** Куда попадёт добавленная плитка. */
+    private fun renderTarget() {
+        target.removeAllViews()
+        fun chip(label: String, on: Boolean, f: () -> Unit) = target.addView(
+            Ui.text(this, label, 14f, if (on) C.BG else C.TEXT, Ui.bold).apply {
+                background = Ui.pressable(if (on) Ui.rounded(C.TEXT, 18f, this@TileEditorActivity) else Ui.rounded(C.CARD, 18f, this@TileEditorActivity, C.LINE, 1f))
+                setPadding(dpi(16f), dpi(8f), dpi(16f), dpi(8f))
+                setOnClickListener { f() }
+            }, LinearLayout.LayoutParams(-2, -2).apply { rightMargin = dpi(8f) })
+        chip(tr("Добавлять вниз", "Додавати вниз", "Add to bottom"), addToBottom) { addToBottom = true; renderTarget() }
+        chip(tr("Добавлять наверх", "Додавати нагору", "Add to top"), !addToBottom) { addToBottom = false; renderTarget() }
+    }
+
     private fun load() {
-        val cur = prefs.tiles
-        top.items = cur.toMutableList()
-        bottom.items = Act.tileChoices.filter { it !in cur }.toMutableList()
+        val t = prefs.tiles
+        val b = prefs.bottomTiles.filter { it !in t }
+        top.items = t.toMutableList()
+        bottom.items = b.toMutableList()
+        free.items = Act.tileChoices.filter { it !in t && it !in b }.toMutableList()
+        renderTarget()
     }
 }

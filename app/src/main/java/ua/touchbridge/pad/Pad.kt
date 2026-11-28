@@ -87,11 +87,13 @@ object Pad {
     private lateinit var app: Context
     private lateinit var prefs: Prefs
     private var generation = 0
+    private var wifiBoost: ua.touchbridge.core.WifiBoost? = null
 
     fun init(ctx: Context) {
         if (::app.isInitialized) return
         app = ctx.applicationContext
         prefs = Prefs(app)
+        wifiBoost = ua.touchbridge.core.WifiBoost(app, foreground = true)
     }
 
     fun listen(l: (Ev) -> Unit) { listeners.add(l) }
@@ -231,6 +233,7 @@ object Pad {
     }
 
     private fun disconnectInternal() {
+        wifiBoost?.off()
         wanted = false
         generation++
         stopScanner()
@@ -283,6 +286,7 @@ object Pad {
             main.post {
                 if (link !== this@Pad.link) return@post
                 this@Pad.link = null
+                wifiBoost?.off()
                 welcome = null
                 if (wanted && state != St.FAILED) {
                     setState(St.CONNECTING, tr("Связь потеряна, переподключаюсь…", "Зв'язок втрачено, перепідключаюся…", "Connection lost, reconnecting…"))
@@ -367,6 +371,7 @@ object Pad {
         prefs.lastScreenId = fresh.id
         backoff = 1000L
         stopScanner()
+        if (l.kind == "lan") wifiBoost?.on()
         setState(St.CONNECTED)
     }
 

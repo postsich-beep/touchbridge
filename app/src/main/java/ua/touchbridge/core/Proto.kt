@@ -31,6 +31,8 @@ object P {
     const val ACTION = 0x16
     const val TAP_AT = 0x17
     const val TOUCH_ABS = 0x18
+    /** Поставить курсор в точку экрана (доли 0..1), ничего не нажимая. */
+    const val POINT = 0x19
     const val TEXT_INSERT = 0x20
     const val FIELD_SET = 0x21
     const val FIELD_GET = 0x22
@@ -73,6 +75,7 @@ object P {
     const val CAP_LOCK = 4            // Android 9+: выключение экрана
     const val CAP_SCREENSHOT = 8      // Android 11+: мини-экран
     const val CAP_IME_ENTER = 16      // Android 11+: Enter в поле ввода
+    const val CAP_POINT = 32          // версия 1.0.5+: режим «Палец» (POINT, «призрак пальца»)
 }
 
 /** Запись данных кадра. */

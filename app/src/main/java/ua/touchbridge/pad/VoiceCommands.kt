@@ -16,6 +16,10 @@ sealed class Cmd {
 object VoiceCommands {
     private val phrases: List<Pair<String, Act>> = listOf(
         "назад" to Act.BACK, "вернись" to Act.BACK, "вернуться" to Act.BACK, "back" to Act.BACK, "go back" to Act.BACK,
+        "влево" to Act.SWIPE_LEFT, "свайп влево" to Act.SWIPE_LEFT, "листай влево" to Act.SWIPE_LEFT,
+        "ліворуч" to Act.SWIPE_LEFT, "swipe left" to Act.SWIPE_LEFT,
+        "вправо" to Act.SWIPE_RIGHT, "свайп вправо" to Act.SWIPE_RIGHT, "листай вправо" to Act.SWIPE_RIGHT,
+        "праворуч" to Act.SWIPE_RIGHT, "swipe right" to Act.SWIPE_RIGHT,
         "вперед" to Act.FORWARD, "уперед" to Act.FORWARD, "forward" to Act.FORWARD,
         "домой" to Act.HOME, "на главный экран" to Act.HOME, "главный экран" to Act.HOME, "додому" to Act.HOME,
         "на головну" to Act.HOME, "головний екран" to Act.HOME, "home" to Act.HOME, "go home" to Act.HOME,

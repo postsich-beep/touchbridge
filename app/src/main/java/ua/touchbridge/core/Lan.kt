@@ -45,6 +45,31 @@ object Lan {
     } catch (_: Exception) { emptyList() }
 }
 
+/**
+ * Пока управление идёт по Wi‑Fi, просим систему не усыплять радио: в режиме экономии пакеты приходят
+ * пачками раз в ~100 мс, и курсор дёргается. На Android 10+ — режим низкой задержки (для приложения
+ * на экране), иначе — «высокая производительность».
+ */
+class WifiBoost(private val ctx: Context, private val foreground: Boolean) {
+    private var lock: WifiManager.WifiLock? = null
+
+    @Suppress("DEPRECATION")
+    fun on() {
+        if (lock != null) return
+        try {
+            val wm = ctx.applicationContext.getSystemService(Context.WIFI_SERVICE) as? WifiManager ?: return
+            val mode = if (Build.VERSION.SDK_INT >= 29 && foreground) WifiManager.WIFI_MODE_FULL_LOW_LATENCY
+            else WifiManager.WIFI_MODE_FULL_HIGH_PERF
+            lock = wm.createWifiLock(mode, "touchbridge:link").apply { setReferenceCounted(false); acquire() }
+        } catch (_: Exception) {}
+    }
+
+    fun off() {
+        try { lock?.release() } catch (_: Exception) {}
+        lock = null
+    }
+}
+
 /** Объявление службы экрана в сети. */
 class LanAdvertiser(ctx: Context) {
     private val nsd = ctx.getSystemService(Context.NSD_SERVICE) as? NsdManager

@@ -84,7 +84,8 @@ class HidActivity : Base(), Hid.Listener {
         val h = if (Build.VERSION.SDK_INT >= 28) Hid(this, this) else null
         hid = h
         controller = PadController(this, prefs, if (h != null) HidSink(h) else NoSink) {}
-        touchpad.engine = GestureEngine(sched, controller).apply { tapToClick = true }
+        // у мыши нет «живого» листания страниц — два пальца в стороны дают «назад/вперёд»
+        touchpad.engine = GestureEngine(sched, controller).apply { tapToClick = true; panHorizontal = false }
     }
 
     override fun onStart() {

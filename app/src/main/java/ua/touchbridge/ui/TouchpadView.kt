@@ -23,6 +23,8 @@ import ua.touchbridge.pad.Ptr
  */
 class TouchpadView(ctx: Context) : View(ctx) {
     var engine: GestureEngine? = null
+    /** Начало и конец обработки одного события сенсора — чтобы склеить его отсчёты в одну команду. */
+    var onBatch: ((Boolean) -> Unit)? = null
     var hint: String = ""
     var showHints = true
         set(v) { field = v; invalidate() }
@@ -67,6 +69,7 @@ class TouchpadView(ctx: Context) : View(ctx) {
         val eng = engine ?: return true
         val t = e.eventTime
         lastTouch = SystemClock.uptimeMillis()
+        onBatch?.invoke(true)
         when (e.actionMasked) {
             MotionEvent.ACTION_DOWN -> {
                 parent?.requestDisallowInterceptTouchEvent(true)
@@ -88,6 +91,7 @@ class TouchpadView(ctx: Context) : View(ctx) {
             }
             MotionEvent.ACTION_CANCEL -> eng.onCancel()
         }
+        onBatch?.invoke(false)
         fingers.clear()
         if (e.actionMasked != MotionEvent.ACTION_UP && e.actionMasked != MotionEvent.ACTION_CANCEL) {
             for (i in 0 until e.pointerCount) {
@@ -108,7 +112,10 @@ class TouchpadView(ctx: Context) : View(ctx) {
         }
     }
 
-    /** Точка тачпада (dp) → доли управляемого экрана для режима «Касание». */
+    /** Показать подсказку жестов сразу (сменили режим). */
+    fun showHintNow() { lastTouch = 0L; invalidate() }
+
+    /** Точка тачпада (dp) → доли управляемого экрана для режима «Палец». */
     fun mapDirect(xDp: Float, yDp: Float): FloatArray {
         val x = xDp * d
         val y = yDp * d

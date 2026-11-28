@@ -42,9 +42,14 @@ class SettingsActivity : Base() {
             tr("Выключено: страница едет вслед за пальцами, как на Mac", "Вимкнено: сторінка їде за пальцями, як на Mac", "Off: content follows the fingers, like a Mac"), prefs.invertScroll) { prefs.invertScroll = it })
         col.add(switch(tr("Одиночный тап — нажатие", "Одиночний тап — натискання", "Tap to click"),
             tr("Выключено: нажатие только двойным тапом (защита от случайных)", "Вимкнено: натискання лише подвійним тапом", "Off: click only with a double tap"), prefs.tapToClick) { prefs.tapToClick = it })
-        col.add(choice(tr("Режим по умолчанию", "Режим за замовчуванням", "Default mode"),
-            listOf("mouse" to tr("Мышь (курсор)", "Миша (курсор)", "Mouse (cursor)"), "touch" to tr("Касание (панель = экран)", "Дотик (панель = екран)", "Touch (pad = screen)")),
+        col.add(choice(tr("Режим", "Режим", "Mode"),
+            listOf("finger" to tr("① Палец (панель = экран)", "① Палець (панель = екран)", "① Finger (pad = screen)"),
+                "mouse" to tr("② Мышь (курсор)", "② Миша (курсор)", "② Mouse (cursor)"), "tiktok" to "TikTok"),
             prefs.padMode) { prefs.padMode = it })
+        col.add(switch(tr("Два пальца ←→ листают страницы", "Два пальці ←→ гортають сторінки", "Two fingers ←→ flip pages"),
+            tr("Выключено: два пальца вправо/влево выполняют назначенные жесты (назад/вперёд)",
+                "Вимкнено: два пальці праворуч/ліворуч виконують призначені жести (назад/вперед)",
+                "Off: two fingers right/left run the assigned gestures (back/forward)"), prefs.panHorizontal) { prefs.panHorizontal = it })
         col.add(switch(tr("Вибрация", "Вібрація", "Vibration"), tr("Отклик на нажатия и жесты", "Відгук на натискання й жести", "Feedback for clicks and gestures"), prefs.haptics) { prefs.haptics = it })
         col.add(switch(tr("Подсказки жестов", "Підказки жестів", "Gesture hints"), null, prefs.hints) { prefs.hints = it })
         col.add(switch(tr("Кнопки громкости пульта", "Кнопки гучності пульта", "Remote volume keys"),
@@ -56,12 +61,12 @@ class SettingsActivity : Base() {
             listOf("auto" to tr("Авто (планшет — любая)", "Авто (планшет — будь-яка)", "Auto"), "portrait" to tr("Портрет", "Портрет", "Portrait"), "landscape" to tr("Альбом", "Альбом", "Landscape")),
             prefs.orientation) { prefs.orientation = it })
 
-        col.add(sectionTitle(tr("Плитки сверху", "Плитки згори", "Top tiles")))
+        col.add(sectionTitle(tr("Плитки", "Плитки", "Tiles")))
         col.add(Ui.row(this, "edit", tr("Набор и порядок плиток", "Набір і порядок плиток", "Tile set and order"),
             tr("Добавляйте и убирайте, как плитки в шторке", "Додавайте й прибирайте, як плитки в шторці", "Add and remove like quick-settings tiles"), Ui.icon(this, "chevron", 20f, C.DIM)) {
             startActivity(Intent(this, TileEditorActivity::class.java))
         })
-        col.add(choice(tr("Рядов плиток", "Рядів плиток", "Tile rows"), listOf("1" to "1", "2" to "2", "3" to "3"), prefs.tileRows.toString()) { prefs.tileRows = it.toInt() })
+        col.add(choice(tr("Рядов плиток сверху", "Рядів плиток згори", "Top tile rows"), listOf("1" to "1", "2" to "2", "3" to "3"), prefs.tileRows.toString()) { prefs.tileRows = it.toInt() })
         col.add(switch(tr("Подписи под плитками", "Підписи під плитками", "Tile labels"), null, prefs.tileLabels) { prefs.tileLabels = it })
 
         col.add(sectionTitle(tr("Жесты", "Жести", "Gestures")))
@@ -80,6 +85,10 @@ class SettingsActivity : Base() {
         col.add(choice(tr("Размер курсора", "Розмір курсора", "Cursor size"),
             listOf("0" to tr("Маленький", "Малий", "Small"), "1" to tr("Средний", "Середній", "Medium"), "2" to tr("Большой", "Великий", "Large")),
             prefs.cursorSize.toString()) { prefs.cursorSize = it.toInt() })
+        col.add(choice(tr("Плавность курсора", "Плавність курсора", "Cursor smoothing"),
+            listOf("0" to tr("Без сглаживания (мгновенно)", "Без згладжування (миттєво)", "Off (instant)"),
+                "1" to tr("Плавно", "Плавно", "Smooth"), "2" to tr("Очень плавно (чуть отстаёт)", "Дуже плавно (трохи відстає)", "Very smooth (slight lag)")),
+            prefs.cursorSmooth.toString()) { prefs.cursorSmooth = it.toInt() })
         col.add(choice(tr("Прятать курсор через", "Ховати курсор через", "Hide cursor after"),
             listOf("3" to "3 c", "5" to "5 c", "10" to "10 c", "60" to "1 мин"), prefs.cursorHideSec.toString()) { prefs.cursorHideSec = it.toInt() })
         col.add(choice(tr("Где прокручивать", "Де прокручувати", "Where to scroll"),

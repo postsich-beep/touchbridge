@@ -151,6 +151,7 @@ class Link(
                 if (now - lastRx > 9000) { close("timeout"); break }
                 if (f == null || f === WAKE) continue
                 if (f.type == P.MOVE) f = mergeMoves(f)
+                else if (f.type == P.POINT) while (ctl.peekFirst()?.type == P.POINT) f = ctl.pollFirst() ?: break
                 writeFrame(out, f.type, f.data)
             }
         } catch (e: Exception) {

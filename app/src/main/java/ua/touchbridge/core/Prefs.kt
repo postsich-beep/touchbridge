@@ -82,13 +82,15 @@ class Prefs(ctx: Context) {
     var tileRows: Int get() = sp.getInt("tile_rows", 2); set(v) = put("tile_rows", v)
     var tileLabels: Boolean get() = sp.getBoolean("tile_labels", true); set(v) = put("tile_labels", v)
     /** "mouse" или "touch". */
-    var padMode: String get() = s("pad_mode", "mouse"); set(v) = put("pad_mode", v)
+    var padMode: String
+        get() = when (val m = s("pad_mode", "mouse")) { "finger", "tiktok" -> m; "touch" -> "finger"; else -> "mouse" }
+        set(v) = put("pad_mode", v)
+    /** Два пальца влево/вправо листают страницы вживую. Выключено — работают назначенные жесты. */
+    var panHorizontal: Boolean get() = sp.getBoolean("pan_h", true); set(v) = put("pan_h", v)
     /** "auto", "portrait", "landscape". */
     var orientation: String get() = s("orientation", "auto"); set(v) = put("orientation", v)
     var keepPadAwake: Boolean get() = sp.getBoolean("pad_awake", true); set(v) = put("pad_awake", v)
     var night: Boolean get() = sp.getBoolean("night", false); set(v) = put("night", v)
-    /** Режим TikTok на тачпаде. */
-    var feedMode: Boolean get() = sp.getBoolean("feed_mode", false); set(v) = put("feed_mode", v)
     var voiceLang: String get() = s("voice_lang", "auto"); set(v) = put("voice_lang", v)
     var voiceAutoInsert: Boolean get() = sp.getBoolean("voice_auto", true); set(v) = put("voice_auto", v)
     var voiceCommands: Boolean get() = sp.getBoolean("voice_cmd", true); set(v) = put("voice_cmd", v)
@@ -103,13 +105,23 @@ class Prefs(ctx: Context) {
         }
         set(v) = put("tiles", v.joinToString(",") { it.id })
 
-    /** Новая плитка TikTok — добавить и тем, кто уже менял набор плиток (один раз). */
+    /** Нижняя панель плиток (под большим пальцем). */
+    var bottomTiles: List<Act>
+        get() {
+            val raw = sp.getString("tiles_bottom", null) ?: return Act.defaultBottomTiles
+            return raw.split(',').mapNotNull { Act.of(it) }.filter { it in Act.tileChoices }.distinct()
+        }
+        set(v) = put("tiles_bottom", v.joinToString(",") { it.id })
+
+    /**
+     * Переход на две панели (версия 1.0.5), один раз: режимы, навигация и громкость уезжают вниз.
+     * У тех, кто менял набор плиток, из верхней панели убирается только то, что переехало.
+     */
     fun migrateTiles() {
-        if (sp.getBoolean("mig_tiktok", false)) return
-        put("mig_tiktok", true)
-        if (sp.getString("tiles", null) == null) return
-        val t = tiles.toMutableList()
-        if (Act.TIKTOK !in t) { t.add(minOf(1, t.size), Act.TIKTOK); tiles = t }
+        if (sp.getBoolean("mig_bars", false)) return
+        put("mig_bars", true)
+        if (sp.getBoolean("feed_mode", false)) put("pad_mode", "tiktok")
+        if (sp.getString("tiles", null) != null) tiles = tiles.filter { it !in Act.defaultBottomTiles }
     }
 
     fun gesture(g: Gest): Act = Act.of(sp.getString("g_" + g.id, null)) ?: g.default
@@ -139,6 +151,8 @@ class Prefs(ctx: Context) {
     /** 0 — маленький, 1 — средний, 2 — большой. */
     var cursorSize: Int get() = sp.getInt("cursor_size", 1); set(v) = put("cursor_size", v)
     var cursorHideSec: Int get() = sp.getInt("cursor_hide", 5); set(v) = put("cursor_hide", v)
+    /** Плавность курсора: 0 — без сглаживания, 1 — обычная, 2 — сильная. */
+    var cursorSmooth: Int get() = sp.getInt("cursor_smooth", 1); set(v) = put("cursor_smooth", v)
     var keepScreenOn: Boolean get() = sp.getBoolean("screen_awake", true); set(v) = put("screen_awake", v)
     /** "cursor" — прокрутка там, где курсор; "center" — всегда в центре экрана. */
     var scrollAnchor: String get() = s("scroll_anchor", "cursor"); set(v) = put("scroll_anchor", v)

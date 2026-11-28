@@ -38,6 +38,7 @@ import ua.touchbridge.core.tr
 import ua.touchbridge.ui.ScreenActivity
 import ua.touchbridge.ui.WakeActivity
 import ua.touchbridge.update.Updater
+import kotlin.math.abs
 
 /**
  * Служба спецвозможностей — «руки» TouchBridge на управляемом экране.
@@ -62,6 +63,7 @@ class ControlService : AccessibilityService(), SharedPreferences.OnSharedPrefere
     private var lastCursorSent = 0L
     private var previewOn = false
     private val size = IntArray(2)
+    private var wifiBoost: ua.touchbridge.core.WifiBoost? = null
 
     override fun onServiceConnected() {
         super.onServiceConnected()
@@ -136,7 +138,7 @@ class ControlService : AccessibilityService(), SharedPreferences.OnSharedPrefere
         when (key) {
             "role" -> applyRole()
             "lan" -> restartServer()
-            "cursor_size", "cursor_hide", "show_touches" -> applyOverlayPrefs()
+            "cursor_size", "cursor_hide", "show_touches", "cursor_smooth" -> applyOverlayPrefs()
             "screen_awake" -> overlay.keepAwake(server?.active != null && prefs.keepScreenOn)
             "ui_lang" -> L.apply(prefs.uiLang)
         }
@@ -146,6 +148,7 @@ class ControlService : AccessibilityService(), SharedPreferences.OnSharedPrefere
         overlay.sizeLevel = prefs.cursorSize
         overlay.hideAfterMs = prefs.cursorHideSec * 1000L
         overlay.showTouches = prefs.showTouches
+        overlay.smoothMs = when (prefs.cursorSmooth) { 0 -> 0f; 2 -> 60f; else -> 32f }
     }
 
     override fun onAccessibilityEvent(e: AccessibilityEvent?) {
@@ -210,6 +213,10 @@ class ControlService : AccessibilityService(), SharedPreferences.OnSharedPrefere
         sendWelcome(s)
         sendStatus()
         overlay.keepAwake(prefs.keepScreenOn)
+        if (s.link.kind == "lan") {
+            if (wifiBoost == null) wifiBoost = ua.touchbridge.core.WifiBoost(this, foreground = false)
+            wifiBoost?.on()
+        }
         overlay.moveCursor(cx, cy)
         main.removeCallbacks(statusTick)
         main.postDelayed(statusTick, 30_000)
@@ -222,6 +229,7 @@ class ControlService : AccessibilityService(), SharedPreferences.OnSharedPrefere
         preview.stop()
         if (injector.streaming) injector.streamUp()
         overlay.keepAwake(false)
+        wifiBoost?.off()
         overlay.hideCursor()
         main.removeCallbacks(statusTick)
         cancelNotification()
@@ -233,7 +241,7 @@ class ControlService : AccessibilityService(), SharedPreferences.OnSharedPrefere
         if (Build.VERSION.SDK_INT >= 26) c = c or P.CAP_STREAM
         if (Build.VERSION.SDK_INT >= 28) c = c or P.CAP_LOCK
         if (Build.VERSION.SDK_INT >= 30) c = c or P.CAP_SCREENSHOT or P.CAP_IME_ENTER
-        return c
+        return c or P.CAP_POINT
     }
 
     private fun sendWelcome(s: ScreenServer.Session) {
@@ -286,6 +294,12 @@ class ControlService : AccessibilityService(), SharedPreferences.OnSharedPrefere
         try {
             when (type) {
                 P.MOVE -> moveBy(r.f32(), r.f32())
+                P.POINT -> {
+                    // режим «Палец»: стрелка встаёт под палец, ничего не нажимая
+                    cx = r.f32() * size[0]; cy = r.f32() * size[1]; clampCursor()
+                    overlay.moveCursor(cx, cy)
+                    sendCursor()
+                }
                 P.CLICK -> {
                     val n = r.u8()
                     if (!injector.canGesture) { toast(s, needAndroid(7)); return }
@@ -310,17 +324,22 @@ class ControlService : AccessibilityService(), SharedPreferences.OnSharedPrefere
                     val ph = r.u8(); val dx = r.f32(); val dy = r.f32()
                     when (ph) {
                         P.PH_DOWN -> {
+                            // палец ставим так, чтобы в сторону движения хватило хода
                             val w = size[0]; val h = size[1]
                             if (prefs.scrollAnchor == "center") { scrollX = w / 2f; scrollY = h / 2f }
-                            else {
+                            else if (abs(dx) > abs(dy)) {
+                                scrollX = if (dx < 0) cx.coerceIn(w * 0.45f, w * 0.85f) else cx.coerceIn(w * 0.15f, w * 0.55f)
+                                scrollY = cy.coerceIn(h * 0.15f, h * 0.85f)
+                            } else {
                                 scrollX = cx.coerceIn(w * 0.1f, w * 0.9f)
                                 scrollY = if (dy < 0) cy.coerceIn(h * 0.45f, h * 0.85f) else cy.coerceIn(h * 0.15f, h * 0.55f)
                             }
                             injector.streamDown(scrollX, scrollY)
-                            if (dx != 0f || dy != 0f) { scrollX += dx * density; scrollY += dy * density; injector.streamTo(scrollX, scrollY) }
+                            if (dx != 0f || dy != 0f) scrollBy(dx, dy)
+                            overlay.finger(scrollX, scrollY, true)
                         }
-                        P.PH_MOVE -> { scrollX += dx * density; scrollY += dy * density; injector.streamTo(scrollX, scrollY) }
-                        else -> injector.streamUp()
+                        P.PH_MOVE -> { scrollBy(dx, dy); overlay.finger(scrollX, scrollY, true) }
+                        else -> { injector.streamUp(); overlay.finger(scrollX, scrollY, false) }
                     }
                 }
                 P.PINCH -> injector.pinch(cx, cy, r.f32())
@@ -330,13 +349,25 @@ class ControlService : AccessibilityService(), SharedPreferences.OnSharedPrefere
                 }
                 P.TOUCH_ABS -> {
                     val ph = r.u8()
-                    cx = r.f32() * size[0]; cy = r.f32() * size[1]; clampCursor()
-                    when (ph) {
-                        P.PH_DOWN -> { injector.streamDown(cx, cy); overlay.moveCursor(cx, cy); overlay.ripple() }
-                        P.PH_MOVE -> { injector.streamTo(cx, cy); overlay.moveCursor(cx, cy) }
-                        else -> { injector.streamTo(cx, cy); injector.streamUp() }
+                    val x = (r.f32() * size[0]).coerceIn(0f, size[0] - 1f)
+                    val y = (r.f32() * size[1]).coerceIn(0f, size[1] - 1f)
+                    val ghost = r.has() && (r.u8() and 1) != 0
+                    if (ghost) {
+                        // виртуальный палец: курсор остаётся там, куда его навели, на экране виден «призрак пальца»
+                        when (ph) {
+                            P.PH_DOWN -> { injector.streamDown(x, y); overlay.finger(x, y, true) }
+                            P.PH_MOVE -> { injector.streamTo(x, y); overlay.finger(x, y, true) }
+                            else -> { injector.streamTo(x, y); injector.streamUp(); overlay.finger(x, y, false) }
+                        }
+                    } else {
+                        cx = x; cy = y
+                        when (ph) {
+                            P.PH_DOWN -> { injector.streamDown(cx, cy); overlay.moveCursor(cx, cy); overlay.ripple() }
+                            P.PH_MOVE -> { injector.streamTo(cx, cy); overlay.moveCursor(cx, cy) }
+                            else -> { injector.streamTo(cx, cy); injector.streamUp() }
+                        }
+                        sendCursor(ph != P.PH_MOVE)
                     }
-                    sendCursor(ph != P.PH_MOVE)
                 }
                 P.ACTION -> perform(s, Act.of(r.str(64)) ?: Act.NONE)
                 P.TEXT_INSERT -> { val t = r.str(); val enter = r.bool(); text.insert(t, enter)?.let { toast(s, it) }; scheduleField() }
@@ -369,6 +400,12 @@ class ControlService : AccessibilityService(), SharedPreferences.OnSharedPrefere
             }
         } catch (_: Exception) {
         }
+    }
+
+    private fun scrollBy(dxDp: Float, dyDp: Float) {
+        scrollX = (scrollX + dxDp * density).coerceIn(1f, size[0] - 2f)
+        scrollY = (scrollY + dyDp * density).coerceIn(1f, size[1] - 2f)
+        injector.streamTo(scrollX, scrollY)
     }
 
     private fun scheduleField(delay: Long = 200) {
@@ -415,6 +452,8 @@ class ControlService : AccessibilityService(), SharedPreferences.OnSharedPrefere
             Act.SCREENSHOT -> if (Build.VERSION.SDK_INT >= 28) performGlobalAction(GLOBAL_ACTION_TAKE_SCREENSHOT)
             Act.SCREEN -> if (isScreenOn()) lockScreen(s) else wakeScreen()
             Act.FORWARD -> injector.swipe(w * 0.85f, h * 0.5f, w * 0.15f, h * 0.5f, 220)
+            Act.SWIPE_LEFT -> injector.swipe(w * 0.82f, h * 0.5f, w * 0.18f, h * 0.5f, 200)
+            Act.SWIPE_RIGHT -> injector.swipe(w * 0.18f, h * 0.5f, w * 0.82f, h * 0.5f, 200)
             Act.SWIPE_UP -> injector.swipe(w * 0.5f, h * 0.74f, w * 0.5f, h * 0.26f, 190)
             Act.SWIPE_DOWN -> injector.swipe(w * 0.5f, h * 0.26f, w * 0.5f, h * 0.74f, 190)
             Act.TAP_CENTER -> { injector.tap(w / 2, h / 2); cx = w / 2; cy = h / 2; overlay.moveCursor(cx, cy); overlay.ripple() }

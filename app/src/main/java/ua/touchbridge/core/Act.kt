@@ -10,7 +10,9 @@ enum class Where { SCREEN, PAD, NONE }
  */
 enum class Act(val id: String, val icon: String, val where: Where, val toggle: Boolean = false, val minSdk: Int = 0) {
     VOICE("voice", "mic", Where.PAD),
-    TIKTOK("tiktok", "feed", Where.PAD, toggle = true, minSdk = 24),
+    MODE1("mode1", "one", Where.PAD, toggle = true),
+    MODE2("mode2", "two", Where.PAD, toggle = true),
+    TIKTOK("tiktok", "feed", Where.PAD, toggle = true),
     BACK("back", "back", Where.SCREEN),
     FORWARD("forward", "forward", Where.SCREEN, minSdk = 24),
     HOME("home", "home", Where.SCREEN),
@@ -36,7 +38,8 @@ enum class Act(val id: String, val icon: String, val where: Where, val toggle: B
     SCREENSHOT("screenshot", "screenshot", Where.SCREEN, minSdk = 28),
     ASSISTANT("assistant", "sparkle", Where.SCREEN),
     POWER_MENU("power_menu", "power_menu", Where.SCREEN),
-    MODE("mode", "mouse", Where.PAD, toggle = true),
+    SWIPE_LEFT("swipe_left", "swipe_left", Where.SCREEN, minSdk = 24),
+    SWIPE_RIGHT("swipe_right", "swipe_right", Where.SCREEN, minSdk = 24),
     PREVIEW("preview", "preview", Where.PAD, toggle = true, minSdk = 30),
     NIGHT("night", "moon", Where.PAD, toggle = true),
     NONE("none", "none", Where.NONE);
@@ -44,6 +47,8 @@ enum class Act(val id: String, val icon: String, val where: Where, val toggle: B
     val title: String
         get() = when (this) {
             VOICE -> tr("Голос", "Голос", "Voice")
+            MODE1 -> tr("Палец", "Палець", "Finger")
+            MODE2 -> tr("Мышь", "Миша", "Mouse")
             TIKTOK -> "TikTok"
             BACK -> tr("Назад", "Назад", "Back")
             FORWARD -> tr("Вперёд", "Вперед", "Forward")
@@ -70,7 +75,8 @@ enum class Act(val id: String, val icon: String, val where: Where, val toggle: B
             SCREENSHOT -> tr("Скриншот", "Знімок", "Screenshot")
             ASSISTANT -> tr("Ассистент", "Асистент", "Assistant")
             POWER_MENU -> tr("Меню питания", "Меню живлення", "Power menu")
-            MODE -> tr("Мышь/Касание", "Миша/Дотик", "Mouse/Touch")
+            SWIPE_LEFT -> tr("Свайп влево", "Свайп ліворуч", "Swipe left")
+            SWIPE_RIGHT -> tr("Свайп вправо", "Свайп праворуч", "Swipe right")
             PREVIEW -> tr("Мини-экран", "Міні-екран", "Mini screen")
             NIGHT -> tr("Ночь", "Ніч", "Night")
             NONE -> tr("Нет действия", "Без дії", "No action")
@@ -80,9 +86,17 @@ enum class Act(val id: String, val icon: String, val where: Where, val toggle: B
     val hint: String
         get() = when (this) {
             VOICE -> tr("Скажите — текст появится в поле на экране", "Скажіть — текст з'явиться в полі на екрані", "Speak — text goes into the field on the screen")
-            TIKTOK -> tr("Лента как в TikTok: палец вверх — следующее видео, вниз — предыдущее, тап — пауза, 2× тап — лайк",
-                "Стрічка як у TikTok: палець угору — наступне відео, вниз — попереднє, тап — пауза, 2× тап — лайк",
-                "TikTok-style feed: swipe up — next video, down — previous, tap — pause, double tap — like")
+            MODE1 -> tr("Режим ①: панель — как сам экран. Быстрый мазок — свайп, приложил и повёл — стрелка, тап — нажать",
+                "Режим ①: панель — як сам екран. Швидкий мазок — свайп, приклав і повів — стрілка, тап — натиснути",
+                "Mode ①: the pad is the screen. Quick flick — swipe, rest and slide — pointer, tap — click")
+            MODE2 -> tr("Режим ②: трекпад с курсором, два пальца листают в любую сторону",
+                "Режим ②: трекпад із курсором, два пальці гортають у будь-який бік",
+                "Mode ②: trackpad with a cursor, two fingers scroll any way")
+            TIKTOK -> tr("Как в TikTok: вверх/вниз — видео, влево — профиль, вправо — назад, тап — пауза, 2× тап — лайк, держать — ×2",
+                "Як у TikTok: вгору/вниз — відео, ліворуч — профіль, праворуч — назад, тап — пауза, 2× тап — лайк, тримати — ×2",
+                "Like TikTok: up/down — videos, left — profile, right — back, tap — pause, double tap — like, hold — 2×")
+            SWIPE_LEFT -> tr("Перелистнуть страницу влево", "Перегорнути сторінку ліворуч", "Flip the page to the left")
+            SWIPE_RIGHT -> tr("Перелистнуть страницу вправо", "Перегорнути сторінку праворуч", "Flip the page to the right")
             FORWARD -> tr("Свайп влево по экрану: следующее фото, вкладка", "Свайп ліворуч: наступне фото, вкладка", "Swipe left: next photo or tab")
             SCREEN -> tr("Выключить или включить экран", "Вимкнути або ввімкнути екран", "Turn the screen off or on")
             MUTE -> tr("Выключить или вернуть звук", "Вимкнути або повернути звук", "Mute or unmute")
@@ -91,7 +105,6 @@ enum class Act(val id: String, val icon: String, val where: Where, val toggle: B
             SWIPE_UP -> tr("Свайп вверх: следующее видео", "Свайп угору: наступне відео", "Swipe up: next video")
             SWIPE_DOWN -> tr("Свайп вниз: предыдущее видео", "Свайп униз: попереднє відео", "Swipe down: previous video")
             LIKE -> tr("Двойной тап по центру экрана", "Подвійний тап по центру", "Double tap the center")
-            MODE -> tr("Курсор или прямое касание", "Курсор або прямий дотик", "Cursor or direct touch")
             PREVIEW -> tr("Картинка экрана на тач-панели (Android 11+ на экране)", "Зображення екрана на панелі (Android 11+)", "Screen picture on the pad (Android 11+)")
             NIGHT -> tr("Тёмная панель, минимальная яркость", "Темна панель, мінімальна яскравість", "Dark pad, minimum brightness")
             SCREENSHOT -> tr("Снимок экрана (Android 9+)", "Знімок екрана (Android 9+)", "Screenshot (Android 9+)")
@@ -101,13 +114,17 @@ enum class Act(val id: String, val icon: String, val where: Where, val toggle: B
     companion object {
         fun of(id: String?): Act? = values().firstOrNull { it.id == id }
 
-        /** Что можно поставить на верхнюю панель. */
+        /** Что можно поставить на панели плиток. */
         val tileChoices: List<Act> get() = values().filter { it != NONE && it != CLICK && it != LONG_PRESS }
 
         /** Что можно назначить на жест. */
-        val gestureChoices: List<Act> get() = values().filter { it != MODE && it != PREVIEW && it != NIGHT && it != TIKTOK }
+        val gestureChoices: List<Act> get() = values().filter { it != MODE1 && it != MODE2 && it != PREVIEW && it != NIGHT && it != TIKTOK }
 
-        val defaultTiles = listOf(VOICE, TIKTOK, BACK, FORWARD, HOME, SCREEN, MUTE, VOL_DOWN, VOL_UP, KEYBOARD, APPS)
+        /** Верхняя панель: то, что нужно изредка. */
+        val defaultTiles = listOf(VOICE, KEYBOARD, APPS, SCREEN)
+
+        /** Нижняя панель под большим пальцем: режимы, навигация, громкость. */
+        val defaultBottomTiles = listOf(MODE1, MODE2, TIKTOK, BACK, FORWARD, HOME, MUTE, VOL_DOWN, VOL_UP)
     }
 }
 
@@ -120,13 +137,13 @@ enum class Gest(val id: String, val default: Act) {
     THREE_UP("three_up", Act.RECENTS),
     THREE_DOWN("three_down", Act.NOTIFICATIONS),
     THREE_LEFT("three_left", Act.NONE),
-    THREE_RIGHT("three_right", Act.NONE);
+    THREE_RIGHT("three_right", Act.BACK);
 
     val title: String
         get() = when (this) {
             TWO_TAP -> tr("Тап двумя пальцами", "Тап двома пальцями", "Two-finger tap")
-            TWO_RIGHT -> tr("Два пальца вправо →", "Два пальці праворуч →", "Two fingers right →")
-            TWO_LEFT -> tr("Два пальца влево ←", "Два пальці ліворуч ←", "Two fingers left ←")
+            TWO_RIGHT -> tr("Два пальца вправо → (если листание выключено)", "Два пальці праворуч → (якщо гортання вимкнено)", "Two fingers right → (when paging is off)")
+            TWO_LEFT -> tr("Два пальца влево ← (если листание выключено)", "Два пальці ліворуч ← (якщо гортання вимкнено)", "Two fingers left ← (when paging is off)")
             THREE_TAP -> tr("Тап тремя пальцами", "Тап трьома пальцями", "Three-finger tap")
             THREE_UP -> tr("Три пальца вверх ↑", "Три пальці вгору ↑", "Three fingers up ↑")
             THREE_DOWN -> tr("Три пальца вниз ↓", "Три пальці вниз ↓", "Three fingers down ↓")

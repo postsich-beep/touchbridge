@@ -52,6 +52,7 @@ class PadActivity : Base() {
     private lateinit var statusInfo: TextView
     private lateinit var statusDot: View
     private lateinit var tiles: TileBarView
+    private lateinit var tilesBottom: TileBarView
     private lateinit var touchpad: TouchpadView
     private lateinit var engine: GestureEngine
     lateinit var controller: PadController
@@ -169,37 +170,40 @@ class PadActivity : Base() {
             background = Ui.pressable(Ui.rounded(0, 12f, this@PadActivity))
             setOnClickListener { onClick() }
         }
-        bar.addView(barIcon("help") { info(tr("Жесты", "Жести", "Gestures"), Help.gestures) })
+        bar.addView(barIcon("help") { info(tr("Жесты", "Жести", "Gestures"), modeHelp()) })
         bar.addView(barIcon("settings") { openOwn(SettingsActivity::class.java) })
         bar.addView(barIcon("exit") { Pad.disconnect(); showSearch() })
         box.addView(bar)
 
-        tiles = TileBarView(this)
-        tiles.onTap = { a -> controller.run(a) }
-        tiles.onLong = { openOwn(TileEditorActivity::class.java) }
-        tiles.isActive = { a ->
-            when (a) {
-                Act.MUTE -> Pad.status?.muted == true
-                Act.SCREEN -> Pad.status?.screenOn == false
-                Act.MODE -> prefs.padMode == "touch"
-                Act.PREVIEW -> previewOn
-                Act.NIGHT -> prefs.night
-                Act.TIKTOK -> prefs.feedMode
-                else -> false
+        // верхняя панель — редкие действия; нижняя, под большим пальцем, — режимы, навигация, громкость
+        fun tileBar() = TileBarView(this).apply {
+            onTap = { a -> controller.run(a) }
+            onLong = { openOwn(TileEditorActivity::class.java) }
+            isActive = { a ->
+                when (a) {
+                    Act.MUTE -> Pad.status?.muted == true
+                    Act.SCREEN -> Pad.status?.screenOn == false
+                    Act.MODE1 -> prefs.padMode == "finger"
+                    Act.MODE2 -> prefs.padMode == "mouse"
+                    Act.TIKTOK -> prefs.padMode == "tiktok"
+                    Act.PREVIEW -> previewOn
+                    Act.NIGHT -> prefs.night
+                    else -> false
+                }
             }
+            isEnabled = { a -> a.where != ua.touchbridge.core.Where.SCREEN || a.minSdk <= (Pad.welcome?.sdk ?: 99) }
+            iconFor = { a -> if (a == Act.MUTE) (if (Pad.status?.muted == true) "mute" else "sound") else a.icon }
         }
-        tiles.isEnabled = { a -> a.where != ua.touchbridge.core.Where.SCREEN || a.minSdk <= (Pad.welcome?.sdk ?: 99) }
-        tiles.iconFor = { a ->
-            when (a) {
-                Act.MUTE -> if (Pad.status?.muted == true) "mute" else "sound"
-                Act.MODE -> if (prefs.padMode == "touch") "touch" else "mouse"
-                else -> a.icon
-            }
-        }
+        tiles = tileBar()
         box.addView(tiles, LinearLayout.LayoutParams(-1, -2))
 
         touchpad = TouchpadView(this)
         box.addView(touchpad, LinearLayout.LayoutParams(-1, 0, 1f))
+
+        tilesBottom = tileBar()
+        tilesBottom.rows = 2
+        tilesBottom.setPadding(0, 0, 0, dpi(6f))
+        box.addView(tilesBottom, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dpi(8f) })
 
         val sched = object : Sched {
             override fun post(delayMs: Long, r: () -> Unit): Any { val run = Runnable { r() }; main.postDelayed(run, delayMs); return run }
@@ -207,8 +211,13 @@ class PadActivity : Base() {
         }
         controller = PadController(this, prefs, TbSink()) { a -> padAction(a) }
         controller.mapDirect = { x, y -> touchpad.mapDirect(x, y) }
+        controller.padSize = {
+            val d = resources.displayMetrics.density
+            floatArrayOf(touchpad.width / d, touchpad.height / d)
+        }
         engine = GestureEngine(sched, controller)
         touchpad.engine = engine
+        touchpad.onBatch = { controller.batch(it) }
         return box
     }
 
@@ -217,28 +226,70 @@ class PadActivity : Base() {
         tiles.tiles = prefs.tiles
         tiles.rows = prefs.tileRows
         tiles.labels = prefs.tileLabels
-        engine.tapToClick = prefs.tapToClick
-        engine.directMode = prefs.padMode == "touch"
-        engine.feedMode = prefs.feedMode
-        touchpad.showHints = prefs.hints
-        touchpad.hint = when {
-            engine.feedMode -> Help.feedGestures
-            engine.directMode -> Help.touchGestures
-            else -> Help.gestures
+        tilesBottom.tiles = prefs.bottomTiles
+        tilesBottom.labels = prefs.tileLabels
+        tiles.visibility = if (prefs.tiles.isEmpty()) View.GONE else View.VISIBLE
+        tilesBottom.visibility = if (prefs.bottomTiles.isEmpty()) View.GONE else View.VISIBLE
+        val mode = prefs.padMode
+        engine.mode = when (mode) {
+            "finger" -> GestureEngine.MODE_FINGER
+            "tiktok" -> GestureEngine.MODE_FEED
+            else -> GestureEngine.MODE_MOUSE
         }
-        touchpad.modeLabel = when {
-            engine.feedMode -> "TIKTOK"
-            engine.directMode -> tr("КАСАНИЕ", "ДОТИК", "TOUCH")
-            else -> tr("МЫШЬ", "МИША", "MOUSE")
+        engine.tapToClick = prefs.tapToClick
+        engine.panHorizontal = prefs.panHorizontal
+        touchpad.showHints = prefs.hints
+        touchpad.hint = modeHelp()
+        touchpad.modeLabel = when (mode) {
+            "finger" -> "① " + tr("ПАЛЕЦ", "ПАЛЕЦЬ", "FINGER")
+            "tiktok" -> "TIKTOK"
+            else -> "② " + tr("МЫШЬ", "МИША", "MOUSE")
         }
         applyNight()
         if (prefs.keepPadAwake) window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         else window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
     }
 
+    private fun modeHelp(): String = when (prefs.padMode) {
+        "finger" -> Help.fingerGestures
+        "tiktok" -> Help.feedGestures
+        else -> Help.gestures
+    }
+
+    private fun refreshTiles() { tiles.invalidate(); tilesBottom.invalidate() }
+
+    /** Режимы одного пальца: ① «Палец», ② «Мышь», TikTok. */
+    private fun setMode(mode: String) {
+        val changed = prefs.padMode != mode
+        engine.onCancel()
+        prefs.padMode = mode
+        applyPrefs()
+        refreshTiles()
+        touchpad.showHintNow()
+        val caps = Pad.welcome?.caps
+        if (mode == "finger" && caps != null && (caps and P.CAP_POINT) == 0) {
+            Ui.toast(this, tr("На экране старая версия TouchBridge — откройте её там, она обновится",
+                "На екрані стара версія TouchBridge — відкрийте її там, вона оновиться",
+                "The screen runs an older TouchBridge — open it there to update"))
+        } else if (changed) Ui.toast(this, when (mode) {
+            "finger" -> tr("① Палец: быстрый мазок — свайп, приложил и повёл — стрелка, тап — нажать",
+                "① Палець: швидкий мазок — свайп, приклав і повів — стрілка, тап — натиснути",
+                "① Finger: quick flick — swipe, rest and slide — pointer, tap — click")
+            "tiktok" -> tr("TikTok: вверх/вниз — видео, влево/вправо — страницы, держать — ×2",
+                "TikTok: вгору/вниз — відео, ліворуч/праворуч — сторінки, тримати — ×2",
+                "TikTok: up/down — videos, left/right — pages, hold — 2×")
+            else -> tr("② Мышь: курсор, двойной тап — нажать, два пальца — листать",
+                "② Миша: курсор, подвійний тап — натиснути, два пальці — гортати",
+                "② Mouse: cursor, double tap — click, two fingers — scroll")
+        })
+        // кнопка TikTok заодно открывает само приложение на экране
+        if (mode == "tiktok") Pad.send(P.APP_OPEN_NAME, Out().str("TikTok").done())
+    }
+
     private fun applyNight() {
         val n = prefs.night
         tiles.night = n
+        tilesBottom.night = n
         touchpad.night = n
         val lp = window.attributes
         lp.screenBrightness = if (n) 0.01f else WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_NONE
@@ -260,25 +311,11 @@ class PadActivity : Base() {
             Act.VOICE -> openVoice(prefs.voiceMode)
             Act.KEYBOARD -> openKeyboard()
             Act.APPS -> openApps()
-            Act.MODE -> {
-                prefs.padMode = if (prefs.padMode == "touch") "mouse" else "touch"
-                applyPrefs()
-                tiles.invalidate()
-                Ui.toast(this, if (engine.directMode) tr("Режим «Касание»: панель = экран", "Режим «Дотик»: панель = екран", "Touch mode: pad = screen")
-                else tr("Режим «Мышь»: курсор", "Режим «Миша»: курсор", "Mouse mode: cursor"))
-            }
+            Act.MODE1 -> setMode("finger")
+            Act.MODE2 -> setMode("mouse")
+            Act.TIKTOK -> setMode("tiktok")
             Act.PREVIEW -> setPreview(!previewOn)
-            Act.NIGHT -> { prefs.night = !prefs.night; applyNight(); tiles.invalidate() }
-            Act.TIKTOK -> {
-                prefs.feedMode = !prefs.feedMode
-                applyPrefs()
-                tiles.invalidate()
-                if (prefs.feedMode) {
-                    // сразу открываем TikTok на экране
-                    Pad.send(P.APP_OPEN_NAME, Out().str("TikTok").done())
-                    Ui.toast(this, tr("TikTok: палец вверх — следующее видео", "TikTok: палець угору — наступне відео", "TikTok: swipe up for the next video"))
-                } else Ui.toast(this, tr("Режим TikTok выключен", "Режим TikTok вимкнено", "TikTok mode off"))
-            }
+            Act.NIGHT -> { prefs.night = !prefs.night; applyNight(); refreshTiles() }
             else -> {}
         }
     }
@@ -292,13 +329,13 @@ class PadActivity : Base() {
         previewOn = on
         Pad.send(P.PREVIEW_CTL, Out().bool(on).f32(prefs.previewFps).done())
         if (!on) { Pad.clearPreview(); touchpad.preview = null; touchpad.cursorNx = -1f }
-        tiles.invalidate()
+        refreshTiles()
     }
 
     private fun onPadEvent(e: Pad.Ev) {
         when (e) {
             Pad.Ev.STATE -> renderState()
-            Pad.Ev.STATUS -> { renderStatus(); tiles.invalidate() }
+            Pad.Ev.STATUS -> { renderStatus(); refreshTiles() }
             Pad.Ev.RTT -> renderStatus()
             Pad.Ev.FIELD -> keyboard?.onField(Pad.field)
             Pad.Ev.APPS, Pad.Ev.ICON -> appsPanel?.refresh()
@@ -332,7 +369,7 @@ class PadActivity : Base() {
                 statusDot.background = Ui.rounded(C.OK, 5f, this)
                 immersive(true)
                 renderStatus()
-                tiles.invalidate()
+                refreshTiles()
                 if (previewOn) Pad.send(P.PREVIEW_CTL, Out().bool(true).f32(prefs.previewFps).done())
             }
             Pad.St.CONNECTING -> {

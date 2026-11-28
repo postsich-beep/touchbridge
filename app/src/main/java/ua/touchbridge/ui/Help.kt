@@ -20,21 +20,21 @@ object Help {
     )
 
     val gestures: String get() = tr(
-        "1 палец — курсор · 2× тап — нажать\n3× тап — двойное нажатие (лайк)\nудержание — долгое нажатие\n2× тап и вести — перетащить\n2 пальца ↑↓ — прокрутка\n2 пальца → назад · ← вперёд\n3 пальца: тап — домой, ↑ недавние, ↓ шторка",
-        "1 палець — курсор · 2× тап — натиснути\n3× тап — подвійне натискання (лайк)\nутримання — довге натискання\n2× тап і вести — перетягнути\n2 пальці ↑↓ — прокрутка\n2 пальці → назад · ← вперед\n3 пальці: тап — додому, ↑ недавні, ↓ шторка",
-        "1 finger — cursor · double tap — click\ntriple tap — double click (like)\nhold — long press\ndouble tap & drag — drag\n2 fingers ↑↓ — scroll\n2 fingers → back · ← forward\n3 fingers: tap — home, ↑ recents, ↓ notifications",
+        "② Мышь\n1 палец — курсор · 2× тап — нажать\n3× тап — двойное нажатие (лайк)\nудержание — долгое нажатие\n2× тап и вести — перетащить\n2 пальца ↑↓ ←→ — листать в любую сторону\n3 пальца: тап — домой, → назад, ↑ недавние, ↓ шторка",
+        "② Миша\n1 палець — курсор · 2× тап — натиснути\n3× тап — подвійне натискання (лайк)\nутримання — довге натискання\n2× тап і вести — перетягнути\n2 пальці ↑↓ ←→ — гортати в будь-який бік\n3 пальці: тап — додому, → назад, ↑ недавні, ↓ шторка",
+        "② Mouse\n1 finger — cursor · double tap — click\ntriple tap — double click (like)\nhold — long press\ndouble tap & drag — drag\n2 fingers ↑↓ ←→ — scroll any way\n3 fingers: tap — home, → back, ↑ recents, ↓ notifications",
     )
 
-    val touchGestures: String get() = tr(
-        "Режим «Касание»: панель — это уменьшенный экран.\nВедите пальцем — как по самому экрану.\n2 пальца → назад · ← вперёд",
-        "Режим «Дотик»: панель — це зменшений екран.\nВедіть пальцем — як по самому екрану.\n2 пальці → назад · ← вперед",
-        "Touch mode: the pad is a small copy of the screen.\nSlide a finger as on the screen itself.\n2 fingers → back · ← forward",
+    val fingerGestures: String get() = tr(
+        "① Палец — панель как сам экран\nбыстрый мазок — свайп в этом месте экрана\nприложил и повёл — стрелка идёт под пальцем\nтап — нажать там, где стрелка\nтап и сразу держать — зажать / перетащить\n2 пальца — прокрутка",
+        "① Палець — панель як сам екран\nшвидкий мазок — свайп у цьому місці екрана\nприклав і повів — стрілка йде під пальцем\nтап — натиснути там, де стрілка\nтап і одразу тримати — затиснути / перетягнути\n2 пальці — прокрутка",
+        "① Finger — the pad is the screen\nquick flick — a swipe at that spot\nrest and slide — the pointer follows your finger\ntap — click where the pointer is\ntap, then hold — press / drag\n2 fingers — scroll",
     )
 
     val feedGestures: String get() = tr(
-        "Режим TikTok\nпалец вверх — следующее видео\nвниз — предыдущее\nтап — пауза · 2× тап — лайк\nвправо → назад · удержание — меню",
-        "Режим TikTok\nпалець угору — наступне відео\nвниз — попереднє\nтап — пауза · 2× тап — лайк\nправоруч → назад · утримання — меню",
-        "TikTok mode\nswipe up — next video\ndown — previous\ntap — pause · double tap — like\nswipe right → back · hold — menu",
+        "TikTok\nвверх — следующее видео · вниз — предыдущее\nвлево — профиль автора · вправо — назад\nтап — пауза · 2× тап — лайк\nдержать палец — скорость ×2",
+        "TikTok\nвгору — наступне відео · вниз — попереднє\nліворуч — профіль автора · праворуч — назад\nтап — пауза · 2× тап — лайк\nтримати палець — швидкість ×2",
+        "TikTok\nup — next video · down — previous\nleft — creator profile · right — back\ntap — pause · double tap — like\nhold — 2× speed",
     )
 
     val accessibility: String get() = tr(
