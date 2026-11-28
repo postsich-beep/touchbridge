@@ -1,0 +1,134 @@
+name: Сборка и релиз
+
+# main → подписанный APK и релиз на GitHub (приложения сами узнают о нём и обновятся).
+# Другие ветки и pull request → тесты и отладочный APK в артефактах, без релиза.
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Тесты, APK, релиз
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Тесты логики (жесты, шифрование, команды)
+        run: ./gradlew --no-daemon :app:testDebugUnitTest
+
+      - name: Номер версии
+        id: v
+        run: |
+          BASE=$(cat VERSION | tr -d '[:space:]')
+          echo "code=$((100 + GITHUB_RUN_NUMBER))" >> "$GITHUB_OUTPUT"
+          echo "name=${BASE}.${GITHUB_RUN_NUMBER}" >> "$GITHUB_OUTPUT"
+
+      - name: Отладочный APK (не main)
+        if: github.ref != 'refs/heads/main' || github.event_name == 'pull_request'
+        run: ./gradlew --no-daemon :app:assembleDebug -PvCode=${{ steps.v.outputs.code }} -PvName=${{ steps.v.outputs.name }}-dev
+
+      - name: Ключ подписи
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        env:
+          KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # Один и тот же ключ во всех сборках — иначе обновление не встанет поверх старой версии.
+          # 1) Если заданы секреты репозитория — берём их.
+          # 2) Иначе ключ лежит в закрытом черновике релиза «signing-key» (черновики видят только владельцы
+          #    репозитория). При самой первой сборке его там нет — создаём новый и сохраняем туда.
+          KS="$RUNNER_TEMP/tb.jks"
+          if [ -n "$KEYSTORE_B64" ]; then
+            echo "$KEYSTORE_B64" | base64 -d > "$KS"
+            PASS="$KEYSTORE_PASSWORD"; ALIAS="${KEY_ALIAS:-touchbridge}"
+          else
+            ALIAS=touchbridge
+            RID=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq '.[] | select(.draft and .name=="signing-key") | .id' | head -1)
+            if [ -z "$RID" ]; then
+              echo "Ключа ещё нет — создаю"
+              PASS=$(openssl rand -hex 20)
+              echo "::add-mask::$PASS"
+              keytool -genkeypair -keystore "$KS" -storetype PKCS12 -alias "$ALIAS" -keyalg RSA -keysize 3072 \
+                -validity 18250 -storepass "$PASS" -keypass "$PASS" -dname "CN=TouchBridge, O=TouchBridge, C=UA"
+              printf '%s' "$PASS" > "$RUNNER_TEMP/tb.pass"
+              gh release create signing-key --repo "$GITHUB_REPOSITORY" --draft --title signing-key \
+                --notes "Ключ подписи TouchBridge. НЕ публиковать и не удалять: без него обновления не встанут поверх установленного приложения. Скачайте оба файла и храните копию." \
+                "$KS#touchbridge.jks" "$RUNNER_TEMP/tb.pass#password.txt"
+            else
+              for A in $(gh api "repos/$GITHUB_REPOSITORY/releases/$RID/assets" --jq '.[] | "\(.id):\(.name)"'); do
+                gh api -H "Accept: application/octet-stream" "repos/$GITHUB_REPOSITORY/releases/assets/${A%%:*}" > "$RUNNER_TEMP/${A#*:}"
+              done
+              cp "$RUNNER_TEMP/touchbridge.jks" "$KS"
+              PASS=$(cat "$RUNNER_TEMP/password.txt")
+              echo "::add-mask::$PASS"
+            fi
+          fi
+          test -s "$KS" || { echo "::error::Нет ключа подписи"; exit 1; }
+          {
+            echo "TB_KEYSTORE=$KS"
+            echo "TB_KEYSTORE_PASSWORD=$PASS"
+            echo "TB_KEY_ALIAS=$ALIAS"
+            echo "TB_KEY_PASSWORD=$PASS"
+          } >> "$GITHUB_ENV"
+
+      - name: Подписанный APK
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        run: >
+          ./gradlew --no-daemon :app:assembleRelease
+          -PvCode=${{ steps.v.outputs.code }}
+          -PvName=${{ steps.v.outputs.name }}
+          -PupdateRepo=${{ github.repository }}
+
+      - name: Файлы релиза
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        run: |
+          mkdir -p out
+          cp app/build/outputs/apk/release/app-release.apk out/touchbridge.apk
+          SIZE=$(stat -c %s out/touchbridge.apk)
+          SHA=$(sha256sum out/touchbridge.apk | cut -d' ' -f1)
+          MSG=$(git log -1 --pretty=%s | python3 -c "import json,sys;print(json.dumps(sys.stdin.read().strip()))")
+          echo "{\"versionCode\": ${{ steps.v.outputs.code }}, \"versionName\": \"${{ steps.v.outputs.name }}\", \"apk\": \"touchbridge.apk\", \"size\": $SIZE, \"sha256\": \"$SHA\", \"notes\": $MSG}" > out/version.json
+          cat out/version.json
+          (cd out && sha256sum touchbridge.apk version.json > SHA256SUMS)
+
+      - name: Релиз
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ steps.v.outputs.name }}
+          name: TouchBridge ${{ steps.v.outputs.name }}
+          make_latest: 'true'
+          body: |
+            **Установка:** скачайте `touchbridge.apk` на оба устройства и откройте файл.
+            Дальше приложение обновляется само: при выходе новой версии появится кнопка «Обновить».
+          files: |
+            out/touchbridge.apk
+            out/version.json
+            out/SHA256SUMS
+
+      - name: APK в артефакты
+        uses: actions/upload-artifact@v4
+        with:
+          name: touchbridge-${{ steps.v.outputs.name }}
+          path: |
+            app/build/outputs/apk/release/*.apk
+            app/build/outputs/apk/debug/*.apk
+          if-no-files-found: warn

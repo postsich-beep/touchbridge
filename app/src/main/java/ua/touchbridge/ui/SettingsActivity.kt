@@ -1,0 +1,186 @@
+package ua.touchbridge.ui
+
+import android.app.AlertDialog
+import android.content.Intent
+import android.os.Bundle
+import android.view.Gravity
+import android.view.View
+import android.widget.LinearLayout
+import android.widget.SeekBar
+import android.widget.Switch
+import ua.touchbridge.BuildConfig
+import ua.touchbridge.core.Act
+import ua.touchbridge.core.Gest
+import ua.touchbridge.core.L
+import ua.touchbridge.core.tr
+import ua.touchbridge.ui.Ui.add
+import ua.touchbridge.update.Updater
+
+/** Все настройки: тач-панель, жесты, плитки, голос, экран, лаборатория, обновления. */
+class SettingsActivity : Base() {
+    private lateinit var col: LinearLayout
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        build()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        if (::col.isInitialized) build()
+    }
+
+    private fun build() {
+        col = Ui.column(this, 18f)
+        col.add(Ui.title(this, tr("Настройки", "Налаштування", "Settings")))
+
+        col.add(sectionTitle(tr("Тач-панель", "Тач-панель", "Touchpad")))
+        col.add(slider(tr("Скорость курсора", "Швидкість курсора", "Cursor speed"), 0.5f, 4f, prefs.speed) { prefs.speed = it })
+        col.add(slider(tr("Ускорение", "Прискорення", "Acceleration"), 0f, 2f, prefs.accel) { prefs.accel = it })
+        col.add(slider(tr("Скорость прокрутки", "Швидкість прокрутки", "Scroll speed"), 0.4f, 3f, prefs.scrollSpeed) { prefs.scrollSpeed = it })
+        col.add(switch(tr("Обратная прокрутка", "Зворотна прокрутка", "Reverse scrolling"),
+            tr("Выключено: страница едет вслед за пальцами, как на Mac", "Вимкнено: сторінка їде за пальцями, як на Mac", "Off: content follows the fingers, like a Mac"), prefs.invertScroll) { prefs.invertScroll = it })
+        col.add(switch(tr("Одиночный тап — нажатие", "Одиночний тап — натискання", "Tap to click"),
+            tr("Выключено: нажатие только двойным тапом (защита от случайных)", "Вимкнено: натискання лише подвійним тапом", "Off: click only with a double tap"), prefs.tapToClick) { prefs.tapToClick = it })
+        col.add(choice(tr("Режим по умолчанию", "Режим за замовчуванням", "Default mode"),
+            listOf("mouse" to tr("Мышь (курсор)", "Миша (курсор)", "Mouse (cursor)"), "touch" to tr("Касание (панель = экран)", "Дотик (панель = екран)", "Touch (pad = screen)")),
+            prefs.padMode) { prefs.padMode = it })
+        col.add(switch(tr("Вибрация", "Вібрація", "Vibration"), tr("Отклик на нажатия и жесты", "Відгук на натискання й жести", "Feedback for clicks and gestures"), prefs.haptics) { prefs.haptics = it })
+        col.add(switch(tr("Подсказки жестов", "Підказки жестів", "Gesture hints"), null, prefs.hints) { prefs.hints = it })
+        col.add(switch(tr("Кнопки громкости пульта", "Кнопки гучності пульта", "Remote volume keys"),
+            tr("Кнопки громкости этого телефона меняют громкость экрана", "Кнопки гучності цього телефона змінюють гучність екрана", "This phone's volume keys change the screen's volume"), prefs.volumeKeys) { prefs.volumeKeys = it })
+        col.add(switch(tr("Кнопка «Назад» пульта", "Кнопка «Назад» пульта", "Remote Back key"),
+            tr("«Назад» этого телефона = «Назад» на экране", "«Назад» цього телефона = «Назад» на екрані", "This phone's Back = Back on the screen"), prefs.backKey) { prefs.backKey = it })
+        col.add(switch(tr("Не гасить экран пульта", "Не гасити екран пульта", "Keep the remote awake"), null, prefs.keepPadAwake) { prefs.keepPadAwake = it })
+        col.add(choice(tr("Ориентация пульта", "Орієнтація пульта", "Remote orientation"),
+            listOf("auto" to tr("Авто (планшет — любая)", "Авто (планшет — будь-яка)", "Auto"), "portrait" to tr("Портрет", "Портрет", "Portrait"), "landscape" to tr("Альбом", "Альбом", "Landscape")),
+            prefs.orientation) { prefs.orientation = it })
+
+        col.add(sectionTitle(tr("Плитки сверху", "Плитки згори", "Top tiles")))
+        col.add(Ui.row(this, "edit", tr("Набор и порядок плиток", "Набір і порядок плиток", "Tile set and order"),
+            tr("Добавляйте и убирайте, как плитки в шторке", "Додавайте й прибирайте, як плитки в шторці", "Add and remove like quick-settings tiles"), Ui.icon(this, "chevron", 20f, C.DIM)) {
+            startActivity(Intent(this, TileEditorActivity::class.java))
+        })
+        col.add(choice(tr("Рядов плиток", "Рядів плиток", "Tile rows"), listOf("1" to "1", "2" to "2", "3" to "3"), prefs.tileRows.toString()) { prefs.tileRows = it.toInt() })
+        col.add(switch(tr("Подписи под плитками", "Підписи під плитками", "Tile labels"), null, prefs.tileLabels) { prefs.tileLabels = it })
+
+        col.add(sectionTitle(tr("Жесты", "Жести", "Gestures")))
+        for (g in Gest.values()) {
+            col.add(Ui.row(this, null, g.title, prefs.gesture(g).title, Ui.icon(this, "chevron", 20f, C.DIM)) { pickGesture(g) })
+        }
+
+        col.add(sectionTitle(tr("Голос", "Голос", "Voice")))
+        col.add(choice(tr("Язык распознавания", "Мова розпізнавання", "Recognition language"),
+            listOf("auto" to tr("Как в приложении", "Як у застосунку", "Same as app"), "ru-RU" to "Русский", "uk-UA" to "Українська", "en-US" to "English"),
+            prefs.voiceLang) { prefs.voiceLang = it })
+        col.add(switch(tr("Вставлять сразу", "Вставляти одразу", "Insert right away"),
+            tr("Сказанное сразу появляется на экране (можно отменить)", "Сказане одразу з'являється на екрані (можна скасувати)", "Speech goes straight to the screen (undo available)"), prefs.voiceAutoInsert) { prefs.voiceAutoInsert = it })
+
+        col.add(sectionTitle(tr("Этот телефон как экран", "Цей телефон як екран", "This device as the screen")))
+        col.add(choice(tr("Размер курсора", "Розмір курсора", "Cursor size"),
+            listOf("0" to tr("Маленький", "Малий", "Small"), "1" to tr("Средний", "Середній", "Medium"), "2" to tr("Большой", "Великий", "Large")),
+            prefs.cursorSize.toString()) { prefs.cursorSize = it.toInt() })
+        col.add(choice(tr("Прятать курсор через", "Ховати курсор через", "Hide cursor after"),
+            listOf("3" to "3 c", "5" to "5 c", "10" to "10 c", "60" to "1 мин"), prefs.cursorHideSec.toString()) { prefs.cursorHideSec = it.toInt() })
+        col.add(choice(tr("Где прокручивать", "Де прокручувати", "Where to scroll"),
+            listOf("cursor" to tr("Под курсором", "Під курсором", "Under the cursor"), "center" to tr("В центре экрана", "У центрі екрана", "Screen center")),
+            prefs.scrollAnchor) { prefs.scrollAnchor = it })
+        col.add(switch(tr("Показывать нажатия", "Показувати натискання", "Show taps"), tr("Кольцо в месте нажатия", "Кільце в місці натискання", "A ring where you tap"), prefs.showTouches) { prefs.showTouches = it })
+        col.add(switch(tr("Экран не гаснет при подключении", "Екран не гасне при підключенні", "Keep screen on while connected"), null, prefs.keepScreenOn) { prefs.keepScreenOn = it })
+        col.add(switch(tr("Разблокировать свайпом", "Розблокувати свайпом", "Swipe to unlock"),
+            tr("После включения экрана провести вверх (без PIN-кода)", "Після ввімкнення екрана провести вгору (без PIN-коду)", "Swipe up after waking (no PIN)"), prefs.swipeUnlock) { prefs.swipeUnlock = it })
+        col.add(switch(tr("Подключение по Wi‑Fi", "Підключення через Wi‑Fi", "Wi‑Fi connections"),
+            tr("Кроме Bluetooth, ждать панель в той же сети Wi‑Fi", "Окрім Bluetooth, чекати панель у тій самій мережі", "Also accept the pad on the same Wi‑Fi"), prefs.lanEnabled) { prefs.lanEnabled = it })
+
+        col.add(sectionTitle(tr("Лаборатория", "Лабораторія", "Lab")))
+        col.add(slider(tr("Мини-экран: кадров в секунду", "Міні-екран: кадрів за секунду", "Mini screen: frames per second"), 0.5f, 3f, prefs.previewFps) { prefs.previewFps = it })
+        col.add(Ui.row(this, "computer", tr("Мышь для компьютера и ТВ", "Миша для комп'ютера й ТВ", "Mouse for PC and TV"),
+            tr("Bluetooth-мышь и клавиатура без приложения на втором устройстве", "Bluetooth-миша й клавіатура без застосунку на другому пристрої", "Bluetooth mouse and keyboard, no app on the other device"), Ui.icon(this, "chevron", 20f, C.DIM)) {
+            startActivity(Intent(this, HidActivity::class.java))
+        })
+
+        col.add(sectionTitle(tr("Приложение", "Застосунок", "App")))
+        col.add(choice(tr("Язык", "Мова", "Language"),
+            listOf("auto" to tr("Как в системе", "Як у системі", "System"), "ru" to "Русский", "uk" to "Українська", "en" to "English"),
+            prefs.uiLang) { prefs.uiLang = it; L.apply(it); recreate() })
+        col.add(switch(tr("Сразу открывать мою роль", "Одразу відкривати мою роль", "Open my role on start"), null, prefs.openRoleOnStart) { prefs.openRoleOnStart = it })
+        col.add(Ui.row(this, "swipe_up", tr("Сменить роль", "Змінити роль", "Change role"), null) {
+            startActivity(Intent(this, MainActivity::class.java).putExtra(MainActivity.EXTRA_CHOOSE, true))
+        })
+        col.add(switch(tr("Автообновление", "Автооновлення", "Auto update"),
+            tr("Проверять новые версии на GitHub", "Перевіряти нові версії на GitHub", "Check GitHub for new versions"), prefs.autoUpdate) { prefs.autoUpdate = it })
+        col.add(Ui.row(this, "download", tr("Проверить обновление", "Перевірити оновлення", "Check for update"), tr("Версия ", "Версія ", "Version ") + BuildConfig.VERSION_NAME) {
+            if (!Updater.enabled) { Ui.toast(this, tr("Сборка без обновлений", "Збірка без оновлень", "This build has no updates")); return@row }
+            Ui.toast(this, tr("Проверяю…", "Перевіряю…", "Checking…"))
+            Updater.check(this) { info ->
+                if (info == null) Ui.toast(this, tr("У вас последняя версия", "У вас остання версія", "You have the latest version"))
+                else AlertDialog.Builder(this, android.R.style.Theme_Material_Dialog_Alert)
+                    .setTitle(tr("Версия ", "Версія ", "Version ") + info.name)
+                    .setMessage(info.notes.ifEmpty { tr("Доступна новая версия", "Доступна нова версія", "A new version is available") })
+                    .setPositiveButton(tr("Обновить", "Оновити", "Update")) { _, _ -> startUpdate(info, null) }
+                    .setNegativeButton(tr("Позже", "Пізніше", "Later"), null).show()
+            }
+        })
+        col.add(Ui.row(this, "help", tr("Как пользоваться", "Як користуватися", "How to use"), null) { info("TouchBridge", Help.howItWorks + "\n\n" + Help.gestures) })
+        col.add(Ui.row(this, "lab", tr("Исходный код и вопросы", "Вихідний код і питання", "Source code and issues"), "GitHub") { openUrl(repoUrl()) })
+        col.add(footer())
+        setContentView(Ui.scroll(this, col))
+    }
+
+    private fun switch(title: String, sub: String?, value: Boolean, set: (Boolean) -> Unit): View {
+        val sw = Switch(this).apply { isChecked = value; setOnCheckedChangeListener { _, b -> set(b) } }
+        return Ui.row(this, null, title, sub, sw) { sw.toggle() }
+    }
+
+    private fun slider(title: String, lo: Float, hi: Float, value: Float, set: (Float) -> Unit): View {
+        val box = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(dpi(4f), dpi(8f), dpi(4f), dpi(4f)) }
+        val label = Ui.text(this, "", 16f)
+        fun show(v: Float) { label.text = title + ": " + String.format("%.1f", v) }
+        show(value)
+        box.addView(label)
+        val steps = ((hi - lo) * 10).toInt()
+        box.addView(SeekBar(this).apply {
+            max = steps
+            progress = ((value - lo) * 10).toInt().coerceIn(0, steps)
+            setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
+                override fun onProgressChanged(s: SeekBar?, p: Int, fromUser: Boolean) {
+                    val v = lo + p / 10f
+                    show(v)
+                    if (fromUser) set(v)
+                }
+                override fun onStartTrackingTouch(s: SeekBar?) {}
+                override fun onStopTrackingTouch(s: SeekBar?) {}
+            })
+        })
+        return box
+    }
+
+    private fun choice(title: String, options: List<Pair<String, String>>, current: String, set: (String) -> Unit): View {
+        val name = options.firstOrNull { it.first == current }?.second ?: options.first().second
+        return Ui.row(this, null, title, name, Ui.icon(this, "chevron", 20f, C.DIM)) {
+            AlertDialog.Builder(this, android.R.style.Theme_Material_Dialog_Alert)
+                .setTitle(title)
+                .setSingleChoiceItems(options.map { it.second }.toTypedArray(), options.indexOfFirst { it.first == current }) { d, i ->
+                    set(options[i].first)
+                    d.dismiss()
+                    build()
+                }.show()
+        }
+    }
+
+    private fun pickGesture(g: Gest) {
+        val acts = Act.gestureChoices
+        AlertDialog.Builder(this, android.R.style.Theme_Material_Dialog_Alert)
+            .setTitle(g.title)
+            .setSingleChoiceItems(acts.map { it.title }.toTypedArray(), acts.indexOf(prefs.gesture(g))) { d, i ->
+                prefs.setGesture(g, acts[i])
+                d.dismiss()
+                build()
+            }
+            .setNeutralButton(tr("По умолчанию", "За замовчуванням", "Default")) { _, _ -> prefs.setGesture(g, g.default); build() }
+            .show()
+    }
+
+    @Suppress("unused")
+    private val center = Gravity.CENTER
+}

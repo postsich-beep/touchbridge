@@ -1,0 +1,93 @@
+package ua.touchbridge.ui
+
+import android.app.Activity
+import android.app.AlertDialog
+import android.content.Intent
+import android.net.Uri
+import android.os.Bundle
+import android.view.Gravity
+import android.view.View
+import android.widget.LinearLayout
+import android.widget.ProgressBar
+import android.widget.TextView
+import ua.touchbridge.BuildConfig
+import ua.touchbridge.core.L
+import ua.touchbridge.core.Prefs
+import ua.touchbridge.core.tr
+import ua.touchbridge.ui.Ui.add
+import ua.touchbridge.update.Updater
+
+/** Общее для экранов приложения: тёмная тема, язык, плашка обновления. */
+abstract class Base : Activity() {
+    lateinit var prefs: Prefs
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        prefs = Prefs(this)
+        L.apply(prefs.uiLang)
+        Ui.darkBars(this)
+    }
+
+    /** Плашка «Доступна новая версия» — проверка раз в 6 часов при открытии экрана. */
+    fun updateBanner(): LinearLayout {
+        val box = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            visibility = View.GONE
+            background = Ui.rounded(C.CARD, 16f, this@Base, C.ACCENT, 1f)
+            setPadding(dpi(16f), dpi(12f), dpi(16f), dpi(12f))
+        }
+        fun show(info: Updater.Info) {
+            box.removeAllViews()
+            box.visibility = View.VISIBLE
+            box.addView(Ui.row(this, "download",
+                tr("Доступна версия ", "Доступна версія ", "Version available: ") + info.name,
+                tr("Нажмите, чтобы обновить. Настройки сохранятся", "Натисніть, щоб оновити. Налаштування збережуться", "Tap to update. Settings are kept")) {
+                startUpdate(info, box)
+            })
+        }
+        Updater.known(this)?.let { show(it) }
+        if (Updater.enabled && prefs.autoUpdate && System.currentTimeMillis() - prefs.lastUpdateCheck > 6 * 3600_000L) {
+            Updater.check(this) { if (it != null && !isFinishing) show(it) }
+        }
+        return box
+    }
+
+    fun startUpdate(info: Updater.Info, box: LinearLayout?) {
+        if (box != null) {
+            box.removeAllViews()
+            val label = Ui.text(this, tr("Скачиваю обновление…", "Завантажую оновлення…", "Downloading update…"), 14f)
+            val bar = ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal).apply { max = 100; isIndeterminate = true }
+            box.add(label)
+            box.add(bar, 8f)
+            Updater.downloadAndInstall(this, info, { p ->
+                if (p >= 0) { bar.isIndeterminate = false; bar.progress = p }
+            }) { err ->
+                label.text = err ?: tr("Подтвердите установку в окне системы", "Підтвердіть встановлення у вікні системи", "Confirm the installation in the system dialog")
+                bar.visibility = View.GONE
+            }
+        } else {
+            Updater.downloadAndInstall(this, info, {}) { err -> if (err != null) Ui.toast(this, err) }
+        }
+    }
+
+    fun openUrl(u: String) { try { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(u))) } catch (_: Exception) {} }
+
+    fun repoUrl(): String = "https://github.com/" + BuildConfig.UPDATE_REPO.ifEmpty { "postsich-beep/touchbridge" }
+
+    fun info(title: String, body: String) {
+        AlertDialog.Builder(this, android.R.style.Theme_Material_Dialog_Alert)
+            .setTitle(title).setMessage(body).setPositiveButton("OK", null).show()
+    }
+
+    /** Подпись внизу экранов: версия и ссылка на исходники. */
+    fun footer(): TextView = Ui.text(this, "TouchBridge " + BuildConfig.VERSION_NAME + " · GitHub", 12f, C.FAINT).apply {
+        gravity = Gravity.CENTER
+        setPadding(0, dpi(20f), 0, dpi(8f))
+        setOnClickListener { openUrl(repoUrl()) }
+    }
+
+    fun sectionTitle(s: String): TextView = Ui.text(this, s.uppercase(), 12f, C.DIM, Ui.bold).apply {
+        letterSpacing = 0.12f
+        setPadding(dpi(4f), dpi(22f), 0, dpi(6f))
+    }
+}

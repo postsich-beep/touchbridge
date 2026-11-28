@@ -1,0 +1,733 @@
+package ua.touchbridge.ui
+
+import android.Manifest
+import android.annotation.SuppressLint
+import android.app.AlertDialog
+import android.bluetooth.BluetoothAdapter
+import android.bluetooth.BluetoothDevice
+import android.content.Intent
+import android.content.pm.ActivityInfo
+import android.content.pm.PackageManager
+import android.os.Build
+import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
+import android.provider.Settings
+import android.text.InputType
+import android.view.Gravity
+import android.view.KeyEvent
+import android.view.View
+import android.view.ViewGroup
+import android.view.WindowManager
+import android.widget.EditText
+import android.widget.FrameLayout
+import android.widget.LinearLayout
+import android.widget.TextView
+import ua.touchbridge.core.Act
+import ua.touchbridge.core.Bt
+import ua.touchbridge.core.Lan
+import ua.touchbridge.core.LanScanner
+import ua.touchbridge.core.Out
+import ua.touchbridge.core.P
+import ua.touchbridge.core.hex
+import ua.touchbridge.core.tr
+import ua.touchbridge.pad.GestureEngine
+import ua.touchbridge.pad.Pad
+import ua.touchbridge.pad.PadController
+import ua.touchbridge.pad.Sched
+import ua.touchbridge.pad.TbSink
+import ua.touchbridge.pad.Target
+import ua.touchbridge.ui.Ui.add
+
+/**
+ * Роль «Тач-панель»: поиск экрана, ввод кода, сам тачпад с плитками сверху.
+ * Нижние ~2/3 экрана — поверхность тачпада с белыми уголками, сверху — настраиваемые плитки.
+ */
+class PadActivity : Base() {
+    private val main = Handler(Looper.getMainLooper())
+    private lateinit var root: FrameLayout
+    private lateinit var connectBox: FrameLayout
+    private lateinit var padBox: LinearLayout
+    private lateinit var statusName: TextView
+    private lateinit var statusInfo: TextView
+    private lateinit var statusDot: View
+    private lateinit var tiles: TileBarView
+    private lateinit var touchpad: TouchpadView
+    private lateinit var engine: GestureEngine
+    lateinit var controller: PadController
+        private set
+    private var voice: VoicePanel? = null
+    private var keyboard: KeyboardPanel? = null
+    private var appsPanel: AppsPanel? = null
+    private var previewOn = false
+    private var wasConnected = false
+    private var screenMode = ""          // какой экран подключения сейчас показан
+    private var codeDigits = ""
+    private var codeMsg: TextView? = null
+    private var codeCells: List<TextView> = emptyList()
+
+    // поиск
+    /** probe: 0 — не проверяли, 1 — проверяю, 2 — это экран TouchBridge, 3 — нет. */
+    private class Found(val key: String, val kind: String, var name: String, val mac: String = "", val host: String = "", val port: Int = 0,
+                        var id: String? = null, var probe: Int = 0)
+    private val found = LinkedHashMap<String, Found>()
+    private var btScanner: ua.touchbridge.core.BtScanner? = null
+    private var lanScanner: LanScanner? = null
+    private var scanning = false
+    private var foundList: LinearLayout? = null
+    private var searchLogo: LogoView? = null
+
+    private val padListener: (Pad.Ev) -> Unit = { onPadEvent(it) }
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        prefs.role = "pad"
+        Pad.init(this)
+        window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE)
+        applyOrientation()
+        root = FrameLayout(this).apply { setBackgroundColor(C.BG) }
+        connectBox = FrameLayout(this)
+        padBox = buildPad()
+        root.addView(padBox, FrameLayout.LayoutParams(-1, -1))
+        root.addView(connectBox, FrameLayout.LayoutParams(-1, -1))
+        setContentView(root)
+    }
+
+    private fun applyOrientation() {
+        requestedOrientation = when (prefs.orientation) {
+            "portrait" -> ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
+            "landscape" -> ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
+            else -> if (resources.configuration.smallestScreenWidthDp >= 600) ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
+            else ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
+        }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        keepLink = false
+        Pad.listen(padListener)
+        applyPrefs()
+        if (!Pad.resumeLast()) showSearch() else onPadEvent(Pad.Ev.STATE)
+    }
+
+    /** Свои экраны (настройки, плитки) открываем, не разрывая связь. */
+    private var keepLink = false
+    private fun openOwn(cls: Class<*>) {
+        keepLink = true
+        startActivity(Intent(this, cls))
+    }
+
+    override fun onPause() {
+        super.onPause()
+        Pad.unlisten(padListener)
+        stopScan()
+        voice?.close()
+        if (previewOn) setPreview(false)
+        engine.onCancel()
+    }
+
+    override fun onStop() {
+        super.onStop()
+        // экран телефона погас или ушли в другое приложение — связь отпускаем, при возврате она вернётся сама
+        if (!isChangingConfigurations && !keepLink) Pad.disconnect()
+    }
+
+    // ------------------------------------------------------------------ тачпад
+
+    private fun buildPad(): LinearLayout {
+        val box = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; visibility = View.GONE }
+        // строка состояния
+        val bar = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            setPadding(dpi(14f), dpi(6f), dpi(6f), dpi(2f))
+        }
+        statusDot = View(this).apply { background = Ui.rounded(C.OK, 5f, this@PadActivity) }
+        bar.addView(statusDot, LinearLayout.LayoutParams(dpi(9f), dpi(9f)).apply { rightMargin = dpi(8f) })
+        val texts = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+        statusName = Ui.text(this, "", 14f, C.TEXT, Ui.bold).apply { maxLines = 1 }
+        statusInfo = Ui.text(this, "", 11.5f, C.DIM).apply { maxLines = 1 }
+        texts.addView(statusName); texts.addView(statusInfo)
+        texts.setOnClickListener { chooseDevice() }
+        bar.addView(texts, Ui.lp(0, -2, 1f))
+        fun barIcon(name: String, onClick: () -> Unit) = Ui.icon(this, name, 22f, C.DIM).apply {
+            layoutParams = LinearLayout.LayoutParams(dpi(44f), dpi(40f))
+            scaleType = android.widget.ImageView.ScaleType.CENTER_INSIDE
+            setPadding(dpi(10f), dpi(8f), dpi(10f), dpi(8f))
+            background = Ui.pressable(Ui.rounded(0, 12f, this@PadActivity))
+            setOnClickListener { onClick() }
+        }
+        bar.addView(barIcon("help") { info(tr("Жесты", "Жести", "Gestures"), Help.gestures) })
+        bar.addView(barIcon("settings") { openOwn(SettingsActivity::class.java) })
+        bar.addView(barIcon("exit") { Pad.disconnect(); showSearch() })
+        box.addView(bar)
+
+        tiles = TileBarView(this)
+        tiles.onTap = { a -> controller.run(a) }
+        tiles.onLong = { openOwn(TileEditorActivity::class.java) }
+        tiles.isActive = { a ->
+            when (a) {
+                Act.MUTE -> Pad.status?.muted == true
+                Act.SCREEN -> Pad.status?.screenOn == false
+                Act.MODE -> prefs.padMode == "touch"
+                Act.PREVIEW -> previewOn
+                Act.NIGHT -> prefs.night
+                else -> false
+            }
+        }
+        tiles.isEnabled = { a -> a.where != ua.touchbridge.core.Where.SCREEN || a.minSdk <= (Pad.welcome?.sdk ?: 99) }
+        tiles.iconFor = { a ->
+            when (a) {
+                Act.MUTE -> if (Pad.status?.muted == true) "mute" else "sound"
+                Act.MODE -> if (prefs.padMode == "touch") "touch" else "mouse"
+                else -> a.icon
+            }
+        }
+        box.addView(tiles, LinearLayout.LayoutParams(-1, -2))
+
+        touchpad = TouchpadView(this)
+        box.addView(touchpad, LinearLayout.LayoutParams(-1, 0, 1f))
+
+        val sched = object : Sched {
+            override fun post(delayMs: Long, r: () -> Unit): Any { val run = Runnable { r() }; main.postDelayed(run, delayMs); return run }
+            override fun cancel(token: Any?) { (token as? Runnable)?.let { main.removeCallbacks(it) } }
+        }
+        controller = PadController(this, prefs, TbSink()) { a -> padAction(a) }
+        controller.mapDirect = { x, y -> touchpad.mapDirect(x, y) }
+        engine = GestureEngine(sched, controller)
+        touchpad.engine = engine
+        return box
+    }
+
+    private fun applyPrefs() {
+        tiles.tiles = prefs.tiles
+        tiles.rows = prefs.tileRows
+        tiles.labels = prefs.tileLabels
+        engine.tapToClick = prefs.tapToClick
+        engine.directMode = prefs.padMode == "touch"
+        touchpad.showHints = prefs.hints
+        touchpad.hint = if (engine.directMode) Help.touchGestures else Help.gestures
+        touchpad.modeLabel = if (engine.directMode) tr("КАСАНИЕ", "ДОТИК", "TOUCH") else tr("МЫШЬ", "МИША", "MOUSE")
+        applyNight()
+        if (prefs.keepPadAwake) window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+        else window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+    }
+
+    private fun applyNight() {
+        val n = prefs.night
+        tiles.night = n
+        touchpad.night = n
+        val lp = window.attributes
+        lp.screenBrightness = if (n) 0.01f else WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_NONE
+        window.attributes = lp
+        statusName.alpha = if (n) 0.35f else 1f
+        statusInfo.alpha = if (n) 0.35f else 1f
+    }
+
+    @Suppress("DEPRECATION")
+    private fun immersive(on: Boolean) {
+        window.decorView.systemUiVisibility = if (on) (View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY or View.SYSTEM_UI_FLAG_HIDE_NAVIGATION or
+            View.SYSTEM_UI_FLAG_FULLSCREEN or View.SYSTEM_UI_FLAG_LAYOUT_STABLE or View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION or
+            View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN) else 0
+    }
+
+    /** Действия самой панели (плитки и жесты). */
+    private fun padAction(a: Act) {
+        when (a) {
+            Act.VOICE -> openVoice(prefs.voiceMode)
+            Act.KEYBOARD -> openKeyboard()
+            Act.APPS -> openApps()
+            Act.MODE -> {
+                prefs.padMode = if (prefs.padMode == "touch") "mouse" else "touch"
+                applyPrefs()
+                tiles.invalidate()
+                Ui.toast(this, if (engine.directMode) tr("Режим «Касание»: панель = экран", "Режим «Дотик»: панель = екран", "Touch mode: pad = screen")
+                else tr("Режим «Мышь»: курсор", "Режим «Миша»: курсор", "Mouse mode: cursor"))
+            }
+            Act.PREVIEW -> setPreview(!previewOn)
+            Act.NIGHT -> { prefs.night = !prefs.night; applyNight(); tiles.invalidate() }
+            else -> {}
+        }
+    }
+
+    private fun setPreview(on: Boolean) {
+        val sdk = Pad.welcome?.sdk ?: 0
+        if (on && sdk in 1..29) {
+            Ui.toast(this, tr("Мини-экран: на экране нужен Android 11+", "Міні-екран: на екрані потрібен Android 11+", "Mini screen needs Android 11+ on the screen"))
+            return
+        }
+        previewOn = on
+        Pad.send(P.PREVIEW_CTL, Out().bool(on).f32(prefs.previewFps).done())
+        if (!on) { Pad.clearPreview(); touchpad.preview = null; touchpad.cursorNx = -1f }
+        tiles.invalidate()
+    }
+
+    private fun onPadEvent(e: Pad.Ev) {
+        when (e) {
+            Pad.Ev.STATE -> renderState()
+            Pad.Ev.STATUS -> { renderStatus(); tiles.invalidate() }
+            Pad.Ev.RTT -> renderStatus()
+            Pad.Ev.FIELD -> keyboard?.onField(Pad.field)
+            Pad.Ev.APPS, Pad.Ev.ICON -> appsPanel?.refresh()
+            Pad.Ev.PREVIEW -> if (previewOn) touchpad.preview = Pad.preview
+            Pad.Ev.CURSOR -> { touchpad.cursorNx = Pad.cursorNx; touchpad.cursorNy = Pad.cursorNy; touchpad.invalidate() }
+            Pad.Ev.TOAST -> Pad.lastToast?.let { Ui.toast(this, it) }
+        }
+    }
+
+    private fun renderStatus() {
+        val via = if (Pad.kind == "lan") "Wi‑Fi" else "Bluetooth"
+        val s = Pad.status
+        val parts = ArrayList<String>()
+        parts.add(via)
+        if (Pad.rtt >= 0) parts.add("${Pad.rtt} " + tr("мс", "мс", "ms"))
+        if (s != null) parts.add("🔋" + s.battery + "%" + (if (s.charging) "⚡" else ""))
+        statusName.text = Pad.screenName
+        statusInfo.text = parts.joinToString(" · ")
+    }
+
+    private fun renderState() {
+        when (Pad.state) {
+            Pad.St.CONNECTED -> {
+                wasConnected = true
+                stopScan()
+                connectBox.visibility = View.GONE
+                connectBox.removeAllViews()
+                screenMode = ""
+                padBox.visibility = View.VISIBLE
+                touchpad.message = null
+                statusDot.background = Ui.rounded(C.OK, 5f, this)
+                immersive(true)
+                renderStatus()
+                tiles.invalidate()
+                if (previewOn) Pad.send(P.PREVIEW_CTL, Out().bool(true).f32(prefs.previewFps).done())
+            }
+            Pad.St.CONNECTING -> {
+                if (wasConnected && padBox.visibility == View.VISIBLE) {
+                    statusDot.background = Ui.rounded(C.WARN, 5f, this)
+                    touchpad.message = Pad.message ?: tr("Подключаюсь…", "Підключаюся…", "Connecting…")
+                } else showConnecting()
+            }
+            Pad.St.NEED_CODE, Pad.St.CHECKING_CODE -> showCode()
+            Pad.St.FAILED -> showSearch(Pad.message)
+            Pad.St.IDLE -> if (screenMode != "search") showSearch()
+        }
+    }
+
+    // ------------------------------------------------------------------ экраны подключения
+
+    private fun setConnectView(mode: String, v: View) {
+        screenMode = mode
+        immersive(false)
+        padBox.visibility = View.GONE
+        connectBox.visibility = View.VISIBLE
+        connectBox.removeAllViews()
+        connectBox.addView(v, FrameLayout.LayoutParams(-1, -1))
+    }
+
+    private var connectingMsg: TextView? = null
+
+    private fun showConnecting() {
+        val msg = Pad.message ?: tr("Откройте TouchBridge на экране", "Відкрийте TouchBridge на екрані", "Open TouchBridge on the screen device")
+        if (screenMode == "connecting") { connectingMsg?.text = msg; return }
+        val col = Ui.column(this, 24f).apply { gravity = Gravity.CENTER_HORIZONTAL }
+        col.add(LogoView(this).apply { mode = LogoView.Mode.SEARCH }).layoutParams = LinearLayout.LayoutParams(dpi(140f), dpi(140f)).apply { topMargin = dpi(60f); gravity = Gravity.CENTER_HORIZONTAL }
+        col.add(Ui.title(this, tr("Подключаюсь", "Підключаюся", "Connecting")).apply { gravity = Gravity.CENTER }, 12f)
+        col.add(Ui.caption(this, Pad.screenName).apply { gravity = Gravity.CENTER; textSize = 16f })
+        connectingMsg = Ui.caption(this, msg).apply { gravity = Gravity.CENTER }
+        col.add(connectingMsg!!, 8f)
+        col.add(Ui.button(this, tr("Другие устройства", "Інші пристрої", "Other devices"), "search") { Pad.disconnect(); showSearch() }, 28f)
+        setConnectView("connecting", Ui.scroll(this, col))
+    }
+
+    private fun showCode() {
+        if (screenMode != "code") {
+            codeDigits = ""
+            val col = Ui.column(this, 24f).apply { gravity = Gravity.CENTER_HORIZONTAL }
+            col.add(Ui.title(this, tr("Код с экрана", "Код з екрана", "Code from the screen")).apply { gravity = Gravity.CENTER }, 24f)
+            col.add(Ui.caption(this, tr("На экране «${Pad.screenName}» показаны 3 цифры. Введите их здесь.",
+                "На екрані «${Pad.screenName}» показано 3 цифри. Введіть їх тут.",
+                "The screen “${Pad.screenName}” shows 3 digits. Enter them here.")).apply { gravity = Gravity.CENTER; textSize = 15f }, 8f)
+            val cells = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER }
+            codeCells = (0 until 3).map {
+                Ui.text(this, "", 40f, C.TEXT, Ui.bold).apply {
+                    gravity = Gravity.CENTER
+                    background = Ui.rounded(C.CARD, 16f, this@PadActivity, C.LINE, 1.5f)
+                    cells.addView(this, LinearLayout.LayoutParams(dpi(64f), dpi(76f)).apply { leftMargin = dpi(6f); rightMargin = dpi(6f) })
+                }
+            }
+            col.add(cells, 24f)
+            codeMsg = Ui.text(this, "", 14f, C.WARN).apply { gravity = Gravity.CENTER }
+            col.add(codeMsg!!, 12f)
+            col.add(keypad(), 16f)
+            col.add(Ui.button(this, tr("Отмена", "Скасувати", "Cancel")) { Pad.disconnect(); showSearch() }, 20f)
+            setConnectView("code", Ui.scroll(this, col))
+        }
+        val checking = Pad.state == Pad.St.CHECKING_CODE
+        codeMsg?.text = if (checking) tr("Проверяю…", "Перевіряю…", "Checking…") else (Pad.message ?: "")
+        codeMsg?.setTextColor(if (checking) C.DIM else C.WARN)
+        if (!checking && Pad.message != null) codeDigits = ""
+        renderCode()
+    }
+
+    private fun renderCode() {
+        codeCells.forEachIndexed { i, tv ->
+            tv.text = codeDigits.getOrNull(i)?.toString() ?: ""
+            tv.background = Ui.rounded(C.CARD, 16f, this, if (i == codeDigits.length) C.ACCENT else C.LINE, 1.5f)
+        }
+    }
+
+    private fun keypad(): View {
+        val grid = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; gravity = Gravity.CENTER_HORIZONTAL }
+        val keys = listOf("1", "2", "3", "4", "5", "6", "7", "8", "9", "", "0", "⌫")
+        for (r in 0 until 4) {
+            val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER }
+            for (c in 0 until 3) {
+                val k = keys[r * 3 + c]
+                val b = Ui.text(this, k, 26f, C.TEXT, Ui.light).apply {
+                    gravity = Gravity.CENTER
+                    if (k.isNotEmpty()) {
+                        background = Ui.pressable(Ui.rounded(C.CARD, 40f, this@PadActivity))
+                        isClickable = true
+                        setOnClickListener { key(k) }
+                    }
+                }
+                row.addView(b, LinearLayout.LayoutParams(dpi(76f), dpi(64f)).apply { setMargins(dpi(8f), dpi(5f), dpi(8f), dpi(5f)) })
+            }
+            grid.addView(row)
+        }
+        return grid
+    }
+
+    private fun key(k: String) {
+        if (Pad.state == Pad.St.CHECKING_CODE) return
+        if (k == "⌫") codeDigits = codeDigits.dropLast(1)
+        else if (codeDigits.length < 3) codeDigits += k
+        codeMsg?.text = ""
+        renderCode()
+        if (codeDigits.length == 3) {
+            controller.vibrate(15)
+            Pad.submitCode(codeDigits)
+        }
+    }
+
+    private fun showSearch(error: String? = null) {
+        val col = Ui.column(this, 20f)
+        val head = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
+        val logo = LogoView(this).apply { mode = LogoView.Mode.SEARCH }
+        searchLogo = logo
+        head.addView(logo, LinearLayout.LayoutParams(dpi(76f), dpi(76f)))
+        val ht = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(dpi(14f), 0, 0, 0) }
+        ht.addView(Ui.title(this, tr("Тач-панель", "Тач-панель", "Touchpad")))
+        ht.addView(Ui.caption(this, tr("Найдите экран для управления", "Знайдіть екран для керування", "Find a screen to control")))
+        head.addView(ht, Ui.lp(0, -2, 1f))
+        col.add(head)
+        col.add(updateBanner(), 12f)
+        if (error != null) col.add(Ui.text(this, error, 14f, C.WARN).apply {
+            background = Ui.rounded(C.CARD, 14f, this@PadActivity, C.WARN, 1f)
+            setPadding(dpi(14f), dpi(12f), dpi(14f), dpi(12f))
+        }, 12f)
+
+        val saved = prefs.screens.sortedByDescending { it.lastUsed }
+        if (saved.isNotEmpty()) {
+            col.add(sectionTitle(tr("Мои экраны", "Мої екрани", "My screens")), 6f)
+            val card = Ui.card(this)
+            for (sc in saved) {
+                val via = listOfNotNull(if (sc.bt.isNotEmpty()) "Bluetooth" else null, if (sc.host.isNotEmpty()) "Wi‑Fi" else null).joinToString(" · ")
+                val row = Ui.row(this, "screen_role", sc.name, via, Ui.icon(this, "chevron", 20f, C.DIM)) {
+                    stopScan(); Pad.connectSaved(sc)
+                }
+                row.setOnLongClickListener { forgetScreen(sc.id, sc.name); true }
+                card.addView(row)
+            }
+            col.add(card)
+            col.add(Ui.caption(this, tr("Долгое нажатие — забыть экран", "Довге натискання — забути екран", "Long press to forget")).apply { setPadding(dpi(4f), dpi(6f), 0, 0) })
+        }
+
+        col.add(sectionTitle(tr("Рядом", "Поруч", "Nearby")), 6f)
+        val warn = searchWarnings()
+        if (warn != null) col.add(warn)
+        val list = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+        foundList = list
+        val card = Ui.card(this)
+        card.addView(list)
+        col.add(card)
+        col.add(Ui.button(this, tr("Искать снова", "Шукати знову", "Search again"), "refresh") { startScan() }, 12f)
+        col.add(Ui.button(this, tr("Подключиться по IP", "Підключитися за IP", "Connect by IP"), "wifi") { askIp() }, 10f)
+        col.add(sectionTitle(tr("Подсказка", "Підказка", "Tip")), 6f)
+        col.add(Ui.text(this, tr(
+            "На втором устройстве откройте TouchBridge → «Экран». Он покажет своё имя для поиска и сделает себя видимым. Найденный экран попросит 3-значный код.",
+            "На другому пристрої відкрийте TouchBridge → «Екран». Він покаже своє ім'я для пошуку і зробить себе видимим. Знайдений екран попросить 3-значний код.",
+            "On the other device open TouchBridge → “Screen”. It shows its name and becomes visible. The screen will ask for a 3-digit code.",
+        ), 14f, C.DIM))
+        col.add(Ui.row(this, "screen_role", tr("Сменить роль", "Змінити роль", "Change role"),
+            tr("Сделать это устройство экраном", "Зробити цей пристрій екраном", "Make this device the screen")) {
+            startActivity(Intent(this, MainActivity::class.java).putExtra(MainActivity.EXTRA_CHOOSE, true))
+        }, 8f)
+        col.add(Ui.row(this, "settings", tr("Настройки", "Налаштування", "Settings")) { openOwn(SettingsActivity::class.java) })
+        col.add(footer())
+        setConnectView("search", Ui.scroll(this, col))
+        renderFound()
+        startScan()
+    }
+
+    private fun searchWarnings(): View? {
+        val box = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+        if (!Bt.hasPermissions(this, forScan = true, forAdvertise = false)) {
+            box.add(Ui.button(this, tr("Разрешить поиск устройств", "Дозволити пошук пристроїв", "Allow finding devices"), "bluetooth", primary = true) {
+                requestPermissions(Bt.permissions(forScan = true, forAdvertise = false), REQ_SCAN)
+            }, 0f)
+        } else if (!Bt.isOn(this)) {
+            box.add(Ui.button(this, tr("Включить Bluetooth", "Увімкнути Bluetooth", "Turn on Bluetooth"), "bluetooth", primary = true) { enableBt() })
+        } else if (Bt.needsLocationOn(this)) {
+            box.add(Ui.button(this, tr("Включите геолокацию для поиска (требование Android)", "Увімкніть геолокацію для пошуку (вимога Android)", "Turn on location for search (Android requirement)"), "search") {
+                try { startActivity(Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS)) } catch (_: Exception) {}
+            })
+        } else return null
+        box.setPadding(0, 0, 0, dpi(10f))
+        return box
+    }
+
+    @SuppressLint("MissingPermission")
+    private fun enableBt() {
+        try { startActivity(Intent(BluetoothAdapter.ACTION_REQUEST_ENABLE)) } catch (_: Exception) {
+            try { startActivity(Intent(Settings.ACTION_BLUETOOTH_SETTINGS)) } catch (_: Exception) {}
+        }
+    }
+
+    private fun forgetScreen(id: String, name: String) {
+        AlertDialog.Builder(this, android.R.style.Theme_Material_Dialog_Alert)
+            .setTitle(name)
+            .setMessage(tr("Забыть этот экран? Для нового подключения понадобится код.", "Забути цей екран? Для нового підключення знадобиться код.", "Forget this screen? A code will be needed to connect again."))
+            .setPositiveButton(tr("Забыть", "Забути", "Forget")) { _, _ -> prefs.forgetScreen(id); showSearch() }
+            .setNegativeButton(tr("Отмена", "Скасувати", "Cancel"), null).show()
+    }
+
+    private fun askIp() {
+        val input = EditText(this).apply {
+            hint = "192.168.0.15:40123"
+            inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_URI
+            setTextColor(C.TEXT)
+            setHintTextColor(C.FAINT)
+        }
+        val box = FrameLayout(this).apply { setPadding(dpi(20f), dpi(8f), dpi(20f), 0); addView(input) }
+        AlertDialog.Builder(this, android.R.style.Theme_Material_Dialog_Alert)
+            .setTitle(tr("Адрес экрана", "Адреса екрана", "Screen address"))
+            .setMessage(tr("Адрес и порт видны на экране в разделе «Экран» (строка Wi‑Fi).", "Адреса й порт видно на екрані в розділі «Екран» (рядок Wi‑Fi).", "The address and port are shown on the Screen page (Wi‑Fi line)."))
+            .setView(box)
+            .setPositiveButton(tr("Подключить", "Підключити", "Connect")) { _, _ ->
+                val parts = input.text.toString().trim().split(':')
+                val port = parts.getOrNull(1)?.toIntOrNull()
+                if (parts[0].isNotEmpty() && port != null) { stopScan(); Pad.connect(Target("lan", host = parts[0], port = port, name = parts[0])) }
+            }
+            .setNegativeButton(tr("Отмена", "Скасувати", "Cancel"), null).show()
+    }
+
+    // ------------------------------------------------------------------ поиск
+
+    @SuppressLint("MissingPermission")
+    private fun startScan() {
+        stopScan()
+        scanning = true
+        searchLogo?.mode = LogoView.Mode.SEARCH
+        // сопряжённые раньше телефоны — сразу в список
+        if (Bt.hasPermissions(this, forScan = false, forAdvertise = false)) {
+            for (d in Bt.bonded(this)) addBt(d)
+        }
+        if (Bt.isOn(this) && Bt.hasPermissions(this, forScan = true, forAdvertise = false)) {
+            btScanner = ua.touchbridge.core.BtScanner(this, { d -> addBt(d) }) { onScanDone() }.also {
+                if (!it.start()) onScanDone()
+            }
+        }
+        lanScanner = LanScanner(this) { f ->
+            val k = "lan:" + f.id
+            found[k] = Found(k, "lan", f.name, host = f.host, port = f.port, id = f.id, probe = 2)
+            renderFound()
+        }.also { it.start() }
+        renderFound()
+    }
+
+    private fun addBt(d: BluetoothDevice) {
+        val k = "bt:" + d.address
+        if (found.containsKey(k)) return
+        found[k] = Found(k, "bt", Bt.deviceName(d), mac = d.address)
+        renderFound()
+    }
+
+    private fun onScanDone() {
+        scanning = false
+        searchLogo?.mode = LogoView.Mode.IDLE
+        renderFound()
+        probeNext()
+    }
+
+    /** Проверить найденные по Bluetooth устройства: на каком из них TouchBridge ждёт как «Экран». */
+    private fun probeNext() {
+        if (screenMode != "search" || scanning) return
+        val f = found.values.firstOrNull { it.kind == "bt" && it.probe == 0 } ?: return
+        f.probe = 1
+        renderFound()
+        val ctx = applicationContext
+        val myId = prefs.installId
+        Thread {
+            var ok = false
+            var name: String? = null
+            var id: String? = null
+            val timer = java.util.Timer(true)
+            try {
+                var sock: android.bluetooth.BluetoothSocket? = null
+                timer.schedule(object : java.util.TimerTask() { override fun run() { try { sock?.close() } catch (_: Exception) {} } }, 7000)
+                val conn = Bt.connect(ctx, f.mac) { sock = it }
+                val ecdh = ua.touchbridge.core.Ecdh()
+                val hello = ua.touchbridge.core.Hello(P.ROLE_PAD, myId, Bt.myName(ctx), ua.touchbridge.BuildConfig.VERSION_CODE, Build.VERSION.SDK_INT, ecdh.publicKey)
+                val g = ua.touchbridge.core.Handshake.run(conn, hello, ecdh)
+                name = g.peer.name
+                id = g.peer.id.hex()
+                ok = true
+                conn.close()
+            } catch (_: Exception) {
+            } finally { timer.cancel() }
+            main.post {
+                f.probe = if (ok) 2 else 3
+                if (id != null) f.id = id
+                if (name != null) f.name = name!!
+                renderFound()
+                probeNext()
+            }
+        }.start()
+    }
+
+    private fun stopScan() {
+        btScanner?.stop(); btScanner = null
+        lanScanner?.stop(); lanScanner = null
+        scanning = false
+    }
+
+    private fun renderFound() {
+        val list = foundList ?: return
+        list.removeAllViews()
+        val items = found.values.sortedWith(compareByDescending<Found> { it.probe == 2 }.thenBy { it.probe == 3 }.thenBy { it.name.lowercase() })
+        if (items.isEmpty()) {
+            list.addView(Ui.caption(this, if (scanning) tr("Ищу экраны поблизости…", "Шукаю екрани поблизу…", "Looking for screens nearby…")
+            else tr("Ничего не найдено. Откройте «Экран» на втором устройстве и нажмите «Искать снова».",
+                "Нічого не знайдено. Відкрийте «Екран» на другому пристрої та натисніть «Шукати знову».",
+                "Nothing found. Open “Screen” on the other device and tap “Search again”.")).apply { setPadding(dpi(4f), dpi(10f), dpi(4f), dpi(10f)) })
+            return
+        }
+        for (f in items) {
+            val sub = when {
+                f.kind == "lan" -> "Wi‑Fi · TouchBridge ✓"
+                f.probe == 2 -> "Bluetooth · TouchBridge ✓"
+                f.probe == 1 -> "Bluetooth · " + tr("проверяю…", "перевіряю…", "checking…")
+                f.probe == 3 -> "Bluetooth · " + tr("экран TouchBridge не найден", "екран TouchBridge не знайдено", "no TouchBridge screen")
+                else -> "Bluetooth"
+            }
+            val row = Ui.row(this, if (f.kind == "lan") "wifi" else "bluetooth", f.name, sub, Ui.icon(this, "chevron", 20f, C.DIM)) {
+                stopScan()
+                val t = if (f.kind == "lan") Target("lan", host = f.host, port = f.port, name = f.name, expectId = f.id)
+                else Target("bt", mac = f.mac, name = f.name)
+                Pad.connect(t)
+            }
+            if (f.probe == 3) row.alpha = 0.5f
+            list.addView(row)
+        }
+    }
+
+    private fun chooseDevice() {
+        val screens = prefs.screens.sortedByDescending { it.lastUsed }
+        val names = screens.map { it.name }.toMutableList()
+        names.add(tr("Найти другой…", "Знайти інший…", "Find another…"))
+        AlertDialog.Builder(this, android.R.style.Theme_Material_Dialog_Alert)
+            .setTitle(tr("Управлять экраном", "Керувати екраном", "Control screen"))
+            .setItems(names.toTypedArray()) { _, i ->
+                if (i < screens.size) Pad.connectSaved(screens[i]) else { Pad.disconnect(); showSearch() }
+            }.show()
+    }
+
+    // ------------------------------------------------------------------ панели
+
+    private fun openVoice(mode: String) {
+        if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
+            pendingVoiceMode = mode
+            requestPermissions(arrayOf(Manifest.permission.RECORD_AUDIO), REQ_MIC)
+            return
+        }
+        val v = voice ?: VoicePanel(this, prefs, controller) { closePanel(it) }.also { voice = it }
+        showPanel(v.view, Gravity.BOTTOM)
+        v.open(mode)
+    }
+
+    private var pendingVoiceMode = "text"
+
+    private fun openKeyboard() {
+        val k = keyboard ?: KeyboardPanel(this) { closePanel(it) }.also { keyboard = it }
+        immersive(false) // в полноэкранном режиме Android не сжимает окно под клавиатуру
+        showPanel(k.view, Gravity.TOP)
+        k.open()
+    }
+
+    private fun openApps() {
+        val a = appsPanel ?: AppsPanel(this) { closePanel(it) }.also { appsPanel = it }
+        showPanel(a.view, Gravity.FILL)
+        a.open()
+    }
+
+    private fun showPanel(v: View, gravity: Int) {
+        (v.parent as? ViewGroup)?.removeView(v)
+        val lp = if (gravity == Gravity.FILL) FrameLayout.LayoutParams(-1, -1)
+        else FrameLayout.LayoutParams(-1, -2, gravity)
+        root.addView(v, lp)
+    }
+
+    private fun closePanel(v: View) {
+        root.removeView(v)
+        if (Pad.isConnected && padBox.visibility == View.VISIBLE) immersive(true)
+    }
+
+    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        when (requestCode) {
+            REQ_MIC -> if (grantResults.firstOrNull() == PackageManager.PERMISSION_GRANTED) openVoice(pendingVoiceMode)
+            else Ui.toast(this, tr("Без микрофона голосовой ввод не работает", "Без мікрофона голосове введення не працює", "Voice input needs the microphone"))
+            REQ_SCAN -> if (screenMode == "search") showSearch()
+        }
+    }
+
+    // ------------------------------------------------------------------ кнопки телефона-пульта
+
+    override fun onKeyDown(keyCode: Int, event: KeyEvent): Boolean {
+        if (Pad.isConnected && prefs.volumeKeys && voice?.isOpen != true) {
+            when (keyCode) {
+                KeyEvent.KEYCODE_VOLUME_UP -> { controller.run(Act.VOL_UP); return true }
+                KeyEvent.KEYCODE_VOLUME_DOWN -> { controller.run(Act.VOL_DOWN); return true }
+            }
+        }
+        return super.onKeyDown(keyCode, event)
+    }
+
+    override fun onKeyUp(keyCode: Int, event: KeyEvent): Boolean {
+        if (Pad.isConnected && prefs.volumeKeys && (keyCode == KeyEvent.KEYCODE_VOLUME_UP || keyCode == KeyEvent.KEYCODE_VOLUME_DOWN)) return true
+        return super.onKeyUp(keyCode, event)
+    }
+
+    @Deprecated("Deprecated in Java")
+    override fun onBackPressed() {
+        val top = root.getChildAt(root.childCount - 1)
+        if (top !== connectBox && top !== padBox) {
+            voice?.let { if (it.view === top) { it.close(); return } }
+            keyboard?.let { if (it.view === top) { it.close(); return } }
+            appsPanel?.let { if (it.view === top) { it.close(); return } }
+        }
+        if (Pad.isConnected && prefs.backKey && padBox.visibility == View.VISIBLE) {
+            controller.run(Act.BACK)
+            return
+        }
+        @Suppress("DEPRECATION")
+        super.onBackPressed()
+    }
+
+    companion object {
+        private const val REQ_SCAN = 11
+        private const val REQ_MIC = 12
+    }
+}

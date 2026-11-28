@@ -1,0 +1,144 @@
+package ua.touchbridge.core
+
+import android.content.Context
+import android.content.SharedPreferences
+import org.json.JSONArray
+import org.json.JSONObject
+
+/** Экран, с которым сопряжена эта тач-панель. */
+data class SavedScreen(
+    val id: String,
+    var name: String,
+    val key: String,
+    var bt: String = "",
+    var host: String = "",
+    var port: Int = 0,
+    var lastKind: String = "",
+    var lastUsed: Long = 0,
+) {
+    fun json(): JSONObject = JSONObject().put("id", id).put("name", name).put("key", key).put("bt", bt)
+        .put("host", host).put("port", port).put("kind", lastKind).put("last", lastUsed)
+
+    companion object {
+        fun from(o: JSONObject) = SavedScreen(
+            o.optString("id"), o.optString("name"), o.optString("key"), o.optString("bt"),
+            o.optString("host"), o.optInt("port"), o.optString("kind"), o.optLong("last"),
+        )
+    }
+}
+
+/** Тач-панель, которой разрешено управлять этим экраном. */
+data class SavedPad(val id: String, var name: String, val key: String, var lastUsed: Long = 0) {
+    fun json(): JSONObject = JSONObject().put("id", id).put("name", name).put("key", key).put("last", lastUsed)
+
+    companion object {
+        fun from(o: JSONObject) = SavedPad(o.optString("id"), o.optString("name"), o.optString("key"), o.optLong("last"))
+    }
+}
+
+class Prefs(ctx: Context) {
+    val sp: SharedPreferences = ctx.applicationContext.getSharedPreferences("tb", Context.MODE_PRIVATE)
+
+    private fun s(k: String, d: String) = sp.getString(k, d) ?: d
+    private fun put(k: String, v: Any) {
+        val e = sp.edit()
+        when (v) {
+            is String -> e.putString(k, v)
+            is Boolean -> e.putBoolean(k, v)
+            is Int -> e.putInt(k, v)
+            is Long -> e.putLong(k, v)
+            is Float -> e.putFloat(k, v)
+        }
+        e.apply()
+    }
+
+    // ---- общее
+    /** "", "screen" или "pad". */
+    var role: String get() = s("role", ""); set(v) = put("role", v)
+    var openRoleOnStart: Boolean get() = sp.getBoolean("open_role", true); set(v) = put("open_role", v)
+    var uiLang: String get() = s("ui_lang", "auto"); set(v) = put("ui_lang", v)
+    var onboarded: Boolean get() = sp.getBoolean("onboarded", false); set(v) = put("onboarded", v)
+
+    /** Постоянный номер установки (16 байт). */
+    val installId: ByteArray
+        get() {
+            val cur = s("install_id", "")
+            if (cur.length == 32) return cur.unhex()
+            val id = Crypto.random(16)
+            put("install_id", id.hex())
+            return id
+        }
+
+    // ---- тач-панель
+    var speed: Float get() = sp.getFloat("speed", 1.8f); set(v) = put("speed", v)
+    var accel: Float get() = sp.getFloat("accel", 1.0f); set(v) = put("accel", v)
+    var scrollSpeed: Float get() = sp.getFloat("scroll_speed", 1.2f); set(v) = put("scroll_speed", v)
+    var invertScroll: Boolean get() = sp.getBoolean("invert_scroll", false); set(v) = put("invert_scroll", v)
+    var tapToClick: Boolean get() = sp.getBoolean("tap_click", false); set(v) = put("tap_click", v)
+    var haptics: Boolean get() = sp.getBoolean("haptics", true); set(v) = put("haptics", v)
+    var hints: Boolean get() = sp.getBoolean("hints", true); set(v) = put("hints", v)
+    var volumeKeys: Boolean get() = sp.getBoolean("volume_keys", true); set(v) = put("volume_keys", v)
+    var backKey: Boolean get() = sp.getBoolean("back_key", true); set(v) = put("back_key", v)
+    var tileRows: Int get() = sp.getInt("tile_rows", 2); set(v) = put("tile_rows", v)
+    var tileLabels: Boolean get() = sp.getBoolean("tile_labels", true); set(v) = put("tile_labels", v)
+    /** "mouse" или "touch". */
+    var padMode: String get() = s("pad_mode", "mouse"); set(v) = put("pad_mode", v)
+    /** "auto", "portrait", "landscape". */
+    var orientation: String get() = s("orientation", "auto"); set(v) = put("orientation", v)
+    var keepPadAwake: Boolean get() = sp.getBoolean("pad_awake", true); set(v) = put("pad_awake", v)
+    var night: Boolean get() = sp.getBoolean("night", false); set(v) = put("night", v)
+    var voiceLang: String get() = s("voice_lang", "auto"); set(v) = put("voice_lang", v)
+    var voiceAutoInsert: Boolean get() = sp.getBoolean("voice_auto", true); set(v) = put("voice_auto", v)
+    var voiceCommands: Boolean get() = sp.getBoolean("voice_cmd", true); set(v) = put("voice_cmd", v)
+    var voiceMode: String get() = s("voice_mode", "text"); set(v) = put("voice_mode", v)
+    var hidLayout: String get() = s("hid_layout", "en"); set(v) = put("hid_layout", v)
+    var lastScreenId: String get() = s("last_screen", ""); set(v) = put("last_screen", v)
+
+    var tiles: List<Act>
+        get() {
+            val raw = sp.getString("tiles", null) ?: return Act.defaultTiles
+            return raw.split(',').mapNotNull { Act.of(it) }.filter { it in Act.tileChoices }.distinct()
+        }
+        set(v) = put("tiles", v.joinToString(",") { it.id })
+
+    fun gesture(g: Gest): Act = Act.of(sp.getString("g_" + g.id, null)) ?: g.default
+    fun setGesture(g: Gest, a: Act) = put("g_" + g.id, a.id)
+
+    var screens: List<SavedScreen>
+        get() = try {
+            val a = JSONArray(s("screens", "[]"))
+            (0 until a.length()).map { SavedScreen.from(a.getJSONObject(it)) }
+        } catch (_: Exception) { emptyList() }
+        set(v) = put("screens", JSONArray().apply { v.forEach { put(it.json()) } }.toString())
+
+    fun saveScreen(sc: SavedScreen) { screens = screens.filter { it.id != sc.id } + sc }
+    fun forgetScreen(id: String) { screens = screens.filter { it.id != id } }
+
+    // ---- экран
+    var pads: List<SavedPad>
+        get() = try {
+            val a = JSONArray(s("pads", "[]"))
+            (0 until a.length()).map { SavedPad.from(a.getJSONObject(it)) }
+        } catch (_: Exception) { emptyList() }
+        set(v) = put("pads", JSONArray().apply { v.forEach { put(it.json()) } }.toString())
+
+    fun savePad(p: SavedPad) { pads = pads.filter { it.id != p.id } + p }
+    fun forgetPad(id: String) { pads = pads.filter { it.id != id } }
+
+    /** 0 — маленький, 1 — средний, 2 — большой. */
+    var cursorSize: Int get() = sp.getInt("cursor_size", 1); set(v) = put("cursor_size", v)
+    var cursorHideSec: Int get() = sp.getInt("cursor_hide", 5); set(v) = put("cursor_hide", v)
+    var keepScreenOn: Boolean get() = sp.getBoolean("screen_awake", true); set(v) = put("screen_awake", v)
+    /** "cursor" — прокрутка там, где курсор; "center" — всегда в центре экрана. */
+    var scrollAnchor: String get() = s("scroll_anchor", "cursor"); set(v) = put("scroll_anchor", v)
+    var lanEnabled: Boolean get() = sp.getBoolean("lan", true); set(v) = put("lan", v)
+    var swipeUnlock: Boolean get() = sp.getBoolean("swipe_unlock", false); set(v) = put("swipe_unlock", v)
+    var showTouches: Boolean get() = sp.getBoolean("show_touches", true); set(v) = put("show_touches", v)
+    var previewFps: Float get() = sp.getFloat("preview_fps", 1f); set(v) = put("preview_fps", v)
+    var startOnBoot: Boolean get() = sp.getBoolean("boot", true); set(v) = put("boot", v)
+
+    // ---- обновления
+    var autoUpdate: Boolean get() = sp.getBoolean("auto_update", true); set(v) = put("auto_update", v)
+    var lastUpdateCheck: Long get() = sp.getLong("upd_check", 0); set(v) = put("upd_check", v)
+    var lastUpdateJson: String get() = s("upd_json", ""); set(v) = put("upd_json", v)
+}

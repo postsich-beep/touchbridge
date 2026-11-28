@@ -1,0 +1,534 @@
+package ua.touchbridge.screen
+
+import android.accessibilityservice.AccessibilityService
+import android.annotation.SuppressLint
+import android.app.Notification
+import android.app.NotificationChannel
+import android.app.NotificationManager
+import android.app.PendingIntent
+import android.content.BroadcastReceiver
+import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
+import android.content.SharedPreferences
+import android.content.res.Configuration
+import android.graphics.Point
+import android.hardware.display.DisplayManager
+import android.media.AudioManager
+import android.os.BatteryManager
+import android.os.Build
+import android.os.Handler
+import android.os.Looper
+import android.os.PowerManager
+import android.os.SystemClock
+import android.view.Display
+import android.view.KeyEvent
+import android.view.accessibility.AccessibilityEvent
+import ua.touchbridge.R
+import ua.touchbridge.core.Act
+import ua.touchbridge.core.Field
+import ua.touchbridge.core.In
+import ua.touchbridge.core.L
+import ua.touchbridge.core.Out
+import ua.touchbridge.core.P
+import ua.touchbridge.core.Prefs
+import ua.touchbridge.core.Status
+import ua.touchbridge.core.Welcome
+import ua.touchbridge.core.tr
+import ua.touchbridge.ui.ScreenActivity
+import ua.touchbridge.ui.WakeActivity
+import ua.touchbridge.update.Updater
+
+/**
+ * Служба спецвозможностей — «руки» TouchBridge на управляемом экране.
+ * Пока роль устройства — «Экран», служба ждёт тач-панель по Bluetooth и Wi‑Fi и выполняет её команды:
+ * курсор, нажатия, прокрутка, системные кнопки, громкость, текст, запуск приложений, мини-экран.
+ */
+class ControlService : AccessibilityService(), SharedPreferences.OnSharedPreferenceChangeListener {
+    private val main = Handler(Looper.getMainLooper())
+    private lateinit var prefs: Prefs
+    lateinit var overlay: Overlay
+        private set
+    private lateinit var injector: Injector
+    private lateinit var text: TextOps
+    private lateinit var apps: AppCatalog
+    private lateinit var preview: Preview
+    private var server: ScreenServer? = null
+    private var cx = 0f
+    private var cy = 0f
+    private var scrollX = 0f
+    private var scrollY = 0f
+    private var fieldWatch = false
+    private var lastCursorSent = 0L
+    private var previewOn = false
+    private val size = IntArray(2)
+
+    override fun onServiceConnected() {
+        super.onServiceConnected()
+        prefs = Prefs(this)
+        L.apply(prefs.uiLang)
+        overlay = Overlay(this)
+        injector = Injector(this, main) { size }
+        text = TextOps(this)
+        apps = AppCatalog(this)
+        preview = Preview(this, main) { jpeg, w, h ->
+            server?.active?.link?.sendBulk(P.PREVIEW_FRAME, Out().u16(w).u16(h).bytes(jpeg).done())
+        }
+        preview.isScreenOn = { isScreenOn() }
+        preview.canSend = { (server?.active?.link?.bulkBacklog() ?: 99) < 30 }
+        updateSize()
+        cx = size[0] / 2f
+        cy = size[1] / 2f
+        applyOverlayPrefs()
+        ScreenHub.service = this
+        prefs.sp.registerOnSharedPreferenceChangeListener(this)
+        val f = IntentFilter().apply {
+            addAction(Intent.ACTION_SCREEN_ON)
+            addAction(Intent.ACTION_SCREEN_OFF)
+            addAction("android.bluetooth.adapter.action.STATE_CHANGED")
+            addAction(ACTION_DISCONNECT)
+        }
+        if (Build.VERSION.SDK_INT >= 33) registerReceiver(receiver, f, Context.RECEIVER_EXPORTED) else registerReceiver(receiver, f)
+        applyRole()
+        main.postDelayed(updateTick, 60_000)
+    }
+
+    private val updateTick = object : Runnable {
+        override fun run() {
+            if (server?.active == null) Updater.backgroundCheck(this@ControlService)
+            main.postDelayed(this, 6 * 3600_000L)
+        }
+    }
+
+    private val statusTick = object : Runnable {
+        override fun run() {
+            sendStatus()
+            main.postDelayed(this, 30_000)
+        }
+    }
+
+    private val receiver = object : BroadcastReceiver() {
+        override fun onReceive(c: Context, i: Intent) {
+            when (i.action) {
+                Intent.ACTION_SCREEN_ON, Intent.ACTION_SCREEN_OFF -> sendStatus()
+                ACTION_DISCONNECT -> server?.disconnect()
+                else -> server?.kickBluetooth()
+            }
+        }
+    }
+
+    /** Сервер работает только пока роль устройства — «Экран». */
+    fun applyRole() {
+        if (prefs.role == "screen") {
+            if (server == null) server = ScreenServer(this).also { it.start() }
+        } else {
+            server?.stop()
+            server = null
+            ScreenHub.set(ScreenHub.Snap(ScreenHub.St.WAITING, note = tr("Роль устройства — не «Экран»", "Роль пристрою — не «Екран»", "This device is not in Screen role")))
+        }
+    }
+
+    fun restartServer() { server?.stop(); server = null; applyRole() }
+    fun disconnect() = server?.disconnect()
+    fun kickBluetooth() = server?.kickBluetooth()
+
+    override fun onSharedPreferenceChanged(sp: SharedPreferences?, key: String?) {
+        when (key) {
+            "role" -> applyRole()
+            "lan" -> restartServer()
+            "cursor_size", "cursor_hide", "show_touches" -> applyOverlayPrefs()
+            "screen_awake" -> overlay.keepAwake(server?.active != null && prefs.keepScreenOn)
+            "ui_lang" -> L.apply(prefs.uiLang)
+        }
+    }
+
+    private fun applyOverlayPrefs() {
+        overlay.sizeLevel = prefs.cursorSize
+        overlay.hideAfterMs = prefs.cursorHideSec * 1000L
+        overlay.showTouches = prefs.showTouches
+    }
+
+    override fun onAccessibilityEvent(e: AccessibilityEvent?) {
+        if (!fieldWatch || e == null) return
+        when (e.eventType) {
+            AccessibilityEvent.TYPE_VIEW_FOCUSED, AccessibilityEvent.TYPE_VIEW_TEXT_CHANGED,
+            AccessibilityEvent.TYPE_VIEW_TEXT_SELECTION_CHANGED, AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED -> {
+                main.removeCallbacks(fieldTick)
+                main.postDelayed(fieldTick, 150)
+            }
+        }
+    }
+
+    private val fieldTick = Runnable { sendField() }
+
+    override fun onInterrupt() {}
+
+    override fun onConfigurationChanged(newConfig: Configuration) {
+        super.onConfigurationChanged(newConfig)
+        val ow = size[0].toFloat().coerceAtLeast(1f)
+        val oh = size[1].toFloat().coerceAtLeast(1f)
+        updateSize()
+        cx = cx / ow * size[0]
+        cy = cy / oh * size[1]
+        clampCursor()
+        server?.active?.let { sendWelcome(it) }
+    }
+
+    override fun onDestroy() {
+        ScreenHub.service = null
+        try { unregisterReceiver(receiver) } catch (_: Exception) {}
+        try { prefs.sp.unregisterOnSharedPreferenceChangeListener(this) } catch (_: Exception) {}
+        main.removeCallbacksAndMessages(null)
+        server?.stop()
+        server = null
+        preview.stop()
+        overlay.release()
+        ScreenHub.set(ScreenHub.Snap(ScreenHub.St.NO_SERVICE))
+        super.onDestroy()
+    }
+
+    @Suppress("DEPRECATION")
+    private fun updateSize() {
+        val dm = getSystemService(Context.DISPLAY_SERVICE) as DisplayManager
+        val d = dm.getDisplay(Display.DEFAULT_DISPLAY)
+        val p = Point()
+        d.getRealSize(p)
+        size[0] = p.x
+        size[1] = p.y
+    }
+
+    private val density: Float get() = resources.displayMetrics.density
+
+    private fun clampCursor() {
+        cx = cx.coerceIn(0f, size[0] - 1f)
+        cy = cy.coerceIn(0f, size[1] - 1f)
+    }
+
+    // ---------------------------------------------------------------- подключение
+
+    fun onConnected(s: ScreenServer.Session) {
+        sendWelcome(s)
+        sendStatus()
+        overlay.keepAwake(prefs.keepScreenOn)
+        overlay.moveCursor(cx, cy)
+        main.removeCallbacks(statusTick)
+        main.postDelayed(statusTick, 30_000)
+        notifyConnected(s.padName, s.link.kind)
+    }
+
+    fun onDisconnected() {
+        fieldWatch = false
+        previewOn = false
+        preview.stop()
+        if (injector.streaming) injector.streamUp()
+        overlay.keepAwake(false)
+        overlay.hideCursor()
+        main.removeCallbacks(statusTick)
+        cancelNotification()
+    }
+
+    private fun caps(): Int {
+        var c = 0
+        if (Build.VERSION.SDK_INT >= 24) c = c or P.CAP_GESTURES
+        if (Build.VERSION.SDK_INT >= 26) c = c or P.CAP_STREAM
+        if (Build.VERSION.SDK_INT >= 28) c = c or P.CAP_LOCK
+        if (Build.VERSION.SDK_INT >= 30) c = c or P.CAP_SCREENSHOT or P.CAP_IME_ENTER
+        return c
+    }
+
+    private fun sendWelcome(s: ScreenServer.Session) {
+        s.link.send(P.WELCOME, Welcome(size[0], size[1], density, Build.VERSION.SDK_INT, caps(), ua.touchbridge.core.Bt.myName(this)).encode())
+    }
+
+    private fun isScreenOn(): Boolean = (getSystemService(Context.POWER_SERVICE) as PowerManager).isInteractive
+
+    fun sendStatus() {
+        val link = server?.active?.link ?: return
+        val bat = registerReceiver(null, IntentFilter(Intent.ACTION_BATTERY_CHANGED))
+        val level = bat?.getIntExtra(BatteryManager.EXTRA_LEVEL, -1) ?: -1
+        val scale = bat?.getIntExtra(BatteryManager.EXTRA_SCALE, 100) ?: 100
+        val plugged = (bat?.getIntExtra(BatteryManager.EXTRA_PLUGGED, 0) ?: 0) != 0
+        val pct = if (level >= 0 && scale > 0) level * 100 / scale else 0
+        val am = getSystemService(Context.AUDIO_SERVICE) as AudioManager
+        val max = am.getStreamMaxVolume(AudioManager.STREAM_MUSIC).coerceAtLeast(1)
+        val vol = am.getStreamVolume(AudioManager.STREAM_MUSIC) * 100 / max
+        val muted = if (Build.VERSION.SDK_INT >= 23) am.isStreamMute(AudioManager.STREAM_MUSIC) else vol == 0
+        link.send(P.STATUS, Status(pct.coerceIn(0, 100), plugged, isScreenOn(), muted || vol == 0, vol).encode())
+    }
+
+    private fun sendField() {
+        val link = server?.active?.link ?: return
+        link.send(P.FIELD_STATE, text.state().encode())
+    }
+
+    private fun toast(s: ScreenServer.Session, msg: String) = s.link.send(P.TOAST, Out().str(msg).done())
+
+    private fun sendCursor(force: Boolean = false) {
+        if (!previewOn) return
+        val now = SystemClock.uptimeMillis()
+        if (!force && now - lastCursorSent < 50) return
+        lastCursorSent = now
+        server?.active?.link?.send(P.CURSOR, Out().f32(cx / size[0]).f32(cy / size[1]).done())
+    }
+
+    private fun moveBy(dxDp: Float, dyDp: Float) {
+        cx += dxDp * density
+        cy += dyDp * density
+        clampCursor()
+        overlay.moveCursor(cx, cy)
+        sendCursor()
+    }
+
+    // ---------------------------------------------------------------- команды
+
+    fun handle(s: ScreenServer.Session, type: Int, data: ByteArray) {
+        val r = In(data)
+        try {
+            when (type) {
+                P.MOVE -> moveBy(r.f32(), r.f32())
+                P.CLICK -> {
+                    val n = r.u8()
+                    if (!injector.canGesture) { toast(s, needAndroid(7)); return }
+                    if (n >= 2) injector.doubleTap(cx, cy) else injector.tap(cx, cy)
+                    overlay.moveCursor(cx, cy)
+                    overlay.ripple()
+                }
+                P.LONG_PRESS -> {
+                    if (!injector.canGesture) { toast(s, needAndroid(7)); return }
+                    injector.longPress(cx, cy)
+                    overlay.ripple(long = true)
+                }
+                P.DRAG -> {
+                    val ph = r.u8(); val dx = r.f32(); val dy = r.f32()
+                    when (ph) {
+                        P.PH_DOWN -> { injector.streamDown(cx, cy); overlay.ripple(long = true) }
+                        P.PH_MOVE -> { moveBy(dx, dy); injector.streamTo(cx, cy) }
+                        else -> injector.streamUp()
+                    }
+                }
+                P.SCROLL -> {
+                    val ph = r.u8(); val dx = r.f32(); val dy = r.f32()
+                    when (ph) {
+                        P.PH_DOWN -> {
+                            val w = size[0]; val h = size[1]
+                            if (prefs.scrollAnchor == "center") { scrollX = w / 2f; scrollY = h / 2f }
+                            else {
+                                scrollX = cx.coerceIn(w * 0.1f, w * 0.9f)
+                                scrollY = if (dy < 0) cy.coerceIn(h * 0.45f, h * 0.85f) else cy.coerceIn(h * 0.15f, h * 0.55f)
+                            }
+                            injector.streamDown(scrollX, scrollY)
+                            if (dx != 0f || dy != 0f) { scrollX += dx * density; scrollY += dy * density; injector.streamTo(scrollX, scrollY) }
+                        }
+                        P.PH_MOVE -> { scrollX += dx * density; scrollY += dy * density; injector.streamTo(scrollX, scrollY) }
+                        else -> injector.streamUp()
+                    }
+                }
+                P.PINCH -> injector.pinch(cx, cy, r.f32())
+                P.TAP_AT -> {
+                    cx = r.f32() * size[0]; cy = r.f32() * size[1]; clampCursor()
+                    injector.tap(cx, cy); overlay.moveCursor(cx, cy); overlay.ripple()
+                }
+                P.TOUCH_ABS -> {
+                    val ph = r.u8()
+                    cx = r.f32() * size[0]; cy = r.f32() * size[1]; clampCursor()
+                    when (ph) {
+                        P.PH_DOWN -> { injector.streamDown(cx, cy); overlay.moveCursor(cx, cy); overlay.ripple() }
+                        P.PH_MOVE -> { injector.streamTo(cx, cy); overlay.moveCursor(cx, cy) }
+                        else -> { injector.streamTo(cx, cy); injector.streamUp() }
+                    }
+                    sendCursor(ph != P.PH_MOVE)
+                }
+                P.ACTION -> perform(s, Act.of(r.str(64)) ?: Act.NONE)
+                P.TEXT_INSERT -> { val t = r.str(); val enter = r.bool(); text.insert(t, enter)?.let { toast(s, it) }; scheduleField() }
+                P.FIELD_SET -> { text.set(r.str(), r.i32(), r.i32())?.let { toast(s, it) } }
+                P.FIELD_GET -> sendField()
+                P.FIELD_WATCH -> { fieldWatch = r.bool(); if (fieldWatch) sendField() }
+                P.TEXT_DELETE -> { text.delete(r.bool())?.let { toast(s, it) }; scheduleField() }
+                P.TEXT_UNDO -> { text.undo()?.let { toast(s, it) }; scheduleField() }
+                P.IME_ENTER -> { text.enter()?.let { toast(s, it) }; scheduleField(400) }
+                P.APPS_GET -> sendApps(s)
+                P.APP_LAUNCH -> if (!apps.launch(r.str(256))) toast(s, tr("Не удалось открыть", "Не вдалося відкрити", "Could not open"))
+                P.APP_OPEN_NAME -> {
+                    val name = r.str(256)
+                    val a = apps.find(name)
+                    if (a != null && apps.launch(a.pkg)) toast(s, tr("Открываю: ", "Відкриваю: ", "Opening: ") + a.label)
+                    else toast(s, tr("Не нашёл приложение «$name»", "Не знайшов застосунок «$name»", "App “$name” not found"))
+                }
+                P.PREVIEW_CTL -> {
+                    val on = r.bool()
+                    val fps = if (r.has()) r.f32() else prefs.previewFps
+                    previewOn = on && preview.supported
+                    if (previewOn) {
+                        preview.intervalMs = (1000f / fps.coerceIn(0.2f, 4f)).toLong()
+                        preview.maxWidth = if (s.link.kind == "lan") 540 else 360
+                        preview.start()
+                        sendCursor(true)
+                    } else preview.stop()
+                    if (on && !preview.supported) toast(s, needAndroid(11))
+                }
+            }
+        } catch (_: Exception) {
+        }
+    }
+
+    private fun scheduleField(delay: Long = 200) {
+        if (!fieldWatch) return
+        main.removeCallbacks(fieldTick)
+        main.postDelayed(fieldTick, delay)
+    }
+
+    private fun sendApps(s: ScreenServer.Session) {
+        Thread {
+            val list = apps.list()
+            val o = Out().i32(list.size)
+            list.forEach { o.str(it.pkg).str(it.label) }
+            s.link.sendBulk(P.APPS, o.done())
+            for (a in list) {
+                if (!s.link.isOpen) break
+                while (s.link.isOpen && s.link.bulkBacklog() > 40) Thread.sleep(50)
+                val png = apps.iconPng(a.pkg) ?: continue
+                s.link.sendBulk(P.APP_ICON, Out().str(a.pkg).bytes(png).done())
+            }
+        }.start()
+    }
+
+    private fun needAndroid(v: Int) = tr(
+        "На экране нужен Android $v или новее",
+        "На екрані потрібен Android $v або новіший",
+        "The screen device needs Android $v or newer",
+    )
+
+    private fun perform(s: ScreenServer.Session, a: Act) {
+        val w = size[0].toFloat()
+        val h = size[1].toFloat()
+        if (a.minSdk > Build.VERSION.SDK_INT) {
+            toast(s, needAndroid(when (a.minSdk) { 24 -> 7; 26 -> 8; 28 -> 9; 30 -> 11; else -> a.minSdk }))
+            return
+        }
+        when (a) {
+            Act.BACK -> performGlobalAction(GLOBAL_ACTION_BACK)
+            Act.HOME -> performGlobalAction(GLOBAL_ACTION_HOME)
+            Act.RECENTS -> performGlobalAction(GLOBAL_ACTION_RECENTS)
+            Act.NOTIFICATIONS -> performGlobalAction(GLOBAL_ACTION_NOTIFICATIONS)
+            Act.QUICK -> performGlobalAction(GLOBAL_ACTION_QUICK_SETTINGS)
+            Act.POWER_MENU -> performGlobalAction(GLOBAL_ACTION_POWER_DIALOG)
+            Act.SCREENSHOT -> if (Build.VERSION.SDK_INT >= 28) performGlobalAction(GLOBAL_ACTION_TAKE_SCREENSHOT)
+            Act.SCREEN -> if (isScreenOn()) lockScreen(s) else wakeScreen()
+            Act.FORWARD -> injector.swipe(w * 0.85f, h * 0.5f, w * 0.15f, h * 0.5f, 220)
+            Act.SWIPE_UP -> injector.swipe(w * 0.5f, h * 0.74f, w * 0.5f, h * 0.26f, 190)
+            Act.SWIPE_DOWN -> injector.swipe(w * 0.5f, h * 0.26f, w * 0.5f, h * 0.74f, 190)
+            Act.TAP_CENTER -> { injector.tap(w / 2, h / 2); cx = w / 2; cy = h / 2; overlay.moveCursor(cx, cy); overlay.ripple() }
+            Act.LIKE -> { injector.doubleTap(w / 2, h / 2); cx = w / 2; cy = h / 2; overlay.moveCursor(cx, cy); overlay.ripple() }
+            Act.CLICK -> { injector.tap(cx, cy); overlay.moveCursor(cx, cy); overlay.ripple() }
+            Act.LONG_PRESS -> { injector.longPress(cx, cy); overlay.moveCursor(cx, cy); overlay.ripple(true) }
+            Act.CURSOR_CENTER -> { cx = w / 2; cy = h / 2; overlay.moveCursor(cx, cy); sendCursor(true) }
+            Act.VOL_UP -> volume(AudioManager.ADJUST_RAISE)
+            Act.VOL_DOWN -> volume(AudioManager.ADJUST_LOWER)
+            Act.MUTE -> toggleMute()
+            Act.PLAY -> mediaKey(KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE)
+            Act.NEXT_TRACK -> mediaKey(KeyEvent.KEYCODE_MEDIA_NEXT)
+            Act.PREV_TRACK -> mediaKey(KeyEvent.KEYCODE_MEDIA_PREVIOUS)
+            Act.ASSISTANT -> assistant(s)
+            else -> {}
+        }
+        if (a == Act.VOL_UP || a == Act.VOL_DOWN || a == Act.MUTE) main.postDelayed({ sendStatus() }, 150)
+    }
+
+    private fun volume(dir: Int) {
+        val am = getSystemService(Context.AUDIO_SERVICE) as AudioManager
+        am.adjustStreamVolume(AudioManager.STREAM_MUSIC, dir, AudioManager.FLAG_SHOW_UI)
+    }
+
+    @Suppress("DEPRECATION")
+    private fun toggleMute() {
+        val am = getSystemService(Context.AUDIO_SERVICE) as AudioManager
+        if (Build.VERSION.SDK_INT >= 23) am.adjustStreamVolume(AudioManager.STREAM_MUSIC, AudioManager.ADJUST_TOGGLE_MUTE, AudioManager.FLAG_SHOW_UI)
+        else am.setStreamMute(AudioManager.STREAM_MUSIC, am.getStreamVolume(AudioManager.STREAM_MUSIC) > 0)
+    }
+
+    private fun mediaKey(code: Int) {
+        val am = getSystemService(Context.AUDIO_SERVICE) as AudioManager
+        am.dispatchMediaKeyEvent(KeyEvent(KeyEvent.ACTION_DOWN, code))
+        am.dispatchMediaKeyEvent(KeyEvent(KeyEvent.ACTION_UP, code))
+    }
+
+    private fun assistant(s: ScreenServer.Session) {
+        for (action in listOf(Intent.ACTION_VOICE_COMMAND, Intent.ACTION_ASSIST, "android.speech.action.WEB_SEARCH")) {
+            try {
+                startActivity(Intent(action).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                return
+            } catch (_: Exception) {}
+        }
+        toast(s, tr("Ассистент не найден", "Асистента не знайдено", "No assistant found"))
+    }
+
+    private fun lockScreen(s: ScreenServer.Session) {
+        if (Build.VERSION.SDK_INT >= 28) performGlobalAction(GLOBAL_ACTION_LOCK_SCREEN)
+        else toast(s, needAndroid(9))
+    }
+
+    @SuppressLint("WakelockTimeout")
+    @Suppress("DEPRECATION")
+    private fun wakeScreen() {
+        val pm = getSystemService(Context.POWER_SERVICE) as PowerManager
+        try {
+            val wl = pm.newWakeLock(
+                PowerManager.SCREEN_BRIGHT_WAKE_LOCK or PowerManager.ACQUIRE_CAUSES_WAKEUP or PowerManager.ON_AFTER_RELEASE,
+                "touchbridge:wake",
+            )
+            wl.acquire(3000)
+        } catch (_: Exception) {}
+        main.postDelayed({
+            if (!isScreenOn()) try {
+                startActivity(Intent(this, WakeActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_NO_ANIMATION))
+            } catch (_: Exception) {}
+        }, 500)
+        if (prefs.swipeUnlock) main.postDelayed({
+            val w = size[0].toFloat(); val h = size[1].toFloat()
+            injector.swipe(w / 2, h * 0.92f, w / 2, h * 0.35f, 250)
+        }, 1100)
+        main.postDelayed({ sendStatus() }, 1300)
+    }
+
+    // ---------------------------------------------------------------- уведомление
+
+    private fun notifyConnected(name: String, kind: String) {
+        val nm = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+        if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) != android.content.pm.PackageManager.PERMISSION_GRANTED) return
+        try {
+            if (Build.VERSION.SDK_INT >= 26) {
+                nm.createNotificationChannel(NotificationChannel(CHANNEL, tr("Подключение", "Підключення", "Connection"), NotificationManager.IMPORTANCE_LOW))
+            }
+            val flags = PendingIntent.FLAG_UPDATE_CURRENT or (if (Build.VERSION.SDK_INT >= 23) PendingIntent.FLAG_IMMUTABLE else 0)
+            val open = PendingIntent.getActivity(this, 1, Intent(this, ScreenActivity::class.java), flags)
+            val stop = PendingIntent.getBroadcast(this, 2, Intent(ACTION_DISCONNECT).setPackage(packageName), flags)
+            val b = if (Build.VERSION.SDK_INT >= 26) Notification.Builder(this, CHANNEL) else @Suppress("DEPRECATION") Notification.Builder(this)
+            val via = if (kind == "lan") "Wi‑Fi" else "Bluetooth"
+            val n = b.setSmallIcon(R.drawable.ic_stat)
+                .setContentTitle(tr("Тач-панель подключена", "Тач-панель підключена", "Touchpad connected"))
+                .setContentText("$name · $via")
+                .setOngoing(true)
+                .setContentIntent(open)
+                .addAction(@Suppress("DEPRECATION") Notification.Action.Builder(0, tr("Отключить", "Відключити", "Disconnect"), stop).build())
+                .build()
+            nm.notify(NOTIF_ID, n)
+        } catch (_: Exception) {}
+    }
+
+    private fun cancelNotification() {
+        try { (getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager).cancel(NOTIF_ID) } catch (_: Exception) {}
+    }
+
+    companion object {
+        const val ACTION_DISCONNECT = "ua.touchbridge.DISCONNECT"
+        private const val CHANNEL = "link"
+        private const val NOTIF_ID = 7
+
+        fun isEnabled(ctx: Context): Boolean {
+            val s = android.provider.Settings.Secure.getString(ctx.contentResolver, android.provider.Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES) ?: return false
+            val me = ctx.packageName + "/" + ControlService::class.java.name
+            val short = ctx.packageName + "/." + ControlService::class.java.name.removePrefix(ctx.packageName + ".")
+            return s.split(':').any { it.equals(me, true) || it.equals(short, true) }
+        }
+    }
+}
