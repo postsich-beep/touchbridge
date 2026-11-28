@@ -71,14 +71,18 @@ jobs:
               printf '%s' "$PASS" > "$RUNNER_TEMP/tb.pass"
               gh release create signing-key --repo "$GITHUB_REPOSITORY" --draft --title signing-key \
                 --notes "Ключ подписи TouchBridge. НЕ публиковать и не удалять: без него обновления не встанут поверх установленного приложения. Скачайте оба файла и храните копию." \
-                "$KS#touchbridge.jks" "$RUNNER_TEMP/tb.pass#password.txt"
+                "$KS" "$RUNNER_TEMP/tb.pass"
             else
+              # файлы черновика: *.jks — ключ, *.pass — пароль
               for A in $(gh api "repos/$GITHUB_REPOSITORY/releases/$RID/assets" --jq '.[] | "\(.id):\(.name)"'); do
-                gh api -H "Accept: application/octet-stream" "repos/$GITHUB_REPOSITORY/releases/assets/${A%%:*}" > "$RUNNER_TEMP/${A#*:}"
+                case "${A#*:}" in
+                  *.jks) gh api -H "Accept: application/octet-stream" "repos/$GITHUB_REPOSITORY/releases/assets/${A%%:*}" > "$KS" ;;
+                  *.pass|password*) gh api -H "Accept: application/octet-stream" "repos/$GITHUB_REPOSITORY/releases/assets/${A%%:*}" > "$RUNNER_TEMP/tb.pass" ;;
+                esac
               done
-              cp "$RUNNER_TEMP/touchbridge.jks" "$KS"
-              PASS=$(cat "$RUNNER_TEMP/password.txt")
+              PASS=$(cat "$RUNNER_TEMP/tb.pass")
               echo "::add-mask::$PASS"
+              echo "Ключ взят из черновика signing-key"
             fi
           fi
           test -s "$KS" || { echo "::error::Нет ключа подписи"; exit 1; }

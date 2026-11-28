@@ -107,8 +107,15 @@ class PadActivity : Base() {
         keepLink = false
         Pad.listen(padListener)
         applyPrefs()
+        // при первом запуске сразу спрашиваем разрешения Bluetooth — без них ни поиска, ни связи
+        if (!askedPerms && !Bt.hasPermissions(this, forScan = true, forAdvertise = false)) {
+            askedPerms = true
+            requestPermissions(Bt.permissions(forScan = true, forAdvertise = false), REQ_SCAN)
+        }
         if (!Pad.resumeLast()) showSearch() else onPadEvent(Pad.Ev.STATE)
     }
+
+    private var askedPerms = false
 
     /** Свои экраны (настройки, плитки) открываем, не разрывая связь. */
     private var keepLink = false
@@ -689,7 +696,10 @@ class PadActivity : Base() {
         when (requestCode) {
             REQ_MIC -> if (grantResults.firstOrNull() == PackageManager.PERMISSION_GRANTED) openVoice(pendingVoiceMode)
             else Ui.toast(this, tr("Без микрофона голосовой ввод не работает", "Без мікрофона голосове введення не працює", "Voice input needs the microphone"))
-            REQ_SCAN -> if (screenMode == "search") showSearch()
+            REQ_SCAN -> {
+                if (!Bt.isOn(this) && Bt.hasPermissions(this, forScan = false, forAdvertise = false)) enableBt()
+                if (screenMode == "search") showSearch() else if (Pad.state == Pad.St.CONNECTING) { Pad.disconnect(); Pad.resumeLast() }
+            }
         }
     }
 

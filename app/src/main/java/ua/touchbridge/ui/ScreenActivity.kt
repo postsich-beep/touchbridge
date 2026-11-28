@@ -90,8 +90,18 @@ class ScreenActivity : Base() {
         ScreenHub.service?.applyRole()
         if (prefs.pads.isEmpty()) ScreenHub.openPairing()
         render()
-        maybeAskDiscoverable()
+        // один раз сами спрашиваем нужные разрешения: Bluetooth и уведомление о подключении
+        if (!askedPerms) {
+            askedPerms = true
+            val need = Bt.permissions(forScan = false, forAdvertise = true).toMutableList()
+            if (Build.VERSION.SDK_INT >= 33) need.add(Manifest.permission.POST_NOTIFICATIONS)
+            val missing = need.filter { checkSelfPermission(it) != PackageManager.PERMISSION_GRANTED }
+            if (missing.isNotEmpty()) { requestPermissions(missing.toTypedArray(), REQ_BT); return }
+        }
+        if (!serviceOn()) askService() else maybeAskDiscoverable()
     }
+
+    private var askedPerms = false
 
     override fun onPause() {
         super.onPause()
@@ -270,9 +280,26 @@ class ScreenActivity : Base() {
 
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
-        if (requestCode == REQ_BT) ScreenHub.service?.kickBluetooth()
+        if (requestCode == REQ_BT) {
+            ScreenHub.service?.kickBluetooth()
+            if (btPerm() && !Bt.isOn(this)) enableBt()
+        }
         render()
-        maybeAskDiscoverable()
+        if (!serviceOn()) askService() else maybeAskDiscoverable()
+    }
+
+    /** Один раз за открытие — подсказка включить службу управления с кнопкой в настройки. */
+    private var askedService = false
+    private fun askService() {
+        if (askedService) return
+        askedService = true
+        android.app.AlertDialog.Builder(this, android.R.style.Theme_Material_Dialog_Alert)
+            .setTitle(tr("Включите службу управления", "Увімкніть службу керування", "Turn on the control service"))
+            .setMessage(Help.accessibility)
+            .setPositiveButton(tr("Открыть настройки", "Відкрити налаштування", "Open settings")) { _, _ ->
+                try { startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)) } catch (_: Exception) {}
+            }
+            .setNegativeButton(tr("Позже", "Пізніше", "Later"), null).show()
     }
 
     companion object {
