@@ -163,13 +163,40 @@ object Updater {
         }
     }
 
-    /** Для экрана (служба): раз в 12 часов, если включено автообновление и связи сейчас нет. */
-    fun backgroundCheck(ctx: Context) {
+    /** Пора ли снова спрашивать GitHub (не чаще раза в час). */
+    fun due(ctx: Context): Boolean {
         val p = Prefs(ctx)
-        if (!enabled || !p.autoUpdate || busy) return
-        if (System.currentTimeMillis() - p.lastUpdateCheck < 12 * 3600_000L) return
+        return enabled && p.autoUpdate && !busy && System.currentTimeMillis() - p.lastUpdateCheck > CHECK_EVERY_MS
+    }
+
+    /** Для экрана (служба): если связи сейчас нет — проверить, скачать и поставить. */
+    fun backgroundCheck(ctx: Context) {
+        if (!due(ctx)) return
         check(ctx) { info -> if (info != null) downloadAndInstall(ctx, info, {}, {}) }
     }
+
+    @Volatile private var ready: Info? = null
+
+    /** Для тач-панели: тихо скачать новую версию, пока пультом пользуются. Ставится в installIfReady. */
+    fun prefetch(ctx: Context) {
+        if (!due(ctx) && known(ctx) == null) return
+        val app = ctx.applicationContext
+        val go: (Info?) -> Unit = { info ->
+            if (info != null && !busy) Thread {
+                try { download(app, info) {}; ready = info } catch (_: Exception) {}
+            }.start()
+        }
+        if (due(ctx)) check(ctx, go) else go(known(ctx))
+    }
+
+    /** Поставить скачанное обновление (пульт свернули — перезапуск приложения никому не мешает). */
+    fun installIfReady(ctx: Context) {
+        val info = ready ?: return
+        ready = null
+        downloadAndInstall(ctx, info, {}, {})
+    }
+
+    private const val CHECK_EVERY_MS = 3600_000L
 
     fun notifyConfirm(ctx: Context, confirm: Intent) {
         val nm = ctx.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager

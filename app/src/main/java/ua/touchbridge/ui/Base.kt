@@ -26,6 +26,13 @@ abstract class Base : Activity() {
         prefs = Prefs(this)
         L.apply(prefs.uiLang)
         Ui.darkBars(this)
+        val last = prefs.lastRunVersion
+        if (last != BuildConfig.VERSION_CODE) {
+            if (last != 0 && last < BuildConfig.VERSION_CODE) {
+                Ui.toast(this, tr("TouchBridge обновлён до версии ", "TouchBridge оновлено до версії ", "TouchBridge updated to ") + BuildConfig.VERSION_NAME)
+            }
+            prefs.lastRunVersion = BuildConfig.VERSION_CODE
+        }
     }
 
     /** Плашка «Доступна новая версия» — проверка раз в 6 часов при открытии экрана. */
@@ -45,10 +52,14 @@ abstract class Base : Activity() {
                 startUpdate(info, box)
             })
         }
-        Updater.known(this)?.let { show(it) }
-        if (Updater.enabled && prefs.autoUpdate && System.currentTimeMillis() - prefs.lastUpdateCheck > 6 * 3600_000L) {
-            Updater.check(this) { if (it != null && !isFinishing) show(it) }
+        // автообновление включено — новая версия ставится сама, плашка показывает ход загрузки
+        fun found(info: Updater.Info) {
+            if (isFinishing) return
+            show(info)
+            if (prefs.autoUpdate && !Updater.busy) startUpdate(info, box)
         }
+        Updater.known(this)?.let { found(it) }
+        if (Updater.due(this)) Updater.check(this) { if (it != null) found(it) }
         return box
     }
 

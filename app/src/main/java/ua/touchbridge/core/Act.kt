@@ -10,6 +10,7 @@ enum class Where { SCREEN, PAD, NONE }
  */
 enum class Act(val id: String, val icon: String, val where: Where, val toggle: Boolean = false, val minSdk: Int = 0) {
     VOICE("voice", "mic", Where.PAD),
+    TIKTOK("tiktok", "feed", Where.PAD, toggle = true, minSdk = 24),
     BACK("back", "back", Where.SCREEN),
     FORWARD("forward", "forward", Where.SCREEN, minSdk = 24),
     HOME("home", "home", Where.SCREEN),
@@ -43,6 +44,7 @@ enum class Act(val id: String, val icon: String, val where: Where, val toggle: B
     val title: String
         get() = when (this) {
             VOICE -> tr("Голос", "Голос", "Voice")
+            TIKTOK -> "TikTok"
             BACK -> tr("Назад", "Назад", "Back")
             FORWARD -> tr("Вперёд", "Вперед", "Forward")
             HOME -> tr("Домой", "Додому", "Home")
@@ -78,6 +80,9 @@ enum class Act(val id: String, val icon: String, val where: Where, val toggle: B
     val hint: String
         get() = when (this) {
             VOICE -> tr("Скажите — текст появится в поле на экране", "Скажіть — текст з'явиться в полі на екрані", "Speak — text goes into the field on the screen")
+            TIKTOK -> tr("Лента как в TikTok: палец вверх — следующее видео, вниз — предыдущее, тап — пауза, 2× тап — лайк",
+                "Стрічка як у TikTok: палець угору — наступне відео, вниз — попереднє, тап — пауза, 2× тап — лайк",
+                "TikTok-style feed: swipe up — next video, down — previous, tap — pause, double tap — like")
             FORWARD -> tr("Свайп влево по экрану: следующее фото, вкладка", "Свайп ліворуч: наступне фото, вкладка", "Swipe left: next photo or tab")
             SCREEN -> tr("Выключить или включить экран", "Вимкнути або ввімкнути екран", "Turn the screen off or on")
             MUTE -> tr("Выключить или вернуть звук", "Вимкнути або повернути звук", "Mute or unmute")
@@ -100,9 +105,9 @@ enum class Act(val id: String, val icon: String, val where: Where, val toggle: B
         val tileChoices: List<Act> get() = values().filter { it != NONE && it != CLICK && it != LONG_PRESS }
 
         /** Что можно назначить на жест. */
-        val gestureChoices: List<Act> get() = values().filter { it != MODE && it != PREVIEW && it != NIGHT }
+        val gestureChoices: List<Act> get() = values().filter { it != MODE && it != PREVIEW && it != NIGHT && it != TIKTOK }
 
-        val defaultTiles = listOf(VOICE, BACK, FORWARD, HOME, SCREEN, MUTE, VOL_DOWN, VOL_UP, KEYBOARD, APPS)
+        val defaultTiles = listOf(VOICE, TIKTOK, BACK, FORWARD, HOME, SCREEN, MUTE, VOL_DOWN, VOL_UP, KEYBOARD, APPS)
     }
 }
 

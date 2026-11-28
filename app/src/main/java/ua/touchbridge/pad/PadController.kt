@@ -101,6 +101,18 @@ class PadController(ctx: Context, private val prefs: Prefs, var sink: Sink, priv
         sink.direct(phase, n[0].coerceIn(0f, 1f), n[1].coerceIn(0f, 1f))
     }
 
+    /** Режим TikTok: жесты одного пальца → действия ленты на экране. */
+    override fun feed(kind: Int) {
+        when (kind) {
+            GestureEngine.FEED_TAP -> sink.action(Act.TAP_CENTER)
+            GestureEngine.FEED_UP -> sink.action(Act.SWIPE_UP)
+            GestureEngine.FEED_DOWN -> sink.action(Act.SWIPE_DOWN)
+            GestureEngine.FEED_RIGHT -> sink.action(Act.BACK)
+            GestureEngine.FEED_LEFT -> sink.action(Act.FORWARD)
+            GestureEngine.FEED_HOLD -> { sink.action(Act.CURSOR_CENTER); sink.action(Act.LONG_PRESS) }
+        }
+    }
+
     override fun feedback(kind: Int) {
         if (!prefs.haptics) return
         when (kind) {

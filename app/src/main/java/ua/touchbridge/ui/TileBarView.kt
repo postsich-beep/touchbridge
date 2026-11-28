@@ -47,14 +47,14 @@ class TileBarView(ctx: Context) : View(ctx) {
     private val longRunnable = Runnable { longFired = true; pressed = -1; invalidate(); onLong() }
 
     private val rowH: Float get() = (if (labels) 62f else 50f) * d
-    private val cols: Int get() = (width / (66 * d)).toInt().coerceIn(4, 8)
+    private val cols: Int get() = (width / (62 * d)).toInt().coerceIn(4, 8)
     private val perPage: Int get() = rows * cols
     private val pages: Int get() = if (tiles.isEmpty()) 1 else (tiles.size + perPage - 1) / perPage
     private val dotsH: Float get() = if (pages > 1) 10 * d else 0f
 
     override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
         val w = MeasureSpec.getSize(widthMeasureSpec)
-        val c = (w / (66 * d)).toInt().coerceIn(4, 8)
+        val c = (w / (62 * d)).toInt().coerceIn(4, 8)
         val pp = rows * c
         val n = if (tiles.isEmpty()) 1 else (tiles.size + pp - 1) / pp
         val usedRows = if (n > 1) rows else ((tiles.size + c - 1) / c).coerceIn(1, rows)

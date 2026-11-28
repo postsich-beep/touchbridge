@@ -113,6 +113,7 @@ class PadActivity : Base() {
             requestPermissions(Bt.permissions(forScan = true, forAdvertise = false), REQ_SCAN)
         }
         if (!Pad.resumeLast()) showSearch() else onPadEvent(Pad.Ev.STATE)
+        ua.touchbridge.update.Updater.prefetch(this)
     }
 
     private var askedPerms = false
@@ -136,7 +137,11 @@ class PadActivity : Base() {
     override fun onStop() {
         super.onStop()
         // экран телефона погас или ушли в другое приложение — связь отпускаем, при возврате она вернётся сама
-        if (!isChangingConfigurations && !keepLink) Pad.disconnect()
+        if (!isChangingConfigurations && !keepLink) {
+            Pad.disconnect()
+            // скачанное обновление ставим, когда пультом не пользуются
+            ua.touchbridge.update.Updater.installIfReady(this)
+        }
     }
 
     // ------------------------------------------------------------------ тачпад
@@ -179,6 +184,7 @@ class PadActivity : Base() {
                 Act.MODE -> prefs.padMode == "touch"
                 Act.PREVIEW -> previewOn
                 Act.NIGHT -> prefs.night
+                Act.TIKTOK -> prefs.feedMode
                 else -> false
             }
         }
@@ -207,14 +213,24 @@ class PadActivity : Base() {
     }
 
     private fun applyPrefs() {
+        prefs.migrateTiles()
         tiles.tiles = prefs.tiles
         tiles.rows = prefs.tileRows
         tiles.labels = prefs.tileLabels
         engine.tapToClick = prefs.tapToClick
         engine.directMode = prefs.padMode == "touch"
+        engine.feedMode = prefs.feedMode
         touchpad.showHints = prefs.hints
-        touchpad.hint = if (engine.directMode) Help.touchGestures else Help.gestures
-        touchpad.modeLabel = if (engine.directMode) tr("КАСАНИЕ", "ДОТИК", "TOUCH") else tr("МЫШЬ", "МИША", "MOUSE")
+        touchpad.hint = when {
+            engine.feedMode -> Help.feedGestures
+            engine.directMode -> Help.touchGestures
+            else -> Help.gestures
+        }
+        touchpad.modeLabel = when {
+            engine.feedMode -> "TIKTOK"
+            engine.directMode -> tr("КАСАНИЕ", "ДОТИК", "TOUCH")
+            else -> tr("МЫШЬ", "МИША", "MOUSE")
+        }
         applyNight()
         if (prefs.keepPadAwake) window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         else window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
@@ -253,6 +269,16 @@ class PadActivity : Base() {
             }
             Act.PREVIEW -> setPreview(!previewOn)
             Act.NIGHT -> { prefs.night = !prefs.night; applyNight(); tiles.invalidate() }
+            Act.TIKTOK -> {
+                prefs.feedMode = !prefs.feedMode
+                applyPrefs()
+                tiles.invalidate()
+                if (prefs.feedMode) {
+                    // сразу открываем TikTok на экране
+                    Pad.send(P.APP_OPEN_NAME, Out().str("TikTok").done())
+                    Ui.toast(this, tr("TikTok: палец вверх — следующее видео", "TikTok: палець угору — наступне відео", "TikTok: swipe up for the next video"))
+                } else Ui.toast(this, tr("Режим TikTok выключен", "Режим TikTok вимкнено", "TikTok mode off"))
+            }
             else -> {}
         }
     }

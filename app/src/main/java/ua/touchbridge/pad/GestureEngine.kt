@@ -29,6 +29,8 @@ interface GestureOut {
     fun gesture(g: Gest)
     /** Прямое касание: фаза P.PH_DOWN / PH_MOVE / PH_UP и точка на тачпаде. */
     fun direct(phase: Int, x: Float, y: Float)
+    /** Режим TikTok: GestureEngine.FEED_* — тап, свайп вверх/вниз/влево/вправо, удержание. */
+    fun feed(kind: Int)
     fun feedback(kind: Int)
 }
 
@@ -45,6 +47,8 @@ interface GestureOut {
 class GestureEngine(private val sched: Sched, private val out: GestureOut) {
     var tapToClick = false
     var directMode = false
+    /** Режим TikTok: один палец листает ленту, тап — пауза, двойной тап — лайк. */
+    var feedMode = false
 
     // пороги (dp, мс)
     var slop = 6f
@@ -58,7 +62,7 @@ class GestureEngine(private val sched: Sched, private val out: GestureOut) {
     private enum class S {
         IDLE, ONE_PENDING, SECOND_PENDING, MOVING, LONG_DONE, DRAGGING,
         TWO_PENDING, SCROLLING, TWO_SWIPE, PINCHING, THREE_PENDING, DONE_WAIT,
-        DIRECT_PENDING, DIRECT,
+        DIRECT_PENDING, DIRECT, FEED_PENDING,
     }
 
     private var state = S.IDLE
@@ -90,6 +94,17 @@ class GestureEngine(private val sched: Sched, private val out: GestureOut) {
         maxPointers = 1
         downT = t; downX = x; downY = y
         lastX = x; lastY = y; lastT = t
+        if (feedMode) {
+            state = S.FEED_PENDING
+            timer = sched.post(longPressTimeout) {
+                if (state == S.FEED_PENDING) {
+                    state = S.DONE_WAIT
+                    out.feedback(FB_HEAVY)
+                    out.feed(FEED_HOLD)
+                }
+            }
+            return
+        }
         if (directMode) {
             state = S.DIRECT_PENDING
             timer = sched.post(directDelay) { if (state == S.DIRECT_PENDING) startDirect() }
@@ -231,6 +246,21 @@ class GestureEngine(private val sched: Sched, private val out: GestureOut) {
                 out.direct(P_MOVE, p.x, p.y)
             }
             S.DIRECT -> out.direct(P_MOVE, p.x, p.y)
+            S.FEED_PENDING -> {
+                val fx = p.x - downX
+                val fy = p.y - downY
+                val kind = when {
+                    abs(fy) > 45f && abs(fy) > 1.3f * abs(fx) -> if (fy < 0) FEED_UP else FEED_DOWN
+                    abs(fx) > 60f && abs(fx) > 1.5f * abs(fy) -> if (fx > 0) FEED_RIGHT else FEED_LEFT
+                    else -> -1
+                }
+                if (kind >= 0) {
+                    cancelTimer()
+                    state = S.DONE_WAIT
+                    out.feedback(FB_TICK)
+                    out.feed(kind)
+                } else if (far) cancelTimer()
+            }
             else -> {}
         }
     }
@@ -278,6 +308,10 @@ class GestureEngine(private val sched: Sched, private val out: GestureOut) {
             S.DRAGGING -> out.dragEnd()
             S.DIRECT_PENDING -> { startDirect(); out.direct(P_UP, x, y) }
             S.DIRECT -> out.direct(P_UP, x, y)
+            S.FEED_PENDING -> if (t - downT <= tapTimeout && hypot(x - downX, y - downY) <= slop * 2) {
+                out.feedback(FB_TICK)
+                out.feed(FEED_TAP)
+            }
             else -> {}
         }
         state = S.IDLE
@@ -311,5 +345,11 @@ class GestureEngine(private val sched: Sched, private val out: GestureOut) {
         const val P_DOWN = 0
         const val P_MOVE = 1
         const val P_UP = 2
+        const val FEED_TAP = 0
+        const val FEED_UP = 1
+        const val FEED_DOWN = 2
+        const val FEED_LEFT = 3
+        const val FEED_RIGHT = 4
+        const val FEED_HOLD = 5
     }
 }

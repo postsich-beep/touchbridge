@@ -43,6 +43,7 @@ class Rec : GestureOut {
     override fun pinch(scale: Float) { log.add("pinch") }
     override fun gesture(g: Gest) { log.add(g.id) }
     override fun direct(phase: Int, x: Float, y: Float) { log.add("direct$phase") }
+    override fun feed(kind: Int) { log.add("feed$kind") }
     override fun feedback(kind: Int) {}
     fun events() = log.filter { it != "move" && it != "scroll" && it != "dragMove" && !it.startsWith("direct1") }
 }
@@ -192,5 +193,26 @@ class GestureEngineTest {
         at(60); e.onPointerUp(60, two(100f, 280f)); e.onPointerUp(70, one(100f, 280f)); e.onUp(80, 100f, 280f)
         assertEquals("scrollStart", r.events().first())
         assertTrue(r.events().contains("scrollEnd"))
+    }
+
+    @Test fun feedModeLikeTikTok() {
+        e.feedMode = true
+        // палец вверх — следующее видео
+        at(0); e.onDown(0, 100f, 300f)
+        for (i in 1..5) { at(i * 16L); e.onMove(i * 16L, one(100f, 300f - i * 15f)) }
+        at(120); e.onUp(120, 100f, 225f)
+        // палец вниз — предыдущее
+        at(1000); e.onDown(1000, 100f, 200f)
+        for (i in 1..5) { at(1000 + i * 16L); e.onMove(1000 + i * 16L, one(102f, 200f + i * 15f)) }
+        at(1120); e.onUp(1120, 102f, 275f)
+        // тап — пауза, два тапа — два нажатия (на экране это лайк)
+        tap(2000); tap(2150)
+        // удержание
+        at(3000); e.onDown(3000, 50f, 50f); at(3700); e.onUp(3700, 50f, 50f)
+        // вправо — назад
+        at(4000); e.onDown(4000, 50f, 300f)
+        for (i in 1..5) { at(4000 + i * 16L); e.onMove(4000 + i * 16L, one(50f + i * 20f, 302f)) }
+        at(4120); e.onUp(4120, 150f, 302f)
+        assertEquals(listOf("feed1", "feed2", "feed0", "feed0", "feed5", "feed4"), r.events())
     }
 }

@@ -87,6 +87,8 @@ class Prefs(ctx: Context) {
     var orientation: String get() = s("orientation", "auto"); set(v) = put("orientation", v)
     var keepPadAwake: Boolean get() = sp.getBoolean("pad_awake", true); set(v) = put("pad_awake", v)
     var night: Boolean get() = sp.getBoolean("night", false); set(v) = put("night", v)
+    /** Режим TikTok на тачпаде. */
+    var feedMode: Boolean get() = sp.getBoolean("feed_mode", false); set(v) = put("feed_mode", v)
     var voiceLang: String get() = s("voice_lang", "auto"); set(v) = put("voice_lang", v)
     var voiceAutoInsert: Boolean get() = sp.getBoolean("voice_auto", true); set(v) = put("voice_auto", v)
     var voiceCommands: Boolean get() = sp.getBoolean("voice_cmd", true); set(v) = put("voice_cmd", v)
@@ -100,6 +102,15 @@ class Prefs(ctx: Context) {
             return raw.split(',').mapNotNull { Act.of(it) }.filter { it in Act.tileChoices }.distinct()
         }
         set(v) = put("tiles", v.joinToString(",") { it.id })
+
+    /** Новая плитка TikTok — добавить и тем, кто уже менял набор плиток (один раз). */
+    fun migrateTiles() {
+        if (sp.getBoolean("mig_tiktok", false)) return
+        put("mig_tiktok", true)
+        if (sp.getString("tiles", null) == null) return
+        val t = tiles.toMutableList()
+        if (Act.TIKTOK !in t) { t.add(minOf(1, t.size), Act.TIKTOK); tiles = t }
+    }
 
     fun gesture(g: Gest): Act = Act.of(sp.getString("g_" + g.id, null)) ?: g.default
     fun setGesture(g: Gest, a: Act) = put("g_" + g.id, a.id)
@@ -141,4 +152,5 @@ class Prefs(ctx: Context) {
     var autoUpdate: Boolean get() = sp.getBoolean("auto_update", true); set(v) = put("auto_update", v)
     var lastUpdateCheck: Long get() = sp.getLong("upd_check", 0); set(v) = put("upd_check", v)
     var lastUpdateJson: String get() = s("upd_json", ""); set(v) = put("upd_json", v)
+    var lastRunVersion: Int get() = sp.getInt("last_run_ver", 0); set(v) = put("last_run_ver", v)
 }

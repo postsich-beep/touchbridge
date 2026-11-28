@@ -31,6 +31,12 @@ object Help {
         "Touch mode: the pad is a small copy of the screen.\nSlide a finger as on the screen itself.\n2 fingers → back · ← forward",
     )
 
+    val feedGestures: String get() = tr(
+        "Режим TikTok\nпалец вверх — следующее видео\nвниз — предыдущее\nтап — пауза · 2× тап — лайк\nвправо → назад · удержание — меню",
+        "Режим TikTok\nпалець угору — наступне відео\nвниз — попереднє\nтап — пауза · 2× тап — лайк\nправоруч → назад · утримання — меню",
+        "TikTok mode\nswipe up — next video\ndown — previous\ntap — pause · double tap — like\nswipe right → back · hold — menu",
+    )
+
     val accessibility: String get() = tr(
         "Служба спецвозможностей нужна, чтобы TouchBridge мог нажимать и листать за вас: двигать курсор, нажимать, прокручивать, вводить текст. " +
             "Данные не уходят в интернет — только на вашу тач-панель.\n\n" +

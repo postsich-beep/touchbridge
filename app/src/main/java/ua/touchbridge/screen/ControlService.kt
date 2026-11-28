@@ -96,7 +96,7 @@ class ControlService : AccessibilityService(), SharedPreferences.OnSharedPrefere
     private val updateTick = object : Runnable {
         override fun run() {
             if (server?.active == null) Updater.backgroundCheck(this@ControlService)
-            main.postDelayed(this, 6 * 3600_000L)
+            main.postDelayed(this, 3600_000L)
         }
     }
 
