@@ -42,8 +42,8 @@ class SettingsActivity : Base() {
             tr("Выключено: страница едет вслед за пальцами, как на Mac", "Вимкнено: сторінка їде за пальцями, як на Mac", "Off: content follows the fingers, like a Mac"), prefs.invertScroll) { prefs.invertScroll = it })
         col.add(switch(tr("Одиночный тап — нажатие", "Одиночний тап — натискання", "Tap to click"),
             tr("Выключено: нажатие только двойным тапом (защита от случайных)", "Вимкнено: натискання лише подвійним тапом", "Off: click only with a double tap"), prefs.tapToClick) { prefs.tapToClick = it })
-        col.add(choice(tr("Режим", "Режим", "Mode"),
-            listOf("finger" to tr("① Палец (панель = экран)", "① Палець (панель = екран)", "① Finger (pad = screen)"),
+        col.add(choice(tr("Режим (вертикальный пульт)", "Режим (вертикальний пульт)", "Mode (upright remote)"),
+            listOf("finger" to tr("① Свайпы (панель = экран)", "① Свайпи (панель = екран)", "① Swipes (pad = screen)"),
                 "mouse" to tr("② Мышь (курсор)", "② Миша (курсор)", "② Mouse (cursor)"), "tiktok" to "TikTok"),
             prefs.padMode) { prefs.padMode = it })
         col.add(switch(tr("Два пальца ←→ листают страницы", "Два пальці ←→ гортають сторінки", "Two fingers ←→ flip pages"),
@@ -57,9 +57,14 @@ class SettingsActivity : Base() {
         col.add(switch(tr("Кнопка «Назад» пульта", "Кнопка «Назад» пульта", "Remote Back key"),
             tr("«Назад» этого телефона = «Назад» на экране", "«Назад» цього телефона = «Назад» на екрані", "This phone's Back = Back on the screen"), prefs.backKey) { prefs.backKey = it })
         col.add(switch(tr("Не гасить экран пульта", "Не гасити екран пульта", "Keep the remote awake"), null, prefs.keepPadAwake) { prefs.keepPadAwake = it })
-        col.add(choice(tr("Ориентация пульта", "Орієнтація пульта", "Remote orientation"),
-            listOf("auto" to tr("Авто (планшет — любая)", "Авто (планшет — будь-яка)", "Auto"), "portrait" to tr("Портрет", "Портрет", "Portrait"), "landscape" to tr("Альбом", "Альбом", "Landscape")),
+        col.add(choice(tr("Положение пульта", "Положення пульта", "Remote orientation"),
+            listOf("auto" to tr("Как держу телефон", "Як тримаю телефон", "As I hold the phone"),
+                "portrait" to tr("Вертикально", "Вертикально", "Upright"),
+                "landscape" to tr("Горизонтально: мышь + свайпы", "Горизонтально: миша + свайпи", "Sideways: mouse + swipes")),
             prefs.orientation) { prefs.orientation = it })
+        col.add(switch(tr("Свайпы слева, мышь справа", "Свайпи ліворуч, миша праворуч", "Swipes left, mouse right"),
+            tr("Горизонтальный пульт. Выключено: слева мышь, справа свайпы", "Горизонтальний пульт. Вимкнено: ліворуч миша, праворуч свайпи",
+                "Sideways remote. Off: mouse on the left, swipes on the right"), prefs.swapZones) { prefs.swapZones = it })
 
         col.add(sectionTitle(tr("Плитки", "Плитки", "Tiles")))
         col.add(Ui.row(this, "edit", tr("Набор и порядок плиток", "Набір і порядок плиток", "Tile set and order"),

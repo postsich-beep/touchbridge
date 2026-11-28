@@ -27,11 +27,12 @@ interface GestureOut {
     fun scrollEnd()
     fun pinch(scale: Float)
     fun gesture(g: Gest)
-    /** Режим «Палец»: навести стрелку в точку тачпада, ничего не нажимая. */
-    fun aim(x: Float, y: Float)
-    /** Режим «Палец»: живое касание в точке тачпада (фаза P_DOWN / P_MOVE / P_UP). */
+    /** Режим «Свайпы»: касание в этой точке тачпада (фаза P_DOWN / P_MOVE / P_UP / P_CANCEL). */
     fun direct(phase: Int, x: Float, y: Float)
-    /** Режим TikTok: виртуальный палец на экране; kind — A_*, dx/dy — сдвиг от начала жеста. */
+    /**
+     * Режим TikTok: виртуальный палец на экране; kind — A_*.
+     * На P_DOWN dx/dy — точка касания тачпада, дальше — сдвиг от начала жеста.
+     */
     fun anchored(phase: Int, kind: Int, dx: Float, dy: Float)
     fun feedback(kind: Int)
 }
@@ -39,19 +40,19 @@ interface GestureOut {
 /**
  * Распознавание жестов тачпада. Три режима одного пальца:
  *
- *  ① «Палец» (MODE_FINGER) — тачпад как уменьшенный экран.
- *     · быстрый мазок (палец уже в движении, когда коснулся) — настоящий свайп в этом месте экрана:
- *       листать страницы и ленты в любую сторону, тянуть шторку от верхнего края;
- *     · приложил и повёл (или подержал) — стрелка прыгает под палец и идёт за ним, ничего не нажимая;
- *     · тап — нажатие там, где стоит стрелка; два тапа — двойное нажатие;
- *     · тап и сразу удержание — палец «зажат» в точке стрелки: долгое нажатие и перетаскивание.
+ *  ① «Свайпы» (MODE_TOUCH) — тачпад и есть экран, только уменьшенный. Никаких догадок: палец коснулся —
+ *     на экране в этом же месте началось касание, ведёт — касание движется, держит — держится,
+ *     отпустил — отпущено. Отсюда всё остальное получается само, как на самом телефоне: тап, двойной тап,
+ *     свайп в любую сторону, шторка от верхнего края, удержание (в TikTok у края — скорость ×2),
+ *     удержание и перетаскивание.
  *  ② «Мышь» (MODE_MOUSE) — трекпад: палец двигает курсор, двойной тап — нажатие,
  *     удержание — долгое нажатие, двойной тап с удержанием — перетаскивание.
- *  ▶ TikTok (MODE_FEED) — виртуальный палец: вверх/вниз — видео, влево/вправо — страницы,
+ *  ▶ TikTok (MODE_FEED) — виртуальный палец в удобной точке: вверх/вниз — видео, влево/вправо — страницы,
  *     тап — пауза, два тапа — лайк, удержание — палец держится на краю (скорость ×2).
  *
  * Во всех режимах: два пальца — прокрутка вслед за пальцами (вертикально и, если включено,
- * горизонтально), тап двумя пальцами, щипок; три пальца — тап и свайпы.
+ * горизонтально), тап двумя пальцами, щипок; три пальца — тап и свайпы. Если в режиме «Свайпы» к первому
+ * пальцу добавился второй, начатое касание отменяется (P_CANCEL) — случайного нажатия не будет.
  * Движок не зависит от Android и проверяется тестами.
  */
 class GestureEngine(private val sched: Sched, private val out: GestureOut) {
@@ -67,18 +68,22 @@ class GestureEngine(private val sched: Sched, private val out: GestureOut) {
     var doubleTapSlop = 45f
     var longPressTimeout = 500L
     var dragHoldTimeout = 190L
-    /** «Палец»: порог пройден быстрее этого времени после касания — это свайп, иначе прицеливание. */
-    var fingerFlickMs = 120L
-    /** «Палец»: держим на месте дольше — стрелка прыгает под палец. Короче — это тап. */
-    var fingerAimMs = 300L
-    var fingerSlop = 9f
-    var fingerDoubleTapMs = 280L
+    /** «Свайпы»: пока палец не ушёл дальше этого, касание на экране стоит неподвижно — удержание не дрожит. */
+    var touchSlop = 5f
+    /** «Свайпы»: палец стоит дольше — отклик «зажато». */
+    var touchHoldMs = 450L
+    /**
+     * «Свайпы»: палец уже держат (дольше touchLockMs) — мёртвая зона шире. При долгом удержании палец
+     * понемногу сползает, и без этого удержание превращалось бы в перетаскивание (в TikTok сбивалась бы ×2).
+     */
+    var touchLockMs = 300L
+    var touchLockSlop = 14f
     var feedSlop = 10f
-    var feedHoldMs = 220L
+    var feedHoldMs = 180L
 
     private enum class S {
         IDLE, ONE_PENDING, SECOND_PENDING, MOVING, LONG_DONE, DRAGGING,
-        F_PENDING, F_AIM, F_SWIPE,
+        D_TOUCH,
         T_PENDING, T_TOUCH,
         TWO_PENDING, SCROLLING, TWO_SWIPE, PINCHING, THREE_PENDING, DONE_WAIT,
     }
@@ -103,6 +108,7 @@ class GestureEngine(private val sched: Sched, private val out: GestureOut) {
     private var lastSpread = 1f
     private var scrollAlongX = false
     private var anchorKind = A_TAP
+    private var touchMoved = false
     private var timer: Any? = null
 
     val isIdle: Boolean get() = state == S.IDLE
@@ -123,19 +129,16 @@ class GestureEngine(private val sched: Sched, private val out: GestureOut) {
                         state = S.T_TOUCH
                         anchorKind = A_HOLD
                         out.feedback(FB_HEAVY)
-                        out.anchored(P_DOWN, A_HOLD, 0f, 0f)
+                        out.anchored(P_DOWN, A_HOLD, lastX, lastY)
                     }
                 }
             }
-            MODE_FINGER -> if (near && t - lastTapUpT <= fingerDoubleTapMs) secondPending() else {
-                state = S.F_PENDING
-                timer = sched.post(fingerAimMs) {
-                    if (state == S.F_PENDING) {
-                        state = S.F_AIM
-                        lastTapUpT = NEVER
-                        out.feedback(FB_TICK)
-                        out.aim(lastX, lastY)
-                    }
+            MODE_TOUCH -> {
+                state = S.D_TOUCH
+                touchMoved = false
+                out.direct(P_DOWN, x, y)
+                timer = sched.post(touchHoldMs) {
+                    if (state == S.D_TOUCH && !touchMoved) out.feedback(FB_HEAVY)
                 }
             }
             else -> if (near && t - lastTapUpT <= doubleTapTimeout) secondPending() else {
@@ -167,7 +170,8 @@ class GestureEngine(private val sched: Sched, private val out: GestureOut) {
     private fun endSingle() {
         when (state) {
             S.DRAGGING -> out.dragEnd()
-            S.F_SWIPE -> out.direct(P_UP, lastX, lastY)
+            // второй палец: начатый свайп завершаем, а неподвижное касание отменяем — это не нажатие
+            S.D_TOUCH -> if (touchMoved) out.direct(P_UP, lastX, lastY) else out.direct(P_CANCEL, downX, downY)
             S.T_TOUCH -> out.anchored(P_UP, anchorKind, lastX - downX, lastY - downY)
             S.SCROLLING -> out.scrollEnd()
             else -> {}
@@ -277,25 +281,15 @@ class GestureEngine(private val sched: Sched, private val out: GestureOut) {
             }
             S.MOVING, S.LONG_DONE -> out.move(dx, dy, dt)
             S.DRAGGING -> out.dragMove(dx, dy)
-            S.F_PENDING -> if (dist > fingerSlop) {
-                cancelTimer()
-                if (t - downT <= fingerFlickMs) {
-                    state = S.F_SWIPE
-                    out.direct(P_DOWN, downX, downY)
-                    out.direct(P_MOVE, p.x, p.y)
-                } else {
-                    state = S.F_AIM
-                    lastTapUpT = NEVER
-                    out.aim(p.x, p.y)
-                }
+            S.D_TOUCH -> {
+                if (!touchMoved && dist > (if (t - downT > touchLockMs) touchLockSlop else touchSlop)) { touchMoved = true; cancelTimer() }
+                if (touchMoved) out.direct(P_MOVE, p.x, p.y)
             }
-            S.F_AIM -> out.aim(p.x, p.y)
-            S.F_SWIPE -> out.direct(P_MOVE, p.x, p.y)
             S.T_PENDING -> if (dist > feedSlop) {
                 cancelTimer()
                 anchorKind = if (abs(fy) >= abs(fx)) (if (fy < 0) A_UP else A_DOWN) else (if (fx < 0) A_LEFT else A_RIGHT)
                 state = S.T_TOUCH
-                out.anchored(P_DOWN, anchorKind, 0f, 0f)
+                out.anchored(P_DOWN, anchorKind, downX, downY)
                 out.anchored(P_MOVE, anchorKind, fx, fy)
             }
             S.T_TOUCH -> if (anchorKind != A_HOLD) out.anchored(P_MOVE, anchorKind, fx, fy)
@@ -337,18 +331,20 @@ class GestureEngine(private val sched: Sched, private val out: GestureOut) {
                 if (tapToClick) { out.feedback(FB_TICK); out.click() }
                 lastTapUpT = t; lastTapX = x; lastTapY = y
             }
-            S.SECOND_PENDING, S.F_PENDING -> {
-                // «Мышь»: второй тап — нажатие; «Палец»: любой тап — нажатие там, где стрелка.
-                // Следующий быстрый тап даст ещё одно нажатие — на экране это двойной тап (лайк).
+            S.SECOND_PENDING -> {
+                // второй тап — нажатие; следующий быстрый тап даст ещё одно — на экране это двойной тап (лайк)
                 out.feedback(FB_TICK)
                 out.click()
                 lastTapUpT = t; lastTapX = x; lastTapY = y
             }
             S.DRAGGING -> out.dragEnd()
-            S.F_SWIPE -> out.direct(P_UP, x, y)
+            S.D_TOUCH -> if (touchMoved) out.direct(P_UP, x, y) else {
+                if (t - downT <= tapTimeout) out.feedback(FB_TICK)
+                out.direct(P_UP, downX, downY)
+            }
             S.T_PENDING -> {
                 out.feedback(FB_TICK)
-                out.anchored(P_DOWN, A_TAP, 0f, 0f)
+                out.anchored(P_DOWN, A_TAP, downX, downY)
                 out.anchored(P_UP, A_TAP, 0f, 0f)
             }
             S.T_TOUCH -> out.anchored(P_UP, anchorKind, x - downX, y - downY)
@@ -359,7 +355,7 @@ class GestureEngine(private val sched: Sched, private val out: GestureOut) {
 
     fun onCancel() {
         cancelTimer()
-        endSingle()
+        if (state == S.D_TOUCH) out.direct(P_CANCEL, lastX, lastY) else endSingle()
         state = S.IDLE
         lastTapUpT = NEVER
     }
@@ -370,7 +366,7 @@ class GestureEngine(private val sched: Sched, private val out: GestureOut) {
 
     companion object {
         const val MODE_MOUSE = 0
-        const val MODE_FINGER = 1
+        const val MODE_TOUCH = 1
         const val MODE_FEED = 2
 
         const val FB_TICK = 1
@@ -380,6 +376,7 @@ class GestureEngine(private val sched: Sched, private val out: GestureOut) {
         const val P_DOWN = 0
         const val P_MOVE = 1
         const val P_UP = 2
+        const val P_CANCEL = 3
 
         // точки, куда TikTok-режим ставит виртуальный палец
         const val A_TAP = 0

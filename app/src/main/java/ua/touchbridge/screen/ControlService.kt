@@ -71,6 +71,7 @@ class ControlService : AccessibilityService(), SharedPreferences.OnSharedPrefere
         L.apply(prefs.uiLang)
         overlay = Overlay(this)
         injector = Injector(this, main) { size }
+        injector.onLatch = { x, y, down -> overlay.finger(x, y, down) }
         text = TextOps(this)
         apps = AppCatalog(this)
         preview = Preview(this, main) { jpeg, w, h ->
@@ -227,6 +228,7 @@ class ControlService : AccessibilityService(), SharedPreferences.OnSharedPrefere
         fieldWatch = false
         previewOn = false
         preview.stop()
+        injector.latchOff()
         if (injector.streaming) injector.streamUp()
         overlay.keepAwake(false)
         wifiBoost?.off()
@@ -261,7 +263,7 @@ class ControlService : AccessibilityService(), SharedPreferences.OnSharedPrefere
         val max = am.getStreamMaxVolume(AudioManager.STREAM_MUSIC).coerceAtLeast(1)
         val vol = am.getStreamVolume(AudioManager.STREAM_MUSIC) * 100 / max
         val muted = if (Build.VERSION.SDK_INT >= 23) am.isStreamMute(AudioManager.STREAM_MUSIC) else vol == 0
-        link.send(P.STATUS, Status(pct.coerceIn(0, 100), plugged, isScreenOn(), muted || vol == 0, vol).encode())
+        link.send(P.STATUS, Status(pct.coerceIn(0, 100), plugged, isScreenOn(), muted || vol == 0, vol, injector.latched).encode())
     }
 
     private fun sendField() {
@@ -357,6 +359,7 @@ class ControlService : AccessibilityService(), SharedPreferences.OnSharedPrefere
                         when (ph) {
                             P.PH_DOWN -> { injector.streamDown(x, y); overlay.finger(x, y, true) }
                             P.PH_MOVE -> { injector.streamTo(x, y); overlay.finger(x, y, true) }
+                            P.PH_CANCEL -> { injector.streamCancel(); overlay.finger(x, y, false) }
                             else -> { injector.streamTo(x, y); injector.streamUp(); overlay.finger(x, y, false) }
                         }
                     } else {
@@ -364,6 +367,7 @@ class ControlService : AccessibilityService(), SharedPreferences.OnSharedPrefere
                         when (ph) {
                             P.PH_DOWN -> { injector.streamDown(cx, cy); overlay.moveCursor(cx, cy); overlay.ripple() }
                             P.PH_MOVE -> { injector.streamTo(cx, cy); overlay.moveCursor(cx, cy) }
+                            P.PH_CANCEL -> injector.streamCancel()
                             else -> { injector.streamTo(cx, cy); injector.streamUp() }
                         }
                         sendCursor(ph != P.PH_MOVE)
@@ -378,9 +382,13 @@ class ControlService : AccessibilityService(), SharedPreferences.OnSharedPrefere
                 P.TEXT_UNDO -> { text.undo()?.let { toast(s, it) }; scheduleField() }
                 P.IME_ENTER -> { text.enter()?.let { toast(s, it) }; scheduleField(400) }
                 P.APPS_GET -> sendApps(s)
-                P.APP_LAUNCH -> if (!apps.launch(r.str(256))) toast(s, tr("Не удалось открыть", "Не вдалося відкрити", "Could not open"))
+                P.APP_LAUNCH -> {
+                    setHold(false)
+                    if (!apps.launch(r.str(256))) toast(s, tr("Не удалось открыть", "Не вдалося відкрити", "Could not open"))
+                }
                 P.APP_OPEN_NAME -> {
                     val name = r.str(256)
+                    setHold(false)
                     val a = apps.find(name)
                     if (a != null && apps.launch(a.pkg)) toast(s, tr("Открываю: ", "Відкриваю: ", "Opening: ") + a.label)
                     else toast(s, tr("Не нашёл приложение «$name»", "Не знайшов застосунок «$name»", "App “$name” not found"))
@@ -435,6 +443,16 @@ class ControlService : AccessibilityService(), SharedPreferences.OnSharedPrefere
         "The screen device needs Android $v or newer",
     )
 
+    /**
+     * «×2»: виртуальный палец прижат у левого края экрана — TikTok, Reels и Shorts ускоряют видео, пока его
+     * держат. После каждого жеста палец возвращается сам (см. Injector).
+     */
+    private fun setHold(on: Boolean) {
+        if (on == injector.latched) return
+        if (on) injector.latchOn(size[0] * 0.07f, size[1] * 0.40f) else injector.latchOff()
+        sendStatus()
+    }
+
     private fun perform(s: ScreenServer.Session, a: Act) {
         val w = size[0].toFloat()
         val h = size[1].toFloat()
@@ -442,7 +460,14 @@ class ControlService : AccessibilityService(), SharedPreferences.OnSharedPrefere
             toast(s, needAndroid(when (a.minSdk) { 24 -> 7; 26 -> 8; 28 -> 9; 30 -> 11; else -> a.minSdk }))
             return
         }
+        // «×2» держит палец на экране: уходим из приложения — отпускаем, иначе он зажал бы что-нибудь на рабочем столе
         when (a) {
+            Act.HOME, Act.RECENTS, Act.NOTIFICATIONS, Act.QUICK, Act.POWER_MENU, Act.SCREEN, Act.ASSISTANT -> setHold(false)
+            Act.BACK -> injector.latchPause(700)
+            else -> {}
+        }
+        when (a) {
+            Act.SPEED -> setHold(!injector.latched)
             Act.BACK -> performGlobalAction(GLOBAL_ACTION_BACK)
             Act.HOME -> performGlobalAction(GLOBAL_ACTION_HOME)
             Act.RECENTS -> performGlobalAction(GLOBAL_ACTION_RECENTS)

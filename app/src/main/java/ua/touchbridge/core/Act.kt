@@ -13,6 +13,7 @@ enum class Act(val id: String, val icon: String, val where: Where, val toggle: B
     MODE1("mode1", "one", Where.PAD, toggle = true),
     MODE2("mode2", "two", Where.PAD, toggle = true),
     TIKTOK("tiktok", "feed", Where.PAD, toggle = true),
+    SPEED("speed", "speed", Where.SCREEN, toggle = true, minSdk = 26),
     BACK("back", "back", Where.SCREEN),
     FORWARD("forward", "forward", Where.SCREEN, minSdk = 24),
     HOME("home", "home", Where.SCREEN),
@@ -42,14 +43,16 @@ enum class Act(val id: String, val icon: String, val where: Where, val toggle: B
     SWIPE_RIGHT("swipe_right", "swipe_right", Where.SCREEN, minSdk = 24),
     PREVIEW("preview", "preview", Where.PAD, toggle = true, minSdk = 30),
     NIGHT("night", "moon", Where.PAD, toggle = true),
+    ROTATE("rotate", "rotate", Where.PAD, toggle = true),
     NONE("none", "none", Where.NONE);
 
     val title: String
         get() = when (this) {
             VOICE -> tr("Голос", "Голос", "Voice")
-            MODE1 -> tr("Палец", "Палець", "Finger")
+            MODE1 -> tr("Свайпы", "Свайпи", "Swipes")
             MODE2 -> tr("Мышь", "Миша", "Mouse")
             TIKTOK -> "TikTok"
+            SPEED -> "×2"
             BACK -> tr("Назад", "Назад", "Back")
             FORWARD -> tr("Вперёд", "Вперед", "Forward")
             HOME -> tr("Домой", "Додому", "Home")
@@ -79,6 +82,7 @@ enum class Act(val id: String, val icon: String, val where: Where, val toggle: B
             SWIPE_RIGHT -> tr("Свайп вправо", "Свайп праворуч", "Swipe right")
             PREVIEW -> tr("Мини-экран", "Міні-екран", "Mini screen")
             NIGHT -> tr("Ночь", "Ніч", "Night")
+            ROTATE -> tr("Поворот", "Поворот", "Rotate")
             NONE -> tr("Нет действия", "Без дії", "No action")
         }
 
@@ -86,15 +90,21 @@ enum class Act(val id: String, val icon: String, val where: Where, val toggle: B
     val hint: String
         get() = when (this) {
             VOICE -> tr("Скажите — текст появится в поле на экране", "Скажіть — текст з'явиться в полі на екрані", "Speak — text goes into the field on the screen")
-            MODE1 -> tr("Режим ①: панель — как сам экран. Быстрый мазок — свайп, приложил и повёл — стрелка, тап — нажать",
-                "Режим ①: панель — як сам екран. Швидкий мазок — свайп, приклав і повів — стрілка, тап — натиснути",
-                "Mode ①: the pad is the screen. Quick flick — swipe, rest and slide — pointer, tap — click")
+            MODE1 -> tr("Режим ①: панель — сам экран. Где коснулись — там касание: свайп листает, тап нажимает, держите — палец держится",
+                "Режим ①: панель — сам екран. Де торкнулися — там дотик: свайп гортає, тап натискає, тримаєте — палець тримається",
+                "Mode ①: the pad is the screen. A touch lands where you touch: swipe scrolls, tap clicks, hold keeps the finger down")
             MODE2 -> tr("Режим ②: трекпад с курсором, два пальца листают в любую сторону",
                 "Режим ②: трекпад із курсором, два пальці гортають у будь-який бік",
                 "Mode ②: trackpad with a cursor, two fingers scroll any way")
             TIKTOK -> tr("Как в TikTok: вверх/вниз — видео, влево — профиль, вправо — назад, тап — пауза, 2× тап — лайк, держать — ×2",
                 "Як у TikTok: вгору/вниз — відео, ліворуч — профіль, праворуч — назад, тап — пауза, 2× тап — лайк, тримати — ×2",
                 "Like TikTok: up/down — videos, left — profile, right — back, tap — pause, double tap — like, hold — 2×")
+            SPEED -> tr("Держит палец у края экрана — TikTok, Reels и Shorts идут на скорости ×2. После каждого свайпа палец возвращается сам (Android 8+ на экране)",
+                "Тримає палець біля краю екрана — TikTok, Reels і Shorts ідуть на швидкості ×2. Після кожного свайпа палець повертається сам (Android 8+ на екрані)",
+                "Keeps a finger on the screen edge — TikTok, Reels and Shorts play at 2×. The finger returns by itself after every swipe (Android 8+ on the screen)")
+            ROTATE -> tr("Закрепить пульт вертикально или горизонтально (две зоны: мышь и свайпы)",
+                "Закріпити пульт вертикально або горизонтально (дві зони: миша і свайпи)",
+                "Lock the remote upright or sideways (two zones: mouse and swipes)")
             SWIPE_LEFT -> tr("Перелистнуть страницу влево", "Перегорнути сторінку ліворуч", "Flip the page to the left")
             SWIPE_RIGHT -> tr("Перелистнуть страницу вправо", "Перегорнути сторінку праворуч", "Flip the page to the right")
             FORWARD -> tr("Свайп влево по экрану: следующее фото, вкладка", "Свайп ліворуч: наступне фото, вкладка", "Swipe left: next photo or tab")
@@ -118,13 +128,13 @@ enum class Act(val id: String, val icon: String, val where: Where, val toggle: B
         val tileChoices: List<Act> get() = values().filter { it != NONE && it != CLICK && it != LONG_PRESS }
 
         /** Что можно назначить на жест. */
-        val gestureChoices: List<Act> get() = values().filter { it != MODE1 && it != MODE2 && it != PREVIEW && it != NIGHT && it != TIKTOK }
+        val gestureChoices: List<Act> get() = values().filter { it != MODE1 && it != MODE2 && it != PREVIEW && it != NIGHT && it != TIKTOK && it != ROTATE }
 
         /** Верхняя панель: то, что нужно изредка. */
         val defaultTiles = listOf(VOICE, KEYBOARD, APPS, SCREEN)
 
         /** Нижняя панель под большим пальцем: режимы, навигация, громкость. */
-        val defaultBottomTiles = listOf(MODE1, MODE2, TIKTOK, BACK, FORWARD, HOME, MUTE, VOL_DOWN, VOL_UP)
+        val defaultBottomTiles = listOf(MODE1, MODE2, TIKTOK, SPEED, BACK, FORWARD, HOME, MUTE, VOL_DOWN, VOL_UP)
     }
 }
 

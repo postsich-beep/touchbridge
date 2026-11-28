@@ -41,6 +41,8 @@ object VoiceCommands {
         "предыдущее" to Act.SWIPE_DOWN, "предыдущий" to Act.SWIPE_DOWN, "предыдущее видео" to Act.SWIPE_DOWN,
         "попереднє" to Act.SWIPE_DOWN, "previous" to Act.SWIPE_DOWN,
         "лайк" to Act.LIKE, "поставь лайк" to Act.LIKE, "нравится" to Act.LIKE, "вподобати" to Act.LIKE, "like" to Act.LIKE,
+        "ускорь" to Act.SPEED, "ускорение" to Act.SPEED, "скорость" to Act.SPEED, "быстрее" to Act.SPEED,
+        "прискор" to Act.SPEED, "швидкість" to Act.SPEED, "швидше" to Act.SPEED, "speed" to Act.SPEED, "faster" to Act.SPEED,
         "скриншот" to Act.SCREENSHOT, "снимок экрана" to Act.SCREENSHOT, "знімок екрана" to Act.SCREENSHOT,
         "screenshot" to Act.SCREENSHOT,
         "выключи экран" to Act.SCREEN, "погаси экран" to Act.SCREEN, "включи экран" to Act.SCREEN,

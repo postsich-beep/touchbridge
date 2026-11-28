@@ -21,8 +21,6 @@ interface Sink {
     fun pinch(scale: Float)
     /** Живое касание в долях экрана; ghost — не трогать курсор, показать «призрак пальца». */
     fun direct(phase: Int, nx: Float, ny: Float, ghost: Boolean)
-    /** Поставить курсор в точку экрана (доли), ничего не нажимая. */
-    fun point(nx: Float, ny: Float)
     fun action(a: Act)
     /** Начало/конец одного события сенсора: движения внутри него можно склеить в одну команду. */
     fun batch(on: Boolean) {}
@@ -37,7 +35,6 @@ object NoSink : Sink {
     override fun scroll(phase: Int, dx: Float, dy: Float) {}
     override fun pinch(scale: Float) {}
     override fun direct(phase: Int, nx: Float, ny: Float, ghost: Boolean) {}
-    override fun point(nx: Float, ny: Float) {}
     override fun action(a: Act) {}
 }
 
@@ -66,7 +63,6 @@ class TbSink : Sink {
             P.MOVE -> Pad.send(P.MOVE, Out().f32(pa).f32(pb).done())
             P.DRAG -> Pad.send(P.DRAG, Out().u8(P.PH_MOVE).f32(pa).f32(pb).done())
             P.SCROLL -> Pad.send(P.SCROLL, Out().u8(P.PH_MOVE).f32(pa).f32(pb).done())
-            P.POINT -> Pad.send(P.POINT, Out().f32(pa).f32(pb).done())
             P.TOUCH_ABS -> Pad.send(P.TOUCH_ABS, Out().u8(P.PH_MOVE).f32(pa).f32(pb).u8(1).done())
         }
         pend = 0; pa = 0f; pb = 0f
@@ -89,7 +85,6 @@ class TbSink : Sink {
         if (phase == P.PH_MOVE && ghost) put(P.TOUCH_ABS, nx, ny, false)
         else { flush(); Pad.send(P.TOUCH_ABS, Out().u8(phase).f32(nx).f32(ny).u8(if (ghost) 1 else 0).done()) }
     }
-    override fun point(nx: Float, ny: Float) = put(P.POINT, nx, ny, false)
     override fun action(a: Act) { flush(); Pad.send(P.ACTION, Out().str(a.id).done()) }
 }
 
@@ -99,7 +94,7 @@ class TbSink : Sink {
  */
 class PadController(ctx: Context, private val prefs: Prefs, var sink: Sink, private val onPadAction: (Act) -> Unit) : GestureOut {
     private val vibrator: Vibrator? = ctx.getSystemService(Context.VIBRATOR_SERVICE) as? Vibrator
-    /** Перевод точки тачпада (dp) в доли экрана для режима «Палец». */
+    /** Перевод точки тачпада (dp) в доли экрана для режима «Свайпы». */
     var mapDirect: (Float, Float) -> FloatArray = { x, y -> floatArrayOf(x, y) }
     /** Размер тачпада в dp — чтобы движение пальца в TikTok-режиме переводить в доли экрана. */
     var padSize: () -> FloatArray = { floatArrayOf(360f, 500f) }
@@ -154,20 +149,23 @@ class PadController(ctx: Context, private val prefs: Prefs, var sink: Sink, priv
 
     override fun gesture(g: Gest) = run(prefs.gesture(g))
 
-    override fun aim(x: Float, y: Float) {
-        val n = mapDirect(x, y)
-        sink.point(n[0].coerceIn(0f, 1f), n[1].coerceIn(0f, 1f))
-    }
-
+    /** Режим «Свайпы»: точка тачпада — та же точка экрана. */
     override fun direct(phase: Int, x: Float, y: Float) {
         val n = mapDirect(x, y)
-        sink.direct(phase, n[0].coerceIn(0f, 1f), n[1].coerceIn(0f, 1f), true)
+        val ph = when (phase) {
+            GestureEngine.P_DOWN -> P.PH_DOWN
+            GestureEngine.P_MOVE -> P.PH_MOVE
+            GestureEngine.P_CANCEL -> P.PH_CANCEL
+            else -> P.PH_UP
+        }
+        sink.direct(ph, n[0].coerceIn(0f, 1f), n[1].coerceIn(0f, 1f), true)
     }
 
     /**
      * Режим TikTok: на экране работает настоящий виртуальный палец, поэтому всё ведёт себя как в самом
      * TikTok. Палец ставится в безопасную точку (мимо кнопок справа), откуда хватает хода в нужную сторону:
-     * тап и двойной тап — центр; вверх/вниз — лента; влево/вправо — страницы; удержание — левый край (×2).
+     * тап и двойной тап — центр; вверх/вниз — лента; влево/вправо — страницы; удержание — край видео (×2),
+     * левый или правый — с какой стороны тачпада держат палец.
      */
     override fun anchored(phase: Int, kind: Int, dx: Float, dy: Float) {
         when (phase) {
@@ -177,7 +175,10 @@ class PadController(ctx: Context, private val prefs: Prefs, var sink: Sink, priv
                     GestureEngine.A_DOWN -> { anchorX = 0.5f; anchorY = 0.28f }
                     GestureEngine.A_LEFT -> { anchorX = 0.82f; anchorY = 0.36f }
                     GestureEngine.A_RIGHT -> { anchorX = 0.18f; anchorY = 0.36f }
-                    GestureEngine.A_HOLD -> { anchorX = 0.10f; anchorY = 0.40f }
+                    GestureEngine.A_HOLD -> {
+                        // справа у края — кнопки TikTok, поэтому там держим выше них
+                        if (dx > padSize()[0] / 2f) { anchorX = 0.93f; anchorY = 0.30f } else { anchorX = 0.07f; anchorY = 0.40f }
+                    }
                     else -> { anchorX = 0.5f; anchorY = 0.5f }
                 }
                 touchX = anchorX; touchY = anchorY

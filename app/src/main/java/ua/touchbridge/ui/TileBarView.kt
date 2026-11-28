@@ -18,6 +18,7 @@ import kotlin.math.abs
  * как плитки в шторке телефона. В ряду до 6 плиток (на планшете больше); неполный ряд растягивается
  * на всю ширину — кнопки получаются крупнее. Если плиток больше, чем помещается, — листаются
  * страницами (свайп по панели). Долгое нажатие — редактор плиток.
+ * compact — один плотный ряд без подписей: строка над зонами в горизонтальном пульте.
  */
 class TileBarView(ctx: Context) : View(ctx) {
     var tiles: List<Act> = emptyList()
@@ -28,6 +29,8 @@ class TileBarView(ctx: Context) : View(ctx) {
         set(v) { field = v; requestLayout() }
     var night = false
         set(v) { field = v; invalidate() }
+    var compact = false
+        set(v) { if (field != v) { field = v; page = 0; requestLayout(); invalidate() } }
     var isActive: (Act) -> Boolean = { false }
     var isEnabled: (Act) -> Boolean = { true }
     var iconFor: (Act) -> String = { it.icon }
@@ -47,10 +50,18 @@ class TileBarView(ctx: Context) : View(ctx) {
     private var longFired = false
     private val longRunnable = Runnable { longFired = true; pressed = -1; invalidate(); onLong() }
 
-    private val rowH: Float get() = (if (labels) 62f else 50f) * d
-    private fun colsFor(w: Int): Int = if (w >= 600 * d) (w / (70 * d)).toInt().coerceIn(6, 10) else 6
+    private val showLabels: Boolean get() = labels && !compact
+    private val rowCount: Int get() = if (compact) 1 else rows
+    private val rowH: Float get() = (if (compact) 44f else if (showLabels) 62f else 50f) * d
+    private val topPad: Float get() = (if (compact) 1f else 3f) * d
+    private val radius: Float get() = (if (compact) 17f else 19f) * d
+    private fun colsFor(w: Int): Int = when {
+        compact -> (w / (32 * d)).toInt().coerceAtLeast(3)
+        w >= 600 * d -> (w / (70 * d)).toInt().coerceIn(6, 10)
+        else -> 6
+    }
     private val cols: Int get() = colsFor(width)
-    private val perPage: Int get() = rows * cols
+    private val perPage: Int get() = rowCount * cols
     private val pages: Int get() = if (tiles.isEmpty()) 1 else (tiles.size + perPage - 1) / perPage
     private val dotsH: Float get() = if (pages > 1) 10 * d else 0f
 
@@ -63,18 +74,18 @@ class TileBarView(ctx: Context) : View(ctx) {
     override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
         val w = MeasureSpec.getSize(widthMeasureSpec)
         val c = colsFor(w)
-        val pp = rows * c
+        val pp = rowCount * c
         val n = if (tiles.isEmpty()) 1 else (tiles.size + pp - 1) / pp
-        val usedRows = if (n > 1) rows else ((tiles.size + c - 1) / c).coerceIn(1, rows)
-        val h = usedRows * rowH + (if (n > 1) 10 * d else 0f) + 6 * d
+        val usedRows = if (n > 1) rowCount else ((tiles.size + c - 1) / c).coerceIn(1, rowCount)
+        val h = usedRows * rowH + (if (n > 1) 10 * d else 0f) + (if (compact) 2 * d else 6 * d)
         setMeasuredDimension(w, h.toInt())
     }
 
     private fun icon(name: String) = icons.getOrPut(name) { IconDrawable(context, name) }
 
     private fun index(x: Float, y: Float): Int {
-        val r = ((y - 3 * d) / rowH).toInt()
-        if (y < 3 * d || r < 0 || r >= rows) return -1
+        val r = ((y - topPad) / rowH).toInt()
+        if (y < topPad || r < 0 || r >= rowCount) return -1
         val n = inRow(r)
         if (n == 0) return -1
         val c = (x / (width / n.toFloat())).toInt().coerceIn(0, n - 1)
@@ -117,7 +128,7 @@ class TileBarView(ctx: Context) : View(ctx) {
     }
 
     /** Плитки-режимы рисуются кружками: выбранный — залит белым, остальные — тонким контуром. */
-    private fun isMode(a: Act) = a == Act.MODE1 || a == Act.MODE2 || a == Act.TIKTOK
+    private fun isMode(a: Act) = a == Act.MODE1 || a == Act.MODE2 || a == Act.TIKTOK || a == Act.SPEED
 
     override fun onDraw(c: Canvas) {
         val dim = if (night) 0.35f else 1f
@@ -129,28 +140,30 @@ class TileBarView(ctx: Context) : View(ctx) {
             val r = k / cols
             val col = k % cols
             val cw = width / inRow(r).toFloat()
-            cell.set(col * cw, 3 * d + r * rowH, (col + 1) * cw, 3 * d + (r + 1) * rowH)
+            cell.set(col * cw, topPad + r * rowH, (col + 1) * cw, topPad + (r + 1) * rowH)
             val cx = cell.centerX()
-            val iconY = cell.top + (if (labels) 22f else 25f) * d
+            // в плотной строке на узком телефоне кружки сжимаются, чтобы не касаться соседей
+            val rr = minOf(radius, cw / 2 - 1.5f * d)
+            val iconY = if (compact) cell.centerY() else cell.top + (if (showLabels) 22f else 25f) * d
             val active = isActive(a)
             val enabled = isEnabled(a)
             val alpha = ((if (enabled) 1f else 0.3f) * dim * 255).toInt()
             if (pressed == i) {
                 fill.style = Paint.Style.FILL; fill.color = C.CARD2
-                c.drawCircle(cx, iconY, 22 * d, fill)
+                c.drawCircle(cx, iconY, rr + 3 * d, fill)
             }
             when {
                 active -> {
                     fill.style = Paint.Style.FILL; fill.color = C.TEXT; fill.alpha = alpha
-                    c.drawCircle(cx, iconY, 19 * d, fill)
+                    c.drawCircle(cx, iconY, rr, fill)
                 }
                 a == Act.VOICE -> {
                     fill.style = Paint.Style.STROKE; fill.strokeWidth = 1.6f * d; fill.color = C.ACCENT; fill.alpha = alpha
-                    c.drawCircle(cx, iconY, 19 * d, fill)
+                    c.drawCircle(cx, iconY, rr, fill)
                 }
                 isMode(a) -> {
                     fill.style = Paint.Style.STROKE; fill.strokeWidth = 1.3f * d; fill.color = C.DIM; fill.alpha = (alpha * 0.8f).toInt()
-                    c.drawCircle(cx, iconY, 19 * d, fill)
+                    c.drawCircle(cx, iconY, rr, fill)
                 }
             }
             val ic = icon(iconFor(a))
@@ -158,10 +171,10 @@ class TileBarView(ctx: Context) : View(ctx) {
             ic.background = if (active) C.TEXT else C.BG
             ic.strokeWidth = if (isMode(a) && a != Act.TIKTOK) 2.1f else 1.7f
             ic.alpha = alpha
-            val s = (22 * d).toInt()
+            val s = ((if (compact) 21 else 22) * d).toInt()
             ic.setBounds((cx - s / 2).toInt(), (iconY - s / 2).toInt(), (cx + s / 2).toInt(), (iconY + s / 2).toInt())
             ic.draw(c)
-            if (labels) {
+            if (showLabels) {
                 label.alpha = (alpha * 0.8f).toInt()
                 val t = TextUtils.ellipsize(a.title, label, cw - 6 * d, TextUtils.TruncateAt.END).toString()
                 c.drawText(t, cx, cell.top + 52 * d, label)

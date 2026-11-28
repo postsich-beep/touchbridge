@@ -68,6 +68,8 @@ object P {
     const val PH_DOWN = 0
     const val PH_MOVE = 1
     const val PH_UP = 2
+    /** Касание отменено (не нажатие): приложение на экране получает «отмену», а не «отпустили». */
+    const val PH_CANCEL = 3
 
     // флаги возможностей экрана (WELCOME.caps)
     const val CAP_GESTURES = 1        // Android 7+: тапы и свайпы
@@ -157,13 +159,14 @@ class Welcome(val width: Int, val height: Int, val density: Float, val sdk: Int,
 }
 
 /** Состояние экрана: батарея, экран, звук. */
-class Status(val battery: Int, val charging: Boolean, val screenOn: Boolean, val muted: Boolean, val volume: Int) {
-    fun encode(): ByteArray = Out().u8(battery).bool(charging).bool(screenOn).bool(muted).u8(volume).done()
+/** hold — включено «×2»: виртуальный палец держится у края экрана (версия 1.0.6+). */
+class Status(val battery: Int, val charging: Boolean, val screenOn: Boolean, val muted: Boolean, val volume: Int, val hold: Boolean = false) {
+    fun encode(): ByteArray = Out().u8(battery).bool(charging).bool(screenOn).bool(muted).u8(volume).bool(hold).done()
 
     companion object {
         fun decode(b: ByteArray): Status {
             val r = In(b)
-            return Status(r.u8(), r.bool(), r.bool(), r.bool(), r.u8())
+            return Status(r.u8(), r.bool(), r.bool(), r.bool(), r.u8(), r.has() && r.bool())
         }
     }
 }

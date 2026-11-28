@@ -33,6 +33,8 @@ class Rec : GestureOut {
     var scrolled = 0f
     var scrolledX = 0f
     var lastAnchored = floatArrayOf(0f, 0f)
+    var lastDirect = floatArrayOf(0f, 0f)
+    var directMoves = 0
     override fun move(dx: Float, dy: Float, dtMs: Long) { moved += dx; log.add("move") }
     override fun click() { log.add("click") }
     override fun longPress() { log.add("long") }
@@ -44,8 +46,7 @@ class Rec : GestureOut {
     override fun scrollEnd() { log.add("scrollEnd") }
     override fun pinch(scale: Float) { log.add("pinch") }
     override fun gesture(g: Gest) { log.add(g.id) }
-    override fun aim(x: Float, y: Float) { log.add("aim") }
-    override fun direct(phase: Int, x: Float, y: Float) { log.add("direct$phase") }
+    override fun direct(phase: Int, x: Float, y: Float) { lastDirect = floatArrayOf(x, y); if (phase == 1) directMoves++; log.add("direct$phase") }
     override fun anchored(phase: Int, kind: Int, dx: Float, dy: Float) { lastAnchored = floatArrayOf(dx, dy); log.add("a$phase:$kind") }
     override fun feedback(kind: Int) {}
     /** Без промежуточных движений. */
@@ -187,44 +188,92 @@ class GestureEngineTest {
         assertEquals(0f, r.scrolled, 0.01f) // ось зафиксирована
     }
 
-    // ---- режим ① «Палец»
+    // ---- режим ① «Свайпы»: панель — сам экран
 
-    @Test fun fingerQuickFlickIsRealSwipe() {
-        e.mode = GestureEngine.MODE_FINGER
+    @Test fun touchStartsAtOnceAndFollowsTheFinger() {
+        e.mode = GestureEngine.MODE_TOUCH
         at(0); e.onDown(0, 100f, 300f)
+        assertEquals(listOf("direct0"), r.events())          // касание началось сразу, без ожиданий
+        assertEquals(100f, r.lastDirect[0], 0.01f); assertEquals(300f, r.lastDirect[1], 0.01f)
         for (i in 1..6) { at(i * 10L); e.onMove(i * 10L, one(100f, 300f - i * 12f)) }
         at(80); e.onUp(80, 100f, 228f)
         assertEquals(listOf("direct0", "direct2"), r.events())
+        assertEquals(6, r.directMoves)
+        assertEquals(228f, r.lastDirect[1], 0.01f)
     }
 
-    @Test fun fingerRestThenSlideAimsAndTapClicks() {
-        e.mode = GestureEngine.MODE_FINGER
+    @Test fun touchSlowDragIsTheSameTouch() {
+        e.mode = GestureEngine.MODE_TOUCH
         at(0); e.onDown(0, 50f, 50f)
-        at(210); e.onMove(210, one(50f, 70f))   // сначала приложил, потом повёл — стрелка
-        at(260); e.onMove(260, one(60f, 90f))
-        at(400); e.onUp(400, 60f, 90f)
-        assertEquals(listOf("aim", "aim"), r.events())
-        tap(1000, 200f, 200f)                    // тап где угодно — нажатие там, где стрелка
-        assertEquals(listOf("aim", "aim", "click"), r.events())
+        at(600); e.onMove(600, one(50f, 90f))                // подержал и повёл — то же касание, никаких «режимов»
+        at(900); e.onMove(900, one(80f, 140f))
+        at(1200); e.onUp(1200, 80f, 140f)
+        assertEquals(listOf("direct0", "direct2"), r.events())
+        assertEquals(2, r.directMoves)
     }
 
-    @Test fun fingerHoldBringsPointerUnderFinger() {
-        e.mode = GestureEngine.MODE_FINGER
-        at(0); e.onDown(0, 50f, 50f)
-        at(500); e.onUp(500, 50f, 50f)
-        assertEquals(listOf("aim"), r.events())
+    @Test fun touchTapIsPressAndReleaseAtTheSamePoint() {
+        e.mode = GestureEngine.MODE_TOUCH
+        at(0); e.onDown(0, 200f, 120f)
+        at(30); e.onMove(30, one(202f, 121f))                // дрожание пальца не сдвигает касание
+        at(70); e.onUp(70, 203f, 122f)
+        assertEquals(listOf("direct0", "direct2"), r.events())
+        assertEquals(0, r.directMoves)
+        assertEquals(200f, r.lastDirect[0], 0.01f); assertEquals(120f, r.lastDirect[1], 0.01f)
+        tap(300, 200f, 120f)                                 // второй тап — на экране получится двойной
+        assertEquals(listOf("direct0", "direct2", "direct0", "direct2"), r.events())
     }
 
-    @Test fun fingerDoubleTapAndTapHoldDrag() {
-        e.mode = GestureEngine.MODE_FINGER
-        tap(0); tap(150)
-        assertEquals(listOf("click", "click"), r.events())
-        r.log.clear()
-        tap(2000)
-        at(2150); e.onDown(2150, 100f, 100f)
-        at(2500); e.onMove(2500, one(140f, 100f))
-        at(2600); e.onUp(2600, 140f, 100f)
-        assertEquals(listOf("click", "dragStart", "dragEnd"), r.events())
+    @Test fun touchHoldStaysDownUntilRelease() {
+        e.mode = GestureEngine.MODE_TOUCH
+        at(0); e.onDown(0, 20f, 200f)
+        at(1500); e.onMove(1500, one(21f, 202f))
+        at(4000)
+        assertEquals(listOf("direct0"), r.events())          // держим — палец на экране прижат (TikTok: ×2)
+        assertEquals(0, r.directMoves)
+        e.onUp(4000, 21f, 202f)
+        assertEquals(listOf("direct0", "direct2"), r.events())
+    }
+
+    @Test fun touchHoldForgivesFingerDriftButStillDrags() {
+        e.mode = GestureEngine.MODE_TOUCH
+        at(0); e.onDown(0, 20f, 200f)
+        at(2000); e.onMove(2000, one(24f, 209f))             // палец сполз на ~10 dp — удержание не сбивается
+        at(5000); e.onMove(5000, one(27f, 208f))
+        assertEquals(0, r.directMoves)
+        at(6000); e.onMove(6000, one(20f, 240f))             // а настоящее движение — перетаскивание
+        at(6100); e.onUp(6100, 20f, 260f)
+        assertEquals(listOf("direct0", "direct2"), r.events())
+        assertEquals(1, r.directMoves)
+        assertEquals(260f, r.lastDirect[1], 0.01f)
+    }
+
+    @Test fun touchSecondFingerCancelsInsteadOfTapping() {
+        e.mode = GestureEngine.MODE_TOUCH
+        at(0); e.onDown(0, 100f, 300f)
+        at(60); e.onPointerDown(60, two(100f, 300f))
+        assertEquals(listOf("direct0", "direct3"), r.events()) // отмена, а не нажатие
+        at(80); e.onMove(80, two(100f, 280f))
+        at(100); e.onMove(100, two(100f, 240f))
+        at(120); e.onPointerUp(120, one(100f, 240f)); e.onUp(130, 100f, 240f)
+        assertEquals(listOf("direct0", "direct3", "scrollStart", "scrollEnd"), r.events())
+    }
+
+    @Test fun touchSwipeEndsWhenSecondFingerLands() {
+        e.mode = GestureEngine.MODE_TOUCH
+        at(0); e.onDown(0, 100f, 300f)
+        at(20); e.onMove(20, one(100f, 270f))
+        at(40); e.onPointerDown(40, two(100f, 270f))
+        assertEquals(listOf("direct0", "direct2"), r.events())
+    }
+
+    @Test fun touchIsCancelledWhenThePadLosesIt() {
+        e.mode = GestureEngine.MODE_TOUCH
+        at(0); e.onDown(0, 100f, 300f)
+        at(20); e.onMove(20, one(100f, 270f))
+        e.onCancel()
+        assertEquals(listOf("direct0", "direct3"), r.events())
+        assertTrue(e.isIdle)
     }
 
     // ---- режим TikTok
@@ -259,6 +308,7 @@ class GestureEngineTest {
         at(1000); e.onDown(1000, 50f, 50f)        // держим — палец на краю видео (×2), пока не отпустим
         at(1900)
         assertEquals(listOf("a0:5"), r.events())
+        assertEquals(50f, r.lastAnchored[0], 0.01f)   // где держим на тачпаде — с той стороны и край видео
         e.onMove(1900, one(90f, 60f))             // движение при удержании не превращается в свайп
         at(2500); e.onUp(2500, 90f, 60f)
         assertEquals(listOf("a0:5", "a2:5"), r.events())

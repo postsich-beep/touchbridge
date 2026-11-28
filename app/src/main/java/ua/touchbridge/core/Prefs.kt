@@ -81,14 +81,16 @@ class Prefs(ctx: Context) {
     var backKey: Boolean get() = sp.getBoolean("back_key", true); set(v) = put("back_key", v)
     var tileRows: Int get() = sp.getInt("tile_rows", 2); set(v) = put("tile_rows", v)
     var tileLabels: Boolean get() = sp.getBoolean("tile_labels", true); set(v) = put("tile_labels", v)
-    /** "mouse" или "touch". */
+    /** Режим одного пальца в вертикальном пульте: "finger" — ① свайпы (панель = экран), "mouse" — ②, "tiktok". */
     var padMode: String
         get() = when (val m = s("pad_mode", "mouse")) { "finger", "tiktok" -> m; "touch" -> "finger"; else -> "mouse" }
         set(v) = put("pad_mode", v)
     /** Два пальца влево/вправо листают страницы вживую. Выключено — работают назначенные жесты. */
     var panHorizontal: Boolean get() = sp.getBoolean("pan_h", true); set(v) = put("pan_h", v)
-    /** "auto", "portrait", "landscape". */
+    /** "auto" — по повороту телефона, "portrait", "landscape" (две зоны: мышь и свайпы). */
     var orientation: String get() = s("orientation", "auto"); set(v) = put("orientation", v)
+    /** Горизонтальный пульт: зона свайпов слева, мышь справа (по умолчанию наоборот). */
+    var swapZones: Boolean get() = sp.getBoolean("swap_zones", false); set(v) = put("swap_zones", v)
     var keepPadAwake: Boolean get() = sp.getBoolean("pad_awake", true); set(v) = put("pad_awake", v)
     var night: Boolean get() = sp.getBoolean("night", false); set(v) = put("night", v)
     var voiceLang: String get() = s("voice_lang", "auto"); set(v) = put("voice_lang", v)
@@ -118,10 +120,20 @@ class Prefs(ctx: Context) {
      * У тех, кто менял набор плиток, из верхней панели убирается только то, что переехало.
      */
     fun migrateTiles() {
-        if (sp.getBoolean("mig_bars", false)) return
-        put("mig_bars", true)
-        if (sp.getBoolean("feed_mode", false)) put("pad_mode", "tiktok")
-        if (sp.getString("tiles", null) != null) tiles = tiles.filter { it !in Act.defaultBottomTiles }
+        if (!sp.getBoolean("mig_bars", false)) {
+            put("mig_bars", true)
+            if (sp.getBoolean("feed_mode", false)) put("pad_mode", "tiktok")
+            if (sp.getString("tiles", null) != null) tiles = tiles.filter { it !in Act.defaultBottomTiles }
+        }
+        // версия 1.0.6: плитка «×2» — рядом с TikTok у тех, кто свой набор уже менял
+        if (!sp.getBoolean("mig_speed", false)) {
+            put("mig_speed", true)
+            if (sp.getString("tiles_bottom", null) != null && Act.SPEED !in tiles && Act.SPEED !in bottomTiles) {
+                val cur = bottomTiles.toMutableList()
+                cur.add(cur.indexOf(Act.TIKTOK) + 1, Act.SPEED)
+                bottomTiles = cur
+            }
+        }
     }
 
     fun gesture(g: Gest): Act = Act.of(sp.getString("g_" + g.id, null)) ?: g.default
