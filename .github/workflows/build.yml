@@ -4,6 +4,7 @@ name: Сборка и релиз
 # Другие ветки и pull request → тесты и отладочный APK в артефактах, без релиза.
 on:
   push:
+    paths-ignore: ['README.md', 'docs/**', 'LICENSE']
   pull_request:
   workflow_dispatch:
 
