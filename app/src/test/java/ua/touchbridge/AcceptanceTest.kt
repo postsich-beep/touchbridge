@@ -232,4 +232,86 @@ class AcceptanceTest {
             assertTrue("$pre dp, $gap мс: $ev", "direct3" in ev && "direct2" !in ev)
         }
     }
+
+    // ---- 1.1.8 (29.11.2026, вечер): ③ вбок работает, и после него вверх-вниз снова листают
+
+    // 13. Вбок с обычным для большого пальца уводом вверх или вниз (до 35°) — ровно один шаг вбок
+    @Test fun feedSidewaysWithThumbDriftIsSideways() {
+        val bad = ArrayList<String>()
+        var n = 0
+        for (len in listOf(10f, 16f, 25f, 60f, 140f)) for (dur in listOf(70L, 250L, 900L)) for ((x, y) in starts)
+            for (deg in listOf(0, 10, 20, 30, 35)) for (sign in listOf(-1f, 1f)) for (vs in listOf(-1f, 1f)) {
+                // медленно сдвинуть на 10 dp за секунду — это удержание (×2) с дрожью, а не мазок
+                if (len < 16f && dur > 400) continue
+                n++
+                val g = Rig(GestureEngine.MODE_FEED)
+                val a = Math.toRadians(deg.toDouble())
+                swipe1(g, 0, x, y, sign * len * cos(a).toFloat(), vs * len * sin(a).toFloat(), dur)
+                val ev = g.r.events()
+                val want = if (sign < 0) "step3" else "step4"
+                val ok = ev.count { it.startsWith("step") } == 1 && want in ev && "a0:0" !in ev && "a2:5" !in ev
+                if (!ok) bad.add("${len.roundToInt()}dp/${dur}мс/$deg°/${if (sign < 0) "влево" else "вправо"}/${if (vs < 0) "вверх" else "вниз"}/x=${x.roundToInt()}: $ev")
+            }
+        assertTrue("вбок не сработал в ${bad.size} из $n: ${bad.take(8)}", bad.isEmpty())
+    }
+
+    // 14. Вбок по дуге большого пальца (касательная сначала вбок, потом под 45°) — тоже вбок
+    @Test fun feedSidewaysThumbArc() {
+        for (sign in listOf(-1f, 1f)) for (bend in listOf(-1f, 1f)) for (dur in listOf(90L, 300L)) {
+            val g = Rig(GestureEngine.MODE_FEED)
+            val r = 80f
+            g.at(0); g.e.onDown(0, 180f, 225f)
+            var t = 8L
+            while (t <= dur) {
+                val th = Math.toRadians(45.0 * t / dur)
+                val x = 180f + sign * r * sin(th).toFloat()
+                val y = 225f + bend * r * (1 - cos(th)).toFloat()
+                g.at(t); g.e.onMove(t, listOf(Ptr(0, x, y))); t += 8
+            }
+            g.at(dur + 5); g.e.onUp(dur + 5, 180f + sign * r * 0.707f, 225f + bend * r * 0.293f)
+            assertEquals("дуга $sign/$bend/$dur", listOf(if (sign < 0) "step3" else "step4"), g.r.events())
+        }
+    }
+
+    // 15. Вбок, вверх, вправо, вниз, вверх подряд — каждый своим шагом, ничего не залипает
+    @Test fun feedSideThenUpDownKeepWorking() {
+        val g = Rig(GestureEngine.MODE_FEED)
+        var t = 0L
+        val moves = listOf(-70f to -14f, 0f to -50f, 70f to 10f, 4f to 40f, -6f to -12f, 30f to -4f, 0f to -9f)
+        for ((dx, dy) in moves) { swipe1(g, t, 180f, 225f, dx, dy, 140); t += 140 + 2000 }
+        assertEquals(listOf("step3", "step1", "step4", "step2", "step1", "step4", "step1"), g.r.events())
+        // и быстро, с паузой 120 мс между касаниями
+        val q = Rig(GestureEngine.MODE_FEED)
+        t = 0L
+        for ((dx, dy) in moves) {
+            q.at(t); q.e.onDown(t, 180f, 225f)
+            for (i in 1..10) { q.at(t + i * 8L); q.e.onMove(t + i * 8L, listOf(Ptr(0, 180f + dx * i / 10f, 225f + dy * i / 10f))) }
+            q.at(t + 85); q.e.onUp(t + 85, 180f + dx, 225f + dy)
+            t += 85 + 120
+        }
+        q.at(t + 2000)
+        assertEquals(g.r.events(), q.r.events())
+    }
+
+    // 16. Вверх даже сильно наискосок (до 50° от вертикали) — следующее видео; совсем полого — уже вбок
+    @Test fun feedSteepDiagonalStillNext() {
+        for (deg in listOf(45, 50)) for (sign in listOf(-1f, 1f)) {
+            val a = Math.toRadians(deg.toDouble())
+            val g = Rig(GestureEngine.MODE_FEED); swipe1(g, 0, 180f, 300f, sign * 60f * sin(a).toFloat(), -60f * cos(a).toFloat(), 150)
+            assertEquals("$deg° $sign", listOf("step1"), g.r.events())
+        }
+        for (deg in listOf(60, 70)) for (sign in listOf(-1f, 1f)) {
+            val a = Math.toRadians(deg.toDouble())
+            val g = Rig(GestureEngine.MODE_FEED); swipe1(g, 0, 180f, 300f, sign * 60f * sin(a).toFloat(), -60f * cos(a).toFloat(), 150)
+            assertEquals("$deg° $sign", listOf(if (sign < 0) "step3" else "step4"), g.r.events())
+        }
+    }
+
+    // 17. Дрожь вбок на пару миллиметров — пауза (тап), не профиль
+    @Test fun feedTinySideJitterIsATap() {
+        for (dx in listOf(-6f, -4f, 4f, 6f)) {
+            val g = Rig(GestureEngine.MODE_FEED); swipe1(g, 0, 180f, 225f, dx, 1f, 120)
+            assertEquals("$dx", listOf("a0:0", "a2:0"), g.r.events())
+        }
+    }
 }

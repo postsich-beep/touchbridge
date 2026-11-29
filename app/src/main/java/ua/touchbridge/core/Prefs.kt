@@ -100,9 +100,21 @@ class Prefs(ctx: Context) {
     var feedVolumeKeys: Boolean get() = sp.getBoolean("feed_volume", true); set(v) = put("feed_volume", v)
     var threeFingers: Boolean get() = sp.getBoolean("three_fingers", false); set(v) = put("three_fingers", v)
     var recordGestures: Boolean get() = sp.getBoolean("record_gestures", false); set(v) = put("record_gestures", v)
-    /** Два пальца влево/вправо листают страницы вживую. Выключено — работают назначенные жесты. */
-    /** "auto" — по повороту телефона, "portrait", "landscape" (две зоны: мышь и свайпы). */
-    var orientation: String get() = s("orientation", "auto"); set(v) = put("orientation", v)
+    /** ③: пока экран пульта погашен, кнопки громкости продолжают листать ленту. */
+    var screenOffFeed: Boolean get() = sp.getBoolean("feed_screen_off", true); set(v) = put("feed_screen_off", v)
+    /**
+     * Положение пульта. По кнопке ⟳ (с 1.1.8): "portrait", "landscape", "landscape_rev" — пульт сам не крутится.
+     * "auto" — по датчику, как держат телефон.
+     */
+    var orientation: String get() = s("orientation", "portrait"); set(v) = put("orientation", v)
+    /** Какой стороной лёг горизонтальный пульт в прошлый раз ("landscape" / "landscape_rev"). */
+    var landSide: String get() = s("land_side", "landscape"); set(v) = put("land_side", v)
+    /** 1.1.8: поворот только по кнопке — «по датчику» из прошлых версий один раз закрепляем там, где пульт сейчас. */
+    fun migrateOrientation(nowLand: Boolean) {
+        if (sp.getBoolean("orient_v2", false)) return
+        put("orient_v2", true)
+        if (s("orientation", "auto") == "auto") orientation = if (nowLand) landSide else "portrait"
+    }
     /** Горизонтальный пульт: зона свайпов слева, мышь справа (по умолчанию наоборот). */
     var swapZones: Boolean get() = sp.getBoolean("swap_zones", false); set(v) = put("swap_zones", v)
     var keepPadAwake: Boolean get() = sp.getBoolean("pad_awake", true); set(v) = put("pad_awake", v)

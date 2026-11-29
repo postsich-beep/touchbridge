@@ -11,12 +11,14 @@ import android.view.View
 import ua.touchbridge.core.tr
 
 /**
- * Постоянный переключатель режимов пульта: ① Экран, ② Мышь, ③ Лента и (горизонтально) ◫ две зоны.
+ * Постоянный переключатель режимов пульта: ① Экран, ② Мышь, ③ Лента и (горизонтально) ◫ две зоны,
+ * а последней — кнопка ⟳ «Поворот»: пульт поворачивается только ею, не от наклона телефона.
  * Не плитка: его нельзя случайно убрать в редакторе. Вертикально — ряд под панелью, горизонтально —
  * колонка у левого края, под большим пальцем. Активный режим — залитый белый круг.
  */
 class ModeSwitchView(ctx: Context) : View(ctx) {
-    class Item(val id: String, val mark: String, val label: String)
+    /** icon — значок из IconSet вместо знака (для кнопок, которые не режим). */
+    class Item(val id: String, val mark: String, val label: String, val icon: String? = null)
 
     var vertical = false
         set(v) { field = v; requestLayout(); invalidate() }
@@ -35,6 +37,7 @@ class ModeSwitchView(ctx: Context) : View(ctx) {
     private val label = TextPaint(Paint.ANTI_ALIAS_FLAG).apply { textAlign = Paint.Align.CENTER; textSize = 10.5f * d }
     private val cell = RectF()
     private var pressed = -1
+    private val icons = HashMap<String, IconDrawable>()
 
     private val radius: Float get() = (if (vertical) 19f else 18f) * d
     private val cellLen: Float get() = (if (vertical) 52f else 78f) * d
@@ -78,10 +81,20 @@ class ModeSwitchView(ctx: Context) : View(ctx) {
                 stroke.color = C.DIM; stroke.alpha = (200 * dim).toInt()
                 c.drawCircle(cx, cy, radius, stroke)
             }
-            mark.textSize = (if (it.mark.length > 1) 13f else 19f) * d
-            mark.color = if (on) C.BG else C.TEXT
-            mark.alpha = (255 * dim).toInt()
-            c.drawText(it.mark, cx, cy + mark.textSize * 0.36f, mark)
+            val icon = it.icon
+            if (icon != null) {
+                val dr = icons.getOrPut(icon) { IconDrawable(context, icon) }
+                dr.color = C.TEXT
+                dr.alpha = (255 * dim).toInt()
+                val h = radius * 0.62f
+                dr.setBounds((cx - h).toInt(), (cy - h).toInt(), (cx + h).toInt(), (cy + h).toInt())
+                dr.draw(c)
+            } else {
+                mark.textSize = (if (it.mark.length > 1) 13f else 19f) * d
+                mark.color = if (on) C.BG else C.TEXT
+                mark.alpha = (255 * dim).toInt()
+                c.drawText(it.mark, cx, cy + mark.textSize * 0.36f, mark)
+            }
             if (!vertical) {
                 label.color = if (on) C.TEXT else C.DIM
                 label.alpha = (255 * dim).toInt()
@@ -110,6 +123,9 @@ class ModeSwitchView(ctx: Context) : View(ctx) {
     }
 
     companion object {
+        /** Не режим, а кнопка поворота пульта. */
+        const val ROTATE = "rotate"
+
         fun defaultItems(withZones: Boolean): List<Item> {
             val l = arrayListOf(
                 Item("touch", "①", tr("Экран", "Екран", "Screen")),
@@ -117,6 +133,7 @@ class ModeSwitchView(ctx: Context) : View(ctx) {
                 Item("feed", "③", tr("Лента", "Стрічка", "Feed")),
             )
             if (withZones) l.add(Item("zones", "◫", tr("Две зоны", "Дві зони", "Two zones")))
+            l.add(Item(ROTATE, "⟳", tr("Поворот", "Поворот", "Rotate"), icon = "rotate"))
             return l
         }
     }

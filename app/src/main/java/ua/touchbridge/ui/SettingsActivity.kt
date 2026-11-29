@@ -55,17 +55,24 @@ class SettingsActivity : Base() {
             tr("Вниз — следующее видео, вверх — предыдущее. Можно совсем не смотреть на пульт",
                 "Вниз — наступне відео, вгору — попереднє. Можна взагалі не дивитися на пульт",
                 "Down — next video, up — previous. No need to look at the remote"), prefs.feedVolumeKeys) { prefs.feedVolumeKeys = it })
+        col.add(switch(tr("…и при погашенном экране пульта", "…і при згаслому екрані пульта", "…and with the remote's screen off"),
+            tr("Погасите экран кнопкой питания в ③ — связь держится, громкость листает. Без нажатий 20 мин отключится сама",
+                "Погасіть екран кнопкою живлення в ③ — зв'язок тримається, гучність гортає. Без натискань 20 хв відключиться сама",
+                "Turn the screen off with the power key in ③ — the link stays, the volume keys flip. Disconnects after 20 min without presses"),
+            prefs.screenOffFeed) { prefs.screenOffFeed = it })
         col.add(choice(tr("Плитка «Лента» открывает", "Плитка «Стрічка» відкриває", "The Feed tile opens"),
             listOf("TikTok" to "TikTok", "YouTube" to "YouTube", "Instagram" to "Instagram", "" to tr("Ничего (только режим ③)", "Нічого (лише режим ③)", "Nothing (mode ③ only)")),
             prefs.feedApp) { prefs.feedApp = it })
         col.add(switch(tr("Кнопка «Назад» пульта", "Кнопка «Назад» пульта", "Remote Back key"),
             tr("«Назад» этого телефона = «Назад» на экране", "«Назад» цього телефона = «Назад» на екрані", "This phone's Back = Back on the screen"), prefs.backKey) { prefs.backKey = it })
         col.add(switch(tr("Не гасить экран пульта", "Не гасити екран пульта", "Keep the remote awake"), null, prefs.keepPadAwake) { prefs.keepPadAwake = it })
-        col.add(choice(tr("Положение пульта", "Положення пульта", "Remote orientation"),
-            listOf("auto" to tr("Как держу телефон", "Як тримаю телефон", "As I hold the phone"),
-                "portrait" to tr("Вертикально", "Вертикально", "Upright"),
-                "landscape" to tr("Горизонтально", "Горизонтально", "Sideways")),
-            prefs.orientation) { prefs.orientation = it })
+        col.add(choice(tr("Поворот пульта", "Поворот пульта", "Remote rotation"),
+            listOf("lock" to tr("Только кнопкой ⟳", "Лише кнопкою ⟳", "Only with the ⟳ button"),
+                "auto" to tr("Как держу телефон", "Як тримаю телефон", "As I hold the phone")),
+            if (prefs.orientation == "auto") "auto" else "lock") {
+            if (it == "auto") prefs.orientation = "auto"
+            else if (prefs.orientation == "auto") prefs.orientation = "portrait"
+        })
         col.add(switch(tr("◫ Две зоны: экран слева, мышь справа", "◫ Дві зони: екран ліворуч, миша праворуч", "◫ Two zones: screen left, mouse right"),
             tr("Горизонтальный пульт. Выключено: слева мышь, справа экран", "Горизонтальний пульт. Вимкнено: ліворуч миша, праворуч екран",
                 "Sideways remote. Off: mouse on the left, screen on the right"), prefs.swapZones) { prefs.swapZones = it })

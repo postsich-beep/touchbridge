@@ -45,7 +45,8 @@ import ua.touchbridge.ui.Ui.add
  *
  * Три режима — одинаковые вертикально и горизонтально: ① Экран (панель — сам экран), ② Мышь (курсор),
  * ③ Лента (любой свайп — шаг ленты). Горизонтально есть ещё ◫ «две зоны»: мышь и экран рядом, каждая под
- * своим большим пальцем. Поворот пульта режим не меняет: у каждого положения свой запомненный режим.
+ * своим большим пальцем. Пульт поворачивается только кнопкой ⟳ (не от наклона телефона); у каждого
+ * положения свой запомненный режим.
  * Вертикально: плитки сверху, поверхность, переключатель режимов, плитки под большим пальцем.
  * Горизонтально: строка значков сверху, под ней колонка режимов у левого края и поверхность (или две зоны).
  */
@@ -104,6 +105,7 @@ class PadActivity : Base() {
         prefs.role = "pad"
         Pad.init(this)
         window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE)
+        prefs.migrateOrientation(resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE)
         applyOrientation()
         root = FrameLayout(this).apply { setBackgroundColor(C.BG) }
         connectBox = FrameLayout(this)
@@ -114,12 +116,21 @@ class PadActivity : Base() {
         setContentView(root)
     }
 
-    /** «Авто» — по датчику, даже если в телефоне выключен автоповорот. */
+    /** По кнопке ⟳ — закреплено; «auto» — по датчику, даже если в телефоне выключен автоповорот. */
     private fun applyOrientation() {
         requestedOrientation = when (prefs.orientation) {
             "portrait" -> ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
-            "landscape" -> ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
+            "landscape" -> ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE
+            "landscape_rev" -> ActivityInfo.SCREEN_ORIENTATION_REVERSE_LANDSCAPE
             else -> ActivityInfo.SCREEN_ORIENTATION_SENSOR
+        }
+    }
+
+    /** Наклон телефона сейчас (0–359, -1 — неизвестно): нужен только чтобы ⟳ положил пульт нужной стороной. */
+    private var tilt = -1
+    private val tiltListener by lazy {
+        object : android.view.OrientationEventListener(this) {
+            override fun onOrientationChanged(o: Int) { if (o != ORIENTATION_UNKNOWN) tilt = o }
         }
     }
 
@@ -136,6 +147,10 @@ class PadActivity : Base() {
     override fun onResume() {
         super.onResume()
         keepLink = false
+        // экран пульта снова включили — громкость опять обычная, связь продолжает сам пульт
+        keptForScreenOff = false
+        ua.touchbridge.pad.PadOffService.stop(this)
+        try { if (tiltListener.canDetectOrientation()) tiltListener.enable() } catch (_: Exception) {}
         Pad.listen(padListener)
         applyOrientation()
         arrange()   // могли поменять зоны местами в настройках
@@ -158,8 +173,17 @@ class PadActivity : Base() {
         startActivity(Intent(this, cls))
     }
 
+    /** Экран пульта погасили в ③: связь держит PadOffService, кнопки громкости листают дальше. */
+    private var keptForScreenOff = false
+
     override fun onPause() {
         super.onPause()
+        try { tiltListener.disable() } catch (_: Exception) {}
+        // гаснет экран (а не ушли в другое приложение): ещё «на экране», поэтому службу можно запустить сейчас
+        val pm = getSystemService(POWER_SERVICE) as android.os.PowerManager
+        if (!pm.isInteractive && Pad.isConnected && mode == "feed" && prefs.feedVolumeKeys && prefs.screenOffFeed) {
+            keptForScreenOff = ua.touchbridge.pad.PadOffService.start(this)
+        }
         Pad.unlisten(padListener)
         stopScan()
         voice?.close()
@@ -171,7 +195,7 @@ class PadActivity : Base() {
     override fun onStop() {
         super.onStop()
         // экран телефона погас или ушли в другое приложение — связь отпускаем, при возврате она вернётся сама
-        if (!isChangingConfigurations && !keepLink) {
+        if (!isChangingConfigurations && !keepLink && !keptForScreenOff) {
             Pad.disconnect()
             // скачанное обновление ставим, когда пультом не пользуются
             ua.touchbridge.update.Updater.installIfReady(this)
@@ -214,7 +238,7 @@ class PadActivity : Base() {
                     Act.TIKTOK -> mode == "feed"
                     Act.PREVIEW -> previewOn
                     Act.NIGHT -> prefs.night
-                    Act.ROTATE -> prefs.orientation != "auto"
+                    Act.ROTATE -> false
                     else -> false
                 }
             }
@@ -226,7 +250,7 @@ class PadActivity : Base() {
         tilesBottom.rows = 2
         tilesBottom.setPadding(0, 0, 0, dpi(6f))
         zones = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
-        modeSwitch = ModeSwitchView(this).apply { onPick = { setMode(it) } }
+        modeSwitch = ModeSwitchView(this).apply { onPick = { if (it == ModeSwitchView.ROTATE) rotate() else setMode(it) } }
 
         val sched = object : Sched {
             override fun post(delayMs: Long, r: () -> Unit): Any { val run = Runnable { r() }; main.postDelayed(run, delayMs); return run }
@@ -424,14 +448,21 @@ class PadActivity : Base() {
         if (app.isNotEmpty()) Pad.send(P.APP_OPEN_NAME, Out().str(app).done())
     }
 
-    /** Плитка «Поворот»: закрепить пульт в другом положении (вернуть «по датчику» — в настройках). */
+    /**
+     * Кнопка ⟳ (и плитка «Поворот»): повернуть пульт. Только так — наклон телефона пульт больше не крутит.
+     * В горизонталь — той стороной, куда наклонён телефон; режим — тот, что запомнен для этого положения.
+     */
     private fun rotate() {
-        prefs.orientation = if (land) "portrait" else "landscape"
+        val wasAuto = prefs.orientation == "auto"
+        val next = ua.touchbridge.core.Orient.next(land, tilt, prefs.landSide)
+        if (ua.touchbridge.core.Orient.isLand(next)) prefs.landSide = next
+        prefs.orientation = next
+        engine.onCancel()
+        swipeEngine.onCancel()
         applyOrientation()
         refreshTiles()
-        Ui.toast(this, if (prefs.orientation == "landscape")
-            tr("Горизонтально закреплено. Поворот по датчику — в настройках", "Горизонтально закріплено. Поворот за датчиком — у налаштуваннях", "Locked sideways. Sensor rotation is in Settings")
-        else tr("Вертикально закреплено. Поворот по датчику — в настройках", "Вертикально закріплено. Поворот за датчиком — у налаштуваннях", "Locked upright. Sensor rotation is in Settings"))
+        if (prefs.haptics) controller.vibrate(18)
+        if (wasAuto) Ui.toast(this, tr("Пульт теперь поворачивается только кнопкой ⟳", "Пульт тепер повертається лише кнопкою ⟳", "The remote now rotates only with the ⟳ button"))
     }
 
     private fun applyNight() {

@@ -52,9 +52,9 @@ object Help {
     )
 
     val feedGestures: String get() = tr(
-        "③ Лента\nлюбой свайп вверх — следующее видео, вниз — предыдущее\n(коротко, длинно, медленно, с края — неважно)\nвбок — профиль / назад · тап — пауза · 2× тап — лайк\nпалец стоит — скорость ×2 · плитка «×2» держит сама\nкнопки громкости пульта тоже листают",
-        "③ Стрічка\nбудь-який свайп угору — наступне відео, вниз — попереднє\n(коротко, довго, повільно, з краю — неважливо)\nубік — профіль / назад · тап — пауза · 2× тап — лайк\nпалець стоїть — швидкість ×2 · плитка «×2» тримає сама\nкнопки гучності пульта теж гортають",
-        "③ Feed\nany swipe up — next video, down — previous\n(short, long, slow, from the edge — doesn't matter)\nsideways — profile / back · tap — pause · double tap — like\nfinger still — 2× speed · the “×2” tile holds for you\nthe remote's volume keys flip too",
+        "③ Лента\nлюбой свайп вверх — следующее видео, вниз — предыдущее\n(коротко, длинно, медленно, с края — неважно)\nвбок — профиль / назад · тап — пауза · 2× тап — лайк\nпалец стоит — скорость ×2 · плитка «×2» держит сама\nкнопки громкости пульта тоже листают — и при погашенном экране\n⟳ — повернуть пульт (сам он не крутится)",
+        "③ Стрічка\nбудь-який свайп угору — наступне відео, вниз — попереднє\n(коротко, довго, повільно, з краю — неважливо)\nубік — профіль / назад · тап — пауза · 2× тап — лайк\nпалець стоїть — швидкість ×2 · плитка «×2» тримає сама\nкнопки гучності пульта теж гортають — і при згаслому екрані\n⟳ — повернути пульт (сам він не крутиться)",
+        "③ Feed\nany swipe up — next video, down — previous\n(short, long, slow, from the edge — doesn't matter)\nsideways — profile / back · tap — pause · double tap — like\nfinger still — 2× speed · the “×2” tile holds for you\nthe remote's volume keys flip too — even with its screen off\n⟳ — rotate the remote (it doesn't turn by itself)",
     )
 
     val accessibility: String get() = tr(

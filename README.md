@@ -35,7 +35,7 @@
 
 ## Три режима — вертикально и горизонтально
 
-Режим выбирается переключателем **① ② ③** под панелью (горизонтально — колонкой у левого края). Поворот пульта режим не меняет: для вертикального и горизонтального положения запоминается свой. На панели крупно виден номер режима и его рисунок; при смене режима пульт вибрирует 1, 2 или 3 раза, а на дальнем экране на секунду появляется значок режима — можно не смотреть на пульт.
+Режим выбирается переключателем **① ② ③** под панелью (горизонтально — колонкой у левого края). Рядом — кнопка **⟳ Поворот**: пульт поворачивается только ею, а не когда телефон наклоняют (например, лёжа). В горизонталь он ложится той стороной, куда наклонён телефон в момент нажатия. Для вертикального и горизонтального положения запоминается свой режим. Поворот по датчику, как раньше, можно вернуть в настройках. На панели крупно виден номер режима и его рисунок; при смене режима пульт вибрирует 1, 2 или 3 раза, а на дальнем экране на секунду появляется значок режима — можно не смотреть на пульт.
 
 **① Экран** — панель работает как сам экран, только уменьшенный (голубая рамка). Что делает палец на панели, то же делает виртуальный палец на экране в этом же месте.
 
@@ -60,11 +60,11 @@
 
 | Жест | Что происходит |
 | --- | --- |
-| Вверх / вниз (от 8 dp) | Следующее / предыдущее видео — сразу, не дожидаясь, пока отпустите палец |
-| Явно вбок | Влево — профиль автора, вправо — назад |
+| Вверх / вниз (от 8 dp), даже наискосок до ~50° | Следующее / предыдущее видео — сразу, не дожидаясь, пока отпустите палец |
+| Вбок (от 16 dp, короткий мазок — от 8 dp) | Влево — профиль автора, вправо — назад или соседняя вкладка; обычный увод большого пальца вверх-вниз (до ~35°) не мешает |
 | Тап, два тапа | Пауза, лайк |
 | Палец стоит | Скорость ×2, пока держите (слева или справа — с какой стороны панели палец) |
-| Кнопки громкости пульта | Вниз — следующее видео, вверх — предыдущее |
+| Кнопки громкости пульта | Вниз — следующее видео, вверх — предыдущее. Работают и при погашенном экране пульта (кнопка питания): связь держится, каждое нажатие отмечается вибрацией; без нажатий 20 минут пульт отключится сам |
 
 Несколько свайпов подряд экран выполняет по очереди, не обрывая друг друга. Плитка «Лента» включает ③ и открывает приложение ленты — какое, выбирается в настройках.
 
@@ -142,10 +142,11 @@
 - Системной кнопки «Вперёд» в Android нет — «Вперёд» делает свайп влево по содержимому.
 - Разблокировать PIN-код или отпечаток с пульта нельзя: можно включить экран и при желании провести вверх (настройка «Разблокировать свайпом»).
 - Приложения с защитой экрана (банки, пароли) не отдают картинку в мини-экран.
+- Громкость при погашенном экране пульта работает через медиасеанс Android; на прошивках, которые не отдают ему кнопки при выключенном экране, листать можно, только включив экран. На Xiaomi двойное нажатие «тише» при погашенном экране может открыть камеру — это отключается в настройках блокировки экрана.
 - Для публикации в Google Play понадобится отдельная сборка без самообновления и с описанием использования спецвозможностей по правилам Play.
 
 ---
 
-**English.** TouchBridge turns a second Android phone into a touchpad and remote for the first one (Bluetooth or Wi‑Fi, no root). Install the same APK on both, pick **Screen** on the controlled device (enable its accessibility service) and **Touchpad** on the other, then enter the 3‑digit code. Three modes work the same upright and sideways: ① Screen (the pad mirrors the screen), ② Mouse (trackpad: double tap to click, two-finger flick to scroll, flick right for Back) and ③ Feed (any swipe up is exactly one next video). Sideways there is also a two-zone layout. Voice dictation goes straight into the text field on the screen. Lab: mini screen preview and a Bluetooth HID mouse mode for PCs and TVs.
+**English.** TouchBridge turns a second Android phone into a touchpad and remote for the first one (Bluetooth or Wi‑Fi, no root). Install the same APK on both, pick **Screen** on the controlled device (enable its accessibility service) and **Touchpad** on the other, then enter the 3‑digit code. Three modes work the same upright and sideways: ① Screen (the pad mirrors the screen), ② Mouse (trackpad: double tap to click, two-finger flick to scroll, flick right for Back) and ③ Feed (any swipe up is exactly one next video, sideways opens the profile; the volume keys flip even with the remote's screen off). The remote rotates only with its ⟳ button. Sideways there is also a two-zone layout. Voice dictation goes straight into the text field on the screen. Lab: mini screen preview and a Bluetooth HID mouse mode for PCs and TVs.
 
 Лицензия: MIT.

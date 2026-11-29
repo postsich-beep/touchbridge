@@ -97,9 +97,16 @@ class GestureEngine(private val sched: Sched, private val out: GestureOut) {
     var flickMin = 5f
     var sideFlickMin = 7.5f
 
-    /** ③: путь, после которого шаг делается сразу; вбок — только больше feedSide и строго горизонтально. */
+    /**
+     * ③: вверх/вниз — шаг сразу, как палец ушёл на feedStep; вбок — когда ушёл вбок на feedSide (или отпущен
+     * после feedStep). Граница — наклон: вертикально, если |dy| ≥ feedSlope·|dx| (≈39° от горизонтали).
+     * Так боковой свайп с обычным для большого пальца уводом вверх (до ~35°) остаётся боковым, а свайп вверх
+     * даже сильно наискосок (до ~50° от вертикали) — следующим видео.
+     */
     var feedStep = 8f
-    var feedSide = 28f
+    var feedSide = 16f
+    var feedSlope = 0.8f
+    var feedSideMs = 1000L
     /** ③: палец стоит (сдвиг не больше feedHoldSlop) feedHoldMs — удержание (×2). */
     var feedHoldMs = 350L
     var feedHoldSlop = 6f
@@ -381,9 +388,10 @@ class GestureEngine(private val sched: Sched, private val out: GestureOut) {
         val dist = hypot(fx, fy)
         if (dist > feedMax) feedMax = dist
         if (state != S.F_PENDING && state != S.F_HOLD) return
+        val vertical = abs(fy) >= feedSlope * abs(fx)
         val dir = when {
-            dist >= feedStep && abs(fy) >= 0.5f * abs(fx) -> if (fy < 0) A_UP else A_DOWN
-            abs(fx) >= feedSide && abs(fx) > 2f * abs(fy) -> if (fx < 0) A_LEFT else A_RIGHT
+            vertical && dist >= feedStep -> if (fy < 0) A_UP else A_DOWN
+            !vertical && abs(fx) >= feedSide -> if (fx < 0) A_LEFT else A_RIGHT
             else -> -1
         }
         if (dir >= 0) fireStep(dir)
@@ -405,7 +413,9 @@ class GestureEngine(private val sched: Sched, private val out: GestureOut) {
         when (state) {
             S.F_PENDING -> when {
                 // короткий быстрый мазок, не дошедший до 8 dp, — тоже шаг
-                t - downT <= feedFlickMs && hypot(fx, fy) >= feedFlick && abs(fy) >= abs(fx) -> fireStep(if (fy < 0) A_UP else A_DOWN)
+                t - downT <= feedFlickMs && hypot(fx, fy) >= feedFlick && abs(fy) >= feedSlope * abs(fx) -> fireStep(if (fy < 0) A_UP else A_DOWN)
+                // короткий мазок вбок (8–16 dp) — шаг вбок при отпускании
+                t - downT <= feedSideMs && abs(fx) >= feedStep && abs(fy) < feedSlope * abs(fx) -> fireStep(if (fx < 0) A_LEFT else A_RIGHT)
                 feedMax < feedStep && t - downT <= feedTapMs -> {
                     out.feedback(FB_TICK)
                     out.anchored(P_DOWN, A_TAP, downX, downY)

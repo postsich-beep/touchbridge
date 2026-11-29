@@ -102,9 +102,9 @@ enum class Act(val id: String, val icon: String, val where: Where, val toggle: B
             SPEED -> tr("Держит палец у края экрана — ленты коротких видео идут на скорости ×2. После каждого свайпа палец возвращается сам (Android 8+ на экране)",
                 "Тримає палець біля краю екрана — стрічки коротких відео йдуть на швидкості ×2. Після кожного свайпа палець повертається сам (Android 8+ на екрані)",
                 "Keeps a finger on the screen edge — short-video feeds play at 2×. The finger returns by itself after every swipe (Android 8+ on the screen)")
-            ROTATE -> tr("Закрепить пульт вертикально или горизонтально",
-                "Закріпити пульт вертикально або горизонтально",
-                "Lock the remote upright or sideways")
+            ROTATE -> tr("Повернуть пульт: вертикально ↔ горизонтально. Сам от наклона он не поворачивается (то же — кнопка ⟳ у режимов)",
+                "Повернути пульт: вертикально ↔ горизонтально. Сам від нахилу він не повертається (те саме — кнопка ⟳ біля режимів)",
+                "Rotate the remote upright ↔ sideways. It no longer turns by itself when tilted (same as the ⟳ button by the modes)")
             SWIPE_LEFT -> tr("Перелистнуть страницу влево", "Перегорнути сторінку ліворуч", "Flip the page to the left")
             SWIPE_RIGHT -> tr("Перелистнуть страницу вправо", "Перегорнути сторінку праворуч", "Flip the page to the right")
             FORWARD -> tr("Свайп влево по экрану: следующее фото, вкладка", "Свайп ліворуч: наступне фото, вкладка", "Swipe left: next photo or tab")
