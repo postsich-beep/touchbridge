@@ -49,9 +49,9 @@ enum class Act(val id: String, val icon: String, val where: Where, val toggle: B
     val title: String
         get() = when (this) {
             VOICE -> tr("Голос", "Голос", "Voice")
-            MODE1 -> tr("Свайпы", "Свайпи", "Swipes")
+            MODE1 -> tr("Экран", "Екран", "Screen")
             MODE2 -> tr("Мышь", "Миша", "Mouse")
-            TIKTOK -> "TikTok"
+            TIKTOK -> tr("Лента", "Стрічка", "Feed")
             SPEED -> "×2"
             BACK -> tr("Назад", "Назад", "Back")
             FORWARD -> tr("Вперёд", "Вперед", "Forward")
@@ -90,21 +90,21 @@ enum class Act(val id: String, val icon: String, val where: Where, val toggle: B
     val hint: String
         get() = when (this) {
             VOICE -> tr("Скажите — текст появится в поле на экране", "Скажіть — текст з'явиться в полі на екрані", "Speak — text goes into the field on the screen")
-            MODE1 -> tr("Режим ①: панель — сам экран. Где коснулись — там касание: свайп листает, тап нажимает, держите — палец держится",
-                "Режим ①: панель — сам екран. Де торкнулися — там дотик: свайп гортає, тап натискає, тримаєте — палець тримається",
-                "Mode ①: the pad is the screen. A touch lands where you touch: swipe scrolls, tap clicks, hold keeps the finger down")
+            MODE1 -> tr("Режим ① «Экран»: панель — сам экран. Где коснулись — там касание, держите — держится",
+                "Режим ① «Екран»: панель — сам екран. Де торкнулися — там дотик, тримаєте — тримається",
+                "Mode ① Screen: the pad is the screen. A touch lands where you touch; hold and it stays down")
             MODE2 -> tr("Режим ②: трекпад с курсором, два пальца листают в любую сторону",
                 "Режим ②: трекпад із курсором, два пальці гортають у будь-який бік",
                 "Mode ②: trackpad with a cursor, two fingers scroll any way")
-            TIKTOK -> tr("Как в TikTok: вверх/вниз — видео, влево — профиль, вправо — назад, тап — пауза, 2× тап — лайк, держать — ×2",
-                "Як у TikTok: вгору/вниз — відео, ліворуч — профіль, праворуч — назад, тап — пауза, 2× тап — лайк, тримати — ×2",
-                "Like TikTok: up/down — videos, left — profile, right — back, tap — pause, double tap — like, hold — 2×")
-            SPEED -> tr("Держит палец у края экрана — TikTok, Reels и Shorts идут на скорости ×2. После каждого свайпа палец возвращается сам (Android 8+ на экране)",
-                "Тримає палець біля краю екрана — TikTok, Reels і Shorts ідуть на швидкості ×2. Після кожного свайпа палець повертається сам (Android 8+ на екрані)",
-                "Keeps a finger on the screen edge — TikTok, Reels and Shorts play at 2×. The finger returns by itself after every swipe (Android 8+ on the screen)")
-            ROTATE -> tr("Закрепить пульт вертикально или горизонтально (две зоны: мышь и свайпы)",
-                "Закріпити пульт вертикально або горизонтально (дві зони: миша і свайпи)",
-                "Lock the remote upright or sideways (two zones: mouse and swipes)")
+            TIKTOK -> tr("Режим ③ «Лента» и открыть приложение ленты (выбирается в настройках): любой свайп вверх — следующее видео",
+                "Режим ③ «Стрічка» і відкрити застосунок стрічки (обирається в налаштуваннях): будь-який свайп угору — наступне відео",
+                "Mode ③ Feed and open the feed app (set in Settings): any swipe up — next video")
+            SPEED -> tr("Держит палец у края экрана — ленты коротких видео идут на скорости ×2. После каждого свайпа палец возвращается сам (Android 8+ на экране)",
+                "Тримає палець біля краю екрана — стрічки коротких відео йдуть на швидкості ×2. Після кожного свайпа палець повертається сам (Android 8+ на екрані)",
+                "Keeps a finger on the screen edge — short-video feeds play at 2×. The finger returns by itself after every swipe (Android 8+ on the screen)")
+            ROTATE -> tr("Закрепить пульт вертикально или горизонтально",
+                "Закріпити пульт вертикально або горизонтально",
+                "Lock the remote upright or sideways")
             SWIPE_LEFT -> tr("Перелистнуть страницу влево", "Перегорнути сторінку ліворуч", "Flip the page to the left")
             SWIPE_RIGHT -> tr("Перелистнуть страницу вправо", "Перегорнути сторінку праворуч", "Flip the page to the right")
             FORWARD -> tr("Свайп влево по экрану: следующее фото, вкладка", "Свайп ліворуч: наступне фото, вкладка", "Swipe left: next photo or tab")
@@ -125,7 +125,8 @@ enum class Act(val id: String, val icon: String, val where: Where, val toggle: B
         fun of(id: String?): Act? = values().firstOrNull { it.id == id }
 
         /** Что можно поставить на панели плиток. */
-        val tileChoices: List<Act> get() = values().filter { it != NONE && it != CLICK && it != LONG_PRESS }
+        /** Режимы ① ② ③ переключаются постоянным переключателем под панелью, поэтому плитками их нет. */
+        val tileChoices: List<Act> get() = values().filter { it != NONE && it != CLICK && it != LONG_PRESS && it != MODE1 && it != MODE2 }
 
         /** Что можно назначить на жест. */
         val gestureChoices: List<Act> get() = values().filter { it != MODE1 && it != MODE2 && it != PREVIEW && it != NIGHT && it != TIKTOK && it != ROTATE }
@@ -134,7 +135,7 @@ enum class Act(val id: String, val icon: String, val where: Where, val toggle: B
         val defaultTiles = listOf(VOICE, KEYBOARD, APPS, SCREEN)
 
         /** Нижняя панель под большим пальцем: режимы, навигация, громкость. */
-        val defaultBottomTiles = listOf(MODE1, MODE2, TIKTOK, SPEED, BACK, FORWARD, HOME, MUTE, VOL_DOWN, VOL_UP)
+        val defaultBottomTiles = listOf(TIKTOK, SPEED, BACK, FORWARD, HOME, MUTE, VOL_DOWN, VOL_UP)
     }
 }
 
@@ -152,8 +153,8 @@ enum class Gest(val id: String, val default: Act) {
     val title: String
         get() = when (this) {
             TWO_TAP -> tr("Тап двумя пальцами", "Тап двома пальцями", "Two-finger tap")
-            TWO_RIGHT -> tr("Два пальца вправо → (если листание выключено)", "Два пальці праворуч → (якщо гортання вимкнено)", "Two fingers right → (when paging is off)")
-            TWO_LEFT -> tr("Два пальца влево ← (если листание выключено)", "Два пальці ліворуч ← (якщо гортання вимкнено)", "Two fingers left ← (when paging is off)")
+            TWO_RIGHT -> tr("Мазок двумя пальцами вправо →", "Мазок двома пальцями праворуч →", "Two-finger flick right →")
+            TWO_LEFT -> tr("Мазок двумя пальцами влево ←", "Мазок двома пальцями ліворуч ←", "Two-finger flick left ←")
             THREE_TAP -> tr("Тап тремя пальцами", "Тап трьома пальцями", "Three-finger tap")
             THREE_UP -> tr("Три пальца вверх ↑", "Три пальці вгору ↑", "Three fingers up ↑")
             THREE_DOWN -> tr("Три пальца вниз ↓", "Три пальці вниз ↓", "Three fingers down ↓")

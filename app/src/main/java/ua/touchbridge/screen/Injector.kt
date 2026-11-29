@@ -15,6 +15,11 @@ import android.os.SystemClock
  * Касание можно и отменить (система шлёт приложению «отмену» вместо «отпустили») — так случайное
  * прикосновение не превращается в нажатие.
  * «×2» (latch): палец, который держится у края экрана и сам возвращается туда после любого другого жеста.
+ *
+ * Важно (1.1): пока палец стоит, живое касание ничего не отправляет. Продолжение штриха без движения
+ * Android не превращает ни в одно событие и отвечает «отменено» — раньше из-за этого касание само себя
+ * обрывало и ставилось заново, и короткие мазки и удержания срабатывали через раз. Палец, который
+ * «продолжается», система держит прижатым сама, сколько угодно долго.
  */
 class Injector(private val svc: AccessibilityService, private val main: Handler, private val size: () -> IntArray) {
     val canGesture: Boolean get() = Build.VERSION.SDK_INT >= 24
@@ -26,10 +31,12 @@ class Injector(private val svc: AccessibilityService, private val main: Handler,
 
     // «×2»: точка удержания (null — выключено) и само удерживающее касание
     private var latch: FloatArray? = null
-    private var latchStream: Stream? = null
+    private var latchStream: LiveStream? = null
     private val relatch = Runnable { engageLatch() }
     /** Палец «×2» прижат / отпущен — чтобы показать его на экране. */
     var onLatch: ((x: Float, y: Float, down: Boolean) -> Unit)? = null
+    /** «×2» выключился сам (палец сорвало) — экран сообщает пульту, плитка гаснет. */
+    var onLatchLost: (() -> Unit)? = null
 
     // Целые пиксели: система сверяет конец одного кусочка штриха с началом следующего точно,
     // и дробная координата после округления могла бы «не сойтись» — палец бы на миг отрывался.
@@ -40,12 +47,14 @@ class Injector(private val svc: AccessibilityService, private val main: Handler,
     private fun dispatch(vararg strokes: GestureDescription.StrokeDescription, done: (() -> Unit)? = null): Boolean {
         val b = GestureDescription.Builder()
         for (s in strokes) b.addStroke(s)
-        return try {
+        val ok = try {
             svc.dispatchGesture(b.build(), object : AccessibilityService.GestureResultCallback() {
                 override fun onCompleted(g: GestureDescription?) { done?.invoke() }
                 override fun onCancelled(g: GestureDescription?) { done?.invoke() }
             }, main)
         } catch (_: Exception) { false }
+        if (!ok) done?.let { main.post(it) }
+        return ok
     }
 
     @TargetApi(24)
@@ -75,12 +84,14 @@ class Injector(private val svc: AccessibilityService, private val main: Handler,
         latchAfter(650)
     }
 
-    fun swipe(x1: Float, y1: Float, x2: Float, y2: Float, durMs: Long) {
-        if (!canGesture) return
+    /** Готовый свайп одним штрихом; done — когда система его доиграла (или отказалась). */
+    fun swipe(x1: Float, y1: Float, x2: Float, y2: Float, durMs: Long, done: (() -> Unit)? = null) {
+        if (!canGesture) { done?.invoke(); return }
         endStream()
+        val dur = durMs.coerceIn(20, 5000)
         val p = Path().apply { moveTo(clampX(x1), clampY(y1)); lineTo(clampX(x2), clampY(y2)) }
-        dispatch(GestureDescription.StrokeDescription(p, 0, durMs.coerceIn(20, 5000)))
-        latchAfter(durMs.coerceIn(20, 5000))
+        dispatch(GestureDescription.StrokeDescription(p, 0, dur), done = done)
+        latchAfter(dur)
     }
 
     /** Щипок двумя пальцами вокруг точки: scale > 1 — увеличить, < 1 — уменьшить. */
@@ -97,7 +108,7 @@ class Injector(private val svc: AccessibilityService, private val main: Handler,
         latchAfter(300)
     }
 
-    // ---- живое касание (прокрутка, перетаскивание, режим «Свайпы»)
+    // ---- живое касание (прокрутка, перетаскивание, режим «Экран»)
 
     fun streamDown(x: Float, y: Float) {
         if (!canGesture) return
@@ -114,7 +125,8 @@ class Injector(private val svc: AccessibilityService, private val main: Handler,
         } else s.start()
     }
 
-    fun streamTo(x: Float, y: Float) { stream?.to(clampX(x), clampY(y)) }
+    /** dtMs — сколько шёл палец на пульте до этой точки (0 — неизвестно): так скорость на экране та же. */
+    fun streamTo(x: Float, y: Float, dtMs: Int = 0) { stream?.to(clampX(x), clampY(y), dtMs) }
 
     fun streamUp() {
         val s = stream ?: return
@@ -144,7 +156,23 @@ class Injector(private val svc: AccessibilityService, private val main: Handler,
         main.removeCallbacks(relatch)
         stream?.abandon(); stream = null
         if (!keepClosing) { closing?.abandon(); closing = null }
-        latchStream?.let { it.abandon(); latchStream = null; latch?.let { p -> onLatch?.invoke(p[0], p[1], false) } }
+        dropLatchStream()
+    }
+
+    /** Палец «×2» убираем сами (новый жест) — это не «сорвало». */
+    private fun dropLatchStream() {
+        val ls = latchStream ?: return
+        latchStream = null
+        ls.abandon()
+        latch?.let { p -> onLatch?.invoke(p[0], p[1], false) }
+    }
+
+    /** Всё отпустить: связь пропала или пульт сменился. Касание отменяется, а не «отпускается». */
+    fun reset() {
+        main.removeCallbacks(relatch)
+        stream?.cancel(); stream = null
+        closing = null
+        latchOff()
     }
 
     // ---- «×2»: палец у края экрана
@@ -163,7 +191,7 @@ class Injector(private val svc: AccessibilityService, private val main: Handler,
         val p = latch ?: return
         latch = null
         main.removeCallbacks(relatch)
-        latchStream?.let { it.up(); closing = it; latchStream = null }
+        latchStream?.let { latchStream = null; it.up(); closing = it }
         onLatch?.invoke(p[0], p[1], false)
     }
 
@@ -178,7 +206,7 @@ class Injector(private val svc: AccessibilityService, private val main: Handler,
     fun latchPause(ms: Long) {
         if (latch == null) return
         main.removeCallbacks(relatch)
-        latchStream?.let { it.cancel(); latchStream = null; latch?.let { p -> onLatch?.invoke(p[0], p[1], false) } }
+        latchStream?.let { latchStream = null; it.cancel(); latch?.let { p -> onLatch?.invoke(p[0], p[1], false) } }
         main.postDelayed(relatch, ms)
     }
 
@@ -186,12 +214,25 @@ class Injector(private val svc: AccessibilityService, private val main: Handler,
         val p = latch ?: return
         if (stream != null || latchStream != null || !canStream) return
         closing?.abandon(); closing = null
-        latchStream = LiveStream(p[0], p[1], steady = true).also { it.start() }
+        val ls = LiveStream(p[0], p[1])
+        latchStream = ls
+        // касание «×2» оборвалось само и не поднимается — значит, экрана касается человек: выключаем
+        ls.onDone = {
+            if (latchStream === ls) {
+                latchStream = null
+                val q = latch
+                latch = null
+                main.removeCallbacks(relatch)
+                if (q != null) onLatch?.invoke(q[0], q[1], false)
+                onLatchLost?.invoke()
+            }
+        }
+        ls.start()
         onLatch?.invoke(p[0], p[1], true)
     }
 
     private abstract inner class Stream(var tx: Float, var ty: Float) {
-        abstract fun to(x: Float, y: Float)
+        abstract fun to(x: Float, y: Float, dtMs: Int)
         abstract fun up()
         /** Отменить касание: не «отпустили», а «отмена». */
         abstract fun cancel()
@@ -200,13 +241,13 @@ class Injector(private val svc: AccessibilityService, private val main: Handler,
     }
 
     /**
-     * Android 8+: штрих продолжается кусочками по мере прихода движения. Пока палец стоит, касание
-     * держится короткими кусочками в той же точке — сколько угодно долго. steady — палец «×2»:
-     * он не двигается, поэтому кусочки длиннее.
+     * Android 8+: штрих продолжается кусочками по мере прихода движения. Пока палец стоит, ничего не
+     * отправляется: система сама держит его прижатым. Длительность кусочка — время, за которое палец
+     * прошёл этот путь на пульте, поэтому скорость (и докрутка ленты) та же, что у пальца.
      * Касание начинается по start(): до этого движения и отпускание только запоминаются.
      */
     @TargetApi(26)
-    private inner class LiveStream(x: Float, y: Float, private val steady: Boolean = false) : Stream(x, y) {
+    private inner class LiveStream(x: Float, y: Float) : Stream(x, y) {
         private var stroke: GestureDescription.StrokeDescription? = null
         private var lx = x
         private var ly = y
@@ -214,9 +255,10 @@ class Injector(private val svc: AccessibilityService, private val main: Handler,
         private var inFlight = false
         private var ending = false
         private var finished = false
+        private var everMoved = false
         private var downAt = 0L
         private var lastDispatch = 0L
-        private var stillSince = 0L
+        private var pendingDt = 0
         private var restarts = 0
         /** Касание полностью закончено: последний кусочек дошёл (или оно брошено). */
         var done = false
@@ -229,7 +271,6 @@ class Injector(private val svc: AccessibilityService, private val main: Handler,
             if (finished) { finish(); return }
             downAt = SystemClock.uptimeMillis()
             lastDispatch = downAt
-            stillSince = downAt
             val s = GestureDescription.StrokeDescription(point(lx, ly), 0, 10, true)
             stroke = s
             send(s, false)
@@ -244,8 +285,9 @@ class Injector(private val svc: AccessibilityService, private val main: Handler,
             f?.invoke()
         }
 
-        override fun to(x: Float, y: Float) {
+        override fun to(x: Float, y: Float, dtMs: Int) {
             tx = x; ty = y
+            pendingDt += dtMs
             if (!inFlight) next()
         }
 
@@ -264,8 +306,8 @@ class Injector(private val svc: AccessibilityService, private val main: Handler,
             if (finished) return
             finished = true
             val prev = stroke
-            if (prev != null) {
-                val off = Path().apply { moveTo(lx + (if (lx > 40f) -13.5f else 13.5f), ly + (if (ly > 40f) -7.5f else 7.5f)) }
+            if (prev != null && started) {
+                val off = Path().apply { moveTo(lx + (if (lx > 40f) -13f else 13f), ly + (if (ly > 40f) -7f else 7f)) }
                 val ok = try {
                     svc.dispatchGesture(GestureDescription.Builder().addStroke(prev.continueStroke(off, 0, 10, false)).build(), null, null)
                 } catch (_: Exception) { false }
@@ -277,24 +319,22 @@ class Injector(private val svc: AccessibilityService, private val main: Handler,
         }
 
         private fun next() {
-            if (finished) return
+            if (finished || !started) return
             val prev = stroke ?: return
-            val now = SystemClock.uptimeMillis()
             val moved = tx != lx || ty != ly
-            if (moved) stillSince = now
-            // Палец стоит — держим его кусочками. В первые полсекунды они совсем короткие: тап отпускается
-            // без задержки. Стоит давно — длиннее, чтобы не дёргать систему зря.
-            val hold = when {
-                steady -> 250L
-                now - stillSince > 2500 -> 100L
-                now - downAt < 500 -> 24L
-                else -> 40L
+            // палец стоит — ничего не шлём: система держит его сама
+            if (!moved && !ending) return
+            val now = SystemClock.uptimeMillis()
+            val dur: Long = when {
+                // время пальца на пульте; если его нет (старый пульт) — время между командами
+                moved -> (if (pendingDt > 0) pendingDt.toLong() else now - lastDispatch).coerceIn(6, 40)
+                // тап: касание не короче 45 мс, даже если команды пришли пачкой
+                !everMoved -> (45 - (now - downAt)).coerceIn(1, 45)
+                // свайп: отпускаем сразу, без паузы — иначе приложение решит, что палец остановился, и не докрутит
+                else -> 1L
             }
-            val dur = when {
-                moved -> (now - lastDispatch).coerceIn(8, 80)   // длительность куска = время пальца: скорость сохраняется
-                ending -> (45 - (now - downAt)).coerceIn(12, 45)   // тап не короче 45 мс, даже если команды пришли пачкой
-                else -> hold
-            }
+            if (moved) everMoved = true
+            pendingDt = 0
             val p = Path().apply { moveTo(lx, ly); if (moved) lineTo(tx, ty) }
             val willContinue = !ending
             val s = try { prev.continueStroke(p, 0, dur, willContinue) } catch (_: Exception) { null }
@@ -312,7 +352,6 @@ class Injector(private val svc: AccessibilityService, private val main: Handler,
                 svc.dispatchGesture(GestureDescription.Builder().addStroke(s).build(), object : AccessibilityService.GestureResultCallback() {
                     override fun onCompleted(g: GestureDescription?) {
                         inFlight = false
-                        restarts = 0
                         if (last) finish() else if (!finished) next()
                     }
 
@@ -325,13 +364,15 @@ class Injector(private val svc: AccessibilityService, private val main: Handler,
             if (!ok) { inFlight = false; finish() }
         }
 
-        /** Касание прервала система (например, сменилось окно) — ставим палец заново в текущей точке. */
+        /**
+         * Касание прервала система (сменилось окно, экрана коснулся человек) — ставим палец заново в текущей
+         * точке. Не больше двух раз за касание: если обрывают снова и снова, не спорим.
+         */
         private fun restart() {
             if (finished) return
-            if (ending) { finish(); return }
-            // прерывают раз за разом — экрана касается сам человек; не спорим с ним
-            if (++restarts > 4) { finish(); return }
+            if (ending || ++restarts > 2) { finish(); return }
             lx = tx; ly = ty
+            pendingDt = 0
             lastDispatch = SystemClock.uptimeMillis()
             val s = GestureDescription.StrokeDescription(point(lx, ly), 0, 10, true)
             stroke = s
@@ -346,7 +387,7 @@ class Injector(private val svc: AccessibilityService, private val main: Handler,
         private val t0 = SystemClock.uptimeMillis()
         private var moved = false
 
-        override fun to(x: Float, y: Float) { tx = x; ty = y; path.lineTo(x, y); moved = true }
+        override fun to(x: Float, y: Float, dtMs: Int) { tx = x; ty = y; path.lineTo(x, y); moved = true }
 
         override fun up() {
             val dur = (SystemClock.uptimeMillis() - t0).coerceIn(if (moved) 60 else 40, 10_000)

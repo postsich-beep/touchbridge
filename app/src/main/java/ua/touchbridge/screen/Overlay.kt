@@ -51,6 +51,8 @@ class Overlay(private val svc: AccessibilityService) {
     private var cursor: CursorView? = null
     private var finger: FingerView? = null
     private var codeView: View? = null
+    private var badgeView: View? = null
+    private val hideBadge = Runnable { removeBadge() }
     private var awake: View? = null
     private val origin = IntArray(2)
 
@@ -244,6 +246,38 @@ class Overlay(private val svc: AccessibilityService) {
         } catch (_: Exception) {}
     }
 
+    /** Пульт сменил режим: крупный значок режима на секунду, чтобы было видно с расстояния. */
+    fun badge(text: String) {
+        removeBadge()
+        try {
+            val ctx = svc
+            val v = TextView(ctx).apply {
+                this.text = text
+                setTextColor(Color.WHITE)
+                setTextSize(TypedValue.COMPLEX_UNIT_SP, 44f)
+                typeface = Ui.bold
+                gravity = Gravity.CENTER
+                background = Ui.rounded(0xCC000000.toInt(), 26f, ctx, C.ACCENT, 2f)
+                setPadding(ctx.dpi(26f), ctx.dpi(10f), ctx.dpi(26f), ctx.dpi(12f))
+            }
+            val lp = WindowManager.LayoutParams(
+                WindowManager.LayoutParams.WRAP_CONTENT, WindowManager.LayoutParams.WRAP_CONTENT, type,
+                WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE or
+                    WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN,
+                PixelFormat.TRANSLUCENT,
+            ).apply { gravity = Gravity.TOP or Gravity.CENTER_HORIZONTAL; y = ctx.dpi(96f) }
+            wm.addView(v, lp)
+            badgeView = v
+            main.postDelayed(hideBadge, 1100)
+        } catch (_: Exception) {}
+    }
+
+    private fun removeBadge() {
+        main.removeCallbacks(hideBadge)
+        badgeView?.let { try { wm.removeView(it) } catch (_: Exception) {} }
+        badgeView = null
+    }
+
     fun hideCode() {
         codeView?.let { try { wm.removeView(it) } catch (_: Exception) {} }
         codeView = null
@@ -272,6 +306,7 @@ class Overlay(private val svc: AccessibilityService) {
     fun release() {
         removeCursor()
         hideCode()
+        removeBadge()
         keepAwake(false)
     }
 

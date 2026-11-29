@@ -17,13 +17,17 @@ interface Sink {
     fun click()
     fun longPress()
     fun drag(phase: Int, dx: Float, dy: Float)
-    fun scroll(phase: Int, dx: Float, dy: Float)
+    /** at — где лежат пальцы (доли экрана), чтобы листать под ними; null — от курсора. */
+    fun scroll(phase: Int, dx: Float, dy: Float, at: FloatArray? = null)
+    /** Мазок двумя пальцами одним шагом (только экран 1.1+, см. [flicks]). */
+    fun flick(alongX: Boolean, d: Float, ms: Long, at: FloatArray?) {}
+    val flicks: Boolean get() = false
     fun pinch(scale: Float)
     /** Живое касание в долях экрана; ghost — не трогать курсор, показать «призрак пальца». */
     fun direct(phase: Int, nx: Float, ny: Float, ghost: Boolean)
     fun action(a: Act)
-    /** Начало/конец одного события сенсора: движения внутри него можно склеить в одну команду. */
-    fun batch(on: Boolean) {}
+    /** Начало/конец одного события сенсора (t — его время): движения внутри него склеиваются в одну команду. */
+    fun batch(on: Boolean, t: Long = 0L) {}
 }
 
 /** Никуда (например, режим мыши недоступен на этом Android). */
@@ -32,7 +36,7 @@ object NoSink : Sink {
     override fun click() {}
     override fun longPress() {}
     override fun drag(phase: Int, dx: Float, dy: Float) {}
-    override fun scroll(phase: Int, dx: Float, dy: Float) {}
+    override fun scroll(phase: Int, dx: Float, dy: Float, at: FloatArray?) {}
     override fun pinch(scale: Float) {}
     override fun direct(phase: Int, nx: Float, ny: Float, ghost: Boolean) {}
     override fun action(a: Act) {}
@@ -44,12 +48,16 @@ object NoSink : Sink {
  * рисует 60–120 кадров в секунду, а мелкие пакеты по Bluetooth идут неровно. Поэтому движения одного
  * события склеиваются в одну команду (сдвиги суммируются, для абсолютных точек берётся последняя),
  * а порядок с нажатиями сохраняется: перед любой другой командой накопленное движение уходит первым.
+ * К каждому движению потока (1.1+) приписывается, сколько оно длилось на пульте: экран проигрывает
+ * его с той же скоростью, даже если пакеты пришли пачкой.
  */
 class TbSink : Sink {
     private var batching = false
     private var pend = 0
     private var pa = 0f
     private var pb = 0f
+    private var now = 0L
+    private val lastT = HashMap<Int, Long>()
 
     private fun put(type: Int, a: Float, b: Float, sum: Boolean) {
         if (pend != type) flush()
@@ -58,32 +66,53 @@ class TbSink : Sink {
         if (!batching) flush()
     }
 
+    /** Сколько шло это движение на пульте, мс (0 — неизвестно). */
+    private fun dt(type: Int): Int {
+        val prev = lastT[type]
+        lastT[type] = now
+        if (prev == null || now <= 0L) return 0
+        return (now - prev).coerceIn(0, 1000).toInt()
+    }
+
     private fun flush() {
         when (pend) {
             P.MOVE -> Pad.send(P.MOVE, Out().f32(pa).f32(pb).done())
-            P.DRAG -> Pad.send(P.DRAG, Out().u8(P.PH_MOVE).f32(pa).f32(pb).done())
-            P.SCROLL -> Pad.send(P.SCROLL, Out().u8(P.PH_MOVE).f32(pa).f32(pb).done())
-            P.TOUCH_ABS -> Pad.send(P.TOUCH_ABS, Out().u8(P.PH_MOVE).f32(pa).f32(pb).u8(1).done())
+            P.DRAG -> Pad.send(P.DRAG, Out().u8(P.PH_MOVE).f32(pa).f32(pb).u16(dt(P.DRAG)).done())
+            P.SCROLL -> Pad.send(P.SCROLL, Out().u8(P.PH_MOVE).f32(pa).f32(pb).u16(dt(P.SCROLL)).done())
+            P.TOUCH_ABS -> Pad.send(P.TOUCH_ABS, Out().u8(P.PH_MOVE).f32(pa).f32(pb).u8(1).u16(dt(P.TOUCH_ABS)).done())
         }
         pend = 0; pa = 0f; pb = 0f
     }
 
-    override fun batch(on: Boolean) { batching = on; if (!on) flush() }
+    override fun batch(on: Boolean, t: Long) { batching = on; if (t > 0L) now = t; if (!on) flush() }
     override fun move(dx: Float, dy: Float) = put(P.MOVE, dx, dy, true)
     override fun click() { flush(); Pad.send(P.CLICK, Out().u8(1).done()) }
     override fun longPress() { flush(); Pad.send(P.LONG_PRESS) }
     override fun drag(phase: Int, dx: Float, dy: Float) {
         if (phase == P.PH_MOVE) put(P.DRAG, dx, dy, true)
-        else { flush(); Pad.send(P.DRAG, Out().u8(phase).f32(dx).f32(dy).done()) }
+        else { flush(); lastT[P.DRAG] = now; Pad.send(P.DRAG, Out().u8(phase).f32(dx).f32(dy).done()) }
     }
-    override fun scroll(phase: Int, dx: Float, dy: Float) {
-        if (phase == P.PH_MOVE) put(P.SCROLL, dx, dy, true)
-        else { flush(); Pad.send(P.SCROLL, Out().u8(phase).f32(dx).f32(dy).done()) }
+    override fun scroll(phase: Int, dx: Float, dy: Float, at: FloatArray?) {
+        if (phase == P.PH_MOVE) { put(P.SCROLL, dx, dy, true); return }
+        flush()
+        lastT[P.SCROLL] = now
+        val o = Out().u8(phase).f32(dx).f32(dy)
+        if (phase == P.PH_DOWN && at != null) o.f32(at[0]).f32(at[1])
+        Pad.send(P.SCROLL, o.done())
+    }
+    override val flicks: Boolean get() = ((Pad.welcome?.caps ?: 0) and P.CAP_FLICK) != 0
+    override fun flick(alongX: Boolean, d: Float, ms: Long, at: FloatArray?) {
+        flush()
+        val o = Out().u8(if (alongX) 1 else 0).f32(d).u16(ms.coerceIn(0, 60_000).toInt())
+        if (at != null) o.f32(at[0]).f32(at[1])
+        Pad.send(P.FLICK, o.done())
     }
     override fun pinch(scale: Float) { flush(); Pad.send(P.PINCH, Out().f32(scale).done()) }
     override fun direct(phase: Int, nx: Float, ny: Float, ghost: Boolean) {
-        if (phase == P.PH_MOVE && ghost) put(P.TOUCH_ABS, nx, ny, false)
-        else { flush(); Pad.send(P.TOUCH_ABS, Out().u8(phase).f32(nx).f32(ny).u8(if (ghost) 1 else 0).done()) }
+        if (phase == P.PH_MOVE && ghost) { put(P.TOUCH_ABS, nx, ny, false); return }
+        flush()
+        if (phase == P.PH_DOWN) lastT[P.TOUCH_ABS] = now
+        Pad.send(P.TOUCH_ABS, Out().u8(phase).f32(nx).f32(ny).u8(if (ghost) 1 else 0).done())
     }
     override fun action(a: Act) { flush(); Pad.send(P.ACTION, Out().str(a.id).done()) }
 }
@@ -94,17 +123,30 @@ class TbSink : Sink {
  */
 class PadController(ctx: Context, private val prefs: Prefs, var sink: Sink, private val onPadAction: (Act) -> Unit) : GestureOut {
     private val vibrator: Vibrator? = ctx.getSystemService(Context.VIBRATOR_SERVICE) as? Vibrator
-    /** Перевод точки тачпада (dp) в доли экрана для режима «Свайпы». */
+    /** Перевод точки тачпада (dp) в доли экрана для режима «Экран». */
     var mapDirect: (Float, Float) -> FloatArray = { x, y -> floatArrayOf(x, y) }
-    /** Размер тачпада в dp — чтобы движение пальца в TikTok-режиме переводить в доли экрана. */
+    /** Размер тачпада в dp — чтобы понять, с какой стороны держат палец в «Ленте». */
     var padSize: () -> FloatArray = { floatArrayOf(360f, 500f) }
+    /** Режим «Экран»: прокрутка двумя пальцами идёт там, где лежат пальцы, а не от курсора. */
+    var fingerAnchor = false
+    /** Шаг «Ленты» сделан — пульт показывает стрелку. */
+    var onStep: ((Int) -> Unit)? = null
     private var scrollPending = false
     private var scrollActive = false
+    private var scrollAt: FloatArray? = null
     private var vSmooth = 0f
-    private var anchorX = 0.5f
-    private var anchorY = 0.5f
     private var touchX = 0.5f
     private var touchY = 0.5f
+    // сколько курсор уехал за это касание (px экрана) — чтобы вернуть, если это было начало жеста двумя пальцами
+    private var sentX = 0f
+    private var sentY = 0f
+
+    override fun begin() { sentX = 0f; sentY = 0f }
+
+    override fun rewind() {
+        if (sentX != 0f || sentY != 0f) sink.move(-sentX, -sentY)
+        sentX = 0f; sentY = 0f
+    }
 
     /**
      * Ускорение курсора. Скорость пальца сглаживается (окно ~45 мс): отдельные отсчёты сенсора шумные,
@@ -116,11 +158,12 @@ class PadController(ctx: Context, private val prefs: Prefs, var sink: Sink, priv
         if (dtMs > 80) vSmooth = v else vSmooth += (v - vSmooth) * (dt / 45f).coerceAtMost(1f)
         val boost = ((vSmooth - 0.12f) / 0.5f).coerceIn(0f, 2.5f)
         val g = prefs.speed * (1f + prefs.accel * boost)
+        sentX += dx * g; sentY += dy * g
         sink.move(dx * g, dy * g)
     }
 
-    /** Границы одного события сенсора (см. TbSink). */
-    fun batch(on: Boolean) = sink.batch(on)
+    /** Границы одного события сенсора (см. TbSink); t — время события. */
+    fun batch(on: Boolean, t: Long = 0L) = sink.batch(on, t)
 
     override fun click() = sink.click()
     override fun longPress() = sink.longPress()
@@ -128,15 +171,30 @@ class PadController(ctx: Context, private val prefs: Prefs, var sink: Sink, priv
     override fun dragMove(dx: Float, dy: Float) { val g = prefs.speed; sink.drag(P.PH_MOVE, dx * g, dy * g) }
     override fun dragEnd() = sink.drag(P.PH_UP, 0f, 0f)
 
-    override fun scrollStart() { scrollPending = true; scrollActive = false }
+    private fun fingersAt(x: Float, y: Float): FloatArray? =
+        if (fingerAnchor) mapDirect(x, y).let { floatArrayOf(it[0].coerceIn(0f, 1f), it[1].coerceIn(0f, 1f)) } else null
+
+    override fun scrollStart(x: Float, y: Float) { scrollPending = true; scrollActive = false; scrollAt = fingersAt(x, y) }
+
+    private val scrollK: Float get() = prefs.scrollSpeed * (if (prefs.invertScroll) -1f else 1f)
 
     override fun scroll(dx: Float, dy: Float) {
-        val k = prefs.scrollSpeed * (if (prefs.invertScroll) -1f else 1f)
+        val k = scrollK
         if (scrollPending) {
             scrollPending = false
             scrollActive = true
-            sink.scroll(P.PH_DOWN, dx * k, dy * k)
+            sink.scroll(P.PH_DOWN, dx * k, dy * k, scrollAt)
         } else if (scrollActive) sink.scroll(P.PH_MOVE, dx * k, dy * k)
+    }
+
+    /** Мазок двумя пальцами: экран 1.1+ делает один готовый свайп; старый — короткую прокрутку, как раньше. */
+    override fun flick(alongX: Boolean, d: Float, ms: Long, x: Float, y: Float) {
+        val k = scrollK
+        val at = fingersAt(x, y)
+        if (sink.flicks) { sink.flick(alongX, d * k, ms, at); return }
+        sink.scroll(P.PH_DOWN, 0f, 0f, at)
+        if (alongX) sink.scroll(P.PH_MOVE, d * k, 0f) else sink.scroll(P.PH_MOVE, 0f, d * k)
+        sink.scroll(P.PH_UP, 0f, 0f)
     }
 
     override fun scrollEnd() {
@@ -162,38 +220,32 @@ class PadController(ctx: Context, private val prefs: Prefs, var sink: Sink, priv
     }
 
     /**
-     * Режим TikTok: на экране работает настоящий виртуальный палец, поэтому всё ведёт себя как в самом
-     * TikTok. Палец ставится в безопасную точку (мимо кнопок справа), откуда хватает хода в нужную сторону:
-     * тап и двойной тап — центр; вверх/вниз — лента; влево/вправо — страницы; удержание — край видео (×2),
-     * левый или правый — с какой стороны тачпада держат палец.
+     * «Лента»: тап (пауза) — в центре экрана; удержание (×2) — у края видео, левого или правого — с какой
+     * стороны тачпада держат палец (справа у края кнопки, поэтому там палец выше них).
      */
-    override fun anchored(phase: Int, kind: Int, dx: Float, dy: Float) {
+    override fun anchored(phase: Int, kind: Int, x: Float, y: Float) {
         when (phase) {
             GestureEngine.P_DOWN -> {
-                when (kind) {
-                    GestureEngine.A_UP -> { anchorX = 0.5f; anchorY = 0.72f }
-                    GestureEngine.A_DOWN -> { anchorX = 0.5f; anchorY = 0.28f }
-                    GestureEngine.A_LEFT -> { anchorX = 0.82f; anchorY = 0.36f }
-                    GestureEngine.A_RIGHT -> { anchorX = 0.18f; anchorY = 0.36f }
-                    GestureEngine.A_HOLD -> {
-                        // справа у края — кнопки TikTok, поэтому там держим выше них
-                        if (dx > padSize()[0] / 2f) { anchorX = 0.93f; anchorY = 0.30f } else { anchorX = 0.07f; anchorY = 0.40f }
-                    }
-                    else -> { anchorX = 0.5f; anchorY = 0.5f }
-                }
-                touchX = anchorX; touchY = anchorY
+                if (kind == GestureEngine.A_HOLD) {
+                    if (x > padSize()[0] / 2f) { touchX = 0.93f; touchY = 0.30f } else { touchX = 0.07f; touchY = 0.40f }
+                } else { touchX = 0.5f; touchY = 0.5f }
                 sink.direct(P.PH_DOWN, touchX, touchY, true)
             }
-            GestureEngine.P_MOVE -> {
-                val size = padSize()
-                val vertical = kind == GestureEngine.A_UP || kind == GestureEngine.A_DOWN
-                // ось зафиксирована: вертикальный свайп не уезжает вбок и не открывает профиль
-                if (vertical) touchY = (anchorY + dy / size[1].coerceAtLeast(1f) * FEED_GAIN).coerceIn(0.02f, 0.98f)
-                else touchX = (anchorX + dx / size[0].coerceAtLeast(1f) * FEED_GAIN).coerceIn(0.03f, 0.97f)
-                sink.direct(P.PH_MOVE, touchX, touchY, true)
-            }
+            GestureEngine.P_CANCEL -> sink.direct(P.PH_CANCEL, touchX, touchY, true)
             else -> sink.direct(P.PH_UP, touchX, touchY, true)
         }
+    }
+
+    /** «Лента»: один готовый свайп на экране — «следующее видео» и т. д. Экран выполняет их по очереди. */
+    override fun step(dir: Int) {
+        val a = when (dir) {
+            GestureEngine.A_UP -> Act.SWIPE_UP
+            GestureEngine.A_DOWN -> Act.SWIPE_DOWN
+            GestureEngine.A_LEFT -> Act.SWIPE_LEFT
+            else -> Act.SWIPE_RIGHT
+        }
+        sink.action(a)
+        onStep?.invoke(dir)
     }
 
     override fun feedback(kind: Int) {
@@ -211,11 +263,6 @@ class PadController(ctx: Context, private val prefs: Prefs, var sink: Sink, priv
             if (Build.VERSION.SDK_INT >= 26) v.vibrate(VibrationEffect.createOneShot(ms, VibrationEffect.DEFAULT_AMPLITUDE))
             else @Suppress("DEPRECATION") v.vibrate(ms)
         } catch (_: Exception) {}
-    }
-
-    private companion object {
-        /** Полный ход пальца по тачпаду = 1,3 высоты экрана: короткого движения большого пальца хватает. */
-        const val FEED_GAIN = 1.3f
     }
 
     /** Выполнить действие: экранное — отправить, своё — открыть панель на этом телефоне. */

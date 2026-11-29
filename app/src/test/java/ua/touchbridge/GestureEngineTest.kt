@@ -30,27 +30,33 @@ class FakeSched : Sched {
 class Rec : GestureOut {
     val log = ArrayList<String>()
     var moved = 0f
+    var movedY = 0f
     var scrolled = 0f
     var scrolledX = 0f
+    var flicked = 0f
     var lastAnchored = floatArrayOf(0f, 0f)
     var lastDirect = floatArrayOf(0f, 0f)
     var directMoves = 0
-    override fun move(dx: Float, dy: Float, dtMs: Long) { moved += dx; log.add("move") }
+    override fun begin() { log.add("begin") }
+    override fun rewind() { moved = 0f; movedY = 0f; log.add("rewind") }
+    override fun move(dx: Float, dy: Float, dtMs: Long) { moved += dx; movedY += dy; log.add("move") }
     override fun click() { log.add("click") }
     override fun longPress() { log.add("long") }
     override fun dragStart() { log.add("dragStart") }
     override fun dragMove(dx: Float, dy: Float) { log.add("dragMove") }
     override fun dragEnd() { log.add("dragEnd") }
-    override fun scrollStart() { log.add("scrollStart") }
+    override fun scrollStart(x: Float, y: Float) { log.add("scrollStart") }
+    override fun flick(alongX: Boolean, d: Float, ms: Long, x: Float, y: Float) { flicked = d; log.add(if (alongX) "flickX" else "flick") }
+    override fun step(dir: Int) { log.add("step$dir") }
     override fun scroll(dx: Float, dy: Float) { scrolled += dy; scrolledX += dx; log.add("scroll") }
     override fun scrollEnd() { log.add("scrollEnd") }
     override fun pinch(scale: Float) { log.add("pinch") }
     override fun gesture(g: Gest) { log.add(g.id) }
     override fun direct(phase: Int, x: Float, y: Float) { lastDirect = floatArrayOf(x, y); if (phase == 1) directMoves++; log.add("direct$phase") }
-    override fun anchored(phase: Int, kind: Int, dx: Float, dy: Float) { lastAnchored = floatArrayOf(dx, dy); log.add("a$phase:$kind") }
+    override fun anchored(phase: Int, kind: Int, x: Float, y: Float) { lastAnchored = floatArrayOf(x, y); log.add("a$phase:$kind") }
     override fun feedback(kind: Int) {}
     /** Без промежуточных движений. */
-    fun events() = log.filter { it != "move" && it != "scroll" && it != "dragMove" && it != "direct1" && !it.startsWith("a1:") }
+    fun events() = log.filter { it != "move" && it != "scroll" && it != "dragMove" && it != "direct1" && it != "begin" && it != "rewind" }
 }
 
 class GestureEngineTest {
@@ -162,7 +168,16 @@ class GestureEngineTest {
         assertEquals(listOf("pinch"), r.events())
     }
 
+    @Test fun threeFingerGesturesAreOffByDefault() {
+        at(0); e.onDown(0, 100f, 300f)
+        at(10); e.onPointerDown(10, two(100f, 300f, 30f))
+        at(20); e.onPointerDown(20, three(100f, 300f))
+        at(150); e.onPointerUp(150, two(100f, 300f)); e.onPointerUp(155, one(100f, 300f)); e.onUp(160, 100f, 300f)
+        assertEquals(listOf<String>(), r.events())
+    }
+
     @Test fun threeFingerUpAndTap() {
+        e.threeFingers = true
         at(0); e.onDown(0, 100f, 300f)
         at(10); e.onPointerDown(10, two(100f, 300f, 30f))
         at(20); e.onPointerDown(20, three(100f, 300f))
@@ -259,11 +274,19 @@ class GestureEngineTest {
         assertEquals(listOf("direct0", "direct3", "scrollStart", "scrollEnd"), r.events())
     }
 
-    @Test fun touchSwipeEndsWhenSecondFingerLands() {
+    @Test fun touchEarlySecondFingerCancelsEvenAMovedTouch() {
         e.mode = GestureEngine.MODE_TOUCH
         at(0); e.onDown(0, 100f, 300f)
         at(20); e.onMove(20, one(100f, 270f))
         at(40); e.onPointerDown(40, two(100f, 270f))
+        assertEquals(listOf("direct0", "direct3"), r.events())   // начало жеста двумя пальцами — не свайп
+    }
+
+    @Test fun touchLateSecondFingerEndsTheSwipe() {
+        e.mode = GestureEngine.MODE_TOUCH
+        at(0); e.onDown(0, 100f, 300f)
+        at(200); e.onMove(200, one(100f, 250f))
+        at(400); e.onPointerDown(400, two(100f, 250f))
         assertEquals(listOf("direct0", "direct2"), r.events())
     }
 
@@ -276,16 +299,15 @@ class GestureEngineTest {
         assertTrue(e.isIdle)
     }
 
-    // ---- режим TikTok
+    // ---- режим ③ «Лента»
 
-    @Test fun tiktokSwipesAreLiveFingerFromAnAnchor() {
+    @Test fun feedSwipesAreOneStepEach() {
         e.mode = GestureEngine.MODE_FEED
-        // вверх — следующее видео
+        // вверх — следующее видео: шаг сразу, как только палец ушёл на 8 dp, дальше — ничего
         at(0); e.onDown(0, 100f, 300f)
         for (i in 1..5) { at(i * 16L); e.onMove(i * 16L, one(100f, 300f - i * 15f)) }
         at(120); e.onUp(120, 100f, 225f)
-        assertEquals(listOf("a0:1", "a2:1"), r.events())
-        assertEquals(-75f, r.lastAnchored[1], 0.01f)
+        assertEquals(listOf("step1"), r.events())
         // вниз, влево (профиль), вправо (назад)
         r.log.clear()
         at(1000); e.onDown(1000, 100f, 200f)
@@ -297,10 +319,10 @@ class GestureEngineTest {
         at(3000); e.onDown(3000, 50f, 300f)
         for (i in 1..5) { at(3000 + i * 16L); e.onMove(3000 + i * 16L, one(50f + i * 20f, 302f)) }
         at(3120); e.onUp(3120, 150f, 302f)
-        assertEquals(listOf("a0:2", "a2:2", "a0:3", "a2:3", "a0:4", "a2:4"), r.events())
+        assertEquals(listOf("step2", "step3", "step4"), r.events())
     }
 
-    @Test fun tiktokTapDoubleTapAndHold() {
+    @Test fun feedTapDoubleTapAndHold() {
         e.mode = GestureEngine.MODE_FEED
         tap(0); tap(150)                          // пауза, а два подряд — лайк
         assertEquals(listOf("a0:0", "a2:0", "a0:0", "a2:0"), r.events())
@@ -309,15 +331,33 @@ class GestureEngineTest {
         at(1900)
         assertEquals(listOf("a0:5"), r.events())
         assertEquals(50f, r.lastAnchored[0], 0.01f)   // где держим на тачпаде — с той стороны и край видео
-        e.onMove(1900, one(90f, 60f))             // движение при удержании не превращается в свайп
-        at(2500); e.onUp(2500, 90f, 60f)
+        e.onMove(1900, one(53f, 52f))             // дрожание удержание не срывает
+        at(2500); e.onUp(2500, 53f, 52f)
         assertEquals(listOf("a0:5", "a2:5"), r.events())
+    }
+
+    @Test fun feedHoldThenSwipeReleasesHoldAndSteps() {
+        e.mode = GestureEngine.MODE_FEED
+        at(0); e.onDown(0, 100f, 300f)
+        at(800)
+        for (i in 1..4) { at(800 + i * 16L); e.onMove(800 + i * 16L, one(100f, 300f - i * 5f)) }
+        at(900); e.onUp(900, 100f, 280f)
+        assertEquals(listOf("a0:5", "a3:5", "step1"), r.events())   // ×2 отменён (не нажатие), затем шаг
+    }
+
+    @Test fun feedTwoFingersWorkLikeOne() {
+        e.mode = GestureEngine.MODE_FEED
+        at(0); e.onDown(0, 100f, 300f)
+        at(10); e.onPointerDown(10, two(100f, 300f))       // второй палец — точка отсчёта не прыгает
+        for (i in 1..4) { at(10 + i * 16L); e.onMove(10 + i * 16L, two(100f, 300f - i * 6f)) }
+        at(100); e.onPointerUp(100, one(100f, 276f)); e.onUp(110, 100f, 276f)
+        assertEquals(listOf("step1"), r.events())
     }
 
     @Test fun scrollThenThirdFingerEndsScroll() {
         at(0); e.onDown(0, 100f, 300f)
         at(10); e.onPointerDown(10, two(100f, 300f))
-        at(30); e.onMove(30, two(100f, 280f))
+        at(30); e.onMove(30, two(100f, 260f))
         at(40); e.onPointerDown(40, three(100f, 280f))
         at(60); e.onPointerUp(60, two(100f, 280f)); e.onPointerUp(70, one(100f, 280f)); e.onUp(80, 100f, 280f)
         assertEquals("scrollStart", r.events().first())

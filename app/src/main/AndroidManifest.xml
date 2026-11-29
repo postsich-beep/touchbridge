@@ -105,5 +105,6 @@
         </service>
 
         <receiver android:name=".update.InstallReceiver" android:exported="false" />
+        <receiver android:name=".screen.DisconnectReceiver" android:exported="false" />
     </application>
 </manifest>

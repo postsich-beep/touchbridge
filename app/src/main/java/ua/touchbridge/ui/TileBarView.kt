@@ -128,7 +128,7 @@ class TileBarView(ctx: Context) : View(ctx) {
     }
 
     /** Плитки-режимы рисуются кружками: выбранный — залит белым, остальные — тонким контуром. */
-    private fun isMode(a: Act) = a == Act.MODE1 || a == Act.MODE2 || a == Act.TIKTOK || a == Act.SPEED
+    private fun isMode(a: Act) = a == Act.TIKTOK || a == Act.SPEED
 
     override fun onDraw(c: Canvas) {
         val dim = if (night) 0.35f else 1f

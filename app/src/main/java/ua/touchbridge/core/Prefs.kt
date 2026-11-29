@@ -82,11 +82,25 @@ class Prefs(ctx: Context) {
     var tileRows: Int get() = sp.getInt("tile_rows", 2); set(v) = put("tile_rows", v)
     var tileLabels: Boolean get() = sp.getBoolean("tile_labels", true); set(v) = put("tile_labels", v)
     /** Режим одного пальца в вертикальном пульте: "finger" — ① свайпы (панель = экран), "mouse" — ②, "tiktok". */
-    var padMode: String
-        get() = when (val m = s("pad_mode", "mouse")) { "finger", "tiktok" -> m; "touch" -> "finger"; else -> "mouse" }
-        set(v) = put("pad_mode", v)
+    /**
+     * Режим пульта, свой для каждого положения: "touch" — ① Экран, "mouse" — ② Мышь, "feed" — ③ Лента,
+     * "zones" — две зоны (только горизонтально). Поворот пульта режим не меняет.
+     */
+    var modePortrait: String
+        get() = when (val m = sp.getString("mode_portrait", null) ?: s("pad_mode", "mouse")) {
+            "touch", "finger" -> "touch"; "feed", "tiktok" -> "feed"; else -> "mouse"
+        }
+        set(v) = put("mode_portrait", v)
+    var modeLandscape: String
+        get() = when (val m = s("mode_landscape", "zones")) { "touch", "mouse", "feed" -> m; else -> "zones" }
+        set(v) = put("mode_landscape", v)
+    /** Какое приложение открывает плитка «Лента» ("" — не открывать). */
+    var feedApp: String get() = s("feed_app", "TikTok"); set(v) = put("feed_app", v)
+    /** В ③ кнопки громкости пульта листают ленту. */
+    var feedVolumeKeys: Boolean get() = sp.getBoolean("feed_volume", true); set(v) = put("feed_volume", v)
+    var threeFingers: Boolean get() = sp.getBoolean("three_fingers", false); set(v) = put("three_fingers", v)
+    var recordGestures: Boolean get() = sp.getBoolean("record_gestures", false); set(v) = put("record_gestures", v)
     /** Два пальца влево/вправо листают страницы вживую. Выключено — работают назначенные жесты. */
-    var panHorizontal: Boolean get() = sp.getBoolean("pan_h", true); set(v) = put("pan_h", v)
     /** "auto" — по повороту телефона, "portrait", "landscape" (две зоны: мышь и свайпы). */
     var orientation: String get() = s("orientation", "auto"); set(v) = put("orientation", v)
     /** Горизонтальный пульт: зона свайпов слева, мышь справа (по умолчанию наоборот). */

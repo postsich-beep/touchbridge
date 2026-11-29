@@ -43,11 +43,11 @@ import ua.touchbridge.ui.Ui.add
 /**
  * Роль «Тач-панель»: поиск экрана, ввод кода и сам пульт.
  *
- * Вертикально: сверху плитки, посередине одна поверхность (режимы ① свайпы, ② мышь, TikTok),
- * снизу плитки под большим пальцем.
- * Горизонтально: строка значков сверху и под ней две зоны рядом — мышь (курсор, двойной тап — нажать)
- * и свайпы (зона как сам экран: где коснулись, там и касание). Зоны работают одновременно,
- * каждая под своим большим пальцем.
+ * Три режима — одинаковые вертикально и горизонтально: ① Экран (панель — сам экран), ② Мышь (курсор),
+ * ③ Лента (любой свайп — шаг ленты). Горизонтально есть ещё ◫ «две зоны»: мышь и экран рядом, каждая под
+ * своим большим пальцем. Поворот пульта режим не меняет: у каждого положения свой запомненный режим.
+ * Вертикально: плитки сверху, поверхность, переключатель режимов, плитки под большим пальцем.
+ * Горизонтально: строка значков сверху, под ней колонка режимов у левого края и поверхность (или две зоны).
  */
 class PadActivity : Base() {
     private val main = Handler(Looper.getMainLooper())
@@ -63,16 +63,19 @@ class PadActivity : Base() {
     private lateinit var zones: LinearLayout
     private lateinit var tiles: TileBarView
     private lateinit var tilesBottom: TileBarView
+    private lateinit var modeSwitch: ModeSwitchView
     private lateinit var touchpad: TouchpadView
     private lateinit var engine: GestureEngine
     lateinit var controller: PadController
         private set
-    /** Зона свайпов горизонтального пульта: своя поверхность, свой движок, своя отправка. */
+    /** Вторая зона (◫ «две зоны», режим «Экран»): своя поверхность, свой движок, своя отправка. */
     private lateinit var swipePad: TouchpadView
     private lateinit var swipeEngine: GestureEngine
     private lateinit var swipeController: PadController
-    /** Пульт сейчас горизонтальный (две зоны). */
+    /** Пульт сейчас горизонтальный. */
     private var land = false
+    /** Режим текущего положения: "touch", "mouse", "feed" или "zones". */
+    private val mode: String get() = if (land) prefs.modeLandscape else prefs.modePortrait
     private var voice: VoicePanel? = null
     private var keyboard: KeyboardPanel? = null
     private var appsPanel: AppsPanel? = null
@@ -111,7 +114,7 @@ class PadActivity : Base() {
         setContentView(root)
     }
 
-    /** «Авто» — по датчику, даже если в телефоне выключен автоповорот: повернули пульт — получили две зоны. */
+    /** «Авто» — по датчику, даже если в телефоне выключен автоповорот. */
     private fun applyOrientation() {
         requestedOrientation = when (prefs.orientation) {
             "portrait" -> ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
@@ -124,10 +127,10 @@ class PadActivity : Base() {
         super.onConfigurationChanged(newConfig)
         val nowLand = newConfig.orientation == Configuration.ORIENTATION_LANDSCAPE
         if (!::padBox.isInitialized || nowLand == land) return
+        // у каждого положения свой режим; номер режима — крупно на поверхности, подсказки не всплывают
         arrange()
         applyPrefs()
         renderStatus()
-        showZoneHints()
     }
 
     override fun onResume() {
@@ -198,7 +201,7 @@ class PadActivity : Base() {
             barIcon("exit") { Pad.disconnect(); showSearch() },
         )
 
-        // вертикально: верхняя панель — редкие действия; нижняя, под большим пальцем, — режимы, навигация, громкость.
+        // вертикально: верхняя панель — редкие действия; нижняя, под большим пальцем, — лента, навигация, громкость.
         // горизонтально: одна плотная строка в строке состояния
         fun tileBar() = TileBarView(this).apply {
             onTap = { a -> controller.run(a) }
@@ -208,9 +211,7 @@ class PadActivity : Base() {
                     Act.MUTE -> Pad.status?.muted == true
                     Act.SCREEN -> Pad.status?.screenOn == false
                     Act.SPEED -> Pad.status?.hold == true
-                    Act.MODE1 -> !land && prefs.padMode == "finger"
-                    Act.MODE2 -> !land && prefs.padMode == "mouse"
-                    Act.TIKTOK -> !land && prefs.padMode == "tiktok"
+                    Act.TIKTOK -> mode == "feed"
                     Act.PREVIEW -> previewOn
                     Act.NIGHT -> prefs.night
                     Act.ROTATE -> prefs.orientation != "auto"
@@ -225,6 +226,7 @@ class PadActivity : Base() {
         tilesBottom.rows = 2
         tilesBottom.setPadding(0, 0, 0, dpi(6f))
         zones = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+        modeSwitch = ModeSwitchView(this).apply { onPick = { setMode(it) } }
 
         val sched = object : Sched {
             override fun post(delayMs: Long, r: () -> Unit): Any { val run = Runnable { r() }; main.postDelayed(run, delayMs); return run }
@@ -238,39 +240,45 @@ class PadActivity : Base() {
                 val d = resources.displayMetrics.density
                 floatArrayOf(pad.width / d, pad.height / d)
             }
+            ctl.onStep = { dir -> pad.flashStep(dir) }
             val eng = GestureEngine(sched, ctl)
             pad.engine = eng
-            pad.onBatch = { ctl.batch(it) }
+            pad.onBatch = { on, t -> ctl.batch(on, t) }
             return ctl to eng
         }
         touchpad = TouchpadView(this)
         surface(touchpad).let { controller = it.first; engine = it.second }
-        swipePad = TouchpadView(this)
+        swipePad = TouchpadView(this).apply { zoneId = 1 }
         surface(swipePad).let { swipeController = it.first; swipeEngine = it.second }
-        swipeEngine.mode = GestureEngine.MODE_TOUCH
-        swipePad.look = TouchpadView.LOOK_TOUCH
         return box
     }
 
-    /** Разложить пульт под текущий поворот: вертикально — одна поверхность, горизонтально — две зоны. */
+    /** Разложить пульт под положение и режим: одна поверхность или (◫) две зоны рядом. */
     private fun arrange() {
         land = resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
         engine.onCancel()
         swipeEngine.onCancel()
-        for (v in listOf(statusDot, texts, tiles, tilesBottom, touchpad, swipePad, bar, zones) + barIcons) (v.parent as? ViewGroup)?.removeView(v)
+        val two = land && mode == "zones"
+        for (v in listOf(statusDot, texts, tiles, tilesBottom, touchpad, swipePad, bar, zones, modeSwitch) + barIcons) (v.parent as? ViewGroup)?.removeView(v)
         bar.addView(statusDot, LinearLayout.LayoutParams(dpi(9f), dpi(9f)).apply { rightMargin = dpi(8f) })
+        modeSwitch.items = ModeSwitchView.defaultItems(withZones = land)
+        modeSwitch.vertical = land
+        modeSwitch.current = mode
         if (land) {
-            // значки — над обеими зонами
+            // значки — над поверхностью; режимы — колонкой у левого края, под большим пальцем
             bar.setPadding(dpi(12f), dpi(2f), dpi(4f), 0)
             statusName.maxWidth = dpi(104f)
             statusInfo.maxWidth = dpi(104f)
             bar.addView(texts, LinearLayout.LayoutParams(-2, -2).apply { rightMargin = dpi(6f) })
             bar.addView(tiles, LinearLayout.LayoutParams(0, -2, 1f))
             for (v in barIcons) { v.setPadding(dpi(8f), dpi(9f), dpi(8f), dpi(9f)); bar.addView(v, LinearLayout.LayoutParams(dpi(38f), dpi(40f))) }
-            val left = if (prefs.swapZones) swipePad else touchpad
-            val right = if (prefs.swapZones) touchpad else swipePad
-            zones.addView(left, LinearLayout.LayoutParams(0, -1, 1f))
-            zones.addView(right, LinearLayout.LayoutParams(0, -1, 1f))
+            zones.addView(modeSwitch, LinearLayout.LayoutParams(-2, -1))
+            if (two) {
+                val left = if (prefs.swapZones) swipePad else touchpad
+                val right = if (prefs.swapZones) touchpad else swipePad
+                zones.addView(left, LinearLayout.LayoutParams(0, -1, 1f))
+                zones.addView(right, LinearLayout.LayoutParams(0, -1, 1f))
+            } else zones.addView(touchpad, LinearLayout.LayoutParams(0, -1, 1f))
             padBox.addView(bar, LinearLayout.LayoutParams(-1, -2))
             padBox.addView(zones, LinearLayout.LayoutParams(-1, 0, 1f))
         } else {
@@ -282,6 +290,7 @@ class PadActivity : Base() {
             padBox.addView(bar, LinearLayout.LayoutParams(-1, -2))
             padBox.addView(tiles, LinearLayout.LayoutParams(-1, -2))
             padBox.addView(touchpad, LinearLayout.LayoutParams(-1, 0, 1f))
+            padBox.addView(modeSwitch, LinearLayout.LayoutParams(-1, -2))
             padBox.addView(tilesBottom, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dpi(8f) })
         }
         // мини-экран живёт на той поверхности, которая изображает экран
@@ -290,23 +299,54 @@ class PadActivity : Base() {
         (if (previewPad() === touchpad) swipePad else touchpad).preview = null
     }
 
-    /** На какой поверхности показывать мини-экран: в горизонтальном пульте — в зоне свайпов. */
-    private fun previewPad(): TouchpadView = if (land) swipePad else touchpad
+    /** На какой поверхности показывать мини-экран: в «двух зонах» — в зоне «Экран». */
+    private fun previewPad(): TouchpadView = if (land && mode == "zones") swipePad else touchpad
+
+    private fun engineMode(m: String) = when (m) {
+        "touch" -> GestureEngine.MODE_TOUCH
+        "feed" -> GestureEngine.MODE_FEED
+        else -> GestureEngine.MODE_MOUSE
+    }
+
+    private fun look(m: String) = when (m) {
+        "touch" -> TouchpadView.LOOK_TOUCH
+        "feed" -> TouchpadView.LOOK_FEED
+        else -> TouchpadView.LOOK_MOUSE
+    }
+
+    private fun markOf(m: String) = when (m) { "touch" -> "①"; "feed" -> "③"; "zones" -> "◫"; else -> "②" }
+
+    private fun nameOf(m: String) = when (m) {
+        "touch" -> tr("ЭКРАН", "ЕКРАН", "SCREEN")
+        "feed" -> tr("ЛЕНТА", "СТРІЧКА", "FEED")
+        "zones" -> tr("ДВЕ ЗОНЫ", "ДВІ ЗОНИ", "TWO ZONES")
+        else -> tr("МЫШЬ", "МИША", "MOUSE")
+    }
+
+    private fun helpOf(m: String) = when (m) {
+        "touch" -> Help.touchGestures
+        "feed" -> Help.feedGestures
+        else -> Help.gestures
+    }
+
+    /** Поверхность в режиме m: движок, рисунок, номер, подсказка. */
+    private fun dress(pad: TouchpadView, eng: GestureEngine, ctl: PadController, m: String) {
+        eng.mode = engineMode(m)
+        ctl.fingerAnchor = m == "touch"
+        pad.look = look(m)
+        pad.modeNumber = markOf(m)
+        pad.modeLabel = nameOf(m)
+        pad.hint = helpOf(m)
+    }
 
     private fun applyPrefs() {
         prefs.migrateTiles()
-        val mode = prefs.padMode
+        val m = mode
         if (land) {
             tiles.compact = true
-            // обе панели плиток — в одну строку; ① и ② не нужны: обе зоны уже на экране
-            tiles.tiles = (prefs.tiles + prefs.bottomTiles).filter { it != Act.MODE1 && it != Act.MODE2 }.distinct()
+            // обе панели плиток — в одну строку над поверхностью
+            tiles.tiles = (prefs.tiles + prefs.bottomTiles).distinct()
             tiles.visibility = View.VISIBLE
-            engine.mode = GestureEngine.MODE_MOUSE
-            touchpad.look = TouchpadView.LOOK_MOUSE
-            touchpad.hint = Help.zoneMouse
-            touchpad.modeLabel = tr("МЫШЬ", "МИША", "MOUSE")
-            swipePad.hint = Help.zoneTouch
-            swipePad.modeLabel = tr("СВАЙПЫ", "СВАЙПИ", "SWIPES")
         } else {
             tiles.compact = false
             tiles.tiles = prefs.tiles
@@ -316,27 +356,17 @@ class PadActivity : Base() {
             tilesBottom.labels = prefs.tileLabels
             tiles.visibility = if (prefs.tiles.isEmpty()) View.GONE else View.VISIBLE
             tilesBottom.visibility = if (prefs.bottomTiles.isEmpty()) View.GONE else View.VISIBLE
-            engine.mode = when (mode) {
-                "finger" -> GestureEngine.MODE_TOUCH
-                "tiktok" -> GestureEngine.MODE_FEED
-                else -> GestureEngine.MODE_MOUSE
-            }
-            touchpad.look = when (mode) {
-                "finger" -> TouchpadView.LOOK_TOUCH
-                "tiktok" -> TouchpadView.LOOK_FEED
-                else -> TouchpadView.LOOK_MOUSE
-            }
-            touchpad.hint = modeHelp()
-            touchpad.modeLabel = when (mode) {
-                "finger" -> "① " + tr("СВАЙПЫ", "СВАЙПИ", "SWIPES")
-                "tiktok" -> "TIKTOK"
-                else -> "② " + tr("МЫШЬ", "МИША", "MOUSE")
-            }
         }
+        if (m == "zones") {
+            dress(touchpad, engine, controller, "mouse")
+            dress(swipePad, swipeEngine, swipeController, "touch")
+        } else dress(touchpad, engine, controller, m)
+        modeSwitch.current = m
         for (e in listOf(engine, swipeEngine)) {
             e.tapToClick = prefs.tapToClick
-            e.panHorizontal = prefs.panHorizontal
+            e.threeFingers = prefs.threeFingers
         }
+        ua.touchbridge.pad.GestureLog.enabled = prefs.recordGestures
         touchpad.showHints = prefs.hints
         swipePad.showHints = prefs.hints
         applyNight()
@@ -346,38 +376,52 @@ class PadActivity : Base() {
 
     private fun showZoneHints() {
         touchpad.showHintNow()
-        if (land) swipePad.showHintNow()
+        if (land && mode == "zones") swipePad.showHintNow()
     }
 
-    private fun modeHelp(): String = if (land) Help.zoneMouse + "\n\n" + Help.zoneTouch else when (prefs.padMode) {
-        "finger" -> Help.touchGestures
-        "tiktok" -> Help.feedGestures
-        else -> Help.gestures
+    private fun modeHelp(): String = when (val m = mode) {
+        "zones" -> Help.zoneMouse + "\n\n" + Help.zoneTouch
+        else -> helpOf(m)
     }
 
     private fun refreshTiles() { tiles.invalidate(); tilesBottom.invalidate() }
 
-    /** Режимы одного пальца в вертикальном пульте: ① «Свайпы», ② «Мышь», TikTok. */
-    private fun setMode(mode: String) {
-        val changed = prefs.padMode != mode
+    /**
+     * Сменить режим текущего положения пульта. Чтобы узнать режим не глядя: 1, 2 или 3 коротких
+     * вибро-импульса (◫ — один длинный), а на дальнем экране на секунду появляется его значок.
+     */
+    private fun setMode(m: String) {
+        val changed = mode != m
         engine.onCancel()
-        prefs.padMode = mode
+        swipeEngine.onCancel()
+        if (land) prefs.modeLandscape = m else prefs.modePortrait = m
+        arrange()
         applyPrefs()
         refreshTiles()
-        touchpad.showHintNow()
-        if (changed) Ui.toast(this, when (mode) {
-            "finger" -> tr("① Свайпы: панель — как сам экран. Где коснулись — там касание, держите — держится",
-                "① Свайпи: панель — як сам екран. Де торкнулися — там дотик, тримаєте — тримається",
-                "① Swipes: the pad is the screen. A touch lands where you touch; hold and it stays down")
-            "tiktok" -> tr("TikTok: вверх/вниз — видео, влево/вправо — страницы, держать — ×2",
-                "TikTok: вгору/вниз — відео, ліворуч/праворуч — сторінки, тримати — ×2",
-                "TikTok: up/down — videos, left/right — pages, hold — 2×")
-            else -> tr("② Мышь: курсор, двойной тап — нажать, два пальца — листать",
-                "② Миша: курсор, подвійний тап — натиснути, два пальці — гортати",
-                "② Mouse: cursor, double tap — click, two fingers — scroll")
+        if (!changed) return
+        showZoneHints()
+        pulses(m)
+        if (Pad.isConnected) Pad.send(P.BADGE, Out().str(markOf(m)).done())
+        Ui.toast(this, markOf(m) + " " + when (m) {
+            "touch" -> tr("Экран", "Екран", "Screen")
+            "feed" -> tr("Лента", "Стрічка", "Feed")
+            "zones" -> tr("Две зоны", "Дві зони", "Two zones")
+            else -> tr("Мышь", "Миша", "Mouse")
         })
-        // кнопка TikTok заодно открывает само приложение на экране
-        if (mode == "tiktok") Pad.send(P.APP_OPEN_NAME, Out().str("TikTok").done())
+    }
+
+    private fun pulses(m: String) {
+        if (!prefs.haptics) return
+        val n = when (m) { "touch" -> 1; "mouse" -> 2; "feed" -> 3; else -> 0 }
+        if (n == 0) { controller.vibrate(120); return }
+        for (i in 0 until n) main.postDelayed({ controller.vibrate(28) }, i * 140L)
+    }
+
+    /** Плитка «Лента»: режим ③ и (если выбрано) приложение ленты на экране. */
+    private fun openFeed() {
+        setMode("feed")
+        val app = prefs.feedApp
+        if (app.isNotEmpty()) Pad.send(P.APP_OPEN_NAME, Out().str(app).done())
     }
 
     /** Плитка «Поворот»: закрепить пульт в другом положении (вернуть «по датчику» — в настройках). */
@@ -386,8 +430,8 @@ class PadActivity : Base() {
         applyOrientation()
         refreshTiles()
         Ui.toast(this, if (prefs.orientation == "landscape")
-            tr("Горизонтально: слева мышь, справа свайпы", "Горизонтально: ліворуч миша, праворуч свайпи", "Sideways: mouse on the left, swipes on the right")
-        else tr("Вертикально. Поворот по датчику — в настройках", "Вертикально. Поворот за датчиком — у налаштуваннях", "Upright. Sensor rotation is in Settings"))
+            tr("Горизонтально закреплено. Поворот по датчику — в настройках", "Горизонтально закріплено. Поворот за датчиком — у налаштуваннях", "Locked sideways. Sensor rotation is in Settings")
+        else tr("Вертикально закреплено. Поворот по датчику — в настройках", "Вертикально закріплено. Поворот за датчиком — у налаштуваннях", "Locked upright. Sensor rotation is in Settings"))
     }
 
     private fun applyNight() {
@@ -396,6 +440,7 @@ class PadActivity : Base() {
         tilesBottom.night = n
         touchpad.night = n
         swipePad.night = n
+        modeSwitch.night = n
         val lp = window.attributes
         lp.screenBrightness = if (n) 0.01f else WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_NONE
         window.attributes = lp
@@ -416,10 +461,9 @@ class PadActivity : Base() {
             Act.VOICE -> openVoice(prefs.voiceMode)
             Act.KEYBOARD -> openKeyboard()
             Act.APPS -> openApps()
-            Act.MODE1 -> setMode("finger")
+            Act.MODE1 -> setMode("touch")
             Act.MODE2 -> setMode("mouse")
-            // в горизонтальном пульте зона свайпов уже есть — кнопка просто открывает TikTok
-            Act.TIKTOK -> if (land) Pad.send(P.APP_OPEN_NAME, Out().str("TikTok").done()) else setMode("tiktok")
+            Act.TIKTOK -> openFeed()
             Act.ROTATE -> rotate()
             Act.PREVIEW -> setPreview(!previewOn)
             Act.NIGHT -> { prefs.night = !prefs.night; applyNight(); refreshTiles() }
@@ -474,7 +518,6 @@ class PadActivity : Base() {
                 connectBox.visibility = View.GONE
                 connectBox.removeAllViews()
                 screenMode = ""
-                if (padBox.visibility != View.VISIBLE) showZoneHints()
                 padBox.visibility = View.VISIBLE
                 touchpad.message = null
                 swipePad.message = null
@@ -884,6 +927,13 @@ class PadActivity : Base() {
     // ------------------------------------------------------------------ кнопки телефона-пульта
 
     override fun onKeyDown(keyCode: Int, event: KeyEvent): Boolean {
+        // ③ Лента: кнопки громкости пульта листают ленту (вниз — следующее видео) — можно совсем не смотреть на пульт
+        if (Pad.isConnected && mode == "feed" && prefs.feedVolumeKeys && voice?.isOpen != true) {
+            when (keyCode) {
+                KeyEvent.KEYCODE_VOLUME_DOWN -> { if (event.repeatCount == 0) { controller.feedback(GestureEngine.FB_STEP); controller.step(GestureEngine.A_UP) }; return true }
+                KeyEvent.KEYCODE_VOLUME_UP -> { if (event.repeatCount == 0) { controller.feedback(GestureEngine.FB_STEP); controller.step(GestureEngine.A_DOWN) }; return true }
+            }
+        }
         if (Pad.isConnected && prefs.volumeKeys && voice?.isOpen != true) {
             when (keyCode) {
                 KeyEvent.KEYCODE_VOLUME_UP -> { controller.run(Act.VOL_UP); return true }
@@ -894,7 +944,8 @@ class PadActivity : Base() {
     }
 
     override fun onKeyUp(keyCode: Int, event: KeyEvent): Boolean {
-        if (Pad.isConnected && prefs.volumeKeys && (keyCode == KeyEvent.KEYCODE_VOLUME_UP || keyCode == KeyEvent.KEYCODE_VOLUME_DOWN)) return true
+        if (Pad.isConnected && (prefs.volumeKeys || (mode == "feed" && prefs.feedVolumeKeys)) &&
+            (keyCode == KeyEvent.KEYCODE_VOLUME_UP || keyCode == KeyEvent.KEYCODE_VOLUME_DOWN)) return true
         return super.onKeyUp(keyCode, event)
     }
 

@@ -4,6 +4,7 @@ import ua.touchbridge.core.Gest
 import kotlin.math.abs
 import kotlin.math.hypot
 import kotlin.math.max
+import kotlin.math.min
 
 /** Таймеры движка (в приложении — Handler, в тестах — ручные часы). */
 interface Sched {
@@ -16,50 +17,59 @@ class Ptr(val id: Int, val x: Float, val y: Float)
 
 /** Что распознал движок. Координаты и сдвиги — в dp тачпада. */
 interface GestureOut {
+    /** Началось новое касание (первый палец лёг). */
+    fun begin() {}
     fun move(dx: Float, dy: Float, dtMs: Long)
+    /** Вернуть курсор туда, где он был в начале касания: первый палец начинал жест двумя пальцами. */
+    fun rewind() {}
     fun click()
     fun longPress()
     fun dragStart()
     fun dragMove(dx: Float, dy: Float)
     fun dragEnd()
-    fun scrollStart()
+    /** Прокрутка двумя пальцами вслед за пальцами; x, y — где лежат пальцы. */
+    fun scrollStart(x: Float, y: Float)
     fun scroll(dx: Float, dy: Float)
     fun scrollEnd()
+    /** Мазок двумя пальцами — один шаг. d — путь по оси со знаком, ms — время, x, y — где пальцы. */
+    fun flick(alongX: Boolean, d: Float, ms: Long, x: Float, y: Float)
     fun pinch(scale: Float)
     fun gesture(g: Gest)
-    /** Режим «Свайпы»: касание в этой точке тачпада (фаза P_DOWN / P_MOVE / P_UP / P_CANCEL). */
+    /** Режим ① «Экран»: касание в этой точке тачпада (фаза P_DOWN / P_MOVE / P_UP / P_CANCEL). */
     fun direct(phase: Int, x: Float, y: Float)
-    /**
-     * Режим TikTok: виртуальный палец на экране; kind — A_*.
-     * На P_DOWN dx/dy — точка касания тачпада, дальше — сдвиг от начала жеста.
-     */
-    fun anchored(phase: Int, kind: Int, dx: Float, dy: Float)
+    /** Режим ③ «Лента»: тап или удержание виртуальным пальцем; kind — A_TAP / A_HOLD; x, y — где палец. */
+    fun anchored(phase: Int, kind: Int, x: Float, y: Float)
+    /** Режим ③ «Лента»: один шаг — A_UP (следующее видео), A_DOWN (предыдущее), A_LEFT / A_RIGHT. */
+    fun step(dir: Int)
     fun feedback(kind: Int)
 }
 
 /**
  * Распознавание жестов тачпада. Три режима одного пальца:
  *
- *  ① «Свайпы» (MODE_TOUCH) — тачпад и есть экран, только уменьшенный. Никаких догадок: палец коснулся —
+ *  ① «Экран» (MODE_TOUCH) — тачпад и есть экран, только уменьшенный. Никаких догадок: палец коснулся —
  *     на экране в этом же месте началось касание, ведёт — касание движется, держит — держится,
- *     отпустил — отпущено. Отсюда всё остальное получается само, как на самом телефоне: тап, двойной тап,
- *     свайп в любую сторону, шторка от верхнего края, удержание (в TikTok у края — скорость ×2),
- *     удержание и перетаскивание.
+ *     отпустил — отпущено.
  *  ② «Мышь» (MODE_MOUSE) — трекпад: палец двигает курсор, двойной тап — нажатие,
  *     удержание — долгое нажатие, двойной тап с удержанием — перетаскивание.
- *  ▶ TikTok (MODE_FEED) — виртуальный палец в удобной точке: вверх/вниз — видео, влево/вправо — страницы,
- *     тап — пауза, два тапа — лайк, удержание — палец держится на краю (скорость ×2).
+ *  ③ «Лента» (MODE_FEED) — для лент коротких видео. Любое движение вверх или вниз от 8 dp — сразу один
+ *     шаг (следующее / предыдущее видео), как бы ни вёл палец: коротко, длинно, медленно, с края,
+ *     по дуге. Дальше до отрыва палец ничего не делает. Вбок — только явное горизонтальное движение.
+ *     Тап — пауза, два тапа — лайк, палец стоит — ×2, пока держите. Число пальцев не важно.
  *
- * Во всех режимах: два пальца — прокрутка вслед за пальцами (вертикально и, если включено,
- * горизонтально), тап двумя пальцами, щипок; три пальца — тап и свайпы. Если в режиме «Свайпы» к первому
- * пальцу добавился второй, начатое касание отменяется (P_CANCEL) — случайного нажатия не будет.
- * Движок не зависит от Android и проверяется тестами.
+ * Два пальца в ① и ②: короткий мазок — один шаг (FLICK; вбок — «Назад» / «Вперёд»), ведение дольше
+ * 0,1 с — лента идёт за пальцами, отпустили на ходу — докручивается сама. Если второй палец лёг в
+ * первые 0,15 с, начало движения первого засчитывается в жест, а курсор возвращается на место
+ * (в ① начатое касание отменяется). Тап двумя пальцами — только если пальцы почти не сдвинулись.
+ * Щипок — масштаб; три пальца — по настройке. Движок не зависит от Android и проверяется тестами.
  */
 class GestureEngine(private val sched: Sched, private val out: GestureOut) {
     var mode = MODE_MOUSE
     var tapToClick = false
-    /** Два пальца влево/вправо листают страницы вживую (иначе — назначенные жесты TWO_LEFT/TWO_RIGHT). */
+    /** Два пальца влево/вправо медленно — листают страницы вживую (иначе — жесты TWO_LEFT/TWO_RIGHT). */
     var panHorizontal = true
+    /** Жесты тремя пальцами (по умолчанию выключены: случайный тап выбрасывал на рабочий стол). */
+    var threeFingers = false
 
     // пороги (dp, мс)
     var slop = 6f
@@ -68,24 +78,41 @@ class GestureEngine(private val sched: Sched, private val out: GestureOut) {
     var doubleTapSlop = 45f
     var longPressTimeout = 500L
     var dragHoldTimeout = 190L
-    /** «Свайпы»: пока палец не ушёл дальше этого, касание на экране стоит неподвижно — удержание не дрожит. */
+    /** ①: пока палец не ушёл дальше этого, касание на экране стоит неподвижно — удержание не дрожит. */
     var touchSlop = 5f
-    /** «Свайпы»: палец стоит дольше — отклик «зажато». */
     var touchHoldMs = 450L
-    /**
-     * «Свайпы»: палец уже держат (дольше touchLockMs) — мёртвая зона шире. При долгом удержании палец
-     * понемногу сползает, и без этого удержание превращалось бы в перетаскивание (в TikTok сбивалась бы ×2).
-     */
+    /** ①: палец уже держат (дольше touchLockMs) — мёртвая зона шире, удержание не срывается от сползания. */
     var touchLockMs = 300L
     var touchLockSlop = 14f
-    var feedSlop = 10f
-    var feedHoldMs = 180L
+
+    /** Второй палец в это время после первого — всё касание считается жестом двумя пальцами. */
+    var secondFingerMs = 150L
+    /** Два пальца: центр сдвинулся на столько — выбирается ось. */
+    var axisSlop = 4f
+    /** Два пальца на тачпаде дольше этого (или прошли больше liveDist) — лента идёт за пальцами вживую. */
+    var flickMaxMs = 100L
+    /** Вбок мазок — «Назад/Вперёд», если пальцы на тачпаде не дольше этого; медленнее — листание вживую. */
+    var sideFlickMs = 160L
+    var liveDist = 30f
+    var flickMin = 5f
+    var sideFlickMin = 7.5f
+
+    /** ③: путь, после которого шаг делается сразу; вбок — только больше feedSide и строго горизонтально. */
+    var feedStep = 8f
+    var feedSide = 28f
+    /** ③: палец стоит (сдвиг не больше feedHoldSlop) feedHoldMs — удержание (×2). */
+    var feedHoldMs = 350L
+    var feedHoldSlop = 6f
+    /** ③: отпустили быстро, не дойдя до feedStep: от feedFlick и в пределах 45° от вертикали — тоже шаг. */
+    var feedFlick = 5f
+    var feedFlickMs = 400L
+    var feedTapMs = 300L
 
     private enum class S {
         IDLE, ONE_PENDING, SECOND_PENDING, MOVING, LONG_DONE, DRAGGING,
         D_TOUCH,
-        T_PENDING, T_TOUCH,
-        TWO_PENDING, SCROLLING, TWO_SWIPE, PINCHING, THREE_PENDING, DONE_WAIT,
+        F_PENDING, F_HOLD, F_DONE,
+        TWO_PENDING, TWO_AXIS, SCROLLING, TWO_SWIPE, PINCHING, THREE_PENDING, DONE_WAIT,
     }
 
     private var state = S.IDLE
@@ -107,8 +134,8 @@ class GestureEngine(private val sched: Sched, private val out: GestureOut) {
     private var startSpread = 1f
     private var lastSpread = 1f
     private var scrollAlongX = false
-    private var anchorKind = A_TAP
     private var touchMoved = false
+    private var feedMax = 0f
     private var timer: Any? = null
 
     val isIdle: Boolean get() = state == S.IDLE
@@ -120,14 +147,15 @@ class GestureEngine(private val sched: Sched, private val out: GestureOut) {
         maxPointers = 1
         downT = t; downX = x; downY = y
         lastX = x; lastY = y; lastT = t
+        out.begin()
         val near = hypot(x - lastTapX, y - lastTapY) < doubleTapSlop
         when (mode) {
             MODE_FEED -> {
-                state = S.T_PENDING
+                state = S.F_PENDING
+                feedMax = 0f
                 timer = sched.post(feedHoldMs) {
-                    if (state == S.T_PENDING) {
-                        state = S.T_TOUCH
-                        anchorKind = A_HOLD
+                    if (state == S.F_PENDING && feedMax <= feedHoldSlop) {
+                        state = S.F_HOLD
                         out.feedback(FB_HEAVY)
                         out.anchored(P_DOWN, A_HOLD, lastX, lastY)
                     }
@@ -167,33 +195,41 @@ class GestureEngine(private val sched: Sched, private val out: GestureOut) {
         }
     }
 
-    private fun endSingle() {
-        when (state) {
-            S.DRAGGING -> out.dragEnd()
-            // второй палец: начатый свайп завершаем, а неподвижное касание отменяем — это не нажатие
-            S.D_TOUCH -> if (touchMoved) out.direct(P_UP, lastX, lastY) else out.direct(P_CANCEL, downX, downY)
-            S.T_TOUCH -> out.anchored(P_UP, anchorKind, lastX - downX, lastY - downY)
-            S.SCROLLING -> out.scrollEnd()
-            else -> {}
-        }
-    }
-
     fun onPointerDown(t: Long, all: List<Ptr>) {
         val n = all.size
         maxPointers = max(maxPointers, n)
+        if (mode == MODE_FEED) { rebaseFeed(all); return }
         cancelTimer()
         lastTapUpT = NEVER
-        endSingle()
+        // первый палец успел начать что-то сам — решаем, что с этим делать
+        val early = n == 2 && t - downT <= secondFingerMs
+        // где первый палец сейчас (последнее его движение могло не дойти до движка отдельным событием)
+        all.minByOrNull { hypot(it.x - lastX, it.y - lastY) }?.let { if (state == S.ONE_PENDING || state == S.MOVING || state == S.D_TOUCH) { lastX = it.x; lastY = it.y } }
+        var creditX = 0f
+        var creditY = 0f
+        when (state) {
+            S.ONE_PENDING, S.MOVING -> if (early) {
+                out.rewind()
+                creditX = lastX - downX; creditY = lastY - downY
+            }
+            S.D_TOUCH -> if (early) {
+                out.direct(P_CANCEL, downX, downY)
+                creditX = lastX - downX; creditY = lastY - downY
+            } else if (touchMoved) out.direct(P_UP, lastX, lastY) else out.direct(P_CANCEL, downX, downY)
+            S.DRAGGING -> out.dragEnd()
+            S.SCROLLING -> out.scrollEnd()
+            else -> {}
+        }
         when {
-            n == 2 && state != S.DONE_WAIT -> {
+            n == 2 -> {
                 state = S.TWO_PENDING
                 multiStartT = t
-                startCx = cx(all); startCy = cy(all)
-                lastCx = startCx; lastCy = startCy
+                lastCx = cx(all); lastCy = cy(all)
+                startCx = lastCx - creditX; startCy = lastCy - creditY
                 startSpread = max(spread(all), 1f)
                 lastSpread = startSpread
             }
-            n == 3 && state != S.DONE_WAIT -> {
+            n == 3 && threeFingers -> {
                 state = S.THREE_PENDING
                 multiStartT = t
                 startCx = cx(all); startCy = cy(all)
@@ -205,6 +241,7 @@ class GestureEngine(private val sched: Sched, private val out: GestureOut) {
 
     fun onMove(t: Long, all: List<Ptr>) {
         if (all.isEmpty()) return
+        if (mode == MODE_FEED) { moveFeed(t, cx(all), cy(all)); return }
         if (all.size == 1) { moveOne(t, all[0]); return }
         val c1 = cx(all)
         val c2 = cy(all)
@@ -218,18 +255,23 @@ class GestureEngine(private val sched: Sched, private val out: GestureOut) {
                 val travel = hypot(tdx, tdy)
                 if (abs(dsp) > 28f && abs(dsp) > travel * 1.2f) {
                     state = S.PINCHING
-                } else if (travel > 10f) {
-                    if (abs(tdy) >= abs(tdx)) startScroll(false, tdx, tdy)
-                    else if (panHorizontal) startScroll(true, tdx, tdy)
-                    else {
-                        state = S.TWO_SWIPE
-                        checkSwipe(tdx, tdy)
-                    }
+                } else if ((travel >= axisSlop && max(abs(tdx), abs(tdy)) >= 1.2f * min(abs(tdx), abs(tdy))) || travel >= 10f) {
+                    // ось выбрана; решаем, мазок это или ведение
+                    state = S.TWO_AXIS
+                    scrollAlongX = abs(tdx) > abs(tdy)
+                    val wait = (multiStartT + (if (scrollAlongX) sideFlickMs else flickMaxMs) - t).coerceAtLeast(1)
+                    timer = sched.post(wait) { if (state == S.TWO_AXIS) goLive() }
+                    lastCx = c1; lastCy = c2
+                    checkLive(t, tdx, tdy)
                 }
             }
+            S.TWO_AXIS -> { lastCx = c1; lastCy = c2; checkLive(t, tdx, tdy) }
             S.SCROLLING -> if (scrollAlongX) out.scroll(c1 - lastCx, 0f) else out.scroll(0f, c2 - lastCy)
             S.TWO_SWIPE -> {
-                if (!checkSwipe(tdx, tdy) && abs(tdy) > 30f && abs(tdy) > 2f * abs(tdx)) startScroll(false, tdx, tdy)
+                if (!checkSwipe(tdx, tdy) && abs(tdy) > 30f && abs(tdy) > 2f * abs(tdx)) {
+                    scrollAlongX = false
+                    startLive(tdx, tdy)
+                }
             }
             S.PINCHING -> if (all.size == 2) lastSpread = spread(all)
             S.THREE_PENDING -> if (all.size == 3 && hypot(tdx, tdy) > 36f) {
@@ -245,12 +287,30 @@ class GestureEngine(private val sched: Sched, private val out: GestureOut) {
         lastCy = c2
     }
 
+    /**
+     * Ведение по вертикали: дольше 0,1 с или дальше 30 dp — лента идёт за пальцами (быстрый длинный мазок
+     * докрутится сам). По горизонтали вживую листаем только после 0,16 с: быстрый мазок вбок — «Назад».
+     */
+    private fun checkLive(t: Long, tdx: Float, tdy: Float) {
+        if (scrollAlongX) { if (t - multiStartT > sideFlickMs) goLive() }
+        else if (t - multiStartT > flickMaxMs || abs(tdy) > liveDist) goLive()
+    }
+
+    private fun goLive() {
+        cancelTimer()
+        val tdx = lastCx - startCx
+        val tdy = lastCy - startCy
+        if (scrollAlongX && !panHorizontal) {
+            state = S.TWO_SWIPE
+            checkSwipe(tdx, tdy)
+        } else startLive(tdx, tdy)
+    }
+
     /** Прокрутка двумя пальцами держится одной оси: вертикаль не «съезжает» вбок и наоборот. */
-    private fun startScroll(alongX: Boolean, tdx: Float, tdy: Float) {
+    private fun startLive(tdx: Float, tdy: Float) {
         state = S.SCROLLING
-        scrollAlongX = alongX
-        out.scrollStart()
-        if (alongX) out.scroll(tdx, 0f) else out.scroll(0f, tdy)
+        out.scrollStart(lastCx, lastCy)
+        if (scrollAlongX) out.scroll(tdx, 0f) else out.scroll(0f, tdy)
     }
 
     private fun checkSwipe(tdx: Float, tdy: Float): Boolean {
@@ -261,6 +321,20 @@ class GestureEngine(private val sched: Sched, private val out: GestureOut) {
             return true
         }
         return false
+    }
+
+    /** Пальцы подняли, не начав ведение: это мазок — один шаг. */
+    private fun flickNow(t: Long, alongX: Boolean) {
+        val d = if (alongX) lastCx - startCx else lastCy - startCy
+        if (alongX) {
+            if (abs(d) >= sideFlickMin) {
+                out.feedback(FB_GESTURE)
+                out.gesture(if (d > 0) Gest.TWO_RIGHT else Gest.TWO_LEFT)
+            }
+        } else if (abs(d) >= flickMin) {
+            out.feedback(FB_STEP)
+            out.flick(false, d, t - multiStartT, lastCx, lastCy)
+        }
     }
 
     private fun moveOne(t: Long, p: Ptr) {
@@ -285,28 +359,84 @@ class GestureEngine(private val sched: Sched, private val out: GestureOut) {
                 if (!touchMoved && dist > (if (t - downT > touchLockMs) touchLockSlop else touchSlop)) { touchMoved = true; cancelTimer() }
                 if (touchMoved) out.direct(P_MOVE, p.x, p.y)
             }
-            S.T_PENDING -> if (dist > feedSlop) {
-                cancelTimer()
-                anchorKind = if (abs(fy) >= abs(fx)) (if (fy < 0) A_UP else A_DOWN) else (if (fx < 0) A_LEFT else A_RIGHT)
-                state = S.T_TOUCH
-                out.anchored(P_DOWN, anchorKind, downX, downY)
-                out.anchored(P_MOVE, anchorKind, fx, fy)
-            }
-            S.T_TOUCH -> if (anchorKind != A_HOLD) out.anchored(P_MOVE, anchorKind, fx, fy)
             else -> {}
         }
     }
 
+    // ---------------------------------------------------------------- ③ Лента
+
+    /** Сменилось число пальцев: точка отсчёта сдвигается так, чтобы путь не прыгнул. */
+    private fun rebaseFeed(all: List<Ptr>) {
+        if (all.isEmpty()) return
+        val nx = cx(all)
+        val ny = cy(all)
+        downX += nx - lastX; downY += ny - lastY
+        lastX = nx; lastY = ny
+    }
+
+    private fun moveFeed(t: Long, x: Float, y: Float) {
+        lastX = x; lastY = y; lastT = t
+        val fx = x - downX
+        val fy = y - downY
+        val dist = hypot(fx, fy)
+        if (dist > feedMax) feedMax = dist
+        if (state != S.F_PENDING && state != S.F_HOLD) return
+        val dir = when {
+            dist >= feedStep && abs(fy) >= 0.5f * abs(fx) -> if (fy < 0) A_UP else A_DOWN
+            abs(fx) >= feedSide && abs(fx) > 2f * abs(fy) -> if (fx < 0) A_LEFT else A_RIGHT
+            else -> -1
+        }
+        if (dir >= 0) fireStep(dir)
+    }
+
+    private fun fireStep(dir: Int) {
+        cancelTimer()
+        // удержание (×2) было — палец на экране убираем «отменой», не нажатием
+        if (state == S.F_HOLD) out.anchored(P_CANCEL, A_HOLD, lastX, lastY)
+        state = S.F_DONE
+        out.feedback(FB_STEP)
+        out.step(dir)
+    }
+
+    private fun upFeed(t: Long) {
+        cancelTimer()
+        val fx = lastX - downX
+        val fy = lastY - downY
+        when (state) {
+            S.F_PENDING -> when {
+                // короткий быстрый мазок, не дошедший до 8 dp, — тоже шаг
+                t - downT <= feedFlickMs && hypot(fx, fy) >= feedFlick && abs(fy) >= abs(fx) -> fireStep(if (fy < 0) A_UP else A_DOWN)
+                feedMax < feedStep && t - downT <= feedTapMs -> {
+                    out.feedback(FB_TICK)
+                    out.anchored(P_DOWN, A_TAP, downX, downY)
+                    out.anchored(P_UP, A_TAP, downX, downY)
+                }
+                else -> {}
+            }
+            S.F_HOLD -> out.anchored(P_UP, A_HOLD, lastX, lastY)
+            else -> {}
+        }
+        state = S.IDLE
+    }
+
+    // ----------------------------------------------------------------
+
     fun onPointerUp(t: Long, remaining: List<Ptr>) {
         val n = remaining.size
+        if (mode == MODE_FEED) { rebaseFeed(remaining); return }
         when (state) {
             S.TWO_PENDING -> {
-                if (t - multiStartT < 320 && maxPointers == 2) {
-                    out.feedback(FB_TICK)
-                    out.gesture(Gest.TWO_TAP)
-                }
+                cancelTimer()
+                val travel = hypot(lastCx - startCx, lastCy - startCy)
+                if (travel < flickMin) {
+                    if (t - multiStartT < 320 && maxPointers == 2) {
+                        out.feedback(FB_TICK)
+                        out.gesture(Gest.TWO_TAP)
+                    }
+                } else flickNow(t, abs(lastCx - startCx) > abs(lastCy - startCy))
                 state = S.DONE_WAIT
             }
+            S.TWO_AXIS -> { cancelTimer(); flickNow(t, scrollAlongX); state = S.DONE_WAIT }
             S.SCROLLING -> { out.scrollEnd(); state = S.DONE_WAIT }
             S.PINCHING -> {
                 val scale = lastSpread / startSpread
@@ -325,6 +455,7 @@ class GestureEngine(private val sched: Sched, private val out: GestureOut) {
     }
 
     fun onUp(t: Long, x: Float, y: Float) {
+        if (mode == MODE_FEED) { upFeed(t); return }
         cancelTimer()
         when (state) {
             S.ONE_PENDING -> if (t - downT <= tapTimeout) {
@@ -342,12 +473,7 @@ class GestureEngine(private val sched: Sched, private val out: GestureOut) {
                 if (t - downT <= tapTimeout) out.feedback(FB_TICK)
                 out.direct(P_UP, downX, downY)
             }
-            S.T_PENDING -> {
-                out.feedback(FB_TICK)
-                out.anchored(P_DOWN, A_TAP, downX, downY)
-                out.anchored(P_UP, A_TAP, 0f, 0f)
-            }
-            S.T_TOUCH -> out.anchored(P_UP, anchorKind, x - downX, y - downY)
+            S.SCROLLING -> out.scrollEnd()
             else -> {}
         }
         state = S.IDLE
@@ -355,7 +481,13 @@ class GestureEngine(private val sched: Sched, private val out: GestureOut) {
 
     fun onCancel() {
         cancelTimer()
-        if (state == S.D_TOUCH) out.direct(P_CANCEL, lastX, lastY) else endSingle()
+        when (state) {
+            S.D_TOUCH -> out.direct(P_CANCEL, lastX, lastY)
+            S.F_HOLD -> out.anchored(P_CANCEL, A_HOLD, lastX, lastY)
+            S.DRAGGING -> out.dragEnd()
+            S.SCROLLING -> out.scrollEnd()
+            else -> {}
+        }
         state = S.IDLE
         lastTapUpT = NEVER
     }
@@ -372,13 +504,14 @@ class GestureEngine(private val sched: Sched, private val out: GestureOut) {
         const val FB_TICK = 1
         const val FB_HEAVY = 2
         const val FB_GESTURE = 3
+        const val FB_STEP = 4
 
         const val P_DOWN = 0
         const val P_MOVE = 1
         const val P_UP = 2
         const val P_CANCEL = 3
 
-        // точки, куда TikTok-режим ставит виртуальный палец
+        // ③ Лента: виды касаний и направления шагов
         const val A_TAP = 0
         const val A_UP = 1
         const val A_DOWN = 2

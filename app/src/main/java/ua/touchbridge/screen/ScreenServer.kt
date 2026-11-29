@@ -56,7 +56,7 @@ class ScreenServer(private val svc: ControlService) {
         advertiser?.stop()
         active?.link?.send(P.BYE)
         active?.link?.close("stop")
-        active = null
+        if (active != null) { active = null; svc.onDisconnected() }
         ScreenHub.set(ScreenHub.Snap(ScreenHub.St.WAITING, note = tr("Служба остановлена", "Службу зупинено", "Service stopped")))
     }
 
@@ -239,7 +239,11 @@ class ScreenServer(private val svc: ControlService) {
             authed = true
             val old = active
             active = this
-            if (old != null && old !== this) { old.link.send(P.BYE); main.postDelayed({ old.link.close("replaced") }, 200) }
+            if (old != null && old !== this) {
+                // прежняя панель уходит: всё, что она держала (палец, «×2», мини-экран), отпускаем
+                svc.onDisconnected()
+                old.link.send(P.BYE); main.postDelayed({ old.link.close("replaced") }, 200)
+            }
             svc.onConnected(this)
             publish()
         }

@@ -2,6 +2,7 @@ package ua.touchbridge.ui
 
 import android.app.AlertDialog
 import android.content.Intent
+import android.os.Build
 import android.os.Bundle
 import android.view.Gravity
 import android.view.View
@@ -42,29 +43,32 @@ class SettingsActivity : Base() {
             tr("Выключено: страница едет вслед за пальцами, как на Mac", "Вимкнено: сторінка їде за пальцями, як на Mac", "Off: content follows the fingers, like a Mac"), prefs.invertScroll) { prefs.invertScroll = it })
         col.add(switch(tr("Одиночный тап — нажатие", "Одиночний тап — натискання", "Tap to click"),
             tr("Выключено: нажатие только двойным тапом (защита от случайных)", "Вимкнено: натискання лише подвійним тапом", "Off: click only with a double tap"), prefs.tapToClick) { prefs.tapToClick = it })
-        col.add(choice(tr("Режим (вертикальный пульт)", "Режим (вертикальний пульт)", "Mode (upright remote)"),
-            listOf("finger" to tr("① Свайпы (панель = экран)", "① Свайпи (панель = екран)", "① Swipes (pad = screen)"),
-                "mouse" to tr("② Мышь (курсор)", "② Миша (курсор)", "② Mouse (cursor)"), "tiktok" to "TikTok"),
-            prefs.padMode) { prefs.padMode = it })
-        col.add(switch(tr("Два пальца ←→ листают страницы", "Два пальці ←→ гортають сторінки", "Two fingers ←→ flip pages"),
-            tr("Выключено: два пальца вправо/влево выполняют назначенные жесты (назад/вперёд)",
-                "Вимкнено: два пальці праворуч/ліворуч виконують призначені жести (назад/вперед)",
-                "Off: two fingers right/left run the assigned gestures (back/forward)"), prefs.panHorizontal) { prefs.panHorizontal = it })
+        col.add(switch(tr("Жесты тремя пальцами", "Жести трьома пальцями", "Three-finger gestures"),
+            tr("Тап — домой, вверх — недавние, вниз — шторка. Выключено: случайное касание не выбросит из приложения",
+                "Тап — додому, вгору — недавні, вниз — шторка. Вимкнено: випадковий дотик не викине із застосунку",
+                "Tap — home, up — recents, down — notifications. Off: a stray touch won't throw you out of the app"), prefs.threeFingers) { prefs.threeFingers = it })
         col.add(switch(tr("Вибрация", "Вібрація", "Vibration"), tr("Отклик на нажатия и жесты", "Відгук на натискання й жести", "Feedback for clicks and gestures"), prefs.haptics) { prefs.haptics = it })
         col.add(switch(tr("Подсказки жестов", "Підказки жестів", "Gesture hints"), null, prefs.hints) { prefs.hints = it })
         col.add(switch(tr("Кнопки громкости пульта", "Кнопки гучності пульта", "Remote volume keys"),
             tr("Кнопки громкости этого телефона меняют громкость экрана", "Кнопки гучності цього телефона змінюють гучність екрана", "This phone's volume keys change the screen's volume"), prefs.volumeKeys) { prefs.volumeKeys = it })
+        col.add(switch(tr("Кнопки громкости листают ленту в ③", "Кнопки гучності гортають стрічку в ③", "Volume keys flip the feed in ③"),
+            tr("Вниз — следующее видео, вверх — предыдущее. Можно совсем не смотреть на пульт",
+                "Вниз — наступне відео, вгору — попереднє. Можна взагалі не дивитися на пульт",
+                "Down — next video, up — previous. No need to look at the remote"), prefs.feedVolumeKeys) { prefs.feedVolumeKeys = it })
+        col.add(choice(tr("Плитка «Лента» открывает", "Плитка «Стрічка» відкриває", "The Feed tile opens"),
+            listOf("TikTok" to "TikTok", "YouTube" to "YouTube", "Instagram" to "Instagram", "" to tr("Ничего (только режим ③)", "Нічого (лише режим ③)", "Nothing (mode ③ only)")),
+            prefs.feedApp) { prefs.feedApp = it })
         col.add(switch(tr("Кнопка «Назад» пульта", "Кнопка «Назад» пульта", "Remote Back key"),
             tr("«Назад» этого телефона = «Назад» на экране", "«Назад» цього телефона = «Назад» на екрані", "This phone's Back = Back on the screen"), prefs.backKey) { prefs.backKey = it })
         col.add(switch(tr("Не гасить экран пульта", "Не гасити екран пульта", "Keep the remote awake"), null, prefs.keepPadAwake) { prefs.keepPadAwake = it })
         col.add(choice(tr("Положение пульта", "Положення пульта", "Remote orientation"),
             listOf("auto" to tr("Как держу телефон", "Як тримаю телефон", "As I hold the phone"),
                 "portrait" to tr("Вертикально", "Вертикально", "Upright"),
-                "landscape" to tr("Горизонтально: мышь + свайпы", "Горизонтально: миша + свайпи", "Sideways: mouse + swipes")),
+                "landscape" to tr("Горизонтально", "Горизонтально", "Sideways")),
             prefs.orientation) { prefs.orientation = it })
-        col.add(switch(tr("Свайпы слева, мышь справа", "Свайпи ліворуч, миша праворуч", "Swipes left, mouse right"),
-            tr("Горизонтальный пульт. Выключено: слева мышь, справа свайпы", "Горизонтальний пульт. Вимкнено: ліворуч миша, праворуч свайпи",
-                "Sideways remote. Off: mouse on the left, swipes on the right"), prefs.swapZones) { prefs.swapZones = it })
+        col.add(switch(tr("◫ Две зоны: экран слева, мышь справа", "◫ Дві зони: екран ліворуч, миша праворуч", "◫ Two zones: screen left, mouse right"),
+            tr("Горизонтальный пульт. Выключено: слева мышь, справа экран", "Горизонтальний пульт. Вимкнено: ліворуч миша, праворуч екран",
+                "Sideways remote. Off: mouse on the left, screen on the right"), prefs.swapZones) { prefs.swapZones = it })
 
         col.add(sectionTitle(tr("Плитки", "Плитки", "Tiles")))
         col.add(Ui.row(this, "edit", tr("Набор и порядок плиток", "Набір і порядок плиток", "Tile set and order"),
@@ -108,6 +112,15 @@ class SettingsActivity : Base() {
 
         col.add(sectionTitle(tr("Лаборатория", "Лабораторія", "Lab")))
         col.add(slider(tr("Мини-экран: кадров в секунду", "Міні-екран: кадрів за секунду", "Mini screen: frames per second"), 0.5f, 3f, prefs.previewFps) { prefs.previewFps = it })
+        col.add(switch(tr("Записывать жесты", "Записувати жести", "Record gestures"),
+            tr("Пульт помнит касания последней минуты — если жест сработал не так, отправьте запись разработчику",
+                "Пульт пам'ятає дотики останньої хвилини — якщо жест спрацював не так, надішліть запис розробнику",
+                "The remote keeps the last minute of touches — if a gesture misbehaves, send the recording"), prefs.recordGestures) {
+            prefs.recordGestures = it
+            ua.touchbridge.pad.GestureLog.enabled = it
+            if (!it) ua.touchbridge.pad.GestureLog.clear()
+        })
+        col.add(Ui.row(this, "touch", tr("Отправить запись жестов", "Надіслати запис жестів", "Send gesture recording"), null) { shareGestures() })
         col.add(Ui.row(this, "computer", tr("Мышь для компьютера и ТВ", "Миша для комп'ютера й ТВ", "Mouse for PC and TV"),
             tr("Bluetooth-мышь и клавиатура без приложения на втором устройстве", "Bluetooth-миша й клавіатура без застосунку на другому пристрої", "Bluetooth mouse and keyboard, no app on the other device"), Ui.icon(this, "chevron", 20f, C.DIM)) {
             startActivity(Intent(this, HidActivity::class.java))
@@ -139,6 +152,22 @@ class SettingsActivity : Base() {
         col.add(Ui.row(this, "lab", tr("Исходный код и вопросы", "Вихідний код і питання", "Source code and issues"), "GitHub") { openUrl(repoUrl()) })
         col.add(footer())
         setContentView(Ui.scroll(this, col))
+    }
+
+    /** «Чёрный ящик»: запись последней минуты касаний — текстом в любой мессенджер или почту. */
+    private fun shareGestures() {
+        val log = ua.touchbridge.pad.GestureLog
+        if (log.size == 0) {
+            Ui.toast(this, if (prefs.recordGestures) tr("Пока пусто: повторите жест на пульте и вернитесь сюда", "Поки порожньо: повторіть жест на пульті й поверніться сюди", "Empty: repeat the gesture on the remote and come back")
+            else tr("Сначала включите «Записывать жесты»", "Спочатку увімкніть «Записувати жести»", "Turn on “Record gestures” first"))
+            return
+        }
+        val d = resources.displayMetrics
+        val text = log.dump("${BuildConfig.VERSION_NAME} ${Build.MODEL} sdk=${Build.VERSION.SDK_INT} ${(d.widthPixels / d.density).toInt()}x${(d.heightPixels / d.density).toInt()}dp")
+        val send = Intent(Intent.ACTION_SEND).setType("text/plain")
+            .putExtra(Intent.EXTRA_SUBJECT, "TouchBridge gestures")
+            .putExtra(Intent.EXTRA_TEXT, if (text.length > 400_000) text.takeLast(400_000) else text)
+        try { startActivity(Intent.createChooser(send, tr("Отправить запись", "Надіслати запис", "Send recording"))) } catch (_: Exception) {}
     }
 
     private fun switch(title: String, sub: String?, value: Boolean, set: (Boolean) -> Unit): View {

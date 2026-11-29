@@ -89,6 +89,18 @@ class Link(
     fun start() {
         Thread({ readLoop() }, "tb-read").apply { isDaemon = true; start() }
         Thread({ writeLoop() }, "tb-write").apply { isDaemon = true; start() }
+        Thread({ watchLoop() }, "tb-watch").apply { isDaemon = true; start() }
+    }
+
+    /**
+     * Сторож тишины отдельно от записи: поток записи может надолго застрять в отправке картинки
+     * или в самом сокете, а связь при этом уже пропала. 9 с без единого кадра — закрываем.
+     */
+    private fun watchLoop() {
+        while (!closed.get()) {
+            try { Thread.sleep(1000) } catch (_: InterruptedException) { return }
+            if (System.currentTimeMillis() - lastRx > TIMEOUT_MS) { close("timeout"); return }
+        }
     }
 
     val isOpen: Boolean get() = !closed.get()
@@ -148,7 +160,7 @@ class Link(
                     lastPing = now
                     writeFrame(out, P.PING, Out().i64(now).done())
                 }
-                if (now - lastRx > 9000) { close("timeout"); break }
+                if (now - lastRx > TIMEOUT_MS) { close("timeout"); break }
                 if (f == null || f === WAKE) continue
                 if (f.type == P.MOVE) f = mergeMoves(f)
                 else if (f.type == P.POINT) while (ctl.peekFirst()?.type == P.POINT) f = ctl.pollFirst() ?: break
@@ -233,5 +245,6 @@ class Link(
         private val WAKE = Frame(-1, EMPTY)
         private const val CHUNK_SIZE = 2048
         private const val MAX_FRAME = 8 shl 20
+        private const val TIMEOUT_MS = 9000L
     }
 }

@@ -197,7 +197,7 @@ class HidSink(private val hid: Hid) : Sink {
             else -> hid.setButtons(0)
         }
     }
-    override fun scroll(phase: Int, dx: Float, dy: Float) { if (phase != P.PH_UP) hid.wheelBy(dy) }
+    override fun scroll(phase: Int, dx: Float, dy: Float, at: FloatArray?) { if (phase != P.PH_UP) hid.wheelBy(dy) }
     override fun pinch(scale: Float) {}
     override fun direct(phase: Int, nx: Float, ny: Float, ghost: Boolean) {}
     override fun action(a: Act) {

@@ -33,6 +33,11 @@ object P {
     const val TOUCH_ABS = 0x18
     /** Поставить курсор в точку экрана (доли 0..1), ничего не нажимая. */
     const val POINT = 0x19
+    /**
+     * Мазок двумя пальцами (1.1+): u8 ось (0 — вертикаль, 1 — горизонталь), f32 путь в dp экрана со знаком
+     * движения пальцев, u16 длительность мс, [f32 nx, f32 ny — где пальцы, если прокрутка «под пальцами»].
+     */
+    const val FLICK = 0x1A
     const val TEXT_INSERT = 0x20
     const val FIELD_SET = 0x21
     const val FIELD_GET = 0x22
@@ -40,6 +45,8 @@ object P {
     const val TEXT_DELETE = 0x24
     const val TEXT_UNDO = 0x25
     const val IME_ENTER = 0x26
+    /** Пульт сменил режим (1.1+): str значок режима — экран показывает его на секунду. */
+    const val BADGE = 0x27
     const val APPS_GET = 0x30
     const val APP_LAUNCH = 0x31
     const val APP_OPEN_NAME = 0x32
@@ -78,6 +85,7 @@ object P {
     const val CAP_SCREENSHOT = 8      // Android 11+: мини-экран
     const val CAP_IME_ENTER = 16      // Android 11+: Enter в поле ввода
     const val CAP_POINT = 32          // версия 1.0.5+: режим «Палец» (POINT, «призрак пальца»)
+    const val CAP_FLICK = 64          // версия 1.1+: мазок двумя пальцами (FLICK), время движения в потоках
 }
 
 /** Запись данных кадра. */

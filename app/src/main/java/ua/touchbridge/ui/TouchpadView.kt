@@ -16,28 +16,33 @@ import android.text.TextPaint
 import android.view.MotionEvent
 import android.view.View
 import ua.touchbridge.pad.GestureEngine
+import ua.touchbridge.pad.GestureLog
 import ua.touchbridge.pad.Ptr
 import kotlin.math.hypot
 
 /**
- * Поверхность тачпада: чёрное поле, уголки по краям рабочей области, подсказки жестов,
- * кружки под пальцами, «мини-экран» на фоне (если включён) и надпись о связи.
+ * Поверхность тачпада: чёрное поле, уголки по краям рабочей области, рисунок режима, кружки под пальцами,
+ * «мини-экран» на фоне (если включён) и надпись о связи.
  *
- * Оформление (look) подсказывает, как зона себя ведёт:
- *  · LOOK_MOUSE — белые уголки: трекпад с курсором;
- *  · LOOK_TOUCH — голубая рамка со скруглёнными углами: это сам экран в уменьшенном виде. Уголки рамки —
- *    углы экрана; стрелки у краёв напоминают про свайпы, за пальцем тянется след, а когда палец стоит,
- *    вокруг него загорается круг «зажато»;
- *  · LOOK_FEED — режим TikTok: те же стрелки и след, но без рамки (палец на экране ставится сам).
+ * Режим узнаётся с одного взгляда, без текста:
+ *  · LOOK_MOUSE — ② белые уголки, в центре стрелка-курсор, под ней «два пальца ↕»;
+ *  · LOOK_TOUCH — ① голубая рамка со скруглёнными углами (это сам экран), в центре палец с кругом касания;
+ *  · LOOK_FEED — ③ крупные ▲ сверху и ▼ снизу: любое движение — шаг ленты.
+ * Номер режима — крупно в углу. Текст подсказки — только по кнопке «?» (showHintNow).
  */
 class TouchpadView(ctx: Context) : View(ctx) {
     var engine: GestureEngine? = null
-    /** Начало и конец обработки одного события сенсора — чтобы склеить его отсчёты в одну команду. */
-    var onBatch: ((Boolean) -> Unit)? = null
+    /** Начало и конец обработки одного события сенсора (и его время) — чтобы склеить отсчёты в одну команду. */
+    var onBatch: ((Boolean, Long) -> Unit)? = null
+    /** Номер зоны для записи жестов (0 — основная, 1 — зона свайпов в «двух зонах»). */
+    var zoneId = 0
     var hint: String = ""
     var showHints = true
         set(v) { field = v; invalidate() }
     var night = false
+        set(v) { field = v; invalidate() }
+    /** Крупный номер режима (①②③) и короткое имя рядом. */
+    var modeNumber = ""
         set(v) { field = v; invalidate() }
     var modeLabel = ""
         set(v) { field = v; invalidate() }
@@ -49,31 +54,34 @@ class TouchpadView(ctx: Context) : View(ctx) {
         set(v) { if (field != v) { field = v; trCount = 0; demoAt = 0L; invalidate() } }
     var cursorNx = -1f
     var cursorNy = -1f
-    /** Где нарисован мини-экран (в зоне свайпов касания попадают прямо в картинку). */
+    /** Где нарисован мини-экран (в режиме «Экран» касания попадают прямо в картинку). */
     val previewRect = RectF()
 
     private val d = resources.displayMetrics.density
     private val corner = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE; strokeCap = Paint.Cap.ROUND; strokeJoin = Paint.Join.ROUND }
     private val frame = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE }
-    private val arrow = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE; strokeCap = Paint.Cap.ROUND; strokeJoin = Paint.Join.ROUND }
+    private val glyph = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE; strokeCap = Paint.Cap.ROUND; strokeJoin = Paint.Join.ROUND }
+    private val glyphFill = Paint(Paint.ANTI_ALIAS_FLAG)
     private val ring = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE }
     private val trailPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE; strokeCap = Paint.Cap.ROUND }
     private val fillPaint = Paint(Paint.ANTI_ALIAS_FLAG)
     private val dotPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = C.ACCENT }
     private val bmpPaint = Paint(Paint.FILTER_BITMAP_FLAG)
     private val hintPaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply { color = C.TEXT; textSize = 13.5f * d }
+    private val numPaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply { textSize = 28f * d; typeface = Ui.bold }
     private val labelPaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply { textSize = 11f * d; letterSpacing = 0.15f; typeface = Ui.bold }
     private val msgPaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply { color = C.TEXT; textSize = 17f * d; typeface = Ui.bold }
     private val path = Path()
     private val proj = RectF()
     private val fingers = HashMap<Int, FloatArray>()
-    private var lastTouch = 0L
     private var tapX = 0f
     private var tapY = 0f
     private var tapAt = 0L
     private var hintLayout: StaticLayout? = null
     private var hintFor = ""
     private var hintWidth = 0
+    /** До какого момента показывать текст подсказки (0 — не показывать). */
+    private var hintUntil = 0L
 
     // один палец: где и когда коснулся, стоит ли на месте (для круга «зажато»)
     private var downAt = 0L
@@ -91,10 +99,19 @@ class TouchpadView(ctx: Context) : View(ctx) {
 
     /** Когда начался показ «вот так свайпают» (0 — не показываем). */
     private var demoAt = 0L
+    /** Шаг ленты: какая стрелка вспыхнула и когда. */
+    private var flashDir = -1
+    private var flashAt = 0L
 
     private fun pointers(e: MotionEvent, skip: Int = -1): List<Ptr> {
         val out = ArrayList<Ptr>(e.pointerCount)
         for (i in 0 until e.pointerCount) if (i != skip) out.add(Ptr(e.getPointerId(i), e.getX(i) / d, e.getY(i) / d))
+        return out
+    }
+
+    private fun historical(e: MotionEvent, h: Int): List<Ptr> {
+        val out = ArrayList<Ptr>(e.pointerCount)
+        for (i in 0 until e.pointerCount) out.add(Ptr(e.getPointerId(i), e.getHistoricalX(i, h) / d, e.getHistoricalY(i, h) / d))
         return out
     }
 
@@ -104,51 +121,72 @@ class TouchpadView(ctx: Context) : View(ctx) {
         if (trCount < TRAIL) trCount++
     }
 
+    // всё, что уходит в движок, при включённой записи попадает и в «чёрный ящик»
+    private fun log(eng: GestureEngine, t: Long, kind: Char, ptrs: List<Ptr>) {
+        if (GestureLog.enabled) GestureLog.record(zoneId, eng.mode, t, kind, ptrs)
+    }
+
     @SuppressLint("ClickableViewAccessibility")
     override fun onTouchEvent(e: MotionEvent): Boolean {
         val eng = engine ?: return true
         val t = e.eventTime
-        lastTouch = SystemClock.uptimeMillis()
-        onBatch?.invoke(true)
+        onBatch?.invoke(true, t)
         when (e.actionMasked) {
             MotionEvent.ACTION_DOWN -> {
                 parent?.requestDisallowInterceptTouchEvent(true)
                 demoAt = 0L
+                hintUntil = 0L
                 downAt = t; downPx = e.x; downPy = e.y
                 single = true; still = true
                 trCount = 0
                 if (look != LOOK_MOUSE) trailAdd(e.x, e.y, t)
+                log(eng, t, 'D', listOf(Ptr(e.getPointerId(0), e.x / d, e.y / d)))
                 eng.onDown(t, e.x / d, e.y / d)
             }
             MotionEvent.ACTION_POINTER_DOWN -> {
                 single = false
                 trCount = 0
-                eng.onPointerDown(t, pointers(e))
+                val all = pointers(e)
+                log(eng, t, 'P', all)
+                eng.onPointerDown(t, all)
             }
             MotionEvent.ACTION_MOVE -> {
-                if (e.pointerCount == 1) {
-                    for (h in 0 until e.historySize) {
-                        val hx = e.getHistoricalX(0, h)
-                        val hy = e.getHistoricalY(0, h)
-                        val ht = e.getHistoricalEventTime(h)
-                        if (single && look != LOOK_MOUSE) trailAdd(hx, hy, ht)
-                        eng.onMove(ht, listOf(Ptr(e.getPointerId(0), hx / d, hy / d)))
-                    }
-                    if (single) {
-                        if (hypot(e.x - downPx, e.y - downPy) > 9 * d) still = false
-                        if (look != LOOK_MOUSE) trailAdd(e.x, e.y, t)
-                    }
+                // промежуточные отсчёты сенсора — и для одного, и для нескольких пальцев: мазок не теряет начало
+                for (h in 0 until e.historySize) {
+                    val ht = e.getHistoricalEventTime(h)
+                    val ps = historical(e, h)
+                    if (single && look != LOOK_MOUSE && ps.size == 1) trailAdd(ps[0].x * d, ps[0].y * d, ht)
+                    log(eng, ht, 'M', ps)
+                    eng.onMove(ht, ps)
                 }
-                eng.onMove(t, pointers(e))
+                if (single) {
+                    if (hypot(e.x - downPx, e.y - downPy) > 9 * d) still = false
+                    if (look != LOOK_MOUSE) trailAdd(e.x, e.y, t)
+                }
+                val all = pointers(e)
+                log(eng, t, 'M', all)
+                eng.onMove(t, all)
             }
-            MotionEvent.ACTION_POINTER_UP -> eng.onPointerUp(t, pointers(e, e.actionIndex))
+            MotionEvent.ACTION_POINTER_UP -> {
+                // сначала последняя точка всех пальцев (включая поднятый), потом — кто остался
+                val all = pointers(e)
+                log(eng, t, 'M', all)
+                eng.onMove(t, all)
+                val rest = pointers(e, e.actionIndex)
+                log(eng, t, 'U', rest)
+                eng.onPointerUp(t, rest)
+            }
             MotionEvent.ACTION_UP -> {
                 if (t - e.downTime < 260) { tapX = e.x; tapY = e.y; tapAt = SystemClock.uptimeMillis() }
+                val p = listOf(Ptr(e.getPointerId(0), e.x / d, e.y / d))
+                log(eng, t, 'M', p)
+                eng.onMove(t, p)
+                log(eng, t, 'E', p)
                 eng.onUp(t, e.x / d, e.y / d)
             }
-            MotionEvent.ACTION_CANCEL -> eng.onCancel()
+            MotionEvent.ACTION_CANCEL -> { log(eng, t, 'C', emptyList()); eng.onCancel() }
         }
-        onBatch?.invoke(false)
+        onBatch?.invoke(false, t)
         fingers.clear()
         if (e.actionMasked != MotionEvent.ACTION_UP && e.actionMasked != MotionEvent.ACTION_CANCEL) {
             for (i in 0 until e.pointerCount) {
@@ -169,10 +207,18 @@ class TouchpadView(ctx: Context) : View(ctx) {
         }
     }
 
-    /** Показать подсказку жестов сразу (сменили режим или повернули пульт); в зоне свайпов — сначала сам свайп. */
+    /** Показать текст подсказки на несколько секунд (кнопка «?»); в «Экране» и «Ленте» сначала сам свайп. */
     fun showHintNow() {
-        lastTouch = 0L
-        demoAt = if (look != LOOK_MOUSE && showHints) SystemClock.uptimeMillis() else 0L
+        val now = SystemClock.uptimeMillis()
+        demoAt = if (look != LOOK_MOUSE && showHints) now else 0L
+        hintUntil = now + (if (demoAt != 0L) 2 * DEMO_MS else 0L) + HINT_MS
+        invalidate()
+    }
+
+    /** Шаг ленты: на четверть секунды крупная стрелка в его сторону. */
+    fun flashStep(dir: Int) {
+        flashDir = dir
+        flashAt = SystemClock.uptimeMillis()
         invalidate()
     }
 
@@ -187,7 +233,7 @@ class TouchpadView(ctx: Context) : View(ctx) {
         return proj
     }
 
-    /** Точка тачпада (dp) → доли управляемого экрана для режима «Свайпы». */
+    /** Точка тачпада (dp) → доли управляемого экрана для режима «Экран». */
     fun mapDirect(xDp: Float, yDp: Float): FloatArray {
         val r = projection()
         return floatArrayOf((xDp * d - r.left) / r.width(), (yDp * d - r.top) / r.height())
@@ -202,15 +248,40 @@ class TouchpadView(ctx: Context) : View(ctx) {
         c.drawPath(path, corner)
     }
 
-    /** Стрелка-«галочка» остриём в сторону (dx, dy). */
-    private fun chevron(c: Canvas, x: Float, y: Float, dx: Int, dy: Int, s: Float) {
+    /** Треугольник остриём в сторону (dx, dy), с центром в (x, y). */
+    private fun triangle(c: Canvas, x: Float, y: Float, dx: Int, dy: Int, s: Float, p: Paint) {
         path.rewind()
         if (dy != 0) {
-            path.moveTo(x - s, y - dy * s * 0.5f); path.lineTo(x, y + dy * s * 0.5f); path.lineTo(x + s, y - dy * s * 0.5f)
+            path.moveTo(x, y + dy * s * 0.6f); path.lineTo(x - s, y - dy * s * 0.5f); path.lineTo(x + s, y - dy * s * 0.5f)
         } else {
-            path.moveTo(x - dx * s * 0.5f, y - s); path.lineTo(x + dx * s * 0.5f, y); path.lineTo(x - dx * s * 0.5f, y + s)
+            path.moveTo(x + dx * s * 0.6f, y); path.lineTo(x - dx * s * 0.5f, y - s); path.lineTo(x - dx * s * 0.5f, y + s)
         }
-        c.drawPath(path, arrow)
+        path.close()
+        c.drawPath(path, p)
+    }
+
+    /** ②: стрелка-курсор и под ней «два пальца ↕». */
+    private fun drawMouseGlyph(c: Canvas, cx: Float, cy: Float, tint: Int, a: Float) {
+        val s = 1.6f * d
+        path.rewind()
+        path.moveTo(cx - 6 * s, cy - 22 * s)
+        path.lineTo(cx - 6 * s, cy + 2 * s)
+        path.lineTo(cx, cy - 4 * s)
+        path.lineTo(cx + 4 * s, cy + 5 * s)
+        path.lineTo(cx + 7.5f * s, cy + 3.5f * s)
+        path.lineTo(cx + 3.5f * s, cy - 5.5f * s)
+        path.lineTo(cx + 11 * s, cy - 6 * s)
+        path.close()
+        glyph.color = tint; glyph.alpha = (110 * a).toInt(); glyph.strokeWidth = 1.6f * d
+        c.drawPath(path, glyph)
+        // два пальца и стрелки вверх-вниз
+        val fy = cy + 46 * d
+        glyphFill.color = tint; glyphFill.alpha = (70 * a).toInt()
+        c.drawCircle(cx - 9 * d, fy, 7 * d, glyphFill)
+        c.drawCircle(cx + 9 * d, fy, 7 * d, glyphFill)
+        glyphFill.alpha = (95 * a).toInt()
+        triangle(c, cx, fy - 19 * d, 0, -1, 6 * d, glyphFill)
+        triangle(c, cx, fy + 19 * d, 0, 1, 6 * d, glyphFill)
     }
 
     override fun onDraw(c: Canvas) {
@@ -232,7 +303,6 @@ class TouchpadView(ctx: Context) : View(ctx) {
             bmpPaint.alpha = (if (night) 70 else 170)
             c.drawBitmap(bmp, null, previewRect, bmpPaint)
             if (touch) {
-                // в зоне свайпов касания попадают прямо в эту картинку — обводим её
                 frame.color = C.ACCENT; frame.alpha = (120 * dim).toInt(); frame.strokeWidth = 1.2f * d
                 c.drawRect(previewRect, frame)
             }
@@ -242,7 +312,7 @@ class TouchpadView(ctx: Context) : View(ctx) {
             }
         } else previewRect.setEmpty()
 
-        // рабочая область: уголки (у зоны свайпов — рамка «это экран»)
+        // рабочая область: уголки (у «Экрана» — рамка со скруглёнными углами)
         val inset = INSET * d
         val l = inset; val t = inset; val r = w - inset; val b = h - inset
         val rad = if (touch) 16 * d else 0f
@@ -257,29 +327,55 @@ class TouchpadView(ctx: Context) : View(ctx) {
         bracket(c, l, t, 1, 1, len, rad); bracket(c, r, t, -1, 1, len, rad)
         bracket(c, l, b, 1, -1, len, rad); bracket(c, r, b, -1, -1, len, rad)
 
-        // стрелки свайпов у краёв
-        if (look != LOOK_MOUSE && bmp == null && h > 150 * d && w > 150 * d) {
-            arrow.color = tint
-            arrow.strokeWidth = 2f * d
-            arrow.alpha = (95 * dim).toInt()
-            chevron(c, w / 2, t + 22 * d, 0, -1, 11 * d)
-            chevron(c, w / 2, b - 22 * d, 0, 1, 11 * d)
-            arrow.alpha = (42 * dim).toInt()
-            chevron(c, w / 2, t + 33 * d, 0, -1, 11 * d)
-            chevron(c, w / 2, b - 33 * d, 0, 1, 11 * d)
-            arrow.alpha = (60 * dim).toInt()
-            chevron(c, l + 20 * d, h / 2, -1, 0, 9 * d)
-            chevron(c, r - 20 * d, h / 2, 1, 0, 9 * d)
+        // рисунок режима: виден, пока поверхность свободна
+        val calm = bmp == null && message == null && fingers.isEmpty() && h > 140 * d && w > 140 * d
+        if (calm) when (look) {
+            LOOK_MOUSE -> drawMouseGlyph(c, w / 2, h / 2 - 22 * d, tint, dim)
+            LOOK_FEED -> {
+                glyphFill.color = tint
+                glyphFill.alpha = (55 * dim).toInt()
+                val s = minOf(w, h) * 0.09f
+                triangle(c, w / 2, t + 22 * d + s, 0, -1, s, glyphFill)
+                triangle(c, w / 2, b - 22 * d - s, 0, 1, s, glyphFill)
+            }
+            else -> {
+                ring.color = C.ACCENT; ring.strokeWidth = 1.6f * d; ring.alpha = (70 * dim).toInt()
+                c.drawCircle(w / 2, h / 2, 26 * d, ring)
+                fillPaint.color = C.ACCENT; fillPaint.alpha = (40 * dim).toInt()
+                c.drawCircle(w / 2, h / 2, 14 * d, fillPaint)
+            }
         }
 
-        // подпись режима
-        if (modeLabel.isNotEmpty()) {
+        // номер режима — крупно; рядом короткое имя
+        if (modeNumber.isNotEmpty() || modeLabel.isNotEmpty()) {
+            numPaint.color = tint
+            numPaint.alpha = (150 * dim).toInt()
+            val nx = l + 10 * d
+            val ny = b - 10 * d
+            c.drawText(modeNumber, nx, ny, numPaint)
             labelPaint.color = tint
             labelPaint.alpha = (120 * dim).toInt()
-            c.drawText(modeLabel, l + 8 * d, b - 9 * d, labelPaint)
+            val lx = nx + (if (modeNumber.isNotEmpty()) numPaint.measureText(modeNumber) + 8 * d else 0f)
+            c.drawText(modeLabel, lx, ny - 4 * d, labelPaint)
         }
 
-        // показ свайпа: палец ведёт вверх, потом вниз — и только после этого появляется текст подсказки
+        // вспышка шага ленты
+        val fa = now - flashAt
+        if (flashDir >= 0 && fa < FLASH_MS) {
+            val k = 1f - fa / FLASH_MS.toFloat()
+            glyphFill.color = tint
+            glyphFill.alpha = (200 * k * dim).toInt()
+            val s = minOf(w, h) * 0.16f
+            when (flashDir) {
+                GestureEngine.A_UP -> triangle(c, w / 2, h / 2, 0, -1, s, glyphFill)
+                GestureEngine.A_DOWN -> triangle(c, w / 2, h / 2, 0, 1, s, glyphFill)
+                GestureEngine.A_LEFT -> triangle(c, w / 2, h / 2, -1, 0, s, glyphFill)
+                else -> triangle(c, w / 2, h / 2, 1, 0, s, glyphFill)
+            }
+            anim = true
+        }
+
+        // показ свайпа: палец ведёт вверх, потом вниз — потом текст подсказки
         val demoT = now - demoAt
         val demo = demoAt != 0L && demoT < 2 * DEMO_MS && showHints && message == null && bmp == null && fingers.isEmpty()
         if (demo) {
@@ -302,22 +398,25 @@ class TouchpadView(ctx: Context) : View(ctx) {
             anim = true
         }
 
-        // подсказка жестов: видна, пока панель не трогают
-        val idle = now - lastTouch
-        if (!demo && showHints && hint.isNotEmpty() && message == null && bmp == null && fingers.isEmpty()) {
-            val a = when { lastTouch == 0L -> 1f; idle < 6000 -> 0f; idle < 7000 -> (idle - 6000) / 1000f; else -> 1f }
-            if (a > 0f) {
-                // в зоне со стрелками текст уже, чтобы не наезжать на боковые
-                val side = (if (look == LOOK_MOUSE) 28 else 50) * d
-                val lw = (w - 2 * side).toInt().coerceAtLeast(10)
-                if (hintFor != hint || hintWidth != lw) {
-                    hintLayout = makeLayout(hint, hintPaint, lw)
-                    hintFor = hint; hintWidth = lw
-                }
-                hintPaint.alpha = (95 * a * dim).toInt()
-                hintLayout?.let { c.save(); c.translate(side, (h - it.height) / 2); it.draw(c); c.restore() }
+        // текст подсказки — только по «?», на несколько секунд
+        if (!demo && showHints && hint.isNotEmpty() && message == null && bmp == null && fingers.isEmpty() && now < hintUntil) {
+            val left = hintUntil - now
+            val a = if (left < 800) left / 800f else 1f
+            val side = 28 * d
+            val lw = (w - 2 * side).toInt().coerceAtLeast(10)
+            if (hintFor != hint || hintWidth != lw) {
+                hintLayout = makeLayout(hint, hintPaint, lw)
+                hintFor = hint; hintWidth = lw
             }
-            if (a < 1f && idle < 7000) postInvalidateDelayed(120)
+            // подложка, чтобы текст читался поверх рисунка режима
+            hintLayout?.let {
+                val top = (h - it.height) / 2
+                fillPaint.color = C.BG; fillPaint.alpha = (215 * a).toInt()
+                c.drawRoundRect(side - 10 * d, top - 10 * d, w - side + 10 * d, top + it.height + 10 * d, 14 * d, 14 * d, fillPaint)
+                hintPaint.alpha = (200 * a * dim).toInt()
+                c.save(); c.translate(side, top); it.draw(c); c.restore()
+            }
+            anim = true
         }
 
         // след пальца
@@ -344,12 +443,13 @@ class TouchpadView(ctx: Context) : View(ctx) {
         ring.alpha = (90 * dim).toInt()
         for (p in fingers.values) c.drawCircle(p[0], p[1], 26 * d, ring)
 
-        // палец стоит на месте — на экране касание держится: круг «зажато»
+        // палец стоит на месте — касание удерживается: круг «зажато»
         if (look != LOOK_MOUSE && single && still && fingers.size == 1) {
-            val from = if (look == LOOK_FEED) 180L else 350L
-            val held = now - downAt
-            if (held > from) {
-                val k = ((held - from) / 260f).coerceAtMost(1f)
+            // время события и uptimeMillis идут от одних часов
+            val from = 350L
+            val hold = now - downAt
+            if (hold > from) {
+                val k = ((hold - from) / 260f).coerceAtMost(1f)
                 val p = fingers.values.first()
                 fillPaint.color = tint; fillPaint.alpha = (60 * k * dim).toInt()
                 c.drawCircle(p[0], p[1], (26 + 12 * k) * d, fillPaint)
@@ -357,7 +457,7 @@ class TouchpadView(ctx: Context) : View(ctx) {
                 ring.alpha = (230 * k * dim).toInt()
                 c.drawCircle(p[0], p[1], (26 + 12 * k) * d, ring)
             }
-            if (held < from + 300) anim = true
+            if (hold < from + 300) anim = true
         }
 
         // короткий тап
@@ -394,5 +494,7 @@ class TouchpadView(ctx: Context) : View(ctx) {
         private const val TRAIL = 48
         private const val TRAIL_MS = 240L
         private const val DEMO_MS = 1500L
+        private const val HINT_MS = 6000L
+        private const val FLASH_MS = 250L
     }
 }
