@@ -100,8 +100,12 @@ class Prefs(ctx: Context) {
     var feedVolumeKeys: Boolean get() = sp.getBoolean("feed_volume", true); set(v) = put("feed_volume", v)
     var threeFingers: Boolean get() = sp.getBoolean("three_fingers", false); set(v) = put("three_fingers", v)
     var recordGestures: Boolean get() = sp.getBoolean("record_gestures", false); set(v) = put("record_gestures", v)
-    /** ③: пока экран пульта погашен, кнопки громкости продолжают листать ленту. */
+    /** Пока экран пульта погашен (в любом режиме), кнопки громкости листают ленту. */
     var screenOffFeed: Boolean get() = sp.getBoolean("feed_screen_off", true); set(v) = put("feed_screen_off", v)
+    /** Кнопки громкости для ленты наоборот: «громче» — следующее видео. */
+    var volSwap: Boolean get() = sp.getBoolean("vol_swap", false); set(v) = put("vol_swap", v)
+    /** Пульт уже спрашивал разрешение на уведомления (Android 13+). */
+    var askedNotifPad: Boolean get() = sp.getBoolean("asked_notif_pad", false); set(v) = put("asked_notif_pad", v)
     /**
      * Положение пульта. По кнопке ⟳ (с 1.1.8): "portrait", "landscape", "landscape_rev" — пульт сам не крутится.
      * "auto" — по датчику, как держат телефон.

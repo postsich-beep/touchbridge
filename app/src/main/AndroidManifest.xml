@@ -23,7 +23,7 @@
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <uses-permission android:name="android.permission.VIBRATE" />
     <uses-permission android:name="android.permission.WAKE_LOCK" />
-    <!-- ③ при погашенном экране пульта: связь с экраном держится, кнопки громкости листают ленту -->
+    <!-- при погашенном экране пульта связь с экраном держится, кнопки громкости листают ленту -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
@@ -107,9 +107,9 @@
                 android:resource="@xml/accessibility_service" />
         </service>
 
-        <!-- пульт при погашенном экране: кнопки громкости → шаги ленты -->
+        <!-- пульт подключён: при погашенном экране держит связь, кнопки громкости → шаги ленты -->
         <service
-            android:name=".pad.PadOffService"
+            android:name=".pad.PadLinkService"
             android:exported="false"
             android:foregroundServiceType="connectedDevice" />
 

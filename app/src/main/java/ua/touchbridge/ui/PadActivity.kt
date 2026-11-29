@@ -35,6 +35,7 @@ import ua.touchbridge.core.tr
 import ua.touchbridge.pad.GestureEngine
 import ua.touchbridge.pad.Pad
 import ua.touchbridge.pad.PadController
+import ua.touchbridge.pad.PadLinkService
 import ua.touchbridge.pad.Sched
 import ua.touchbridge.pad.TbSink
 import ua.touchbridge.pad.Target
@@ -147,9 +148,10 @@ class PadActivity : Base() {
     override fun onResume() {
         super.onResume()
         keepLink = false
+        main.removeCallbacks(leaveCheck)
         // экран пульта снова включили — громкость опять обычная, связь продолжает сам пульт
-        keptForScreenOff = false
-        ua.touchbridge.pad.PadOffService.stop(this)
+        val off = PadLinkService.shown()
+        if (off > 0) Ui.toast(this, tr("Пока экран был погашен, кнопками громкости: $off", "Поки екран був згашений, кнопками гучності: $off", "While the screen was off, volume-key steps: $off"))
         try { if (tiltListener.canDetectOrientation()) tiltListener.enable() } catch (_: Exception) {}
         Pad.listen(padListener)
         applyOrientation()
@@ -173,17 +175,10 @@ class PadActivity : Base() {
         startActivity(Intent(this, cls))
     }
 
-    /** Экран пульта погасили в ③: связь держит PadOffService, кнопки громкости листают дальше. */
-    private var keptForScreenOff = false
-
     override fun onPause() {
         super.onPause()
+        PadLinkService.padVisible = false
         try { tiltListener.disable() } catch (_: Exception) {}
-        // гаснет экран (а не ушли в другое приложение): ещё «на экране», поэтому службу можно запустить сейчас
-        val pm = getSystemService(POWER_SERVICE) as android.os.PowerManager
-        if (!pm.isInteractive && Pad.isConnected && mode == "feed" && prefs.feedVolumeKeys && prefs.screenOffFeed) {
-            keptForScreenOff = ua.touchbridge.pad.PadOffService.start(this)
-        }
         Pad.unlisten(padListener)
         stopScan()
         voice?.close()
@@ -194,12 +189,28 @@ class PadActivity : Base() {
 
     override fun onStop() {
         super.onStop()
-        // экран телефона погас или ушли в другое приложение — связь отпускаем, при возврате она вернётся сама
-        if (!isChangingConfigurations && !keepLink && !keptForScreenOff) {
+        // ушли в другое приложение — связь отпускаем, при возврате она вернётся сама; экран погасили —
+        // связь держит PadLinkService, кнопки громкости листают ленту. Решаем чуть позже: на части телефонов
+        // окно останавливается раньше, чем система отметит, что экран погас.
+        if (!isChangingConfigurations && !keepLink) { main.removeCallbacks(leaveCheck); main.postDelayed(leaveCheck, 600) }
+    }
+
+    private val leaveCheck = Runnable {
+        if (PadLinkService.padVisible) return@Runnable
+        val pm = getSystemService(POWER_SERVICE) as android.os.PowerManager
+        val linked = Pad.state == Pad.St.CONNECTED || Pad.state == Pad.St.CONNECTING
+        if (!pm.isInteractive && linked && prefs.screenOffFeed && PadLinkService.ready) {
+            PadLinkService.screenOff()
+        } else {
             Pad.disconnect()
             // скачанное обновление ставим, когда пультом не пользуются
             ua.touchbridge.update.Updater.installIfReady(this)
         }
+    }
+
+    override fun onDestroy() {
+        main.removeCallbacks(leaveCheck)
+        super.onDestroy()
     }
 
     // ------------------------------------------------------------------ тачпад
@@ -545,6 +556,16 @@ class PadActivity : Base() {
         when (Pad.state) {
             Pad.St.CONNECTED -> {
                 wasConnected = true
+                // служба заранее, пока пульт на экране: погасят экран — она удержит связь и поймает громкость
+                if (PadLinkService.padVisible) {
+                    PadLinkService.ensure(this)
+                    // уведомление «Пульт подключён» с кнопкой «Отключить» — на Android 13+ нужно разрешение (спросим один раз)
+                    if (Build.VERSION.SDK_INT >= 33 && !prefs.askedNotifPad &&
+                        checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+                        prefs.askedNotifPad = true
+                        requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), REQ_NOTIF)
+                    }
+                }
                 stopScan()
                 connectBox.visibility = View.GONE
                 connectBox.removeAllViews()
@@ -959,11 +980,11 @@ class PadActivity : Base() {
 
     override fun onKeyDown(keyCode: Int, event: KeyEvent): Boolean {
         // ③ Лента: кнопки громкости пульта листают ленту (вниз — следующее видео) — можно совсем не смотреть на пульт
-        if (Pad.isConnected && mode == "feed" && prefs.feedVolumeKeys && voice?.isOpen != true) {
-            when (keyCode) {
-                KeyEvent.KEYCODE_VOLUME_DOWN -> { if (event.repeatCount == 0) { controller.feedback(GestureEngine.FB_STEP); controller.step(GestureEngine.A_UP) }; return true }
-                KeyEvent.KEYCODE_VOLUME_UP -> { if (event.repeatCount == 0) { controller.feedback(GestureEngine.FB_STEP); controller.step(GestureEngine.A_DOWN) }; return true }
-            }
+        if (Pad.isConnected && mode == "feed" && prefs.feedVolumeKeys && voice?.isOpen != true &&
+            (keyCode == KeyEvent.KEYCODE_VOLUME_DOWN || keyCode == KeyEvent.KEYCODE_VOLUME_UP)) {
+            val next = (keyCode == KeyEvent.KEYCODE_VOLUME_DOWN) != prefs.volSwap
+            if (event.repeatCount == 0) { controller.feedback(GestureEngine.FB_STEP); controller.step(if (next) GestureEngine.A_UP else GestureEngine.A_DOWN) }
+            return true
         }
         if (Pad.isConnected && prefs.volumeKeys && voice?.isOpen != true) {
             when (keyCode) {
@@ -999,5 +1020,6 @@ class PadActivity : Base() {
     companion object {
         private const val REQ_SCAN = 11
         private const val REQ_MIC = 12
+        private const val REQ_NOTIF = 13
     }
 }

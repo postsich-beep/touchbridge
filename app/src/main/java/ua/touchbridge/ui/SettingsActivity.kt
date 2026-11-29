@@ -55,11 +55,14 @@ class SettingsActivity : Base() {
             tr("Вниз — следующее видео, вверх — предыдущее. Можно совсем не смотреть на пульт",
                 "Вниз — наступне відео, вгору — попереднє. Можна взагалі не дивитися на пульт",
                 "Down — next video, up — previous. No need to look at the remote"), prefs.feedVolumeKeys) { prefs.feedVolumeKeys = it })
-        col.add(switch(tr("…и при погашенном экране пульта", "…і при згаслому екрані пульта", "…and with the remote's screen off"),
-            tr("Погасите экран кнопкой питания в ③ — связь держится, громкость листает. Без нажатий 20 мин отключится сама",
-                "Погасіть екран кнопкою живлення в ③ — зв'язок тримається, гучність гортає. Без натискань 20 хв відключиться сама",
-                "Turn the screen off with the power key in ③ — the link stays, the volume keys flip. Disconnects after 20 min without presses"),
+        col.add(switch(tr("Экран пульта погашен — громкость листает ленту", "Екран пульта згашено — гучність гортає стрічку", "Remote screen off — volume keys flip the feed"),
+            tr("В любом режиме: погасите экран кнопкой питания — связь держится, каждое нажатие — одно видео с вибрацией. Без нажатий 20 мин пульт отключится сам",
+                "У будь-якому режимі: згасіть екран кнопкою живлення — зв'язок тримається, кожне натискання — одне відео з вібрацією. Без натискань 20 хв пульт відключиться сам",
+                "In any mode: turn the screen off with the power key — the link stays, each press is one video with a buzz. Disconnects after 20 min without presses"),
             prefs.screenOffFeed) { prefs.screenOffFeed = it })
+        col.add(switch(tr("Громче — следующее видео", "Гучніше — наступне відео", "Volume up — next video"),
+            tr("Выключено: тише — следующее, громче — предыдущее", "Вимкнено: тихіше — наступне, гучніше — попереднє", "Off: volume down — next, up — previous"),
+            prefs.volSwap) { prefs.volSwap = it })
         col.add(choice(tr("Плитка «Лента» открывает", "Плитка «Стрічка» відкриває", "The Feed tile opens"),
             listOf("TikTok" to "TikTok", "YouTube" to "YouTube", "Instagram" to "Instagram", "" to tr("Ничего (только режим ③)", "Нічого (лише режим ③)", "Nothing (mode ③ only)")),
             prefs.feedApp) { prefs.feedApp = it })
