@@ -178,7 +178,9 @@ class ControlService : AccessibilityService(), SharedPreferences.OnSharedPrefere
     }
 
     override fun onAccessibilityEvent(e: AccessibilityEvent?) {
-        if (!fieldWatch || e == null) return
+        if (e == null) return
+        if (e.eventType == AccessibilityEvent.TYPE_VIEW_SCROLLED) { try { feed.onEvent(e, size[1]) } catch (_: Exception) {}; return }
+        if (!fieldWatch) return
         when (e.eventType) {
             AccessibilityEvent.TYPE_VIEW_FOCUSED, AccessibilityEvent.TYPE_VIEW_TEXT_CHANGED,
             AccessibilityEvent.TYPE_VIEW_TEXT_SELECTION_CHANGED, AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED -> {
@@ -270,6 +272,9 @@ class ControlService : AccessibilityService(), SharedPreferences.OnSharedPrefere
         steps.clear()
         main.removeCallbacks(stepNext)
         main.removeCallbacks(holdGuard)
+        // отложенная проверка шага больше не нужна — без пульта запасной свайп был бы лишним
+        stepToken++
+        feed.end()
         stepBusy = false
         overlay.finger(0f, 0f, false)
         overlay.keepAwake(false)
@@ -531,6 +536,8 @@ class ControlService : AccessibilityService(), SharedPreferences.OnSharedPrefere
         if (!stepBusy) runStep()
     }
 
+    private val feed by lazy { FeedCheck(this) }
+
     private fun runStep() {
         val a = steps.removeFirstOrNull() ?: return
         val w = size[0].toFloat(); val h = size[1].toFloat()
@@ -540,12 +547,46 @@ class ControlService : AccessibilityService(), SharedPreferences.OnSharedPrefere
         main.postDelayed(stepNext, 1000)
         // ответ системы приходит и на отменённый шаг — считаем только ответ на свой, текущий
         val my = ++stepToken
-        val done: () -> Unit = { if (my == stepToken) { main.removeCallbacks(stepNext); main.postDelayed(stepNext, STEP_GAP_MS) } }
+        // вверх/вниз — с проверкой: не сдвинулась лента (фото-карусель, реклама) — запасной путь, см. FeedCheck
+        val vertical = a == Act.SWIPE_UP || a == Act.SWIPE_DOWN
+        val before = if (vertical) try { feed.signature(size[0], size[1]) } catch (_: Exception) { null } else null
+        if (vertical) feed.begin()
+        val done: () -> Unit = {
+            if (my == stepToken) {
+                main.removeCallbacks(stepNext)
+                if (vertical) main.postDelayed({ checkStep(a, before, my) }, STEP_CHECK_MS)
+                else main.postDelayed(stepNext, STEP_GAP_MS)
+            }
+        }
         when (a) {
             Act.SWIPE_UP -> injector.swipe(w * 0.5f, h * 0.72f, w * 0.5f, h * 0.30f, 160, done)
             Act.SWIPE_DOWN -> injector.swipe(w * 0.5f, h * 0.30f, w * 0.5f, h * 0.72f, 160, done)
             Act.SWIPE_LEFT -> injector.swipe(w * 0.82f, h * 0.5f, w * 0.18f, h * 0.5f, 200, done)
             else -> injector.swipe(w * 0.18f, h * 0.5f, w * 0.82f, h * 0.5f, 200, done)
+        }
+    }
+
+    /** Через ~0,4 с после шага: лента сдвинулась? Нет — попросить ленту саму, иначе свайп из другого места. */
+    private fun checkStep(a: Act, before: String?, my: Int) {
+        if (my != stepToken) return
+        try {
+            val after = if (before != null && !feed.sawScroll) feed.signature(size[0], size[1]) else null
+            val moved = FeedText.moved(before, after, feed.sawScroll)
+            feed.end()
+            if (moved) { main.postDelayed(stepNext, STEP_GAP_MS - STEP_CHECK_MS / 2); return }
+            val up = a == Act.SWIPE_UP
+            if (feed.scrollPager(up, size[1])) { main.postDelayed(stepNext, STEP_GAP_MS + 200); return }
+            val w = size[0].toFloat(); val h = size[1].toFloat()
+            val next = ++stepToken
+            val done: () -> Unit = { if (next == stepToken) { main.removeCallbacks(stepNext); main.postDelayed(stepNext, STEP_GAP_MS) } }
+            main.removeCallbacks(stepNext)
+            main.postDelayed(stepNext, 1000)
+            // с середины экрана и медленнее: мимо карточки рекламы внизу, карусели хватает времени отдать мазок ленте
+            if (up) injector.swipe(w * 0.5f, h * 0.48f, w * 0.5f, h * 0.10f, 300, done)
+            else injector.swipe(w * 0.5f, h * 0.22f, w * 0.5f, h * 0.66f, 300, done)
+        } catch (_: Exception) {
+            feed.end()
+            main.postDelayed(stepNext, STEP_GAP_MS)
         }
     }
 
@@ -722,6 +763,8 @@ class ControlService : AccessibilityService(), SharedPreferences.OnSharedPrefere
         private const val NOTIF_ID = 7
         /** Пауза между шагами ленты: лента успевает встать на место, следующий свайп её не обрывает. */
         private const val STEP_GAP_MS = 280L
+        /** Через сколько после свайпа смотреть, сдвинулась ли лента (анимация перелистывания успевает кончиться). */
+        private const val STEP_CHECK_MS = 420L
         /** Связь молчит столько (пинг раз в 2 с) — прижатый палец отпускаем. */
         private const val HOLD_SILENCE_MS = 3500L
         /** «×2»: палец у левого края — дальше полосы жеста «назад» MIUI. */
