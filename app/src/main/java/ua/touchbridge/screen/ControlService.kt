@@ -189,6 +189,7 @@ class ControlService : AccessibilityService(), SharedPreferences.OnSharedPrefere
     }
 
     private val fieldTick = Runnable { try { sendField() } catch (_: Exception) {} }
+    private val undim = Runnable { try { if (server?.active == null) overlay.dim(false) } catch (_: Exception) {} }
 
     override fun onInterrupt() {}
 
@@ -243,6 +244,7 @@ class ControlService : AccessibilityService(), SharedPreferences.OnSharedPrefere
     // ---------------------------------------------------------------- подключение
 
     fun onConnected(s: ScreenServer.Session) {
+        main.removeCallbacks(undim)
         sendWelcome(s)
         sendStatus()
         overlay.keepAwake(prefs.keepScreenOn)
@@ -271,6 +273,10 @@ class ControlService : AccessibilityService(), SharedPreferences.OnSharedPrefere
         stepBusy = false
         overlay.finger(0f, 0f, false)
         overlay.keepAwake(false)
+        // «тусклый экран» держим ещё 30 с: связь могла мигнуть (на работе экран не должен вдруг вспыхнуть);
+        // пульт так и не вернулся — яркость как была, чтобы телефоном можно было пользоваться
+        main.removeCallbacks(undim)
+        if (overlay.dimmed) main.postDelayed(undim, 30_000L)
         wifiBoost?.off()
         overlay.hideCursor()
         main.removeCallbacks(statusTick)
@@ -303,7 +309,7 @@ class ControlService : AccessibilityService(), SharedPreferences.OnSharedPrefere
         val max = am.getStreamMaxVolume(AudioManager.STREAM_MUSIC).coerceAtLeast(1)
         val vol = am.getStreamVolume(AudioManager.STREAM_MUSIC) * 100 / max
         val muted = if (Build.VERSION.SDK_INT >= 23) am.isStreamMute(AudioManager.STREAM_MUSIC) else vol == 0
-        link.send(P.STATUS, Status(pct.coerceIn(0, 100), plugged, isScreenOn(), muted || vol == 0, vol, injector.latched).encode())
+        link.send(P.STATUS, Status(pct.coerceIn(0, 100), plugged, isScreenOn(), muted || vol == 0, vol, injector.latched, overlay.dimmed).encode())
     }
 
     private fun sendField() {
@@ -595,6 +601,7 @@ class ControlService : AccessibilityService(), SharedPreferences.OnSharedPrefere
         }
         when (a) {
             Act.SPEED -> setHold(!injector.latched)
+            Act.DIM -> { overlay.dim(!overlay.dimmed); sendStatus() }
             Act.BACK -> performGlobalAction(GLOBAL_ACTION_BACK)
             Act.HOME -> performGlobalAction(GLOBAL_ACTION_HOME)
             Act.RECENTS -> performGlobalAction(GLOBAL_ACTION_RECENTS)

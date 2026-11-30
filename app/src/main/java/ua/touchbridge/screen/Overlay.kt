@@ -303,11 +303,37 @@ class Overlay(private val svc: AccessibilityService) {
         }
     }
 
+    /**
+     * «Тусклый экран» (1.1.11): поверх всего — чёрный полупрозрачный слой, а подсветка на минимум, пока он
+     * виден (screenBrightness окна). Касания и жесты проходят насквозь. Слой спецвозможностей — доверенный,
+     * поэтому Android 12+ не блокирует касания сквозь него.
+     */
+    private var dimView: View? = null
+
+    val dimmed: Boolean get() = dimView != null
+
+    fun dim(on: Boolean) {
+        if (on && dimView == null) {
+            try {
+                val v = View(svc).apply { setBackgroundColor(Color.BLACK); alpha = 0.72f }
+                val lp = baseLp(WindowManager.LayoutParams.MATCH_PARENT, WindowManager.LayoutParams.MATCH_PARENT).apply {
+                    screenBrightness = 0.01f
+                }
+                wm.addView(v, lp)
+                dimView = v
+            } catch (_: Exception) {}
+        } else if (!on && dimView != null) {
+            try { wm.removeView(dimView) } catch (_: Exception) {}
+            dimView = null
+        }
+    }
+
     fun release() {
         removeCursor()
         hideCode()
         removeBadge()
         keepAwake(false)
+        dim(false)
     }
 
     /** Курсор: остриё стрелки — в центре квадрата 64×64 dp, вокруг место для кольца нажатия. */

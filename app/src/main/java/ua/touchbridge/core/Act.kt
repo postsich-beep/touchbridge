@@ -44,6 +44,7 @@ enum class Act(val id: String, val icon: String, val where: Where, val toggle: B
     PREVIEW("preview", "preview", Where.PAD, toggle = true, minSdk = 30),
     NIGHT("night", "moon", Where.PAD, toggle = true),
     ROTATE("rotate", "rotate", Where.PAD, toggle = true),
+    DIM("dim", "sun", Where.SCREEN, toggle = true),
     NONE("none", "none", Where.NONE);
 
     val title: String
@@ -83,6 +84,7 @@ enum class Act(val id: String, val icon: String, val where: Where, val toggle: B
             PREVIEW -> tr("Мини-экран", "Міні-екран", "Mini screen")
             NIGHT -> tr("Ночь", "Ніч", "Night")
             ROTATE -> tr("Поворот", "Поворот", "Rotate")
+            DIM -> tr("Тусклый экран", "Тьмяний екран", "Dim screen")
             NONE -> tr("Нет действия", "Без дії", "No action")
         }
 
@@ -105,6 +107,9 @@ enum class Act(val id: String, val icon: String, val where: Where, val toggle: B
             ROTATE -> tr("Повернуть пульт: вертикально ↔ горизонтально. Сам от наклона он не поворачивается (то же — кнопка ⟳ у режимов)",
                 "Повернути пульт: вертикально ↔ горизонтально. Сам від нахилу він не повертається (те саме — кнопка ⟳ біля режимів)",
                 "Rotate the remote upright ↔ sideways. It no longer turns by itself when tilted (same as the ⟳ button by the modes)")
+            DIM -> tr("Экран телефона — максимально тусклым (картинку почти не видно, жесты работают); ещё раз — яркость как была",
+                "Екран телефона — максимально тьмяним (картинку майже не видно, жести працюють); ще раз — яскравість як була",
+                "Make the phone's screen as dim as possible (gestures still work); again — brightness as before")
             SWIPE_LEFT -> tr("Перелистнуть страницу влево", "Перегорнути сторінку ліворуч", "Flip the page to the left")
             SWIPE_RIGHT -> tr("Перелистнуть страницу вправо", "Перегорнути сторінку праворуч", "Flip the page to the right")
             FORWARD -> tr("Свайп влево по экрану: следующее фото, вкладка", "Свайп ліворуч: наступне фото, вкладка", "Swipe left: next photo or tab")

@@ -50,7 +50,8 @@ import ua.touchbridge.ui.Ui.add
  * положения свой запомненный режим.
  * Вертикально: плитки сверху, поверхность, переключатель режимов, плитки под большим пальцем.
  * Горизонтально: строка значков сверху, под ней колонка режимов у левого края и поверхность (или две зоны).
- * Скрытый экран (👁): всё исчезает, касания и громкость работают, горит только тусклый «глаз» на своём месте.
+ * Правый верхний угол (1.1.11): ☀ «тусклый экран» телефона-экрана и 👁 «скрыть всё» — видны всегда, и в скрытом
+ * режиме тоже (там всё остальное исчезает, касания и громкость работают).
  */
 class PadActivity : Base() {
     private val main = Handler(Looper.getMainLooper())
@@ -67,6 +68,10 @@ class PadActivity : Base() {
     private lateinit var tiles: TileBarView
     private lateinit var tilesBottom: TileBarView
     private lateinit var modeSwitch: ModeSwitchView
+    /** Угол: ☀ тусклый экран телефона-экрана и 👁 скрыть / показать. */
+    private lateinit var corner: LinearLayout
+    private lateinit var dimBtn: CornerButton
+    private lateinit var eyeBtn: CornerButton
     private lateinit var touchpad: TouchpadView
     private lateinit var engine: GestureEngine
     lateinit var controller: PadController
@@ -212,6 +217,27 @@ class PadActivity : Base() {
             background = Ui.pressable(Ui.rounded(0, 12f, this@PadActivity))
             setOnClickListener { onClick() }
         }
+        dimBtn = CornerButton(this).apply {
+            icon = "sun"
+            contentDescription = tr("Тусклый экран", "Тьмяний екран", "Dim screen")
+            onPress = { toggleDim() }
+        }
+        eyeBtn = CornerButton(this).apply {
+            icon = "eye_off"
+            contentDescription = tr("Скрыть", "Сховати", "Hide")
+            // «показать» — только чистым нажатием, не вторым пальцем во время жеста на панели
+            guard = {
+                val quiet = android.os.SystemClock.uptimeMillis() - maxOf(touchpad.touchEndAt, swipePad.touchEndAt) > 300
+                !prefs.padHidden || (!touchpad.touching && !swipePad.touching && quiet)
+            }
+            onPress = { setHidden(!prefs.padHidden) }
+        }
+        corner = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            addView(dimBtn, LinearLayout.LayoutParams(dpi(44f), dpi(44f)))
+            addView(eyeBtn, LinearLayout.LayoutParams(dpi(44f), dpi(44f)))
+        }
         barIcons = listOf(
             barIcon("help") { info(tr("Жесты", "Жести", "Gestures"), modeHelp()) },
             barIcon("settings") { openOwn(SettingsActivity::class.java) },
@@ -232,6 +258,7 @@ class PadActivity : Base() {
                     Act.PREVIEW -> previewOn
                     Act.NIGHT -> prefs.night
                     Act.ROTATE -> false
+                    Act.DIM -> Pad.status?.dim == true
                     else -> false
                 }
             }
@@ -293,7 +320,7 @@ class PadActivity : Base() {
         touchpad.cancel()
         swipePad.cancel()
         val two = land && mode == "zones"
-        for (v in listOf(statusDot, texts, tiles, tilesBottom, touchpad, swipePad, bar, zones, modeSwitch) + barIcons) (v.parent as? ViewGroup)?.removeView(v)
+        for (v in listOf(statusDot, texts, tiles, tilesBottom, touchpad, swipePad, bar, zones, modeSwitch, corner) + barIcons) (v.parent as? ViewGroup)?.removeView(v)
         bar.addView(statusDot, LinearLayout.LayoutParams(dpi(9f), dpi(9f)).apply { rightMargin = dpi(8f) })
         modeSwitch.items = ModeSwitchView.defaultItems(withZones = land)
         modeSwitch.vertical = land
@@ -306,6 +333,8 @@ class PadActivity : Base() {
             bar.addView(texts, LinearLayout.LayoutParams(-2, -2).apply { rightMargin = dpi(6f) })
             bar.addView(tiles, LinearLayout.LayoutParams(0, -2, 1f))
             for (v in barIcons) { v.setPadding(dpi(8f), dpi(9f), dpi(8f), dpi(9f)); bar.addView(v, LinearLayout.LayoutParams(dpi(38f), dpi(40f))) }
+            // ☀ и 👁 — в самом правом верхнем углу
+            bar.addView(corner, LinearLayout.LayoutParams(-2, -2).apply { leftMargin = dpi(4f) })
             zones.addView(modeSwitch, LinearLayout.LayoutParams(-2, -1))
             if (two) {
                 val left = if (prefs.swapZones) swipePad else touchpad
@@ -321,6 +350,7 @@ class PadActivity : Base() {
             statusInfo.maxWidth = Int.MAX_VALUE
             bar.addView(texts, Ui.lp(0, -2, 1f))
             for (v in barIcons) { v.setPadding(dpi(10f), dpi(8f), dpi(10f), dpi(8f)); bar.addView(v, LinearLayout.LayoutParams(dpi(44f), dpi(40f))) }
+            bar.addView(corner, LinearLayout.LayoutParams(-2, -2).apply { leftMargin = dpi(2f) })
             padBox.addView(bar, LinearLayout.LayoutParams(-1, -2))
             padBox.addView(tiles, LinearLayout.LayoutParams(-1, -2))
             padBox.addView(touchpad, LinearLayout.LayoutParams(-1, 0, 1f))
@@ -423,13 +453,15 @@ class PadActivity : Base() {
     }
 
     /**
-     * Скрытый экран: строка состояния и плитки невидимы (место за ними остаётся — поверхность и ① не сдвигаются,
-     * а невидимое не нажимается), поверхности ничего не рисуют, от переключателя остаётся только тусклый «глаз».
-     * Экран не гаснет, яркость минимальная, в «недавних» — пустая карточка, снимок экрана запрещён.
+     * Скрытый экран: строка состояния, плитки и переключатель невидимы (место за ними остаётся — поверхность и ①
+     * не сдвигаются, а невидимое не нажимается), поверхности ничего не рисуют. Остаются только ☀ и 👁 в правом
+     * верхнем углу — белым в кольце, чтобы их было видно. Экран не гаснет, яркость низкая, в «недавних» —
+     * пустая карточка, снимок экрана запрещён.
      */
     private fun applyHidden() {
         val h = prefs.padHidden
-        bar.visibility = if (h) View.INVISIBLE else View.VISIBLE
+        bar.visibility = View.VISIBLE
+        for (v in listOf(statusDot, texts) + barIcons) v.visibility = if (h) View.INVISIBLE else View.VISIBLE
         for (t in listOf(tiles, tilesBottom)) {
             if (h && t.visibility == View.VISIBLE) t.visibility = View.INVISIBLE
             else if (!h && t.visibility == View.INVISIBLE) t.visibility = View.VISIBLE
@@ -437,7 +469,11 @@ class PadActivity : Base() {
         modeSwitch.stealth = h
         touchpad.stealth = h
         swipePad.stealth = h
-        modeSwitch.alert = if (!h || Pad.state == Pad.St.CONNECTED) 0 else if (Pad.state == Pad.St.CONNECTING) 1 else 2
+        eyeBtn.stealth = h
+        dimBtn.stealth = h
+        eyeBtn.icon = if (h) "eye" else "eye_off"
+        eyeBtn.alert = if (!h || Pad.state == Pad.St.CONNECTED) 0 else if (Pad.state == Pad.St.CONNECTING) 1 else 2
+        renderDim()
         if (h) window.addFlags(WindowManager.LayoutParams.FLAG_SECURE) else window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE)
         if (h || prefs.keepPadAwake) window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         else window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
@@ -480,6 +516,22 @@ class PadActivity : Base() {
     private fun buzz(n: Int, ms: Long) {
         if (!prefs.haptics) return
         for (i in 0 until n) main.postDelayed({ controller.vibrate(ms) }, i * (ms + 140))
+    }
+
+    /** ☀: экран телефона-экрана — максимально тусклый или как был. Состояние приходит с экрана (STATUS). */
+    private fun toggleDim() {
+        if (!Pad.isConnected) { buzz(2, 25); return }
+        controller.run(Act.DIM)
+        // сразу показать новое состояние, экран подтвердит своим STATUS
+        dimBtn.on = !dimBtn.on
+        dimBtn.icon = if (dimBtn.on) "moon" else "sun"
+        if (prefs.haptics) controller.vibrate(if (dimBtn.on) 30 else 18)
+    }
+
+    private fun renderDim() {
+        val on = Pad.status?.dim == true
+        dimBtn.on = on
+        dimBtn.icon = if (on) "moon" else "sun"
     }
 
     /** Тост — только когда экран пульта не скрыт. */
@@ -575,7 +627,8 @@ class PadActivity : Base() {
         modeSwitch.night = n
         val lp = window.attributes
         lp.screenBrightness = when {
-            prefs.padHidden -> 0.02f
+            // в скрытом режиме ☀ и 👁 должно быть видно — чуть ярче минимума, чёрное всё равно чёрное
+            prefs.padHidden -> 0.05f
             n -> 0.01f
             else -> WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_NONE
         }
@@ -585,6 +638,8 @@ class PadActivity : Base() {
         statusInfo.alpha = a
         statusDot.alpha = a
         for (v in barIcons) v.alpha = a
+        dimBtn.night = n
+        eyeBtn.night = n
     }
 
     @Suppress("DEPRECATION")
@@ -629,7 +684,7 @@ class PadActivity : Base() {
     private fun onPadEvent(e: Pad.Ev) {
         when (e) {
             Pad.Ev.STATE -> renderState()
-            Pad.Ev.STATUS -> { renderStatus(); refreshTiles() }
+            Pad.Ev.STATUS -> { renderStatus(); refreshTiles(); renderDim() }
             Pad.Ev.RTT -> renderStatus()
             Pad.Ev.FIELD -> keyboard?.onField(Pad.field)
             Pad.Ev.APPS, Pad.Ev.ICON -> appsPanel?.refresh()

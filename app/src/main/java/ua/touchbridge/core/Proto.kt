@@ -174,13 +174,14 @@ class Welcome(val width: Int, val height: Int, val density: Float, val sdk: Int,
 
 /** Состояние экрана: батарея, экран, звук. */
 /** hold — включено «×2»: виртуальный палец держится у края экрана (версия 1.0.6+). */
-class Status(val battery: Int, val charging: Boolean, val screenOn: Boolean, val muted: Boolean, val volume: Int, val hold: Boolean = false) {
-    fun encode(): ByteArray = Out().u8(battery).bool(charging).bool(screenOn).bool(muted).u8(volume).bool(hold).done()
+/** dim (1.1.11) — экран сделан максимально тусклым кнопкой с пульта; старые версии поле не шлют/не читают. */
+class Status(val battery: Int, val charging: Boolean, val screenOn: Boolean, val muted: Boolean, val volume: Int, val hold: Boolean = false, val dim: Boolean = false) {
+    fun encode(): ByteArray = Out().u8(battery).bool(charging).bool(screenOn).bool(muted).u8(volume).bool(hold).bool(dim).done()
 
     companion object {
         fun decode(b: ByteArray): Status {
             val r = In(b)
-            return Status(r.u8(), r.bool(), r.bool(), r.bool(), r.u8(), r.has() && r.bool())
+            return Status(r.u8(), r.bool(), r.bool(), r.bool(), r.u8(), r.has() && r.bool(), r.has() && r.bool())
         }
     }
 }
