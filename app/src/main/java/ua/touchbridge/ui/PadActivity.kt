@@ -70,6 +70,10 @@ class PadActivity : Base() {
     private lateinit var modeSwitch: ModeSwitchView
     /** Угол: ☀ тусклый экран телефона-экрана и 👁 скрыть / показать. */
     private lateinit var corner: LinearLayout
+    /** Вертикально: слева от угла — строка состояния и под ней «?», настройки, выход. */
+    private lateinit var barLeft: LinearLayout
+    private lateinit var barRow1: LinearLayout
+    private lateinit var barRow2: LinearLayout
     private lateinit var dimBtn: CornerButton
     private lateinit var eyeBtn: CornerButton
     private lateinit var touchpad: TouchpadView
@@ -232,12 +236,11 @@ class PadActivity : Base() {
             }
             onPress = { setHidden(!prefs.padHidden) }
         }
-        corner = LinearLayout(this).apply {
-            orientation = LinearLayout.HORIZONTAL
-            gravity = Gravity.CENTER_VERTICAL
-            addView(dimBtn, LinearLayout.LayoutParams(dpi(44f), dpi(44f)))
-            addView(eyeBtn, LinearLayout.LayoutParams(dpi(44f), dpi(44f)))
-        }
+        // крупные (88 dp): их должно быть легко попасть и видно на погашенной картинке
+        corner = LinearLayout(this)
+        barLeft = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+        barRow1 = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
+        barRow2 = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
         barIcons = listOf(
             barIcon("help") { info(tr("Жесты", "Жести", "Gestures"), modeHelp()) },
             barIcon("settings") { openOwn(SettingsActivity::class.java) },
@@ -320,21 +323,33 @@ class PadActivity : Base() {
         touchpad.cancel()
         swipePad.cancel()
         val two = land && mode == "zones"
-        for (v in listOf(statusDot, texts, tiles, tilesBottom, touchpad, swipePad, bar, zones, modeSwitch, corner) + barIcons) (v.parent as? ViewGroup)?.removeView(v)
-        bar.addView(statusDot, LinearLayout.LayoutParams(dpi(9f), dpi(9f)).apply { rightMargin = dpi(8f) })
+        for (v in listOf(statusDot, texts, tiles, tilesBottom, touchpad, swipePad, bar, zones, modeSwitch, corner, barLeft, barRow1, barRow2) + barIcons) (v.parent as? ViewGroup)?.removeView(v)
+        // ☀ и 👁: вертикально — рядом в правом верхнем углу, горизонтально — столбиком у правого края (👁 в самом углу)
+        corner.removeAllViews()
+        val cs = dpi(CORNER_DP)
+        if (land) {
+            corner.orientation = LinearLayout.VERTICAL
+            corner.gravity = Gravity.TOP or Gravity.CENTER_HORIZONTAL
+            corner.addView(eyeBtn, LinearLayout.LayoutParams(cs, cs))
+            corner.addView(dimBtn, LinearLayout.LayoutParams(cs, cs))
+        } else {
+            corner.orientation = LinearLayout.HORIZONTAL
+            corner.gravity = Gravity.CENTER_VERTICAL
+            corner.addView(dimBtn, LinearLayout.LayoutParams(cs, cs))
+            corner.addView(eyeBtn, LinearLayout.LayoutParams(cs, cs))
+        }
         modeSwitch.items = ModeSwitchView.defaultItems(withZones = land)
         modeSwitch.vertical = land
         modeSwitch.current = mode
         if (land) {
             // значки — над поверхностью; режимы — колонкой у левого края, под большим пальцем
+            bar.addView(statusDot, LinearLayout.LayoutParams(dpi(9f), dpi(9f)).apply { rightMargin = dpi(8f) })
             bar.setPadding(dpi(12f), dpi(2f), dpi(4f), 0)
             statusName.maxWidth = dpi(104f)
             statusInfo.maxWidth = dpi(104f)
             bar.addView(texts, LinearLayout.LayoutParams(-2, -2).apply { rightMargin = dpi(6f) })
             bar.addView(tiles, LinearLayout.LayoutParams(0, -2, 1f))
             for (v in barIcons) { v.setPadding(dpi(8f), dpi(9f), dpi(8f), dpi(9f)); bar.addView(v, LinearLayout.LayoutParams(dpi(38f), dpi(40f))) }
-            // ☀ и 👁 — в самом правом верхнем углу
-            bar.addView(corner, LinearLayout.LayoutParams(-2, -2).apply { leftMargin = dpi(4f) })
             zones.addView(modeSwitch, LinearLayout.LayoutParams(-2, -1))
             if (two) {
                 val left = if (prefs.swapZones) swipePad else touchpad
@@ -342,15 +357,21 @@ class PadActivity : Base() {
                 zones.addView(left, LinearLayout.LayoutParams(0, -1, 1f))
                 zones.addView(right, LinearLayout.LayoutParams(0, -1, 1f))
             } else zones.addView(touchpad, LinearLayout.LayoutParams(0, -1, 1f))
+            zones.addView(corner, LinearLayout.LayoutParams(-2, -1).apply { leftMargin = dpi(2f) })
             padBox.addView(bar, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dpi(6f) })
             padBox.addView(zones, LinearLayout.LayoutParams(-1, 0, 1f))
         } else {
-            bar.setPadding(dpi(14f), dpi(6f), dpi(6f), dpi(2f))
+            // слева: имя экрана и состояние, под ними «?», настройки, выход; справа — крупные ☀ и 👁
+            bar.setPadding(dpi(14f), dpi(4f), dpi(4f), dpi(2f))
             statusName.maxWidth = Int.MAX_VALUE
             statusInfo.maxWidth = Int.MAX_VALUE
-            bar.addView(texts, Ui.lp(0, -2, 1f))
-            for (v in barIcons) { v.setPadding(dpi(10f), dpi(8f), dpi(10f), dpi(8f)); bar.addView(v, LinearLayout.LayoutParams(dpi(44f), dpi(40f))) }
-            bar.addView(corner, LinearLayout.LayoutParams(-2, -2).apply { leftMargin = dpi(2f) })
+            barRow1.addView(statusDot, LinearLayout.LayoutParams(dpi(9f), dpi(9f)).apply { rightMargin = dpi(8f) })
+            barRow1.addView(texts, Ui.lp(0, -2, 1f))
+            for (v in barIcons) { v.setPadding(dpi(10f), dpi(8f), dpi(10f), dpi(8f)); barRow2.addView(v, LinearLayout.LayoutParams(dpi(44f), dpi(40f))) }
+            barLeft.addView(barRow1, LinearLayout.LayoutParams(-1, -2))
+            barLeft.addView(barRow2, LinearLayout.LayoutParams(-1, -2).apply { leftMargin = -dpi(10f) })
+            bar.addView(barLeft, LinearLayout.LayoutParams(0, -2, 1f))
+            bar.addView(corner, LinearLayout.LayoutParams(-2, -2))
             padBox.addView(bar, LinearLayout.LayoutParams(-1, -2))
             padBox.addView(tiles, LinearLayout.LayoutParams(-1, -2))
             padBox.addView(touchpad, LinearLayout.LayoutParams(-1, 0, 1f))
@@ -1175,5 +1196,7 @@ class PadActivity : Base() {
         private const val REQ_SCAN = 11
         private const val REQ_MIC = 12
         private const val REQ_NOTIF = 13
+        /** Размер кнопок ☀ и 👁 в углу. */
+        private const val CORNER_DP = 88f
     }
 }
