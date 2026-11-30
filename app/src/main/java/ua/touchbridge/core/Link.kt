@@ -81,7 +81,9 @@ class Link(
     private val bulkLock = Any()
     private var nextStream = 1
     private val closed = AtomicBoolean(false)
-    @Volatile private var lastRx = System.currentTimeMillis()
+    /** Монотонные часы: перевод времени в телефоне не должен ни рвать связь, ни прятать мёртвую. */
+    private fun mono(): Long = System.nanoTime() / 1_000_000L
+    @Volatile private var lastRx = mono()
     @Volatile var rttMs = -1
         private set
     private val assembling = HashMap<Int, Pair<Int, ByteArrayOutputStream>>()
@@ -99,7 +101,7 @@ class Link(
     private fun watchLoop() {
         while (!closed.get()) {
             try { Thread.sleep(1000) } catch (_: InterruptedException) { return }
-            if (System.currentTimeMillis() - lastRx > TIMEOUT_MS) { close("timeout"); return }
+            if (mono() - lastRx > TIMEOUT_MS) { close("timeout"); return }
         }
     }
 
@@ -155,7 +157,7 @@ class Link(
                     }
                     f = ctl.poll(250, TimeUnit.MILLISECONDS)
                 }
-                val now = System.currentTimeMillis()
+                val now = mono()
                 if (isPad && now - lastPing > 2000) {
                     lastPing = now
                     writeFrame(out, P.PING, Out().i64(now).done())
@@ -205,14 +207,14 @@ class Link(
                 val ct = ByteArray(n)
                 din.readFully(ct)
                 val plain = rx.process(ct)
-                lastRx = System.currentTimeMillis()
+                lastRx = mono()
                 val type = plain[0].toInt() and 0xff
                 val data = plain.copyOfRange(1, plain.size)
                 when (type) {
                     P.PING -> send(P.PONG, data)
-                    P.PONG -> { rttMs = (System.currentTimeMillis() - In(data).i64()).toInt().coerceIn(0, 99999); listener.onFrame(this, type, data) }
+                    P.PONG -> { rttMs = (mono() - In(data).i64()).toInt().coerceIn(0, 99999); listener.onFrame(this, type, data) }
                     P.CHUNK -> assemble(data)
-                    P.BYE -> { close("bye"); return }
+                    P.BYE -> { close(if (data.isNotEmpty()) "bye:" + (data[0].toInt() and 0xff) else "bye"); return }
                     else -> listener.onFrame(this, type, data)
                 }
             }
@@ -229,7 +231,10 @@ class Link(
             val total = r.i32()
             val type = r.u8()
             if (total < 0 || total > MAX_FRAME) throw IOException("bad bulk")
-            assembling[id] = type to ByteArrayOutputStream(total)
+            // не больше нескольких сборок сразу и без заранее выделенных мегабайт: чужое устройство не должно
+            // уметь съесть память обещаниями больших кадров
+            if (assembling.size >= MAX_ASSEMBLING && !assembling.containsKey(id)) throw IOException("too many bulks")
+            assembling[id] = type to ByteArrayOutputStream(minOf(total, 64 * 1024))
         }
         val cur = assembling[id] ?: return
         val rest = data.size - (if (flags and 1 != 0) 8 else 3)
@@ -245,6 +250,7 @@ class Link(
         private val WAKE = Frame(-1, EMPTY)
         private const val CHUNK_SIZE = 2048
         private const val MAX_FRAME = 8 shl 20
+        private const val MAX_ASSEMBLING = 4
         private const val TIMEOUT_MS = 9000L
     }
 }

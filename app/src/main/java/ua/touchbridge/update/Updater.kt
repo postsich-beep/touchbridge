@@ -85,15 +85,19 @@ object Updater {
         }.start()
     }
 
-    /** Скачать и поставить. progress — проценты, done — текст ошибки или null. */
-    fun downloadAndInstall(ctx: Context, info: Info, progress: (Int) -> Unit, done: (String?) -> Unit) {
+    /**
+     * Скачать и поставить. progress — проценты, done — текст ошибки или null. safe — можно ли ставить прямо
+     * сейчас (проверяется ещё раз после загрузки: пока качали, к экрану мог подключиться пульт; установка
+     * остановила бы службу посреди работы). Нельзя — файл остаётся, поставим в следующий раз.
+     */
+    fun downloadAndInstall(ctx: Context, info: Info, progress: (Int) -> Unit, safe: () -> Boolean = { true }, done: (String?) -> Unit) {
         if (busy) return
         busy = true
         val app = ctx.applicationContext
         Thread {
             val err = try {
                 val f = download(app, info) { p -> main.post { progress(p) } }
-                install(app, f)
+                if (safe()) install(app, f) else ready = info
                 null
             } catch (e: Exception) {
                 e.message ?: tr("Ошибка обновления", "Помилка оновлення", "Update failed")
@@ -169,10 +173,13 @@ object Updater {
         return enabled && p.autoUpdate && !busy && System.currentTimeMillis() - p.lastUpdateCheck > CHECK_EVERY_MS
     }
 
-    /** Для экрана (служба): если связи сейчас нет — проверить, скачать и поставить. */
-    fun backgroundCheck(ctx: Context) {
+    /** Для экрана (служба): если связи сейчас нет — проверить, скачать и поставить (если её всё ещё нет). */
+    fun backgroundCheck(ctx: Context, safe: () -> Boolean) {
+        if (!safe()) return
+        val waiting = ready
+        if (waiting != null) { ready = null; downloadAndInstall(ctx, waiting, {}, safe) {}; return }
         if (!due(ctx)) return
-        check(ctx) { info -> if (info != null) downloadAndInstall(ctx, info, {}, {}) }
+        check(ctx) { info -> if (info != null && safe()) downloadAndInstall(ctx, info, {}, safe) {} }
     }
 
     @Volatile private var ready: Info? = null
@@ -182,9 +189,13 @@ object Updater {
         if (!due(ctx) && known(ctx) == null) return
         val app = ctx.applicationContext
         val go: (Info?) -> Unit = { info ->
-            if (info != null && !busy) Thread {
-                try { download(app, info) {}; ready = info } catch (_: Exception) {}
-            }.start()
+            // по одной загрузке за раз: две сразу писали бы в один и тот же файл
+            if (info != null && !busy) {
+                busy = true
+                Thread {
+                    try { download(app, info) {}; ready = info } catch (_: Exception) {} finally { busy = false }
+                }.start()
+            }
         }
         if (due(ctx)) check(ctx, go) else go(known(ctx))
     }
@@ -193,7 +204,7 @@ object Updater {
     fun installIfReady(ctx: Context) {
         val info = ready ?: return
         ready = null
-        downloadAndInstall(ctx, info, {}, {})
+        downloadAndInstall(ctx, info, {}) {}
     }
 
     private const val CHECK_EVERY_MS = 3600_000L
@@ -221,6 +232,8 @@ class InstallReceiver : BroadcastReceiver() {
                 @Suppress("DEPRECATION")
                 val confirm: Intent = (if (Build.VERSION.SDK_INT >= 33) i.getParcelableExtra(Intent.EXTRA_INTENT, Intent::class.java)
                 else i.getParcelableExtra(Intent.EXTRA_INTENT)) ?: return
+                // из фона Android 10+ молча не открывает окна — тогда сразу уведомление
+                if (!ua.touchbridge.App.anyVisible) { Updater.notifyConfirm(ctx, confirm); return }
                 try { ctx.startActivity(Intent(confirm).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
                 catch (_: Exception) { Updater.notifyConfirm(ctx, confirm) }
             }

@@ -54,7 +54,7 @@ class ScreenServer(private val svc: ControlService) {
         try { btSocket?.close() } catch (_: Exception) {}
         try { lanSocket?.close() } catch (_: Exception) {}
         advertiser?.stop()
-        active?.link?.send(P.BYE)
+        active?.link?.send(P.BYE, byteArrayOf(P.BYE_RESTART.toByte()))
         active?.link?.close("stop")
         if (active != null) { active = null; svc.onDisconnected() }
         ScreenHub.set(ScreenHub.Snap(ScreenHub.St.WAITING, note = tr("Служба остановлена", "Службу зупинено", "Service stopped")))
@@ -64,7 +64,7 @@ class ScreenServer(private val svc: ControlService) {
     fun kickBluetooth() { try { btSocket?.close() } catch (_: Exception) {} }
 
     fun disconnect() {
-        active?.let { it.link.send(P.BYE); main.postDelayed({ it.link.close("user") }, 150) }
+        active?.let { it.link.send(P.BYE, byteArrayOf(P.BYE_USER.toByte())); main.postDelayed({ it.link.close("user") }, 150) }
     }
 
     private fun publish() {
@@ -113,7 +113,10 @@ class ScreenServer(private val svc: ControlService) {
 
     private fun lanLoop() {
         while (running) {
-            val ss = try { ServerSocket(0) } catch (_: Exception) { null }
+            // сначала прежний порт: пульт переподключается по сохранённому адресу (после перезапуска службы)
+            val ss = (if (prefs.lanPort > 0) try { ServerSocket(prefs.lanPort) } catch (_: Exception) { null } else null)
+                ?: try { ServerSocket(0) } catch (_: Exception) { null }
+            if (ss != null) prefs.lanPort = ss.localPort
             if (ss == null) { sleep(5000); continue }
             lanSocket = ss
             val adv = LanAdvertiser(svc)
@@ -163,6 +166,7 @@ class ScreenServer(private val svc: ControlService) {
 
         override fun onFrame(link: Link, type: Int, data: ByteArray) {
             if (!authed) { main.post { preAuth(type, data) }; return }
+            if (active === this) svc.lastRxAt = android.os.SystemClock.uptimeMillis()
             if (type == P.PONG || type == P.PING) return
             main.post { if (active === this) svc.handle(this, type, data) }
         }
@@ -242,7 +246,7 @@ class ScreenServer(private val svc: ControlService) {
             if (old != null && old !== this) {
                 // прежняя панель уходит: всё, что она держала (палец, «×2», мини-экран), отпускаем
                 svc.onDisconnected()
-                old.link.send(P.BYE); main.postDelayed({ old.link.close("replaced") }, 200)
+                old.link.send(P.BYE, byteArrayOf(P.BYE_REPLACED.toByte())); main.postDelayed({ old.link.close("replaced") }, 200)
             }
             svc.onConnected(this)
             publish()

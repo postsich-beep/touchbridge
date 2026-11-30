@@ -97,19 +97,44 @@ class ControlService : AccessibilityService(), SharedPreferences.OnSharedPrefere
         main.postDelayed(updateTick, 60_000)
     }
 
+    // Все таймеры службы — под try/catch: упавшая служба спецвозможностей сама не поднимается,
+    // пока её не включат заново в настройках.
     private val updateTick = object : Runnable {
         override fun run() {
-            if (server?.active == null) Updater.backgroundCheck(this@ControlService)
+            try { Updater.backgroundCheck(this@ControlService) { server?.active == null } } catch (_: Exception) {}
             main.postDelayed(this, 3600_000L)
         }
     }
 
     private val statusTick = object : Runnable {
         override fun run() {
-            sendStatus()
+            try { sendStatus() } catch (_: Exception) {}
             main.postDelayed(this, 30_000)
         }
     }
+
+    /** Когда с пульта пришёл последний кадр (любой, и пинг тоже) — uptime. */
+    @Volatile var lastRxAt = 0L
+
+    /**
+     * Сторож удержания: связь замолчала (пинг каждые 2 с), а палец всё ещё прижат — отпускаем его
+     * через 3,5 с, не дожидаясь 9 с до разрыва (иначе TikTok успел бы открыть меню долгого нажатия).
+     */
+    private val holdGuard = object : Runnable {
+        override fun run() {
+            try {
+                if (!injector.streaming) return
+                if (SystemClock.uptimeMillis() - lastRxAt > HOLD_SILENCE_MS) {
+                    injector.streamCancel()
+                    overlay.finger(0f, 0f, false)
+                    return
+                }
+                main.postDelayed(this, 500)
+            } catch (_: Exception) {}
+        }
+    }
+
+    private fun guardHold() { main.removeCallbacks(holdGuard); main.postDelayed(holdGuard, 500) }
 
     private val receiver = object : BroadcastReceiver() {
         override fun onReceive(c: Context, i: Intent) {
@@ -163,7 +188,7 @@ class ControlService : AccessibilityService(), SharedPreferences.OnSharedPrefere
         }
     }
 
-    private val fieldTick = Runnable { sendField() }
+    private val fieldTick = Runnable { try { sendField() } catch (_: Exception) {} }
 
     override fun onInterrupt() {}
 
@@ -172,11 +197,15 @@ class ControlService : AccessibilityService(), SharedPreferences.OnSharedPrefere
         val ow = size[0].toFloat().coerceAtLeast(1f)
         val oh = size[1].toFloat().coerceAtLeast(1f)
         updateSize()
+        // тема, шрифт, язык — размер тот же: ничего не трогаем (раньше терялись шаги в очереди)
+        if (size[0].toFloat() == ow && size[1].toFloat() == oh) return
+        // экран повернули — живое касание в старых координатах дало бы скачок
+        injector.streamCancel()
         cx = cx / ow * size[0]
         cy = cy / oh * size[1]
         clampCursor()
         // «×2» держит палец у левого края — после поворота край другой
-        if (injector.latched) { injector.latchOff(); injector.latchOn(size[0] * 0.07f, size[1] * 0.40f) }
+        if (injector.latched) { injector.latchOff(); injector.latchOn(size[0] * LATCH_X, size[1] * 0.40f) }
         steps.clear()
         server?.active?.let { sendWelcome(it) }
     }
@@ -238,6 +267,7 @@ class ControlService : AccessibilityService(), SharedPreferences.OnSharedPrefere
         injector.reset()
         steps.clear()
         main.removeCallbacks(stepNext)
+        main.removeCallbacks(holdGuard)
         stepBusy = false
         overlay.finger(0f, 0f, false)
         overlay.keepAwake(false)
@@ -327,7 +357,7 @@ class ControlService : AccessibilityService(), SharedPreferences.OnSharedPrefere
                 P.DRAG -> {
                     val ph = r.u8(); val dx = r.f32(); val dy = r.f32()
                     when (ph) {
-                        P.PH_DOWN -> { injector.streamDown(cx, cy); overlay.ripple(long = true) }
+                        P.PH_DOWN -> { injector.streamDown(cx, cy); overlay.ripple(long = true); guardHold() }
                         P.PH_MOVE -> { moveBy(dx, dy); injector.streamTo(cx, cy, if (r.has()) r.u16() else 0) }
                         else -> injector.streamUp()
                     }
@@ -350,6 +380,7 @@ class ControlService : AccessibilityService(), SharedPreferences.OnSharedPrefere
                                 scrollY = if (dy < 0) cy.coerceIn(h * 0.45f, h * 0.85f) else cy.coerceIn(h * 0.15f, h * 0.55f)
                             }
                             injector.streamDown(scrollX, scrollY)
+                            guardHold()
                             if (dx != 0f || dy != 0f) scrollBy(dx, dy)
                             overlay.finger(scrollX, scrollY, true)
                         }
@@ -380,7 +411,7 @@ class ControlService : AccessibilityService(), SharedPreferences.OnSharedPrefere
                     if (ghost) {
                         // виртуальный палец: курсор остаётся там, куда его навели, на экране виден «призрак пальца»
                         when (ph) {
-                            P.PH_DOWN -> { injector.streamDown(x, y); overlay.finger(x, y, true) }
+                            P.PH_DOWN -> { injector.streamDown(x, y); overlay.finger(x, y, true); guardHold() }
                             P.PH_MOVE -> { injector.streamTo(x, y, dt); overlay.finger(x, y, true) }
                             P.PH_CANCEL -> { injector.streamCancel(); overlay.finger(x, y, false) }
                             else -> { injector.streamTo(x, y); injector.streamUp(); overlay.finger(x, y, false) }
@@ -388,7 +419,7 @@ class ControlService : AccessibilityService(), SharedPreferences.OnSharedPrefere
                     } else {
                         cx = x; cy = y
                         when (ph) {
-                            P.PH_DOWN -> { injector.streamDown(cx, cy); overlay.moveCursor(cx, cy); overlay.ripple() }
+                            P.PH_DOWN -> { injector.streamDown(cx, cy); overlay.moveCursor(cx, cy); overlay.ripple(); guardHold() }
                             P.PH_MOVE -> { injector.streamTo(cx, cy, dt); overlay.moveCursor(cx, cy) }
                             P.PH_CANCEL -> injector.streamCancel()
                             else -> { injector.streamTo(cx, cy); injector.streamUp() }
@@ -450,14 +481,16 @@ class ControlService : AccessibilityService(), SharedPreferences.OnSharedPrefere
         val len = (abs(d) * density * 4f).coerceIn(span * 0.15f, span * 0.45f)
         val sign = if (d < 0) -1f else 1f
         val dur = 120L
+        // старт и конец — не ближе 8 % ширины / 12 % высоты к краю: там системные жесты MIUI («назад»,
+        // «домой», шторка), мазок у самого края сработал бы как они
         if (alongX) {
             val y = (at?.get(1) ?: cy).coerceIn(h * 0.15f, h * 0.85f)
-            val mid = (at?.get(0) ?: w / 2f).coerceIn(len / 2f + 2f, w - len / 2f - 2f)
+            val mid = (at?.get(0) ?: w / 2f).coerceIn(len / 2f + w * 0.08f, w - len / 2f - w * 0.08f)
             injector.swipe(mid - sign * len / 2f, y, mid + sign * len / 2f, y, dur)
             overlay.finger(mid + sign * len / 2f, y, false)
         } else {
             val x = (at?.get(0) ?: cx).coerceIn(w * 0.1f, w * 0.9f)
-            val mid = (at?.get(1) ?: h / 2f).coerceIn(len / 2f + 2f, h - len / 2f - 2f)
+            val mid = (at?.get(1) ?: h / 2f).coerceIn(len / 2f + h * 0.12f, h - len / 2f - h * 0.12f)
             injector.swipe(x, mid - sign * len / 2f, x, mid + sign * len / 2f, dur)
             overlay.finger(x, mid + sign * len / 2f, false)
         }
@@ -467,14 +500,25 @@ class ControlService : AccessibilityService(), SharedPreferences.OnSharedPrefere
 
     private val steps = ArrayDeque<Act>()
     private var stepBusy = false
-    private val stepNext = Runnable { stepBusy = false; runStep() }
+    private val stepNext = Runnable { stepBusy = false; try { runStep() } catch (_: Exception) {} }
 
     private fun opposite(a: Act, b: Act) =
         (a == Act.SWIPE_UP && b == Act.SWIPE_DOWN) || (a == Act.SWIPE_DOWN && b == Act.SWIPE_UP) ||
             (a == Act.SWIPE_LEFT && b == Act.SWIPE_RIGHT) || (a == Act.SWIPE_RIGHT && b == Act.SWIPE_LEFT)
 
-    /** Новый шаг: встречный гасит последний в очереди, больше трёх не копим. */
+    private var lastStepAct: Act? = null
+    private var lastStepAt = 0L
+    private var stepToken = 0
+
+    /**
+     * Новый шаг: встречный гасит последний в очереди, больше трёх не копим. Тот же шаг второй раз быстрее
+     * 0,12 с — повтор (человек так быстро два отдельных свайпа не сделает), отбрасываем: одно действие —
+     * один результат.
+     */
     private fun queueStep(a: Act) {
+        val now = SystemClock.uptimeMillis()
+        if (a == lastStepAct && now - lastStepAt < 120) return
+        lastStepAct = a; lastStepAt = now
         val last = steps.lastOrNull()
         if (last != null && opposite(last, a)) steps.removeLast()
         else if (steps.size < 3) steps.addLast(a)
@@ -488,7 +532,9 @@ class ControlService : AccessibilityService(), SharedPreferences.OnSharedPrefere
         // если система не ответит, через секунду очередь всё равно пойдёт дальше
         main.removeCallbacks(stepNext)
         main.postDelayed(stepNext, 1000)
-        val done: () -> Unit = { main.removeCallbacks(stepNext); main.postDelayed(stepNext, STEP_GAP_MS) }
+        // ответ системы приходит и на отменённый шаг — считаем только ответ на свой, текущий
+        val my = ++stepToken
+        val done: () -> Unit = { if (my == stepToken) { main.removeCallbacks(stepNext); main.postDelayed(stepNext, STEP_GAP_MS) } }
         when (a) {
             Act.SWIPE_UP -> injector.swipe(w * 0.5f, h * 0.72f, w * 0.5f, h * 0.30f, 160, done)
             Act.SWIPE_DOWN -> injector.swipe(w * 0.5f, h * 0.30f, w * 0.5f, h * 0.72f, 160, done)
@@ -530,7 +576,7 @@ class ControlService : AccessibilityService(), SharedPreferences.OnSharedPrefere
      */
     private fun setHold(on: Boolean) {
         if (on == injector.latched) return
-        if (on) injector.latchOn(size[0] * 0.07f, size[1] * 0.40f) else injector.latchOff()
+        if (on) injector.latchOn(size[0] * LATCH_X, size[1] * 0.40f) else injector.latchOff()
         sendStatus()
     }
 
@@ -669,6 +715,10 @@ class ControlService : AccessibilityService(), SharedPreferences.OnSharedPrefere
         private const val NOTIF_ID = 7
         /** Пауза между шагами ленты: лента успевает встать на место, следующий свайп её не обрывает. */
         private const val STEP_GAP_MS = 280L
+        /** Связь молчит столько (пинг раз в 2 с) — прижатый палец отпускаем. */
+        private const val HOLD_SILENCE_MS = 3500L
+        /** «×2»: палец у левого края — дальше полосы жеста «назад» MIUI. */
+        const val LATCH_X = 0.10f
 
         fun isEnabled(ctx: Context): Boolean {
             val s = android.provider.Settings.Secure.getString(ctx.contentResolver, android.provider.Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES) ?: return false

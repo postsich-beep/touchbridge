@@ -52,9 +52,15 @@ object Help {
     )
 
     val feedGestures: String get() = tr(
-        "③ Лента\nлюбой свайп вверх — следующее видео, вниз — предыдущее\n(коротко, длинно, медленно, с края — неважно)\nвбок — профиль / назад · тап — пауза · 2× тап — лайк\nпалец стоит — скорость ×2 · плитка «×2» держит сама\nкнопки громкости пульта тоже листают\nпогасите экран пульта — громкость листает и так (в любом режиме)\n⟳ — повернуть пульт (сам он не крутится)",
-        "③ Стрічка\nбудь-який свайп угору — наступне відео, вниз — попереднє\n(коротко, довго, повільно, з краю — неважливо)\nубік — профіль / назад · тап — пауза · 2× тап — лайк\nпалець стоїть — швидкість ×2 · плитка «×2» тримає сама\nкнопки гучності пульта теж гортають\nзгасіть екран пульта — гучність гортає й так (у будь-якому режимі)\n⟳ — повернути пульт (сам він не крутиться)",
-        "③ Feed\nany swipe up — next video, down — previous\n(short, long, slow, from the edge — doesn't matter)\nsideways — profile / back · tap — pause · double tap — like\nfinger still — 2× speed · the “×2” tile holds for you\nthe remote's volume keys flip too\nturn the remote's screen off — the volume keys still flip (any mode)\n⟳ — rotate the remote (it doesn't turn by itself)",
+        "③ Лента\nлюбой свайп вверх — следующее видео, вниз — предыдущее\n(коротко, длинно, медленно, с края — неважно)\nвбок — профиль / назад · тап — пауза · 2× тап — лайк\nпалец стоит — скорость ×2 · плитка «×2» держит сама\nкнопки громкости пульта тоже листают\nпогасите экран пульта — громкость листает и так (в любом режиме)\n⟳ — повернуть пульт (сам он не крутится) · 👁 — скрыть всё с экрана пульта",
+        "③ Стрічка\nбудь-який свайп угору — наступне відео, вниз — попереднє\n(коротко, довго, повільно, з краю — неважливо)\nубік — профіль / назад · тап — пауза · 2× тап — лайк\nпалець стоїть — швидкість ×2 · плитка «×2» тримає сама\nкнопки гучності пульта теж гортають\nзгасіть екран пульта — гучність гортає й так (у будь-якому режимі)\n⟳ — повернути пульт (сам він не крутиться) · 👁 — сховати все з екрана пульта",
+        "③ Feed\nany swipe up — next video, down — previous\n(short, long, slow, from the edge — doesn't matter)\nsideways — profile / back · tap — pause · double tap — like\nfinger still — 2× speed · the “×2” tile holds for you\nthe remote's volume keys flip too\nturn the remote's screen off — the volume keys still flip (any mode)\n⟳ — rotate the remote (it doesn't turn by itself) · 👁 — hide everything on the remote's screen",
+    )
+
+    val hidden: String get() = tr(
+        "👁 Скрыть — экран пульта не гаснет, но на нём ничего не видно\nжесты, кнопки громкости и связь работают как обычно\nгорит только тусклый «глаз» на своём месте — нажмите, и всё вернётся\nточка у «глаза»: янтарная — связь переподключается, красная — нет связи\nсвязь пропала — два длинных вибро, вернулась — один короткий",
+        "👁 Сховати — екран пульта не гасне, але на ньому нічого не видно\nжести, кнопки гучності й зв'язок працюють як звичайно\nсвітиться лише тьмяне «око» на своєму місці — натисніть, і все повернеться\nкрапка біля «ока»: бурштинова — зв'язок перепідключається, червона — немає зв'язку\nзв'язок зник — дві довгі вібрації, повернувся — одна коротка",
+        "👁 Hide — the remote's screen stays on, but nothing is visible\ngestures, the volume keys and the link work as usual\nonly a dim “eye” stays in its place — tap it and everything comes back\na dot by the eye: amber — reconnecting, red — no link\nlink lost — two long buzzes, back — one short",
     )
 
     val accessibility: String get() = tr(

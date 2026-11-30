@@ -48,7 +48,12 @@ class TileBarView(ctx: Context) : View(ctx) {
     private var downX = 0f
     private var downY = 0f
     private var longFired = false
-    private val longRunnable = Runnable { longFired = true; pressed = -1; invalidate(); onLong() }
+    // редактор плиток — по удержанию 1 с (не 0,65): задержал палец на «Назад» — это ещё не редактор
+    private val longRunnable = Runnable {
+        longFired = true; pressed = -1; invalidate()
+        performHapticFeedback(android.view.HapticFeedbackConstants.LONG_PRESS)
+        onLong()
+    }
 
     private val showLabels: Boolean get() = labels && !compact
     private val rowCount: Int get() = if (compact) 1 else rows
@@ -98,7 +103,7 @@ class TileBarView(ctx: Context) : View(ctx) {
             MotionEvent.ACTION_DOWN -> {
                 downX = e.x; downY = e.y; longFired = false
                 pressed = index(e.x, e.y)
-                postDelayed(longRunnable, 650)
+                postDelayed(longRunnable, 1000)
                 invalidate()
             }
             MotionEvent.ACTION_MOVE -> if (abs(e.x - downX) > 16 * d || abs(e.y - downY) > 16 * d) {

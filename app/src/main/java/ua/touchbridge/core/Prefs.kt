@@ -104,6 +104,15 @@ class Prefs(ctx: Context) {
     var screenOffFeed: Boolean get() = sp.getBoolean("feed_screen_off", true); set(v) = put("feed_screen_off", v)
     /** Кнопки громкости для ленты наоборот: «громче» — следующее видео. */
     var volSwap: Boolean get() = sp.getBoolean("vol_swap", false); set(v) = put("vol_swap", v)
+    /** Громкость музыки пульта до «взвода» при погашенном экране (-1 — нечего возвращать). */
+    var savedMusicVol: Int get() = sp.getInt("saved_music_vol", -1); set(v) { sp.edit().putInt("saved_music_vol", v).apply() }
+    /** Экран: порт в сети, на котором ждали пульт в прошлый раз (пульт переподключается по сохранённому адресу). */
+    var lanPort: Int get() = sp.getInt("lan_port", 0); set(v) { sp.edit().putInt("lan_port", v).apply() }
+    /** Скрытый экран пульта: всё исчезает, касания работают, горит только 👁 (сохраняется до повторного нажатия). */
+    var padHidden: Boolean get() = sp.getBoolean("pad_hidden", false); set(v) = put("pad_hidden", v)
+    /** Сколько раз сама показывалась подсказка режима (после двух раз — только по «?»). */
+    fun hintShown(mode: String): Int = sp.getInt("hint_n_$mode", 0)
+    fun hintSeen(mode: String) = sp.edit().putInt("hint_n_$mode", hintShown(mode) + 1).apply()
     /** Пульт уже спрашивал разрешение на уведомления (Android 13+). */
     var askedNotifPad: Boolean get() = sp.getBoolean("asked_notif_pad", false); set(v) = put("asked_notif_pad", v)
     /**

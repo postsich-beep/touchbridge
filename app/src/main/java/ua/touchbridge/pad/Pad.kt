@@ -164,7 +164,9 @@ object Pad {
     private fun attemptAll(gen: Int) {
         var lastError: String? = null
         for (t in targets.toList()) {
-            if (gen != generation || !wanted) return
+            if (gen != generation) return
+            // разные версии — дальше не пробуем, но и не висим в «Подключаюсь…»: ниже станет FAILED
+            if (!wanted) break
             try {
                 attempt(t, gen)
                 return
@@ -288,8 +290,17 @@ object Pad {
                 this@Pad.link = null
                 wifiBoost?.off()
                 welcome = null
-                if (wanted && state != St.FAILED) {
+                // экран сам отключил пульт или к нему подключился другой — не возвращаемся (иначе два пульта
+                // выбивали бы друг друга по кругу, а «Отключить» на экране не работало бы)
+                if (wanted && (reason == "bye:${P.BYE_USER}" || reason == "bye:${P.BYE_REPLACED}")) {
+                    wanted = false
+                    setState(St.FAILED, if (reason == "bye:${P.BYE_USER}")
+                        tr("Экран отключил пульт", "Екран відключив пульт", "The screen disconnected the remote")
+                    else tr("К экрану подключился другой пульт", "До екрана підключився інший пульт", "Another remote connected to the screen"))
+                } else if (wanted && state != St.FAILED) {
                     setState(St.CONNECTING, tr("Связь потеряна, переподключаюсь…", "Зв'язок втрачено, перепідключаюся…", "Connection lost, reconnecting…"))
+                    // в сети у экрана мог смениться адрес или порт — ищем его, пока переподключаемся
+                    if (screenId.isNotEmpty()) watchLan(screenId)
                     val gen = generation
                     io.postDelayed({ if (gen == generation && wanted) attemptAll(gen) }, 800)
                 } else if (state != St.FAILED) {

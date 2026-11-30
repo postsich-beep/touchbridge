@@ -16,6 +16,11 @@ import android.os.SystemClock
  * прикосновение не превращается в нажатие.
  * «×2» (latch): палец, который держится у края экрана и сам возвращается туда после любого другого жеста.
  *
+ * 1.1.10 (консилиум): готовый жест не обрывает идущий — ждёт его конца; между отпусканием одного касания и
+ * началом следующего не меньше 50 мс (иначе двойной тап — лайк — не распознаётся); палец «×2» убирается
+ * отменой (а не отпусканием — это был бы тап, пауза); раз в 2 с палец «×2» чуть шевелится, чтобы узнать,
+ * не сорвало ли его прикосновение человека к экрану.
+ *
  * Важно (1.1): пока палец стоит, живое касание ничего не отправляет. Продолжение штриха без движения
  * Android не превращает ни в одно событие и отвечает «отменено» — раньше из-за этого касание само себя
  * обрывало и ставилось заново, и короткие мазки и удержания срабатывали через раз. Палец, который
@@ -32,7 +37,7 @@ class Injector(private val svc: AccessibilityService, private val main: Handler,
     // «×2»: точка удержания (null — выключено) и само удерживающее касание
     private var latch: FloatArray? = null
     private var latchStream: LiveStream? = null
-    private val relatch = Runnable { engageLatch() }
+    private val relatch = Runnable { try { engageLatch() } catch (_: Exception) {} }
     /** Палец «×2» прижат / отпущен — чтобы показать его на экране. */
     var onLatch: ((x: Float, y: Float, down: Boolean) -> Unit)? = null
     /** «×2» выключился сам (палец сорвало) — экран сообщает пульту, плитка гаснет. */
@@ -40,6 +45,19 @@ class Injector(private val svc: AccessibilityService, private val main: Handler,
 
     // Целые пиксели: система сверяет конец одного кусочка штриха с началом следующего точно,
     // и дробная координата после округления могла бы «не сойтись» — палец бы на миг отрывался.
+    /** До какого времени (uptime) идёт готовый жест (тап, свайп…): новый ждёт его конца. */
+    private var oneShotUntil = 0L
+    /** Когда закончилось последнее живое касание. */
+    private var lastLiveEnd = -10_000L
+
+    /** Готовый жест — сейчас или (если идёт другой) сразу после него. */
+    private fun whenFree(run: () -> Unit) {
+        val wait = oneShotUntil - SystemClock.uptimeMillis()
+        if (wait > 0) main.postDelayed({ run() }, wait + ONE_SHOT_GAP_MS) else run()
+    }
+
+    private fun busyFor(ms: Long) { oneShotUntil = SystemClock.uptimeMillis() + ms }
+
     private fun clampX(x: Float) = Math.round(x).toFloat().coerceIn(1f, (size()[0] - 2).toFloat())
     private fun clampY(y: Float) = Math.round(y).toFloat().coerceIn(1f, (size()[1] - 2).toFloat())
 
@@ -62,42 +80,59 @@ class Injector(private val svc: AccessibilityService, private val main: Handler,
 
     fun tap(x: Float, y: Float) {
         if (!canGesture) return
-        endStream()
-        dispatch(GestureDescription.StrokeDescription(point(x, y), 0, 45))
-        latchAfter(45)
+        whenFree {
+            endStream()
+            busyFor(45)
+            dispatch(GestureDescription.StrokeDescription(point(x, y), 0, 45))
+            latchAfter(45)
+        }
     }
 
     fun doubleTap(x: Float, y: Float) {
         if (!canGesture) return
-        endStream()
-        dispatch(
-            GestureDescription.StrokeDescription(point(x, y), 0, 40),
-            GestureDescription.StrokeDescription(point(x, y), 140, 40),
-        )
-        latchAfter(180)
+        whenFree {
+            endStream()
+            busyFor(180)
+            dispatch(
+                GestureDescription.StrokeDescription(point(x, y), 0, 40),
+                GestureDescription.StrokeDescription(point(x, y), 140, 40),
+            )
+            latchAfter(180)
+        }
     }
 
     fun longPress(x: Float, y: Float) {
         if (!canGesture) return
-        endStream()
-        dispatch(GestureDescription.StrokeDescription(point(x, y), 0, 650))
-        latchAfter(650)
+        whenFree {
+            endStream()
+            busyFor(650)
+            dispatch(GestureDescription.StrokeDescription(point(x, y), 0, 650))
+            latchAfter(650)
+        }
     }
 
     /** Готовый свайп одним штрихом; done — когда система его доиграла (или отказалась). */
     fun swipe(x1: Float, y1: Float, x2: Float, y2: Float, durMs: Long, done: (() -> Unit)? = null) {
         if (!canGesture) { done?.invoke(); return }
-        endStream()
-        val dur = durMs.coerceIn(20, 5000)
-        val p = Path().apply { moveTo(clampX(x1), clampY(y1)); lineTo(clampX(x2), clampY(y2)) }
-        dispatch(GestureDescription.StrokeDescription(p, 0, dur), done = done)
-        latchAfter(dur)
+        whenFree {
+            endStream()
+            val dur = durMs.coerceIn(20, 5000)
+            busyFor(dur)
+            val p = Path().apply { moveTo(clampX(x1), clampY(y1)); lineTo(clampX(x2), clampY(y2)) }
+            dispatch(GestureDescription.StrokeDescription(p, 0, dur), done = done)
+            latchAfter(dur)
+        }
     }
 
     /** Щипок двумя пальцами вокруг точки: scale > 1 — увеличить, < 1 — уменьшить. */
     fun pinch(x: Float, y: Float, scale: Float) {
         if (!canGesture) return
+        whenFree { pinchNow(x, y, scale) }
+    }
+
+    private fun pinchNow(x: Float, y: Float, scale: Float) {
         endStream()
+        busyFor(300)
         val w = size()[0].toFloat()
         val d0 = (w * 0.12f).coerceAtLeast(60f)
         val d1 = (d0 * scale).coerceIn(30f, w * 0.9f)
@@ -118,11 +153,18 @@ class Injector(private val svc: AccessibilityService, private val main: Handler,
         stream = s
         // Предыдущее касание ещё отпускается (быстрый двойной тап, команды пришли пачкой): новое начнём,
         // когда оно закончится. Иначе система оборвала бы первое, и вместо двух тапов вышел бы один.
+        // И между отпусканием и новым касанием — не меньше 50 мс: иначе два тапа слились бы для приложения
+        // в одно (двойной тап — лайк — не распознался бы). Идёт готовый жест (шаг ленты) — ждём его конца.
+        val now = SystemClock.uptimeMillis()
+        val busy = oneShotUntil + ONE_SHOT_GAP_MS - now
         val prev = closing as? LiveStream
         if (prev != null && !prev.done) {
-            prev.onDone = { s.start() }
-            main.postDelayed({ s.start() }, 160)
-        } else s.start()
+            prev.onDone = { main.postDelayed({ s.start() }, LIVE_GAP_MS) }
+            main.postDelayed({ s.start() }, maxOf(220L, busy))
+        } else {
+            val wait = maxOf(LIVE_GAP_MS - (now - lastLiveEnd), busy)
+            if (wait > 0) main.postDelayed({ s.start() }, wait) else s.start()
+        }
     }
 
     /** dtMs — сколько шёл палец на пульте до этой точки (0 — неизвестно): так скорость на экране та же. */
@@ -170,6 +212,7 @@ class Injector(private val svc: AccessibilityService, private val main: Handler,
     /** Всё отпустить: связь пропала или пульт сменился. Касание отменяется, а не «отпускается». */
     fun reset() {
         main.removeCallbacks(relatch)
+        main.removeCallbacks(latchPulse)
         stream?.cancel(); stream = null
         closing = null
         latchOff()
@@ -184,15 +227,34 @@ class Injector(private val svc: AccessibilityService, private val main: Handler,
         if (!canStream) return
         latch = floatArrayOf(clampX(x), clampY(y))
         main.removeCallbacks(relatch)
-        if (stream == null) engageLatch()
+        // идёт шаг ленты — палец ставим после него (иначе он оборвал бы свайп), как после любого жеста
+        val busy = oneShotUntil - SystemClock.uptimeMillis()
+        if (busy > 0) main.postDelayed(relatch, busy + LATCH_BACK_MS)
+        else if (stream == null) engageLatch()
     }
 
+    /** Отмена, а не отпускание: короткое «отпустили» у края приложение посчитало бы тапом (пауза). */
     fun latchOff() {
         val p = latch ?: return
         latch = null
         main.removeCallbacks(relatch)
-        latchStream?.let { latchStream = null; it.up(); closing = it }
+        main.removeCallbacks(latchPulse)
+        latchStream?.let { latchStream = null; it.cancel() }
         onLatch?.invoke(p[0], p[1], false)
+    }
+
+    /**
+     * Раз в 2 с палец «×2» сдвигается на 1 px туда-обратно (меньше порога касания — удержание не сбивается).
+     * Если система за это время сняла касание (человек тронул экран), продолжение она отвергнет — тогда «×2»
+     * честно выключается и плитка на пульте гаснет, а не «висит» включённой.
+     */
+    private val latchPulse: Runnable = object : Runnable {
+        override fun run() {
+            try {
+                val ls = latchStream
+                if (ls != null && latch != null) { ls.nudge(); main.postDelayed(this, LATCH_PULSE_MS) }
+            } catch (_: Exception) {}
+        }
     }
 
     /** Вернуть палец «×2» после жеста длиной durMs: даём приложению закончить движение и отпустить. */
@@ -215,6 +277,7 @@ class Injector(private val svc: AccessibilityService, private val main: Handler,
         if (stream != null || latchStream != null || !canStream) return
         closing?.abandon(); closing = null
         val ls = LiveStream(p[0], p[1])
+        ls.keepOnCancel = false
         latchStream = ls
         // касание «×2» оборвалось само и не поднимается — значит, экрана касается человек: выключаем
         ls.onDone = {
@@ -229,6 +292,8 @@ class Injector(private val svc: AccessibilityService, private val main: Handler,
         }
         ls.start()
         onLatch?.invoke(p[0], p[1], true)
+        main.removeCallbacks(latchPulse)
+        main.postDelayed(latchPulse, LATCH_PULSE_MS)
     }
 
     private abstract inner class Stream(var tx: Float, var ty: Float) {
@@ -264,6 +329,16 @@ class Injector(private val svc: AccessibilityService, private val main: Handler,
         var done = false
             private set
         var onDone: (() -> Unit)? = null
+        /** Система сняла касание — ставить палец заново (живое касание) или нет (палец «×2»: значит, сорвало). */
+        var keepOnCancel = true
+        private var nudgeSign = 1f
+
+        /** Сдвиг на 1 px туда-обратно — проверка, что касание ещё держится (см. latchPulse). */
+        fun nudge() {
+            if (!started || finished || inFlight || ending) return
+            nudgeSign = -nudgeSign
+            to(lx + nudgeSign, ly, 0)
+        }
 
         fun start() {
             if (started) return
@@ -280,6 +355,7 @@ class Injector(private val svc: AccessibilityService, private val main: Handler,
             finished = true
             if (done) return
             done = true
+            lastLiveEnd = SystemClock.uptimeMillis()
             val f = onDone
             onDone = null
             f?.invoke()
@@ -370,7 +446,7 @@ class Injector(private val svc: AccessibilityService, private val main: Handler,
          */
         private fun restart() {
             if (finished) return
-            if (ending || ++restarts > 2) { finish(); return }
+            if (!keepOnCancel || ending || ++restarts > 2) { finish(); return }
             lx = tx; ly = ty
             pendingDt = 0
             lastDispatch = SystemClock.uptimeMillis()
@@ -404,5 +480,11 @@ class Injector(private val svc: AccessibilityService, private val main: Handler,
          * касание посреди перелистывания остановило бы её между двумя видео.
          */
         const val LATCH_BACK_MS = 700L
+        /** Пауза между концом готового жеста и следующим. */
+        const val ONE_SHOT_GAP_MS = 30L
+        /** Пауза между отпусканием живого касания и новым касанием. */
+        const val LIVE_GAP_MS = 50L
+        /** Как часто проверять, держится ли палец «×2». */
+        const val LATCH_PULSE_MS = 2000L
     }
 }

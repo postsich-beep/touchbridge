@@ -41,6 +41,27 @@ class TouchpadView(ctx: Context) : View(ctx) {
         set(v) { field = v; invalidate() }
     var night = false
         set(v) { field = v; invalidate() }
+    /**
+     * Скрытый экран: ничего не рисовать (ни рамки, ни номера, ни следов, ни вспышек, ни подсказок) —
+     * касания при этом работают как обычно.
+     */
+    var stealth = false
+        set(v) { field = v; invalidate() }
+    /** Первый палец лёг (до движка) — в «двух зонах» соседняя зона отпускает своё. */
+    var onFirstDown: (() -> Unit)? = null
+
+    /** Отменить жест извне (смена режима, поворот, пауза) — с отметкой в «чёрном ящике». */
+    fun cancel() {
+        val eng = engine ?: return
+        if (!eng.isIdle) log(eng, SystemClock.uptimeMillis(), 'C', emptyList())
+        eng.onCancel()
+    }
+
+    /** Палец сейчас на поверхности. */
+    val touching: Boolean get() = fingers.isNotEmpty()
+    /** Когда последний палец ушёл с поверхности (uptime). */
+    var touchEndAt = 0L
+        private set
     /** Крупный номер режима (①②③) и короткое имя рядом. */
     var modeNumber = ""
         set(v) { field = v; invalidate() }
@@ -134,6 +155,7 @@ class TouchpadView(ctx: Context) : View(ctx) {
         when (e.actionMasked) {
             MotionEvent.ACTION_DOWN -> {
                 parent?.requestDisallowInterceptTouchEvent(true)
+                onFirstDown?.invoke()
                 demoAt = 0L
                 hintUntil = 0L
                 downAt = t; downPx = e.x; downPy = e.y
@@ -186,6 +208,7 @@ class TouchpadView(ctx: Context) : View(ctx) {
             }
             MotionEvent.ACTION_CANCEL -> { log(eng, t, 'C', emptyList()); eng.onCancel() }
         }
+        if (e.actionMasked == MotionEvent.ACTION_UP || e.actionMasked == MotionEvent.ACTION_CANCEL) touchEndAt = SystemClock.uptimeMillis()
         onBatch?.invoke(false, t)
         fingers.clear()
         if (e.actionMasked != MotionEvent.ACTION_UP && e.actionMasked != MotionEvent.ACTION_CANCEL) {
@@ -285,6 +308,7 @@ class TouchpadView(ctx: Context) : View(ctx) {
     }
 
     override fun onDraw(c: Canvas) {
+        if (stealth) return
         val w = width.toFloat()
         val h = height.toFloat()
         val dim = if (night) 0.3f else 1f
@@ -472,7 +496,7 @@ class TouchpadView(ctx: Context) : View(ctx) {
         // нет связи
         message?.let {
             val lay = makeLayout(it, msgPaint, (w - 64 * d).toInt().coerceAtLeast(10))
-            msgPaint.alpha = 230
+            msgPaint.alpha = if (night) 90 else 230
             c.save(); c.translate(32 * d, (h - lay.height) / 2); lay.draw(c); c.restore()
         }
 

@@ -5,20 +5,26 @@ import android.content.Context
 import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.RectF
+import android.os.SystemClock
 import android.text.TextPaint
 import android.view.MotionEvent
 import android.view.View
 import ua.touchbridge.core.tr
+import kotlin.math.hypot
 
 /**
- * Постоянный переключатель режимов пульта: ① Экран, ② Мышь, ③ Лента и (горизонтально) ◫ две зоны,
- * а последней — кнопка ⟳ «Поворот»: пульт поворачивается только ею, не от наклона телефона.
+ * Постоянный переключатель пульта: режимы ① Экран, ② Мышь, ③ Лента и (горизонтально) ◫ две зоны, а за
+ * небольшим зазором — две кнопки-действия без круга: ⟳ «Поворот» и 👁 «Скрыть».
  * Не плитка: его нельзя случайно убрать в редакторе. Вертикально — ряд под панелью, горизонтально —
- * колонка у левого края, под большим пальцем. Активный режим — залитый белый круг.
+ * колонка у левого края, под большим пальцем; подписи есть в обоих положениях. Активный режим — залитый
+ * белый круг.
+ *
+ * Скрытый экран (stealth): рисуется и нажимается только 👁 — тусклым значком на том же месте; точка рядом
+ * значит «связи нет» (янтарная — переподключаюсь, красная — не подключено).
  */
 class ModeSwitchView(ctx: Context) : View(ctx) {
-    /** icon — значок из IconSet вместо знака (для кнопок, которые не режим). */
-    class Item(val id: String, val mark: String, val label: String, val icon: String? = null)
+    /** icon — значок из IconSet вместо знака; action — кнопка, а не режим (без круга, за зазором). */
+    class Item(val id: String, val mark: String, val label: String, val icon: String? = null, val action: Boolean = false)
 
     var vertical = false
         set(v) { field = v; requestLayout(); invalidate() }
@@ -28,79 +34,142 @@ class ModeSwitchView(ctx: Context) : View(ctx) {
         set(v) { field = v; invalidate() }
     var night = false
         set(v) { field = v; invalidate() }
+    var stealth = false
+        set(v) { field = v; pressed = -1; invalidate() }
+    /** Связь в скрытом режиме: 0 — есть, 1 — переподключаюсь, 2 — нет. */
+    var alert = 0
+        set(v) { if (field != v) { field = v; invalidate() } }
     var onPick: ((String) -> Unit)? = null
+    /** Можно ли сейчас нажать «показать» в скрытом режиме (не когда палец на поверхности). */
+    var canReveal: () -> Boolean = { true }
 
     private val d = resources.displayMetrics.density
     private val stroke = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE; strokeWidth = 1.4f * d }
     private val fill = Paint(Paint.ANTI_ALIAS_FLAG)
     private val mark = TextPaint(Paint.ANTI_ALIAS_FLAG).apply { textAlign = Paint.Align.CENTER; typeface = Ui.bold }
-    private val label = TextPaint(Paint.ANTI_ALIAS_FLAG).apply { textAlign = Paint.Align.CENTER; textSize = 10.5f * d }
+    private val label = TextPaint(Paint.ANTI_ALIAS_FLAG).apply { textAlign = Paint.Align.CENTER }
     private val cell = RectF()
     private var pressed = -1
+    private var downX = 0f
+    private var downY = 0f
+    private var downT = 0L
     private val icons = HashMap<String, IconDrawable>()
 
-    private val radius: Float get() = (if (vertical) 19f else 18f) * d
-    private val cellLen: Float get() = (if (vertical) 52f else 78f) * d
+    private val radius: Float get() = (if (vertical) 15f else 18f) * d
+    /** Длина ячейки вдоль ряда/колонки; кнопки-действия короче, перед ними зазор. */
+    private fun lenOf(it: Item): Float = (if (vertical) (if (it.action) 50f else 56f) else (if (it.action) 64f else 74f)) * d
+    private val gap: Float get() = 10f * d
 
     override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
         if (vertical) {
-            val w = (52 * d).toInt()
-            setMeasuredDimension(w, View.getDefaultSize(suggestedMinimumHeight, heightMeasureSpec))
+            setMeasuredDimension((62 * d).toInt(), View.getDefaultSize(suggestedMinimumHeight, heightMeasureSpec))
         } else {
             setMeasuredDimension(View.getDefaultSize(suggestedMinimumWidth, widthMeasureSpec), (58 * d).toInt())
         }
     }
 
+    /** Масштаб, если всё не помещается (низкий экран): ячейки сжимаются, подписи — только если есть место. */
+    private fun scale(): Float {
+        var total = 0f
+        var prevAction = false
+        for ((i, it) in items.withIndex()) {
+            if (i > 0 && it.action && !prevAction) total += gap
+            total += lenOf(it)
+            prevAction = it.action
+        }
+        val room = (if (vertical) height else width).toFloat()
+        return if (total <= 0f || total <= room) 1f else room / total
+    }
+
     /** Ячейки стоят плотной группой посередине стороны. */
     private fun cellAt(i: Int): RectF {
-        val n = items.size.coerceAtLeast(1)
-        val len = if (vertical) minOf(cellLen, height.toFloat() / n) else minOf(cellLen, width.toFloat() / n)
-        val total = len * n
+        val k = scale()
+        var total = 0f
+        var pos = 0f
+        var prevAction = false
+        for ((j, it) in items.withIndex()) {
+            if (j > 0 && it.action && !prevAction) total += gap * k
+            if (j == i) pos = total
+            total += lenOf(it) * k
+            prevAction = it.action
+        }
+        val len = lenOf(items[i]) * k
         if (vertical) {
-            val y0 = (height - total) / 2f + i * len
+            val y0 = (height - total) / 2f + pos
             cell.set(0f, y0, width.toFloat(), y0 + len)
         } else {
-            val x0 = (width - total) / 2f + i * len
+            val x0 = (width - total) / 2f + pos
             cell.set(x0, 0f, x0 + len, height.toFloat())
         }
         return cell
     }
 
+    private fun icon(name: String) = icons.getOrPut(name) { IconDrawable(context, name) }
+
     override fun onDraw(c: Canvas) {
+        if (stealth) { drawStealth(c); return }
         val dim = if (night) 0.35f else 1f
+        val withLabels = scale() >= 0.85f
         for ((i, it) in items.withIndex()) {
             val r = cellAt(i)
             val cx = r.centerX()
-            val cy = if (vertical) r.centerY() else r.top + 6 * d + radius
+            val cy = if (withLabels) r.top + (if (vertical) 4 else 6) * d + radius else r.centerY()
             val on = it.id == current
-            if (on) {
-                fill.color = C.TEXT; fill.alpha = (255 * dim).toInt()
-                c.drawCircle(cx, cy, radius, fill)
-            } else {
+            if (it.action) {
                 if (i == pressed) { fill.color = C.TEXT; fill.alpha = (40 * dim).toInt(); c.drawCircle(cx, cy, radius, fill) }
-                stroke.color = C.DIM; stroke.alpha = (200 * dim).toInt()
-                c.drawCircle(cx, cy, radius, stroke)
-            }
-            val icon = it.icon
-            if (icon != null) {
-                val dr = icons.getOrPut(icon) { IconDrawable(context, icon) }
+                val dr = icon(it.icon ?: "none")
                 dr.color = C.TEXT
-                dr.alpha = (255 * dim).toInt()
-                val h = radius * 0.62f
+                dr.alpha = (230 * dim).toInt()
+                val h = radius * 0.72f
                 dr.setBounds((cx - h).toInt(), (cy - h).toInt(), (cx + h).toInt(), (cy + h).toInt())
                 dr.draw(c)
             } else {
-                mark.textSize = (if (it.mark.length > 1) 13f else 19f) * d
+                if (on) {
+                    fill.color = C.TEXT; fill.alpha = (255 * dim).toInt()
+                    c.drawCircle(cx, cy, radius, fill)
+                } else {
+                    if (i == pressed) { fill.color = C.TEXT; fill.alpha = (40 * dim).toInt(); c.drawCircle(cx, cy, radius, fill) }
+                    stroke.color = C.DIM; stroke.alpha = (200 * dim).toInt()
+                    c.drawCircle(cx, cy, radius, stroke)
+                }
+                mark.textSize = (if (it.mark.length > 1) 12f else if (vertical) 16f else 19f) * d
                 mark.color = if (on) C.BG else C.TEXT
                 mark.alpha = (255 * dim).toInt()
                 c.drawText(it.mark, cx, cy + mark.textSize * 0.36f, mark)
             }
-            if (!vertical) {
+            if (withLabels) {
+                label.textSize = (if (vertical) 9.5f else 10.5f) * d
                 label.color = if (on) C.TEXT else C.DIM
                 label.alpha = (255 * dim).toInt()
-                c.drawText(it.label, cx, r.bottom - 3 * d, label)
+                c.drawText(it.label, cx, r.bottom - (if (vertical) 5 else 3) * d, label)
             }
         }
+    }
+
+    /** Скрытый экран: только тусклый «глаз» на своём месте; раз в минуту чуть сдвигается, чтобы не выжигать экран. */
+    private fun drawStealth(c: Canvas) {
+        val i = items.indexOfFirst { it.id == HIDE }
+        if (i < 0) return
+        val r = cellAt(i)
+        val minute = SystemClock.uptimeMillis() / 60_000L
+        val sx = ((minute % 3) - 1) * 1.5f * d
+        val sy = (((minute / 3) % 3) - 1) * 1.5f * d
+        val withLabels = scale() >= 0.85f
+        val cx = r.centerX() + sx
+        val cy = (if (withLabels) r.top + (if (vertical) 4 else 6) * d + radius else r.centerY()) + sy
+        if (i == pressed) { fill.color = C.TEXT; fill.alpha = 26; c.drawCircle(cx, cy, radius, fill) }
+        val dr = icon("eye")
+        dr.color = C.DIM
+        dr.alpha = 120
+        val h = radius * 0.62f
+        dr.setBounds((cx - h).toInt(), (cy - h).toInt(), (cx + h).toInt(), (cy + h).toInt())
+        dr.draw(c)
+        if (alert != 0) {
+            fill.color = if (alert == 1) C.WARN else C.BAD
+            fill.alpha = 150
+            c.drawCircle(cx + h, cy - h, 2.6f * d, fill)
+        }
+        postInvalidateDelayed(60_000L)
     }
 
     private fun indexAt(x: Float, y: Float): Int {
@@ -111,10 +180,18 @@ class ModeSwitchView(ctx: Context) : View(ctx) {
     @SuppressLint("ClickableViewAccessibility")
     override fun onTouchEvent(e: MotionEvent): Boolean {
         when (e.actionMasked) {
-            MotionEvent.ACTION_DOWN -> { pressed = indexAt(e.x, e.y); invalidate() }
+            MotionEvent.ACTION_DOWN -> {
+                pressed = indexAt(e.x, e.y)
+                if (stealth && (pressed < 0 || items[pressed].id != HIDE)) pressed = -1
+                downX = e.x; downY = e.y; downT = e.eventTime
+                invalidate()
+            }
+            // увели палец — это не нажатие (например, мазок с переключателя на панель)
+            MotionEvent.ACTION_MOVE -> if (pressed >= 0 && hypot(e.x - downX, e.y - downY) > 12 * d) { pressed = -1; invalidate() }
             MotionEvent.ACTION_UP -> {
                 val i = indexAt(e.x, e.y)
-                if (i >= 0 && i == pressed) onPick?.invoke(items[i].id)
+                val clean = !stealth || (e.eventTime - downT <= 700 && canReveal())
+                if (i >= 0 && i == pressed && clean) onPick?.invoke(items[i].id)
                 pressed = -1; invalidate()
             }
             MotionEvent.ACTION_CANCEL -> { pressed = -1; invalidate() }
@@ -125,6 +202,8 @@ class ModeSwitchView(ctx: Context) : View(ctx) {
     companion object {
         /** Не режим, а кнопка поворота пульта. */
         const val ROTATE = "rotate"
+        /** Не режим, а кнопка «скрыть / показать» экран пульта. */
+        const val HIDE = "hide"
 
         fun defaultItems(withZones: Boolean): List<Item> {
             val l = arrayListOf(
@@ -132,8 +211,9 @@ class ModeSwitchView(ctx: Context) : View(ctx) {
                 Item("mouse", "②", tr("Мышь", "Миша", "Mouse")),
                 Item("feed", "③", tr("Лента", "Стрічка", "Feed")),
             )
-            if (withZones) l.add(Item("zones", "◫", tr("Две зоны", "Дві зони", "Two zones")))
-            l.add(Item(ROTATE, "⟳", tr("Поворот", "Поворот", "Rotate"), icon = "rotate"))
+            if (withZones) l.add(Item("zones", "◫", tr("2 зоны", "2 зони", "2 zones")))
+            l.add(Item(ROTATE, "⟳", tr("Поворот", "Поворот", "Rotate"), icon = "rotate", action = true))
+            l.add(Item(HIDE, "", tr("Скрыть", "Сховати", "Hide"), icon = "eye_off", action = true))
             return l
         }
     }

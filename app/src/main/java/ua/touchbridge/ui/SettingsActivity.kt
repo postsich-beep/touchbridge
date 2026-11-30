@@ -49,7 +49,8 @@ class SettingsActivity : Base() {
                 "Tap — home, up — recents, down — notifications. Off: a stray touch won't throw you out of the app"), prefs.threeFingers) { prefs.threeFingers = it })
         col.add(switch(tr("Вибрация", "Вібрація", "Vibration"), tr("Отклик на нажатия и жесты", "Відгук на натискання й жести", "Feedback for clicks and gestures"), prefs.haptics) { prefs.haptics = it })
         col.add(switch(tr("Подсказки жестов", "Підказки жестів", "Gesture hints"), null, prefs.hints) { prefs.hints = it })
-        col.add(switch(tr("Кнопки громкости пульта", "Кнопки гучності пульта", "Remote volume keys"),
+        col.add(sectionTitle(tr("Кнопки громкости пульта", "Кнопки гучності пульта", "Remote volume keys")))
+        col.add(switch(tr("В ① и ② — громкость экрана", "В ① і ② — гучність екрана", "In ① and ② — the screen's volume"),
             tr("Кнопки громкости этого телефона меняют громкость экрана", "Кнопки гучності цього телефона змінюють гучність екрана", "This phone's volume keys change the screen's volume"), prefs.volumeKeys) { prefs.volumeKeys = it })
         col.add(switch(tr("Кнопки громкости листают ленту в ③", "Кнопки гучності гортають стрічку в ③", "Volume keys flip the feed in ③"),
             tr("Вниз — следующее видео, вверх — предыдущее. Можно совсем не смотреть на пульт",
@@ -66,6 +67,24 @@ class SettingsActivity : Base() {
         col.add(choice(tr("Плитка «Лента» открывает", "Плитка «Стрічка» відкриває", "The Feed tile opens"),
             listOf("TikTok" to "TikTok", "YouTube" to "YouTube", "Instagram" to "Instagram", "" to tr("Ничего (только режим ③)", "Нічого (лише режим ③)", "Nothing (mode ③ only)")),
             prefs.feedApp) { prefs.feedApp = it })
+        col.add(sectionTitle(tr("Пульт", "Пульт", "Remote")))
+        // пульт держит связь при погашенном экране — на Xiaomi фоновые ограничения могут её усыплять
+        if (Build.VERSION.SDK_INT >= 23) {
+            val pm = getSystemService(POWER_SERVICE) as android.os.PowerManager
+            if (!pm.isIgnoringBatteryOptimizations(packageName)) {
+                col.add(Ui.row(this, "battery", tr("Батарея пульта без ограничений", "Батарея пульта без обмежень", "Unrestricted battery for the remote"),
+                    tr("Чтобы при погашенном экране связь не засыпала (Xiaomi: ещё «Автозапуск» и «Нет ограничений»)",
+                        "Щоб при згаслому екрані зв'язок не засинав (Xiaomi: ще «Автозапуск» і «Без обмежень»)",
+                        "So the link doesn't fall asleep with the screen off (Xiaomi: also Autostart and No restrictions)"),
+                    Ui.icon(this, "chevron", 20f, C.DIM)) {
+                    try {
+                        @android.annotation.SuppressLint("BatteryLife")
+                        val i = Intent(android.provider.Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, android.net.Uri.parse("package:$packageName"))
+                        startActivity(i)
+                    } catch (_: Exception) { try { startActivity(Intent(android.provider.Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS)) } catch (_: Exception) {} }
+                })
+            }
+        }
         col.add(switch(tr("Кнопка «Назад» пульта", "Кнопка «Назад» пульта", "Remote Back key"),
             tr("«Назад» этого телефона = «Назад» на экране", "«Назад» цього телефона = «Назад» на екрані", "This phone's Back = Back on the screen"), prefs.backKey) { prefs.backKey = it })
         col.add(switch(tr("Не гасить экран пульта", "Не гасити екран пульта", "Keep the remote awake"), null, prefs.keepPadAwake) { prefs.keepPadAwake = it })
@@ -158,7 +177,7 @@ class SettingsActivity : Base() {
                     .setNegativeButton(tr("Позже", "Пізніше", "Later"), null).show()
             }
         })
-        col.add(Ui.row(this, "help", tr("Как пользоваться", "Як користуватися", "How to use"), null) { info("TouchBridge", Help.howItWorks + "\n\n" + Help.gestures) })
+        col.add(Ui.row(this, "help", tr("Как пользоваться", "Як користуватися", "How to use"), null) { info("TouchBridge", Help.howItWorks + "\n\n" + Help.touchGestures + "\n\n" + Help.gestures + "\n\n" + Help.feedGestures + "\n\n" + Help.hidden) })
         col.add(Ui.row(this, "lab", tr("Исходный код и вопросы", "Вихідний код і питання", "Source code and issues"), "GitHub") { openUrl(repoUrl()) })
         col.add(footer())
         setContentView(Ui.scroll(this, col))

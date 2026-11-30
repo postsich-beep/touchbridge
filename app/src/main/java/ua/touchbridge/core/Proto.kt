@@ -54,6 +54,12 @@ object P {
     const val PING = 0x50
     const val PONG = 0x51
     const val BYE = 0x5F
+    /** Причина BYE (1.1.10; пустой BYE — старая версия, как «перезапуск»): отключили на экране — не возвращаться. */
+    const val BYE_USER = 0
+    /** К экрану подключился другой пульт — не отбивать его обратно. */
+    const val BYE_REPLACED = 1
+    /** Служба экрана перезапускается — переподключиться. */
+    const val BYE_RESTART = 2
 
     // экран → тач-панель
     const val WELCOME = 0x81

@@ -52,11 +52,12 @@ abstract class Base : Activity() {
                 startUpdate(info, box)
             })
         }
-        // автообновление включено — новая версия ставится сама, плашка показывает ход загрузки
+        // автообновление включено — новая версия тихо скачивается заранее, а ставится, когда приложением
+        // не пользуются (пульт свернули, к экрану никто не подключён) или по нажатию на плашку
         fun found(info: Updater.Info) {
             if (isFinishing) return
             show(info)
-            if (prefs.autoUpdate && !Updater.busy) startUpdate(info, box)
+            if (prefs.autoUpdate && !Updater.busy) Updater.prefetch(this)
         }
         Updater.known(this)?.let { found(it) }
         if (Updater.due(this)) Updater.check(this) { if (it != null) found(it) }

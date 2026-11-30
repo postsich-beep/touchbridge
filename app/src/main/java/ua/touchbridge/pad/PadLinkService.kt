@@ -64,7 +64,7 @@ class PadLinkService : Service() {
     private var armedAt = 0L
 
     private val idle = Runnable { quit(disconnect = true) }
-    private val leftPad = Runnable { if (!padVisible) quit(disconnect = true) }
+    private val leftPad = Runnable { if (!ua.touchbridge.App.anyVisible) quit(disconnect = true) }
 
     private val padListener: (Pad.Ev) -> Unit = { e ->
         if (e == Pad.Ev.STATE) {
@@ -89,7 +89,7 @@ class PadLinkService : Service() {
             val v = i.getIntExtra(EXTRA_VALUE, -1)
             if (v < 0 || v == midVol) return   // наше же возвращение на середину
             val dir = volKeys.press(SystemClock.uptimeMillis(), if (v < midVol) -1 else 1)
-            main.post { setMusic(midVol) }
+            main.post { if (armed) setMusic(midVol) }
             if (dir >= 0) step(dir)
         }
     }
@@ -107,12 +107,24 @@ class PadLinkService : Service() {
         val ok = foreground()
         started = true
         when {
-            !ok -> quit(disconnect = false)
+            // «Отключить» в уведомлении — отключаем, даже если стать службой на переднем плане не вышло
             intent?.action == ACTION_STOP -> quit(disconnect = true)
+            !ok -> quit(disconnect = false)
             !wanted -> quit(disconnect = false)
-            else -> { quitting = false; listen() }
+            else -> {
+                quitting = false
+                listen()
+                // пока служба запускалась, связь могла уже кончиться
+                if (Pad.state == Pad.St.IDLE || Pad.state == Pad.St.FAILED) quit(disconnect = false)
+            }
         }
         return START_NOT_STICKY
+    }
+
+    /** Приложение смахнули из «недавних» — связь отпускаем. */
+    override fun onTaskRemoved(rootIntent: Intent?) {
+        quit(disconnect = true)
+        super.onTaskRemoved(rootIntent)
     }
 
     private fun listen() {
@@ -152,7 +164,16 @@ class PadLinkService : Service() {
             s.setPlaybackState(PlaybackState.Builder().setState(PlaybackState.STATE_PLAYING, 0L, 1f).build())
             s.setPlaybackToRemote(object : VolumeProvider(VOLUME_CONTROL_RELATIVE, 100, 50) {
                 override fun onAdjustVolume(direction: Int) {
-                    main.post { val d = keys.press(SystemClock.uptimeMillis(), direction); if (d >= 0) step(d) }
+                    main.post {
+                        // идёт звонок — это громкость разговора, а не лента
+                        val am = getSystemService(AUDIO_SERVICE) as AudioManager
+                        if (am.mode != AudioManager.MODE_NORMAL) {
+                            if (direction != 0) try { am.adjustSuggestedStreamVolume(direction, AudioManager.USE_DEFAULT_STREAM_TYPE, AudioManager.FLAG_SHOW_UI) } catch (_: Exception) {}
+                            return@post
+                        }
+                        val d = keys.press(SystemClock.uptimeMillis(), direction)
+                        if (d >= 0) step(d)
+                    }
                 }
             })
             s.isActive = true
@@ -165,6 +186,8 @@ class PadLinkService : Service() {
             if (am.isMusicActive) throw IllegalStateException("music")
             val max = am.getStreamMaxVolume(AudioManager.STREAM_MUSIC)
             savedVol = am.getStreamVolume(AudioManager.STREAM_MUSIC)
+            // запомнить и на диске: если процесс убьют, App вернёт громкость при следующем запуске
+            prefs.savedMusicVol = savedVol
             midVol = (max / 3).coerceAtLeast(1)
             setMusic(midVol)
             val f = IntentFilter(VOLUME_CHANGED)
@@ -187,6 +210,7 @@ class PadLinkService : Service() {
         try { unregisterReceiver(volume) } catch (_: Exception) {}
         if (savedVol >= 0) setMusic(savedVol)
         savedVol = -1
+        prefs.savedMusicVol = -1
         try { if (wake?.isHeld == true) wake?.release() } catch (_: Exception) {}
         wake = null
         notifyState()
@@ -194,7 +218,12 @@ class PadLinkService : Service() {
     }
 
     private fun step(dir: Int) {
-        if (!armed || !Pad.isConnected) return
+        if (!armed) return
+        // связь сейчас переподключается — нажатие не дошло: двойной короткий «не вышло»
+        if (!Pad.isConnected) {
+            if (prefs.haptics) { ctl?.vibrate(15); main.postDelayed({ ctl?.vibrate(15) }, 120) }
+            return
+        }
         stepsOff++
         main.removeCallbacks(idle)
         main.postDelayed(idle, IDLE_MS)
@@ -210,6 +239,7 @@ class PadLinkService : Service() {
 
     /** Тишина в потоке музыки: так система считает, что музыка играет, и меняет её громкость кнопками. */
     private fun startSilence() {
+        lateinit var th0: Thread
         val th = Thread {
             var t: AudioTrack? = null
             try {
@@ -227,8 +257,11 @@ class PadLinkService : Service() {
                 try { t?.stop() } catch (_: Exception) {}
                 try { t?.release() } catch (_: Exception) {}
             }
+            // дорожку сломала смена вывода звука (наушники) или перезапуск звука — через секунду заново
+            if (silence === Thread.currentThread()) main.postDelayed({ if (armed && silence === th0) startSilence() }, 1000)
         }
         th.name = "tb-silence"
+        th0 = th
         silence = th
         th.start()
     }
@@ -318,6 +351,15 @@ class PadLinkService : Service() {
                 val i = Intent(ctx, PadLinkService::class.java)
                 if (Build.VERSION.SDK_INT >= 26) ctx.startForegroundService(i) else ctx.startService(i)
             } catch (_: Exception) {}
+        }
+
+        /** Вернуть громкость музыки, если прошлый процесс убили «взведённым». */
+        fun restoreMusic(ctx: Context) {
+            val p = Prefs(ctx)
+            val v = p.savedMusicVol
+            if (v < 0 || instance?.armed == true) return
+            try { (ctx.getSystemService(AUDIO_SERVICE) as AudioManager).setStreamVolume(AudioManager.STREAM_MUSIC, v, 0) } catch (_: Exception) {}
+            p.savedMusicVol = -1
         }
 
         /** Пульт снова на экране: громкость обычная. Возвращает, сколько шагов сделали кнопками, пока экран был погашен. */

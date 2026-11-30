@@ -57,7 +57,7 @@ enum class Act(val id: String, val icon: String, val where: Where, val toggle: B
             FORWARD -> tr("Вперёд", "Вперед", "Forward")
             HOME -> tr("Домой", "Додому", "Home")
             RECENTS -> tr("Недавние", "Недавні", "Recents")
-            SCREEN -> tr("Экран", "Екран", "Screen")
+            SCREEN -> tr("Погасить", "Згасити", "Screen off")
             MUTE -> tr("Звук", "Звук", "Sound")
             VOL_DOWN -> tr("Тише", "Тихіше", "Vol −")
             VOL_UP -> tr("Громче", "Гучніше", "Vol +")

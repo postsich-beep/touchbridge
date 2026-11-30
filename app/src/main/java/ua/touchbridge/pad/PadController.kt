@@ -216,7 +216,12 @@ class PadController(ctx: Context, private val prefs: Prefs, var sink: Sink, priv
             GestureEngine.P_CANCEL -> P.PH_CANCEL
             else -> P.PH_UP
         }
-        sink.direct(ph, n[0].coerceIn(0f, 1f), n[1].coerceIn(0f, 1f), true)
+        // палец на полях пульта (вне картинки экрана) не ставим на самый край телефона-экрана:
+        // там системные жесты MIUI («назад», шторка, «домой»); внутри картинки — как есть, 1:1
+        val lo = if (phase == GestureEngine.P_DOWN) 0.02f else 0f
+        val hi = if (phase == GestureEngine.P_DOWN) 0.98f else 1f
+        fun fit(v: Float) = if (v < 0f || v > 1f) v.coerceIn(lo, hi) else v
+        sink.direct(ph, fit(n[0]), fit(n[1]), true)
     }
 
     /**
@@ -227,7 +232,8 @@ class PadController(ctx: Context, private val prefs: Prefs, var sink: Sink, priv
         when (phase) {
             GestureEngine.P_DOWN -> {
                 if (kind == GestureEngine.A_HOLD) {
-                    if (x > padSize()[0] / 2f) { touchX = 0.93f; touchY = 0.30f } else { touchX = 0.07f; touchY = 0.40f }
+                    // не у самого края: там полоса жеста «назад» MIUI
+                    if (x > padSize()[0] / 2f) { touchX = 0.90f; touchY = 0.30f } else { touchX = 0.10f; touchY = 0.40f }
                 } else { touchX = 0.5f; touchY = 0.5f }
                 sink.direct(P.PH_DOWN, touchX, touchY, true)
             }
@@ -246,6 +252,10 @@ class PadController(ctx: Context, private val prefs: Prefs, var sink: Sink, priv
         }
         sink.action(a)
         onStep?.invoke(dir)
+        // вбок (профиль / назад) — двойной короткий: в кровати, не глядя, понятно, что это не «следующее видео»
+        if ((dir == GestureEngine.A_LEFT || dir == GestureEngine.A_RIGHT) && prefs.haptics) {
+            android.os.Handler(android.os.Looper.getMainLooper()).postDelayed({ vibrate(16) }, 110)
+        }
     }
 
     override fun feedback(kind: Int) {

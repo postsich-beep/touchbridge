@@ -50,6 +50,7 @@ import ua.touchbridge.ui.Ui.add
  * положения свой запомненный режим.
  * Вертикально: плитки сверху, поверхность, переключатель режимов, плитки под большим пальцем.
  * Горизонтально: строка значков сверху, под ней колонка режимов у левого края и поверхность (или две зоны).
+ * Скрытый экран (👁): всё исчезает, касания и громкость работают, горит только тусклый «глаз» на своём месте.
  */
 class PadActivity : Base() {
     private val main = Handler(Looper.getMainLooper())
@@ -148,10 +149,9 @@ class PadActivity : Base() {
     override fun onResume() {
         super.onResume()
         keepLink = false
-        main.removeCallbacks(leaveCheck)
         // экран пульта снова включили — громкость опять обычная, связь продолжает сам пульт
         val off = PadLinkService.shown()
-        if (off > 0) Ui.toast(this, tr("Пока экран был погашен, кнопками громкости: $off", "Поки екран був згашений, кнопками гучності: $off", "While the screen was off, volume-key steps: $off"))
+        if (off > 0) flashInfo(tr("пролистано, пока экран был погашен: $off", "прогорнуто, поки екран був згашений: $off", "flipped while the screen was off: $off"))
         try { if (tiltListener.canDetectOrientation()) tiltListener.enable() } catch (_: Exception) {}
         Pad.listen(padListener)
         applyOrientation()
@@ -162,7 +162,11 @@ class PadActivity : Base() {
             askedPerms = true
             requestPermissions(Bt.permissions(forScan = true, forAdvertise = false), REQ_SCAN)
         }
-        if (!Pad.resumeLast()) showSearch() else onPadEvent(Pad.Ev.STATE)
+        if (!Pad.resumeLast()) {
+            // подключаться не к чему — скрытому экрану нечего прятать, нужен поиск
+            if (prefs.padHidden) { prefs.padHidden = false; applyHidden() }
+            showSearch()
+        } else onPadEvent(Pad.Ev.STATE)
         ua.touchbridge.update.Updater.prefetch(this)
     }
 
@@ -183,35 +187,13 @@ class PadActivity : Base() {
         stopScan()
         voice?.close()
         if (previewOn) setPreview(false)
-        engine.onCancel()
-        swipeEngine.onCancel()
+        touchpad.cancel()
+        swipePad.cancel()
     }
 
-    override fun onStop() {
-        super.onStop()
-        // ушли в другое приложение — связь отпускаем, при возврате она вернётся сама; экран погасили —
-        // связь держит PadLinkService, кнопки громкости листают ленту. Решаем чуть позже: на части телефонов
-        // окно останавливается раньше, чем система отметит, что экран погас.
-        if (!isChangingConfigurations && !keepLink) { main.removeCallbacks(leaveCheck); main.postDelayed(leaveCheck, 600) }
-    }
+    // Уход из приложения (другое приложение, погашенный экран, смахнули из «недавних») решает App.leaveCheck:
+    // он видит все окна приложения сразу, в том числе настройки.
 
-    private val leaveCheck = Runnable {
-        if (PadLinkService.padVisible) return@Runnable
-        val pm = getSystemService(POWER_SERVICE) as android.os.PowerManager
-        val linked = Pad.state == Pad.St.CONNECTED || Pad.state == Pad.St.CONNECTING
-        if (!pm.isInteractive && linked && prefs.screenOffFeed && PadLinkService.ready) {
-            PadLinkService.screenOff()
-        } else {
-            Pad.disconnect()
-            // скачанное обновление ставим, когда пультом не пользуются
-            ua.touchbridge.update.Updater.installIfReady(this)
-        }
-    }
-
-    override fun onDestroy() {
-        main.removeCallbacks(leaveCheck)
-        super.onDestroy()
-    }
 
     // ------------------------------------------------------------------ тачпад
 
@@ -233,7 +215,7 @@ class PadActivity : Base() {
         barIcons = listOf(
             barIcon("help") { info(tr("Жесты", "Жести", "Gestures"), modeHelp()) },
             barIcon("settings") { openOwn(SettingsActivity::class.java) },
-            barIcon("exit") { Pad.disconnect(); showSearch() },
+            barIcon("exit") { confirmExit() },
         )
 
         // вертикально: верхняя панель — редкие действия; нижняя, под большим пальцем, — лента, навигация, громкость.
@@ -261,7 +243,20 @@ class PadActivity : Base() {
         tilesBottom.rows = 2
         tilesBottom.setPadding(0, 0, 0, dpi(6f))
         zones = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
-        modeSwitch = ModeSwitchView(this).apply { onPick = { if (it == ModeSwitchView.ROTATE) rotate() else setMode(it) } }
+        modeSwitch = ModeSwitchView(this).apply {
+            onPick = {
+                when (it) {
+                    ModeSwitchView.ROTATE -> rotate()
+                    ModeSwitchView.HIDE -> setHidden(!prefs.padHidden)
+                    else -> setMode(it)
+                }
+            }
+            // «показать» — только чистым нажатием, не вторым пальцем во время жеста на панели
+            canReveal = {
+                val quiet = android.os.SystemClock.uptimeMillis() - maxOf(touchpad.touchEndAt, swipePad.touchEndAt) > 300
+                !touchpad.touching && !swipePad.touching && quiet
+            }
+        }
 
         val sched = object : Sched {
             override fun post(delayMs: Long, r: () -> Unit): Any { val run = Runnable { r() }; main.postDelayed(run, delayMs); return run }
@@ -285,14 +280,18 @@ class PadActivity : Base() {
         surface(touchpad).let { controller = it.first; engine = it.second }
         swipePad = TouchpadView(this).apply { zoneId = 1 }
         surface(swipePad).let { swipeController = it.first; swipeEngine = it.second }
+        // на экране одно «живое» касание на обе зоны: новое касание в одной зоне отпускает жест другой,
+        // иначе её движения или отпускание оборвали бы чужой жест
+        touchpad.onFirstDown = { if (swipePad.isAttachedToWindow && !swipeEngine.isIdle) swipePad.cancel() }
+        swipePad.onFirstDown = { if (!engine.isIdle) touchpad.cancel() }
         return box
     }
 
     /** Разложить пульт под положение и режим: одна поверхность или (◫) две зоны рядом. */
     private fun arrange() {
         land = resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
-        engine.onCancel()
-        swipeEngine.onCancel()
+        touchpad.cancel()
+        swipePad.cancel()
         val two = land && mode == "zones"
         for (v in listOf(statusDot, texts, tiles, tilesBottom, touchpad, swipePad, bar, zones, modeSwitch) + barIcons) (v.parent as? ViewGroup)?.removeView(v)
         bar.addView(statusDot, LinearLayout.LayoutParams(dpi(9f), dpi(9f)).apply { rightMargin = dpi(8f) })
@@ -314,7 +313,7 @@ class PadActivity : Base() {
                 zones.addView(left, LinearLayout.LayoutParams(0, -1, 1f))
                 zones.addView(right, LinearLayout.LayoutParams(0, -1, 1f))
             } else zones.addView(touchpad, LinearLayout.LayoutParams(0, -1, 1f))
-            padBox.addView(bar, LinearLayout.LayoutParams(-1, -2))
+            padBox.addView(bar, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dpi(6f) })
             padBox.addView(zones, LinearLayout.LayoutParams(-1, 0, 1f))
         } else {
             bar.setPadding(dpi(14f), dpi(6f), dpi(6f), dpi(2f))
@@ -404,9 +403,105 @@ class PadActivity : Base() {
         ua.touchbridge.pad.GestureLog.enabled = prefs.recordGestures
         touchpad.showHints = prefs.hints
         swipePad.showHints = prefs.hints
-        applyNight()
-        if (prefs.keepPadAwake) window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+        applyHidden()
+    }
+
+    // ------------------------------------------------------------------ скрытый экран
+
+    /** 👁: скрыть или показать всё на экране пульта. Касания, громкость и связь работают как обычно. */
+    private fun setHidden(on: Boolean) {
+        if (on) {
+            voice?.close(); keyboard?.close(); appsPanel?.close()
+            if (previewOn) setPreview(false)
+        }
+        prefs.padHidden = on
+        hiddenSt = if (on) Pad.state else null
+        applyHidden()
+        if (prefs.haptics) controller.vibrate(if (on) 40 else 18)
+        // пока был скрыт, связь могла пропасть — теперь можно показать экраны подключения
+        if (!on && Pad.state != Pad.St.CONNECTED) renderState()
+    }
+
+    /**
+     * Скрытый экран: строка состояния и плитки невидимы (место за ними остаётся — поверхность и ① не сдвигаются,
+     * а невидимое не нажимается), поверхности ничего не рисуют, от переключателя остаётся только тусклый «глаз».
+     * Экран не гаснет, яркость минимальная, в «недавних» — пустая карточка, снимок экрана запрещён.
+     */
+    private fun applyHidden() {
+        val h = prefs.padHidden
+        bar.visibility = if (h) View.INVISIBLE else View.VISIBLE
+        for (t in listOf(tiles, tilesBottom)) {
+            if (h && t.visibility == View.VISIBLE) t.visibility = View.INVISIBLE
+            else if (!h && t.visibility == View.INVISIBLE) t.visibility = View.VISIBLE
+        }
+        modeSwitch.stealth = h
+        touchpad.stealth = h
+        swipePad.stealth = h
+        modeSwitch.alert = if (!h || Pad.state == Pad.St.CONNECTED) 0 else if (Pad.state == Pad.St.CONNECTING) 1 else 2
+        if (h) window.addFlags(WindowManager.LayoutParams.FLAG_SECURE) else window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE)
+        if (h || prefs.keepPadAwake) window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         else window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+        applyNight()
+    }
+
+    /** Связь в скрытом режиме — только вибро и точка у «глаза», без ярких экранов подключения. */
+    private var hiddenSt: Pad.St? = null
+
+    private fun hiddenLink() {
+        val st = Pad.state
+        if (st == Pad.St.NEED_CODE || st == Pad.St.CHECKING_CODE) {
+            // новый код можно ввести только глядя — показываем всё
+            prefs.padHidden = false
+            applyHidden()
+            showCode()
+            return
+        }
+        stopScan()
+        connectBox.visibility = View.GONE
+        connectBox.removeAllViews()
+        screenMode = ""
+        padBox.visibility = View.VISIBLE
+        touchpad.message = null
+        swipePad.message = null
+        immersive(true)
+        applyHidden()
+        val prev = hiddenSt
+        hiddenSt = st
+        when (st) {
+            // вернулась — один короткий
+            Pad.St.CONNECTED -> if (prev != null && prev != Pad.St.CONNECTED) buzz(1, 30)
+            // пропала — два длинных (при запуске, пока подключаемся впервые, — молча)
+            Pad.St.CONNECTING -> if (prev == Pad.St.CONNECTED) buzz(2, 160)
+            // не подключено совсем — три длинных
+            else -> if (prev != Pad.St.FAILED && prev != Pad.St.IDLE) buzz(3, 160)
+        }
+    }
+
+    private fun buzz(n: Int, ms: Long) {
+        if (!prefs.haptics) return
+        for (i in 0 until n) main.postDelayed({ controller.vibrate(ms) }, i * (ms + 140))
+    }
+
+    /** Тост — только когда экран пульта не скрыт. */
+    private fun say(text: String) { if (!prefs.padHidden) Ui.toast(this, text) }
+
+    /** Короткая весть в строке состояния (5 с) вместо всплывающего тоста. */
+    private var infoUntil = 0L
+    private var infoText = ""
+    private fun flashInfo(text: String) {
+        infoText = text
+        infoUntil = android.os.SystemClock.uptimeMillis() + 5000
+        renderStatus()
+        main.postDelayed({ renderStatus() }, 5100)
+    }
+
+    /** «Выход» рвёт связь — с подтверждением, чтобы случайный тап не выбрасывал на экран поиска. */
+    private fun confirmExit() {
+        AlertDialog.Builder(this)
+            .setMessage(tr("Отключить пульт от «${Pad.screenName}»?", "Відключити пульт від «${Pad.screenName}»?", "Disconnect the remote from “${Pad.screenName}”?"))
+            .setPositiveButton(tr("Отключить", "Відключити", "Disconnect")) { _, _ -> Pad.disconnect(); showSearch() }
+            .setNegativeButton(tr("Отмена", "Скасувати", "Cancel"), null)
+            .show()
     }
 
     private fun showZoneHints() {
@@ -427,22 +522,17 @@ class PadActivity : Base() {
      */
     private fun setMode(m: String) {
         val changed = mode != m
-        engine.onCancel()
-        swipeEngine.onCancel()
+        touchpad.cancel()
+        swipePad.cancel()
         if (land) prefs.modeLandscape = m else prefs.modePortrait = m
         arrange()
         applyPrefs()
         refreshTiles()
         if (!changed) return
-        showZoneHints()
+        // имя режима и так крупно на панели; подсказка сама — только первые два раза, дальше по «?»
+        if (prefs.hints && prefs.hintShown(m) < 2) { prefs.hintSeen(m); showZoneHints() }
         pulses(m)
         if (Pad.isConnected) Pad.send(P.BADGE, Out().str(markOf(m)).done())
-        Ui.toast(this, markOf(m) + " " + when (m) {
-            "touch" -> tr("Экран", "Екран", "Screen")
-            "feed" -> tr("Лента", "Стрічка", "Feed")
-            "zones" -> tr("Две зоны", "Дві зони", "Two zones")
-            else -> tr("Мышь", "Миша", "Mouse")
-        })
     }
 
     private fun pulses(m: String) {
@@ -468,12 +558,12 @@ class PadActivity : Base() {
         val next = ua.touchbridge.core.Orient.next(land, tilt, prefs.landSide)
         if (ua.touchbridge.core.Orient.isLand(next)) prefs.landSide = next
         prefs.orientation = next
-        engine.onCancel()
-        swipeEngine.onCancel()
+        touchpad.cancel()
+        swipePad.cancel()
         applyOrientation()
         refreshTiles()
         if (prefs.haptics) controller.vibrate(18)
-        if (wasAuto) Ui.toast(this, tr("Пульт теперь поворачивается только кнопкой ⟳", "Пульт тепер повертається лише кнопкою ⟳", "The remote now rotates only with the ⟳ button"))
+        if (wasAuto) say(tr("Пульт теперь поворачивается только кнопкой ⟳", "Пульт тепер повертається лише кнопкою ⟳", "The remote now rotates only with the ⟳ button"))
     }
 
     private fun applyNight() {
@@ -484,10 +574,17 @@ class PadActivity : Base() {
         swipePad.night = n
         modeSwitch.night = n
         val lp = window.attributes
-        lp.screenBrightness = if (n) 0.01f else WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_NONE
+        lp.screenBrightness = when {
+            prefs.padHidden -> 0.02f
+            n -> 0.01f
+            else -> WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_NONE
+        }
         window.attributes = lp
-        statusName.alpha = if (n) 0.35f else 1f
-        statusInfo.alpha = if (n) 0.35f else 1f
+        val a = if (n) 0.35f else 1f
+        statusName.alpha = a
+        statusInfo.alpha = a
+        statusDot.alpha = a
+        for (v in barIcons) v.alpha = a
     }
 
     @Suppress("DEPRECATION")
@@ -499,6 +596,7 @@ class PadActivity : Base() {
 
     /** Действия самой панели (плитки и жесты). */
     private fun padAction(a: Act) {
+        if (prefs.padHidden && (a == Act.VOICE || a == Act.KEYBOARD || a == Act.APPS)) { buzz(2, 25); return }
         when (a) {
             Act.VOICE -> openVoice(prefs.voiceMode)
             Act.KEYBOARD -> openKeyboard()
@@ -516,7 +614,7 @@ class PadActivity : Base() {
     private fun setPreview(on: Boolean) {
         val sdk = Pad.welcome?.sdk ?: 0
         if (on && sdk in 1..29) {
-            Ui.toast(this, tr("Мини-экран: на экране нужен Android 11+", "Міні-екран: на екрані потрібен Android 11+", "Mini screen needs Android 11+ on the screen"))
+            say(tr("Мини-экран: на экране нужен Android 11+", "Міні-екран: на екрані потрібен Android 11+", "Mini screen needs Android 11+ on the screen"))
             return
         }
         previewOn = on
@@ -537,7 +635,7 @@ class PadActivity : Base() {
             Pad.Ev.APPS, Pad.Ev.ICON -> appsPanel?.refresh()
             Pad.Ev.PREVIEW -> if (previewOn) previewPad().preview = Pad.preview
             Pad.Ev.CURSOR -> previewPad().let { it.cursorNx = Pad.cursorNx; it.cursorNy = Pad.cursorNy; it.invalidate() }
-            Pad.Ev.TOAST -> Pad.lastToast?.let { Ui.toast(this, it) }
+            Pad.Ev.TOAST -> Pad.lastToast?.let { say(it) }
         }
     }
 
@@ -549,10 +647,11 @@ class PadActivity : Base() {
         if (Pad.rtt >= 0) parts.add("${Pad.rtt} " + tr("мс", "мс", "ms"))
         if (s != null) parts.add("🔋" + s.battery + "%" + (if (s.charging) "⚡" else ""))
         statusName.text = Pad.screenName
-        statusInfo.text = parts.joinToString(" · ")
+        statusInfo.text = if (android.os.SystemClock.uptimeMillis() < infoUntil) infoText else parts.joinToString(" · ")
     }
 
     private fun renderState() {
+        if (prefs.padHidden) { hiddenLink(); if (Pad.state != Pad.St.CONNECTED || !Pad.isConnected) return }
         when (Pad.state) {
             Pad.St.CONNECTED -> {
                 wasConnected = true
@@ -560,7 +659,7 @@ class PadActivity : Base() {
                 if (PadLinkService.padVisible) {
                     PadLinkService.ensure(this)
                     // уведомление «Пульт подключён» с кнопкой «Отключить» — на Android 13+ нужно разрешение (спросим один раз)
-                    if (Build.VERSION.SDK_INT >= 33 && !prefs.askedNotifPad &&
+                    if (Build.VERSION.SDK_INT >= 33 && !prefs.askedNotifPad && !prefs.padHidden &&
                         checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
                         prefs.askedNotifPad = true
                         requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), REQ_NOTIF)

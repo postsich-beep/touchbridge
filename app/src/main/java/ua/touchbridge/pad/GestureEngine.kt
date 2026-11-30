@@ -65,6 +65,7 @@ interface GestureOut {
  */
 class GestureEngine(private val sched: Sched, private val out: GestureOut) {
     var mode = MODE_MOUSE
+        set(v) { if (field != v && state != S.IDLE) onCancel(); field = v }
     var tapToClick = false
     /** Два пальца влево/вправо медленно — листают страницы вживую (иначе — жесты TWO_LEFT/TWO_RIGHT). */
     var panHorizontal = true
@@ -110,10 +111,17 @@ class GestureEngine(private val sched: Sched, private val out: GestureOut) {
     /** ③: палец стоит (сдвиг не больше feedHoldSlop) feedHoldMs — удержание (×2). */
     var feedHoldMs = 350L
     var feedHoldSlop = 6f
+    /** ③: палец лёг и «расплющился» дальше feedHoldSlop, но не шагнул и потом замер (≤ feedStillSlop за feedStillMs) — тоже ×2. */
+    var feedHoldSettle = 12f
+    var feedStillSlop = 1.5f
+    var feedStillMs = 150L
     /** ③: отпустили быстро, не дойдя до feedStep: от feedFlick и в пределах 45° от вертикали — тоже шаг. */
     var feedFlick = 5f
     var feedFlickMs = 400L
-    var feedTapMs = 300L
+    var feedTapMs = 350L
+    /** ③ во время ×2: шаг только от быстрого движения — feedStep за feedHoldWinMs; медленное сползание не листает. */
+    var feedHoldWinMs = 150L
+    var feedHoldLockMs = 1000L
 
     private enum class S {
         IDLE, ONE_PENDING, SECOND_PENDING, MOVING, LONG_DONE, DRAGGING,
@@ -143,6 +151,9 @@ class GestureEngine(private val sched: Sched, private val out: GestureOut) {
     private var scrollAlongX = false
     private var touchMoved = false
     private var feedMax = 0f
+    private var refX = 0f
+    private var refY = 0f
+    private var refT = 0L
     private var timer: Any? = null
 
     val isIdle: Boolean get() = state == S.IDLE
@@ -160,13 +171,7 @@ class GestureEngine(private val sched: Sched, private val out: GestureOut) {
             MODE_FEED -> {
                 state = S.F_PENDING
                 feedMax = 0f
-                timer = sched.post(feedHoldMs) {
-                    if (state == S.F_PENDING && feedMax <= feedHoldSlop) {
-                        state = S.F_HOLD
-                        out.feedback(FB_HEAVY)
-                        out.anchored(P_DOWN, A_HOLD, lastX, lastY)
-                    }
-                }
+                timer = sched.post(feedHoldMs) { holdCheck(true) }
             }
             MODE_TOUCH -> {
                 state = S.D_TOUCH
@@ -222,7 +227,7 @@ class GestureEngine(private val sched: Sched, private val out: GestureOut) {
             S.D_TOUCH -> if (early) {
                 out.direct(P_CANCEL, downX, downY)
                 creditX = lastX - downX; creditY = lastY - downY
-            } else if (touchMoved) out.direct(P_UP, lastX, lastY) else out.direct(P_CANCEL, downX, downY)
+            } else if (touchMoved && hypot(lastX - downX, lastY - downY) > touchLockSlop) out.direct(P_UP, lastX, lastY) else out.direct(P_CANCEL, downX, downY)
             S.DRAGGING -> out.dragEnd()
             S.SCROLLING -> out.scrollEnd()
             else -> {}
@@ -357,8 +362,7 @@ class GestureEngine(private val sched: Sched, private val out: GestureOut) {
             S.ONE_PENDING -> if (dist > slop) { cancelTimer(); state = S.MOVING }
             S.SECOND_PENDING -> if (dist > slop) {
                 cancelTimer()
-                state = S.DRAGGING
-                out.dragStart()
+                if (tapToClick) { state = S.DRAGGING; out.dragStart() } else { state = S.MOVING; lastTapUpT = NEVER }
             }
             S.MOVING, S.LONG_DONE -> out.move(dx, dy, dt)
             S.DRAGGING -> out.dragMove(dx, dy)
@@ -378,6 +382,8 @@ class GestureEngine(private val sched: Sched, private val out: GestureOut) {
         val nx = cx(all)
         val ny = cy(all)
         downX += nx - lastX; downY += ny - lastY
+        refX += nx - lastX; refY += ny - lastY
+        chkX += nx - lastX; chkY += ny - lastY
         lastX = nx; lastY = ny
     }
 
@@ -388,6 +394,18 @@ class GestureEngine(private val sched: Sched, private val out: GestureOut) {
         val dist = hypot(fx, fy)
         if (dist > feedMax) feedMax = dist
         if (state != S.F_PENDING && state != S.F_HOLD) return
+        if (state == S.F_HOLD && t - downT > feedHoldLockMs) {
+            if (t - refT > feedHoldWinMs) { refX = x; refY = y; refT = t; return }
+            val hx = x - refX; val hy = y - refY
+            val v = abs(hy) >= feedSlope * abs(hx)
+            val d = when {
+                v && hypot(hx, hy) >= feedStep -> if (hy < 0) A_UP else A_DOWN
+                !v && abs(hx) >= feedSide -> if (hx < 0) A_LEFT else A_RIGHT
+                else -> -1
+            }
+            if (d >= 0) fireStep(d)
+            return
+        }
         val vertical = abs(fy) >= feedSlope * abs(fx)
         val dir = when {
             vertical && dist >= feedStep -> if (fy < 0) A_UP else A_DOWN
@@ -395,6 +413,23 @@ class GestureEngine(private val sched: Sched, private val out: GestureOut) {
             else -> -1
         }
         if (dir >= 0) fireStep(dir)
+    }
+
+    private var chkX = 0f
+    private var chkY = 0f
+
+    private fun holdCheck(first: Boolean) {
+        if (state != S.F_PENDING) return
+        val still = !first && hypot(lastX - chkX, lastY - chkY) <= feedStillSlop
+        if (feedMax <= feedHoldSlop || (still && feedMax <= feedHoldSettle)) {
+            state = S.F_HOLD
+            refX = lastX; refY = lastY; refT = lastT
+            out.feedback(FB_HEAVY)
+            out.anchored(P_DOWN, A_HOLD, lastX, lastY)
+        } else if (feedMax <= feedHoldSettle) {
+            chkX = lastX; chkY = lastY
+            timer = sched.post(feedStillMs) { holdCheck(false) }
+        }
     }
 
     private fun fireStep(dir: Int) {
@@ -439,7 +474,7 @@ class GestureEngine(private val sched: Sched, private val out: GestureOut) {
                 cancelTimer()
                 val travel = hypot(lastCx - startCx, lastCy - startCy)
                 if (travel < flickMin) {
-                    if (t - multiStartT < 320 && maxPointers == 2) {
+                    if (t - multiStartT < 320 && maxPointers == 2 && mode != MODE_TOUCH) {
                         out.feedback(FB_TICK)
                         out.gesture(Gest.TWO_TAP)
                     }
