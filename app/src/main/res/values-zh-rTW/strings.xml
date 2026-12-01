@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="service_label">TouchBridge — 遠端控制</string>
+    <string name="a11y_description">TouchBridge 會在這台裝置上輕觸、滑動、捲動及輸入文字 — 只會依照已配對遙控器的指令執行，絕不會自行操作。它會讀取您正在輸入的欄位文字、已安裝的應用程式清單，以及螢幕上的標籤（用來確認滑動是否成功）。不會將任何資料傳送到網際網路或開發人員：資料只會以加密方式在您的裝置之間傳輸。僅在這台裝置處於「螢幕」角色時運作。</string>
+</resources>

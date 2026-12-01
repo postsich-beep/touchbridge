@@ -22,6 +22,10 @@ object P {
     const val AUTH = 0x02
     const val PAIR_REQ = 0x03
     const val PAIR_CODE = 0x04
+    /** Сопряжение 1.2 (SPEKE): bytes — число пульта g^x. */
+    const val PAIR_SPEKE_A = 0x05
+    /** Сопряжение 1.2: bytes — подтверждение пульта (знает K). */
+    const val PAIR_SPEKE_C = 0x06
     const val MOVE = 0x10
     const val CLICK = 0x11
     const val LONG_PRESS = 0x12
@@ -73,6 +77,8 @@ object P {
     const val PREVIEW_FRAME = 0x89
     const val CURSOR = 0x8A
     const val TOAST = 0x8B
+    /** Сопряжение 1.2: bytes — число экрана g^y. */
+    const val PAIR_SPEKE_B = 0x8C
 
     // служебный: части большого кадра
     const val CHUNK = 0x7E

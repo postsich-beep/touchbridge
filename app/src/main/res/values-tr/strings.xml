@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="service_label">TouchBridge — uzaktan kontrol</string>
+    <string name="a11y_description">TouchBridge bu cihazda dokunur, kaydırma hareketleri yapar, sayfaları kaydırır ve yazı yazar — yalnızca eşlenmiş kumandanızdan gelen komutlarla; hiçbir zaman kendi başına işlem yapmaz. Yazı yazdığınız alanın metnini, yüklü uygulamaların listesini ve ekrandaki yazıları (kaydırmanın işe yaradığını kontrol etmek için) okur. İnternete veya geliştiriciye hiçbir şey gönderilmez: veriler yalnızca cihazlarınız arasında, şifrelenmiş olarak aktarılır. Yalnızca bu cihaz “Ekran” rolündeyken çalışır.</string>
+</resources>

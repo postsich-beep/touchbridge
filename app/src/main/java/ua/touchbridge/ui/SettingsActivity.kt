@@ -88,11 +88,16 @@ class SettingsActivity : Base() {
                         "Щоб при згаслому екрані зв'язок не засинав (Xiaomi: ще «Автозапуск» і «Без обмежень»)",
                         "So the link doesn't fall asleep with the screen off (Xiaomi: also Autostart and No restrictions)"),
                     Ui.icon(this, "chevron", 20f, C.DIM)) {
+                    // сборка для Play — без прямого запроса (правила Play): список приложений, там «Без ограничений»
                     try {
+                        if (BuildConfig.STORE == "play") throw IllegalStateException()
                         @android.annotation.SuppressLint("BatteryLife")
                         val i = Intent(android.provider.Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, android.net.Uri.parse("package:$packageName"))
                         startActivity(i)
-                    } catch (_: Exception) { try { startActivity(Intent(android.provider.Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS)) } catch (_: Exception) {} }
+                    } catch (_: Exception) {
+                        if (BuildConfig.STORE == "play") Ui.toast(this, tr("Найдите TouchBridge → «Без ограничений»", "Знайдіть TouchBridge → «Без обмежень»", "Find TouchBridge → “Unrestricted”"))
+                        try { startActivity(Intent(android.provider.Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS)) } catch (_: Exception) {}
+                    }
                 })
             }
         }

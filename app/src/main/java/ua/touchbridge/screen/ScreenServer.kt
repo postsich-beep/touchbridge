@@ -10,6 +10,7 @@ import ua.touchbridge.core.Bt
 import ua.touchbridge.core.BtConn
 import ua.touchbridge.core.Conn
 import ua.touchbridge.core.Crypto
+import ua.touchbridge.core.Speke
 import ua.touchbridge.core.Ecdh
 import ua.touchbridge.core.Greeting
 import ua.touchbridge.core.Handshake
@@ -153,7 +154,10 @@ class ScreenServer(private val svc: ControlService) {
     }
 
     /** Ожидающее сопряжение: показанный код и сколько попыток осталось. */
-    private class Pending(val session: Session, val code: String, val padName: String, var attempts: Int = 3)
+    private class Pending(val session: Session, val code: String, val padName: String, var attempts: Int = 3) {
+        /** Идущий обмен SPEKE (между PAIR_SPEKE_A и PAIR_SPEKE_C). */
+        var speke: Speke? = null
+    }
     @Volatile private var pending: Pending? = null
 
     inner class Session(conn: Conn, val g: Greeting) : Link.Listener {
@@ -203,37 +207,56 @@ class ScreenServer(private val svc: ControlService) {
                         link.send(P.PAIR_SHOWN, Out().u8(Crypto.CODE_LEN).done())
                         publish()
                     }
+                    // 1.2: старое доказательство кода (HMAC) больше не принимаем — его можно было перебрать офлайн
                     P.PAIR_CODE -> {
                         val p = pending
                         if (p == null || p.session !== this) return
-                        val proof = In(data).bytes(64)
-                        if (Crypto.eq(proof, g.keys.codeProof(p.code))) {
+                        wrongCode(p)
+                    }
+                    // 1.2, SPEKE: пульт прислал g^x — отвечаем своим g^y; ключ — только после подтверждения пульта
+                    P.PAIR_SPEKE_A -> {
+                        val p = pending
+                        if (p == null || p.session !== this) return
+                        val sp = Speke(p.code, g.keys.transcript)
+                        if (!sp.finish(In(data).bytes(Speke.LEN), iAmPad = false)) { wrongCode(p); return }
+                        p.speke = sp
+                        link.send(P.PAIR_SPEKE_B, Out().bytes(sp.pub).done())
+                    }
+                    P.PAIR_SPEKE_C -> {
+                        val p = pending
+                        if (p == null || p.session !== this) return
+                        val sp = p.speke ?: return
+                        p.speke = null
+                        if (Crypto.eq(In(data).bytes(64), sp.padConfirm())) {
                             val key = Crypto.random(32)
                             prefs.savePad(SavedPad(padId, padName, key.hex(), System.currentTimeMillis()))
-                            link.send(P.PAIR_RESULT, Out().u8(RESULT_OK).str("").bytes(key).done())
+                            link.send(P.PAIR_RESULT, Out().u8(RESULT_OK).str("").bytes(Speke.xor(key, sp.keyMask())).bytes(sp.screenConfirm()).done())
                             pending = null
                             svc.overlay.hideCode()
                             becomeActive()
-                        } else {
-                            p.attempts--
-                            if (p.attempts > 0) {
-                                link.send(P.PAIR_RESULT, Out().u8(RESULT_WRONG).str(trf("Неверный код, осталось попыток: {0}", "Невірний код, залишилось спроб: {0}", "Wrong code, attempts left: {0}", p.attempts)).u8(p.attempts).done())
-                            } else {
-                                val code = Crypto.code()
-                                pending = Pending(this, code, padName)
-                                svc.overlay.showCode(code, padName)
-                                link.send(P.PAIR_RESULT, Out().u8(RESULT_NEW_CODE).str(tr(
-                                    "Неверный код. На экране новый код",
-                                    "Невірний код. На екрані новий код",
-                                    "Wrong code. A new code is on the screen",
-                                )).done())
-                                publish()
-                            }
-                        }
+                        } else wrongCode(p)
                     }
                 }
             } catch (_: Exception) {
                 link.close("bad frame")
+            }
+        }
+
+        /** Неверный код: минус попытка; попытки кончились — новый код на экране. */
+        private fun wrongCode(p: Pending) {
+            p.attempts--
+            if (p.attempts > 0) {
+                link.send(P.PAIR_RESULT, Out().u8(RESULT_WRONG).str(trf("Неверный код, осталось попыток: {0}", "Невірний код, залишилось спроб: {0}", "Wrong code, attempts left: {0}", p.attempts)).u8(p.attempts).done())
+            } else {
+                val code = Crypto.code()
+                pending = Pending(this, code, padName)
+                svc.overlay.showCode(code, padName)
+                link.send(P.PAIR_RESULT, Out().u8(RESULT_NEW_CODE).str(tr(
+                    "Неверный код. На экране новый код",
+                    "Невірний код. На екрані новий код",
+                    "Wrong code. A new code is on the screen",
+                )).done())
+                publish()
             }
         }
 

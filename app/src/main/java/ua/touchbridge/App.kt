@@ -54,6 +54,7 @@ class App : Application() {
      */
     private fun leaveCheck() {
         if (started > 0) return
+        ua.touchbridge.ui.HidActivity.release()
         val prefs = Prefs(this)
         if (prefs.role != "pad" || Pad.state == Pad.St.IDLE) return
         val pm = getSystemService(POWER_SERVICE) as PowerManager

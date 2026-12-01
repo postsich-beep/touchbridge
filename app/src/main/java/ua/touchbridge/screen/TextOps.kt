@@ -1,5 +1,6 @@
 package ua.touchbridge.screen
 
+import ua.touchbridge.core.tr
 import android.accessibilityservice.AccessibilityService
 import android.content.ClipData
 import android.content.ClipboardManager
@@ -73,7 +74,7 @@ class TextOps(private val svc: AccessibilityService) {
         val result = before + ins + cur.substring(e)
         undoText = cur
         val ok = setText(n, result, s + ins.length) || paste(n, ins)
-        if (!ok) return tr2("Поле не принимает текст", "Поле не приймає текст", "The field does not accept text")
+        if (!ok) return tr("Поле не принимает текст", "Поле не приймає текст", "The field does not accept text")
         if (enter) enter()
         return null
     }
@@ -89,7 +90,7 @@ class TextOps(private val svc: AccessibilityService) {
             n.performAction(AccessibilityNodeInfo.ACTION_SET_SELECTION, sel)
             return null
         }
-        return if (setText(n, text, selStart, selEnd)) null else tr2("Поле не принимает текст", "Поле не приймає текст", "The field does not accept text")
+        return if (setText(n, text, selStart, selEnd)) null else tr("Поле не принимает текст", "Поле не приймає текст", "The field does not accept text")
     }
 
     /** Стереть символ (word=false) или слово перед курсором. */
@@ -122,10 +123,10 @@ class TextOps(private val svc: AccessibilityService) {
 
     /** Enter / «Отправить» в поле ввода (Android 11+). */
     fun enter(): String? {
-        if (Build.VERSION.SDK_INT < 30) return tr2("Enter доступен на Android 11+", "Enter доступний на Android 11+", "Enter needs Android 11+")
+        if (Build.VERSION.SDK_INT < 30) return tr("Enter доступен на Android 11+", "Enter доступний на Android 11+", "Enter needs Android 11+")
         val n = focused() ?: return NO_FIELD
         val ok = n.performAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_IME_ENTER.id)
-        return if (ok) null else tr2("Поле не поддерживает Enter", "Поле не підтримує Enter", "The field has no Enter action")
+        return if (ok) null else tr("Поле не поддерживает Enter", "Поле не підтримує Enter", "The field has no Enter action")
     }
 
     private fun paste(n: AccessibilityNodeInfo, text: String): Boolean = try {
@@ -135,12 +136,11 @@ class TextOps(private val svc: AccessibilityService) {
     } catch (_: Exception) { false }
 
     companion object {
-        val NO_FIELD: String get() = tr2(
+        val NO_FIELD: String get() = tr(
             "Нет активного поля ввода — дважды тапните по полю",
             "Немає активного поля — двічі тапніть по полю",
             "No active text field — double-tap a field first",
         )
 
-        private fun tr2(ru: String, uk: String, en: String) = ua.touchbridge.core.tr(ru, uk, en)
     }
 }

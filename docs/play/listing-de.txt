@@ -1,0 +1,62 @@
+### TITLE (≤30)
+TouchBridge: Handy-Touchpad
+
+### SHORT (≤80)
+Handy als Touchpad: Fernbedienung für ein zweites Handy, Trackpad für den PC
+
+### FULL (≤4000)
+Machen Sie Ihr Smartphone zum Touchpad. Steuern Sie ein Smartphone oder Tablet auf dem Ständer bequem vom Sofa aus: scrollen, Cursor bewegen, tippen, schreiben und diktieren, ohne seinen Bildschirm zu berühren. Oder nutzen Sie Ihr Smartphone als Trackpad im Mac-Stil und als Tastatur für Computer oder TV.
+
+FERNBEDIENUNG FÜR SMARTPHONE ODER TABLET
+• TouchBridge auf beiden Geräten installieren.
+• Auf dem zu steuernden Gerät „Bildschirm“ wählen und den Steuerungsdienst erlauben.
+• Auf dem anderen Gerät „Touchpad“ wählen. Es findet den Bildschirm per Bluetooth oder im selben Wi-Fi.
+• Den 6-stelligen Code vom Bildschirm eingeben. Danach verbinden sich die Geräte automatisch.
+
+VIER STEUERUNGSARTEN
+1 Bildschirm: Das Touchpad bildet den Bildschirm ab. Tippen, wischen und halten Sie genau dort, wo Sie wollen.
+2 Maus: ein Cursor wie am Laptop. Zweimal tippen zum Klicken, halten für langes Drücken, ziehen, mit zwei Fingern scrollen.
+3 Feed: für vertikale Kurzvideo-Feeds. Wischen nach oben – nächstes Video, nach unten – vorheriges, zweimal tippen – Like, Finger halten – 2× Tempo.
+Zwei Zonen: Bildschirm und Maus nebeneinander, für ein quer gehaltenes Smartphone.
+
+FERNBEDIENUNG FÜR DIE HOSENTASCHE
+• Die Lautstärketasten blättern im Feed – auch bei ausgeschaltetem Display.
+• Gesteuerten Bildschirm per Tastendruck abdunkeln oder alles auf dem Touchpad ausblenden.
+• Zurück, Start, letzte Apps, Benachrichtigungen, Schnelleinstellungen, Lautstärke, Wiedergabe/Pause, Bildschirm sperren/aufwecken.
+• Kacheln für Lieblingsaktionen, App-Starter, Sprachbefehle, Texteingabe per Tastatur oder Diktat.
+
+TRACKPAD FÜR COMPUTER, MAC ODER TV
+Ihr Smartphone verbindet sich per Bluetooth als Maus und Tastatur – ohne Installation auf dem Computer.
+• Ein Finger bewegt den Zeiger, Tippen klickt, Tippen mit zwei Fingern ist ein Rechtsklick, zwei Finger scrollen.
+• Zweimal tippen und gleiten zum Ziehen. Text eingeben und diktieren (Layouts: Englisch, Deutsch, Französisch, Russisch, Ukrainisch).
+• Für Windows, macOS, Linux, Chromebooks und Android TV (nicht jedes Smartphone unterstützt den Bluetooth-Mausmodus).
+
+TOUCHBRIDGE PRO (EINMALKAUF)
+• Gesten mit drei und vier Fingern für Fenster, Desktops und Apps – wie auf Ihrem System gewohnt.
+• Scrollen mit Schwung und Zoomen durch Zusammenziehen.
+• Mit drei Fingern ziehen, wie auf dem Mac.
+• Profile für macOS, Windows, Linux und TV mit eigener Aktion für jede Geste.
+• Tastenkürzel: Kopieren, Einfügen, Rückgängig, Tabs, Screenshot, Sperren.
+Ein Kauf gilt auf allen Ihren Geräten mit demselben Google-Konto.
+
+DATENSCHUTZ VON GRUND AUF
+• Keine Konten, keine Server, keine Werbung, keine Analyse.
+• Direkte Verbindung per Bluetooth oder im lokalen Wi-Fi, Ende-zu-Ende-verschlüsselt; das Koppeln erfordert einen Code.
+• Nichts wird ins Internet oder an den Entwickler gesendet.
+
+ÜBER DEN DIENST FÜR BEDIENUNGSHILFEN
+TouchBridge nutzt auf dem gesteuerten Gerät (Bildschirm) die Android Accessibility Service API (Bedienungshilfen), um die Fingertipps, Wischgesten, Scrollbewegungen, Texteingaben und Systemaktionen auszuführen, die Sie vom Touchpad senden. Außerdem liest die App das Textfeld, in das Sie tippen (niemals Passwörter), die Liste der installierten Apps, wenn Sie den App-Starter öffnen, und kurz den sichtbaren Text, um zu bestätigen, dass im Feed weitergeblättert wurde. Diese Daten gehen nur verschlüsselt an Ihr eigenes gekoppeltes Touchpad und werden weder gespeichert noch anderswohin gesendet. Der Dienst handelt nie von selbst. Die App erklärt dies ausführlich und bittet um Ihre Zustimmung, bevor der Dienst aktiviert wird. Das Trackpad für Computer nutzt diesen Dienst nicht.
+
+VORAUSSETZUNGEN
+• Fernbedienung: zwei Android-Smartphones oder -Tablets; das gesteuerte Gerät ab Android 7.0, einige Funktionen ab Android 9 oder 11.
+• Computer: ein Smartphone ab Android 9 mit Bluetooth-Mausunterstützung und ein Computer, Mac oder TV mit Bluetooth.
+
+TouchBridge funktioniert mit jeder App und ist mit keiner davon verbunden.
+
+### WHATS_NEW (≤500)
+Neu in 1.2:
+• Trackpad für Computer, Mac oder TV – mit Gesten im Mac-Stil in TouchBridge Pro
+• 6-stelliger Kopplungscode
+• 15 neue Sprachen
+• Aktualisiert für Android 16
+• Klare Erklärung, worauf der Steuerungsdienst zugreifen kann – angezeigt, bevor Sie ihn einschalten

@@ -1,0 +1,65 @@
+### TITLE (≤30)
+TouchBridge: Dokunmatik Yüzey
+
+### SHORT (≤80)
+Telefonunuz dokunmatik yüzey: telefona kumanda, bilgisayara fare ve klavye
+
+### FULL (≤4000)
+Telefonunuzu dokunmatik yüzeye dönüştürün: ikinci bir telefonu veya tableti elinizden kontrol edin ya da telefonu bilgisayar veya TV için Mac tarzı dokunmatik yüzey ve klavye olarak kullanın.
+
+Bir cihazı standa, masaya veya TV'nin yanına koyun ve koltuktan kontrol edin: ekranına dokunmadan videoları kaydırın, imleci hareket ettirin, dokunun, yazın ve dikte edin.
+
+BAŞKA BİR TELEFON VEYA TABLET İÇİN KUMANDA
+• TouchBridge'i iki cihaza da yükleyin.
+• Kontrol edilecek cihazda "Ekran" rolünü seçin ve TouchBridge kontrol hizmetine izin verin.
+• Diğer cihazda "Dokunmatik yüzey" rolünü seçin. Ekranı Bluetooth veya aynı Wi-Fi ağı üzerinden bulur.
+• Ekrandaki 6 haneli kodu girin. Sonraki seferlerde cihazlar kendiliğinden bağlanır.
+
+DÖRT KONTROL MODU
+1 Ekran modu: dokunmatik yüzey ekranın haritasıdır. Tam istediğiniz yere dokunun, kaydırın, basılı tutun.
+2 Fare modu: dizüstü bilgisayardaki gibi imleç. Çift dokunma tıklar, basılı tutma uzun basmadır; sürükleyin, iki parmakla kaydırın.
+3 Akış modu: dikey kısa video akışları için. Yukarı her kaydırma sonraki video, aşağı önceki; çift dokunma beğenir, basılı tutulan parmak 2× hız verir.
+İki bölge: bir yanda ekran, diğer yanda fare; yan tutulan telefon için.
+
+CEBİNİZDE BİLE ÇALIŞAN KUMANDA
+• Kumandanın ses tuşları, ekranı kapalıyken bile akışı kaydırır.
+• Kontrol edilen ekranı tek düğmeyle karartın veya kumandadaki her şeyi gizleyin.
+• Geri, Ana ekran, Son uygulamalar, bildirimler, hızlı ayarlar, ses, oynat/duraklat, ekran kilidi ve uyandırma.
+• Sık kullanılan işlemler için kutular, simgeli uygulama başlatıcı ve basit sesli komutlar.
+• Klavyeyle yazın veya dikte edin: metin, Ekran'daki alana gider.
+
+BİLGİSAYAR, MAC VEYA TV İÇİN DOKUNMATİK YÜZEY
+Telefon, Bluetooth ile fare ve klavye olarak bağlanır; bilgisayara hiçbir şey yüklenmez.
+• Tek parmak imleci taşır, dokunma tıklar, iki parmakla dokunma sağ tıktır, iki parmak kaydırır.
+• Sürüklemek için iki kez dokunup kaydırın. Metin yazın ve dikte edin (İngilizce, Almanca, Fransızca, Rusça, Ukraynaca düzen).
+• Windows, macOS, Linux, Chromebook ve Android TV ile çalışır (Android 9+; her telefon Bluetooth fare modunu desteklemez).
+
+TOUCHBRIDGE PRO (TEK SEFERLİK SATIN ALMA)
+• Pencere, masaüstü ve uygulama yönetimi için üç ve dört parmak hareketleri.
+• Eylemsizlikli kaydırma ve sıkıştırarak yakınlaştırma.
+• Mac'teki gibi üç parmakla sürükleme.
+• macOS, Windows, Linux ve TV profilleri; her harekete kendi eyleminizi atayın.
+• Kısayollar: kopyala, yapıştır, geri al, sekmeler, ekran görüntüsü, kilitle.
+Tek satın alma, aynı Google hesabını kullanan tüm cihazlarınızda geçerlidir.
+
+GİZLİLİK EN BAŞTAN TASARIMDA
+• Hesap yok, sunucu yok, reklam yok, analiz yok.
+• Cihazlar doğrudan Bluetooth veya yerel Wi-Fi üzerinden bağlanır. Bağlantı uçtan uca şifrelidir, eşleme kod gerektirir.
+• İnternete veya geliştiriciye hiçbir şey gönderilmez.
+
+ERİŞİLEBİLİRLİK HİZMETİ HAKKINDA
+TouchBridge, dokunmatik yüzeyinizden gönderdiğiniz dokunma, kaydırma, metin girişi ve sistem işlemlerini gerçekleştirmek için kontrol edilen cihazda (Ekran) Android Erişilebilirlik Hizmeti API'sini kullanır. Ayrıca yazı yazdığınız metin alanını (şifreleri asla), uygulama başlatıcıyı açtığınızda yüklü uygulamaların listesini ve bir akış adımının gerçekleştiğini doğrulamak için ekranda görünen metni kısa bir süreliğine okur. Bu veriler yalnızca kendi eşlenmiş dokunmatik yüzeyinize, şifrelenmiş olarak gider; saklanmaz ve başka hiçbir yere gönderilmez. Hizmet hiçbir zaman kendi başına işlem yapmaz. Uygulama bunu ayrıntılı olarak açıklar ve hizmet açılmadan önce onayınızı ister. Bilgisayar için dokunmatik yüzey özelliği Erişilebilirlik Hizmeti'ni kullanmaz.
+
+GEREKSİNİMLER
+• Kumanda modu: iki Android telefon veya tablet. Kontrol edilen cihazda Android 7.0+ gerekir; bazı özellikler Android 9 veya 11 ister.
+• Bilgisayar modu: Bluetooth fare desteği olan Android 9+ bir telefon ve Bluetooth'lu bir bilgisayar, Mac veya TV.
+
+TouchBridge her uygulamayla çalışır ve hiçbiriyle bağlantılı değildir.
+
+### WHATS_NEW (≤500)
+1.2 sürümündeki yenilikler:
+• Bilgisayarınız, Mac'iniz veya TV'niz için dokunmatik yüzey — TouchBridge Pro'da Mac tarzı hareketlerle
+• 6 haneli eşleme kodu
+• 15 yeni dil
+• Android 16 için güncellendi
+• Kontrol hizmetinin nelere erişebildiğine dair, hizmeti açmadan önce gösterilen açık bir açıklama

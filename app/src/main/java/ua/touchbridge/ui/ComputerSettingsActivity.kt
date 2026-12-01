@@ -46,8 +46,7 @@ class ComputerSettingsActivity : Base() {
 
         col.add(proRow(pro), 12f)
 
-        col.add(sectionTitle(tr("Компьютер", "Комп'ютер", "Computer")))
-        col.add(choice(tr("Система", "Система", "System"), (listOf("auto") + Computer.OSES).map { it to osName(it) }, prefs.compOs) { prefs.compOs = it })
+        col.add(choice(tr("Компьютер", "Комп'ютер", "Computer"), (listOf("auto") + Computer.OSES).map { it to osName(it) }, prefs.compOs) { prefs.compOs = it }, 8f)
         col.add(choice(tr("Раскладка клавиатуры", "Розкладка клавіатури", "Keyboard layout"), HidKeymap.LAYOUTS.entries.map { it.key to it.value }, prefs.hidLayout) { prefs.hidLayout = it })
 
         col.add(sectionTitle(tr("Курсор", "Курсор", "Pointer")))

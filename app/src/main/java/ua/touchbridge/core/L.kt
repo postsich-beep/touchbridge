@@ -3,7 +3,7 @@ package ua.touchbridge.core
 import java.util.Locale
 
 /**
- * Язык интерфейса. Русский, украинский и английский пишутся прямо в коде тройками: tr("рус", "укр", "eng") —
+ * Язык интерфейса. Русский, украинский и английский пишутся прямо в коде тройками (вызов tr с тремя строками) —
  * так перевод всегда рядом с местом использования. Остальные языки (1.2) — каталоги assets/i18n/<код>.txt:
  * строка «английский_текст TAB перевод» (\n, \t, \\ экранированы). Нет перевода — показывается английский.
  * Вставки — trf("… {0} …", значение): в каталоге хранится шаблон, а не готовая строка. Инструмент:
@@ -28,6 +28,8 @@ object L {
         "ja" to "日本語",
         "ko" to "한국어",
         "zh" to "简体中文",
+        "zh-TW" to "繁體中文",
+        "th" to "ไทย",
     )
 
     /** Эти три — прямо в коде, без каталога. */
@@ -58,8 +60,8 @@ object L {
         "uk" -> "uk"
         // старый код индонезийского в Java — "in"
         "in", "id" -> "id"
-        // традиционные иероглифы (Тайвань, Гонконг, Макао) — упрощённых не навязываем, английский
-        "zh" -> if (loc.country in setOf("TW", "HK", "MO") || loc.script == "Hant") "en" else "zh"
+        // традиционные иероглифы — Тайвань, Гонконг, Макао (там Play есть и платят хорошо)
+        "zh" -> if (loc.country in setOf("TW", "HK", "MO") || loc.script == "Hant") "zh-TW" else "zh"
         else -> if (l in LANGS) l else "en"
     }
 
@@ -106,7 +108,9 @@ object L {
     }
 
     /** Локаль языка интерфейса — для чисел и регистра. */
-    val locale: Locale get() = when (lang) { "pt" -> Locale("pt", "BR"); "zh" -> Locale.SIMPLIFIED_CHINESE; else -> Locale(lang) }
+    val locale: Locale get() = when (lang) {
+        "pt" -> Locale("pt", "BR"); "zh" -> Locale.SIMPLIFIED_CHINESE; "zh-TW" -> Locale.TRADITIONAL_CHINESE; else -> Locale(lang)
+    }
 
     /** ЗАГЛАВНЫЕ по правилам языка (турецкое «bilgi» → «BİLGİ»). */
     fun upper(s: String): String = s.uppercase(locale)
@@ -135,6 +139,8 @@ object L {
         "ja" -> "ja-JP"
         "ko" -> "ko-KR"
         "zh" -> "zh-CN"
+        "zh-TW" -> "zh-TW"
+        "th" -> "th-TH"
         else -> "en-US"
     }
 }

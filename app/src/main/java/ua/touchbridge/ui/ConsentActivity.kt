@@ -54,7 +54,7 @@ class ConsentActivity : Base() {
     }
 
     companion object {
-        const val PRIVACY_URL = "https://postsich-beep.github.io/touchbridge/privacy.html"
+        const val PRIVACY_URL = "https://github.com/postsich-beep/touchbridge/blob/main/PRIVACY.md"
     }
 }
 

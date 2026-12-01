@@ -2,11 +2,13 @@
 
 <h1 align="center">TouchBridge</h1>
 
-<p align="center">Второй Android-телефон — тачпад и пульт для первого. Bluetooth или Wi‑Fi, без интернета и без root.</p>
+<p align="center">Телефон — тачпад и пульт для второго телефона, а ещё трекпад «как у MacBook» для компьютера и ТВ. Bluetooth или Wi‑Fi, без интернета и без root. 18 языков.</p>
 
 ---
 
 Телефон или планшет стоит в стороне, а вы управляете им со второго телефона в руке, как тачпадом на ноутбуке: курсор, нажатия, прокрутка лент, «назад», громкость, экран, голосовой ввод текста. Одно и то же приложение ставится на оба устройства; на одном выбираете роль **«Экран»**, на другом — **«Тач-панель»**.
+
+**Тачпад для компьютера (1.2).** Третья роль: телефон подключается к компьютеру, Mac или телевизору по Bluetooth как мышь и клавиатура — там ничего ставить не нужно (Android 9+). Жесты как на трекпаде MacBook: один палец — курсор с ускорением, касание — клик, касание двумя — правый клик, два пальца — прокрутка, «тап и веди» — перетаскивание. **Pro:** инерция прокрутки, щипок — масштаб, жесты 3 и 4 пальцами (обзор окон, рабочие столы, приложения) по профилю macOS / Windows / Linux / ТВ со своими назначениями, перетаскивание тремя пальцами, быстрые клавиши. В версии с GitHub Pro включён; в Google Play — разовая покупка.
 
 ## Установка
 
@@ -29,7 +31,7 @@
    - Android 13+: если переключатель серый — Настройки → Приложения → TouchBridge → ⋮ → «Разрешить ограниченные настройки», затем включите службу.
    - Xiaomi/Redmi/POCO: разрешите автозапуск и «Нет ограничений» для батареи — в приложении есть кнопки.
 2. **На тач-панели**: TouchBridge → «Тач-панель». Она сама найдёт экран по Bluetooth и в Wi‑Fi сети.
-3. Экран покажет **3 цифры** — введите их на тач-панели. Готово.
+3. Экран покажет **код из 6 цифр** — введите его на тач-панели. Готово. (Перед включением службы приложение объясняет, что она делает и что читает, и спрашивает согласие.)
 
 Потом достаточно просто открыть приложение на обоих — связь восстановится сама.
 
@@ -118,35 +120,39 @@
 - **Запуск приложений** с пульта: список со значками и поиском.
 - **Кнопки громкости пульта** управляют громкостью экрана. Батарея экрана видна в строке состояния.
 - **Два канала связи**: Bluetooth и Wi‑Fi (та же сеть или точка доступа одного из телефонов), выбирается сам.
-- **Мышь для компьютера и ТВ** (Лаборатория, Android 9+): телефон становится обычной Bluetooth-мышью с колесом, мультимедиа-клавишами и клавиатурой — на компьютере или телевизоре ничего ставить не нужно. Текст и голос печатаются в английской, русской или украинской раскладке.
+- **Тачпад для компьютера** (Android 9+): см. выше. Текст и голос печатаются в раскладке компьютера: английской, немецкой (QWERTZ), французской (AZERTY), русской или украинской; символы, которых в раскладке нет, пропускаются, а не подменяются.
+- **18 языков интерфейса**: English, Español, Português (Brasil), Deutsch, Français, Italiano, Polski, Українська, Русский, Türkçe, Bahasa Indonesia, Tiếng Việt, हिन्दी, 日本語, 한국어, 简体中文, 繁體中文, ไทย. Русский, украинский и английский — прямо в коде, остальные — каталоги `assets/i18n` (инструмент `tools/i18n.py`, тест полноты каталогов).
 - **Ночной режим** пульта: тёмная панель и минимальная яркость.
 - **«Чёрный ящик» жестов** (Лаборатория): пульт помнит касания последней минуты. Если жест сработал не так, запись отправляется из настроек одним нажатием, и её можно проиграть в тестах — реальные движения становятся проверками.
 
 ## Безопасность
 
 - Связь шифруется: на каждое подключение — одноразовые ключи ECDH P‑256 и AES‑256‑GCM.
-- Новая тач-панель подключается только по коду, который показывает экран, и только пока на экране открыто «Подключить новую панель» (или ещё нет ни одной панели).
+- Новая тач-панель подключается только по 6-значному коду, который показывает экран (3 попытки, потом новый код), и только пока на экране открыто «Подключить новую панель» (или ещё нет ни одной панели).
+- Поля паролей служба не читает. Без согласия на экране раскрытия служба пульт не принимает.
 - Ничего не уходит в интернет. Разрешение на сеть нужно только для связи по Wi‑Fi и проверки обновлений на GitHub.
 - Служба спецвозможностей работает, только пока у устройства роль «Экран». Список доверенных панелей и кнопка «Забыть» — на экране роли.
 
 ## Сборка из исходников
 
 ```bash
-./gradlew :app:testDebugUnitTest   # тесты жестов (в т. ч. приёмочные и 60 000 случайных), протокола, шифрования, голоса
-./gradlew :app:assembleDebug
+./gradlew :app:testGithubDebugUnitTest   # тесты жестов, тачпада компьютера, протокола, шифрования, голоса, переводов
+./gradlew :app:assembleGithubDebug       # APK как на GitHub (самообновление, Pro включён)
+./gradlew :app:bundlePlayRelease         # AAB для Google Play (без самообновления, Pro — покупкой)
 ```
 
-Релизы собирает GitHub Actions (`.github/workflows/build.yml`): каждый push в `main` → тесты → подписанный APK → релиз с `version.json`, по которому приложения находят обновление. Ключ подписи в коде не хранится: первая сборка создаёт его сама и кладёт в закрытый черновик релиза `signing-key` (его видят только владельцы репозитория). Можно вместо этого задать секреты `KEYSTORE_B64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`. Сохраните копию ключа: без него обновления не встанут поверх установленного приложения.
+Релизы собирает GitHub Actions (`.github/workflows/build.yml`): каждый push в `main` → тесты → подписанный APK (сборка `github`) и AAB для Google Play (сборка `play`, тем же ключом) → релиз с `version.json`, по которому приложения с GitHub находят обновление. Ключ подписи в коде не хранится: первая сборка создаёт его сама и кладёт в закрытый черновик релиза `signing-key` (его видят только владельцы репозитория). Можно вместо этого задать секреты `KEYSTORE_B64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`. Сохраните копию ключа: без него обновления не встанут поверх установленного приложения.
 
-Код без сторонних библиотек: Kotlin и стандартный Android SDK, интерфейс собран кодом, значки нарисованы контурами (`IconSet.kt`).
+Код без сторонних библиотек: Kotlin и стандартный Android SDK, интерфейс собран кодом, значки нарисованы контурами (`IconSet.kt`). Единственное исключение — Google Play Billing Library в сборке `play` (покупка Pro). Цель — Android 16 (API 36).
 
 | Пакет | Что внутри |
 | --- | --- |
 | `core` | Протокол, шифрование, Bluetooth RFCOMM, Wi‑Fi (NSD + TCP), настройки, действия |
 | `screen` | Служба спецвозможностей: курсор, жесты, текст, приложения, мини-экран, сервер |
-| `pad` | Распознавание жестов, подключение к экрану, голос, Bluetooth-мышь (HID) |
-| `ui` | Экраны приложения, тачпад, плитки, логотип |
-| `update` | Обновление из релизов GitHub |
+| `pad` | Распознавание жестов, подключение к экрану, голос; тачпад компьютера (`TrackEngine`, `Computer`, `HidTrack`, `Hid`) |
+| `ui` | Экраны приложения, тачпад, плитки, логотип, согласие, Pro |
+| `store` | Pro: покупка в Google Play (`src/play`) или всё включено (`src/github`) |
+| `update` | Обновление из релизов GitHub (`src/github`; в `src/play` — пустышка) |
 
 ## Ограничения
 
@@ -154,10 +160,11 @@
 - Разблокировать PIN-код или отпечаток с пульта нельзя: можно включить экран и при желании провести вверх (настройка «Разблокировать свайпом»).
 - Приложения с защитой экрана (банки, пароли) не отдают картинку в мини-экран.
 - Громкость при погашенном экране пульта ловится двумя способами: медиасеансом Android и, если прошивка не отдаёт ему кнопки, по изменению громкости музыки (пока экран погашен, на пульте неслышно «играет» тишина, громкость музыки стоит посередине и сразу возвращается; свою громкость пульт восстанавливает, когда экран включат). На Xiaomi двойное нажатие «тише» при погашенном экране может открыть камеру — это отключается в настройках блокировки экрана.
-- Для публикации в Google Play понадобится отдельная сборка без самообновления и с описанием использования спецвозможностей по правилам Play.
+- Первое сопряжение защищено кодом от подбора, но не от активного «человека посередине» в момент сопряжения (он может перебрать код офлайн). Следующий шаг — PAKE (SPAKE2/CPace).
+- Режим Bluetooth-мыши поддерживают не все прошивки Android.
 
 ---
 
-**English.** TouchBridge turns a second Android phone into a touchpad and remote for the first one (Bluetooth or Wi‑Fi, no root). Install the same APK on both, pick **Screen** on the controlled device (enable its accessibility service) and **Touchpad** on the other, then enter the 3‑digit code. Three modes work the same upright and sideways: ① Screen (the pad mirrors the screen), ② Mouse (trackpad: double tap to click, two-finger flick to scroll, flick right for Back) and ③ Feed (any swipe up is exactly one next video, sideways opens the profile; the volume keys flip even with the remote's screen off). The remote rotates only with its ⟳ button. Sideways there is also a two-zone layout. Voice dictation goes straight into the text field on the screen. Lab: mini screen preview and a Bluetooth HID mouse mode for PCs and TVs.
+**English.** TouchBridge turns a second Android phone into a touchpad and remote for the first one (Bluetooth or Wi‑Fi, no root). Install the same APK on both, pick **Screen** on the controlled device (enable its accessibility service) and **Touchpad** on the other, then enter the 6‑digit code. Three modes work the same upright and sideways: ① Screen (the pad mirrors the screen), ② Mouse (trackpad: double tap to click, two-finger flick to scroll, flick right for Back) and ③ Feed (any swipe up is exactly one next video, sideways opens the profile; the volume keys flip even with the remote's screen off). The remote rotates only with its ⟳ button. Sideways there is also a two-zone layout. Voice dictation goes straight into the text field on the screen. New in 1.2: **Trackpad for a computer** — the phone becomes a Bluetooth mouse and keyboard for a computer, Mac or TV with MacBook-style gestures (Pro: momentum, pinch, 3/4-finger gestures per macOS/Windows/Linux/TV profile, three-finger drag, shortcuts), 18 UI languages, Android 16, a Google Play build. Privacy policy: [PRIVACY.md](PRIVACY.md).
 
 Лицензия: MIT.

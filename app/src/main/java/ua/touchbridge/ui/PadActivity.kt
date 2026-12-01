@@ -243,9 +243,9 @@ class PadActivity : Base() {
         barRow1 = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
         barRow2 = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
         barIcons = listOf(
-            barIcon("help") { info(tr("Жесты", "Жести", "Gestures"), modeHelp()) },
-            barIcon("settings") { openOwn(SettingsActivity::class.java) },
-            barIcon("exit") { confirmExit() },
+            barIcon("help") { info(tr("Жесты", "Жести", "Gestures"), modeHelp()) }.apply { contentDescription = tr("Жесты", "Жести", "Gestures") },
+            barIcon("settings") { openOwn(SettingsActivity::class.java) }.apply { contentDescription = tr("Настройки", "Налаштування", "Settings") },
+            barIcon("exit") { confirmExit() }.apply { contentDescription = tr("Отключить", "Відключити", "Disconnect") },
         )
 
         // вертикально: верхняя панель — редкие действия; нижняя, под большим пальцем, — лента, навигация, громкость.

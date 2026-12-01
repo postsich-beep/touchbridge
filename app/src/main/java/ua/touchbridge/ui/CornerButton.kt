@@ -50,20 +50,21 @@ class CornerButton(ctx: Context) : View(ctx) {
         } else floatArrayOf(0f, 0f)
         val cx = width / 2f + shift[0]
         val cy = height / 2f + shift[1]
-        val r = minOf(width, height) / 2f - 3 * d
+        // зона нажатия — вся кнопка (88 dp), а рисуем аккуратный круг 52 dp: кнопку видно, но она не «кричит»
+        val r = minOf(minOf(width, height) / 2f - 3 * d, if (stealth) Float.MAX_VALUE else 26 * d)
         val a = when { stealth -> 1f; night -> 0.35f; else -> 1f }
         if (on) {
             fill.color = C.TEXT; fill.alpha = (if (stealth) 200 else 255 * a).toInt()
             c.drawCircle(cx, cy, r, fill)
-        } else if (stealth || pressed) {
-            ring.color = C.TEXT; ring.alpha = if (stealth) 150 else (90 * a).toInt()
+        } else {
+            ring.color = C.TEXT; ring.alpha = if (stealth) 150 else ((if (pressed) 110 else 64) * a).toInt()
             c.drawCircle(cx, cy, r, ring)
         }
         if (pressed) { fill.color = C.TEXT; fill.alpha = 40; c.drawCircle(cx, cy, r, fill) }
         val dr = icons.getOrPut(icon) { IconDrawable(context, icon) }
         dr.color = if (on) C.BG else if (stealth) C.TEXT else C.DIM
         dr.alpha = (if (stealth && !on) 215 else 255 * a).toInt()
-        val h = r * 0.62f
+        val h = if (stealth) r * 0.62f else 14 * d
         dr.setBounds((cx - h).toInt(), (cy - h).toInt(), (cx + h).toInt(), (cy + h).toInt())
         dr.draw(c)
         if (stealth && alert != 0) {

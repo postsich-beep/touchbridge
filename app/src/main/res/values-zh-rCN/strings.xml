@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="service_label">TouchBridge — 远程控制</string>
+    <string name="a11y_description">TouchBridge 仅在收到已配对遥控器的命令时，才会在此设备上点按、滑动、滚动和输入文字，绝不会自行操作。它会读取您正在输入的输入框中的文字、已安装应用的列表以及屏幕上的标签文字（用于确认滑动是否生效）。不会向互联网或开发者发送任何内容：数据仅在您的设备之间加密传输。仅当此设备处于“屏幕”角色时才会工作。</string>
+</resources>

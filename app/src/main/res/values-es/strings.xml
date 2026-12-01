@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="service_label">TouchBridge — control remoto</string>
+    <string name="a11y_description">TouchBridge toca, desliza, desplaza y escribe en este dispositivo — solo con órdenes de tu control remoto vinculado; nunca actúa por su cuenta. Lee el texto del campo en el que escribes, la lista de apps instaladas y los textos en pantalla (para comprobar que un deslizamiento funcionó). Nada se envía a internet ni al desarrollador: los datos viajan solo entre tus dispositivos, cifrados. Solo funciona mientras este dispositivo tiene el rol Pantalla.</string>
+</resources>

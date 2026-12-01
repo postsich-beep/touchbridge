@@ -1,0 +1,446 @@
+# TouchBridge: английский текст TAB перевод (zh-TW)
+\n\nPro: 3 fingers ↑ ↓ ← → — windows and desktops · 4 fingers — your own actions · pinch — zoom · three-finger tap — middle click	\n\nPro：三指 ↑ ↓ ← → — 視窗和桌面 · 四指 — 自訂動作 · 雙指開合 — 縮放 · 三指輕觸 — 中鍵點擊
+1 finger — pointer · tap — click\nTwo-finger tap — right click\nTwo fingers — scroll\nTap twice and slide — drag	單指 — 移動指標 · 輕觸 — 點擊\n雙指輕觸 — 右鍵點擊\n雙指 — 捲動\n輕觸兩下並滑動 — 拖移
+1. Install TouchBridge on both devices (any Android phone or tablet).\n2. On the one you want to control, choose “Screen” and enable the control service.\n3. On the other, choose “Touchpad” — it finds the screen over Bluetooth or Wi‑Fi.\n4. Enter the code shown on the screen. Next time just open the app on both.	1. 在兩台裝置上安裝 TouchBridge（任何 Android 手機或平板電腦皆可）。\n2. 在要控制的裝置上選擇「螢幕」，並開啟控制服務。\n3. 在另一台裝置上選擇「觸控板」— 它會透過 Bluetooth 或 Wi‑Fi 找到螢幕端。\n4. 輸入螢幕上顯示的配對碼。下次只要在兩台裝置上開啟應用程式即可。
+2 fingers: short flick ↑↓ — one step, slide — content follows\nflick → — back · ← — forward · pinch — zoom	雙指：快速短滑 ↑↓ — 捲動一步，慢慢滑動 — 內容跟著移動\n快滑 → — 返回 · ← — 前進 · 雙指開合 — 縮放
+2 zones	雙區
+3- and 4-finger gestures are in Pro	三指和四指手勢是 Pro 功能
+3- and 4-finger gestures · {0}	三指和四指手勢 · {0}
+3- and 4-finger gestures — windows, desktops, apps	三指和四指手勢 — 視窗、桌面、應用程式
+A new version is available	有新版本可用
+A ring where you tap	在輕觸的位置顯示圓圈
+Acceleration	加速
+Accessibility → TouchBridge → On	無障礙設定 → TouchBridge → 開啟
+Add and remove like quick-settings tiles	像快速設定圖塊一樣新增和移除
+Add to bottom	新增至底部
+Add to top	新增至頂端
+Allow	允許
+Allow TouchBridge to control this device	允許 TouchBridge 控制這台裝置
+Allow finding devices	允許搜尋裝置
+Allowed touchpads	已允許的觸控板
+Also accept the pad on the same Wi‑Fi	也接受同一個 Wi‑Fi 網路中的觸控板
+Another remote connected to the screen	另一個遙控器已連線到螢幕
+App	應用程式
+App name on the screen device	螢幕端裝置上的應用程式名稱
+App versions differ — update both devices	應用程式版本不同 — 請更新兩台裝置
+App windows	應用程式視窗
+App “{0}” not found	找不到應用程式「{0}」
+Apps	應用程式
+Apps on the screen	螢幕端的應用程式
+As I hold the phone	依手機握持方向
+Assistant	助理
+Auto update	自動更新
+Available	可新增
+Back	返回
+Below normal	稍慢
+Bottom bar — under the thumb	底部列 — 拇指下方
+Buy	購買
+Buy — {0}	購買 — {0}
+Cancel	取消
+Center cursor	游標置中
+Change role	變更角色
+Check GitHub for new versions	在 GitHub 上檢查新版本
+Check again	再檢查一次
+Check for update	檢查更新
+Checking purchases…	正在檢查購買記錄…
+Checking…	正在檢查…
+Clear	清除
+Click	點擊
+Clicks	點擊
+Close	關閉
+Close tab	關閉分頁
+Code for the touchpad	觸控板配對碼
+Code from the screen	螢幕上的配對碼
+Command	指令
+Command not recognized	無法辨識指令
+Commands work in English, Russian and Ukrainian: “back”, “louder”, “next video”, “open camera”	指令支援英文、俄文和烏克蘭文：「back」、「louder」、「next video」、「open camera」
+Computer	電腦
+Computer settings	電腦設定
+Confirm the installation in the system dialog	請在系統對話方塊中確認安裝
+Connect	連線
+Connect a new touchpad	連線新的觸控板
+Connect by IP	透過 IP 連線
+Connected	已連線
+Connecting	連線中
+Connecting…	正在連線…
+Connection	連線
+Connection lost, reconnecting…	連線中斷，正在重新連線…
+Connection notification	連線通知
+Content follows your fingers, like a Mac	內容跟著手指移動，就像 Mac
+Control a phone or tablet from a distance. The second device becomes a touchpad and remote.	從遠處控制手機或平板電腦。另一台裝置會變成觸控板和遙控器。
+Control screen	控制螢幕
+Control service	控制服務
+Copy	複製
+Could not open	無法開啟
+Couldn't connect. Please try again	無法連線，請再試一次
+Cursor size	游標大小
+Cursor smoothing	游標平滑處理
+Cursor speed	游標速度
+Cut	剪下
+Dark pad, minimum brightness	觸控板變暗，亮度調到最低
+Default	預設
+Desktop →	桌面 →
+Detect from its name	依名稱自動偵測
+Dictate	語音輸入
+Didn't catch that, try again	沒聽清楚，請再試一次
+Didn't work	無法使用
+Different TouchBridge versions. Update the app on both devices	TouchBridge 版本不一致。請在兩台裝置上更新應用程式
+Dim screen	調暗螢幕
+Disconnect	中斷連線
+Disconnect the remote from “{0}”?	要中斷遙控器與「{0}」的連線嗎？
+Disconnect the touchpad	中斷觸控板連線
+Done	完成
+Double tap the center	在中央輕觸兩下
+Double-tap a text field on the screen	請在螢幕端的文字欄位上輕觸兩下
+Down — next video, up — previous. No need to look at the remote	音量下鍵 — 下一部影片，音量上鍵 — 上一部。不必看遙控器
+Downloading update…	正在下載更新…
+E.g. “back”, “louder”, “next video”, “open camera”	例如：「back」、「louder」、「next video」、「open camera」
+Empty: repeat the gesture on the remote and come back	沒有記錄：請在遙控器上重做一次該手勢再回來
+Enabled	已開啟
+Enter needs Android 11+	Enter 需要 Android 11 以上版本
+Enter the code on the touchpad	請在觸控板上輸入配對碼
+Everything is hidden, the remote still works. Tap 👁 in the corner to show it	所有內容都已隱藏，遙控器仍可正常使用。輕觸角落的 👁 即可重新顯示
+FEED	短影音
+Fast	快
+Faster	稍快
+Feed	短影音
+Feedback for clicks and gestures	點擊和手勢的震動回饋
+Find	尋找
+Find TouchBridge → On → Allow, then press Back	找到 TouchBridge → 開啟 → 允許，然後按「返回」
+Find TouchBridge → “Unrestricted”	找到 TouchBridge → 「不受限制」
+Find a screen to control	尋找要控制的螢幕
+Find another…	尋找其他螢幕…
+First tap a text field on the screen	請先輕觸螢幕端的文字欄位
+Flick and let go — the page keeps gliding; a touch stops it	快速滑動後放開 — 頁面會繼續滑行；輕觸即可停止
+Flip the page to the left	向左翻頁
+Flip the page to the right	向右翻頁
+Forget	移除
+Forget this screen? A code will be needed to connect again.	要移除這個螢幕嗎？之後需要配對碼才能重新連線。
+Forget this touchpad? It will need a code to connect again.	要移除這個觸控板嗎？之後需要配對碼才能重新連線。
+Forward	前進
+Gentle	輕微
+Gesture hints	手勢提示
+Gestures	手勢
+Google Play is unavailable right now	目前無法使用 Google Play
+Google Play purchases aren't available on this phone right now. Check that you're signed in to the Play Store and online.	目前無法在這支手機上透過 Google Play 購買。請確認您已登入 Play 商店，且網路連線正常。
+Hide	隱藏
+Hide cursor after	自動隱藏游標
+Home	主畫面
+How it works	運作方式
+How to use	使用方式
+I agree	我同意
+In any mode: turn the screen off with the power key — the link stays, each press is one video with a buzz. Disconnects after 20 min without presses	任何模式下：按電源鍵關閉螢幕 — 連線會保持，每按一次切換一部影片並震動一下。20 分鐘沒有按鍵就會中斷連線
+In ① and ② — the screen's volume	在 ① 和 ② 中 — 調整螢幕端的音量
+In ② click with a double tap. For single taps turn on “Tap to click” in Settings	在 ② 中輕觸兩下即可點擊。若要輕觸一下就點擊，請在設定中開啟「輕觸點擊」
+Insert	插入
+Insert as text	以文字插入
+Insert right away	立即輸入
+Inserted	已插入
+Inserted into the field on the screen	已輸入到螢幕端的欄位
+Keep screen on while connected	連線時螢幕保持開啟
+Keep the remote awake	讓遙控器螢幕保持開啟
+Keeps a finger on the screen edge — short-video feeds play at 2×. The finger returns by itself after every swipe (Android 8+ on the screen)	讓一根手指按住螢幕邊緣 — 短影音以 2× 速度播放。每次滑動後手指會自動回到原位（螢幕端需 Android 8 以上版本）
+Keyboard	鍵盤
+Keyboard layout	鍵盤配置
+Keyboard layout on the computer	電腦的鍵盤配置
+Keyboard layout on the computer: {0} (tap to change)	電腦的鍵盤配置：{0}（輕觸即可變更）
+Keys	按鍵
+Lab	實驗功能
+Language	語言
+Large	大
+Later	稍後
+Launch apps on the screen	在螢幕端啟動應用程式
+Like	按讚
+Like a Mac	與 Mac 相同
+Like macOS. Window gestures then use four fingers	與 macOS 相同。視窗手勢會改用四指
+Listen again	再聽一次
+Loading…	載入中…
+Lock	鎖定
+Long press	長按
+Long press to forget	長按即可移除
+Long press — right click	長按 — 右鍵點擊
+Looking for screens nearby…	正在搜尋附近的螢幕…
+MOUSE	滑鼠
+Make the phone's screen as dim as possible (gestures still work); again — brightness as before	將螢幕端手機調到最暗（手勢仍可使用）；再按一次 — 恢復原本亮度
+Make this device the screen	將這台裝置設為螢幕
+Make this device the touchpad	將這台裝置設為觸控板
+Make visible (2 min)	設為可偵測（2 分鐘）
+Make visible (5 min)	設為可偵測（5 分鐘）
+Medium	中
+Microphone error	麥克風錯誤
+Middle click	中鍵點擊
+Mini screen	迷你螢幕
+Mini screen needs Android 11+ on the screen	迷你螢幕需要螢幕端搭載 Android 11 以上版本
+Mini screen: frames per second	迷你螢幕：每秒影格數
+Mode ① Screen: the pad is the screen. A touch lands where you touch; hold and it stays down	模式 ① 螢幕：觸控板就是螢幕。觸碰哪裡就點到哪裡；按住則保持按下
+Mode ②: trackpad with a cursor, two fingers scroll any way	模式 ②：附游標的觸控板，雙指可往任意方向捲動
+Mode ③ Feed and open the feed app (set in Settings): any swipe up — next video	切換至模式 ③ 短影音並開啟短影音應用程式（在設定中選擇）：任何向上滑動 — 下一部影片
+Momentum	慣性捲動
+Momentum scrolling and pinch to zoom	慣性捲動和雙指開合縮放
+More	更多
+Mouse	滑鼠
+Mouse\n1 finger — cursor\ndouble tap — click (open)\nhold — long press\n2 fingers — scroll	滑鼠\n單指 — 游標\n輕觸兩下 — 點擊（開啟）\n按住 — 長按\n雙指 — 捲動
+Mute	靜音
+Mute or unmute	靜音或取消靜音
+My screens	我的螢幕
+Name in search: 	搜尋時顯示的名稱：
+Natural	自然捲動
+Nearby	附近
+Needs Android 9 or newer	需要 Android 9 以上版本
+Needs the “Nearby devices” permission	需要「鄰近裝置」權限
+New tab	新分頁
+Next item	下一個
+Next track	下一首
+Night	夜間
+No action	無動作
+No active text field — double-tap a field first	沒有作用中的文字欄位——請輕觸兩下欄位
+No address for this screen	這個螢幕沒有位址
+No assistant found	找不到助理
+No computer connected	未連線任何電腦
+No internet for recognition. Download the offline language in Google settings	沒有網路連線，無法辨識。請在 Google 設定中下載離線語言
+No microphone permission	沒有麥克風權限
+No speech recognition service. Install or enable the Google app	沒有語音辨識服務。請安裝或啟用 Google 應用程式
+None yet. The first touchpad connects with a code.	目前沒有。第一個觸控板需要使用配對碼連線。
+Normal	一般
+Not now	暫時不要
+Nothing	無
+Nothing (mode ③ only)	無（僅切換至模式 ③）
+Nothing found. On the other device tap “Make visible” in TouchBridge, then tap “Search again” here.	找不到任何裝置。請在另一台裝置的 TouchBridge 中輕觸「設為可偵測」，然後在這裡輕觸「重新搜尋」。
+Nothing goes to the internet or to the developer. Data travels only between your devices, encrypted. You can turn it off at any time in Settings → Accessibility.	不會將任何資料傳送到網際網路或開發人員。資料只會以加密方式在您的裝置之間傳輸。您隨時可以在「設定 → 無障礙設定」中關閉這項服務。
+Notifs	通知
+Off	已關閉
+Off (instant)	關閉（即時）
+Off — exactly with the finger	關閉 — 完全跟隨手指
+Off: click only with a double tap	關閉時：只有輕觸兩下才會點擊
+Off: content follows the fingers, like a Mac	關閉時：內容跟著手指移動，就像 Mac
+Off: volume down — next, up — previous	關閉時：音量下鍵 — 下一部，音量上鍵 — 上一部
+On	已開啟
+On the computer, Mac or TV open Bluetooth settings → “Add device” and pick “{0}”. Or tap the computer below if it was connected before.	在電腦、Mac 或電視上開啟 Bluetooth 設定 → 「新增裝置」，然後選擇「{0}」。如果之前連線過，也可以直接輕觸下方的電腦。
+On the other device open TouchBridge → “Screen”. It shows its name and becomes visible. The screen will ask for a one-time code.	在另一台裝置上開啟 TouchBridge → 「螢幕」。它會顯示名稱並設為可偵測。螢幕端會要求輸入一次性配對碼。
+On the screen device open TouchBridge and tap “Connect a new touchpad”	請在螢幕端裝置上開啟 TouchBridge，然後輕觸「連線新的觸控板」
+One purchase, forever, on all your devices with this Google account.	一次購買，永久有效，適用於您登入這個 Google 帳戶的所有裝置。
+One-time purchase	一次性購買
+Only with the ⟳ button	僅透過 ⟳ 按鈕
+Open TouchBridge and allow control	請開啟 TouchBridge 並允許控制
+Open TouchBridge on the screen device	請在螢幕端裝置上開啟 TouchBridge
+Open app info → ⋮ → “Allow restricted settings”	開啟應用程式資訊 → ⋮ → 「允許受限制的設定」
+Open my role on start	啟動時直接開啟我的角色
+Open settings	開啟設定
+Opening “{0}”	正在開啟「{0}」
+Opening: 	正在開啟：
+Optional: shows who is connected, with a Disconnect button	選用：顯示目前連線的裝置，並提供「中斷連線」按鈕
+Other devices	其他裝置
+Paste	貼上
+Payment is still in progress — Pro turns on once Play confirms it.	付款仍在處理中 — Play 確認後，Pro 就會自動開啟。
+Pinch to zoom is in Pro	雙指開合縮放是 Pro 功能
+Play / pause	播放 / 暫停
+Play/Pause	播放/暫停
+Pointer	指標
+Power menu	電源選單
+Prev item	上一個
+Prev track	上一首
+Previous track	上一首
+Privacy policy	隱私權政策
+Pro is on. Thank you!	Pro 已開啟，感謝您的支持！
+Quick set.	快速設定
+Ready	就緒
+Recents	最近使用
+Recognition error ({0})	辨識錯誤（{0}）
+Recognition language	辨識語言
+Recognizer busy, try again	辨識器忙碌中，請再試一次
+Record gestures	記錄手勢
+Redo	重做
+Refresh	重新整理
+Remote	遙控器
+Remote Back key	遙控器返回鍵
+Remote connected · {0}	遙控器已連線 · {0}
+Remote rotation	遙控器旋轉
+Remote screen off — volume keys flip the feed	遙控器關閉螢幕 — 音量鍵切換影片
+Remote screen off: the volume keys flip the feed	遙控器螢幕已關閉：音量鍵可切換影片
+Remote volume keys	遙控器音量鍵
+Reopen tab	重新開啟分頁
+Reset to default	還原預設值
+Restore	還原購買
+Reverse scrolling	反向捲動
+Right click is always a two-finger tap too	雙指輕觸也隨時可以右鍵點擊
+Rotate	旋轉
+Rotate the remote upright ↔ sideways. It no longer turns by itself when tilted (same as the ⟳ button by the modes)	旋轉遙控器：直向 ↔ 橫向。傾斜時不再自動旋轉（與模式旁的 ⟳ 按鈕相同）
+SCREEN	螢幕
+Same as app	與應用程式相同
+Screen	螢幕
+Screen address	螢幕位址
+Screen center	螢幕中央
+Screen not answering, retrying…	螢幕沒有回應，正在重試…
+Screen off	關閉螢幕
+Screen picture on the pad (Android 11+)	在觸控板上顯示螢幕畫面（Android 11 以上版本）
+Screen — this zone is the screen\na touch lands where you touch\nswipe — scroll · tap — click\nhold — the finger stays on the screen	螢幕 — 這個區域就是螢幕\n觸碰哪裡就點到哪裡\n滑動 — 捲動 · 輕觸 — 點擊\n按住 — 手指停留在螢幕上
+Screenshot	螢幕截圖
+Screenshot (Android 9+)	螢幕截圖（Android 9 以上版本）
+Scroll speed	捲動速度
+Scrolling	捲動
+Search	搜尋
+Search again	重新搜尋
+Select all	全選
+Send	傳送
+Send gesture recording	傳送手勢記錄
+Send recording	傳送記錄
+Service is off	服務已關閉
+Service stopped	服務已停止
+Settings	設定
+Setup	準備工作
+Shortcuts: copy, paste, tabs, screenshot	快速鍵：複製、貼上、分頁、螢幕截圖
+Show desktop	顯示桌面
+Show taps	顯示輕觸位置
+Sideways remote. Off: mouse on the left, screen on the right	橫握遙控器。關閉時：左側滑鼠，右側螢幕
+Skipped characters: {0} — not on the computer's layout	已略過 {0} 個字元 — 電腦的鍵盤配置中沒有這些字元
+Slow	慢
+Small	小
+Smooth	平滑
+So the link doesn't fall asleep with the screen off (Xiaomi: also Autostart and No restrictions)	避免關閉螢幕時連線進入休眠（Xiaomi：另需開啟「自動啟動」並設為「無限制」）
+So the system does not put the link to sleep	避免系統讓連線進入休眠
+Sound	靜音
+Source code and issues	原始碼與問題回報
+Speak — text goes into the field on the screen	說話 — 文字會輸入到螢幕端的欄位
+Speak…	請說話…
+Speech goes straight to the screen (undo available)	語音直接輸入到螢幕端（可以復原）
+Speed	速度
+Starting…	正在啟動…
+Strong	強
+Swipe down: previous video	向下滑：上一部影片
+Swipe left	向左滑
+Swipe left: next photo or tab	向左滑：下一張相片或下一個分頁
+Swipe right	向右滑
+Swipe to unlock	滑動解鎖
+Swipe up after waking (no PIN)	喚醒後向上滑動（未設定 PIN 碼時）
+Swipe up: next video	向上滑：下一部影片
+Switch app	切換應用程式
+Switch greyed out?	開關呈現灰色？
+System	系統
+TV	電視
+TWO ZONES	雙區
+Tap a tile to remove or add it. Hold and drag to reorder. Up to 6 tiles per row.	輕觸圖塊即可移除或新增。按住並拖曳可調整順序。每列最多 6 個圖塊。
+Tap and allow TouchBridge autostart	輕觸並允許 TouchBridge 自動啟動
+Tap center	輕觸中央
+Tap to click	輕觸點擊
+Tap to customize	輕觸即可自訂
+Tap to forget	輕觸即可移除
+Tap to update. Settings are kept	輕觸即可更新，設定會保留
+Tap — home, up — recents, down — notifications. Off: a stray touch won't throw you out of the app	輕觸 — 主畫面，上滑 — 最近使用的應用程式，下滑 — 通知。關閉時：誤觸不會讓您離開應用程式
+Text	文字
+Text for the computer	要傳送到電腦的文字
+Text on the screen	在螢幕端輸入文字
+The Feed tile opens	「短影音」圖塊要開啟的應用程式
+The accessibility service lets TouchBridge tap and scroll for you: move the cursor, click, scroll, type. Nothing goes to the internet — only to your touchpad.\n\nOpen Settings → Accessibility → Downloaded/Installed services → TouchBridge → On.\n\nIf the switch is greyed out (Android 13+): Settings → Apps → TouchBridge → ⋮ top right → “Allow restricted settings”, then enable the service again.	無障礙服務讓 TouchBridge 能替您輕觸和捲動：移動游標、點擊、捲動、輸入文字。資料不會傳送到網際網路，只會傳送到您的觸控板。\n\n請依序開啟：設定 → 無障礙設定 → 已下載的應用程式／已安裝的服務 → TouchBridge → 開啟。\n\n如果開關呈現灰色（Android 13 以上版本）：設定 → 應用程式 → TouchBridge → 右上角的 ⋮ → 「允許受限制的設定」，然後再次開啟這項服務。
+The address and port are shown on the Screen page (Wi‑Fi line).	位址和連接埠會顯示在「螢幕」頁面上（Wi‑Fi 那一行）。
+The device didn't answer. Open TouchBridge → “Screen” on it	裝置沒有回應。請在該裝置上開啟 TouchBridge → 「螢幕」
+The field does not accept text	此欄位不接受文字
+The field has no Enter action	此欄位沒有 Enter 動作
+The remote keeps the last minute of touches — if a gesture misbehaves, send the recording	遙控器會保留最近一分鐘的觸控記錄 — 如果手勢運作異常，請傳送記錄
+The remote now rotates only with the ⟳ button	遙控器現在只能透過 ⟳ 按鈕旋轉
+The screen device needs Android {0} or newer	螢幕端裝置需要 Android {0} 以上版本
+The screen disconnected the remote	螢幕端已中斷與遙控器的連線
+The screen “{0}” shows a code. Enter it here.	螢幕「{0}」上會顯示配對碼，請在這裡輸入。
+This build has no updates	這個版本不提供更新
+This device as the screen	這台裝置作為螢幕時
+This device becomes a touchpad and remote in your hand.	這台裝置會成為您手中的觸控板和遙控器。
+This device is not in Screen role	這台裝置目前不是「螢幕」角色
+This device will be controlled. Place it where it's easy to watch.	這台裝置將受到控制。請放在方便觀看的位置。
+This isn't a TouchBridge screen, or it is closed right now	這不是 TouchBridge 螢幕，或目前已關閉
+This phone does not support Bluetooth mouse mode ({0})	這支手機不支援 Bluetooth 滑鼠模式（{0}）
+This phone's Back = Back on the screen	這支手機的「返回」= 螢幕端的「返回」
+This phone's name: {0}	這支手機的名稱：{0}
+This phone's volume keys change the screen's volume	用這支手機的音量鍵調整螢幕端的音量
+Three fingers down ↓	三指向下滑 ↓
+Three fingers left ←	三指向左滑 ←
+Three fingers right →	三指向右滑 →
+Three fingers up ↑	三指向上滑 ↑
+Three-finger drag	三指拖移
+Three-finger drag, like macOS	三指拖移，與 macOS 相同
+Three-finger gestures	三指手勢
+Three-finger tap	三指輕觸
+Tile labels	圖塊標籤
+Tile set and order	圖塊組合與順序
+Tiles	圖塊
+Tip	提示
+Top bar	頂端列
+Top tile rows	頂端圖塊列數
+TouchBridge Pro — more gestures	TouchBridge Pro — 更多手勢
+TouchBridge updated to 	TouchBridge 已更新至 
+TouchBridge uses the Accessibility Service to tap, swipe, scroll and type on this device — only on commands from your paired remote. It never acts on its own.	TouchBridge 會透過無障礙服務在這台裝置上輕觸、滑動、捲動及輸入文字 — 只會依照已配對遙控器的指令執行，絕不會自行操作。
+Touchpad	觸控板
+Touchpad connected	觸控板已連線
+Trackpad for a computer	電腦觸控板
+Try again	再試一次
+Turn it on below — it is required	請在下方開啟 — 這是必要步驟
+Turn on	開啟
+Turn on Bluetooth	開啟 Bluetooth
+Turn on location for search (Android requirement)	請開啟位置資訊以進行搜尋（Android 的要求）
+Turn on the control service	請開啟控制服務
+Turn on “Record gestures” first	請先開啟「記錄手勢」
+Turn the screen off or on	關閉或開啟螢幕
+Turn the screen off — the volume keys will flip the feed	關閉螢幕 — 音量鍵就能切換影片
+Two buttons in the top right corner, always visible:\n☀ — the phone's screen as dim as possible (gestures work); again — brightness as before\n👁 — hide everything on the remote: it stays on, gestures, volume and the link work, only ☀ and 👁 remain; tap 👁 to bring it all back\na dot by 👁: amber — reconnecting, red — no link\nlink lost — two long buzzes, back — one short	右上角有兩個按鈕，隨時都會顯示：\n☀ — 將螢幕端手機調到最暗（手勢仍可使用）；再按一次 — 恢復原本亮度\n👁 — 隱藏遙控器上的所有內容：螢幕保持開啟，手勢、音量和連線照常運作，只保留 ☀ 和 👁；輕觸 👁 即可全部恢復\n👁 旁的圓點：琥珀色 — 正在重新連線，紅色 — 沒有連線\n連線中斷 — 長震動兩次，恢復連線 — 短震動一次
+Two-finger flick left ←	雙指向左快滑 ←
+Two-finger flick right →	雙指向右快滑 →
+Two-finger tap	雙指輕觸
+Type	輸入
+Type here — the text appears on the screen	在這裡輸入 — 文字會出現在螢幕端
+Type text	輸入文字
+Type with this phone's keyboard	用這支手機的鍵盤輸入
+Under the cursor	游標所在處
+Undo	復原
+Undone	已復原
+Unrestricted battery	電池用量不受限制
+Unrestricted battery for the remote	遙控器電池用量不受限制
+Update	更新
+Used for dragging	已用於拖移
+Version 	版本 
+Version available: 	可用的版本：
+Very smooth (slight lag)	非常平滑（略有延遲）
+Vibration	震動
+Voice	語音
+Voice input needs the microphone	語音輸入需要使用麥克風
+Vol +	音量 +
+Vol −	音量 −
+Volume down	調低音量
+Volume keys flip the feed in ③	在 ③ 中用音量鍵切換影片
+Volume up	調高音量
+Volume up — next video	音量上鍵 — 下一部影片
+Volume {0} — next video	音量{0}鍵 — 下一部影片
+Waiting for the touchpad	正在等待觸控板
+What is this device?	要將這台裝置用作什麼？
+What it reads	讀取的內容
+Where to scroll	捲動位置
+Window overview	視窗總覽
+Wi‑Fi connections	Wi‑Fi 連線
+Wrong code, attempts left: {0}	配對碼錯誤，剩餘嘗試次數：{0}
+Wrong code. A new code is on the screen	配對碼錯誤。螢幕上已顯示新的配對碼
+Xiaomi/Redmi/POCO may stop apps in the background. To keep the screen ready:\n• Security → Permissions → Autostart → TouchBridge — on;\n• Settings → Apps → TouchBridge → Battery saver → No restrictions;\n• In Recents, pull the TouchBridge card down and lock it.	Xiaomi/Redmi/POCO 可能會停止在背景執行的應用程式。為了讓螢幕端隨時就緒：\n• 安全 → 權限 → 自動啟動 → TouchBridge — 開啟；\n• 設定 → 應用程式 → TouchBridge → 省電策略 → 無限制；\n• 在最近使用的應用程式畫面中，將 TouchBridge 卡片往下拉並鎖定。
+Xiaomi: autostart	Xiaomi：自動啟動
+You have the latest version	已是最新版本
+Your phone as a Bluetooth trackpad and keyboard	將手機當作 Bluetooth 觸控板和鍵盤
+Your phone as a Bluetooth trackpad and keyboard for a computer, Mac or TV	將手機當作電腦、Mac 或電視的 Bluetooth 觸控板和鍵盤
+Your phone becomes a trackpad and keyboard for a computer, Mac or TV. Nothing to install there.	手機會變成電腦、Mac 或電視的觸控板和鍵盤，對方無需安裝任何東西。
+a picture of the screen, only while Mini screen is on;	螢幕畫面，僅在「迷你螢幕」開啟時讀取；
+auto	自動
+checking…	正在檢查…
+down	下
+flipped while the screen was off: {0}	關閉螢幕期間已切換：{0}
+macOS, Windows, Linux and TV profiles — your own action for each gesture	macOS、Windows、Linux 和電視設定檔 — 每個手勢都能自訂動作
+ms	毫秒
+no TouchBridge screen	不是 TouchBridge 螢幕
+on-screen labels, to check that a swipe worked — this stays on this device.	螢幕上的標籤，用來確認滑動是否成功 — 這些資料只會留在這台裝置上。
+the list of installed apps, so you can open them from the remote;	已安裝的應用程式清單，讓您能從遙控器開啟應用程式；
+the text in the field you are typing in, so you can type from the remote (never passwords);	您正在輸入的欄位中的文字，讓您能從遙控器輸入（絕不讀取密碼）；
+up	上
+word	字詞
+{0} defaults	還原 {0} 預設值
+{0} fingers {1}	{0} 指 {1}
+{0} min	{0} 分鐘
+{0} s	{0} 秒
+← Desktop	← 桌面
+① Screen — the pad is the screen\na touch lands where you touch\nswipe — scroll · tap — click · double tap — like\nhold — the finger stays down · hold and slide — drag\n	① 螢幕 — 觸控板就是螢幕\n觸碰哪裡就點到哪裡\n滑動 — 捲動 · 輕觸 — 點擊 · 輕觸兩下 — 按讚\n按住 — 手指保持按下 · 按住並滑動 — 拖移\n
+② Mouse\n1 finger — cursor · double tap — click\ntriple tap — double click (like)\nhold — long press\ndouble tap & drag — drag\n	② 滑鼠\n單指 — 游標 · 輕觸兩下 — 點擊\n輕觸三下 — 點兩下（按讚）\n按住 — 長按\n輕觸兩下並拖曳 — 拖移\n
+③ Feed\nany swipe up — next video, down — previous\n(short, long, slow, from the edge — doesn't matter)\nsideways — profile / back · tap — pause · double tap — like\nfinger still — 2× speed · the “×2” tile holds for you\nthe remote's volume keys flip too\nturn the remote's screen off — the volume keys still flip (any mode)\n⟳ — rotate the remote (it doesn't turn by itself) · 👁 — hide everything on the remote's screen	③ 短影音\n任何向上滑動 — 下一部影片，向下 — 上一部\n（短滑、長滑、慢滑、從邊緣滑 — 都可以）\n左右滑 — 個人檔案 / 返回 · 輕觸 — 暫停 · 輕觸兩下 — 按讚\n手指按住不動 — 2× 速度 · 「×2」圖塊可替您按住\n遙控器的音量鍵也能切換影片\n關閉遙控器螢幕 — 音量鍵仍可切換（任何模式）\n⟳ — 旋轉遙控器（不會自動旋轉）· 👁 — 隱藏遙控器螢幕上的所有內容
+◫ Two zones: screen left, mouse right	◫ 雙區：左側螢幕，右側滑鼠
+☀ dims the other phone (the controlled one), not this one	☀ 調暗的是另一支手機（受控制的那支），不是這支

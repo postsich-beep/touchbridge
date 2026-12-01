@@ -1,0 +1,65 @@
+### TITLE (≤30)
+TouchBridge: Phone as Touchpad
+
+### SHORT (≤80)
+Your phone as a touchpad: remote for another phone, trackpad for your computer
+
+### FULL (≤4000)
+Turn your phone into a touchpad. Control a second phone or tablet from your hand, or use your phone as a Mac-style trackpad and keyboard for your computer or TV.
+
+Put one device on a stand, on the table or next to the TV, and control it from the sofa: scroll a video feed, move a cursor, tap, type and dictate without touching its screen. An old phone in a drawer makes a perfect remote.
+
+REMOTE FOR ANOTHER PHONE OR TABLET
+• Install TouchBridge on both devices.
+• On the device you want to control, choose "Screen" and allow the TouchBridge control service.
+• On the other device, choose "Touchpad". It finds the Screen over Bluetooth or the same Wi-Fi network.
+• Enter the 6-digit code shown on the Screen. Next time the devices reconnect by themselves.
+
+FOUR WAYS TO CONTROL
+1 Screen mode: the touchpad is a map of the screen. Touch, swipe and hold exactly where you want.
+2 Mouse mode: a cursor like on a laptop. Double tap to click, hold for a long press, drag, scroll with two fingers.
+3 Feed mode: made for vertical short-video feeds. Any swipe up is the next video, down is the previous one, double tap to like, keep a finger down for 2× speed.
+Two zones: screen on one side, mouse on the other, for a phone held sideways.
+
+A REMOTE THAT WORKS IN YOUR POCKET
+• The touchpad's volume keys flip the feed, even with the touchpad's screen turned off.
+• Dim the controlled screen with one button, or hide everything on the touchpad.
+• Back, Home, Recent apps, notifications, quick settings, volume, play/pause, lock and wake the screen.
+• Tiles for your favourite actions, an app launcher with icons and simple voice commands.
+• Type on the touchpad's keyboard or dictate: the text lands in the field on the Screen.
+
+TRACKPAD FOR YOUR COMPUTER, MAC OR TV
+Your phone connects over Bluetooth as a mouse and keyboard. Nothing to install on the computer.
+• One finger moves the pointer, tap to click, two-finger tap for right click, two fingers to scroll.
+• Tap twice and slide to drag. Type text and dictate in English, German, French, Russian or Ukrainian keyboard layouts.
+• Works with Windows, macOS, Linux, Chromebooks and Android TV (Android 9+; not every phone supports Bluetooth mouse mode).
+
+TOUCHBRIDGE PRO (ONE-TIME PURCHASE)
+• Three- and four-finger gestures for windows, desktops and apps, the way they work on your system.
+• Momentum scrolling and pinch to zoom.
+• Three-finger drag, like on a Mac.
+• Profiles for macOS, Windows, Linux and TV, with your own action for every gesture.
+• Shortcuts: copy, paste, undo, tabs, screenshot, lock.
+One purchase works on all your devices signed in with the same Google account.
+
+PRIVATE BY DESIGN
+• No accounts, no servers, no ads, no analytics.
+• Your devices talk directly over Bluetooth or your local Wi-Fi. The connection is end-to-end encrypted and pairing requires a code.
+• Nothing is sent to the internet or to the developer.
+
+ABOUT THE ACCESSIBILITY SERVICE
+TouchBridge uses the Android Accessibility Service API on the controlled device (Screen) to perform the taps, swipes, scrolling, text input and system actions that you send from your touchpad. It also reads the text field you are typing in (never passwords), the list of installed apps when you open the app launcher, and visible text for a moment to confirm that a feed step happened. This data goes only to your own paired touchpad, encrypted, and is not stored or sent anywhere else. The service never acts on its own. The app explains this in full and asks for your consent before the service is turned on. The trackpad for a computer does not use the Accessibility Service.
+
+REQUIREMENTS
+• Remote mode: two Android devices, phones or tablets. The controlled device needs Android 7.0 or newer; some features need Android 9 or 11.
+• Computer mode: one Android 9+ phone with Bluetooth mouse support and a computer, Mac or TV with Bluetooth.
+
+TouchBridge works with any app and is not affiliated with any of them.
+
+### WHATS_NEW (≤500)
+New in 1.2:
+• Trackpad for your computer, Mac or TV — with Mac-style gestures in TouchBridge Pro
+• 6-digit pairing code
+• 15 new languages
+• Updated for Android 16
+• A clear explanation of what the control service can access, shown before you turn it on

@@ -25,6 +25,7 @@ import ua.touchbridge.core.P
 import ua.touchbridge.core.Prefs
 import ua.touchbridge.core.SavedScreen
 import ua.touchbridge.core.SessionKeys
+import ua.touchbridge.core.Speke
 import ua.touchbridge.core.Status
 import ua.touchbridge.core.VersionException
 import ua.touchbridge.core.Welcome
@@ -226,10 +227,25 @@ object Pad {
 
     private var currentTarget: Target? = null
 
+    /** Идущее сопряжение SPEKE (1.2). */
+    @Volatile private var speke: Speke? = null
+
     fun submitCode(code: String) {
         val k = keys ?: return
         setState(St.CHECKING_CODE)
-        link?.send(P.PAIR_CODE, Out().bytes(k.codeProof(code)).done())
+        if (code.length >= 6) {
+            // 1.2: SPEKE — код не уходит ни в каком виде, который можно перебрать офлайн (2048-битная
+            // арифметика — не в главном потоке)
+            io.post {
+                val sp = Speke(code, k.transcript)
+                speke = sp
+                link?.send(P.PAIR_SPEKE_A, Out().bytes(sp.pub).done())
+            }
+        } else {
+            // старый экран (код короче)
+            speke = null
+            link?.send(P.PAIR_CODE, Out().bytes(k.codeProof(code)).done())
+        }
     }
 
     /** Понятная фраза вместо текста исключения (раньше на экран шёл сырой «read failed, socket might closed»). */
@@ -342,12 +358,30 @@ object Pad {
                 }
             }
             P.PAIR_SHOWN -> { codeLen = if (r.has()) r.u8().coerceIn(3, 8) else 3; setState(St.NEED_CODE) }
+            P.PAIR_SPEKE_B -> {
+                val sp = speke ?: return
+                if (!sp.finish(r.bytes(Speke.LEN), iAmPad = true)) { speke = null; setState(St.NEED_CODE, tr("Не удалось подключиться. Попробуйте ещё раз", "Не вдалося підключитися. Спробуйте ще раз", "Couldn't connect. Please try again")); return }
+                l.send(P.PAIR_SPEKE_C, Out().bytes(sp.padConfirm()).done())
+            }
             P.PAIR_RESULT -> {
                 val res = r.u8()
                 val msg = r.str(1024)
                 when (res) {
                     0 -> {
-                        val key = r.bytes(64)
+                        var key = r.bytes(64)
+                        val sp = speke
+                        if (sp != null) {
+                            speke = null
+                            // экран тоже должен знать K (иначе это подмена) — и только тогда снимаем маску с ключа
+                            val confirm = if (r.has()) r.bytes(64) else ByteArray(0)
+                            if (!Crypto.eq(confirm, sp.screenConfirm())) {
+                                wanted = false
+                                setState(St.FAILED, tr("Не удалось подключиться. Попробуйте ещё раз", "Не вдалося підключитися. Спробуйте ще раз", "Couldn't connect. Please try again"))
+                                l.close("pair")
+                                return
+                            }
+                            key = Speke.xor(key, sp.keyMask())
+                        }
                         val t = currentTarget
                         val sc = SavedScreen(screenId, screenName, key.hex())
                         fillAddress(sc, t, l)

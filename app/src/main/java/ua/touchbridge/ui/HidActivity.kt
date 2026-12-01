@@ -79,6 +79,8 @@ class HidActivity : Base(), Hid.Listener, HidTrack.Ui {
         bar.addView(proPill, LinearLayout.LayoutParams(-2, -2).apply { rightMargin = dpi(4f) })
         bar.addView(iconButton("help", tr("Жесты", "Жести", "Gestures")) { surface.hint = hintText() })
         bar.addView(iconButton("settings", tr("Настройки компьютера", "Налаштування комп'ютера", "Computer settings")) {
+            // в свои настройки — связь с компьютером не рвём
+            toSettings = true
             startActivity(Intent(this, ComputerSettingsActivity::class.java))
         })
         root.addView(bar)
@@ -137,10 +139,19 @@ class HidActivity : Base(), Hid.Listener, HidTrack.Ui {
         layoutParams = LinearLayout.LayoutParams(dpi(48f), dpi(48f))
     }
 
+    private var toSettings = false
+
     override fun onStart() {
         super.onStart()
         Pro.listen(proListener)
         applySettings()
+        toSettings = false
+        if (parked != null && parked === hid) {
+            // вернулись из настроек компьютера — профиль Bluetooth так и работал
+            parked = null
+            render()
+            return
+        }
         if (Build.VERSION.SDK_INT < 28) {
             title.text = tr("Нужен Android 9 или новее", "Потрібен Android 9 або новіший", "Needs Android 9 or newer")
             surface.message = title.text.toString()
@@ -159,7 +170,7 @@ class HidActivity : Base(), Hid.Listener, HidTrack.Ui {
         Pro.unlisten(proListener)
         engine.cancel()
         track?.reset()
-        hid?.stop()
+        if (toSettings && hid != null) parked = hid else hid?.stop()
     }
 
     /** Настройки компьютера → движок и сочетания. */
@@ -406,10 +417,17 @@ class HidActivity : Base(), Hid.Listener, HidTrack.Ui {
 
     override fun onDestroy() {
         speech?.stop()
+        if (parked === hid) release()
         super.onDestroy()
     }
 
     companion object {
+        /** Связь с компьютером, оставленная на время своих настроек. */
+        @Volatile private var parked: Hid? = null
+
+        /** Ни одного окна приложения не видно — отпустить Bluetooth-мышь (App). */
+        fun release() { parked?.stop(); parked = null }
+
         /** Клавиши без Pro: то, без чего не обойтись (Esc, Enter, стрелки). */
         val FREE_KEYS = setOf(Computer.Key.ESC, Computer.Key.ENTER, Computer.Key.TAB, Computer.Key.BACKSPACE, Computer.Key.DELETE,
             Computer.Key.UP, Computer.Key.DOWN, Computer.Key.LEFT, Computer.Key.RIGHT)

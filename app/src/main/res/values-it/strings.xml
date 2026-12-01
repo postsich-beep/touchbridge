@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="service_label">TouchBridge — controllo remoto</string>
+    <string name="a11y_description">TouchBridge tocca, fa swipe, scorre e scrive su questo dispositivo — solo su comando del telecomando associato; non agisce mai da solo. Legge il testo del campo in cui stai scrivendo, l\'elenco delle app installate e le etichette sullo schermo (per verificare che uno swipe sia riuscito). Nulla viene inviato a internet o allo sviluppatore: i dati viaggiano solo tra i tuoi dispositivi, crittografati. Funziona solo mentre questo dispositivo ha il ruolo Schermo.</string>
+</resources>

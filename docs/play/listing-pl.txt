@@ -1,0 +1,62 @@
+### TITLE (≤30)
+TouchBridge: touchpad i pilot
+
+### SHORT (≤80)
+Telefon jako touchpad: pilot do drugiego telefonu i gładzik do komputera
+
+### FULL (≤4000)
+Zamień telefon w touchpad. Steruj z kanapy telefonem lub tabletem na stojaku: przewijaj feed z filmami, przesuwaj kursor, dotykaj, pisz i dyktuj bez dotykania jego ekranu. Albo używaj telefonu jako gładzika w stylu Maca i klawiatury do komputera lub telewizora.
+
+PILOT DO INNEGO TELEFONU LUB TABLETU
+• Zainstaluj TouchBridge na obu urządzeniach.
+• Na urządzeniu, którym chcesz sterować, wybierz „Ekran” i zezwól na usługę sterowania.
+• Na drugim urządzeniu wybierz „Touchpad”. Znajdzie Ekran przez Bluetooth lub w tej samej sieci Wi-Fi.
+• Wpisz 6-cyfrowy kod widoczny na Ekranie. Następnym razem urządzenia połączą się same.
+
+CZTERY SPOSOBY STEROWANIA
+1 Ekran: touchpad to mapa ekranu. Dotykaj, przesuwaj i przytrzymuj dokładnie tam, gdzie chcesz.
+2 Mysz: kursor jak w laptopie. Podwójne dotknięcie to kliknięcie, przytrzymanie to długie naciśnięcie, do tego przeciąganie i przewijanie dwoma palcami.
+3 Feed: do pionowych feedów z krótkimi filmami. Każde przesunięcie w górę to następny film, w dół — poprzedni; podwójne dotknięcie to polubienie, przytrzymany palec — prędkość 2×.
+Dwie strefy: ekran z jednej strony, mysz z drugiej, dla telefonu trzymanego poziomo.
+
+PILOT, KTÓRY DZIAŁA W KIESZENI
+• Przyciski głośności przewijają feed, nawet przy wyłączonym ekranie.
+• Przyciemnij sterowany ekran jednym przyciskiem albo ukryj wszystko na touchpadzie.
+• Wstecz, ekran główny, ostatnie aplikacje, powiadomienia, szybkie ustawienia, głośność, odtwarzanie/pauza, blokowanie i wybudzanie ekranu.
+• Kafelki z ulubionymi akcjami, menu aplikacji z ikonami, polecenia głosowe, pisanie z klawiatury lub dyktowanie.
+
+GŁADZIK DO KOMPUTERA, MACA LUB TELEWIZORA
+Telefon łączy się przez Bluetooth jako mysz i klawiatura. Na komputerze nie trzeba nic instalować.
+• Jeden palec przesuwa wskaźnik, dotknięcie to kliknięcie, dotknięcie dwoma palcami — prawy klik, dwa palce przewijają.
+• Dotknij dwa razy i przesuń, aby przeciągać. Wpisuj i dyktuj tekst w angielskim, niemieckim, francuskim, rosyjskim lub ukraińskim układzie klawiatury.
+• Działa z Windows, macOS, Linux, Chromebookami i Android TV (nie każdy telefon obsługuje tryb myszy Bluetooth).
+
+TOUCHBRIDGE PRO (JEDNORAZOWY ZAKUP)
+• Gesty trzema i czterema palcami do okien, pulpitów i aplikacji — tak, jak działają w twoim systemie.
+• Przewijanie z bezwładnością i powiększanie szczypaniem.
+• Przeciąganie trzema palcami, jak na Macu.
+• Profile dla macOS, Windows, Linux i telewizora, z własną akcją dla każdego gestu.
+• Skróty: kopiuj, wklej, cofnij, karty, zrzut ekranu, blokada.
+Jeden zakup działa na wszystkich twoich urządzeniach z tym samym kontem Google.
+
+PRYWATNOŚĆ OD PODSTAW
+• Bez kont, bez serwerów, bez reklam, bez analityki.
+• Bezpośrednie połączenie przez Bluetooth lub lokalną sieć Wi-Fi, szyfrowane end-to-end; parowanie wymaga kodu.
+• Nic nie jest wysyłane do internetu ani do dewelopera.
+
+O USŁUDZE UŁATWIEŃ DOSTĘPU
+TouchBridge korzysta z interfejsu Android Accessibility Service API (ułatwienia dostępu) na sterowanym urządzeniu (Ekran), aby wykonywać dotknięcia, przesunięcia, przewijanie, wpisywanie tekstu i działania systemowe, które wysyłasz z touchpada. Odczytuje też pole tekstowe, w którym piszesz (nigdy hasła), listę zainstalowanych aplikacji, gdy otwierasz menu aplikacji, oraz przez chwilę widoczny tekst, aby potwierdzić, że feed przewinął się dalej. Te dane trafiają wyłącznie do twojego sparowanego touchpada, w postaci zaszyfrowanej, i nie są nigdzie przechowywane ani wysyłane. Usługa nigdy nie działa samodzielnie. Aplikacja szczegółowo to wyjaśnia i prosi o zgodę, zanim usługa zostanie włączona. Gładzik do komputera nie korzysta z tej usługi.
+
+WYMAGANIA
+• Pilot: dwa urządzenia z Androidem (telefony lub tablety); sterowane wymaga Androida 7.0 lub nowszego, niektóre funkcje — Androida 9 lub 11.
+• Komputer: telefon z Androidem 9+ obsługujący tryb myszy Bluetooth oraz komputer, Mac lub telewizor z Bluetooth.
+
+TouchBridge działa z każdą aplikacją i nie jest powiązany z żadną z nich.
+
+### WHATS_NEW (≤500)
+Nowości w wersji 1.2:
+• Gładzik do komputera, Maca lub telewizora — z gestami w stylu Maca w TouchBridge Pro
+• 6-cyfrowy kod parowania
+• 15 nowych języków
+• Aktualizacja dla Androida 16
+• Jasne wyjaśnienie, do czego ma dostęp usługa sterowania, wyświetlane przed jej włączeniem

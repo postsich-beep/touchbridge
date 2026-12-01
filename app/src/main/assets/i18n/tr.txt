@@ -1,6 +1,12 @@
 # TouchBridge: английский текст TAB перевод (tr)
+\n\nPro: 3 fingers ↑ ↓ ← → — windows and desktops · 4 fingers — your own actions · pinch — zoom · three-finger tap — middle click	\n\nPro: 3 parmak ↑ ↓ ← → — pencereler ve masaüstleri · 4 parmak — kendi eylemleriniz · sıkıştırma — yakınlaştırma · üç parmakla dokunma — orta tık
+1 finger — pointer · tap — click\nTwo-finger tap — right click\nTwo fingers — scroll\nTap twice and slide — drag	1 parmak — imleç · dokunma — tıklama\nİki parmakla dokunma — sağ tık\nİki parmak — kaydırma\nİki kez dokunup kaydırma — sürükleme
+1. Install TouchBridge on both devices (any Android phone or tablet).\n2. On the one you want to control, choose “Screen” and enable the control service.\n3. On the other, choose “Touchpad” — it finds the screen over Bluetooth or Wi‑Fi.\n4. Enter the code shown on the screen. Next time just open the app on both.	1. TouchBridge uygulamasını iki cihaza da yükleyin (herhangi bir Android telefon veya tablet).\n2. Kontrol etmek istediğiniz cihazda “Ekran” rolünü seçin ve kontrol hizmetini açın.\n3. Diğerinde “Dokunmatik yüzey” rolünü seçin — ekranı Bluetooth veya Wi‑Fi üzerinden bulur.\n4. Ekranda görünen kodu girin. Sonraki seferlerde uygulamayı iki cihazda da açmanız yeterli.
 2 fingers: short flick ↑↓ — one step, slide — content follows\nflick → — back · ← — forward · pinch — zoom	2 parmak: kısa hızlı kaydırma ↑↓ — bir adım, sürükleme — içerik parmakları izler\nhızlı kaydırma → — geri · ← — ileri · sıkıştırma — yakınlaştırma
 2 zones	2 bölge
+3- and 4-finger gestures are in Pro	3 ve 4 parmak hareketleri Pro'da
+3- and 4-finger gestures · {0}	3 ve 4 parmak hareketleri · {0}
+3- and 4-finger gestures — windows, desktops, apps	3 ve 4 parmak hareketleri — pencereler, masaüstleri, uygulamalar
 A new version is available	Yeni sürüm mevcut
 A ring where you tap	Dokunduğunuz yerde bir halka
 Acceleration	İvme
@@ -9,11 +15,15 @@ Add and remove like quick-settings tiles	Hızlı Ayarlar kutuları gibi ekleyin 
 Add to bottom	Alta ekle
 Add to top	Üste ekle
 Allow	İzin ver
+Allow TouchBridge to control this device	TouchBridge'in bu cihazı kontrol etmesine izin verin
 Allow finding devices	Cihaz aramaya izin ver
 Allowed touchpads	İzin verilen dokunmatik yüzeyler
 Also accept the pad on the same Wi‑Fi	Aynı Wi‑Fi ağındaki dokunmatik yüzeyi de kabul et
 Another remote connected to the screen	Ekrana başka bir kumanda bağlandı
 App	Uygulama
+App name on the screen device	Ekran cihazındaki uygulamanın adı
+App versions differ — update both devices	Uygulama sürümleri farklı — iki cihazı da güncelleyin
+App windows	Uygulama pencereleri
 App “{0}” not found	“{0}” uygulaması bulunamadı
 Apps	Uygulamalar
 Apps on the screen	Ekrandaki uygulamalar
@@ -22,76 +32,106 @@ Assistant	Asistan
 Auto update	Otomatik güncelleme
 Available	Kullanılabilir
 Back	Geri
-Bluetooth mouse and keyboard, no app on the other device	Bluetooth fare ve klavye, diğer cihazda uygulama gerekmez
+Below normal	Normalin altında
 Bottom bar — under the thumb	Alt çubuk — başparmağın altında
+Buy	Satın al
+Buy — {0}	Satın al — {0}
 Cancel	İptal
 Center cursor	İmleci ortala
 Change role	Rolü değiştir
 Check GitHub for new versions	GitHub'da yeni sürümleri denetle
+Check again	Tekrar denetle
 Check for update	Güncellemeleri denetle
+Checking purchases…	Satın alımlar denetleniyor…
 Checking…	Denetleniyor…
 Clear	Temizle
 Click	Tıkla
+Clicks	Tıklamalar
 Close	Kapat
+Close tab	Sekmeyi kapat
 Code for the touchpad	Dokunmatik yüzey için kod
 Code from the screen	Ekrandaki kod
 Command	Komut
 Command not recognized	Komut anlaşılamadı
+Commands work in English, Russian and Ukrainian: “back”, “louder”, “next video”, “open camera”	Komutlar İngilizce, Rusça ve Ukraynaca anlaşılır: “back”, “louder”, “next video”, “open camera”
+Computer	Bilgisayar
+Computer settings	Bilgisayar ayarları
 Confirm the installation in the system dialog	Sistem penceresinde yüklemeyi onaylayın
 Connect	Bağlan
 Connect a new touchpad	Yeni dokunmatik yüzey bağla
 Connect by IP	IP ile bağlan
 Connected	Bağlandı
-Connected: 	Bağlı: 
 Connecting	Bağlanıyor
 Connecting…	Bağlanıyor…
 Connection	Bağlantı
 Connection lost, reconnecting…	Bağlantı koptu, yeniden bağlanıyor…
 Connection notification	Bağlantı bildirimi
+Content follows your fingers, like a Mac	İçerik, Mac'teki gibi parmaklarınızı takip eder
 Control a phone or tablet from a distance. The second device becomes a touchpad and remote.	Bir telefonu veya tableti uzaktan kontrol edin. İkinci cihaz dokunmatik yüzey ve kumandaya dönüşür.
 Control screen	Kontrol edilecek ekran
 Control service	Kontrol hizmeti
+Copy	Kopyala
 Could not open	Açılamadı
+Couldn't connect. Please try again	Bağlanılamadı. Lütfen tekrar deneyin
 Cursor size	İmleç boyutu
 Cursor smoothing	İmleç yumuşatma
 Cursor speed	İmleç hızı
+Cut	Kes
 Dark pad, minimum brightness	Karanlık yüzey, en düşük parlaklık
 Default	Varsayılan
+Desktop →	Masaüstü →
+Detect from its name	Adından algıla
+Dictate	Dikte et
 Didn't catch that, try again	Anlaşılamadı, tekrar deneyin
+Didn't work	Başarısız oldu
 Different TouchBridge versions. Update the app on both devices	TouchBridge sürümleri farklı. Uygulamayı iki cihazda da güncelleyin
 Dim screen	Ekranı karart
 Disconnect	Bağlantıyı kes
 Disconnect the remote from “{0}”?	Kumandanın “{0}” ile bağlantısı kesilsin mi?
 Disconnect the touchpad	Dokunmatik yüzeyin bağlantısını kes
+Done	Bitti
 Double tap the center	Ortaya çift dokun
 Double-tap a text field on the screen	Ekrandaki bir metin alanına çift dokunun
 Down — next video, up — previous. No need to look at the remote	Aşağı — sonraki video, yukarı — önceki. Kumandaya bakmanıza gerek yok
 Downloading update…	Güncelleme indiriliyor…
-E.g. “back”, “louder”, “next”, “open YouTube”	Örn. (İngilizce): “back”, “louder”, “next”, “open YouTube”
+E.g. “back”, “louder”, “next video”, “open camera”	Örn. (İngilizce): “back”, “louder”, “next video”, “open camera”
 Empty: repeat the gesture on the remote and come back	Boş: hareketi kumandada tekrarlayın ve geri dönün
 Enabled	Açık
+Enter needs Android 11+	Enter için Android 11+ gerekir
 Enter the code on the touchpad	Kodu dokunmatik yüzeye girin
+Everything is hidden, the remote still works. Tap 👁 in the corner to show it	Her şey gizlendi, kumanda çalışmaya devam ediyor. Göstermek için köşedeki 👁 simgesine dokunun
 FEED	AKIŞ
+Fast	Hızlı
+Faster	Daha hızlı
 Feed	Akış
 Feedback for clicks and gestures	Tıklamalar ve hareketler için geri bildirim
+Find	Bul
+Find TouchBridge → On → Allow, then press Back	TouchBridge'i bulun → Açık → İzin ver, ardından Geri tuşuna basın
+Find TouchBridge → “Unrestricted”	TouchBridge'i bulun → “Kısıtlanmamış”
 Find a screen to control	Kontrol edilecek ekranı bulun
 Find another…	Başkasını bul…
 First tap a text field on the screen	Önce ekrandaki bir metin alanına dokunun
+Flick and let go — the page keeps gliding; a touch stops it	Hızlıca kaydırıp bırakın — sayfa kaymaya devam eder; dokunmak onu durdurur
 Flip the page to the left	Sayfayı sola çevir
 Flip the page to the right	Sayfayı sağa çevir
 Forget	Unut
 Forget this screen? A code will be needed to connect again.	Bu ekran unutulsun mu? Yeniden bağlanmak için kod gerekecek.
 Forget this touchpad? It will need a code to connect again.	Bu dokunmatik yüzey unutulsun mu? Yeniden bağlanmak için kod gerekecek.
 Forward	İleri
+Gentle	Hafif
 Gesture hints	Hareket ipuçları
 Gestures	Hareketler
+Google Play is unavailable right now	Google Play şu anda kullanılamıyor
+Google Play purchases aren't available on this phone right now. Check that you're signed in to the Play Store and online.	Google Play satın alımları şu anda bu telefonda kullanılamıyor. Play Store'da oturum açtığınızdan ve internete bağlı olduğunuzdan emin olun.
 Hide	Gizle
 Hide cursor after	İmleci gizleme süresi
 Home	Ana ekran
 How it works	Nasıl çalışır
 How to use	Nasıl kullanılır
+I agree	Kabul ediyorum
 In any mode: turn the screen off with the power key — the link stays, each press is one video with a buzz. Disconnects after 20 min without presses	Her modda: ekranı güç tuşuyla kapatın — bağlantı sürer, her basış titreşimle bir video geçer. 20 dk basılmazsa bağlantı kesilir
 In ① and ② — the screen's volume	① ve ②'de — ekranın ses düzeyi
+In ② click with a double tap. For single taps turn on “Tap to click” in Settings	② modunda tıklama çift dokunmayla yapılır. Tek dokunuşla tıklamak için Ayarlar'da “Dokunarak tıklama” ayarını açın
 Insert	Ekle
 Insert as text	Metin olarak ekle
 Insert right away	Hemen ekle
@@ -101,63 +141,87 @@ Keep screen on while connected	Bağlıyken ekranı açık tut
 Keep the remote awake	Kumanda ekranını açık tut
 Keeps a finger on the screen edge — short-video feeds play at 2×. The finger returns by itself after every swipe (Android 8+ on the screen)	Parmağı ekranın kenarında tutar — kısa video akışları 2× hızda oynar. Her kaydırmadan sonra parmak kendiliğinden geri döner (ekran cihazında Android 8+)
 Keyboard	Klavye
-Keyboard layout on the PC	Bilgisayardaki klavye düzeni
+Keyboard layout	Klavye düzeni
+Keyboard layout on the computer	Bilgisayardaki klavye düzeni
+Keyboard layout on the computer: {0} (tap to change)	Bilgisayardaki klavye düzeni: {0} (değiştirmek için dokunun)
+Keys	Tuşlar
 Lab	Deneysel
-Lab: the pad as a Bluetooth mouse, no app needed on the other device	Deneysel: dokunmatik yüzey Bluetooth fare olur, diğer cihazda uygulama gerekmez
 Language	Dil
 Large	Büyük
 Later	Sonra
 Launch apps on the screen	Ekranda uygulama başlatın
-Layout: 	Düzen: 
 Like	Beğen
+Like a Mac	Mac'teki gibi
+Like macOS. Window gestures then use four fingers	macOS'teki gibi. Pencere hareketleri bu durumda dört parmakla yapılır
+Listen again	Tekrar dinle
 Loading…	Yükleniyor…
+Lock	Kilitle
 Long press	Uzun bas
 Long press to forget	Unutmak için uzun basın
+Long press — right click	Uzun basma — sağ tık
 Looking for screens nearby…	Yakındaki ekranlar aranıyor…
 MOUSE	FARE
 Make the phone's screen as dim as possible (gestures still work); again — brightness as before	Telefonun ekranını olabildiğince karartır (hareketler çalışmaya devam eder); tekrar — parlaklık eski haline döner
 Make this device the screen	Bu cihazı ekran yap
 Make this device the touchpad	Bu cihazı dokunmatik yüzey yap
-Make visible	Görünür yap
+Make visible (2 min)	Görünür yap (2 dk)
+Make visible (5 min)	Görünür yap (5 dk)
 Medium	Orta
 Microphone error	Mikrofon hatası
+Middle click	Orta tık
 Mini screen	Mini ekran
 Mini screen needs Android 11+ on the screen	Mini ekran için ekran cihazında Android 11+ gerekir
 Mini screen: frames per second	Mini ekran: saniyedeki kare sayısı
 Mode ① Screen: the pad is the screen. A touch lands where you touch; hold and it stays down	① Ekran modu: yüzey, ekranın kendisidir. Nereye dokunursanız dokunma oraya gider; basılı tutarsanız basılı kalır
 Mode ②: trackpad with a cursor, two fingers scroll any way	② modu: imleçli dokunmatik yüzey, iki parmak her yöne kaydırır
 Mode ③ Feed and open the feed app (set in Settings): any swipe up — next video	③ Akış modu ve akış uygulamasını açar (Ayarlar'da seçilir): yukarı her kaydırma — sonraki video
+Momentum	Eylemsizlik
+Momentum scrolling and pinch to zoom	Eylemsizlikli kaydırma ve sıkıştırarak yakınlaştırma
 More	Daha fazla
 Mouse	Fare
 Mouse\n1 finger — cursor\ndouble tap — click (open)\nhold — long press\n2 fingers — scroll	Fare\n1 parmak — imleç\nçift dokunma — tıklama (açma)\nbasılı tutma — uzun basma\n2 parmak — kaydırma
-Mouse for PC and TV	Bilgisayar ve TV için fare
+Mute	Sesi kapat
 Mute or unmute	Sesi kapat veya aç
 My screens	Ekranlarım
 Name in search: 	Aramada görünen ad: 
+Natural	Doğal
 Nearby	Yakındakiler
 Needs Android 9 or newer	Android 9 veya üstü gerekli
 Needs the “Nearby devices” permission	“Yakındaki cihazlar” izni gerekli
+New tab	Yeni sekme
 Next item	Sonraki
 Next track	Sonraki parça
 Night	Gece
 No action	İşlem yok
+No active text field — double-tap a field first	Etkin metin alanı yok — bir alana iki kez dokunun
 No address for this screen	Bu ekranın adresi yok
 No assistant found	Asistan bulunamadı
+No computer connected	Bağlı bilgisayar yok
 No internet for recognition. Download the offline language in Google settings	Tanıma için internet yok. Google ayarlarından çevrimdışı dili indirin
 No microphone permission	Mikrofon izni yok
 No speech recognition service. Install or enable the Google app	Konuşma tanıma hizmeti yok. Google uygulamasını yükleyin veya etkinleştirin
 None yet. The first touchpad connects with a code.	Henüz yok. İlk dokunmatik yüzey kodla bağlanır.
-Not connected	Bağlı değil
+Normal	Normal
+Not now	Şimdi değil
+Nothing	Hiçbiri
 Nothing (mode ③ only)	Hiçbiri (yalnızca ③ modu)
-Nothing found. Open “Screen” on the other device and tap “Search again”.	Hiçbir şey bulunamadı. Diğer cihazda “Ekran” bölümünü açıp “Tekrar ara” düğmesine dokunun.
+Nothing found. On the other device tap “Make visible” in TouchBridge, then tap “Search again” here.	Hiçbir şey bulunamadı. Diğer cihazda TouchBridge'de “Görünür yap” düğmesine, ardından burada “Tekrar ara” düğmesine dokunun.
+Nothing goes to the internet or to the developer. Data travels only between your devices, encrypted. You can turn it off at any time in Settings → Accessibility.	İnternete veya geliştiriciye hiçbir şey gönderilmez. Veriler yalnızca cihazlarınız arasında, şifrelenmiş olarak aktarılır. Hizmeti istediğiniz zaman Ayarlar → Erişilebilirlik bölümünden kapatabilirsiniz.
 Notifs	Bildirimler
 Off	Kapalı
 Off (instant)	Kapalı (anında)
+Off — exactly with the finger	Kapalı — imleç parmağı birebir izler
 Off: click only with a double tap	Kapalı: yalnızca çift dokunmayla tıklama
 Off: content follows the fingers, like a Mac	Kapalı: içerik, Mac'teki gibi parmakları takip eder
 Off: volume down — next, up — previous	Kapalı: ses kısma — sonraki, ses açma — önceki
+On	Açık
+On the computer, Mac or TV open Bluetooth settings → “Add device” and pick “{0}”. Or tap the computer below if it was connected before.	Bilgisayarda, Mac'te veya TV'de Bluetooth ayarlarını açın → “Cihaz ekle” seçeneğine dokunup “{0}” öğesini seçin. Daha önce bağlandıysa aşağıdaki bilgisayara da dokunabilirsiniz.
+On the other device open TouchBridge → “Screen”. It shows its name and becomes visible. The screen will ask for a one-time code.	Diğer cihazda TouchBridge → “Ekran” bölümünü açın. Cihaz adını gösterir ve görünür olur. Ekran tek seferlik bir kod isteyecek.
 On the screen device open TouchBridge and tap “Connect a new touchpad”	Ekran cihazında TouchBridge uygulamasını açıp “Yeni dokunmatik yüzey bağla” düğmesine dokunun
+One purchase, forever, on all your devices with this Google account.	Tek satın alma, süresiz; bu Google hesabını kullanan tüm cihazlarınızda geçerli.
+One-time purchase	Tek seferlik satın alma
 Only with the ⟳ button	Yalnızca ⟳ düğmesiyle
+Open TouchBridge and allow control	TouchBridge'i açın ve kontrole izin verin
 Open TouchBridge on the screen device	TouchBridge uygulamasını ekran cihazında açın
 Open app info → ⋮ → “Allow restricted settings”	Uygulama bilgilerini açın → ⋮ → “Kısıtlanmış ayarlara izin verme”
 Open my role on start	Açılışta rolümü aç
@@ -166,18 +230,27 @@ Opening “{0}”	“{0}” açılıyor
 Opening: 	Açılıyor: 
 Optional: shows who is connected, with a Disconnect button	İsteğe bağlı: kimin bağlı olduğunu ve “Bağlantıyı kes” düğmesini gösterir
 Other devices	Diğer cihazlar
+Paste	Yapıştır
+Payment is still in progress — Pro turns on once Play confirms it.	Ödeme hâlâ işleniyor — Play onayladığında Pro açılacak.
+Pinch to zoom is in Pro	Sıkıştırarak yakınlaştırma Pro'da
+Play / pause	Oynat / duraklat
 Play/Pause	Oynat/Duraklat
+Pointer	İmleç
 Power menu	Güç menüsü
 Prev item	Önceki
 Prev track	Önceki parça
+Previous track	Önceki parça
+Privacy policy	Gizlilik politikası
+Pro is on. Thank you!	Pro açık. Teşekkürler!
 Quick set.	Hızlı Ayarlar
 Ready	Hazır
-Ready. On the PC/TV open Bluetooth and connect this phone — or pick a device below.	Hazır. Bilgisayarda/TV'de Bluetooth'u açıp bu telefonu bağlayın — veya aşağıdan bir cihaz seçin.
 Recents	Son uygulamalar
 Recognition error ({0})	Tanıma hatası ({0})
 Recognition language	Tanıma dili
 Recognizer busy, try again	Tanıma hizmeti meşgul, tekrar deneyin
 Record gestures	Hareketleri kaydet
+Redo	Yeniden yap
+Refresh	Yenile
 Remote	Kumanda
 Remote Back key	Kumandanın Geri tuşu
 Remote connected · {0}	Kumanda bağlı · {0}
@@ -185,8 +258,11 @@ Remote rotation	Kumanda yönü
 Remote screen off — volume keys flip the feed	Kumanda ekranı kapalı — ses tuşları akışı kaydırır
 Remote screen off: the volume keys flip the feed	Kumanda ekranı kapalı: ses tuşları akışı kaydırır
 Remote volume keys	Kumandanın ses tuşları
+Reopen tab	Sekmeyi geri aç
 Reset to default	Varsayılana sıfırla
+Restore	Geri yükle
 Reverse scrolling	Ters kaydırma
+Right click is always a two-finger tap too	Sağ tık her zaman iki parmakla dokunarak da yapılabilir
 Rotate	Döndür
 Rotate the remote upright ↔ sideways. It no longer turns by itself when tilted (same as the ⟳ button by the modes)	Kumandayı döndürür: dikey ↔ yatay. Eğildiğinde artık kendiliğinden dönmez (modların yanındaki ⟳ düğmesiyle aynı)
 SCREEN	EKRAN
@@ -201,8 +277,10 @@ Screen — this zone is the screen\na touch lands where you touch\nswipe — scr
 Screenshot	Ekran görüntüsü
 Screenshot (Android 9+)	Ekran görüntüsü (Android 9+)
 Scroll speed	Kaydırma hızı
+Scrolling	Kaydırma
 Search	Ara
 Search again	Tekrar ara
+Select all	Tümünü seç
 Send	Gönder
 Send gesture recording	Hareket kaydını gönder
 Send recording	Kaydı gönder
@@ -210,8 +288,12 @@ Service is off	Hizmet kapalı
 Service stopped	Hizmet durduruldu
 Settings	Ayarlar
 Setup	Kurulum
+Shortcuts: copy, paste, tabs, screenshot	Kısayollar: kopyala, yapıştır, sekmeler, ekran görüntüsü
+Show desktop	Masaüstünü göster
 Show taps	Dokunmaları göster
 Sideways remote. Off: mouse on the left, screen on the right	Yatay kumanda. Kapalı: solda fare, sağda ekran
+Skipped characters: {0} — not on the computer's layout	Atlanan karakter: {0} — bilgisayarın klavye düzeninde yok
+Slow	Yavaş
 Small	Küçük
 Smooth	Yumuşak
 So the link doesn't fall asleep with the screen off (Xiaomi: also Autostart and No restrictions)	Ekran kapalıyken bağlantı uykuya geçmesin diye (Xiaomi: ayrıca “Otomatik başlatma” ve “Kısıtlama yok”)
@@ -221,7 +303,9 @@ Source code and issues	Kaynak kod ve sorunlar
 Speak — text goes into the field on the screen	Konuşun — metin ekrandaki alana yazılır
 Speak…	Konuşun…
 Speech goes straight to the screen (undo available)	Söyledikleriniz doğrudan ekrana gider (geri alınabilir)
+Speed	Hız
 Starting…	Başlatılıyor…
+Strong	Güçlü
 Swipe down: previous video	Aşağı kaydır: önceki video
 Swipe left	Sola kaydır
 Swipe left: next photo or tab	Sola kaydır: sonraki fotoğraf veya sekme
@@ -229,39 +313,49 @@ Swipe right	Sağa kaydır
 Swipe to unlock	Kaydırarak kilidi aç
 Swipe up after waking (no PIN)	Ekran açılınca yukarı kaydırır (PIN olmadan)
 Swipe up: next video	Yukarı kaydır: sonraki video
+Switch app	Uygulama değiştir
 Switch greyed out?	Anahtar gri mi?
-System	Sistem varsayılanı
+System	Sistem
+TV	TV
 TWO ZONES	İKİ BÖLGE
 Tap a tile to remove or add it. Hold and drag to reorder. Up to 6 tiles per row.	Kaldırmak veya eklemek için bir kutuya dokunun. Sıralamak için basılı tutup sürükleyin. Her satırda en fazla 6 kutu.
 Tap and allow TouchBridge autostart	Dokunun ve TouchBridge için otomatik başlatmaya izin verin
 Tap center	Ortaya dokun
 Tap to click	Dokunarak tıklama
+Tap to customize	Özelleştirmek için dokunun
 Tap to forget	Unutmak için dokunun
-Tap to install	Yüklemek için dokunun
 Tap to update. Settings are kept	Güncellemek için dokunun. Ayarlar korunur
 Tap — home, up — recents, down — notifications. Off: a stray touch won't throw you out of the app	Dokunma — ana ekran, yukarı — son uygulamalar, aşağı — bildirimler. Kapalı: yanlışlıkla dokunmak sizi uygulamadan çıkarmaz
 Text	Metin
-Text for the PC	Bilgisayar için metin
+Text for the computer	Bilgisayar için metin
 Text on the screen	Ekrandaki metin
 The Feed tile opens	“Akış” kutusunun açacağı uygulama
 The accessibility service lets TouchBridge tap and scroll for you: move the cursor, click, scroll, type. Nothing goes to the internet — only to your touchpad.\n\nOpen Settings → Accessibility → Downloaded/Installed services → TouchBridge → On.\n\nIf the switch is greyed out (Android 13+): Settings → Apps → TouchBridge → ⋮ top right → “Allow restricted settings”, then enable the service again.	Erişilebilirlik hizmeti, TouchBridge'in sizin yerinize dokunmasını ve kaydırmasını sağlar: imleci hareket ettirme, tıklama, kaydırma, yazma. Hiçbir veri internete gitmez — yalnızca dokunmatik yüzeyinize gider.\n\nAyarlar → Erişilebilirlik → İndirilen uygulamalar/Yüklü hizmetler → TouchBridge → Açık yolunu izleyin.\n\nAnahtar griyse (Android 13+): Ayarlar → Uygulamalar → TouchBridge → sağ üstteki ⋮ → “Kısıtlanmış ayarlara izin verme”, ardından hizmeti tekrar açın.
 The address and port are shown on the Screen page (Wi‑Fi line).	Adres ve bağlantı noktası “Ekran” sayfasında (Wi‑Fi satırı) gösterilir.
+The device didn't answer. Open TouchBridge → “Screen” on it	Cihaz yanıt vermedi. Cihazda TouchBridge → “Ekran” bölümünü açın
+The field does not accept text	Alan metin kabul etmiyor
+The field has no Enter action	Alanın Enter işlemi yok
 The remote keeps the last minute of touches — if a gesture misbehaves, send the recording	Kumanda son bir dakikadaki dokunmaları saklar — bir hareket hatalı çalışırsa kaydı gönderin
 The remote now rotates only with the ⟳ button	Kumanda artık yalnızca ⟳ düğmesiyle döner
 The screen device needs Android {0} or newer	Ekran cihazında Android {0} veya üstü gerekir
 The screen disconnected the remote	Ekran, kumandanın bağlantısını kesti
+The screen “{0}” shows a code. Enter it here.	“{0}” ekranında bir kod görünüyor. Kodu buraya girin.
 This build has no updates	Bu derleme güncelleme almaz
 This device as the screen	Bu cihaz ekran olarak
 This device becomes a touchpad and remote in your hand.	Bu cihaz elinizde dokunmatik yüzey ve kumanda olur.
 This device is not in Screen role	Bu cihaz “Ekran” rolünde değil
 This device will be controlled. Place it where it's easy to watch.	Bu cihaz kontrol edilecek. Rahatça izleyebileceğiniz bir yere koyun.
+This isn't a TouchBridge screen, or it is closed right now	Bu bir TouchBridge ekranı değil veya şu anda kapalı
 This phone does not support Bluetooth mouse mode ({0})	Bu telefon Bluetooth fare modunu desteklemiyor ({0})
 This phone's Back = Back on the screen	Bu telefonun Geri tuşu = ekrandaki Geri
+This phone's name: {0}	Bu telefonun adı: {0}
 This phone's volume keys change the screen's volume	Bu telefonun ses tuşları ekranın ses düzeyini değiştirir
 Three fingers down ↓	Üç parmak aşağı ↓
 Three fingers left ←	Üç parmak sola ←
 Three fingers right →	Üç parmak sağa →
 Three fingers up ↑	Üç parmak yukarı ↑
+Three-finger drag	Üç parmakla sürükleme
+Three-finger drag, like macOS	macOS'teki gibi üç parmakla sürükleme
 Three-finger gestures	Üç parmak hareketleri
 Three-finger tap	Üç parmakla dokunma
 Tile labels	Kutu etiketleri
@@ -270,10 +364,12 @@ Tiles	Kutular
 Tip	İpucu
 Top bar	Üst çubuk
 Top tile rows	Üstteki kutu satırları
-TouchBridge update ready	TouchBridge güncellemesi hazır
+TouchBridge Pro — more gestures	TouchBridge Pro — daha fazla hareket
 TouchBridge updated to 	TouchBridge güncellendi: sürüm 
+TouchBridge uses the Accessibility Service to tap, swipe, scroll and type on this device — only on commands from your paired remote. It never acts on its own.	TouchBridge, bu cihazda dokunmak, kaydırma hareketi yapmak, sayfayı kaydırmak ve yazı yazmak için erişilebilirlik hizmetini kullanır — yalnızca eşlenmiş kumandanızdan gelen komutlarla. Hiçbir zaman kendi başına işlem yapmaz.
 Touchpad	Dokunmatik yüzey
 Touchpad connected	Dokunmatik yüzey bağlandı
+Trackpad for a computer	Bilgisayar için dokunmatik yüzey
 Try again	Tekrar dene
 Turn it on below — it is required	Aşağıdan açın — bu gereklidir
 Turn on	Aç
@@ -289,6 +385,7 @@ Two-finger flick right →	İki parmakla sağa hızlı kaydırma →
 Two-finger tap	İki parmakla dokunma
 Type	Yaz
 Type here — the text appears on the screen	Buraya yazın — metin ekranda görünür
+Type text	Metin yaz
 Type with this phone's keyboard	Bu telefonun klavyesiyle yazın
 Under the cursor	İmlecin altında
 Undo	Geri al
@@ -296,9 +393,7 @@ Undone	Geri alındı
 Unrestricted battery	Kısıtlanmamış pil kullanımı
 Unrestricted battery for the remote	Kumanda için kısıtlanmamış pil kullanımı
 Update	Güncelle
-Update failed	Güncelleme başarısız oldu
-Update file is corrupted	Güncelleme dosyası bozuk
-Updates	Güncellemeler
+Used for dragging	Sürükleme için kullanılıyor
 Version 	Sürüm 
 Version available: 	Yeni sürüm mevcut: 
 Very smooth (slight lag)	Çok yumuşak (hafif gecikme)
@@ -307,28 +402,45 @@ Voice	Sesli giriş
 Voice input needs the microphone	Sesli giriş için mikrofon gerekli
 Vol +	Ses +
 Vol −	Ses −
+Volume down	Sesi kıs
 Volume keys flip the feed in ③	Ses tuşları ③'te akışı kaydırır
+Volume up	Sesi aç
 Volume up — next video	Ses açma tuşu — sonraki video
 Volume {0} — next video	Ses {0} tuşu — sonraki video
-Waiting for a new pad — make visible	Yeni dokunmatik yüzey bekleniyor — görünür yap
 Waiting for the touchpad	Dokunmatik yüzey bekleniyor
 What is this device?	Bu cihazın rolü ne olacak?
+What it reads	Neleri okur
 Where to scroll	Kaydırma konumu
+Window overview	Pencerelere genel bakış
 Wi‑Fi connections	Wi‑Fi bağlantıları
 Wrong code, attempts left: {0}	Yanlış kod, kalan deneme: {0}
 Wrong code. A new code is on the screen	Yanlış kod. Ekranda yeni bir kod var
 Xiaomi/Redmi/POCO may stop apps in the background. To keep the screen ready:\n• Security → Permissions → Autostart → TouchBridge — on;\n• Settings → Apps → TouchBridge → Battery saver → No restrictions;\n• In Recents, pull the TouchBridge card down and lock it.	Xiaomi/Redmi/POCO arka plandaki uygulamaları durdurabilir. Ekranın hazır kalması için:\n• Güvenlik → İzinler → Otomatik başlatma → TouchBridge — açık;\n• Ayarlar → Uygulamalar → TouchBridge → Pil tasarrufu → Kısıtlama yok;\n• Son uygulamalarda TouchBridge kartını aşağı çekip kilitleyin.
 Xiaomi: autostart	Xiaomi: otomatik başlatma
 You have the latest version	En son sürümü kullanıyorsunuz
+Your phone as a Bluetooth trackpad and keyboard	Telefonunuz Bluetooth üzerinden dokunmatik yüzey ve klavye olur
+Your phone as a Bluetooth trackpad and keyboard for a computer, Mac or TV	Telefonunuz bilgisayar, Mac veya TV için Bluetooth dokunmatik yüzey ve klavye olur
+Your phone becomes a trackpad and keyboard for a computer, Mac or TV. Nothing to install there.	Telefonunuz bilgisayar, Mac veya TV için dokunmatik yüzey ve klavye olur. O cihaza hiçbir şey yüklemeniz gerekmez.
+a picture of the screen, only while Mini screen is on;	ekranın görüntüsü — yalnızca Mini ekran açıkken;
+auto	otomatik
 checking…	denetleniyor…
 down	kısma
-eng	eng
 flipped while the screen was off: {0}	ekran kapalıyken geçilen video: {0}
+macOS, Windows, Linux and TV profiles — your own action for each gesture	macOS, Windows, Linux ve TV profilleri — her hareket için kendi eyleminiz
 ms	ms
 no TouchBridge screen	TouchBridge ekranı değil
+on-screen labels, to check that a swipe worked — this stays on this device.	ekrandaki yazılar — kaydırmanın işe yaradığını kontrol etmek için; bunlar bu cihazda kalır.
+the list of installed apps, so you can open them from the remote;	yüklü uygulamaların listesi — onları kumandadan açabilmeniz için;
+the text in the field you are typing in, so you can type from the remote (never passwords);	yazı yazdığınız alandaki metin — kumandadan yazabilmeniz için (şifreler asla okunmaz);
 up	açma
 word	kelime
+{0} defaults	{0} varsayılanları
+{0} fingers {1}	{0} parmak {1}
+{0} min	{0} dk
+{0} s	{0} sn
+← Desktop	← Masaüstü
 ① Screen — the pad is the screen\na touch lands where you touch\nswipe — scroll · tap — click · double tap — like\nhold — the finger stays down · hold and slide — drag\n	① Ekran — yüzey, ekranın kendisidir\nnereye dokunursanız dokunma oraya gider\nkaydırma — sayfayı kaydırır · dokunma — tıklama · çift dokunma — beğeni\nbasılı tutma — parmak basılı kalır · tutup kaydırma — sürükleyip bırakma\n
 ② Mouse\n1 finger — cursor · double tap — click\ntriple tap — double click (like)\nhold — long press\ndouble tap & drag — drag\n	② Fare\n1 parmak — imleç · çift dokunma — tıklama\nüç kez dokunma — çift tıklama (beğeni)\nbasılı tutma — uzun basma\nçift dokunup sürükleme — sürükleyip bırakma\n
 ③ Feed\nany swipe up — next video, down — previous\n(short, long, slow, from the edge — doesn't matter)\nsideways — profile / back · tap — pause · double tap — like\nfinger still — 2× speed · the “×2” tile holds for you\nthe remote's volume keys flip too\nturn the remote's screen off — the volume keys still flip (any mode)\n⟳ — rotate the remote (it doesn't turn by itself) · 👁 — hide everything on the remote's screen	③ Akış\nyukarı her kaydırma — sonraki video, aşağı — önceki\n(kısa, uzun, yavaş, kenardan — fark etmez)\nyana — profil / geri · dokunma — duraklat · çift dokunma — beğeni\nparmak sabit — 2× hız · “×2” kutusu sizin yerinize tutar\nkumandanın ses tuşları da video geçirir\nkumandanın ekranını kapatın — ses tuşları yine video geçirir (her modda)\n⟳ — kumandayı döndür (kendiliğinden dönmez) · 👁 — kumanda ekranındaki her şeyi gizle
 ◫ Two zones: screen left, mouse right	◫ İki bölge: solda ekran, sağda fare
+☀ dims the other phone (the controlled one), not this one	☀ bu telefonu değil, diğer telefonu (kontrol edileni) karartır

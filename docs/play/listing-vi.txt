@@ -1,0 +1,65 @@
+### TITLE (≤30)
+TouchBridge: Bàn di chuột
+
+### SHORT (≤80)
+Biến điện thoại thành bàn di chuột: điều khiển điện thoại khác và máy tính
+
+### FULL (≤4000)
+Biến điện thoại của bạn thành bàn di chuột. Điều khiển điện thoại hoặc máy tính bảng thứ hai ngay trên tay, hoặc dùng điện thoại làm bàn di chuột kiểu Mac và bàn phím cho máy tính hoặc TV.
+
+Đặt một thiết bị trên giá đỡ, trên bàn hoặc cạnh TV và điều khiển từ ghế sofa: lướt bảng tin video, di chuyển con trỏ, nhấn, nhập văn bản và đọc chính tả mà không cần chạm vào màn hình.
+
+ĐIỀU KHIỂN ĐIỆN THOẠI HOẶC MÁY TÍNH BẢNG KHÁC
+• Cài TouchBridge trên cả hai thiết bị.
+• Trên thiết bị bạn muốn điều khiển, chọn "Màn hình" và cho phép dịch vụ điều khiển TouchBridge.
+• Trên thiết bị còn lại, chọn "Bàn di chuột". Ứng dụng sẽ tìm Màn hình qua Bluetooth hoặc cùng mạng Wi-Fi.
+• Nhập mã 6 chữ số hiển thị trên Màn hình. Lần sau các thiết bị sẽ tự kết nối lại.
+
+BỐN CÁCH ĐIỀU KHIỂN
+1 Chế độ Màn hình: bàn di chuột là bản đồ của màn hình. Chạm, vuốt và giữ đúng nơi bạn muốn.
+2 Chế độ Chuột: con trỏ như trên máy tính xách tay. Nhấn đúp để nhấp, giữ để nhấn giữ, kéo, cuộn bằng hai ngón.
+3 Chế độ Bảng tin: dành cho bảng tin video ngắn dạng dọc. Vuốt lên kiểu gì cũng là video tiếp theo, vuốt xuống là video trước, nhấn đúp để thích, giữ ngón tay để xem tốc độ 2×.
+Hai vùng: một bên là màn hình, bên kia là chuột, dành cho điện thoại cầm ngang.
+
+ĐIỀU KHIỂN DÙNG ĐƯỢC CẢ TRONG TÚI
+• Nút âm lượng của điều khiển lướt bảng tin, kể cả khi màn hình điều khiển đã tắt.
+• Làm tối màn hình được điều khiển chỉ bằng một nút, hoặc ẩn mọi thứ trên điều khiển.
+• Quay lại, Màn hình chính, Ứng dụng gần đây, thông báo, cài đặt nhanh, âm lượng, phát/tạm dừng, khóa và đánh thức màn hình.
+• Các ô cho thao tác yêu thích, trình chạy ứng dụng có biểu tượng và lệnh thoại đơn giản.
+• Gõ phím hoặc đọc chính tả: văn bản sẽ vào trường trên Màn hình.
+
+BÀN DI CHUỘT CHO MÁY TÍNH, MAC HOẶC TV
+Điện thoại kết nối qua Bluetooth như một con chuột và bàn phím. Không cần cài gì trên máy tính.
+• Một ngón di chuyển con trỏ, nhấn để nhấp, nhấn hai ngón để nhấp chuột phải, hai ngón để cuộn.
+• Nhấn hai lần rồi trượt để kéo. Nhập văn bản và đọc chính tả với bố cục bàn phím tiếng Anh, Đức, Pháp, Nga hoặc Ukraina.
+• Hoạt động với Windows, macOS, Linux, Chromebook và Android TV (Android 9+; không phải điện thoại nào cũng hỗ trợ chế độ chuột Bluetooth).
+
+TOUCHBRIDGE PRO (MUA MỘT LẦN)
+• Cử chỉ ba và bốn ngón cho cửa sổ, màn hình nền và ứng dụng.
+• Cuộn theo quán tính và chụm để thu phóng.
+• Kéo bằng ba ngón, như trên Mac.
+• Hồ sơ cho macOS, Windows, Linux và TV, với thao tác riêng cho từng cử chỉ.
+• Phím tắt: sao chép, dán, hoàn tác, thẻ, chụp màn hình, khóa.
+Chỉ cần mua một lần cho mọi thiết bị đăng nhập cùng một tài khoản Google.
+
+QUYỀN RIÊNG TƯ NGAY TỪ THIẾT KẾ
+• Không tài khoản, không máy chủ, không quảng cáo, không phân tích.
+• Các thiết bị giao tiếp trực tiếp qua Bluetooth hoặc Wi-Fi nội bộ. Kết nối được mã hóa đầu cuối và cần mã để ghép nối.
+• Không có gì được gửi lên Internet hoặc cho nhà phát triển.
+
+VỀ DỊCH VỤ HỖ TRỢ TIẾP CẬN
+TouchBridge dùng API Dịch vụ hỗ trợ tiếp cận của Android trên thiết bị được điều khiển (Màn hình) để thực hiện các thao tác nhấn, vuốt, cuộn, nhập văn bản và thao tác hệ thống mà bạn gửi từ bàn di chuột. Ứng dụng cũng đọc trường văn bản bạn đang nhập (không bao giờ đọc mật khẩu), danh sách ứng dụng đã cài đặt khi bạn mở trình chạy ứng dụng, và văn bản hiển thị trong chốc lát để xác nhận bảng tin đã chuyển sang video khác. Dữ liệu này chỉ được gửi đến bàn di chuột đã ghép nối của chính bạn, ở dạng mã hóa, không được lưu trữ hay gửi đi nơi khác. Dịch vụ không bao giờ tự hành động. Ứng dụng giải thích đầy đủ điều này và xin sự đồng ý của bạn trước khi bật dịch vụ. Bàn di chuột cho máy tính không dùng Dịch vụ hỗ trợ tiếp cận.
+
+YÊU CẦU
+• Chế độ điều khiển từ xa: hai điện thoại hoặc máy tính bảng Android. Thiết bị được điều khiển cần Android 7.0 trở lên; một số tính năng cần Android 9 hoặc 11.
+• Chế độ máy tính: một điện thoại Android 9+ hỗ trợ chuột Bluetooth và một máy tính, Mac hoặc TV có Bluetooth.
+
+TouchBridge hoạt động với mọi ứng dụng và không liên kết với ứng dụng nào.
+
+### WHATS_NEW (≤500)
+Có gì mới trong 1.2:
+• Bàn di chuột cho máy tính, Mac hoặc TV — với cử chỉ kiểu Mac trong TouchBridge Pro
+• Mã ghép nối 6 chữ số
+• 15 ngôn ngữ mới
+• Cập nhật cho Android 16
+• Giải thích rõ ràng về những gì dịch vụ điều khiển có thể truy cập, hiển thị trước khi bạn bật dịch vụ

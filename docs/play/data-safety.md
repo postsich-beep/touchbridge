@@ -1,0 +1,83 @@
+# Анкета Data safety для TouchBridge 1.2: ответы по пунктам
+
+Play Console → Policy → App content → **Data safety**. Определения Google (проверены 01.12.2026, answer/10787469):
+
+- **Collect** — «transmitting data from your app off a user's device».
+- **Не нужно раскрывать как сбор**:
+  - данные, обработанные только на устройстве;
+  - данные, отправленные с устройства, но «unreadable by you or anyone other than the sender and recipient»: E2E, «must not be readable by any intermediary entity, including the developer», ключи только у отправителя и получателя.
+- **Share** — передача третьей стороне. Не считается передачей, если её запустил сам пользователь («user-initiated action»).
+
+У TouchBridge все данные идут только между двумя устройствами пользователя, шифруются ECDH P-256 + AES-256-GCM, ключи есть только на этих двух устройствах (`core/Crypto.kt`, `core/Link.kt:192-212`). Серверов, SDK и аналитики нет. Поэтому ответ на анкету — **«нет сбора, нет передачи»**.
+
+---
+
+## Шаг 1. Overview
+
+Прочитать → Next.
+
+## Шаг 2. Data collection and security
+
+| Вопрос | Ответ |
+|---|---|
+| **Does your app collect or share any of the required user data types?** | **No** |
+
+После «No» вопросы о шифровании при передаче и об удалении данных **не показываются**: по справке Google они появляются только при ответе «Yes». Значок «Data is encrypted in transit» в карточке поэтому не появится. Это нормально: шифрование описано в политике и в описании.
+
+Поле **Privacy policy** (обязательно даже без сбора): URL опубликованной `privacy-policy.md`.
+
+## Шаг 3. Data types
+
+Не заполняется (при «No» этого шага нет).
+
+## Шаг 4. Preview → Submit
+
+Карточка покажет: **«No data collected»** и **«No data shared with third parties»**.
+
+## Связанные вопросы в других формах
+
+| Форма | Ответ |
+|---|---|
+| Account creation / Data deletion | Приложение **не позволяет создать аккаунт** → ссылка на удаление аккаунта не нужна |
+| Independent security review | No |
+| Advertising ID | No |
+
+---
+
+## Обоснование по каждому типу данных (на случай вопроса от проверяющего)
+
+| Тип в анкете Google | Что делает приложение (файл:строка) | Покидает устройство? | Почему не «collected» |
+|---|---|---|---|
+| **Messages → Other in-app messages / Other user-generated content** (текст поля ввода, набранный и надиктованный текст) | чтение поля `screen/TextOps.kt:29-38` → `ControlService.kt:320-323`; ввод `ControlService.kt:442-448` | только на свой второй телефон | E2E между двумя устройствами пользователя, разработчик не может прочитать |
+| **App activity → Installed apps** (названия, значки) | `screen/AppCatalog.kt:14-36` → `ControlService.kt:599-612` | только на свой пульт | E2E |
+| **App activity → App interactions** (касания пульта) | `pad/GestureEngine.kt` → команды по каналу | только на свой «Экран» | E2E |
+| То же: запись жестов (последние 60 с, по умолчанию выключена) | `pad/GestureLog.kt:13-38`, «Поделиться» `ui/SettingsActivity.kt:186-199` | приложение само не отправляет. Пользователь сам отдаёт текст через системное «Поделиться» в выбранное им приложение | Приложение ничего не передаёт: это действие пользователя (user-initiated) через другое приложение |
+| **Photos and videos / App interactions (screenshots)**: снимки экрана для «Мини-экрана», если функцию оставили | `screen/Preview.kt:48-64` | только на свой пульт, не сохраняются | E2E + эфемерно |
+| Видимый текст на экране (проверка шага ленты) | `screen/FeedCheck.kt:51-72` | **нет**, только в памяти | обработка только на устройстве |
+| **Audio → Voice or sound recordings** | Распознаёт системная служба (`pad/Speech.kt:37,57-65`). Приложение звук не получает: `onBufferReceived` пустой, `:43` | приложение звук не получает и не отправляет | Не собирается. Работа службы распознавания (например, Google) регулируется её собственной политикой |
+| **Location** | только разрешение для Bluetooth-поиска на Android 6–11 (`core/Bt.kt:51-53`). Координаты нигде не запрашиваются (в коде нет `LocationManager.getLastKnownLocation`/`requestLocationUpdates`, только проверка «геолокация включена», `Bt.kt:62-69`) | — | не читается |
+| **Device or other IDs** | случайный id приложения для сопряжения и имя устройства в HELLO и NSD (`core/Proto.kt:135-145`, `core/Lan.kt`) | на второй телефон пользователя (в открытом виде в рукопожатии) | Разработчику не передаётся. **Чтобы формулировка была безупречной**, перенести имя и id внутрь шифрованного канала (compliance.md, 6.7) |
+| Состояние устройства (заряд, громкость, экран вкл.) | `ControlService.kt:306-318` | на свой пульт | E2E. Это не пользовательский тип данных из списка Google |
+| **Financial info → Purchase history** | покупку обрабатывает Google Play | — | Это сбор Google, а не приложения |
+| **App info and performance → Crash logs / Diagnostics** | своего сбора нет. Android vitals собирает Google с согласия пользователя | — | не сбор приложения |
+
+---
+
+## Консервативная альтернатива (только если Google потребует считать передачу между устройствами «сбором»)
+
+Применять **только** по прямому замечанию проверяющего. Сначала ответить на замечание ссылкой на исключение E2E из справки Google.
+
+1. Does your app collect or share…? → **Yes**
+2. Is all of the user data collected by your app encrypted in transit? → **Yes**
+3. Do you provide a way for users to request that their data is deleted? → **No**. Хранилища у разработчика нет; на устройствах данные удаляются вместе с приложением или кнопкой «Забыть».
+4. Типы данных (у каждого **Collected = Yes, Shared = No, Processed ephemerally = Yes, Required/Optional = Optional** (пользователь сам решает, пользоваться ли функцией), **Purpose = App functionality**):
+   - Messages → Other in-app messages (текст поля, набранный и надиктованный текст);
+   - App activity → Installed apps;
+   - App activity → App interactions;
+   - (если мини-экран оставлен) App activity → App interactions покрывает и скриншоты: в справке Google сказано «screenshots taken».
+
+В карточке появится «Data is encrypted in transit», но и «collected» тоже. Для маркетинга это хуже, поэтому основной ответ — «No».
+
+## Источник
+
+- https://support.google.com/googleplay/android-developer/answer/10787469 (Data safety: определения, исключения E2E и эфемерной обработки, вопросы о безопасности)

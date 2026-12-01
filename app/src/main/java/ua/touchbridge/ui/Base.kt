@@ -109,7 +109,7 @@ abstract class Base : Activity() {
 
     fun sectionTitle(s: String): TextView = Ui.text(this, L.upper(s), 12f, C.DIM, Ui.bold).apply {
         // разрядка — только для алфавитов; иероглифам и деванагари она вредит
-        letterSpacing = if (L.lang in setOf("ja", "ko", "zh", "hi")) 0f else 0.12f
+        letterSpacing = if (L.lang in setOf("ja", "ko", "zh", "zh-TW", "hi", "th")) 0f else 0.12f
         setPadding(dpi(4f), dpi(22f), 0, dpi(6f))
     }
 }

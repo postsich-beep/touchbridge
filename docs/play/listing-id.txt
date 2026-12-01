@@ -1,0 +1,65 @@
+### TITLE (≤30)
+TouchBridge: Touchpad Ponsel
+
+### SHORT (≤80)
+Ponsel Anda jadi touchpad: remote untuk ponsel lain, trackpad untuk komputer
+
+### FULL (≤4000)
+Ubah ponsel Anda menjadi touchpad. Kendalikan ponsel atau tablet kedua dari genggaman, atau jadikan ponsel trackpad dan keyboard bergaya Mac untuk komputer atau TV.
+
+Letakkan satu perangkat di dudukan, meja, atau dekat TV, lalu kendalikan dari sofa: gulir feed video, gerakkan kursor, ketuk, ketik, dan dikte tanpa menyentuh layarnya.
+
+REMOTE UNTUK PONSEL ATAU TABLET LAIN
+• Instal TouchBridge di kedua perangkat.
+• Di perangkat yang akan dikendalikan, pilih "Layar" dan izinkan layanan kontrol TouchBridge.
+• Di perangkat lain, pilih "Touchpad". Layar ditemukan lewat Bluetooth atau Wi-Fi yang sama.
+• Masukkan kode 6 digit dari Layar. Selanjutnya perangkat tersambung otomatis.
+
+EMPAT CARA MENGENDALIKAN
+1 Mode Layar: touchpad adalah peta layar. Sentuh, geser, dan tahan tepat di tempat yang Anda mau.
+2 Mode Mouse: kursor seperti di laptop. Ketuk dua kali untuk klik, tahan untuk tekan lama, seret, gulir dengan dua jari.
+3 Mode Feed: untuk feed video pendek vertikal. Geser ke atas apa pun untuk video berikutnya, ke bawah untuk sebelumnya, ketuk dua kali untuk suka, tahan jari untuk kecepatan 2×.
+Dua zona: layar di satu sisi, mouse di sisi lain, untuk ponsel yang dipegang mendatar.
+
+REMOTE YANG BERFUNGSI DI SAKU
+• Tombol volume remote menggeser feed, bahkan saat layar remote mati.
+• Redupkan layar yang dikendalikan dengan satu tombol, atau sembunyikan semua di remote.
+• Kembali, Beranda, Aplikasi terbaru, notifikasi, setelan cepat, volume, putar/jeda, kunci dan nyalakan layar.
+• Kartu untuk tindakan favorit, peluncur aplikasi dengan ikon, dan perintah suara sederhana.
+• Ketik atau dikte: teks masuk ke kolom di Layar.
+
+TRACKPAD UNTUK KOMPUTER, MAC, ATAU TV
+Ponsel terhubung lewat Bluetooth sebagai mouse dan keyboard, tanpa instalasi apa pun di komputer.
+• Satu jari menggerakkan pointer, ketuk untuk klik, ketuk dua jari untuk klik kanan, dua jari untuk menggulir.
+• Ketuk dua kali lalu geser untuk menyeret. Ketik dan dikte teks (tata letak Inggris, Jerman, Prancis, Rusia, Ukraina).
+• Berfungsi dengan Windows, macOS, Linux, Chromebook, dan Android TV (Android 9+; tidak semua ponsel mendukung mode mouse Bluetooth).
+
+TOUCHBRIDGE PRO (PEMBELIAN SATU KALI)
+• Gestur tiga dan empat jari untuk jendela, desktop, dan aplikasi.
+• Gulir dengan momentum dan cubit untuk zoom.
+• Seret tiga jari, seperti di Mac.
+• Profil macOS, Windows, Linux, dan TV, dengan tindakan sendiri untuk setiap gestur.
+• Pintasan: salin, tempel, urungkan, tab, screenshot, kunci.
+Satu pembelian berlaku di semua perangkat Anda dengan akun Google yang sama.
+
+PRIVASI SEJAK RANCANGAN
+• Tanpa akun, tanpa server, tanpa iklan, tanpa analitik.
+• Perangkat terhubung langsung lewat Bluetooth atau Wi-Fi lokal. Koneksi dienkripsi end-to-end, penyambungan perlu kode.
+• Tidak ada yang dikirim ke internet atau ke developer.
+
+TENTANG LAYANAN AKSESIBILITAS
+TouchBridge menggunakan API Layanan Aksesibilitas Android di perangkat yang dikendalikan (Layar) untuk melakukan ketukan, geseran, guliran, input teks, dan tindakan sistem yang Anda kirim dari touchpad. TouchBridge juga membaca kolom teks tempat Anda mengetik (tidak pernah sandi), daftar aplikasi terinstal saat Anda membuka peluncur aplikasi, dan teks yang terlihat sesaat untuk memastikan bahwa langkah feed berhasil. Data ini hanya dikirim ke touchpad Anda sendiri yang telah disambungkan, dalam bentuk terenkripsi, serta tidak disimpan atau dikirim ke tempat lain. Layanan ini tidak pernah bertindak sendiri. Aplikasi menjelaskan hal ini secara lengkap dan meminta persetujuan Anda sebelum layanan diaktifkan. Trackpad untuk komputer tidak menggunakan Layanan Aksesibilitas.
+
+PERSYARATAN
+• Mode remote: dua ponsel atau tablet Android. Perangkat yang dikendalikan memerlukan Android 7.0+; beberapa fitur memerlukan Android 9 atau 11.
+• Mode komputer: ponsel Android 9+ yang mendukung mouse Bluetooth, serta komputer, Mac, atau TV dengan Bluetooth.
+
+TouchBridge berfungsi dengan aplikasi apa pun dan tidak berafiliasi dengan aplikasi mana pun.
+
+### WHATS_NEW (≤500)
+Baru di 1.2:
+• Trackpad untuk komputer, Mac, atau TV Anda — dengan gestur bergaya Mac di TouchBridge Pro
+• Kode penyambungan 6 digit
+• 15 bahasa baru
+• Diperbarui untuk Android 16
+• Penjelasan yang jelas tentang apa saja yang dapat diakses layanan kontrol, ditampilkan sebelum Anda mengaktifkannya

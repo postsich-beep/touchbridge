@@ -1,6 +1,12 @@
 # TouchBridge: английский текст TAB перевод (de)
+\n\nPro: 3 fingers ↑ ↓ ← → — windows and desktops · 4 fingers — your own actions · pinch — zoom · three-finger tap — middle click	\n\nPro: 3 Finger ↑ ↓ ← → – Fenster und Desktops · 4 Finger – eigene Aktionen · zusammenziehen – Zoom · mit drei Fingern tippen – Mittelklick
+1 finger — pointer · tap — click\nTwo-finger tap — right click\nTwo fingers — scroll\nTap twice and slide — drag	1 Finger – Zeiger · tippen – Klick\nMit zwei Fingern tippen – Rechtsklick\nZwei Finger – scrollen\nZweimal tippen und gleiten – ziehen
+1. Install TouchBridge on both devices (any Android phone or tablet).\n2. On the one you want to control, choose “Screen” and enable the control service.\n3. On the other, choose “Touchpad” — it finds the screen over Bluetooth or Wi‑Fi.\n4. Enter the code shown on the screen. Next time just open the app on both.	1. Installieren Sie TouchBridge auf beiden Geräten (beliebiges Android-Smartphone oder -Tablet).\n2. Wählen Sie auf dem Gerät, das gesteuert werden soll, „Bildschirm“ und aktivieren Sie den Steuerungsdienst.\n3. Wählen Sie auf dem anderen „Touchpad“ – es findet den Bildschirm über Bluetooth oder Wi‑Fi.\n4. Geben Sie den Code ein, den der Bildschirm anzeigt. Beim nächsten Mal einfach die App auf beiden öffnen.
 2 fingers: short flick ↑↓ — one step, slide — content follows\nflick → — back · ← — forward · pinch — zoom	2 Finger: kurz wischen ↑↓ – ein Schritt, ziehen – Inhalt folgt\nwischen → – zurück · ← – vorwärts · zusammenziehen – Zoom
 2 zones	2 Zonen
+3- and 4-finger gestures are in Pro	Gesten mit 3 und 4 Fingern gibt es in Pro
+3- and 4-finger gestures · {0}	Gesten mit 3 und 4 Fingern · {0}
+3- and 4-finger gestures — windows, desktops, apps	Gesten mit 3 und 4 Fingern – Fenster, Desktops, Apps
 A new version is available	Eine neue Version ist verfügbar
 A ring where you tap	Ein Kreis an der berührten Stelle
 Acceleration	Beschleunigung
@@ -9,11 +15,15 @@ Add and remove like quick-settings tiles	Hinzufügen und entfernen wie bei den S
 Add to bottom	Unten hinzufügen
 Add to top	Oben hinzufügen
 Allow	Zulassen
+Allow TouchBridge to control this device	Erlauben Sie TouchBridge, dieses Gerät zu steuern
 Allow finding devices	Gerätesuche erlauben
 Allowed touchpads	Zugelassene Touchpads
 Also accept the pad on the same Wi‑Fi	Touchpad auch im selben Wi‑Fi annehmen
 Another remote connected to the screen	Eine andere Fernbedienung hat sich mit dem Bildschirm verbunden
 App	App
+App name on the screen device	App-Name auf dem Bildschirm-Gerät
+App versions differ — update both devices	App-Versionen unterschiedlich – aktualisieren Sie beide Geräte
+App windows	App-Fenster
 App “{0}” not found	App „{0}“ nicht gefunden
 Apps	Apps
 Apps on the screen	Apps auf dem Bildschirm
@@ -22,76 +32,106 @@ Assistant	Assistent
 Auto update	Automatisch aktualisieren
 Available	Verfügbar
 Back	Zurück
-Bluetooth mouse and keyboard, no app on the other device	Bluetooth-Maus und -Tastatur, ohne App auf dem anderen Gerät
+Below normal	Etwas langsamer
 Bottom bar — under the thumb	Untere Leiste – unter dem Daumen
+Buy	Kaufen
+Buy — {0}	Kaufen – {0}
 Cancel	Abbrechen
 Center cursor	Cursor zentrieren
 Change role	Rolle wechseln
 Check GitHub for new versions	Auf GitHub nach neuen Versionen suchen
+Check again	Erneut prüfen
 Check for update	Nach Updates suchen
+Checking purchases…	Käufe werden geprüft…
 Checking…	Wird geprüft…
 Clear	Leeren
 Click	Klick
+Clicks	Klicks
 Close	Schließen
+Close tab	Tab schließen
 Code for the touchpad	Code für das Touchpad
 Code from the screen	Code vom Bildschirm
 Command	Befehl
 Command not recognized	Befehl nicht erkannt
+Commands work in English, Russian and Ukrainian: “back”, “louder”, “next video”, “open camera”	Befehle funktionieren auf Englisch, Russisch und Ukrainisch: „back“, „louder“, „next video“, „open camera“
+Computer	Computer
+Computer settings	Computer-Einstellungen
 Confirm the installation in the system dialog	Bestätigen Sie die Installation im Systemdialog
 Connect	Verbinden
 Connect a new touchpad	Neues Touchpad verbinden
 Connect by IP	Per IP verbinden
 Connected	Verbunden
-Connected: 	Verbunden: 
 Connecting	Verbindungsaufbau
 Connecting…	Verbindung wird hergestellt…
 Connection	Verbindung
 Connection lost, reconnecting…	Verbindung verloren, wird wiederhergestellt…
 Connection notification	Verbindungsbenachrichtigung
+Content follows your fingers, like a Mac	Inhalt folgt den Fingern, wie beim Mac
 Control a phone or tablet from a distance. The second device becomes a touchpad and remote.	Steuern Sie ein Smartphone oder Tablet aus der Ferne. Das zweite Gerät wird zu Touchpad und Fernbedienung.
 Control screen	Bildschirm steuern
 Control service	Steuerungsdienst
+Copy	Kopieren
 Could not open	Öffnen fehlgeschlagen
+Couldn't connect. Please try again	Verbindung fehlgeschlagen. Bitte erneut versuchen
 Cursor size	Cursorgröße
 Cursor smoothing	Cursorglättung
 Cursor speed	Cursorgeschwindigkeit
+Cut	Ausschneiden
 Dark pad, minimum brightness	Dunkles Touchpad, minimale Helligkeit
 Default	Standard
+Desktop →	Desktop →
+Detect from its name	Am Namen erkennen
+Dictate	Diktieren
 Didn't catch that, try again	Nicht verstanden, bitte noch einmal
+Didn't work	Hat nicht geklappt
 Different TouchBridge versions. Update the app on both devices	Unterschiedliche TouchBridge-Versionen. Aktualisieren Sie die App auf beiden Geräten
 Dim screen	Abdunkeln
 Disconnect	Trennen
 Disconnect the remote from “{0}”?	Fernbedienung von „{0}“ trennen?
 Disconnect the touchpad	Touchpad trennen
+Done	Fertig
 Double tap the center	Zweimal auf die Mitte tippen
 Double-tap a text field on the screen	Tippen Sie zweimal auf ein Textfeld auf dem Bildschirm
 Down — next video, up — previous. No need to look at the remote	Leiser – nächstes Video, lauter – vorheriges. Kein Blick auf die Fernbedienung nötig
 Downloading update…	Update wird heruntergeladen…
-E.g. “back”, “louder”, “next”, “open YouTube”	Z. B. „zurück“, „lauter“, „weiter“, „öffne YouTube“
+E.g. “back”, “louder”, “next video”, “open camera”	Z. B. „back“, „louder“, „next video“, „open camera“
 Empty: repeat the gesture on the remote and come back	Noch leer: Wiederholen Sie die Geste auf der Fernbedienung und kommen Sie zurück
 Enabled	Aktiviert
+Enter needs Android 11+	Enter erfordert Android 11+
 Enter the code on the touchpad	Code auf dem Touchpad eingeben
+Everything is hidden, the remote still works. Tap 👁 in the corner to show it	Alles ist ausgeblendet, die Fernbedienung funktioniert weiter. Tippen Sie auf 👁 in der Ecke, um es wieder anzuzeigen
 FEED	FEED
+Fast	Schnell
+Faster	Etwas schneller
 Feed	Feed
 Feedback for clicks and gestures	Rückmeldung bei Klicks und Gesten
+Find	Suchen
+Find TouchBridge → On → Allow, then press Back	TouchBridge suchen → An → Zulassen, dann „Zurück“ drücken
+Find TouchBridge → “Unrestricted”	TouchBridge suchen → „Uneingeschränkt“
 Find a screen to control	Bildschirm zum Steuern finden
 Find another…	Anderen suchen…
 First tap a text field on the screen	Tippen Sie zuerst auf ein Textfeld auf dem Bildschirm
+Flick and let go — the page keeps gliding; a touch stops it	Wischen und loslassen – die Seite gleitet weiter; eine Berührung stoppt sie
 Flip the page to the left	Seite nach links blättern
 Flip the page to the right	Seite nach rechts blättern
 Forget	Entfernen
 Forget this screen? A code will be needed to connect again.	Diesen Bildschirm entfernen? Für eine erneute Verbindung ist dann ein Code nötig.
 Forget this touchpad? It will need a code to connect again.	Dieses Touchpad entfernen? Für eine erneute Verbindung ist dann ein Code nötig.
 Forward	Vorwärts
+Gentle	Leicht
 Gesture hints	Gestenhinweise
 Gestures	Gesten
+Google Play is unavailable right now	Google Play ist gerade nicht verfügbar
+Google Play purchases aren't available on this phone right now. Check that you're signed in to the Play Store and online.	Käufe über Google Play sind auf diesem Smartphone gerade nicht möglich. Prüfen Sie, ob Sie im Play Store angemeldet und online sind.
 Hide	Ausblenden
 Hide cursor after	Cursor ausblenden nach
 Home	Start
 How it works	So funktioniert es
 How to use	Anleitung
+I agree	Ich stimme zu
 In any mode: turn the screen off with the power key — the link stays, each press is one video with a buzz. Disconnects after 20 min without presses	In jedem Modus: Display mit der Ein/Aus-Taste ausschalten – die Verbindung bleibt, jeder Tastendruck = ein Video mit Vibration. Trennt sich nach 20 Min. ohne Tastendruck
 In ① and ② — the screen's volume	In ① und ② – Lautstärke des Bildschirms
+In ② click with a double tap. For single taps turn on “Tap to click” in Settings	In ② klicken Sie durch zweimaliges Tippen. Für einfaches Tippen aktivieren Sie „Tippen zum Klicken“ in den Einstellungen
 Insert	Einfügen
 Insert as text	Als Text einfügen
 Insert right away	Sofort einfügen
@@ -101,63 +141,87 @@ Keep screen on while connected	Display bleibt an, solange verbunden
 Keep the remote awake	Display der Fernbedienung anlassen
 Keeps a finger on the screen edge — short-video feeds play at 2×. The finger returns by itself after every swipe (Android 8+ on the screen)	Hält einen Finger am Bildschirmrand – Kurzvideo-Feeds laufen mit 2×. Nach jedem Wischen kehrt der Finger von selbst zurück (Android 8+ auf dem Bildschirm)
 Keyboard	Tastatur
-Keyboard layout on the PC	Tastaturlayout am PC
+Keyboard layout	Tastaturlayout
+Keyboard layout on the computer	Tastaturlayout am Computer
+Keyboard layout on the computer: {0} (tap to change)	Tastaturlayout am Computer: {0} (zum Ändern tippen)
+Keys	Tasten
 Lab	Labor
-Lab: the pad as a Bluetooth mouse, no app needed on the other device	Labor: Touchpad als Bluetooth-Maus, ohne App auf dem anderen Gerät
 Language	Sprache
 Large	Groß
 Later	Später
 Launch apps on the screen	Apps auf dem Bildschirm starten
-Layout: 	Layout: 
 Like	Like
+Like a Mac	Wie beim Mac
+Like macOS. Window gestures then use four fingers	Wie bei macOS. Fenstergesten dann mit vier Fingern
+Listen again	Noch einmal
 Loading…	Wird geladen…
+Lock	Sperren
 Long press	Lange drücken
 Long press to forget	Zum Entfernen lange drücken
+Long press — right click	Lange drücken – Rechtsklick
 Looking for screens nearby…	Suche nach Bildschirmen in der Nähe…
 MOUSE	MAUS
 Make the phone's screen as dim as possible (gestures still work); again — brightness as before	Display des Smartphones so dunkel wie möglich (Gesten funktionieren weiter); erneut – Helligkeit wie zuvor
 Make this device the screen	Dieses Gerät als Bildschirm nutzen
 Make this device the touchpad	Dieses Gerät als Touchpad nutzen
-Make visible	Sichtbar machen
+Make visible (2 min)	Sichtbar machen (2 Min.)
+Make visible (5 min)	Sichtbar machen (5 Min.)
 Medium	Mittel
 Microphone error	Mikrofonfehler
+Middle click	Mittelklick
 Mini screen	Mini-Bildschirm
 Mini screen needs Android 11+ on the screen	Der Mini-Bildschirm erfordert Android 11+ auf dem Bildschirm-Gerät
 Mini screen: frames per second	Mini-Bildschirm: Bilder pro Sekunde
 Mode ① Screen: the pad is the screen. A touch lands where you touch; hold and it stays down	Modus ① Bildschirm: Das Touchpad ist der Bildschirm. Die Berührung landet dort, wo Sie tippen; halten – der Finger bleibt unten
 Mode ②: trackpad with a cursor, two fingers scroll any way	Modus ②: Trackpad mit Cursor, zwei Finger scrollen in jede Richtung
 Mode ③ Feed and open the feed app (set in Settings): any swipe up — next video	Modus ③ Feed und Feed-App öffnen (in den Einstellungen wählbar): beliebig nach oben wischen – nächstes Video
+Momentum	Schwung
+Momentum scrolling and pinch to zoom	Scrollen mit Schwung und Zoomen durch Zusammenziehen
 More	Mehr
 Mouse	Maus
 Mouse\n1 finger — cursor\ndouble tap — click (open)\nhold — long press\n2 fingers — scroll	Maus\n1 Finger – Cursor\nzweimal tippen – Klick (öffnen)\nhalten – lange drücken\n2 Finger – scrollen
-Mouse for PC and TV	Maus für PC und TV
+Mute	Stummschalten
 Mute or unmute	Stummschalten oder Ton wieder an
 My screens	Meine Bildschirme
 Name in search: 	Name bei der Suche: 
+Natural	Natürlich
 Nearby	In der Nähe
 Needs Android 9 or newer	Erfordert Android 9 oder höher
 Needs the “Nearby devices” permission	Berechtigung „Geräte in der Nähe“ erforderlich
+New tab	Neuer Tab
 Next item	Nächstes
 Next track	Nächster Titel
 Night	Nacht
 No action	Keine Aktion
+No active text field — double-tap a field first	Kein aktives Textfeld – tippen Sie zweimal auf ein Feld
 No address for this screen	Keine Adresse für diesen Bildschirm
 No assistant found	Kein Assistent gefunden
+No computer connected	Kein Computer verbunden
 No internet for recognition. Download the offline language in Google settings	Kein Internet für die Erkennung. Laden Sie die Offline-Sprache in den Google-Einstellungen herunter
 No microphone permission	Keine Mikrofonberechtigung
 No speech recognition service. Install or enable the Google app	Kein Spracherkennungsdienst. Installieren oder aktivieren Sie die Google App
 None yet. The first touchpad connects with a code.	Noch keine. Das erste Touchpad verbindet sich mit einem Code.
-Not connected	Nicht verbunden
+Normal	Normal
+Not now	Jetzt nicht
+Nothing	Nichts
 Nothing (mode ③ only)	Nichts (nur Modus ③)
-Nothing found. Open “Screen” on the other device and tap “Search again”.	Nichts gefunden. Öffnen Sie „Bildschirm“ auf dem anderen Gerät und tippen Sie auf „Erneut suchen“.
+Nothing found. On the other device tap “Make visible” in TouchBridge, then tap “Search again” here.	Nichts gefunden. Tippen Sie auf dem anderen Gerät in TouchBridge auf „Sichtbar machen“ und dann hier auf „Erneut suchen“.
+Nothing goes to the internet or to the developer. Data travels only between your devices, encrypted. You can turn it off at any time in Settings → Accessibility.	Nichts geht ins Internet oder an den Entwickler. Daten werden nur verschlüsselt zwischen Ihren Geräten übertragen. Sie können den Dienst jederzeit unter Einstellungen → Bedienungshilfen ausschalten.
 Notifs	Benachr.
 Off	Aus
 Off (instant)	Aus (sofort)
+Off — exactly with the finger	Aus – exakt mit dem Finger
 Off: click only with a double tap	Aus: Klicken nur durch zweimaliges Tippen
 Off: content follows the fingers, like a Mac	Aus: Inhalt folgt den Fingern, wie beim Mac
 Off: volume down — next, up — previous	Aus: leiser – nächstes, lauter – vorheriges
+On	An
+On the computer, Mac or TV open Bluetooth settings → “Add device” and pick “{0}”. Or tap the computer below if it was connected before.	Öffnen Sie am Computer, Mac oder TV die Bluetooth-Einstellungen → „Gerät hinzufügen“ und wählen Sie „{0}“. Oder tippen Sie unten auf den Computer, falls er schon einmal verbunden war.
+On the other device open TouchBridge → “Screen”. It shows its name and becomes visible. The screen will ask for a one-time code.	Öffnen Sie auf dem anderen Gerät TouchBridge → „Bildschirm“. Es zeigt seinen Namen an und wird sichtbar. Der Bildschirm fragt dann nach einem Einmalcode.
 On the screen device open TouchBridge and tap “Connect a new touchpad”	Öffnen Sie TouchBridge auf dem Bildschirm-Gerät und tippen Sie auf „Neues Touchpad verbinden“
+One purchase, forever, on all your devices with this Google account.	Einmal kaufen, für immer nutzen – auf allen Ihren Geräten mit diesem Google-Konto.
+One-time purchase	Einmalkauf
 Only with the ⟳ button	Nur mit der Taste ⟳
+Open TouchBridge and allow control	Öffnen Sie TouchBridge und erlauben Sie die Steuerung
 Open TouchBridge on the screen device	Öffnen Sie TouchBridge auf dem Bildschirm-Gerät
 Open app info → ⋮ → “Allow restricted settings”	App-Info öffnen → ⋮ → „Eingeschränkte Einstellungen zulassen“
 Open my role on start	Beim Start meine Rolle öffnen
@@ -166,18 +230,27 @@ Opening “{0}”	„{0}“ wird geöffnet
 Opening: 	Wird geöffnet: 
 Optional: shows who is connected, with a Disconnect button	Optional: zeigt, wer verbunden ist, mit der Schaltfläche „Trennen“
 Other devices	Andere Geräte
+Paste	Einfügen
+Payment is still in progress — Pro turns on once Play confirms it.	Die Zahlung wird noch bearbeitet – Pro wird aktiviert, sobald Play sie bestätigt.
+Pinch to zoom is in Pro	Zoomen durch Zusammenziehen gibt es in Pro
+Play / pause	Wiedergabe / Pause
 Play/Pause	Play/Pause
+Pointer	Zeiger
 Power menu	Ein/Aus-Menü
 Prev item	Vorheriges
 Prev track	Vorh. Titel
+Previous track	Vorheriger Titel
+Privacy policy	Datenschutzerklärung
+Pro is on. Thank you!	Pro ist aktiv. Vielen Dank!
 Quick set.	Schnelleinst.
 Ready	Bereit
-Ready. On the PC/TV open Bluetooth and connect this phone — or pick a device below.	Bereit. Öffnen Sie am PC/TV die Bluetooth-Einstellungen und verbinden Sie dieses Smartphone – oder wählen Sie unten ein Gerät.
 Recents	Letzte Apps
 Recognition error ({0})	Erkennungsfehler ({0})
 Recognition language	Erkennungssprache
 Recognizer busy, try again	Spracherkennung belegt, bitte erneut versuchen
 Record gestures	Gesten aufzeichnen
+Redo	Wiederholen
+Refresh	Neu laden
 Remote	Fernbedienung
 Remote Back key	Zurück-Taste der Fernbedienung
 Remote connected · {0}	Fernbedienung verbunden · {0}
@@ -185,8 +258,11 @@ Remote rotation	Drehung der Fernbedienung
 Remote screen off — volume keys flip the feed	Display der Fernbedienung aus – Lautstärketasten blättern im Feed
 Remote screen off: the volume keys flip the feed	Display der Fernbedienung aus: Lautstärketasten blättern im Feed
 Remote volume keys	Lautstärketasten der Fernbedienung
+Reopen tab	Tab wieder öffnen
 Reset to default	Standard wiederherstellen
+Restore	Wiederherstellen
 Reverse scrolling	Umgekehrtes Scrollen
+Right click is always a two-finger tap too	Rechtsklick geht immer auch durch Tippen mit zwei Fingern
 Rotate	Drehen
 Rotate the remote upright ↔ sideways. It no longer turns by itself when tilted (same as the ⟳ button by the modes)	Fernbedienung drehen: hochkant ↔ quer. Beim Neigen dreht sie sich nicht mehr von selbst (wie die Taste ⟳ neben den Modi)
 SCREEN	BILDSCHIRM
@@ -201,8 +277,10 @@ Screen — this zone is the screen\na touch lands where you touch\nswipe — scr
 Screenshot	Screenshot
 Screenshot (Android 9+)	Screenshot (Android 9+)
 Scroll speed	Scrollgeschwindigkeit
+Scrolling	Scrollen
 Search	Suchen
 Search again	Erneut suchen
+Select all	Alles auswählen
 Send	Senden
 Send gesture recording	Gestenaufzeichnung senden
 Send recording	Aufzeichnung senden
@@ -210,8 +288,12 @@ Service is off	Dienst ist aus
 Service stopped	Dienst beendet
 Settings	Einstellungen
 Setup	Einrichtung
+Shortcuts: copy, paste, tabs, screenshot	Tastenkürzel: Kopieren, Einfügen, Tabs, Screenshot
+Show desktop	Desktop anzeigen
 Show taps	Fingertipps anzeigen
 Sideways remote. Off: mouse on the left, screen on the right	Fernbedienung quer. Aus: Maus links, Bildschirm rechts
+Skipped characters: {0} — not on the computer's layout	Übersprungene Zeichen: {0} – nicht im Tastaturlayout des Computers
+Slow	Langsam
 Small	Klein
 Smooth	Sanft
 So the link doesn't fall asleep with the screen off (Xiaomi: also Autostart and No restrictions)	Damit die Verbindung bei ausgeschaltetem Display nicht einschläft (Xiaomi: auch „Autostart“ und „Keine Einschränkungen“)
@@ -221,7 +303,9 @@ Source code and issues	Quellcode und Fehlerberichte
 Speak — text goes into the field on the screen	Sprechen – der Text landet im Feld auf dem Bildschirm
 Speak…	Sprechen Sie…
 Speech goes straight to the screen (undo available)	Gesprochenes erscheint sofort auf dem Bildschirm (rückgängig möglich)
+Speed	Geschwindigkeit
 Starting…	Wird gestartet…
+Strong	Stark
 Swipe down: previous video	Nach unten wischen: vorheriges Video
 Swipe left	Nach links wischen
 Swipe left: next photo or tab	Nach links wischen: nächstes Foto oder nächster Tab
@@ -229,39 +313,49 @@ Swipe right	Nach rechts wischen
 Swipe to unlock	Zum Entsperren wischen
 Swipe up after waking (no PIN)	Nach dem Einschalten nach oben wischen (ohne PIN)
 Swipe up: next video	Nach oben wischen: nächstes Video
+Switch app	App wechseln
 Switch greyed out?	Schalter ausgegraut?
-System	Systemstandard
+System	System
+TV	TV
 TWO ZONES	ZWEI ZONEN
 Tap a tile to remove or add it. Hold and drag to reorder. Up to 6 tiles per row.	Tippen Sie auf eine Kachel, um sie zu entfernen oder hinzuzufügen. Zum Sortieren gedrückt halten und ziehen. Bis zu 6 Kacheln pro Reihe.
 Tap and allow TouchBridge autostart	Tippen und Autostart für TouchBridge erlauben
 Tap center	Mitte tippen
 Tap to click	Tippen zum Klicken
+Tap to customize	Zum Anpassen tippen
 Tap to forget	Zum Entfernen tippen
-Tap to install	Zum Installieren tippen
 Tap to update. Settings are kept	Zum Aktualisieren tippen. Einstellungen bleiben erhalten
 Tap — home, up — recents, down — notifications. Off: a stray touch won't throw you out of the app	Tippen – Startbildschirm, hoch – letzte Apps, runter – Benachrichtigungen. Aus: Eine versehentliche Berührung wirft Sie nicht aus der App
 Text	Text
-Text for the PC	Text für den PC
+Text for the computer	Text für den Computer
 Text on the screen	Text auf dem Bildschirm
 The Feed tile opens	Feed-Kachel öffnet
 The accessibility service lets TouchBridge tap and scroll for you: move the cursor, click, scroll, type. Nothing goes to the internet — only to your touchpad.\n\nOpen Settings → Accessibility → Downloaded/Installed services → TouchBridge → On.\n\nIf the switch is greyed out (Android 13+): Settings → Apps → TouchBridge → ⋮ top right → “Allow restricted settings”, then enable the service again.	Der Dienst für Bedienungshilfen ermöglicht TouchBridge, für Sie zu tippen und zu scrollen: Cursor bewegen, klicken, scrollen, Text eingeben. Nichts geht ins Internet – nur an Ihr Touchpad.\n\nÖffnen Sie Einstellungen → Bedienungshilfen → Heruntergeladene Apps/Installierte Dienste → TouchBridge → An.\n\nWenn der Schalter ausgegraut ist (Android 13+): Einstellungen → Apps → TouchBridge → ⋮ oben rechts → „Eingeschränkte Einstellungen zulassen“, dann den Dienst erneut aktivieren.
 The address and port are shown on the Screen page (Wi‑Fi line).	Adresse und Port stehen auf der Bildschirm-Seite (Zeile Wi‑Fi).
+The device didn't answer. Open TouchBridge → “Screen” on it	Das Gerät hat nicht geantwortet. Öffnen Sie dort TouchBridge → „Bildschirm“
+The field does not accept text	Das Feld akzeptiert keinen Text
+The field has no Enter action	Das Feld hat keine Enter-Aktion
 The remote keeps the last minute of touches — if a gesture misbehaves, send the recording	Die Fernbedienung speichert die Berührungen der letzten Minute – wenn eine Geste falsch reagiert, senden Sie die Aufzeichnung
 The remote now rotates only with the ⟳ button	Die Fernbedienung dreht sich jetzt nur noch mit der Taste ⟳
 The screen device needs Android {0} or newer	Das Bildschirm-Gerät benötigt Android {0} oder höher
 The screen disconnected the remote	Der Bildschirm hat die Fernbedienung getrennt
+The screen “{0}” shows a code. Enter it here.	Der Bildschirm „{0}“ zeigt einen Code. Geben Sie ihn hier ein.
 This build has no updates	Dieser Build erhält keine Updates
 This device as the screen	Dieses Gerät als Bildschirm
 This device becomes a touchpad and remote in your hand.	Dieses Gerät wird zu Touchpad und Fernbedienung in Ihrer Hand.
 This device is not in Screen role	Dieses Gerät hat nicht die Rolle „Bildschirm“
 This device will be controlled. Place it where it's easy to watch.	Dieses Gerät wird gesteuert. Stellen Sie es dort auf, wo Sie gut hinsehen können.
+This isn't a TouchBridge screen, or it is closed right now	Das ist kein TouchBridge-Bildschirm, oder er ist gerade geschlossen
 This phone does not support Bluetooth mouse mode ({0})	Dieses Smartphone unterstützt den Bluetooth-Mausmodus nicht ({0})
 This phone's Back = Back on the screen	„Zurück“ dieses Smartphones = „Zurück“ auf dem Bildschirm
+This phone's name: {0}	Name dieses Smartphones: {0}
 This phone's volume keys change the screen's volume	Die Lautstärketasten dieses Smartphones regeln die Lautstärke des Bildschirms
 Three fingers down ↓	Drei Finger nach unten ↓
 Three fingers left ←	Drei Finger nach links ←
 Three fingers right →	Drei Finger nach rechts →
 Three fingers up ↑	Drei Finger nach oben ↑
+Three-finger drag	Mit drei Fingern ziehen
+Three-finger drag, like macOS	Mit drei Fingern ziehen, wie bei macOS
 Three-finger gestures	Drei-Finger-Gesten
 Three-finger tap	Mit drei Fingern tippen
 Tile labels	Kachelbeschriftungen
@@ -270,10 +364,12 @@ Tiles	Kacheln
 Tip	Tipp
 Top bar	Obere Leiste
 Top tile rows	Kachelreihen oben
-TouchBridge update ready	TouchBridge-Update bereit
+TouchBridge Pro — more gestures	TouchBridge Pro – mehr Gesten
 TouchBridge updated to 	TouchBridge aktualisiert auf 
+TouchBridge uses the Accessibility Service to tap, swipe, scroll and type on this device — only on commands from your paired remote. It never acts on its own.	TouchBridge nutzt den Dienst für Bedienungshilfen, um auf diesem Gerät zu tippen, zu wischen, zu scrollen und Text einzugeben – nur auf Befehl Ihrer gekoppelten Fernbedienung. Von selbst tut die App nichts.
 Touchpad	Touchpad
 Touchpad connected	Touchpad verbunden
+Trackpad for a computer	Trackpad für Computer
 Try again	Erneut versuchen
 Turn it on below — it is required	Unten einschalten – er wird benötigt
 Turn on	Einschalten
@@ -289,6 +385,7 @@ Two-finger flick right →	Zwei Finger nach rechts wischen →
 Two-finger tap	Mit zwei Fingern tippen
 Type	Eingeben
 Type here — the text appears on the screen	Hier tippen – der Text erscheint auf dem Bildschirm
+Type text	Text eingeben
 Type with this phone's keyboard	Mit der Tastatur dieses Smartphones tippen
 Under the cursor	Unter dem Cursor
 Undo	Rückgängig
@@ -296,9 +393,7 @@ Undone	Rückgängig gemacht
 Unrestricted battery	Akku ohne Einschränkungen
 Unrestricted battery for the remote	Akku der Fernbedienung ohne Einschränkungen
 Update	Aktualisieren
-Update failed	Update fehlgeschlagen
-Update file is corrupted	Updatedatei ist beschädigt
-Updates	Updates
+Used for dragging	Zum Ziehen belegt
 Version 	Version 
 Version available: 	Verfügbare Version: 
 Very smooth (slight lag)	Sehr sanft (leicht verzögert)
@@ -307,28 +402,45 @@ Voice	Spracheingabe
 Voice input needs the microphone	Für die Spracheingabe wird das Mikrofon benötigt
 Vol +	Lauter
 Vol −	Leiser
+Volume down	Leiser
 Volume keys flip the feed in ③	In ③ blättern die Lautstärketasten im Feed
+Volume up	Lauter
 Volume up — next video	Lauter – nächstes Video
 Volume {0} — next video	Lautstärke {0} – nächstes Video
-Waiting for a new pad — make visible	Warte auf neues Touchpad – sichtbar machen
 Waiting for the touchpad	Warte auf das Touchpad
 What is this device?	Welche Rolle hat dieses Gerät?
+What it reads	Was der Dienst liest
 Where to scroll	Scrollposition
+Window overview	Fensterübersicht
 Wi‑Fi connections	Wi‑Fi-Verbindungen
 Wrong code, attempts left: {0}	Falscher Code, verbleibende Versuche: {0}
 Wrong code. A new code is on the screen	Falscher Code. Ein neuer Code wird auf dem Bildschirm angezeigt
 Xiaomi/Redmi/POCO may stop apps in the background. To keep the screen ready:\n• Security → Permissions → Autostart → TouchBridge — on;\n• Settings → Apps → TouchBridge → Battery saver → No restrictions;\n• In Recents, pull the TouchBridge card down and lock it.	Xiaomi/Redmi/POCO können Apps im Hintergrund beenden. Damit der Bildschirm bereit bleibt:\n• Sicherheit → Berechtigungen → Autostart → TouchBridge – an;\n• Einstellungen → Apps → TouchBridge → Energiesparmodus → Keine Einschränkungen;\n• Ziehen Sie in den letzten Apps die TouchBridge-Karte nach unten und sperren Sie sie.
 Xiaomi: autostart	Xiaomi: Autostart
 You have the latest version	Sie haben die neueste Version
+Your phone as a Bluetooth trackpad and keyboard	Ihr Smartphone als Bluetooth-Trackpad und -Tastatur
+Your phone as a Bluetooth trackpad and keyboard for a computer, Mac or TV	Ihr Smartphone als Bluetooth-Trackpad und -Tastatur für Computer, Mac oder TV
+Your phone becomes a trackpad and keyboard for a computer, Mac or TV. Nothing to install there.	Ihr Smartphone wird zu Trackpad und Tastatur für Computer, Mac oder TV. Dort muss nichts installiert werden.
+a picture of the screen, only while Mini screen is on;	ein Bild des Bildschirms, nur solange der Mini-Bildschirm aktiv ist;
+auto	auto
 checking…	wird geprüft…
 down	runter
-eng	eng
 flipped while the screen was off: {0}	bei ausgeschaltetem Display geblättert: {0}
+macOS, Windows, Linux and TV profiles — your own action for each gesture	Profile für macOS, Windows, Linux und TV – eigene Aktion für jede Geste
 ms	ms
 no TouchBridge screen	kein TouchBridge-Bildschirm
+on-screen labels, to check that a swipe worked — this stays on this device.	Beschriftungen auf dem Bildschirm, um zu prüfen, ob ein Wischen geklappt hat – das bleibt auf diesem Gerät.
+the list of installed apps, so you can open them from the remote;	die Liste der installierten Apps, damit Sie sie über die Fernbedienung öffnen können;
+the text in the field you are typing in, so you can type from the remote (never passwords);	den Text im Feld, in das Sie gerade tippen, damit Sie über die Fernbedienung schreiben können (niemals Passwörter);
 up	hoch
 word	Wort
+{0} defaults	Standard für {0}
+{0} fingers {1}	{0} Finger {1}
+{0} min	{0} Min.
+{0} s	{0} s
+← Desktop	← Desktop
 ① Screen — the pad is the screen\na touch lands where you touch\nswipe — scroll · tap — click · double tap — like\nhold — the finger stays down · hold and slide — drag\n	① Bildschirm – das Touchpad ist der Bildschirm\ndie Berührung landet dort, wo Sie tippen\nwischen – scrollen · tippen – Klick · zweimal tippen – Like\nhalten – der Finger bleibt unten · halten und ziehen – verschieben\n
 ② Mouse\n1 finger — cursor · double tap — click\ntriple tap — double click (like)\nhold — long press\ndouble tap & drag — drag\n	② Maus\n1 Finger – Cursor · zweimal tippen – Klick\ndreimal tippen – Doppelklick (Like)\nhalten – lange drücken\nzweimal tippen und ziehen – verschieben\n
 ③ Feed\nany swipe up — next video, down — previous\n(short, long, slow, from the edge — doesn't matter)\nsideways — profile / back · tap — pause · double tap — like\nfinger still — 2× speed · the “×2” tile holds for you\nthe remote's volume keys flip too\nturn the remote's screen off — the volume keys still flip (any mode)\n⟳ — rotate the remote (it doesn't turn by itself) · 👁 — hide everything on the remote's screen	③ Feed\nbeliebig nach oben wischen – nächstes Video, nach unten – vorheriges\n(kurz, lang, langsam, vom Rand – egal)\nseitlich – Profil / zurück · tippen – Pause · zweimal tippen – Like\nFinger ruhig halten – 2× Tempo · die Kachel „×2“ hält für Sie\nauch die Lautstärketasten der Fernbedienung blättern\nDisplay der Fernbedienung aus – die Lautstärketasten blättern weiter (in jedem Modus)\n⟳ – Fernbedienung drehen (dreht sich nicht von selbst) · 👁 – alles auf dem Display der Fernbedienung ausblenden
 ◫ Two zones: screen left, mouse right	◫ Zwei Zonen: Bildschirm links, Maus rechts
+☀ dims the other phone (the controlled one), not this one	☀ dunkelt das andere Smartphone ab (das gesteuerte), nicht dieses

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="service_label">TouchBridge — zdalne sterowanie</string>
+    <string name="a11y_description">TouchBridge dotyka, przesuwa, przewija i pisze na tym urządzeniu — tylko na polecenie sparowanego pilota; nigdy nie działa samodzielnie. Odczytuje tekst pola, w którym piszesz, listę zainstalowanych aplikacji i napisy na ekranie (aby sprawdzić, czy przesunięcie zadziałało). Nic nie trafia do internetu ani do dewelopera: dane są przesyłane tylko między twoimi urządzeniami, w postaci zaszyfrowanej. Działa tylko wtedy, gdy to urządzenie ma rolę „Ekran”.</string>
+</resources>

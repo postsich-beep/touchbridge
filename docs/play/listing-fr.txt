@@ -1,0 +1,64 @@
+### TITLE (≤30)
+TouchBridge : pavé tactile
+
+### SHORT (≤80)
+Votre téléphone en pavé tactile : télécommande de mobile, trackpad d'ordinateur
+
+### FULL (≤4000)
+Transformez votre téléphone en pavé tactile : contrôlez un autre téléphone ou une tablette, ou utilisez-le comme trackpad façon Mac et clavier pour ordinateur ou TV.
+
+Posez un appareil sur un support ou près de la TV et pilotez-le depuis le canapé. Un vieux téléphone devient la télécommande idéale.
+
+TÉLÉCOMMANDE POUR UN AUTRE TÉLÉPHONE OU TABLETTE
+• Installez TouchBridge sur les deux appareils.
+• Sur celui à contrôler, choisissez « Écran » et autorisez le service de contrôle.
+• Sur l'autre, choisissez « Pavé tactile » : il trouve l'Écran via Bluetooth ou le même réseau Wi‑Fi.
+• Saisissez le code à 6 chiffres affiché sur l'Écran. Ensuite, la reconnexion est automatique.
+
+QUATRE FAÇONS DE CONTRÔLER
+1 Mode Écran : le pavé est une carte de l'écran. Appuyez, balayez et maintenez là où vous voulez.
+2 Mode Souris : un curseur comme sur un portable, double appui pour cliquer, appui long, glisser-déposer, défilement à deux doigts.
+3 Mode Fil : pour les fils verticaux de vidéos courtes. Tout balayage vers le haut : vidéo suivante ; vers le bas : précédente ; double appui : j'aime ; doigt immobile : vitesse 2×.
+Deux zones : écran d'un côté, souris de l'autre, en mode paysage.
+
+UNE TÉLÉCOMMANDE QUI MARCHE EN POCHE
+• Les touches de volume du pavé font défiler le fil, même écran éteint.
+• Assombrissez l'écran contrôlé d'un bouton, ou masquez tout sur le pavé.
+• Retour, Accueil, Récents, notifications, réglages rapides, volume, lecture/pause, verrouiller et réveiller l'écran.
+• Boutons favoris, lanceur d'applis, commandes vocales ; tapez ou dictez, le texte arrive dans le champ de l'Écran.
+
+TRACKPAD POUR ORDINATEUR, MAC OU TV
+Votre téléphone se connecte en Bluetooth comme souris et clavier, sans rien installer sur l'ordinateur.
+• Un doigt déplace le pointeur ; appui pour cliquer, appui à deux doigts pour le clic droit, deux doigts pour défiler.
+• Double appui puis glisser pour déplacer. Saisie et dictée avec clavier anglais, allemand, français, russe ou ukrainien.
+• Compatible Windows, macOS, Linux, Chromebooks et Android TV (tous les téléphones ne gèrent pas le mode souris Bluetooth).
+
+TOUCHBRIDGE PRO (ACHAT UNIQUE)
+• Gestes à 3 et 4 doigts pour fenêtres, bureaux et applis, comme sur votre système.
+• Défilement avec inertie et zoom par pincement.
+• Glisser à trois doigts, comme sur Mac.
+• Profils macOS, Windows, Linux et TV, avec une action au choix par geste.
+• Raccourcis : copier, coller, annuler, onglets, capture d'écran, verrouillage.
+Un seul achat pour tous vos appareils connectés au même compte Google.
+
+CONFIDENTIALITÉ DÈS LA CONCEPTION
+• Pas de compte, pas de serveur, pas de publicité, pas de statistiques.
+• Vos appareils communiquent directement en Bluetooth ou Wi‑Fi local, avec chiffrement de bout en bout ; l'association exige un code.
+• Rien n'est envoyé sur Internet ni au développeur.
+
+À PROPOS DU SERVICE D'ACCESSIBILITÉ
+TouchBridge utilise l'API du service d'accessibilité Android sur l'appareil contrôlé (Écran) pour effectuer les appuis, balayages, défilements, saisies de texte et actions système que vous envoyez depuis votre pavé tactile. Il lit aussi le champ de texte dans lequel vous écrivez (jamais les mots de passe), la liste des applis installées quand vous ouvrez le lanceur d'applis et, brièvement, le texte visible pour confirmer que le fil a avancé. Ces données vont uniquement à votre propre pavé tactile associé, chiffrées, et ne sont ni stockées ni envoyées ailleurs. Le service n'agit jamais de lui-même. L'appli explique tout en détail et demande votre accord avant d'activer le service. Le trackpad pour ordinateur n'utilise pas le service d'accessibilité.
+
+PRÉREQUIS
+• Mode télécommande : deux appareils Android (téléphones ou tablettes). Appareil contrôlé : Android 7.0+ (certaines fonctions : Android 9 ou 11).
+• Mode ordinateur : un téléphone Android 9+ gérant le mode souris Bluetooth, et un ordinateur, un Mac ou une TV Bluetooth.
+
+TouchBridge fonctionne avec toutes les applis et n'est affilié à aucune.
+
+### WHATS_NEW (≤500)
+Nouveautés de la version 1.2 :
+• Trackpad pour ordinateur, Mac ou TV — avec des gestes façon Mac dans TouchBridge Pro
+• Code d'association à 6 chiffres
+• 15 nouvelles langues
+• Mise à jour pour Android 16
+• Une explication claire de ce à quoi le service de contrôle peut accéder, affichée avant son activation
