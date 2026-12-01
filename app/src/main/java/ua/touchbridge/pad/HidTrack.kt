@@ -28,6 +28,8 @@ class HidTrack(private val hid: Hid, private val ui: Ui) : TrackOut {
     private var remP = 0f
 
     override fun move(dx: Float, dy: Float) = hid.mouse(dx, dy)
+    override fun moveSpan(t0: Long, t1: Long, dx: Float, dy: Float) = hid.mouseSpan(t0, t1, dx, dy)
+    override fun touchStart() = hid.wake()
 
     override fun button(b: Int, down: Boolean) {
         buttons = if (down) buttons or b else buttons and b.inv()

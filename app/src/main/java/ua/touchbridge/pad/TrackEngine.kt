@@ -1,6 +1,7 @@
 package ua.touchbridge.pad
 
 import kotlin.math.abs
+import kotlin.math.exp
 import kotlin.math.hypot
 import kotlin.math.ln
 import kotlin.math.max
@@ -9,6 +10,10 @@ import kotlin.math.sqrt
 /** Выход тачпада для компьютера (режим «Компьютер»). Сдвиги курсора — уже с ускорением. */
 interface TrackOut {
     fun move(dx: Float, dy: Float)
+    /** Тот же сдвиг, но с отрезком времени пальца [t0, t1] — чтобы отдать его плавно (HidPace). */
+    fun moveSpan(t0: Long, t1: Long, dx: Float, dy: Float) = move(dx, dy)
+    /** Палец коснулся — можно заранее «разбудить» канал. */
+    fun touchStart() {}
     /** b: 1 — левая, 2 — правая, 4 — средняя кнопка. */
     fun button(b: Int, down: Boolean)
     /** Прокрутка: wy > 0 — как колесо «от себя» (вверх), wx > 0 — вправо. Единицы — dp пальцев × скорость. */
@@ -71,6 +76,10 @@ class TrackEngine(private val sched: Sched, private val out: TrackOut) {
     var zoomRatio = 1.18f
     var momentumDecay = 0.94f
     var momentumMinV = 0.25f
+    /** Сгладить дрожание касания (фильтр «1 евро»). */
+    var smoothing = true
+    /** За сколько мс курсор догоняет путь, пройденный до начала движения (≈ порог касания). */
+    var catchUpMs = 40L
     var tickMs = 16L
 
     private enum class S { IDLE, ONE, ONE_MOVE, LONG_DONE, DRAG_PENDING, DRAG, MULTI, SCROLL, PINCH, DRAG3, DONE }
@@ -87,6 +96,8 @@ class TrackEngine(private val sched: Sched, private val out: TrackOut) {
     private var lastY = 0f
     private var lastT = 0L
     private var smoothV = 0f
+    private val fx = OneEuro()
+    private val fy = OneEuro()
 
     private var lastTapUpT = NEVER
     private var lastTapX = 0f
@@ -175,23 +186,23 @@ class TrackEngine(private val sched: Sched, private val out: TrackOut) {
                 if (hypot(p.x - s[0], p.y - s[1]) > slop) {
                     cancelTimer()
                     state = S.ONE_MOVE
-                    // курсор догоняет весь путь с начала касания
-                    lastX = s[0]; lastY = s[1]
-                    pointer(t, p.x, p.y)
+                    // курсор догоняет весь путь с начала касания — не скачком, а плавно за [catchUpMs]
+                    startPointer(s[0], s[1])
+                    pointer(t, p.x, p.y, catchUpMs)
                 }
             }
             S.ONE_MOVE, S.DRAG -> all.firstOrNull { it.id == primary }?.let { pointer(t, it.x, it.y) }
             S.LONG_DONE -> {
                 val p = all.firstOrNull { it.id == primary } ?: return
-                if (hypot(p.x - lastX, p.y - lastY) > slop) { state = S.ONE_MOVE; pointer(t, p.x, p.y) }
+                if (hypot(p.x - lastX, p.y - lastY) > slop) { state = S.ONE_MOVE; startPointer(lastX, lastY); pointer(t, p.x, p.y, catchUpMs) }
             }
             S.DRAG_PENDING -> {
                 val p = all.firstOrNull { it.id == primary } ?: return
                 val s = start[p.id] ?: return
                 if (hypot(p.x - s[0], p.y - s[1]) > slop) {
                     state = S.DRAG
-                    lastX = s[0]; lastY = s[1]
-                    pointer(t, p.x, p.y)
+                    startPointer(s[0], s[1])
+                    pointer(t, p.x, p.y, catchUpMs)
                 }
             }
             S.MULTI -> decide(t)
@@ -212,8 +223,7 @@ class TrackEngine(private val sched: Sched, private val out: TrackOut) {
             }
             S.DRAG3 -> {
                 val (cx, cy) = centroid()
-                pointerDelta(t, cx - lcx, cy - lcy)
-                lcx = cx; lcy = cy
+                pointer(t, cx, cy)
             }
             else -> {}
         }
@@ -286,27 +296,41 @@ class TrackEngine(private val sched: Sched, private val out: TrackOut) {
         cur[primary]?.let { lastX = it[0]; lastY = it[1] }
     }
 
-    private fun pointer(t: Long, x: Float, y: Float) {
-        val dx = x - lastX
-        val dy = y - lastY
+    /** Начало ведения курсора из точки (x, y): фильтр дрожания стартует оттуда. */
+    private fun startPointer(x: Float, y: Float) {
+        fx.reset(x, lastT); fy.reset(y, lastT)
         lastX = x; lastY = y
-        pointerDelta(t, dx, dy)
     }
 
-    private fun pointerDelta(t: Long, dx: Float, dy: Float) {
-        val dt = max(t - lastT, 4L)
+    /**
+     * Палец (или центр трёх пальцев) в точке (x, y) в момент t: сгладить дрожание фильтром «1 евро»,
+     * посчитать скорость, применить ускорение и отдать сдвиг вместе с его отрезком времени — HidPace
+     * разложит его по отчётам ровно. glideMs > 0 — растянуть этот сдвиг на столько (догоняющий ход).
+     */
+    private fun pointer(t: Long, x: Float, y: Float, glideMs: Long = 0L) {
+        val nx = if (smoothing) fx.filter(x, t) else x
+        val ny = if (smoothing) fy.filter(y, t) else y
+        val dx = nx - lastX
+        val dy = ny - lastY
+        lastX = nx; lastY = ny
+        val t0 = lastT
+        val dt = max(t - t0, 1L)
         lastT = t
         val dist = hypot(dx, dy)
         if (dist == 0f) return
-        val g = gain(dist / dt)
-        out.move(dx * g, dy * g)
+        // скорость сглажена по времени (~25 мс): ускорение не «дёргается» от точки к точке
+        val a = 1f - exp(-dt / 25f)
+        smoothV += a * (dist / dt - smoothV)
+        val g = gainFor(smoothV)
+        if (glideMs > 0) out.moveSpan(t, t + glideMs, dx * g, dy * g) else out.moveSpan(t0, t, dx * g, dy * g)
     }
 
-    /** Ускорение: v — скорость пальца, dp/мс. Медленно — точно, быстро — далеко. */
-    fun gain(v: Float): Float {
-        smoothV = smoothV * 0.5f + v * 0.5f
-        val k = ((smoothV - 0.08f) / 1.0f).coerceIn(0f, 1f)
-        return baseGain * speed * (1f + accel * 2.6f * k)
+    /** Ускорение: v — скорость пальца, dp/мс. Медленно — точно, быстро — далеко; без ступенек. */
+    fun gainFor(v: Float): Float {
+        val k = ((v - 0.08f) / 1.0f).coerceIn(0f, 1f)
+        // плавный переход (smoothstep), чтобы не было излома на границах
+        val sk = k * k * (3f - 2f * k)
+        return baseGain * speed * (1f + accel * 2.6f * sk)
     }
 
     // ------------------------------------------------------------------ несколько пальцев
@@ -347,9 +371,10 @@ class TrackEngine(private val sched: Sched, private val out: TrackOut) {
                     if (dc > slop) {
                         state = S.DRAG3
                         press(1)
-                        lastT = t
-                        pointerDelta(t, dcx, dcy)
-                        lcx = cx; lcy = cy
+                        lastT = multiT
+                        smoothV = 0f
+                        startPointer(c0x, c0y)
+                        pointer(t, cx, cy, catchUpMs)
                     }
                 } else if (dc > swipeDist) {
                     val dir = if (abs(dcx) > abs(dcy)) (if (dcx < 0) DIR_LEFT else DIR_RIGHT) else (if (dcy < 0) DIR_UP else DIR_DOWN)

@@ -1,0 +1,118 @@
+package ua.touchbridge.pad
+
+import kotlin.math.abs
+import kotlin.math.roundToInt
+
+/**
+ * Ровная отдача движения курсора по Bluetooth (1.2) — чтобы курсор на компьютере шёл без рывков.
+ *
+ * Откуда рывки у «мыши из телефона»: экран отдаёт касания пачками раз в кадр (несколько точек за 16 мс), и
+ * если слать отчёт на каждую точку, канал HID (≈125 отчётов в секунду) забивается, отчёты копятся и
+ * приходят на компьютер толчками; а если слать раз в кадр — курсор идёт ступеньками 60 раз в секунду
+ * с неровными шагами.
+ *
+ * Что здесь: каждый сдвиг приходит вместе со своим отрезком времени [t0, t1] (время точек касания, а не
+ * время доставки пачки). Отчёты уходят ровно раз в [tickMs], и в каждый попадает та доля движения,
+ * которая пришлась на свой отрезок времени с запаздыванием [delayMs] — как джиттер-буфер в звонках. Пачки
+ * и неровная доставка касаний сглаживаются, курсор идёт так, как двигался палец. Пустые отчёты
+ * (меньше пикселя) не уходят, дробный остаток переходит в следующий. Без Android — проверяется тестами.
+ */
+class HidPace(val tickMs: Long = 8L, val delayMs: Long = 20L) {
+    private class Seg(var t0: Long, val t1: Long, var dx: Float, var dy: Float)
+
+    private val q = ArrayList<Seg>()
+    private var ax = 0f
+    private var ay = 0f
+    /** До какого момента (часы касаний) движение уже отдано. */
+    private var releasedUpTo = Long.MIN_VALUE / 4
+    var lastSend = Long.MIN_VALUE / 4
+        private set
+
+    /** Есть что отправлять сейчас или позже. */
+    val pending: Boolean get() = q.isNotEmpty() || abs(ax) >= 0.5f || abs(ay) >= 0.5f
+
+    /** Сдвиг, сделанный пальцем за время [t0, t1] (мс, часы касаний). */
+    fun add(t0: Long, t1: Long, dx: Float, dy: Float) {
+        if (dx == 0f && dy == 0f) return
+        var a = t0
+        var b = maxOf(t0, t1)
+        // точки опоздали (интерфейс подтормозил на кадр): их время уже «отдано» — не вываливаем всё одним
+        // отчётом, а растягиваем с текущего места минимум на три такта
+        if (a < releasedUpTo) {
+            val dur = maxOf(b - a, 3 * tickMs)
+            a = releasedUpTo
+            b = releasedUpTo + dur
+        }
+        q.add(Seg(a, b, dx, dy))
+    }
+
+    /** Сдвиг без привязки ко времени — уйдёт со следующим отчётом. */
+    fun add(dx: Float, dy: Float) { ax += dx; ay += dy }
+
+    /** Перенести в отчёт движение, пришедшееся на время до [upTo] включительно. */
+    private fun release(upTo: Long) {
+        // отрезки могут перекрываться (догоняющий ход идёт поверх обычного) — смотрим каждый
+        val it = q.iterator()
+        while (it.hasNext()) {
+            val s = it.next()
+            if (s.t1 <= upTo) { ax += s.dx; ay += s.dy; it.remove(); continue }
+            if (s.t0 >= upTo) continue
+            val f = (upTo - s.t0).toFloat() / (s.t1 - s.t0)
+            ax += s.dx * f; ay += s.dy * f
+            s.dx *= 1f - f; s.dy *= 1f - f
+            s.t0 = upTo
+        }
+    }
+
+    /** Отчёт на момент [now]: сдвиг до ±127 по осям; null — отправлять нечего. */
+    fun take(now: Long): IntArray? {
+        release(now - delayMs)
+        releasedUpTo = maxOf(releasedUpTo, now - delayMs)
+        val ix = ax.roundToInt().coerceIn(-127, 127)
+        val iy = ay.roundToInt().coerceIn(-127, 127)
+        if (ix == 0 && iy == 0) return null
+        ax -= ix
+        ay -= iy
+        lastSend = now
+        return intArrayOf(ix, iy)
+    }
+
+    /** Отдать всё сразу (перед нажатием кнопки — чтобы клик пришёлся туда, где палец). */
+    fun drain(now: Long): List<IntArray> {
+        release(Long.MAX_VALUE)
+        val out = ArrayList<IntArray>()
+        while (true) out.add(take(now) ?: break)
+        return out
+    }
+
+    fun reset() { q.clear(); ax = 0f; ay = 0f; releasedUpTo = Long.MIN_VALUE / 4 }
+}
+
+/**
+ * Фильтр «1 евро» (Casiez и др., 2012) для координат пальца: в покое и на медленном ходу срезает дрожание
+ * касания, на быстром — почти без запаздывания. Время — мс, координаты — dp.
+ */
+class OneEuro(var minCutoff: Float = 3f, var beta: Float = 0.04f, var dCutoff: Float = 4f) {
+    private var x = 0f
+    private var dx = 0f
+    private var t = 0L
+    private var ready = false
+
+    fun reset(v: Float, now: Long) { x = v; dx = 0f; t = now; ready = true }
+
+    fun filter(v: Float, now: Long): Float {
+        if (!ready) { reset(v, now); return v }
+        val dt = (now - t).coerceAtLeast(1L) / 1000f
+        t = now
+        val rawDx = (v - x) / dt
+        dx += alpha(dCutoff, dt) * (rawDx - dx)
+        val cutoff = minCutoff + beta * abs(dx)
+        x += alpha(cutoff, dt) * (v - x)
+        return x
+    }
+
+    private fun alpha(cutoff: Float, dt: Float): Float {
+        val tau = 1f / (2f * Math.PI.toFloat() * cutoff)
+        return 1f / (1f + tau / dt)
+    }
+}
