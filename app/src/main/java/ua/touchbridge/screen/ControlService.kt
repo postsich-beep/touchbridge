@@ -35,6 +35,7 @@ import ua.touchbridge.core.Prefs
 import ua.touchbridge.core.Status
 import ua.touchbridge.core.Welcome
 import ua.touchbridge.core.tr
+import ua.touchbridge.core.trf
 import ua.touchbridge.ui.ScreenActivity
 import ua.touchbridge.ui.WakeActivity
 import ua.touchbridge.update.Updater
@@ -147,6 +148,13 @@ class ControlService : AccessibilityService(), SharedPreferences.OnSharedPrefere
 
     /** Сервер работает только пока роль устройства — «Экран». */
     fun applyRole() {
+        // без согласия на раскрытие (правила Play) пульт не принимаем, даже если службу включили в обход приложения
+        if (prefs.role == "screen" && !ua.touchbridge.ui.Consent.given(prefs)) {
+            server?.stop()
+            server = null
+            ScreenHub.set(ScreenHub.Snap(ScreenHub.St.WAITING, note = tr("Откройте TouchBridge и разрешите управление", "Відкрийте TouchBridge і дозвольте керування", "Open TouchBridge and allow control")))
+            return
+        }
         if (prefs.role == "screen") {
             if (server == null) server = ScreenServer(this).also { it.start() }
         } else {
@@ -162,7 +170,7 @@ class ControlService : AccessibilityService(), SharedPreferences.OnSharedPrefere
 
     override fun onSharedPreferenceChanged(sp: SharedPreferences?, key: String?) {
         when (key) {
-            "role" -> applyRole()
+            "role", "a11y_consent_ver" -> applyRole()
             "lan" -> restartServer()
             "cursor_size", "cursor_hide", "show_touches", "cursor_smooth" -> applyOverlayPrefs()
             "screen_awake" -> overlay.keepAwake(server?.active != null && prefs.keepScreenOn)
@@ -456,7 +464,7 @@ class ControlService : AccessibilityService(), SharedPreferences.OnSharedPrefere
                     setHold(false)
                     val a = apps.find(name)
                     if (a != null && apps.launch(a.pkg)) toast(s, tr("Открываю: ", "Відкриваю: ", "Opening: ") + a.label)
-                    else toast(s, tr("Не нашёл приложение «$name»", "Не знайшов застосунок «$name»", "App “$name” not found"))
+                    else toast(s, trf("Не нашёл приложение «{0}»", "Не знайшов застосунок «{0}»", "App “{0}” not found", name))
                 }
                 P.PREVIEW_CTL -> {
                     val on = r.bool()
@@ -611,11 +619,7 @@ class ControlService : AccessibilityService(), SharedPreferences.OnSharedPrefere
         }.start()
     }
 
-    private fun needAndroid(v: Int) = tr(
-        "На экране нужен Android $v или новее",
-        "На екрані потрібен Android $v або новіший",
-        "The screen device needs Android $v or newer",
-    )
+    private fun needAndroid(v: Int) = trf("На экране нужен Android {0} или новее", "На екрані потрібен Android {0} або новіший", "The screen device needs Android {0} or newer", v)
 
     /**
      * «×2»: виртуальный палец прижат у левого края экрана — TikTok, Reels и Shorts ускоряют видео, пока его

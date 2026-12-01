@@ -95,7 +95,7 @@ class Prefs(ctx: Context) {
         get() = when (val m = s("mode_landscape", "zones")) { "touch", "mouse", "feed" -> m; else -> "zones" }
         set(v) = put("mode_landscape", v)
     /** Какое приложение открывает плитка «Лента» ("" — не открывать). */
-    var feedApp: String get() = s("feed_app", "TikTok"); set(v) = put("feed_app", v)
+    var feedApp: String get() = s("feed_app", ""); set(v) = put("feed_app", v)
     /** В ③ кнопки громкости пульта листают ленту. */
     var feedVolumeKeys: Boolean get() = sp.getBoolean("feed_volume", true); set(v) = put("feed_volume", v)
     var threeFingers: Boolean get() = sp.getBoolean("three_fingers", false); set(v) = put("three_fingers", v)
@@ -212,6 +212,33 @@ class Prefs(ctx: Context) {
     var showTouches: Boolean get() = sp.getBoolean("show_touches", true); set(v) = put("show_touches", v)
     var previewFps: Float get() = sp.getFloat("preview_fps", 1f); set(v) = put("preview_fps", v)
     var startOnBoot: Boolean get() = sp.getBoolean("boot", true); set(v) = put("boot", v)
+
+    // ---- компьютер (тачпад и клавиатура по Bluetooth, 1.2)
+    /** ОС компьютера: "auto" — угадать по имени, иначе mac / win / linux / tv. */
+    var compOs: String get() = s("comp_os", "auto"); set(v) = put("comp_os", v)
+    var compSpeed: Float get() = sp.getFloat("comp_speed", 1f); set(v) = put("comp_speed", v)
+    var compAccel: Float get() = sp.getFloat("comp_accel", 0.6f); set(v) = put("comp_accel", v)
+    var compScroll: Float get() = sp.getFloat("comp_scroll", 1f); set(v) = put("comp_scroll", v)
+    var compNatural: Boolean get() = sp.getBoolean("comp_natural", true); set(v) = put("comp_natural", v)
+    var compMomentum: Boolean get() = sp.getBoolean("comp_momentum", true); set(v) = put("comp_momentum", v)
+    var compLongRight: Boolean get() = sp.getBoolean("comp_long_right", true); set(v) = put("comp_long_right", v)
+    var compThreeDrag: Boolean get() = sp.getBoolean("comp_three_drag", false); set(v) = put("comp_three_drag", v)
+    /** Свои назначения жестов, для каждой ОС отдельно: "3u=OVERVIEW;4l=BACK". */
+    fun compGestures(os: String): String = s("comp_g_$os", "")
+    fun setCompGestures(os: String, v: String) = put("comp_g_$os", v)
+    var compHintsSeen: Boolean get() = sp.getBoolean("comp_hints_seen", false); set(v) = put("comp_hints_seen", v)
+
+    // ---- Pro и согласие
+    /** Последнее известное состояние покупки Pro (проверяется в Play при каждом запуске). */
+    var proCached: Boolean get() = sp.getBoolean("pro_cached", false); set(v) = put("pro_cached", v)
+    /** Согласие на службу спецвозможностей: версия текста раскрытия и время (0 — не давали). */
+    var a11yConsentVer: Int get() = sp.getInt("a11y_consent_ver", 0); set(v) = put("a11y_consent_ver", v)
+    var a11yConsentAt: Long get() = sp.getLong("a11y_consent_at", 0L); set(v) = put("a11y_consent_at", v)
+    /** Разовые подсказки, показанные уже: набор ключей через запятую. */
+    fun has(key: String): Boolean = sp.contains(key)
+
+    fun seen(key: String): Boolean = s("seen", "").split(',').contains(key)
+    fun markSeen(key: String) { if (!seen(key)) put("seen", (s("seen", "").split(',').filter { it.isNotEmpty() } + key).joinToString(",")) }
 
     // ---- обновления
     var autoUpdate: Boolean get() = sp.getBoolean("auto_update", true); set(v) = put("auto_update", v)

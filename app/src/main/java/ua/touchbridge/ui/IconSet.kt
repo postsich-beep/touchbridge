@@ -76,6 +76,9 @@ object IconSet {
         "none" to "s:${c(12f, 12f, 7.5f)} M6.7,17.3 L17.3,6.7",
         "drag" to "s:M12,4 V20 M4,12 H20 M9.5,6.5 L12,4 L14.5,6.5 M9.5,17.5 L12,20 L14.5,17.5 M6.5,9.5 L4,12 L6.5,14.5 M17.5,9.5 L20,12 L17.5,14.5",
         "computer" to "s:M3.5,5 H20.5 V16 H3.5 Z M9,20 H15 M12,16 V20",
+        "dots" to "f:${c(5.5f, 12f, 1.6f)} ${c(12f, 12f, 1.6f)} ${c(18.5f, 12f, 1.6f)}",
+        "laptop" to "s:M5,6 H19 V15.5 H5 Z M2.5,18.5 H21.5",
+        "split" to "s:M4,5 H20 V19 H4 Z M12,5 V19",
     )
 
     fun spec(name: String): String = all[name] ?: all.getValue("none")

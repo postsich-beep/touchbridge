@@ -132,6 +132,31 @@ class Hid(private val ctx: Context, private val cb: Listener) {
         if (n != 0) { remWheel -= n; send(ID_MOUSE, byteArrayOf(buttons.toByte(), 0, 0, n.coerceIn(-127, 127).toByte(), 0)) }
     }
 
+    /** Кнопки мыши целиком (1 — левая, 2 — правая, 4 — средняя). */
+    fun buttonsMask(b: Int) { if (buttons != b) setButtons(b) }
+
+    /** Прокрутка целыми «щелчками» колеса: wheel > 0 — вверх, pan > 0 — вправо. */
+    fun wheel(wheel: Int, pan: Int) {
+        if (wheel == 0 && pan == 0) return
+        send(ID_MOUSE, byteArrayOf(buttons.toByte(), 0, 0, wheel.coerceIn(-127, 127).toByte(), pan.coerceIn(-127, 127).toByte()))
+    }
+
+    /** Колесо с зажатым модификатором (Ctrl + колесо — масштаб в Windows и Linux). */
+    fun modWheel(mod: Int, steps: Int) {
+        send(ID_KEYBOARD, byteArrayOf(mod.toByte(), 0, 0, 0, 0, 0, 0, 0))
+        wheel(steps, 0)
+        send(ID_KEYBOARD, ByteArray(8))
+    }
+
+    /** Сочетание из профиля компьютера: клавиши, мультимедиа или кнопка мыши. */
+    fun chord(c: Computer.Chord) {
+        when {
+            c.mouse != 0 -> click(c.mouse)
+            c.consumer != 0 -> consumer(c.consumer)
+            else -> key(c.mod, c.key)
+        }
+    }
+
     fun consumer(usage: Int) {
         send(ID_CONSUMER, byteArrayOf((usage and 0xff).toByte(), (usage shr 8 and 0xff).toByte()))
         send(ID_CONSUMER, byteArrayOf(0, 0))
@@ -142,11 +167,14 @@ class Hid(private val ctx: Context, private val cb: Listener) {
         send(ID_KEYBOARD, ByteArray(8))
     }
 
-    fun type(text: String, layout: String) {
+    /** Напечатать текст; вернуть, сколько символов не нашлось на этой раскладке (пропущены). */
+    fun type(text: String, layout: String): Int {
+        var skipped = 0
         for (c in text) {
-            val k = HidKeymap.key(c, layout) ?: continue
+            val k = HidKeymap.key(c, layout) ?: run { if (c != '\r') skipped++; null } ?: continue
             key(k.mod, k.code)
         }
+        return skipped
     }
 
     companion object {

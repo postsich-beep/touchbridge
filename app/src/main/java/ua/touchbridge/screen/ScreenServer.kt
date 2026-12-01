@@ -24,6 +24,7 @@ import ua.touchbridge.core.SavedPad
 import ua.touchbridge.core.TcpConn
 import ua.touchbridge.core.hex
 import ua.touchbridge.core.tr
+import ua.touchbridge.core.trf
 import ua.touchbridge.core.unhex
 import java.net.ServerSocket
 
@@ -194,11 +195,12 @@ class ScreenServer(private val svc: ControlService) {
                             )).done())
                             return
                         }
-                        val code = Crypto.code3()
+                        val code = Crypto.code()
                         pending?.let { if (it.session !== this) it.session.link.close("replaced") }
                         pending = Pending(this, code, padName)
                         svc.overlay.showCode(code, padName)
-                        link.send(P.PAIR_SHOWN)
+                        // длина кода — чтобы пульт показал столько клеток (старый пульт без неё ждёт 3)
+                        link.send(P.PAIR_SHOWN, Out().u8(Crypto.CODE_LEN).done())
                         publish()
                     }
                     P.PAIR_CODE -> {
@@ -215,13 +217,9 @@ class ScreenServer(private val svc: ControlService) {
                         } else {
                             p.attempts--
                             if (p.attempts > 0) {
-                                link.send(P.PAIR_RESULT, Out().u8(RESULT_WRONG).str(tr(
-                                    "Неверный код, осталось попыток: ${p.attempts}",
-                                    "Невірний код, залишилось спроб: ${p.attempts}",
-                                    "Wrong code, attempts left: ${p.attempts}",
-                                )).done())
+                                link.send(P.PAIR_RESULT, Out().u8(RESULT_WRONG).str(trf("Неверный код, осталось попыток: {0}", "Невірний код, залишилось спроб: {0}", "Wrong code, attempts left: {0}", p.attempts)).u8(p.attempts).done())
                             } else {
-                                val code = Crypto.code3()
+                                val code = Crypto.code()
                                 pending = Pending(this, code, padName)
                                 svc.overlay.showCode(code, padName)
                                 link.send(P.PAIR_RESULT, Out().u8(RESULT_NEW_CODE).str(tr(

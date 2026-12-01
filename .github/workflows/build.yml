@@ -1,7 +1,8 @@
 name: Сборка и релиз
 
-# main → подписанный APK и релиз на GitHub (приложения сами узнают о нём и обновятся).
-# Другие ветки и pull request → тесты и отладочный APK в артефактах, без релиза.
+# main → подписанный APK (сборка github) + AAB для Google Play (сборка play) и релиз на GitHub
+# (приложения с GitHub сами узнают о нём и обновятся). Другие ветки и pull request → тесты и отладочные
+# сборки обеих версий в артефактах, без релиза.
 on:
   push:
     paths-ignore: ['README.md', 'docs/**', 'LICENSE']
@@ -30,8 +31,10 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v4
 
-      - name: Тесты логики (жесты, шифрование, команды)
-        run: ./gradlew --no-daemon :app:testDebugUnitTest
+      - name: Тесты логики (жесты, шифрование, команды, переводы)
+        # в main тесты обязательны; в других ветках — не мешают собрать отладочные версии
+        continue-on-error: ${{ github.ref != 'refs/heads/main' }}
+        run: ./gradlew --no-daemon :app:testGithubDebugUnitTest
 
       - name: Номер версии
         id: v
@@ -40,9 +43,9 @@ jobs:
           echo "code=$((100 + GITHUB_RUN_NUMBER))" >> "$GITHUB_OUTPUT"
           echo "name=${BASE}.${GITHUB_RUN_NUMBER}" >> "$GITHUB_OUTPUT"
 
-      - name: Отладочный APK (не main)
+      - name: Отладочные сборки github и play (не main)
         if: github.ref != 'refs/heads/main' || github.event_name == 'pull_request'
-        run: ./gradlew --no-daemon :app:assembleDebug -PvCode=${{ steps.v.outputs.code }} -PvName=${{ steps.v.outputs.name }}-dev
+        run: ./gradlew --no-daemon :app:assembleGithubDebug :app:assemblePlayDebug -PvCode=${{ steps.v.outputs.code }} -PvName=${{ steps.v.outputs.name }}-dev
 
       - name: Ключ подписи
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
@@ -94,10 +97,10 @@ jobs:
             echo "TB_KEY_PASSWORD=$PASS"
           } >> "$GITHUB_ENV"
 
-      - name: Подписанный APK
+      - name: Подписанный APK (GitHub) и AAB (Google Play)
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         run: >
-          ./gradlew --no-daemon :app:assembleRelease
+          ./gradlew --no-daemon :app:assembleGithubRelease :app:bundlePlayRelease
           -PvCode=${{ steps.v.outputs.code }}
           -PvName=${{ steps.v.outputs.name }}
           -PupdateRepo=${{ github.repository }}
@@ -106,13 +109,14 @@ jobs:
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         run: |
           mkdir -p out
-          cp app/build/outputs/apk/release/app-release.apk out/touchbridge.apk
+          cp app/build/outputs/apk/github/release/app-github-release.apk out/touchbridge.apk
+          cp app/build/outputs/bundle/playRelease/app-play-release.aab out/touchbridge-play.aab
           SIZE=$(stat -c %s out/touchbridge.apk)
           SHA=$(sha256sum out/touchbridge.apk | cut -d' ' -f1)
           MSG=$(git log -1 --pretty=%s | python3 -c "import json,sys;print(json.dumps(sys.stdin.read().strip()))")
           echo "{\"versionCode\": ${{ steps.v.outputs.code }}, \"versionName\": \"${{ steps.v.outputs.name }}\", \"apk\": \"touchbridge.apk\", \"size\": $SIZE, \"sha256\": \"$SHA\", \"notes\": $MSG}" > out/version.json
           cat out/version.json
-          (cd out && sha256sum touchbridge.apk version.json > SHA256SUMS)
+          (cd out && sha256sum touchbridge.apk touchbridge-play.aab version.json > SHA256SUMS)
 
       - name: Релиз
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
@@ -124,8 +128,11 @@ jobs:
           body: |
             **Установка:** скачайте `touchbridge.apk` на оба устройства и откройте файл.
             Дальше приложение обновляется само: при выходе новой версии появится кнопка «Обновить».
+
+            `touchbridge-play.aab` — та же версия для загрузки в Google Play Console (без самообновления, Pro — покупкой).
           files: |
             out/touchbridge.apk
+            out/touchbridge-play.aab
             out/version.json
             out/SHA256SUMS
 
@@ -134,6 +141,7 @@ jobs:
         with:
           name: touchbridge-${{ steps.v.outputs.name }}
           path: |
-            app/build/outputs/apk/release/*.apk
-            app/build/outputs/apk/debug/*.apk
+            app/build/outputs/apk/*/release/*.apk
+            app/build/outputs/apk/*/debug/*.apk
+            app/build/outputs/bundle/playRelease/*.aab
           if-no-files-found: warn

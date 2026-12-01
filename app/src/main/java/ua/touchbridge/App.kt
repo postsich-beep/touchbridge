@@ -17,8 +17,18 @@ class App : Application() {
 
     override fun onCreate() {
         super.onCreate()
-        L.apply(Prefs(this).uiLang)
+        // каталоги языков (кроме ru/uk/en, которые прямо в коде) — из assets/i18n
+        L.init { lang -> try { assets.open("i18n/$lang.txt").bufferedReader(Charsets.UTF_8).use { it.readText() } } catch (_: Exception) { null } }
+        ua.touchbridge.core.Act.previewAllowed = BuildConfig.STORE != "play"
+        val prefs = Prefs(this)
+        L.apply(prefs.uiLang)
+        // обновились с GitHub-версии до 1.2: службу человек уже включал сам — экран согласия не навязываем
+        val before12 = prefs.lastRunVersion in 1..LAST_11_CODE
+        if (BuildConfig.STORE != "play" && before12 && prefs.a11yConsentVer == 0) ua.touchbridge.ui.Consent.give(prefs)
+        // до 1.2 плитка «Лента» по умолчанию открывала TikTok — у тех, кто обновился, так и оставляем
+        if (before12 && !prefs.has("feed_app")) prefs.feedApp = "TikTok"
         Pad.init(this)
+        ua.touchbridge.store.Pro.init(this)
         // процесс убили, пока экран пульта был погашен и громкость музыки стояла «посередине» — вернуть свою
         PadLinkService.restoreMusic(this)
         registerActivityLifecycleCallbacks(object : ActivityLifecycleCallbacks {
@@ -62,5 +72,7 @@ class App : Application() {
             private set
         val anyVisible: Boolean get() = started > 0
         private const val LEAVE_MS = 600L
+        /** versionCode последней версии 1.1 (1.1.13). */
+        private const val LAST_11_CODE = 113
     }
 }

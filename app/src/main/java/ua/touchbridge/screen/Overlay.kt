@@ -20,6 +20,7 @@ import android.view.WindowManager
 import android.widget.FrameLayout
 import android.widget.LinearLayout
 import android.widget.TextView
+import ua.touchbridge.core.Crypto
 import ua.touchbridge.core.tr
 import ua.touchbridge.ui.C
 import ua.touchbridge.ui.LogoView
@@ -227,9 +228,9 @@ class Overlay(private val svc: AccessibilityService) {
             box.addView(LogoView(ctx).apply { mode = LogoView.Mode.SEARCH }, LinearLayout.LayoutParams(ctx.dpi(84f), ctx.dpi(84f)))
             box.addView(Ui.text(ctx, tr("Код для тач-панели", "Код для тач-панелі", "Code for the touchpad"), 16f, C.DIM).apply { gravity = Gravity.CENTER })
             box.addView(TextView(ctx).apply {
-                text = code.toCharArray().joinToString("  ")
+                text = Crypto.pretty(code)
                 setTextColor(Color.WHITE)
-                setTextSize(TypedValue.COMPLEX_UNIT_SP, 64f)
+                setTextSize(TypedValue.COMPLEX_UNIT_SP, 56f)
                 typeface = Ui.bold
                 gravity = Gravity.CENTER
                 letterSpacing = 0.05f

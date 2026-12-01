@@ -1,0 +1,334 @@
+# TouchBridge: английский текст TAB перевод (hi)
+2 fingers: short flick ↑↓ — one step, slide — content follows\nflick → — back · ← — forward · pinch — zoom	2 उंगलियां: छोटी फ़्लिक ↑↓ — एक कदम, खिसकाएं — कॉन्टेंट साथ चलेगा\nफ़्लिक → — वापस · ← — आगे · पिंच — ज़ूम
+2 zones	2 ज़ोन
+A new version is available	नया वर्शन उपलब्ध है
+A ring where you tap	जहां टैप करें, वहां एक घेरा
+Acceleration	एक्सेलरेशन
+Accessibility → TouchBridge → On	सुलभता → TouchBridge → चालू करें
+Add and remove like quick-settings tiles	फटाफट सेटिंग की टाइलों की तरह जोड़ें और हटाएं
+Add to bottom	नीचे जोड़ें
+Add to top	ऊपर जोड़ें
+Allow	अनुमति दें
+Allow finding devices	डिवाइस खोजने की अनुमति दें
+Allowed touchpads	अनुमति वाले टचपैड
+Also accept the pad on the same Wi‑Fi	उसी Wi‑Fi पर मौजूद पैड को भी कनेक्ट होने दें
+Another remote connected to the screen	स्क्रीन से दूसरा रिमोट कनेक्ट हो गया
+App	ऐप
+App “{0}” not found	“{0}” ऐप नहीं मिला
+Apps	ऐप्स
+Apps on the screen	स्क्रीन पर ऐप्स
+As I hold the phone	जैसे मैं फ़ोन पकड़ूं
+Assistant	असिस्टेंट
+Auto update	ऑटो अपडेट
+Available	उपलब्ध
+Back	वापस
+Bluetooth mouse and keyboard, no app on the other device	Bluetooth माउस और कीबोर्ड, दूसरे डिवाइस पर ऐप की ज़रूरत नहीं
+Bottom bar — under the thumb	निचला बार — अंगूठे के पास
+Cancel	रद्द करें
+Center cursor	कर्सर बीच में
+Change role	भूमिका बदलें
+Check GitHub for new versions	GitHub पर नए वर्शन देखें
+Check for update	अपडेट देखें
+Checking…	जांच हो रही है…
+Clear	मिटाएं
+Click	क्लिक
+Close	बंद करें
+Code for the touchpad	टचपैड के लिए कोड
+Code from the screen	स्क्रीन पर दिखा कोड
+Command	कमांड
+Command not recognized	कमांड समझ नहीं आई
+Confirm the installation in the system dialog	सिस्टम डायलॉग में इंस्टॉल करने की पुष्टि करें
+Connect	कनेक्ट करें
+Connect a new touchpad	नया टचपैड कनेक्ट करें
+Connect by IP	IP से कनेक्ट करें
+Connected	कनेक्ट हो गया
+Connected: 	कनेक्टेड: 
+Connecting	कनेक्ट हो रहा है
+Connecting…	कनेक्ट हो रहा है…
+Connection	कनेक्शन
+Connection lost, reconnecting…	कनेक्शन टूट गया, फिर से कनेक्ट हो रहा है…
+Connection notification	कनेक्शन की सूचना
+Control a phone or tablet from a distance. The second device becomes a touchpad and remote.	फ़ोन या टैबलेट को दूर से कंट्रोल करें। दूसरा डिवाइस टचपैड और रिमोट बन जाता है।
+Control screen	कौन-सी स्क्रीन कंट्रोल करें
+Control service	कंट्रोल सेवा
+Could not open	खोला नहीं जा सका
+Cursor size	कर्सर का साइज़
+Cursor smoothing	कर्सर की स्मूदनेस
+Cursor speed	कर्सर की स्पीड
+Dark pad, minimum brightness	डार्क पैड, सबसे कम चमक
+Default	डिफ़ॉल्ट
+Didn't catch that, try again	समझ नहीं आया, फिर से बोलें
+Different TouchBridge versions. Update the app on both devices	TouchBridge के वर्शन अलग-अलग हैं। दोनों डिवाइस पर ऐप अपडेट करें
+Dim screen	स्क्रीन मंद करें
+Disconnect	डिस्कनेक्ट करें
+Disconnect the remote from “{0}”?	रिमोट को “{0}” से डिस्कनेक्ट करें?
+Disconnect the touchpad	टचपैड डिस्कनेक्ट करें
+Double tap the center	बीच में डबल टैप करें
+Double-tap a text field on the screen	स्क्रीन पर किसी टेक्स्ट फ़ील्ड पर डबल टैप करें
+Down — next video, up — previous. No need to look at the remote	नीचे — अगला वीडियो, ऊपर — पिछला। रिमोट की ओर देखने की ज़रूरत नहीं
+Downloading update…	अपडेट डाउनलोड हो रहा है…
+E.g. “back”, “louder”, “next”, “open YouTube”	जैसे: “वापस”, “आवाज़ बढ़ाओ”, “अगला”, “YouTube खोलो”
+Empty: repeat the gesture on the remote and come back	खाली है: रिमोट पर जेस्चर दोहराएं और फिर वापस आएं
+Enabled	चालू है
+Enter the code on the touchpad	टचपैड पर कोड डालें
+FEED	फ़ीड
+Feed	फ़ीड
+Feedback for clicks and gestures	क्लिक और जेस्चर पर फ़ीडबैक
+Find a screen to control	कंट्रोल करने के लिए स्क्रीन खोजें
+Find another…	दूसरी खोजें…
+First tap a text field on the screen	पहले स्क्रीन पर किसी टेक्स्ट फ़ील्ड पर टैप करें
+Flip the page to the left	पेज बाईं ओर पलटें
+Flip the page to the right	पेज दाईं ओर पलटें
+Forget	भूल जाएं
+Forget this screen? A code will be needed to connect again.	इस स्क्रीन को भूल जाएं? दोबारा कनेक्ट करने के लिए कोड चाहिए होगा।
+Forget this touchpad? It will need a code to connect again.	इस टचपैड को भूल जाएं? दोबारा कनेक्ट करने के लिए कोड चाहिए होगा।
+Forward	आगे
+Gesture hints	जेस्चर के संकेत
+Gestures	जेस्चर
+Hide	छिपाएं
+Hide cursor after	कर्सर कितनी देर बाद छिपे
+Home	होम
+How it works	यह कैसे काम करता है
+How to use	इस्तेमाल कैसे करें
+In any mode: turn the screen off with the power key — the link stays, each press is one video with a buzz. Disconnects after 20 min without presses	किसी भी मोड में: पावर बटन से स्क्रीन बंद करें — कनेक्शन बना रहता है, हर बार दबाने पर एक वीडियो और हल्का वाइब्रेशन। 20 मिनट तक कुछ न दबाने पर डिस्कनेक्ट हो जाता है
+In ① and ② — the screen's volume	① और ② में — स्क्रीन का वॉल्यूम
+Insert	डालें
+Insert as text	टेक्स्ट के रूप में डालें
+Insert right away	तुरंत डालें
+Inserted	डाल दिया गया
+Inserted into the field on the screen	स्क्रीन के फ़ील्ड में डाल दिया गया
+Keep screen on while connected	कनेक्ट रहने पर स्क्रीन चालू रखें
+Keep the remote awake	रिमोट की स्क्रीन चालू रखें
+Keeps a finger on the screen edge — short-video feeds play at 2×. The finger returns by itself after every swipe (Android 8+ on the screen)	स्क्रीन के किनारे पर उंगली टिकाए रखता है — छोटे वीडियो की फ़ीड 2× स्पीड पर चलती है। हर स्वाइप के बाद उंगली अपने आप लौट आती है (स्क्रीन पर Android 8+)
+Keyboard	कीबोर्ड
+Keyboard layout on the PC	PC पर कीबोर्ड लेआउट
+Lab	लैब
+Lab: the pad as a Bluetooth mouse, no app needed on the other device	लैब: पैड को Bluetooth माउस की तरह इस्तेमाल करें, दूसरे डिवाइस पर ऐप की ज़रूरत नहीं
+Language	भाषा
+Large	बड़ा
+Later	बाद में
+Launch apps on the screen	स्क्रीन पर ऐप्स खोलें
+Layout: 	लेआउट: 
+Like	लाइक
+Loading…	लोड हो रहा है…
+Long press	देर तक दबाएं
+Long press to forget	भूलने के लिए देर तक दबाएं
+Looking for screens nearby…	आस-पास स्क्रीन खोजी जा रही हैं…
+MOUSE	माउस
+Make the phone's screen as dim as possible (gestures still work); again — brightness as before	फ़ोन की स्क्रीन जितनी हो सके उतनी मंद करें (जेस्चर काम करते रहेंगे); दोबारा — चमक पहले जैसी
+Make this device the screen	इस डिवाइस को स्क्रीन बनाएं
+Make this device the touchpad	इस डिवाइस को टचपैड बनाएं
+Make visible	दिखने योग्य बनाएं
+Medium	मध्यम
+Microphone error	माइक्रोफ़ोन में गड़बड़ी
+Mini screen	मिनी स्क्रीन
+Mini screen needs Android 11+ on the screen	मिनी स्क्रीन के लिए स्क्रीन वाले डिवाइस पर Android 11+ चाहिए
+Mini screen: frames per second	मिनी स्क्रीन: फ़्रेम प्रति सेकंड
+Mode ① Screen: the pad is the screen. A touch lands where you touch; hold and it stays down	मोड ① स्क्रीन: पैड ही स्क्रीन है। जहां छुएंगे, वहीं टच होगा; दबाकर रखें तो टच बना रहेगा
+Mode ②: trackpad with a cursor, two fingers scroll any way	मोड ②: कर्सर वाला ट्रैकपैड, दो उंगलियों से किसी भी दिशा में स्क्रॉल
+Mode ③ Feed and open the feed app (set in Settings): any swipe up — next video	मोड ③ फ़ीड और फ़ीड ऐप खोलें (सेटिंग में चुनें): कोई भी स्वाइप ऊपर — अगला वीडियो
+More	और
+Mouse	माउस
+Mouse\n1 finger — cursor\ndouble tap — click (open)\nhold — long press\n2 fingers — scroll	माउस\n1 उंगली — कर्सर\nडबल टैप — क्लिक (खोलें)\nदबाकर रखें — देर तक दबाना\n2 उंगलियां — स्क्रॉल
+Mouse for PC and TV	PC और TV के लिए माउस
+Mute or unmute	म्यूट या अनम्यूट करें
+My screens	मेरी स्क्रीनें
+Name in search: 	खोज में नाम: 
+Nearby	आस-पास
+Needs Android 9 or newer	Android 9 या उससे नया वर्शन चाहिए
+Needs the “Nearby devices” permission	“आस-पास मौजूद डिवाइस” की अनुमति चाहिए
+Next item	अगला
+Next track	अगला ट्रैक
+Night	रात
+No action	कुछ नहीं
+No address for this screen	इस स्क्रीन का कोई पता नहीं है
+No assistant found	कोई असिस्टेंट नहीं मिला
+No internet for recognition. Download the offline language in Google settings	पहचान के लिए इंटरनेट नहीं है। Google सेटिंग में ऑफ़लाइन भाषा डाउनलोड करें
+No microphone permission	माइक्रोफ़ोन की अनुमति नहीं है
+No speech recognition service. Install or enable the Google app	बोली पहचानने की कोई सेवा नहीं है। Google ऐप इंस्टॉल या चालू करें
+None yet. The first touchpad connects with a code.	अभी कोई नहीं। पहला टचपैड कोड से कनेक्ट होता है।
+Not connected	कनेक्ट नहीं है
+Nothing (mode ③ only)	कुछ नहीं (सिर्फ़ मोड ③)
+Nothing found. Open “Screen” on the other device and tap “Search again”.	कुछ नहीं मिला। दूसरे डिवाइस पर “स्क्रीन” खोलें और “फिर से खोजें” पर टैप करें।
+Notifs	सूचनाएं
+Off	बंद
+Off (instant)	बंद (तुरंत)
+Off: click only with a double tap	बंद: क्लिक सिर्फ़ डबल टैप से
+Off: content follows the fingers, like a Mac	बंद: कॉन्टेंट उंगलियों के साथ चलता है, Mac की तरह
+Off: volume down — next, up — previous	बंद: वॉल्यूम नीचे — अगला, ऊपर — पिछला
+On the screen device open TouchBridge and tap “Connect a new touchpad”	स्क्रीन वाले डिवाइस पर TouchBridge खोलें और “नया टचपैड कनेक्ट करें” पर टैप करें
+Only with the ⟳ button	सिर्फ़ ⟳ बटन से
+Open TouchBridge on the screen device	स्क्रीन वाले डिवाइस पर TouchBridge खोलें
+Open app info → ⋮ → “Allow restricted settings”	ऐप्लिकेशन की जानकारी खोलें → ⋮ → “प्रतिबंधित सेटिंग की अनुमति दें”
+Open my role on start	शुरू होने पर मेरी भूमिका खोलें
+Open settings	सेटिंग खोलें
+Opening “{0}”	“{0}” खोला जा रहा है
+Opening: 	खोला जा रहा है: 
+Optional: shows who is connected, with a Disconnect button	वैकल्पिक: दिखाती है कि कौन कनेक्ट है, साथ में “डिस्कनेक्ट करें” बटन
+Other devices	दूसरे डिवाइस
+Play/Pause	चलाएं/रोकें
+Power menu	पावर मेन्यू
+Prev item	पिछला
+Prev track	पिछला ट्रैक
+Quick set.	फटाफट सेटिंग
+Ready	तैयार
+Ready. On the PC/TV open Bluetooth and connect this phone — or pick a device below.	तैयार। PC/TV पर Bluetooth खोलें और इस फ़ोन को कनेक्ट करें — या नीचे कोई डिवाइस चुनें।
+Recents	हाल के ऐप
+Recognition error ({0})	पहचान में गड़बड़ी ({0})
+Recognition language	पहचान की भाषा
+Recognizer busy, try again	पहचान सेवा व्यस्त है, फिर से कोशिश करें
+Record gestures	जेस्चर रिकॉर्ड करें
+Remote	रिमोट
+Remote Back key	रिमोट का “वापस” बटन
+Remote connected · {0}	रिमोट कनेक्ट है · {0}
+Remote rotation	रिमोट का रोटेशन
+Remote screen off — volume keys flip the feed	रिमोट की स्क्रीन बंद — वॉल्यूम बटन से फ़ीड बदलें
+Remote screen off: the volume keys flip the feed	रिमोट की स्क्रीन बंद: वॉल्यूम बटन से फ़ीड बदलें
+Remote volume keys	रिमोट के वॉल्यूम बटन
+Reset to default	डिफ़ॉल्ट पर रीसेट करें
+Reverse scrolling	उल्टी स्क्रॉलिंग
+Rotate	घुमाएं
+Rotate the remote upright ↔ sideways. It no longer turns by itself when tilted (same as the ⟳ button by the modes)	रिमोट को सीधा ↔ आड़ा घुमाएं। झुकाने पर वह अपने आप नहीं घूमता (मोड के पास वाले ⟳ बटन जैसा)
+SCREEN	स्क्रीन
+Same as app	ऐप वाली भाषा
+Screen	स्क्रीन
+Screen address	स्क्रीन का पता
+Screen center	स्क्रीन के बीच में
+Screen not answering, retrying…	स्क्रीन जवाब नहीं दे रही, फिर से कोशिश हो रही है…
+Screen off	स्क्रीन बंद
+Screen picture on the pad (Android 11+)	पैड पर स्क्रीन की तस्वीर (Android 11+)
+Screen — this zone is the screen\na touch lands where you touch\nswipe — scroll · tap — click\nhold — the finger stays on the screen	स्क्रीन — यह ज़ोन ही स्क्रीन है\nजहां छुएंगे, वहीं टच होगा\nस्वाइप — स्क्रॉल · टैप — क्लिक\nदबाकर रखें — उंगली स्क्रीन पर टिकी रहती है
+Screenshot	स्क्रीनशॉट
+Screenshot (Android 9+)	स्क्रीनशॉट (Android 9+)
+Scroll speed	स्क्रॉल की स्पीड
+Search	खोजें
+Search again	फिर से खोजें
+Send	भेजें
+Send gesture recording	जेस्चर रिकॉर्डिंग भेजें
+Send recording	रिकॉर्डिंग भेजें
+Service is off	सेवा बंद है
+Service stopped	सेवा रुक गई
+Settings	सेटिंग
+Setup	सेटअप
+Show taps	टैप दिखाएं
+Sideways remote. Off: mouse on the left, screen on the right	रिमोट आड़ा। बंद: बाएं माउस, दाएं स्क्रीन
+Small	छोटा
+Smooth	स्मूद
+So the link doesn't fall asleep with the screen off (Xiaomi: also Autostart and No restrictions)	ताकि स्क्रीन बंद होने पर कनेक्शन स्लीप में न जाए (Xiaomi: साथ में “ऑटोस्टार्ट” और “कोई प्रतिबंध नहीं”)
+So the system does not put the link to sleep	ताकि सिस्टम कनेक्शन को स्लीप में न भेजे
+Sound	म्यूट
+Source code and issues	सोर्स कोड और समस्याएं
+Speak — text goes into the field on the screen	बोलें — टेक्स्ट स्क्रीन के फ़ील्ड में चला जाएगा
+Speak…	बोलें…
+Speech goes straight to the screen (undo available)	बोला गया टेक्स्ट सीधे स्क्रीन पर जाता है (पहले जैसा किया जा सकता है)
+Starting…	शुरू हो रहा है…
+Swipe down: previous video	नीचे स्वाइप: पिछला वीडियो
+Swipe left	बाएं स्वाइप
+Swipe left: next photo or tab	बाएं स्वाइप: अगली फ़ोटो या टैब
+Swipe right	दाएं स्वाइप
+Swipe to unlock	अनलॉक करने के लिए स्वाइप
+Swipe up after waking (no PIN)	स्क्रीन चालू होने के बाद ऊपर स्वाइप करें (बिना PIN वाले फ़ोन पर)
+Swipe up: next video	ऊपर स्वाइप: अगला वीडियो
+Switch greyed out?	स्विच धूसर है?
+System	सिस्टम की भाषा
+TWO ZONES	दो ज़ोन
+Tap a tile to remove or add it. Hold and drag to reorder. Up to 6 tiles per row.	टाइल हटाने या जोड़ने के लिए उस पर टैप करें। क्रम बदलने के लिए दबाकर रखें और खींचें। एक पंक्ति में ज़्यादा से ज़्यादा 6 टाइलें।
+Tap and allow TouchBridge autostart	टैप करें और TouchBridge को ऑटोस्टार्ट की अनुमति दें
+Tap center	बीच में टैप
+Tap to click	टैप से क्लिक
+Tap to forget	भूलने के लिए टैप करें
+Tap to install	इंस्टॉल करने के लिए टैप करें
+Tap to update. Settings are kept	अपडेट करने के लिए टैप करें। सेटिंग बनी रहेंगी
+Tap — home, up — recents, down — notifications. Off: a stray touch won't throw you out of the app	टैप — होम, ऊपर — हाल के ऐप, नीचे — सूचनाएं। बंद: गलती से छू जाने पर आप ऐप से बाहर नहीं होंगे
+Text	टेक्स्ट
+Text for the PC	PC के लिए टेक्स्ट
+Text on the screen	स्क्रीन पर टेक्स्ट
+The Feed tile opens	फ़ीड टाइल क्या खोले
+The accessibility service lets TouchBridge tap and scroll for you: move the cursor, click, scroll, type. Nothing goes to the internet — only to your touchpad.\n\nOpen Settings → Accessibility → Downloaded/Installed services → TouchBridge → On.\n\nIf the switch is greyed out (Android 13+): Settings → Apps → TouchBridge → ⋮ top right → “Allow restricted settings”, then enable the service again.	सुलभता सेवा की मदद से TouchBridge आपके लिए टैप और स्क्रॉल कर पाता है: कर्सर चलाना, क्लिक करना, स्क्रॉल करना, टाइप करना। कुछ भी इंटरनेट पर नहीं जाता — सिर्फ़ आपके टचपैड तक।\n\nखोलें: सेटिंग → सुलभता → डाउनलोड किए गए ऐप्लिकेशन/इंस्टॉल की गई सेवाएं → TouchBridge → चालू करें।\n\nअगर स्विच धूसर है (Android 13+): सेटिंग → ऐप्लिकेशन → TouchBridge → ऊपर दाईं ओर ⋮ → “प्रतिबंधित सेटिंग की अनुमति दें”, फिर सेवा को दोबारा चालू करें।
+The address and port are shown on the Screen page (Wi‑Fi line).	पता और पोर्ट “स्क्रीन” पेज पर (Wi‑Fi वाली लाइन में) दिखते हैं।
+The remote keeps the last minute of touches — if a gesture misbehaves, send the recording	रिमोट पिछले एक मिनट के टच सहेजकर रखता है — अगर कोई जेस्चर ठीक से काम न करे, तो रिकॉर्डिंग भेजें
+The remote now rotates only with the ⟳ button	अब रिमोट सिर्फ़ ⟳ बटन से घूमेगा
+The screen device needs Android {0} or newer	स्क्रीन वाले डिवाइस पर Android {0} या उससे नया वर्शन चाहिए
+The screen disconnected the remote	स्क्रीन ने रिमोट को डिस्कनेक्ट कर दिया
+This build has no updates	इस बिल्ड में अपडेट नहीं होते
+This device as the screen	यह डिवाइस स्क्रीन के रूप में
+This device becomes a touchpad and remote in your hand.	यह डिवाइस आपके हाथ में टचपैड और रिमोट बन जाएगा।
+This device is not in Screen role	यह डिवाइस “स्क्रीन” भूमिका में नहीं है
+This device will be controlled. Place it where it's easy to watch.	इस डिवाइस को कंट्रोल किया जाएगा। इसे ऐसी जगह रखें जहां से देखना आसान हो।
+This phone does not support Bluetooth mouse mode ({0})	यह फ़ोन Bluetooth माउस मोड सपोर्ट नहीं करता ({0})
+This phone's Back = Back on the screen	इस फ़ोन का “वापस” = स्क्रीन पर “वापस”
+This phone's volume keys change the screen's volume	इस फ़ोन के वॉल्यूम बटन स्क्रीन का वॉल्यूम बदलते हैं
+Three fingers down ↓	तीन उंगलियां नीचे ↓
+Three fingers left ←	तीन उंगलियां बाएं ←
+Three fingers right →	तीन उंगलियां दाएं →
+Three fingers up ↑	तीन उंगलियां ऊपर ↑
+Three-finger gestures	तीन उंगलियों वाले जेस्चर
+Three-finger tap	तीन उंगलियों से टैप
+Tile labels	टाइलों के नाम
+Tile set and order	टाइलें और उनका क्रम
+Tiles	टाइलें
+Tip	सुझाव
+Top bar	ऊपरी बार
+Top tile rows	ऊपर टाइलों की पंक्तियां
+TouchBridge update ready	TouchBridge का अपडेट तैयार है
+TouchBridge updated to 	TouchBridge अपडेट हो गया: 
+Touchpad	टचपैड
+Touchpad connected	टचपैड कनेक्ट है
+Try again	फिर से कोशिश करें
+Turn it on below — it is required	इसे नीचे चालू करें — यह ज़रूरी है
+Turn on	चालू करें
+Turn on Bluetooth	Bluetooth चालू करें
+Turn on location for search (Android requirement)	खोजने के लिए जगह की जानकारी चालू करें (Android की शर्त)
+Turn on the control service	कंट्रोल सेवा चालू करें
+Turn on “Record gestures” first	पहले “जेस्चर रिकॉर्ड करें” चालू करें
+Turn the screen off or on	स्क्रीन बंद या चालू करें
+Turn the screen off — the volume keys will flip the feed	स्क्रीन बंद करें — वॉल्यूम बटन से फ़ीड बदलेगी
+Two buttons in the top right corner, always visible:\n☀ — the phone's screen as dim as possible (gestures work); again — brightness as before\n👁 — hide everything on the remote: it stays on, gestures, volume and the link work, only ☀ and 👁 remain; tap 👁 to bring it all back\na dot by 👁: amber — reconnecting, red — no link\nlink lost — two long buzzes, back — one short	ऊपर दाएं कोने में दो बटन, हमेशा दिखते हैं:\n☀ — फ़ोन की स्क्रीन जितनी हो सके उतनी मंद (जेस्चर काम करते हैं); दोबारा दबाएं — चमक पहले जैसी\n👁 — रिमोट पर सब कुछ छिपाएं: स्क्रीन चालू रहती है, जेस्चर, वॉल्यूम और कनेक्शन काम करते हैं, सिर्फ़ ☀ और 👁 दिखते हैं; सब वापस लाने के लिए 👁 पर टैप करें\n👁 के पास बिंदु: नारंगी — फिर से कनेक्ट हो रहा है, लाल — कनेक्शन नहीं\nकनेक्शन टूटा — दो लंबे वाइब्रेशन, वापस जुड़ा — एक छोटा
+Two-finger flick left ←	दो उंगलियों से बाएं फ़्लिक ←
+Two-finger flick right →	दो उंगलियों से दाएं फ़्लिक →
+Two-finger tap	दो उंगलियों से टैप
+Type	टाइप करें
+Type here — the text appears on the screen	यहां टाइप करें — टेक्स्ट स्क्रीन पर दिखेगा
+Type with this phone's keyboard	इस फ़ोन के कीबोर्ड से टाइप करें
+Under the cursor	कर्सर के नीचे
+Undo	पहले जैसा करें
+Undone	पहले जैसा कर दिया गया
+Unrestricted battery	बैटरी पर कोई पाबंदी नहीं
+Unrestricted battery for the remote	रिमोट की बैटरी पर कोई पाबंदी नहीं
+Update	अपडेट करें
+Update failed	अपडेट नहीं हो सका
+Update file is corrupted	अपडेट फ़ाइल खराब है
+Updates	अपडेट
+Version 	वर्शन 
+Version available: 	नया वर्शन उपलब्ध: 
+Very smooth (slight lag)	बहुत स्मूद (थोड़ी देरी)
+Vibration	वाइब्रेशन
+Voice	आवाज़
+Voice input needs the microphone	आवाज़ से इनपुट के लिए माइक्रोफ़ोन चाहिए
+Vol +	आवाज़ +
+Vol −	आवाज़ −
+Volume keys flip the feed in ③	③ में वॉल्यूम बटन से फ़ीड बदलें
+Volume up — next video	वॉल्यूम ऊपर — अगला वीडियो
+Volume {0} — next video	वॉल्यूम {0} — अगला वीडियो
+Waiting for a new pad — make visible	नए पैड का इंतज़ार — दिखने योग्य बनाएं
+Waiting for the touchpad	टचपैड का इंतज़ार है
+What is this device?	इस डिवाइस को क्या बनाएं?
+Where to scroll	कहां स्क्रॉल करें
+Wi‑Fi connections	Wi‑Fi कनेक्शन
+Wrong code, attempts left: {0}	गलत कोड, बची हुई कोशिशें: {0}
+Wrong code. A new code is on the screen	गलत कोड। स्क्रीन पर नया कोड दिख रहा है
+Xiaomi/Redmi/POCO may stop apps in the background. To keep the screen ready:\n• Security → Permissions → Autostart → TouchBridge — on;\n• Settings → Apps → TouchBridge → Battery saver → No restrictions;\n• In Recents, pull the TouchBridge card down and lock it.	Xiaomi/Redmi/POCO बैकग्राउंड में ऐप्स बंद कर सकते हैं। स्क्रीन को हमेशा तैयार रखने के लिए:\n• सुरक्षा → अनुमतियां → ऑटोस्टार्ट → TouchBridge — चालू करें;\n• सेटिंग → ऐप्स → TouchBridge → बैटरी सेवर → कोई प्रतिबंध नहीं;\n• हाल के ऐप्स में TouchBridge कार्ड को नीचे खींचें और लॉक करें।
+Xiaomi: autostart	Xiaomi: ऑटोस्टार्ट
+You have the latest version	आपके पास सबसे नया वर्शन है
+checking…	जांच हो रही है…
+down	नीचे
+eng	eng
+flipped while the screen was off: {0}	स्क्रीन बंद रहते बदले गए वीडियो: {0}
+ms	ms
+no TouchBridge screen	TouchBridge स्क्रीन नहीं मिली
+up	ऊपर
+word	शब्द
+① Screen — the pad is the screen\na touch lands where you touch\nswipe — scroll · tap — click · double tap — like\nhold — the finger stays down · hold and slide — drag\n	① स्क्रीन — पैड ही स्क्रीन है\nजहां छुएंगे, वहीं टच होगा\nस्वाइप — स्क्रॉल · टैप — क्लिक · डबल टैप — लाइक\nदबाकर रखें — उंगली टिकी रहती है · दबाकर खिसकाएं — ड्रैग\n
+② Mouse\n1 finger — cursor · double tap — click\ntriple tap — double click (like)\nhold — long press\ndouble tap & drag — drag\n	② माउस\n1 उंगली — कर्सर · डबल टैप — क्लिक\nट्रिपल टैप — डबल क्लिक (लाइक)\nदबाकर रखें — देर तक दबाना\nडबल टैप करके खींचें — ड्रैग\n
+③ Feed\nany swipe up — next video, down — previous\n(short, long, slow, from the edge — doesn't matter)\nsideways — profile / back · tap — pause · double tap — like\nfinger still — 2× speed · the “×2” tile holds for you\nthe remote's volume keys flip too\nturn the remote's screen off — the volume keys still flip (any mode)\n⟳ — rotate the remote (it doesn't turn by itself) · 👁 — hide everything on the remote's screen	③ फ़ीड\nकोई भी स्वाइप ऊपर — अगला वीडियो, नीचे — पिछला\n(छोटा, लंबा, धीमा, किनारे से — कोई फ़र्क नहीं)\nबगल में — प्रोफ़ाइल / वापस · टैप — पॉज़ · डबल टैप — लाइक\nउंगली रोककर रखें — 2× स्पीड · “×2” टाइल यह आपके लिए करती है\nरिमोट के वॉल्यूम बटन से भी वीडियो बदलते हैं\nरिमोट की स्क्रीन बंद करें — वॉल्यूम बटन फिर भी वीडियो बदलेंगे (किसी भी मोड में)\n⟳ — रिमोट घुमाएं (वह अपने आप नहीं घूमता) · 👁 — रिमोट की स्क्रीन पर सब कुछ छिपाएं
+◫ Two zones: screen left, mouse right	◫ दो ज़ोन: बाएं स्क्रीन, दाएं माउस

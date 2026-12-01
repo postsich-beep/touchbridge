@@ -131,7 +131,10 @@ enum class Act(val id: String, val icon: String, val where: Where, val toggle: B
 
         /** Что можно поставить на панели плиток. */
         /** Режимы ① ② ③ переключаются постоянным переключателем под панелью, поэтому плитками их нет. */
-        val tileChoices: List<Act> get() = values().filter { it != NONE && it != CLICK && it != LONG_PRESS && it != MODE1 && it != MODE2 }
+        /** «Мини-экран» (снимок экрана) — только в сборке с GitHub; в сборке для Play его нет (App задаёт). */
+        @Volatile var previewAllowed = true
+
+        val tileChoices: List<Act> get() = values().filter { it != NONE && it != CLICK && it != LONG_PRESS && it != MODE1 && it != MODE2 && (it != PREVIEW || previewAllowed) }
 
         /** Что можно назначить на жест. */
         val gestureChoices: List<Act> get() = values().filter { it != MODE1 && it != MODE2 && it != PREVIEW && it != NIGHT && it != TIKTOK && it != ROTATE }

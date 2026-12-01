@@ -87,6 +87,7 @@ class Link(
     @Volatile var rttMs = -1
         private set
     private val assembling = HashMap<Int, Pair<Int, ByteArrayOutputStream>>()
+    private val expected = HashMap<Int, Int>()
 
     fun start() {
         Thread({ readLoop() }, "tb-read").apply { isDaemon = true; start() }
@@ -235,12 +236,18 @@ class Link(
             // уметь съесть память обещаниями больших кадров
             if (assembling.size >= MAX_ASSEMBLING && !assembling.containsKey(id)) throw IOException("too many bulks")
             assembling[id] = type to ByteArrayOutputStream(minOf(total, 64 * 1024))
+            expected[id] = total
         }
         val cur = assembling[id] ?: return
         val rest = data.size - (if (flags and 1 != 0) 8 else 3)
+        // 1.2: части не могут прислать больше объявленного — иначе поток без последней части рос бы без предела
+        val total = expected[id] ?: return
+        if (cur.second.size() + rest > total) throw IOException("bulk overflow")
         cur.second.write(r.raw(rest))
         if (flags and 2 != 0) {
             assembling.remove(id)
+            expected.remove(id)
+            if (cur.second.size() != total) throw IOException("bulk size")
             listener.onFrame(this, cur.first, cur.second.toByteArray())
         }
     }

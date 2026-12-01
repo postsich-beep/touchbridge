@@ -14,6 +14,7 @@ import android.view.Gravity
 import android.view.View
 import android.widget.LinearLayout
 import android.widget.TextView
+import ua.touchbridge.core.Crypto
 import ua.touchbridge.core.Bt
 import ua.touchbridge.core.Lan
 import ua.touchbridge.core.tr
@@ -53,10 +54,10 @@ class ScreenActivity : Base() {
         col.add(head)
         col.add(updateBanner(), 12f)
 
-        codeText = Ui.text(this, "", 56f, C.TEXT, Ui.bold).apply {
+        codeText = Ui.text(this, "", 48f, C.TEXT, Ui.bold).apply {
             gravity = Gravity.CENTER
             visibility = View.GONE
-            letterSpacing = 0.1f
+            letterSpacing = 0.08f
             background = Ui.rounded(C.CARD, 22f, this@ScreenActivity, C.ACCENT, 2f)
             setPadding(0, dpi(16f), 0, dpi(16f))
         }
@@ -90,6 +91,11 @@ class ScreenActivity : Base() {
         ScreenHub.service?.applyRole()
         if (prefs.pads.isEmpty()) ScreenHub.openPairing()
         render()
+        // сначала — раскрытие и согласие (правила Play), потом системные окна разрешений
+        if (!Consent.given(prefs)) {
+            if (!askedConsent) { askedConsent = true; startActivity(Intent(this, ConsentActivity::class.java)) }
+            return
+        }
         // один раз сами спрашиваем нужные разрешения: Bluetooth и уведомление о подключении
         if (!askedPerms) {
             askedPerms = true
@@ -102,6 +108,7 @@ class ScreenActivity : Base() {
     }
 
     private var askedPerms = false
+    private var askedConsent = false
 
     override fun onPause() {
         super.onPause()
@@ -154,7 +161,7 @@ class ScreenActivity : Base() {
             }
         }
         codeText.visibility = if (s.code != null) View.VISIBLE else View.GONE
-        codeText.text = s.code?.toCharArray()?.joinToString(" ") ?: ""
+        codeText.text = s.code?.let { Crypto.pretty(it) } ?: ""
 
         actions.removeAllViews()
         if (on && s.state == ScreenHub.St.CONNECTED) {
@@ -162,7 +169,7 @@ class ScreenActivity : Base() {
         } else if (on) {
             val open = ScreenHub.pairingOpen
             actions.add(Ui.button(this,
-                if (open) tr("Ожидаю новую панель — сделать видимым", "Чекаю нову панель — зробити видимим", "Waiting for a new pad — make visible")
+                if (open) tr("Сделать видимым (5 мин)", "Зробити видимим (5 хв)", "Make visible (5 min)")
                 else tr("Подключить новую тач-панель", "Підключити нову тач-панель", "Connect a new touchpad"),
                 "add", primary = !open) {
                 ScreenHub.openPairing()
@@ -194,10 +201,10 @@ class ScreenActivity : Base() {
         checks.addView(checkRow(on, tr("Служба управления", "Служба керування", "Control service"),
             if (on) tr("Включена", "Увімкнена", "Enabled") else tr("Спецвозможности → TouchBridge → Вкл.", "Спец. можливості → TouchBridge → Увімк.", "Accessibility → TouchBridge → On"),
             tr("Включить", "Увімкнути", "Turn on")) {
-            info(tr("Служба управления", "Служба керування", "Control service"), Help.accessibility)
-            try { startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)) } catch (_: Exception) {}
+            Consent.ask(this)
         })
-        if (!on && Build.VERSION.SDK_INT >= 33) {
+        // «Ограниченные настройки» бывают только у установленного не из Play
+        if (!on && Build.VERSION.SDK_INT >= 33 && !fromPlay()) {
             checks.addView(Ui.row(this, null, tr("Переключатель серый?", "Перемикач сірий?", "Switch greyed out?"),
                 tr("Откройте сведения о приложении → ⋮ → «Разрешить ограниченные настройки»",
                     "Відкрийте відомості про застосунок → ⋮ → «Дозволити обмежені налаштування»",
@@ -223,15 +230,21 @@ class ScreenActivity : Base() {
         }
         if (Build.VERSION.SDK_INT >= 23) {
             val pm = getSystemService(POWER_SERVICE) as PowerManager
+            val play = ua.touchbridge.BuildConfig.STORE == "play"
             val ok = pm.isIgnoringBatteryOptimizations(packageName)
             checks.addView(checkRow(ok, tr("Батарея без ограничений", "Батарея без обмежень", "Unrestricted battery"),
                 tr("Чтобы система не усыпляла связь", "Щоб система не присипляла зв'язок", "So the system does not put the link to sleep"),
                 tr("Разрешить", "Дозволити", "Allow")) {
+                // сборка для Play без прямого запроса (правила Play): открываем список, там «Без ограничений»
                 try {
+                    if (play) throw IllegalStateException()
                     @SuppressLint("BatteryLife")
                     val i = Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, Uri.parse("package:$packageName"))
                     startActivity(i)
-                } catch (_: Exception) { try { startActivity(Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS)) } catch (_: Exception) {} }
+                } catch (_: Exception) {
+                    if (play) Ui.toast(this, tr("Найдите TouchBridge → «Без ограничений»", "Знайдіть TouchBridge → «Без обмежень»", "Find TouchBridge → “Unrestricted”"))
+                    try { startActivity(Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS)) } catch (_: Exception) {}
+                }
             })
         }
         val brand = (Build.MANUFACTURER + " " + Build.BRAND).lowercase()
@@ -269,7 +282,7 @@ class ScreenActivity : Base() {
         }
         for (p in pads) {
             padsBox.addView(Ui.row(this, "pad", p.name, tr("Нажмите, чтобы забыть", "Натисніть, щоб забути", "Tap to forget")) {
-                android.app.AlertDialog.Builder(this, android.R.style.Theme_Material_Dialog_Alert)
+                android.app.AlertDialog.Builder(this, ua.touchbridge.R.style.Theme_TB_Dialog)
                     .setTitle(p.name)
                     .setMessage(tr("Забыть эту тач-панель? Для нового подключения понадобится код.", "Забути цю тач-панель? Для нового підключення знадобиться код.", "Forget this touchpad? It will need a code to connect again."))
                     .setPositiveButton(tr("Забыть", "Забути", "Forget")) { _, _ -> prefs.forgetPad(p.id); render() }
@@ -293,14 +306,20 @@ class ScreenActivity : Base() {
     private fun askService() {
         if (askedService) return
         askedService = true
-        android.app.AlertDialog.Builder(this, android.R.style.Theme_Material_Dialog_Alert)
+        if (!Consent.given(prefs)) return
+        android.app.AlertDialog.Builder(this, ua.touchbridge.R.style.Theme_TB_Dialog)
             .setTitle(tr("Включите службу управления", "Увімкніть службу керування", "Turn on the control service"))
             .setMessage(Help.accessibility)
-            .setPositiveButton(tr("Открыть настройки", "Відкрити налаштування", "Open settings")) { _, _ ->
-                try { startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)) } catch (_: Exception) {}
-            }
+            .setPositiveButton(tr("Открыть настройки", "Відкрити налаштування", "Open settings")) { _, _ -> Consent.openSettings(this) }
             .setNegativeButton(tr("Позже", "Пізніше", "Later"), null).show()
     }
+
+    /** Установлено из Google Play (тогда «ограниченных настроек» нет). */
+    private fun fromPlay(): Boolean = try {
+        val inst = if (Build.VERSION.SDK_INT >= 30) packageManager.getInstallSourceInfo(packageName).installingPackageName
+        else @Suppress("DEPRECATION") packageManager.getInstallerPackageName(packageName)
+        inst == "com.android.vending"
+    } catch (_: Exception) { false }
 
     companion object {
         private const val REQ_BT = 1

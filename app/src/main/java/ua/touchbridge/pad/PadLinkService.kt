@@ -25,6 +25,7 @@ import android.os.SystemClock
 import ua.touchbridge.R
 import ua.touchbridge.core.Prefs
 import ua.touchbridge.core.tr
+import ua.touchbridge.core.trf
 
 /**
  * Пульт при погашенном экране (1.1.9): погасили экран тач-панели кнопкой питания — связь с экраном не рвётся,
@@ -279,8 +280,8 @@ class PadLinkService : Service() {
         val b = if (Build.VERSION.SDK_INT >= 26) Notification.Builder(this, CHANNEL) else @Suppress("DEPRECATION") Notification.Builder(this)
         val next = if (prefs.volSwap) tr("вверх", "вгору", "up") else tr("вниз", "вниз", "down")
         val title = if (armed) tr("Экран пульта погашен: громкость листает ленту", "Екран пульта згашено: гучність гортає стрічку", "Remote screen off: the volume keys flip the feed")
-        else tr("Пульт подключён · ${Pad.screenName}", "Пульт підключено · ${Pad.screenName}", "Remote connected · ${Pad.screenName}")
-        val text = if (armed) tr("Кнопка $next — следующее видео", "Кнопка $next — наступне відео", "Volume $next — next video")
+        else trf("Пульт подключён · {0}", "Пульт підключено · {0}", "Remote connected · {0}", Pad.screenName)
+        val text = if (armed) trf("Кнопка {0} — следующее видео", "Кнопка {0} — наступне відео", "Volume {0} — next video", next)
         else if (prefs.screenOffFeed) tr("Погасите экран — кнопки громкости будут листать ленту", "Згасіть екран — кнопки гучності гортатимуть стрічку", "Turn the screen off — the volume keys will flip the feed")
         else ""
         return b.setSmallIcon(R.drawable.ic_stat)

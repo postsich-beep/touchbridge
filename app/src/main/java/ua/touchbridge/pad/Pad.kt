@@ -30,6 +30,7 @@ import ua.touchbridge.core.VersionException
 import ua.touchbridge.core.Welcome
 import ua.touchbridge.core.hex
 import ua.touchbridge.core.tr
+import ua.touchbridge.core.trf
 import ua.touchbridge.core.unhex
 import java.util.concurrent.CopyOnWriteArrayList
 
@@ -47,6 +48,9 @@ object Pad {
     @Volatile var state = St.IDLE
         private set
     @Volatile var message: String? = null
+        private set
+    /** Сколько цифр в коде сопряжения — говорит экран (1.2: 6; старый экран: 3). */
+    @Volatile var codeLen = 6
         private set
     @Volatile var screenName = ""
         private set
@@ -178,7 +182,7 @@ object Pad {
                 )
                 wanted = false
             } catch (e: Exception) {
-                lastError = e.message
+                lastError = humanError(e)
             }
         }
         if (gen != generation) return
@@ -226,6 +230,17 @@ object Pad {
         val k = keys ?: return
         setState(St.CHECKING_CODE)
         link?.send(P.PAIR_CODE, Out().bytes(k.codeProof(code)).done())
+    }
+
+    /** Понятная фраза вместо текста исключения (раньше на экран шёл сырой «read failed, socket might closed»). */
+    private fun humanError(e: Exception): String {
+        val m = (e.message ?: "").lowercase(java.util.Locale.ROOT)
+        return when {
+            e is VersionException -> tr("Версии приложения не совпадают — обновите оба устройства", "Версії застосунку не збігаються — оновіть обидва пристрої", "App versions differ — update both devices")
+            "timeout" in m || "timed out" in m -> tr("Устройство не ответило. Откройте на нём TouchBridge → «Экран»", "Пристрій не відповів. Відкрийте на ньому TouchBridge → «Екран»", "The device didn't answer. Open TouchBridge → “Screen” on it")
+            "refused" in m || "socket" in m || "read failed" in m || "connect" in m -> tr("Это не экран TouchBridge или он сейчас закрыт", "Це не екран TouchBridge або він зараз закритий", "This isn't a TouchBridge screen, or it is closed right now")
+            else -> tr("Не удалось подключиться. Попробуйте ещё раз", "Не вдалося підключитися. Спробуйте ще раз", "Couldn't connect. Please try again")
+        }
     }
 
     /** Отключиться по желанию пользователя (без автопереподключения). */
@@ -326,7 +341,7 @@ object Pad {
                     l.send(P.PAIR_REQ)
                 }
             }
-            P.PAIR_SHOWN -> setState(St.NEED_CODE)
+            P.PAIR_SHOWN -> { codeLen = if (r.has()) r.u8().coerceIn(3, 8) else 3; setState(St.NEED_CODE) }
             P.PAIR_RESULT -> {
                 val res = r.u8()
                 val msg = r.str(1024)
@@ -339,7 +354,14 @@ object Pad {
                         prefs.saveScreen(sc)
                         onAuthed(sc)
                     }
-                    1, 2 -> setState(St.NEED_CODE, msg)
+                    // фразы — на языке пульта, а не экрана (на экране может стоять другой язык)
+                    1 -> setState(St.NEED_CODE, if (r.has()) trf("Неверный код, осталось попыток: {0}", "Невірний код, залишилось спроб: {0}", "Wrong code, attempts left: {0}", r.u8()) else msg)
+                    2 -> setState(St.NEED_CODE, tr("Неверный код. На экране новый код", "Невірний код. На екрані новий код", "Wrong code. A new code is on the screen"))
+                    3 -> { wanted = false; setState(St.FAILED, tr(
+                        "На экране откройте TouchBridge и нажмите «Подключить новую панель»",
+                        "На екрані відкрийте TouchBridge і натисніть «Підключити нову панель»",
+                        "On the screen device open TouchBridge and tap “Connect a new touchpad”",
+                    )); l.close("closed") }
                     else -> { wanted = false; setState(St.FAILED, msg); l.close("closed") }
                 }
             }

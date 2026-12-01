@@ -1,0 +1,334 @@
+# TouchBridge: английский текст TAB перевод (it)
+2 fingers: short flick ↑↓ — one step, slide — content follows\nflick → — back · ← — forward · pinch — zoom	2 dita: scorrimento breve ↑↓ — un passo, trascina — il contenuto segue\nscorri → — indietro · ← — avanti · pizzica — zoom
+2 zones	2 zone
+A new version is available	È disponibile una nuova versione
+A ring where you tap	Un cerchio dove tocchi
+Acceleration	Accelerazione
+Accessibility → TouchBridge → On	Accessibilità → TouchBridge → Attiva
+Add and remove like quick-settings tiles	Aggiungi e rimuovi come i riquadri delle Impostazioni rapide
+Add to bottom	Aggiungi in basso
+Add to top	Aggiungi in alto
+Allow	Consenti
+Allow finding devices	Consenti ricerca dispositivi
+Allowed touchpads	Touchpad autorizzati
+Also accept the pad on the same Wi‑Fi	Accetta il touchpad anche sulla stessa rete Wi‑Fi
+Another remote connected to the screen	Un altro telecomando si è connesso allo schermo
+App	App
+App “{0}” not found	App «{0}» non trovata
+Apps	App
+Apps on the screen	App sullo schermo
+As I hold the phone	Come tengo il telefono
+Assistant	Assistente
+Auto update	Aggiornamento automatico
+Available	Disponibili
+Back	Indietro
+Bluetooth mouse and keyboard, no app on the other device	Mouse e tastiera Bluetooth, senza app sull'altro dispositivo
+Bottom bar — under the thumb	Barra inferiore — sotto il pollice
+Cancel	Annulla
+Center cursor	Centra cursore
+Change role	Cambia ruolo
+Check GitHub for new versions	Cerca nuove versioni su GitHub
+Check for update	Cerca aggiornamenti
+Checking…	Verifica in corso…
+Clear	Cancella
+Click	Clic
+Close	Chiudi
+Code for the touchpad	Codice per il touchpad
+Code from the screen	Codice dallo schermo
+Command	Comando
+Command not recognized	Comando non riconosciuto
+Confirm the installation in the system dialog	Conferma l'installazione nella finestra di sistema
+Connect	Connetti
+Connect a new touchpad	Collega un nuovo touchpad
+Connect by IP	Connetti tramite IP
+Connected	Connesso
+Connected: 	Connesso: 
+Connecting	Connessione in corso
+Connecting…	Connessione…
+Connection	Connessione
+Connection lost, reconnecting…	Connessione persa, riconnessione…
+Connection notification	Notifica di connessione
+Control a phone or tablet from a distance. The second device becomes a touchpad and remote.	Controlla un telefono o un tablet a distanza. Il secondo dispositivo diventa touchpad e telecomando.
+Control screen	Controlla schermo
+Control service	Servizio di controllo
+Could not open	Impossibile aprire
+Cursor size	Dimensione cursore
+Cursor smoothing	Fluidità del cursore
+Cursor speed	Velocità cursore
+Dark pad, minimum brightness	Touchpad scuro, luminosità minima
+Default	Predefinito
+Didn't catch that, try again	Non ho capito, riprova
+Different TouchBridge versions. Update the app on both devices	Versioni di TouchBridge diverse. Aggiorna l'app su entrambi i dispositivi
+Dim screen	Oscura
+Disconnect	Disconnetti
+Disconnect the remote from “{0}”?	Disconnettere il telecomando da «{0}»?
+Disconnect the touchpad	Disconnetti il touchpad
+Double tap the center	Doppio tocco al centro
+Double-tap a text field on the screen	Tocca due volte un campo di testo sullo schermo
+Down — next video, up — previous. No need to look at the remote	Giù — video successivo, su — precedente. Non serve guardare il telecomando
+Downloading update…	Download dell'aggiornamento…
+E.g. “back”, “louder”, “next”, “open YouTube”	Es. «indietro», «alza il volume», «avanti», «apri YouTube»
+Empty: repeat the gesture on the remote and come back	Vuoto: ripeti il gesto sul telecomando e torna qui
+Enabled	Attivo
+Enter the code on the touchpad	Inserisci il codice sul touchpad
+FEED	FEED
+Feed	Feed
+Feedback for clicks and gestures	Risposta tattile a clic e gesti
+Find a screen to control	Trova uno schermo da controllare
+Find another…	Trova un altro…
+First tap a text field on the screen	Prima tocca un campo di testo sullo schermo
+Flip the page to the left	Sfoglia la pagina a sinistra
+Flip the page to the right	Sfoglia la pagina a destra
+Forget	Rimuovi
+Forget this screen? A code will be needed to connect again.	Rimuovere questo schermo? Per ricollegarlo servirà un codice.
+Forget this touchpad? It will need a code to connect again.	Rimuovere questo touchpad? Per ricollegarlo servirà un codice.
+Forward	Avanti
+Gesture hints	Suggerimenti sui gesti
+Gestures	Gesti
+Hide	Nascondi
+Hide cursor after	Nascondi cursore dopo
+Home	Home
+How it works	Come funziona
+How to use	Istruzioni
+In any mode: turn the screen off with the power key — the link stays, each press is one video with a buzz. Disconnects after 20 min without presses	In qualsiasi modalità: spegni lo schermo con il tasto di accensione — la connessione resta attiva, ogni pressione è un video con una vibrazione. Si disconnette dopo 20 min senza pressioni
+In ① and ② — the screen's volume	In ① e ② — volume dello schermo
+Insert	Inserisci
+Insert as text	Inserisci come testo
+Insert right away	Inserisci subito
+Inserted	Inserito
+Inserted into the field on the screen	Inserito nel campo sullo schermo
+Keep screen on while connected	Schermo acceso durante la connessione
+Keep the remote awake	Mantieni acceso il telecomando
+Keeps a finger on the screen edge — short-video feeds play at 2×. The finger returns by itself after every swipe (Android 8+ on the screen)	Tiene un dito sul bordo dello schermo — i feed di video brevi vanno a 2×. Il dito torna da solo dopo ogni scorrimento (Android 8+ sullo schermo)
+Keyboard	Tastiera
+Keyboard layout on the PC	Layout della tastiera sul PC
+Lab	Sperimentale
+Lab: the pad as a Bluetooth mouse, no app needed on the other device	Sperimentale: il touchpad come mouse Bluetooth, senza app sull'altro dispositivo
+Language	Lingua
+Large	Grande
+Later	Più tardi
+Launch apps on the screen	Avvia app sullo schermo
+Layout: 	Layout: 
+Like	Mi piace
+Loading…	Caricamento…
+Long press	Pressione lunga
+Long press to forget	Tieni premuto per rimuovere
+Looking for screens nearby…	Ricerca di schermi nelle vicinanze…
+MOUSE	MOUSE
+Make the phone's screen as dim as possible (gestures still work); again — brightness as before	Rende lo schermo del telefono il più scuro possibile (i gesti funzionano comunque); di nuovo — luminosità come prima
+Make this device the screen	Usa questo dispositivo come schermo
+Make this device the touchpad	Usa questo dispositivo come touchpad
+Make visible	Rendi visibile
+Medium	Medio
+Microphone error	Errore del microfono
+Mini screen	Mini schermo
+Mini screen needs Android 11+ on the screen	Il mini schermo richiede Android 11+ sullo schermo
+Mini screen: frames per second	Mini schermo: fotogrammi al secondo
+Mode ① Screen: the pad is the screen. A touch lands where you touch; hold and it stays down	Modalità ① Schermo: il touchpad è lo schermo. Il tocco arriva dove tocchi; tieni premuto e il dito resta giù
+Mode ②: trackpad with a cursor, two fingers scroll any way	Modalità ②: trackpad con cursore, due dita scorrono in ogni direzione
+Mode ③ Feed and open the feed app (set in Settings): any swipe up — next video	Modalità ③ Feed e apertura dell'app del feed (scelta nelle Impostazioni): qualsiasi scorrimento verso l'alto — video successivo
+More	Altro
+Mouse	Mouse
+Mouse\n1 finger — cursor\ndouble tap — click (open)\nhold — long press\n2 fingers — scroll	Mouse\n1 dito — cursore\ndoppio tocco — clic (apri)\ntieni premuto — pressione prolungata\n2 dita — scorrimento
+Mouse for PC and TV	Mouse per PC e TV
+Mute or unmute	Disattiva o riattiva l'audio
+My screens	I miei schermi
+Name in search: 	Nome nella ricerca: 
+Nearby	Nelle vicinanze
+Needs Android 9 or newer	Richiede Android 9 o versioni successive
+Needs the “Nearby devices” permission	Serve l'autorizzazione «Dispositivi nelle vicinanze»
+Next item	Successivo
+Next track	Brano succ.
+Night	Notte
+No action	Nessuna azione
+No address for this screen	Nessun indirizzo per questo schermo
+No assistant found	Nessun assistente trovato
+No internet for recognition. Download the offline language in Google settings	Nessuna connessione a internet per il riconoscimento. Scarica la lingua offline nelle impostazioni di Google
+No microphone permission	Nessuna autorizzazione per il microfono
+No speech recognition service. Install or enable the Google app	Nessun servizio di riconoscimento vocale. Installa o attiva l'app Google
+None yet. The first touchpad connects with a code.	Nessuno per ora. Il primo touchpad si collega con un codice.
+Not connected	Non connesso
+Nothing (mode ③ only)	Niente (solo modalità ③)
+Nothing found. Open “Screen” on the other device and tap “Search again”.	Nessun risultato. Apri «Schermo» sull'altro dispositivo e tocca «Cerca di nuovo».
+Notifs	Notifiche
+Off	Disattivato
+Off (instant)	Disattivata (istantaneo)
+Off: click only with a double tap	Disattivato: clic solo con doppio tocco
+Off: content follows the fingers, like a Mac	Disattivato: il contenuto segue le dita, come su Mac
+Off: volume down — next, up — previous	Disattivato: volume giù — successivo, su — precedente
+On the screen device open TouchBridge and tap “Connect a new touchpad”	Sul dispositivo schermo apri TouchBridge e tocca «Collega un nuovo touchpad»
+Only with the ⟳ button	Solo con il pulsante ⟳
+Open TouchBridge on the screen device	Apri TouchBridge sul dispositivo schermo
+Open app info → ⋮ → “Allow restricted settings”	Apri Informazioni app → ⋮ → «Consenti impostazioni con limitazioni»
+Open my role on start	Apri il mio ruolo all'avvio
+Open settings	Apri impostazioni
+Opening “{0}”	Apertura di «{0}»
+Opening: 	Apertura: 
+Optional: shows who is connected, with a Disconnect button	Facoltativa: mostra chi è connesso, con il pulsante «Disconnetti»
+Other devices	Altri dispositivi
+Play/Pause	Play/Pausa
+Power menu	Menu accensione
+Prev item	Precedente
+Prev track	Brano prec.
+Quick set.	Imp. rapide
+Ready	Pronto
+Ready. On the PC/TV open Bluetooth and connect this phone — or pick a device below.	Pronto. Sul PC/TV apri il Bluetooth e collega questo telefono, oppure scegli un dispositivo qui sotto.
+Recents	Recenti
+Recognition error ({0})	Errore di riconoscimento ({0})
+Recognition language	Lingua di riconoscimento
+Recognizer busy, try again	Riconoscimento occupato, riprova
+Record gestures	Registra gesti
+Remote	Telecomando
+Remote Back key	Tasto Indietro del telecomando
+Remote connected · {0}	Telecomando connesso · {0}
+Remote rotation	Rotazione del telecomando
+Remote screen off — volume keys flip the feed	Schermo del telecomando spento — i tasti volume scorrono il feed
+Remote screen off: the volume keys flip the feed	Schermo del telecomando spento: i tasti volume scorrono il feed
+Remote volume keys	Tasti volume del telecomando
+Reset to default	Ripristina predefiniti
+Reverse scrolling	Scorrimento invertito
+Rotate	Ruota
+Rotate the remote upright ↔ sideways. It no longer turns by itself when tilted (same as the ⟳ button by the modes)	Ruota il telecomando verticale ↔ orizzontale. Non ruota più da solo quando lo inclini (come il pulsante ⟳ accanto alle modalità)
+SCREEN	SCHERMO
+Same as app	Come l'app
+Screen	Schermo
+Screen address	Indirizzo dello schermo
+Screen center	Centro dello schermo
+Screen not answering, retrying…	Lo schermo non risponde, nuovo tentativo…
+Screen off	Spegni
+Screen picture on the pad (Android 11+)	Immagine dello schermo sul touchpad (Android 11+)
+Screen — this zone is the screen\na touch lands where you touch\nswipe — scroll · tap — click\nhold — the finger stays on the screen	Schermo — questa zona è lo schermo\nil tocco arriva dove tocchi\nscorri — scorrimento · tocco — clic\ntieni premuto — il dito resta sullo schermo
+Screenshot	Screenshot
+Screenshot (Android 9+)	Screenshot (Android 9+)
+Scroll speed	Velocità di scorrimento
+Search	Cerca
+Search again	Cerca di nuovo
+Send	Invia
+Send gesture recording	Invia registrazione gesti
+Send recording	Invia registrazione
+Service is off	Servizio disattivato
+Service stopped	Servizio interrotto
+Settings	Impostazioni
+Setup	Configurazione
+Show taps	Mostra tocchi
+Sideways remote. Off: mouse on the left, screen on the right	Telecomando in orizzontale. Disattivato: mouse a sinistra, schermo a destra
+Small	Piccolo
+Smooth	Fluido
+So the link doesn't fall asleep with the screen off (Xiaomi: also Autostart and No restrictions)	Così la connessione non si addormenta a schermo spento (Xiaomi: anche «Avvio automatico» e «Nessuna restrizione»)
+So the system does not put the link to sleep	Così il sistema non sospende la connessione
+Sound	Audio
+Source code and issues	Codice sorgente e segnalazioni
+Speak — text goes into the field on the screen	Parla — il testo va nel campo sullo schermo
+Speak…	Parla…
+Speech goes straight to the screen (undo available)	Il testo dettato va subito sullo schermo (si può annullare)
+Starting…	Avvio…
+Swipe down: previous video	Scorri verso il basso: video precedente
+Swipe left	Scorri a sinistra
+Swipe left: next photo or tab	Scorri a sinistra: foto o scheda successiva
+Swipe right	Scorri a destra
+Swipe to unlock	Scorri per sbloccare
+Swipe up after waking (no PIN)	Scorri verso l'alto dopo il risveglio (senza PIN)
+Swipe up: next video	Scorri verso l'alto: video successivo
+Switch greyed out?	Interruttore grigio?
+System	Lingua di sistema
+TWO ZONES	DUE ZONE
+Tap a tile to remove or add it. Hold and drag to reorder. Up to 6 tiles per row.	Tocca un riquadro per rimuoverlo o aggiungerlo. Tieni premuto e trascina per riordinare. Fino a 6 riquadri per riga.
+Tap and allow TouchBridge autostart	Tocca e consenti l'avvio automatico di TouchBridge
+Tap center	Tocca centro
+Tap to click	Tocca per fare clic
+Tap to forget	Tocca per rimuovere
+Tap to install	Tocca per installare
+Tap to update. Settings are kept	Tocca per aggiornare. Le impostazioni vengono mantenute
+Tap — home, up — recents, down — notifications. Off: a stray touch won't throw you out of the app	Tocco — Home, su — app recenti, giù — notifiche. Disattivato: un tocco accidentale non ti fa uscire dall'app
+Text	Testo
+Text for the PC	Testo per il PC
+Text on the screen	Testo sullo schermo
+The Feed tile opens	Il riquadro Feed apre
+The accessibility service lets TouchBridge tap and scroll for you: move the cursor, click, scroll, type. Nothing goes to the internet — only to your touchpad.\n\nOpen Settings → Accessibility → Downloaded/Installed services → TouchBridge → On.\n\nIf the switch is greyed out (Android 13+): Settings → Apps → TouchBridge → ⋮ top right → “Allow restricted settings”, then enable the service again.	Il servizio di accessibilità permette a TouchBridge di toccare e scorrere al posto tuo: muovere il cursore, fare clic, scorrere, scrivere. Nulla viene inviato a internet — solo al tuo touchpad.\n\nApri Impostazioni → Accessibilità → App scaricate/Servizi installati → TouchBridge → Attiva.\n\nSe l'interruttore è grigio (Android 13+): Impostazioni → App → TouchBridge → ⋮ in alto a destra → «Consenti impostazioni con limitazioni», poi riattiva il servizio.
+The address and port are shown on the Screen page (Wi‑Fi line).	Indirizzo e porta sono indicati nella pagina Schermo (riga Wi‑Fi).
+The remote keeps the last minute of touches — if a gesture misbehaves, send the recording	Il telecomando conserva i tocchi dell'ultimo minuto: se un gesto non funziona bene, invia la registrazione
+The remote now rotates only with the ⟳ button	Ora il telecomando ruota solo con il pulsante ⟳
+The screen device needs Android {0} or newer	Il dispositivo schermo richiede Android {0} o versioni successive
+The screen disconnected the remote	Lo schermo ha disconnesso il telecomando
+This build has no updates	Questa build non riceve aggiornamenti
+This device as the screen	Questo dispositivo come schermo
+This device becomes a touchpad and remote in your hand.	Questo dispositivo diventa touchpad e telecomando nella tua mano.
+This device is not in Screen role	Questo dispositivo non ha il ruolo Schermo
+This device will be controlled. Place it where it's easy to watch.	Questo dispositivo verrà controllato. Mettilo dove è comodo guardarlo.
+This phone does not support Bluetooth mouse mode ({0})	Questo telefono non supporta la modalità mouse Bluetooth ({0})
+This phone's Back = Back on the screen	Indietro di questo telefono = Indietro sullo schermo
+This phone's volume keys change the screen's volume	I tasti volume di questo telefono regolano il volume dello schermo
+Three fingers down ↓	Tre dita in giù ↓
+Three fingers left ←	Tre dita a sinistra ←
+Three fingers right →	Tre dita a destra →
+Three fingers up ↑	Tre dita in su ↑
+Three-finger gestures	Gesti con tre dita
+Three-finger tap	Tocco con tre dita
+Tile labels	Etichette dei riquadri
+Tile set and order	Riquadri e ordine
+Tiles	Riquadri
+Tip	Suggerimento
+Top bar	Barra superiore
+Top tile rows	Righe di riquadri in alto
+TouchBridge update ready	Aggiornamento di TouchBridge pronto
+TouchBridge updated to 	TouchBridge aggiornato alla versione 
+Touchpad	Touchpad
+Touchpad connected	Touchpad connesso
+Try again	Riprova
+Turn it on below — it is required	Attivalo qui sotto: è necessario
+Turn on	Attiva
+Turn on Bluetooth	Attiva il Bluetooth
+Turn on location for search (Android requirement)	Attiva la posizione per la ricerca (requisito di Android)
+Turn on the control service	Attiva il servizio di controllo
+Turn on “Record gestures” first	Prima attiva «Registra gesti»
+Turn the screen off or on	Spegni o accendi lo schermo
+Turn the screen off — the volume keys will flip the feed	Spegni lo schermo — i tasti volume scorreranno il feed
+Two buttons in the top right corner, always visible:\n☀ — the phone's screen as dim as possible (gestures work); again — brightness as before\n👁 — hide everything on the remote: it stays on, gestures, volume and the link work, only ☀ and 👁 remain; tap 👁 to bring it all back\na dot by 👁: amber — reconnecting, red — no link\nlink lost — two long buzzes, back — one short	Due pulsanti in alto a destra, sempre visibili:\n☀ — schermo del telefono il più scuro possibile (i gesti funzionano); di nuovo — luminosità come prima\n👁 — nascondi tutto sul telecomando: resta acceso, gesti, volume e connessione funzionano, restano solo ☀ e 👁; tocca 👁 per far tornare tutto\nun punto accanto a 👁: ambra — riconnessione, rosso — nessuna connessione\nconnessione persa — due vibrazioni lunghe, ripristinata — una breve
+Two-finger flick left ←	Scorrimento con due dita a sinistra ←
+Two-finger flick right →	Scorrimento con due dita a destra →
+Two-finger tap	Tocco con due dita
+Type	Digita
+Type here — the text appears on the screen	Scrivi qui — il testo appare sullo schermo
+Type with this phone's keyboard	Scrivi con la tastiera di questo telefono
+Under the cursor	Sotto il cursore
+Undo	Annulla
+Undone	Annullato
+Unrestricted battery	Batteria senza restrizioni
+Unrestricted battery for the remote	Batteria senza restrizioni per il telecomando
+Update	Aggiorna
+Update failed	Aggiornamento non riuscito
+Update file is corrupted	Il file di aggiornamento è danneggiato
+Updates	Aggiornamenti
+Version 	Versione 
+Version available: 	Versione disponibile: 
+Very smooth (slight lag)	Molto fluido (leggero ritardo)
+Vibration	Vibrazione
+Voice	Voce
+Voice input needs the microphone	L'input vocale richiede il microfono
+Vol +	Vol +
+Vol −	Vol −
+Volume keys flip the feed in ③	In ③ i tasti volume scorrono il feed
+Volume up — next video	Volume su — video successivo
+Volume {0} — next video	Volume {0} — video successivo
+Waiting for a new pad — make visible	In attesa di un nuovo touchpad — rendi visibile
+Waiting for the touchpad	In attesa del touchpad
+What is this device?	Che ruolo ha questo dispositivo?
+Where to scroll	Dove scorrere
+Wi‑Fi connections	Connessioni Wi‑Fi
+Wrong code, attempts left: {0}	Codice errato, tentativi rimasti: {0}
+Wrong code. A new code is on the screen	Codice errato. Sullo schermo c'è un nuovo codice
+Xiaomi/Redmi/POCO may stop apps in the background. To keep the screen ready:\n• Security → Permissions → Autostart → TouchBridge — on;\n• Settings → Apps → TouchBridge → Battery saver → No restrictions;\n• In Recents, pull the TouchBridge card down and lock it.	Xiaomi/Redmi/POCO possono chiudere le app in background. Per tenere lo schermo sempre pronto:\n• Sicurezza → Autorizzazioni → Avvio automatico → TouchBridge — attivo;\n• Impostazioni → App → TouchBridge → Risparmio energetico → Nessuna restrizione;\n• Nelle app recenti trascina verso il basso la scheda di TouchBridge e bloccala.
+Xiaomi: autostart	Xiaomi: avvio automatico
+You have the latest version	Hai già l'ultima versione
+checking…	verifica…
+down	giù
+eng	eng
+flipped while the screen was off: {0}	scorsi a schermo spento: {0}
+ms	ms
+no TouchBridge screen	nessuno schermo TouchBridge
+up	su
+word	parola
+① Screen — the pad is the screen\na touch lands where you touch\nswipe — scroll · tap — click · double tap — like\nhold — the finger stays down · hold and slide — drag\n	① Schermo — il touchpad è lo schermo\nil tocco arriva dove tocchi\nscorri — scorrimento · tocco — clic · doppio tocco — mi piace\ntieni premuto — il dito resta giù · tieni premuto e trascina — trascinamento\n
+② Mouse\n1 finger — cursor · double tap — click\ntriple tap — double click (like)\nhold — long press\ndouble tap & drag — drag\n	② Mouse\n1 dito — cursore · doppio tocco — clic\ntriplo tocco — doppio clic (mi piace)\ntieni premuto — pressione prolungata\ndoppio tocco e trascina — trascinamento\n
+③ Feed\nany swipe up — next video, down — previous\n(short, long, slow, from the edge — doesn't matter)\nsideways — profile / back · tap — pause · double tap — like\nfinger still — 2× speed · the “×2” tile holds for you\nthe remote's volume keys flip too\nturn the remote's screen off — the volume keys still flip (any mode)\n⟳ — rotate the remote (it doesn't turn by itself) · 👁 — hide everything on the remote's screen	③ Feed\nqualsiasi scorrimento verso l'alto — video successivo, verso il basso — precedente\n(breve, lungo, lento, dal bordo — non importa)\ndi lato — profilo / indietro · tocco — pausa · doppio tocco — mi piace\ndito fermo — velocità 2× · il riquadro «×2» tiene premuto per te\nanche i tasti volume del telecomando scorrono\nspegni lo schermo del telecomando — i tasti volume scorrono comunque (in ogni modalità)\n⟳ — ruota il telecomando (non ruota da solo) · 👁 — nascondi tutto sullo schermo del telecomando
+◫ Two zones: screen left, mouse right	◫ Due zone: schermo a sinistra, mouse a destra

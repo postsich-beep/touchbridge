@@ -45,6 +45,10 @@ class MainActivity : Base() {
             tr("Это устройство станет тачпадом и пультом в руке.",
                 "Цей пристрій стане тачпадом і пультом у руці.",
                 "This device becomes a touchpad and remote in your hand.")) { choose("pad") }, 12f)
+        col.add(roleCard("laptop", tr("Тачпад для компьютера", "Тачпад для комп'ютера", "Trackpad for a computer"),
+            tr("Телефон станет тачпадом и клавиатурой для компьютера, Mac или ТВ. Там ничего ставить не нужно.",
+                "Телефон стане тачпадом і клавіатурою для комп'ютера, Mac або ТВ. Там нічого встановлювати не треба.",
+                "Your phone becomes a trackpad and keyboard for a computer, Mac or TV. Nothing to install there.")) { choose("computer") }, 12f)
 
         col.add(sectionTitle(tr("Как это работает", "Як це працює", "How it works")), 10f)
         col.add(Ui.text(this, Help.howItWorks, 14f, C.DIM))
@@ -52,12 +56,6 @@ class MainActivity : Base() {
         col.add(sectionTitle(tr("Ещё", "Ще", "More")), 10f)
         col.add(Ui.row(this, "settings", tr("Настройки", "Налаштування", "Settings")) {
             startActivity(Intent(this, SettingsActivity::class.java))
-        })
-        col.add(Ui.row(this, "computer", tr("Мышь для компьютера и ТВ", "Миша для комп'ютера й ТВ", "Mouse for PC and TV"),
-            tr("Лаборатория: тачпад как Bluetooth-мышь, без приложения на втором устройстве",
-                "Лабораторія: тачпад як Bluetooth-миша, без застосунку на другому пристрої",
-                "Lab: the pad as a Bluetooth mouse, no app needed on the other device")) {
-            startActivity(Intent(this, HidActivity::class.java))
         })
         col.add(footer())
         setContentView(Ui.scroll(this, col))
@@ -89,7 +87,11 @@ class MainActivity : Base() {
     }
 
     private fun openRole(role: String) {
-        val cls = if (role == "screen") ScreenActivity::class.java else PadActivity::class.java
+        val cls = when (role) {
+            "screen" -> ScreenActivity::class.java
+            "computer" -> HidActivity::class.java
+            else -> PadActivity::class.java
+        }
         startActivity(Intent(this, cls))
     }
 

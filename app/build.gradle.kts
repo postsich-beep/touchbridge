@@ -1,3 +1,5 @@
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
@@ -13,17 +15,35 @@ val ksFile = System.getenv("TB_KEYSTORE")?.let { file(it) }
 
 android {
     namespace = "ua.touchbridge"
-    compileSdk = 34
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "ua.touchbridge"
         minSdk = 21
-        targetSdk = 34
+        targetSdk = 36
         versionCode = vCode
         versionName = vName
-        buildConfigField("String", "UPDATE_REPO", "\"$updateRepo\"")
     }
     buildFeatures { buildConfig = true }
+
+    // Две сборки из одного кода:
+    //  github — APK с GitHub: обновляется сама, Pro включён (для своих и тестировщиков);
+    //  play   — AAB для Google Play: без самообновления (правила Play), Pro — покупка в приложении.
+    flavorDimensions += "store"
+    productFlavors {
+        create("github") {
+            dimension = "store"
+            buildConfigField("String", "UPDATE_REPO", "\"$updateRepo\"")
+            buildConfigField("String", "STORE", "\"github\"")
+        }
+        create("play") {
+            dimension = "store"
+            // Play Billing 8.1+ требует Android 6
+            minSdk = 23
+            buildConfigField("String", "UPDATE_REPO", "\"\"")
+            buildConfigField("String", "STORE", "\"play\"")
+        }
+    }
 
     signingConfigs {
         if (ksFile != null && ksFile.exists()) {
@@ -47,11 +67,16 @@ android {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
-    kotlinOptions { jvmTarget = "17" }
     lint { abortOnError = false; checkReleaseBuilds = false }
     testOptions { unitTests.isReturnDefaultValues = true }
 }
 
+kotlin {
+    compilerOptions { jvmTarget.set(JvmTarget.JVM_17) }
+}
+
 dependencies {
+    // покупка Pro в Google Play — только в сборке play
+    "playImplementation"("com.android.billingclient:billing:9.1.0")
     testImplementation("junit:junit:4.13.2")
 }

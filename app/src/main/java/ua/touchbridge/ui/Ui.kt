@@ -35,7 +35,7 @@ object C {
     const val LINE = 0xFF2A3038.toInt()
     const val TEXT = 0xFFFFFFFF.toInt()
     const val DIM = 0xFF9AA4AF.toInt()
-    const val FAINT = 0xFF5A636D.toInt()
+    const val FAINT = 0xFF7A848F.toInt()
     const val ACCENT = 0xFF3BE0FF.toInt()
     const val OK = 0xFF4BE08A.toInt()
     const val WARN = 0xFFFFC44D.toInt()
@@ -77,7 +77,7 @@ class IconDrawable(private val ctx: Context, name: String, var color: Int = C.TE
             scaled.reset()
             l.path.transform(matrix, scaled)
             when (l.kind) {
-                's' -> { paint.style = Paint.Style.STROKE; paint.strokeWidth = strokeWidth * s; paint.color = color }
+                's' -> { paint.style = Paint.Style.STROKE; paint.strokeWidth = minOf(strokeWidth * s, 2.4f * ctx.resources.displayMetrics.density); paint.color = color }
                 'f' -> { paint.style = Paint.Style.FILL; paint.color = color }
                 else -> { paint.style = Paint.Style.FILL; paint.color = background }
             }
@@ -132,6 +132,8 @@ object Ui {
             setTextSize(TypedValue.COMPLEX_UNIT_SP, sizeSp)
             if (face != null) typeface = face
             setLineSpacing(0f, 1.12f)
+            // длинные немецкие/польские слова переносить по слогам, а не рвать посередине
+            if (Build.VERSION.SDK_INT >= 23) hyphenationFrequency = android.text.Layout.HYPHENATION_FREQUENCY_NORMAL
         }
 
     fun title(ctx: Context, s: CharSequence) = text(ctx, s, 24f, C.TEXT, bold)
@@ -216,7 +218,7 @@ object Ui {
         val texts = LinearLayout(ctx).apply { orientation = LinearLayout.VERTICAL }
         texts.addView(text(ctx, title, 16f))
         if (!sub.isNullOrEmpty()) texts.addView(text(ctx, sub, 13f, C.DIM).apply {
-            maxLines = 3
+            maxLines = 6
             ellipsize = TextUtils.TruncateAt.END
         })
         r.addView(texts, lp(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
@@ -225,6 +227,23 @@ object Ui {
     }
 
     fun toast(ctx: Context, s: String) = Toast.makeText(ctx, s, Toast.LENGTH_SHORT).show()
+
+    /**
+     * Android 15+ при target 35+ рисует окно под строкой состояния и навигацией («от края до края»), цвет полос
+     * больше не задаётся. Содержимое отодвигаем на высоту полос и выреза камеры, а снизу — и клавиатуры
+     * (adjustResize в этом режиме сам окно не ужимает). Скрытые полосы (полноэкранный пульт) дают отступ 0.
+     */
+    fun insets(a: Activity) {
+        if (Build.VERSION.SDK_INT < 35) return
+        val content = a.findViewById<View>(android.R.id.content) ?: return
+        content.setOnApplyWindowInsetsListener { v, ins ->
+            val bars = ins.getInsets(android.view.WindowInsets.Type.systemBars() or android.view.WindowInsets.Type.displayCutout())
+            val ime = ins.getInsets(android.view.WindowInsets.Type.ime())
+            v.setPadding(bars.left, bars.top, bars.right, maxOf(bars.bottom, ime.bottom))
+            ins
+        }
+        content.requestApplyInsets()
+    }
 
     /** Чёрные системные полосы и светлые значки на них. */
     @Suppress("DEPRECATION")

@@ -8,15 +8,15 @@ object Help {
         "1. Установите TouchBridge на оба устройства (телефон, планшет — любой Android).\n" +
             "2. На том, которым хотите управлять, выберите «Экран» и включите службу управления.\n" +
             "3. На втором выберите «Тач-панель» — она найдёт экран по Bluetooth или Wi‑Fi.\n" +
-            "4. Введите 3 цифры, которые покажет экран. Готово: дальше достаточно открыть приложение на обоих.",
+            "4. Введите код, который покажет экран. Готово: дальше достаточно открыть приложение на обоих.",
         "1. Встановіть TouchBridge на обидва пристрої (телефон, планшет — будь-який Android).\n" +
             "2. На тому, яким хочете керувати, оберіть «Екран» і ввімкніть службу керування.\n" +
             "3. На другому оберіть «Тач-панель» — вона знайде екран через Bluetooth або Wi‑Fi.\n" +
-            "4. Введіть 3 цифри, які покаже екран. Готово: далі достатньо відкрити застосунок на обох.",
+            "4. Введіть код, який покаже екран. Готово: далі достатньо відкрити застосунок на обох.",
         "1. Install TouchBridge on both devices (any Android phone or tablet).\n" +
             "2. On the one you want to control, choose “Screen” and enable the control service.\n" +
             "3. On the other, choose “Touchpad” — it finds the screen over Bluetooth or Wi‑Fi.\n" +
-            "4. Enter the 3 digits shown on the screen. Next time just open the app on both.",
+            "4. Enter the code shown on the screen. Next time just open the app on both.",
     )
 
     /** Два пальца — одинаково в ① и ②. */

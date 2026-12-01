@@ -258,7 +258,20 @@ class PadController(ctx: Context, private val prefs: Prefs, var sink: Sink, priv
         }
     }
 
+    /** Три одиночных тапа подряд в ② — человек ждёт нажатия: подсказать про двойной тап. */
+    var onLoneTaps: (() -> Unit)? = null
+    private val loneAt = LongArray(3)
+    private var loneN = 0
+
     override fun feedback(kind: Int) {
+        if (kind == GestureEngine.FB_LONE) {
+            val now = android.os.SystemClock.uptimeMillis()
+            loneAt[loneN % 3] = now
+            loneN++
+            if (loneN >= 3 && now - loneAt[loneN % 3] < 8000) { loneN = 0; onLoneTaps?.invoke() }
+            if (prefs.haptics) vibrate(5)
+            return
+        }
         if (!prefs.haptics) return
         when (kind) {
             GestureEngine.FB_TICK -> vibrate(12)

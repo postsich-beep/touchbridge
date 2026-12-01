@@ -2,5 +2,5 @@
 <resources>
     <string name="app_name" translatable="false">TouchBridge</string>
     <string name="service_label">TouchBridge — remote control</string>
-    <string name="a11y_description">TouchBridge receives commands from your second device (the touchpad) over Bluetooth or Wi‑Fi: it moves a cursor, taps, scrolls, presses system buttons and types text into fields. Nothing is sent to the internet — data only goes between your two devices. The service works only while this device is in the Screen role.</string>
+    <string name="a11y_description">TouchBridge taps, swipes, scrolls and types on this device — only on commands from your paired remote; it never acts on its own. It reads the text of the field you are typing in, the list of installed apps and on-screen labels (to check that a swipe worked). Nothing goes to the internet or to the developer: data travels only between your devices, encrypted. Works only while this device is in the Controlled role.</string>
 </resources>

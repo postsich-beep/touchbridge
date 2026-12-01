@@ -25,6 +25,7 @@ import ua.touchbridge.core.Out
 import ua.touchbridge.core.P
 import ua.touchbridge.core.Prefs
 import ua.touchbridge.core.tr
+import ua.touchbridge.core.trf
 import ua.touchbridge.pad.Cmd
 import ua.touchbridge.pad.Pad
 import ua.touchbridge.pad.PadController
@@ -131,7 +132,10 @@ class VoicePanel(private val act: Activity, private val prefs: Prefs, private va
     private fun listen() {
         text.text = ""
         info.text = if (mode == "text") tr("Сначала нажмите на поле ввода на экране", "Спершу натисніть на поле введення на екрані", "First tap a text field on the screen")
-        else tr("Например: «назад», «громче», «следующее», «открой YouTube»", "Наприклад: «назад», «гучніше», «наступне», «відкрий YouTube»", "E.g. “back”, “louder”, “next”, “open YouTube”")
+        else if (ua.touchbridge.core.L.lang in setOf("ru", "uk", "en")) tr("Например: «назад», «громче», «следующее», «открой камеру»", "Наприклад: «назад», «гучніше», «наступне», «відкрий камеру»", "E.g. “back”, “louder”, “next video”, “open camera”")
+        else tr("Команды понимаются по-английски, по-русски и по-украински: «back», «louder», «next video», «open camera»",
+            "Команди розуміються англійською, російською та українською: «back», «louder», «next video», «open camera»",
+            "Commands work in English, Russian and Ukrainian: “back”, “louder”, “next video”, “open camera”")
         setButtons(listOf(tr("Закрыть", "Закрити", "Close") to { close() }))
         mic.listening = true
         speech.start(prefs.voiceLang)
@@ -153,7 +157,7 @@ class VoicePanel(private val act: Activity, private val prefs: Prefs, private va
         mic.level = 0f
         lastText = text
         this.text.text = text
-        val again = tr("Ещё", "Ще", "More") to { listen() }
+        val again = tr("Ещё раз", "Ще раз", "Listen again") to { listen() }
         val closeB = tr("Закрыть", "Закрити", "Close") to { close() }
         if (mode == "text") {
             if (prefs.voiceAutoInsert) {
@@ -183,7 +187,7 @@ class VoicePanel(private val act: Activity, private val prefs: Prefs, private va
             }
             is Cmd.Open -> {
                 Pad.send(P.APP_OPEN_NAME, Out().str(cmd.app).done())
-                info.text = tr("Открываю «${cmd.app}»", "Відкриваю «${cmd.app}»", "Opening “${cmd.app}”")
+                info.text = trf("Открываю «{0}»", "Відкриваю «{0}»", "Opening “{0}”", cmd.app)
                 setButtons(listOf(again, closeB))
             }
             is Cmd.Type -> {
@@ -378,11 +382,11 @@ class AppsPanel(private val act: Activity, private val onClose: (View) -> Unit) 
     private fun rebuild() {
         grid.removeAllViews()
         iconViews.clear()
-        val q = search.text.toString().trim().lowercase()
+        val q = ua.touchbridge.core.L.fold(search.text.toString().trim())
         val apps = Pad.apps
         countShown = apps.size
         status.text = if (apps.isEmpty()) tr("Загружаю список…", "Завантажую список…", "Loading…") else ""
-        val list = if (q.isEmpty()) apps else apps.filter { it.second.lowercase().contains(q) }
+        val list = if (q.isEmpty()) apps else apps.filter { ua.touchbridge.core.L.fold(it.second).contains(q) }
         val cols = 4
         var row: LinearLayout? = null
         list.forEachIndexed { i, (pkg, label) ->

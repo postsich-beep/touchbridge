@@ -1,0 +1,334 @@
+# TouchBridge: английский текст TAB перевод (vi)
+2 fingers: short flick ↑↓ — one step, slide — content follows\nflick → — back · ← — forward · pinch — zoom	2 ngón: vuốt nhanh ngắn ↑↓ — một bước, kéo — nội dung chạy theo\nvuốt nhanh → — quay lại · ← — tiến · chụm — thu phóng
+2 zones	2 vùng
+A new version is available	Đã có phiên bản mới
+A ring where you tap	Vòng tròn tại nơi bạn nhấn
+Acceleration	Gia tốc
+Accessibility → TouchBridge → On	Hỗ trợ tiếp cận → TouchBridge → Bật
+Add and remove like quick-settings tiles	Thêm và xóa giống như các ô Cài đặt nhanh
+Add to bottom	Thêm vào dưới
+Add to top	Thêm vào trên
+Allow	Cho phép
+Allow finding devices	Cho phép tìm thiết bị
+Allowed touchpads	Bàn di chuột được phép
+Also accept the pad on the same Wi‑Fi	Cũng chấp nhận bàn di chuột trên cùng mạng Wi‑Fi
+Another remote connected to the screen	Một điều khiển khác đã kết nối với màn hình
+App	Ứng dụng
+App “{0}” not found	Không tìm thấy ứng dụng “{0}”
+Apps	Ứng dụng
+Apps on the screen	Ứng dụng trên màn hình
+As I hold the phone	Theo cách tôi cầm điện thoại
+Assistant	Trợ lý
+Auto update	Tự động cập nhật
+Available	Có sẵn
+Back	Quay lại
+Bluetooth mouse and keyboard, no app on the other device	Chuột và bàn phím Bluetooth, không cần ứng dụng trên thiết bị kia
+Bottom bar — under the thumb	Thanh dưới — dưới ngón cái
+Cancel	Hủy
+Center cursor	Con trỏ vào giữa
+Change role	Đổi vai trò
+Check GitHub for new versions	Kiểm tra phiên bản mới trên GitHub
+Check for update	Kiểm tra bản cập nhật
+Checking…	Đang kiểm tra…
+Clear	Xóa hết
+Click	Nhấp
+Close	Đóng
+Code for the touchpad	Mã cho bàn di chuột
+Code from the screen	Mã từ màn hình
+Command	Lệnh
+Command not recognized	Không nhận ra lệnh
+Confirm the installation in the system dialog	Xác nhận cài đặt trong hộp thoại hệ thống
+Connect	Kết nối
+Connect a new touchpad	Kết nối bàn di chuột mới
+Connect by IP	Kết nối bằng IP
+Connected	Đã kết nối
+Connected: 	Đã kết nối: 
+Connecting	Đang kết nối
+Connecting…	Đang kết nối…
+Connection	Kết nối
+Connection lost, reconnecting…	Mất kết nối, đang kết nối lại…
+Connection notification	Thông báo kết nối
+Control a phone or tablet from a distance. The second device becomes a touchpad and remote.	Điều khiển điện thoại hoặc máy tính bảng từ xa. Thiết bị thứ hai trở thành bàn di chuột và điều khiển.
+Control screen	Điều khiển màn hình
+Control service	Dịch vụ điều khiển
+Could not open	Không mở được
+Cursor size	Kích thước con trỏ
+Cursor smoothing	Làm mượt con trỏ
+Cursor speed	Tốc độ con trỏ
+Dark pad, minimum brightness	Bàn di chuột tối, độ sáng tối thiểu
+Default	Mặc định
+Didn't catch that, try again	Không nghe rõ, hãy thử lại
+Different TouchBridge versions. Update the app on both devices	Phiên bản TouchBridge khác nhau. Hãy cập nhật ứng dụng trên cả hai thiết bị
+Dim screen	Làm tối màn hình
+Disconnect	Ngắt kết nối
+Disconnect the remote from “{0}”?	Ngắt kết nối điều khiển khỏi “{0}”?
+Disconnect the touchpad	Ngắt kết nối bàn di chuột
+Double tap the center	Nhấn đúp vào giữa
+Double-tap a text field on the screen	Nhấn đúp vào một trường văn bản trên màn hình
+Down — next video, up — previous. No need to look at the remote	Xuống — video tiếp theo, lên — video trước. Không cần nhìn vào điều khiển
+Downloading update…	Đang tải bản cập nhật…
+E.g. “back”, “louder”, “next”, “open YouTube”	Ví dụ (tiếng Anh): “back”, “louder”, “next”, “open YouTube”
+Empty: repeat the gesture on the remote and come back	Trống: hãy lặp lại cử chỉ trên điều khiển rồi quay lại
+Enabled	Đã bật
+Enter the code on the touchpad	Nhập mã trên bàn di chuột
+FEED	BẢNG TIN
+Feed	Bảng tin
+Feedback for clicks and gestures	Phản hồi khi nhấp và dùng cử chỉ
+Find a screen to control	Tìm màn hình để điều khiển
+Find another…	Tìm thiết bị khác…
+First tap a text field on the screen	Trước tiên, hãy nhấn vào một trường văn bản trên màn hình
+Flip the page to the left	Lật trang sang trái
+Flip the page to the right	Lật trang sang phải
+Forget	Quên
+Forget this screen? A code will be needed to connect again.	Quên màn hình này? Sẽ cần mã để kết nối lại.
+Forget this touchpad? It will need a code to connect again.	Quên bàn di chuột này? Sẽ cần mã để kết nối lại.
+Forward	Tiến
+Gesture hints	Gợi ý cử chỉ
+Gestures	Cử chỉ
+Hide	Ẩn
+Hide cursor after	Ẩn con trỏ sau
+Home	Màn hình chính
+How it works	Cách hoạt động
+How to use	Cách sử dụng
+In any mode: turn the screen off with the power key — the link stays, each press is one video with a buzz. Disconnects after 20 min without presses	Ở mọi chế độ: tắt màn hình bằng nút nguồn — kết nối vẫn duy trì, mỗi lần nhấn là một video kèm rung. Ngắt kết nối sau 20 phút không nhấn
+In ① and ② — the screen's volume	Ở ① và ② — âm lượng màn hình
+Insert	Chèn
+Insert as text	Chèn dưới dạng văn bản
+Insert right away	Chèn ngay
+Inserted	Đã chèn
+Inserted into the field on the screen	Đã chèn vào trường trên màn hình
+Keep screen on while connected	Giữ màn hình sáng khi đã kết nối
+Keep the remote awake	Giữ màn hình điều khiển luôn sáng
+Keeps a finger on the screen edge — short-video feeds play at 2×. The finger returns by itself after every swipe (Android 8+ on the screen)	Giữ một ngón tay ở cạnh màn hình — bảng tin video ngắn phát ở tốc độ 2×. Ngón tay tự trở lại sau mỗi lần vuốt (Android 8+ trên thiết bị màn hình)
+Keyboard	Bàn phím
+Keyboard layout on the PC	Bố cục bàn phím trên máy tính
+Lab	Thử nghiệm
+Lab: the pad as a Bluetooth mouse, no app needed on the other device	Thử nghiệm: bàn di chuột làm chuột Bluetooth, không cần ứng dụng trên thiết bị kia
+Language	Ngôn ngữ
+Large	Lớn
+Later	Để sau
+Launch apps on the screen	Mở ứng dụng trên màn hình
+Layout: 	Bố cục: 
+Like	Thích
+Loading…	Đang tải…
+Long press	Nhấn giữ
+Long press to forget	Nhấn giữ để quên
+Looking for screens nearby…	Đang tìm màn hình ở gần…
+MOUSE	CHUỘT
+Make the phone's screen as dim as possible (gestures still work); again — brightness as before	Làm màn hình điện thoại tối nhất có thể (cử chỉ vẫn hoạt động); nhấn lại — độ sáng như cũ
+Make this device the screen	Đặt thiết bị này làm màn hình
+Make this device the touchpad	Đặt thiết bị này làm bàn di chuột
+Make visible	Cho phép tìm thấy
+Medium	Vừa
+Microphone error	Lỗi micrô
+Mini screen	Màn hình mini
+Mini screen needs Android 11+ on the screen	Màn hình mini cần Android 11+ trên thiết bị màn hình
+Mini screen: frames per second	Màn hình mini: số khung hình mỗi giây
+Mode ① Screen: the pad is the screen. A touch lands where you touch; hold and it stays down	Chế độ ① Màn hình: bàn di chuột chính là màn hình. Chạm ở đâu thì chạm đúng chỗ đó; giữ thì ngón tay giữ nguyên
+Mode ②: trackpad with a cursor, two fingers scroll any way	Chế độ ②: bàn di chuột có con trỏ, hai ngón cuộn theo mọi hướng
+Mode ③ Feed and open the feed app (set in Settings): any swipe up — next video	Chế độ ③ Bảng tin và mở ứng dụng bảng tin (chọn trong Cài đặt): vuốt lên kiểu gì cũng được — video tiếp theo
+More	Thêm
+Mouse	Chuột
+Mouse\n1 finger — cursor\ndouble tap — click (open)\nhold — long press\n2 fingers — scroll	Chuột\n1 ngón — con trỏ\nnhấn đúp — nhấp (mở)\ngiữ — nhấn giữ\n2 ngón — cuộn
+Mouse for PC and TV	Chuột cho máy tính và TV
+Mute or unmute	Tắt hoặc bật tiếng
+My screens	Màn hình của tôi
+Name in search: 	Tên khi tìm kiếm: 
+Nearby	Ở gần
+Needs Android 9 or newer	Cần Android 9 trở lên
+Needs the “Nearby devices” permission	Cần quyền “Thiết bị ở gần”
+Next item	Mục tiếp theo
+Next track	Bài tiếp theo
+Night	Ban đêm
+No action	Không làm gì
+No address for this screen	Không có địa chỉ cho màn hình này
+No assistant found	Không tìm thấy trợ lý
+No internet for recognition. Download the offline language in Google settings	Không có Internet để nhận dạng. Hãy tải ngôn ngữ ngoại tuyến trong cài đặt Google
+No microphone permission	Chưa có quyền dùng micrô
+No speech recognition service. Install or enable the Google app	Không có dịch vụ nhận dạng giọng nói. Hãy cài đặt hoặc bật ứng dụng Google
+None yet. The first touchpad connects with a code.	Chưa có. Bàn di chuột đầu tiên kết nối bằng mã.
+Not connected	Chưa kết nối
+Nothing (mode ③ only)	Không mở gì (chỉ chế độ ③)
+Nothing found. Open “Screen” on the other device and tap “Search again”.	Không tìm thấy gì. Mở “Màn hình” trên thiết bị kia và nhấn “Tìm lại”.
+Notifs	Thông báo
+Off	Tắt
+Off (instant)	Tắt (tức thì)
+Off: click only with a double tap	Tắt: chỉ nhấp bằng nhấn đúp
+Off: content follows the fingers, like a Mac	Tắt: nội dung di chuyển theo ngón tay, như trên Mac
+Off: volume down — next, up — previous	Tắt: giảm âm lượng — tiếp theo, tăng — trước
+On the screen device open TouchBridge and tap “Connect a new touchpad”	Trên thiết bị màn hình, mở TouchBridge và nhấn “Kết nối bàn di chuột mới”
+Only with the ⟳ button	Chỉ bằng nút ⟳
+Open TouchBridge on the screen device	Mở TouchBridge trên thiết bị màn hình
+Open app info → ⋮ → “Allow restricted settings”	Mở Thông tin ứng dụng → ⋮ → “Cho phép các chế độ cài đặt bị hạn chế”
+Open my role on start	Mở vai trò của tôi khi khởi động
+Open settings	Mở cài đặt
+Opening “{0}”	Đang mở “{0}”
+Opening: 	Đang mở: 
+Optional: shows who is connected, with a Disconnect button	Không bắt buộc: hiển thị ai đang kết nối, kèm nút “Ngắt kết nối”
+Other devices	Thiết bị khác
+Play/Pause	Phát/Tạm dừng
+Power menu	Trình đơn nguồn
+Prev item	Mục trước
+Prev track	Bài trước
+Quick set.	Cài đặt nhanh
+Ready	Sẵn sàng
+Ready. On the PC/TV open Bluetooth and connect this phone — or pick a device below.	Sẵn sàng. Trên máy tính/TV, mở Bluetooth và kết nối điện thoại này — hoặc chọn thiết bị bên dưới.
+Recents	Gần đây
+Recognition error ({0})	Lỗi nhận dạng ({0})
+Recognition language	Ngôn ngữ nhận dạng
+Recognizer busy, try again	Trình nhận dạng đang bận, hãy thử lại
+Record gestures	Ghi cử chỉ
+Remote	Điều khiển
+Remote Back key	Nút Quay lại của điều khiển
+Remote connected · {0}	Đã kết nối điều khiển · {0}
+Remote rotation	Xoay điều khiển
+Remote screen off — volume keys flip the feed	Tắt màn hình điều khiển — nút âm lượng lướt bảng tin
+Remote screen off: the volume keys flip the feed	Màn hình điều khiển đã tắt: nút âm lượng lướt bảng tin
+Remote volume keys	Nút âm lượng trên điều khiển
+Reset to default	Đặt lại về mặc định
+Reverse scrolling	Đảo chiều cuộn
+Rotate	Xoay
+Rotate the remote upright ↔ sideways. It no longer turns by itself when tilted (same as the ⟳ button by the modes)	Xoay điều khiển dọc ↔ ngang. Không còn tự xoay khi nghiêng (giống nút ⟳ cạnh các chế độ)
+SCREEN	MÀN HÌNH
+Same as app	Giống ứng dụng
+Screen	Màn hình
+Screen address	Địa chỉ màn hình
+Screen center	Giữa màn hình
+Screen not answering, retrying…	Màn hình không phản hồi, đang thử lại…
+Screen off	Tắt màn hình
+Screen picture on the pad (Android 11+)	Hình ảnh màn hình trên bàn di chuột (Android 11+)
+Screen — this zone is the screen\na touch lands where you touch\nswipe — scroll · tap — click\nhold — the finger stays on the screen	Màn hình — vùng này chính là màn hình\nchạm ở đâu thì chạm đúng chỗ đó\nvuốt — cuộn · nhấn — nhấp\ngiữ — ngón tay giữ nguyên trên màn hình
+Screenshot	Chụp màn hình
+Screenshot (Android 9+)	Chụp màn hình (Android 9+)
+Scroll speed	Tốc độ cuộn
+Search	Tìm kiếm
+Search again	Tìm lại
+Send	Gửi
+Send gesture recording	Gửi bản ghi cử chỉ
+Send recording	Gửi bản ghi
+Service is off	Dịch vụ đang tắt
+Service stopped	Dịch vụ đã dừng
+Settings	Cài đặt
+Setup	Chuẩn bị
+Show taps	Hiển thị điểm chạm
+Sideways remote. Off: mouse on the left, screen on the right	Điều khiển nằm ngang. Tắt: chuột bên trái, màn hình bên phải
+Small	Nhỏ
+Smooth	Mượt
+So the link doesn't fall asleep with the screen off (Xiaomi: also Autostart and No restrictions)	Để kết nối không ngủ khi tắt màn hình (Xiaomi: thêm “Tự khởi động” và “Không hạn chế”)
+So the system does not put the link to sleep	Để hệ thống không cho kết nối ngủ
+Sound	Âm thanh
+Source code and issues	Mã nguồn và báo lỗi
+Speak — text goes into the field on the screen	Nói — văn bản sẽ vào trường trên màn hình
+Speak…	Hãy nói…
+Speech goes straight to the screen (undo available)	Lời nói được đưa thẳng lên màn hình (có thể hoàn tác)
+Starting…	Đang khởi động…
+Swipe down: previous video	Vuốt xuống: video trước
+Swipe left	Vuốt sang trái
+Swipe left: next photo or tab	Vuốt sang trái: ảnh hoặc thẻ tiếp theo
+Swipe right	Vuốt sang phải
+Swipe to unlock	Vuốt để mở khóa
+Swipe up after waking (no PIN)	Vuốt lên sau khi bật màn hình (không có mã PIN)
+Swipe up: next video	Vuốt lên: video tiếp theo
+Switch greyed out?	Nút chuyển bị mờ?
+System	Mặc định của hệ thống
+TWO ZONES	HAI VÙNG
+Tap a tile to remove or add it. Hold and drag to reorder. Up to 6 tiles per row.	Nhấn vào một ô để xóa hoặc thêm. Giữ và kéo để sắp xếp lại. Tối đa 6 ô mỗi hàng.
+Tap and allow TouchBridge autostart	Nhấn và cho phép TouchBridge tự khởi động
+Tap center	Nhấn giữa
+Tap to click	Nhấn để nhấp
+Tap to forget	Nhấn để quên
+Tap to install	Nhấn để cài đặt
+Tap to update. Settings are kept	Nhấn để cập nhật. Cài đặt được giữ nguyên
+Tap — home, up — recents, down — notifications. Off: a stray touch won't throw you out of the app	Nhấn — màn hình chính, lên — gần đây, xuống — thông báo. Tắt: chạm nhầm sẽ không đẩy bạn ra khỏi ứng dụng
+Text	Văn bản
+Text for the PC	Văn bản cho máy tính
+Text on the screen	Văn bản trên màn hình
+The Feed tile opens	Ô “Bảng tin” mở
+The accessibility service lets TouchBridge tap and scroll for you: move the cursor, click, scroll, type. Nothing goes to the internet — only to your touchpad.\n\nOpen Settings → Accessibility → Downloaded/Installed services → TouchBridge → On.\n\nIf the switch is greyed out (Android 13+): Settings → Apps → TouchBridge → ⋮ top right → “Allow restricted settings”, then enable the service again.	Dịch vụ hỗ trợ tiếp cận cho phép TouchBridge nhấn và cuộn thay bạn: di chuyển con trỏ, nhấp, cuộn, nhập văn bản. Không có gì được gửi lên Internet — chỉ đến bàn di chuột của bạn.\n\nMở Cài đặt → Hỗ trợ tiếp cận → Ứng dụng đã tải xuống/Dịch vụ đã cài đặt → TouchBridge → Bật.\n\nNếu nút chuyển bị mờ (Android 13+): Cài đặt → Ứng dụng → TouchBridge → ⋮ ở góc trên bên phải → “Cho phép các chế độ cài đặt bị hạn chế”, sau đó bật lại dịch vụ.
+The address and port are shown on the Screen page (Wi‑Fi line).	Địa chỉ và cổng hiển thị trên trang “Màn hình” (dòng Wi‑Fi).
+The remote keeps the last minute of touches — if a gesture misbehaves, send the recording	Điều khiển lưu các lần chạm trong một phút gần nhất — nếu cử chỉ hoạt động sai, hãy gửi bản ghi
+The remote now rotates only with the ⟳ button	Giờ điều khiển chỉ xoay bằng nút ⟳
+The screen device needs Android {0} or newer	Thiết bị màn hình cần Android {0} trở lên
+The screen disconnected the remote	Màn hình đã ngắt kết nối điều khiển
+This build has no updates	Bản dựng này không nhận bản cập nhật
+This device as the screen	Thiết bị này làm màn hình
+This device becomes a touchpad and remote in your hand.	Thiết bị này trở thành bàn di chuột và điều khiển trong tay bạn.
+This device is not in Screen role	Thiết bị này không ở vai trò Màn hình
+This device will be controlled. Place it where it's easy to watch.	Thiết bị này sẽ được điều khiển. Hãy đặt ở nơi dễ xem.
+This phone does not support Bluetooth mouse mode ({0})	Điện thoại này không hỗ trợ chế độ chuột Bluetooth ({0})
+This phone's Back = Back on the screen	Quay lại trên điện thoại này = Quay lại trên màn hình
+This phone's volume keys change the screen's volume	Nút âm lượng của điện thoại này thay đổi âm lượng màn hình
+Three fingers down ↓	Ba ngón xuống ↓
+Three fingers left ←	Ba ngón sang trái ←
+Three fingers right →	Ba ngón sang phải →
+Three fingers up ↑	Ba ngón lên ↑
+Three-finger gestures	Cử chỉ ba ngón
+Three-finger tap	Nhấn bằng ba ngón
+Tile labels	Nhãn ô
+Tile set and order	Bộ ô và thứ tự
+Tiles	Các ô
+Tip	Mẹo
+Top bar	Thanh trên
+Top tile rows	Số hàng ô phía trên
+TouchBridge update ready	Bản cập nhật TouchBridge đã sẵn sàng
+TouchBridge updated to 	TouchBridge đã cập nhật lên phiên bản 
+Touchpad	Bàn di chuột
+Touchpad connected	Đã kết nối bàn di chuột
+Try again	Thử lại
+Turn it on below — it is required	Bật ở bên dưới — bắt buộc
+Turn on	Bật
+Turn on Bluetooth	Bật Bluetooth
+Turn on location for search (Android requirement)	Bật vị trí để tìm kiếm (yêu cầu của Android)
+Turn on the control service	Bật dịch vụ điều khiển
+Turn on “Record gestures” first	Hãy bật “Ghi cử chỉ” trước
+Turn the screen off or on	Tắt hoặc bật màn hình
+Turn the screen off — the volume keys will flip the feed	Tắt màn hình — nút âm lượng sẽ lướt bảng tin
+Two buttons in the top right corner, always visible:\n☀ — the phone's screen as dim as possible (gestures work); again — brightness as before\n👁 — hide everything on the remote: it stays on, gestures, volume and the link work, only ☀ and 👁 remain; tap 👁 to bring it all back\na dot by 👁: amber — reconnecting, red — no link\nlink lost — two long buzzes, back — one short	Hai nút ở góc trên bên phải, luôn hiển thị:\n☀ — màn hình điện thoại tối nhất có thể (cử chỉ vẫn hoạt động); nhấn lại — độ sáng như cũ\n👁 — ẩn mọi thứ trên điều khiển: màn hình vẫn sáng, cử chỉ, âm lượng và kết nối vẫn hoạt động, chỉ còn ☀ và 👁; nhấn 👁 để hiện lại tất cả\nchấm cạnh 👁: vàng cam — đang kết nối lại, đỏ — mất kết nối\nmất kết nối — rung dài hai lần, kết nối lại — rung ngắn một lần
+Two-finger flick left ←	Vuốt nhanh hai ngón sang trái ←
+Two-finger flick right →	Vuốt nhanh hai ngón sang phải →
+Two-finger tap	Nhấn bằng hai ngón
+Type	Gõ
+Type here — the text appears on the screen	Nhập tại đây — văn bản sẽ hiện trên màn hình
+Type with this phone's keyboard	Gõ bằng bàn phím của điện thoại này
+Under the cursor	Dưới con trỏ
+Undo	Hoàn tác
+Undone	Đã hoàn tác
+Unrestricted battery	Pin không hạn chế
+Unrestricted battery for the remote	Pin không hạn chế cho điều khiển
+Update	Cập nhật
+Update failed	Cập nhật không thành công
+Update file is corrupted	Tệp cập nhật bị hỏng
+Updates	Bản cập nhật
+Version 	Phiên bản 
+Version available: 	Có phiên bản mới: 
+Very smooth (slight lag)	Rất mượt (hơi trễ)
+Vibration	Rung
+Voice	Giọng nói
+Voice input needs the microphone	Nhập bằng giọng nói cần micrô
+Vol +	Âm lượng +
+Vol −	Âm lượng −
+Volume keys flip the feed in ③	Nút âm lượng lướt bảng tin ở ③
+Volume up — next video	Tăng âm lượng — video tiếp theo
+Volume {0} — next video	Nút {0} âm lượng — video tiếp theo
+Waiting for a new pad — make visible	Đang chờ bàn di chuột mới — cho phép tìm thấy
+Waiting for the touchpad	Đang chờ bàn di chuột
+What is this device?	Thiết bị này sẽ đóng vai trò gì?
+Where to scroll	Vị trí cuộn
+Wi‑Fi connections	Kết nối Wi‑Fi
+Wrong code, attempts left: {0}	Sai mã, còn {0} lần thử
+Wrong code. A new code is on the screen	Sai mã. Mã mới đã hiện trên màn hình
+Xiaomi/Redmi/POCO may stop apps in the background. To keep the screen ready:\n• Security → Permissions → Autostart → TouchBridge — on;\n• Settings → Apps → TouchBridge → Battery saver → No restrictions;\n• In Recents, pull the TouchBridge card down and lock it.	Xiaomi/Redmi/POCO có thể dừng ứng dụng chạy nền. Để màn hình luôn sẵn sàng:\n• Bảo mật → Quyền → Tự khởi động → TouchBridge — bật;\n• Cài đặt → Ứng dụng → TouchBridge → Tiết kiệm pin → Không hạn chế;\n• Trong Gần đây, kéo thẻ TouchBridge xuống và khóa lại.
+Xiaomi: autostart	Xiaomi: tự khởi động
+You have the latest version	Bạn đang dùng phiên bản mới nhất
+checking…	đang kiểm tra…
+down	giảm
+eng	eng
+flipped while the screen was off: {0}	số video đã lướt khi tắt màn hình: {0}
+ms	ms
+no TouchBridge screen	không phải màn hình TouchBridge
+up	tăng
+word	từ
+① Screen — the pad is the screen\na touch lands where you touch\nswipe — scroll · tap — click · double tap — like\nhold — the finger stays down · hold and slide — drag\n	① Màn hình — bàn di chuột chính là màn hình\nchạm ở đâu thì chạm đúng chỗ đó\nvuốt — cuộn · nhấn — nhấp · nhấn đúp — thích\ngiữ — ngón tay giữ nguyên · giữ và kéo — kéo thả\n
+② Mouse\n1 finger — cursor · double tap — click\ntriple tap — double click (like)\nhold — long press\ndouble tap & drag — drag\n	② Chuột\n1 ngón — con trỏ · nhấn đúp — nhấp\nnhấn ba lần — nhấp đúp (thích)\ngiữ — nhấn giữ\nnhấn đúp rồi kéo — kéo thả\n
+③ Feed\nany swipe up — next video, down — previous\n(short, long, slow, from the edge — doesn't matter)\nsideways — profile / back · tap — pause · double tap — like\nfinger still — 2× speed · the “×2” tile holds for you\nthe remote's volume keys flip too\nturn the remote's screen off — the volume keys still flip (any mode)\n⟳ — rotate the remote (it doesn't turn by itself) · 👁 — hide everything on the remote's screen	③ Bảng tin\nvuốt lên kiểu gì cũng được — video tiếp theo, xuống — video trước\n(ngắn, dài, chậm, từ cạnh — đều được)\nsang ngang — hồ sơ / quay lại · nhấn — tạm dừng · nhấn đúp — thích\ngiữ yên ngón tay — tốc độ 2× · ô “×2” giữ giúp bạn\nnút âm lượng của điều khiển cũng lướt được\ntắt màn hình điều khiển — nút âm lượng vẫn lướt (mọi chế độ)\n⟳ — xoay điều khiển (không tự xoay) · 👁 — ẩn mọi thứ trên màn hình điều khiển
+◫ Two zones: screen left, mouse right	◫ Hai vùng: màn hình bên trái, chuột bên phải

@@ -25,7 +25,9 @@ abstract class Base : Activity() {
         super.onCreate(savedInstanceState)
         prefs = Prefs(this)
         L.apply(prefs.uiLang)
+        createdLang = L.lang
         Ui.darkBars(this)
+        Ui.insets(this)
         val last = prefs.lastRunVersion
         if (last != BuildConfig.VERSION_CODE) {
             if (last != 0 && last < BuildConfig.VERSION_CODE) {
@@ -33,6 +35,13 @@ abstract class Base : Activity() {
             }
             prefs.lastRunVersion = BuildConfig.VERSION_CODE
         }
+    }
+
+    private var createdLang = ""
+
+    override fun onResume() {
+        super.onResume()
+        if (createdLang.isNotEmpty() && createdLang != L.lang) { createdLang = L.lang; recreate() }
     }
 
     /** Плашка «Доступна новая версия» — проверка раз в 6 часов при открытии экрана. */
@@ -87,7 +96,7 @@ abstract class Base : Activity() {
     fun repoUrl(): String = "https://github.com/" + BuildConfig.UPDATE_REPO.ifEmpty { "postsich-beep/touchbridge" }
 
     fun info(title: String, body: String) {
-        AlertDialog.Builder(this, android.R.style.Theme_Material_Dialog_Alert)
+        AlertDialog.Builder(this, ua.touchbridge.R.style.Theme_TB_Dialog)
             .setTitle(title).setMessage(body).setPositiveButton("OK", null).show()
     }
 
@@ -98,8 +107,9 @@ abstract class Base : Activity() {
         setOnClickListener { openUrl(repoUrl()) }
     }
 
-    fun sectionTitle(s: String): TextView = Ui.text(this, s.uppercase(), 12f, C.DIM, Ui.bold).apply {
-        letterSpacing = 0.12f
+    fun sectionTitle(s: String): TextView = Ui.text(this, L.upper(s), 12f, C.DIM, Ui.bold).apply {
+        // разрядка — только для алфавитов; иероглифам и деванагари она вредит
+        letterSpacing = if (L.lang in setOf("ja", "ko", "zh", "hi")) 0f else 0.12f
         setPadding(dpi(4f), dpi(22f), 0, dpi(6f))
     }
 }

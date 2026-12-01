@@ -1,0 +1,334 @@
+# TouchBridge: английский текст TAB перевод (ja)
+2 fingers: short flick ↑↓ — one step, slide — content follows\nflick → — back · ← — forward · pinch — zoom	2本指：短くフリック ↑↓ — 1ステップ、スライド — 内容が指についてくる\nフリック → — 戻る · ← — 進む · ピンチ — ズーム
+2 zones	2ゾーン
+A new version is available	新しいバージョンがあります
+A ring where you tap	タップした位置にリングを表示
+Acceleration	加速
+Accessibility → TouchBridge → On	ユーザー補助 → TouchBridge → オン
+Add and remove like quick-settings tiles	クイック設定のタイルのように追加・削除できます
+Add to bottom	下部に追加
+Add to top	上部に追加
+Allow	許可
+Allow finding devices	デバイスの検出を許可
+Allowed touchpads	許可済みのタッチパッド
+Also accept the pad on the same Wi‑Fi	同じ Wi‑Fi 上のパッドからの接続も受け付ける
+Another remote connected to the screen	別のリモコンが画面に接続しました
+App	アプリ
+App “{0}” not found	アプリ「{0}」が見つかりません
+Apps	アプリ
+Apps on the screen	画面側のアプリ
+As I hold the phone	持ち方に合わせる
+Assistant	アシスタント
+Auto update	自動更新
+Available	利用可能
+Back	戻る
+Bluetooth mouse and keyboard, no app on the other device	Bluetooth マウス＆キーボード。相手の端末にアプリは不要です
+Bottom bar — under the thumb	下部バー — 親指の届く位置
+Cancel	キャンセル
+Center cursor	カーソルを中央に
+Change role	役割を変更
+Check GitHub for new versions	GitHub で新しいバージョンを確認
+Check for update	アップデートを確認
+Checking…	確認中…
+Clear	クリア
+Click	クリック
+Close	閉じる
+Code for the touchpad	タッチパッド用のコード
+Code from the screen	画面に表示されたコード
+Command	コマンド
+Command not recognized	コマンドを認識できませんでした
+Confirm the installation in the system dialog	システムのダイアログでインストールを承認してください
+Connect	接続
+Connect a new touchpad	新しいタッチパッドを接続
+Connect by IP	IP で接続
+Connected	接続済み
+Connected: 	接続先：
+Connecting	接続しています
+Connecting…	接続中…
+Connection	接続
+Connection lost, reconnecting…	接続が切れました。再接続中…
+Connection notification	接続の通知
+Control a phone or tablet from a distance. The second device becomes a touchpad and remote.	スマートフォンやタブレットを離れた場所から操作できます。もう1台の端末がタッチパッド兼リモコンになります。
+Control screen	操作する画面
+Control service	操作サービス
+Could not open	開けませんでした
+Cursor size	カーソルのサイズ
+Cursor smoothing	カーソルのなめらかさ
+Cursor speed	カーソルの速度
+Dark pad, minimum brightness	パッドを暗くし、明るさを最小に
+Default	デフォルト
+Didn't catch that, try again	聞き取れませんでした。もう一度お試しください
+Different TouchBridge versions. Update the app on both devices	TouchBridge のバージョンが異なります。両方の端末でアプリを更新してください
+Dim screen	画面を暗く
+Disconnect	切断
+Disconnect the remote from “{0}”?	リモコンを「{0}」から切断しますか？
+Disconnect the touchpad	タッチパッドを切断
+Double tap the center	中央をダブルタップ
+Double-tap a text field on the screen	画面上の入力欄をダブルタップしてください
+Down — next video, up — previous. No need to look at the remote	下 — 次の動画、上 — 前の動画。リモコンを見る必要はありません
+Downloading update…	アップデートをダウンロード中…
+E.g. “back”, “louder”, “next”, “open YouTube”	例：「戻る」「音量を上げて」「次」「YouTube を開いて」
+Empty: repeat the gesture on the remote and come back	記録がありません。リモコンでジェスチャーを再現してから戻ってください
+Enabled	有効
+Enter the code on the touchpad	タッチパッドでコードを入力してください
+FEED	フィード
+Feed	フィード
+Feedback for clicks and gestures	クリックやジェスチャー時に振動で知らせます
+Find a screen to control	操作する画面を探す
+Find another…	別の画面を探す…
+First tap a text field on the screen	先に画面上の入力欄をタップしてください
+Flip the page to the left	ページを左へめくる
+Flip the page to the right	ページを右へめくる
+Forget	削除
+Forget this screen? A code will be needed to connect again.	この画面を削除しますか？再接続にはコードが必要になります。
+Forget this touchpad? It will need a code to connect again.	このタッチパッドを削除しますか？再接続にはコードが必要になります。
+Forward	進む
+Gesture hints	ジェスチャーのヒント
+Gestures	ジェスチャー
+Hide	非表示
+Hide cursor after	カーソルを隠すまでの時間
+Home	ホーム
+How it works	仕組み
+How to use	使い方
+In any mode: turn the screen off with the power key — the link stays, each press is one video with a buzz. Disconnects after 20 min without presses	どのモードでも：電源ボタンで画面をオフにしても接続は維持され、1回押すごとに振動とともに動画が1本進みます。20分間押さないと切断されます
+In ① and ② — the screen's volume	①・② で画面の音量を操作
+Insert	挿入
+Insert as text	テキストとして挿入
+Insert right away	すぐに入力
+Inserted	挿入しました
+Inserted into the field on the screen	画面の入力欄に入力しました
+Keep screen on while connected	接続中は画面をオンのままにする
+Keep the remote awake	リモコンの画面をオンのままにする
+Keeps a finger on the screen edge — short-video feeds play at 2×. The finger returns by itself after every swipe (Android 8+ on the screen)	画面の端に指を置いたままにし、ショート動画のフィードを 2× 速で再生します。スワイプのたびに指は自動で戻ります（画面側は Android 8 以降）
+Keyboard	キーボード
+Keyboard layout on the PC	PC のキーボード配列
+Lab	ラボ
+Lab: the pad as a Bluetooth mouse, no app needed on the other device	ラボ：パッドを Bluetooth マウスとして使用。相手の端末にアプリは不要です
+Language	言語
+Large	大
+Later	後で
+Launch apps on the screen	画面側でアプリを起動
+Layout: 	配列：
+Like	いいね
+Loading…	読み込み中…
+Long press	長押し
+Long press to forget	長押しで削除
+Looking for screens nearby…	付近の画面を検索中…
+MOUSE	マウス
+Make the phone's screen as dim as possible (gestures still work); again — brightness as before	スマートフォンの画面をできるだけ暗くします（ジェスチャーは使えます）。もう一度押すと元の明るさに戻ります
+Make this device the screen	この端末を画面にする
+Make this device the touchpad	この端末をタッチパッドにする
+Make visible	検出可能にする
+Medium	中
+Microphone error	マイクのエラー
+Mini screen	ミニ画面
+Mini screen needs Android 11+ on the screen	ミニ画面を使うには、画面側の端末に Android 11 以降が必要です
+Mini screen: frames per second	ミニ画面：1秒あたりのフレーム数
+Mode ① Screen: the pad is the screen. A touch lands where you touch; hold and it stays down	モード①「画面」：パッドがそのまま画面になります。触れた位置がタッチされ、押したままにすると押した状態が続きます
+Mode ②: trackpad with a cursor, two fingers scroll any way	モード②：カーソル付きのトラックパッド。2本指でどの方向にもスクロール
+Mode ③ Feed and open the feed app (set in Settings): any swipe up — next video	モード③「フィード」に切り替え、フィード用アプリを開きます（設定で選択）：上へのスワイプはすべて次の動画
+More	その他
+Mouse	マウス
+Mouse\n1 finger — cursor\ndouble tap — click (open)\nhold — long press\n2 fingers — scroll	マウス\n1本指 — カーソル\nダブルタップ — クリック（開く）\nタッチしたまま — 長押し\n2本指 — スクロール
+Mouse for PC and TV	PC・テレビ用マウス
+Mute or unmute	ミュート/ミュート解除
+My screens	登録済みの画面
+Name in search: 	検索に表示される名前：
+Nearby	付近
+Needs Android 9 or newer	Android 9 以降が必要です
+Needs the “Nearby devices” permission	「付近のデバイス」の権限が必要です
+Next item	次へ
+Next track	次の曲
+Night	夜間
+No action	操作なし
+No address for this screen	この画面のアドレスがありません
+No assistant found	アシスタントが見つかりません
+No internet for recognition. Download the offline language in Google settings	音声認識にはインターネット接続が必要です。Google の設定でオフライン用の言語をダウンロードしてください
+No microphone permission	マイクの権限がありません
+No speech recognition service. Install or enable the Google app	音声認識サービスがありません。Google アプリをインストールするか有効にしてください
+None yet. The first touchpad connects with a code.	まだありません。最初のタッチパッドはコードで接続します。
+Not connected	未接続
+Nothing (mode ③ only)	なし（モード③のみ）
+Nothing found. Open “Screen” on the other device and tap “Search again”.	見つかりませんでした。もう1台の端末で「画面」を開き、「再検索」をタップしてください。
+Notifs	通知
+Off	オフ
+Off (instant)	オフ（即時）
+Off: click only with a double tap	オフ：ダブルタップでのみクリック
+Off: content follows the fingers, like a Mac	オフ：Mac のように、内容が指の動きについてきます
+Off: volume down — next, up — previous	オフ：音量ダウンで次、アップで前
+On the screen device open TouchBridge and tap “Connect a new touchpad”	画面側の端末で TouchBridge を開き、「新しいタッチパッドを接続」をタップしてください
+Only with the ⟳ button	⟳ ボタンでのみ
+Open TouchBridge on the screen device	画面側の端末で TouchBridge を開いてください
+Open app info → ⋮ → “Allow restricted settings”	アプリ情報を開く → ⋮ →「制限付き設定を許可」
+Open my role on start	起動時に自分の役割を開く
+Open settings	設定を開く
+Opening “{0}”	「{0}」を開いています
+Opening: 	起動中：
+Optional: shows who is connected, with a Disconnect button	任意：接続中の相手と「切断」ボタンを表示します
+Other devices	他のデバイス
+Play/Pause	再生/停止
+Power menu	電源メニュー
+Prev item	前へ
+Prev track	前の曲
+Quick set.	クイック設定
+Ready	準備完了
+Ready. On the PC/TV open Bluetooth and connect this phone — or pick a device below.	準備完了。PC/テレビで Bluetooth を開いてこのスマートフォンを接続するか、下のデバイスを選んでください。
+Recents	履歴
+Recognition error ({0})	認識エラー（{0}）
+Recognition language	認識する言語
+Recognizer busy, try again	音声認識が使用中です。もう一度お試しください
+Record gestures	ジェスチャーを記録
+Remote	リモコン
+Remote Back key	リモコンの戻るボタン
+Remote connected · {0}	リモコン接続中 · {0}
+Remote rotation	リモコンの向き
+Remote screen off — volume keys flip the feed	リモコンの画面オフ中も音量ボタンでフィードを送る
+Remote screen off: the volume keys flip the feed	リモコン画面オフ：音量ボタンでフィードを送れます
+Remote volume keys	リモコンの音量ボタン
+Reset to default	デフォルトに戻す
+Reverse scrolling	逆方向スクロール
+Rotate	回転
+Rotate the remote upright ↔ sideways. It no longer turns by itself when tilted (same as the ⟳ button by the modes)	リモコンの向きを縦 ↔ 横に切り替えます。傾けても自動では回転しません（モード横の ⟳ ボタンと同じ）
+SCREEN	画面
+Same as app	アプリと同じ
+Screen	画面
+Screen address	画面のアドレス
+Screen center	画面の中央
+Screen not answering, retrying…	画面が応答しません。再試行中…
+Screen off	画面オフ
+Screen picture on the pad (Android 11+)	パッドに画面の映像を表示（Android 11 以降）
+Screen — this zone is the screen\na touch lands where you touch\nswipe — scroll · tap — click\nhold — the finger stays on the screen	画面 — このゾーンがそのまま画面になる\n触れた位置がそのままタッチされる\nスワイプ — スクロール · タップ — クリック\nタッチしたまま — 画面上で指が押されたまま
+Screenshot	スクリーンショット
+Screenshot (Android 9+)	スクリーンショット（Android 9 以降）
+Scroll speed	スクロールの速度
+Search	検索
+Search again	再検索
+Send	送信
+Send gesture recording	ジェスチャーの記録を送信
+Send recording	記録を送信
+Service is off	サービスがオフです
+Service stopped	サービスが停止しました
+Settings	設定
+Setup	セットアップ
+Show taps	タップを表示
+Sideways remote. Off: mouse on the left, screen on the right	リモコンを横向きで使用。オフ：左がマウス、右が画面
+Small	小
+Smooth	なめらか
+So the link doesn't fall asleep with the screen off (Xiaomi: also Autostart and No restrictions)	画面オフ時に接続がスリープしないようにします（Xiaomi：「自動起動」と「制限なし」も設定）
+So the system does not put the link to sleep	システムが接続をスリープさせないようにします
+Sound	ミュート
+Source code and issues	ソースコードと問題報告
+Speak — text goes into the field on the screen	話すと画面の入力欄に文字が入力されます
+Speak…	話してください…
+Speech goes straight to the screen (undo available)	話した内容がそのまま画面に入力されます（取り消し可能）
+Starting…	起動中…
+Swipe down: previous video	下にスワイプ：前の動画
+Swipe left	左にスワイプ
+Swipe left: next photo or tab	左にスワイプ：次の写真やタブへ
+Swipe right	右にスワイプ
+Swipe to unlock	スワイプでロック解除
+Swipe up after waking (no PIN)	スリープ解除後に上へスワイプ（PIN なしの場合）
+Swipe up: next video	上にスワイプ：次の動画
+Switch greyed out?	スイッチがグレー表示の場合
+System	システムのデフォルト
+TWO ZONES	2ゾーン
+Tap a tile to remove or add it. Hold and drag to reorder. Up to 6 tiles per row.	タイルをタップすると削除・追加できます。長押ししてドラッグすると並べ替えられます。1行に最大6個まで。
+Tap and allow TouchBridge autostart	タップして TouchBridge の自動起動を許可してください
+Tap center	中央をタップ
+Tap to click	タップでクリック
+Tap to forget	タップして削除
+Tap to install	タップしてインストール
+Tap to update. Settings are kept	タップして更新。設定はそのまま引き継がれます
+Tap — home, up — recents, down — notifications. Off: a stray touch won't throw you out of the app	タップ — ホーム、上 — 履歴、下 — 通知。オフ：誤って触れてもアプリから抜けません
+Text	テキスト
+Text for the PC	PC に送るテキスト
+Text on the screen	画面のテキスト
+The Feed tile opens	「フィード」タイルで開くアプリ
+The accessibility service lets TouchBridge tap and scroll for you: move the cursor, click, scroll, type. Nothing goes to the internet — only to your touchpad.\n\nOpen Settings → Accessibility → Downloaded/Installed services → TouchBridge → On.\n\nIf the switch is greyed out (Android 13+): Settings → Apps → TouchBridge → ⋮ top right → “Allow restricted settings”, then enable the service again.	ユーザー補助サービスを使うと、TouchBridge があなたの代わりにタップやスクロールを行えます（カーソル移動、クリック、スクロール、文字入力）。データがインターネットに送られることはなく、やり取りするのはお使いのタッチパッドだけです。\n\n設定 → ユーザー補助 → ダウンロードしたアプリ/インストール済みサービス → TouchBridge → オン の順に開いてください。\n\nスイッチがグレー表示の場合（Android 13 以降）：設定 → アプリ → TouchBridge → 右上の ⋮ →「制限付き設定を許可」を選び、もう一度サービスをオンにしてください。
+The address and port are shown on the Screen page (Wi‑Fi line).	アドレスとポートは「画面」ページ（Wi‑Fi の行）に表示されます。
+The remote keeps the last minute of touches — if a gesture misbehaves, send the recording	リモコンが直近1分間のタッチを記録します。ジェスチャーがうまく動かないときは記録を送信してください
+The remote now rotates only with the ⟳ button	リモコンの向きは ⟳ ボタンでのみ変わるようになりました
+The screen device needs Android {0} or newer	画面側の端末に Android {0} 以降が必要です
+The screen disconnected the remote	画面側がリモコンを切断しました
+This build has no updates	このビルドはアップデートに対応していません
+This device as the screen	この端末を画面として使う場合
+This device becomes a touchpad and remote in your hand.	この端末が手元のタッチパッド兼リモコンになります。
+This device is not in Screen role	この端末は「画面」の役割になっていません
+This device will be controlled. Place it where it's easy to watch.	この端末が操作される側になります。見やすい場所に置いてください。
+This phone does not support Bluetooth mouse mode ({0})	このスマートフォンは Bluetooth マウスモードに対応していません（{0}）
+This phone's Back = Back on the screen	このスマートフォンの「戻る」＝画面の「戻る」
+This phone's volume keys change the screen's volume	このスマートフォンの音量ボタンで画面側の音量を変更します
+Three fingers down ↓	3本指で下へ ↓
+Three fingers left ←	3本指で左へ ←
+Three fingers right →	3本指で右へ →
+Three fingers up ↑	3本指で上へ ↑
+Three-finger gestures	3本指ジェスチャー
+Three-finger tap	3本指でタップ
+Tile labels	タイルのラベル
+Tile set and order	タイルの種類と並び順
+Tiles	タイル
+Tip	ヒント
+Top bar	上部バー
+Top tile rows	上部タイルの行数
+TouchBridge update ready	TouchBridge のアップデートの準備ができました
+TouchBridge updated to 	TouchBridge を更新しました：
+Touchpad	タッチパッド
+Touchpad connected	タッチパッド接続中
+Try again	再試行
+Turn it on below — it is required	下でオンにしてください（必須）
+Turn on	オンにする
+Turn on Bluetooth	Bluetooth をオンにする
+Turn on location for search (Android requirement)	検索のため位置情報をオンにしてください（Android の要件）
+Turn on the control service	操作サービスをオンにしてください
+Turn on “Record gestures” first	先に「ジェスチャーを記録」をオンにしてください
+Turn the screen off or on	画面をオフ/オンにする
+Turn the screen off — the volume keys will flip the feed	画面をオフにすると音量ボタンでフィードを送れます
+Two buttons in the top right corner, always visible:\n☀ — the phone's screen as dim as possible (gestures work); again — brightness as before\n👁 — hide everything on the remote: it stays on, gestures, volume and the link work, only ☀ and 👁 remain; tap 👁 to bring it all back\na dot by 👁: amber — reconnecting, red — no link\nlink lost — two long buzzes, back — one short	右上の2つのボタンは常に表示されます：\n☀ — スマートフォンの画面をできるだけ暗くする（ジェスチャーは使えます）。もう一度押すと元の明るさに戻る\n👁 — リモコンの表示をすべて隠す：画面はオンのままで、ジェスチャー・音量・接続も有効。☀ と 👁 だけが残り、👁 をタップすると元に戻る\n👁 の横の点：オレンジ — 再接続中、赤 — 未接続\n接続が切れると長い振動が2回、復帰すると短い振動が1回
+Two-finger flick left ←	2本指で左にフリック ←
+Two-finger flick right →	2本指で右にフリック →
+Two-finger tap	2本指でタップ
+Type	入力
+Type here — the text appears on the screen	ここに入力すると画面に表示されます
+Type with this phone's keyboard	このスマートフォンのキーボードで入力
+Under the cursor	カーソルの位置
+Undo	元に戻す
+Undone	元に戻しました
+Unrestricted battery	バッテリー：制限なし
+Unrestricted battery for the remote	リモコンのバッテリー：制限なし
+Update	更新
+Update failed	アップデートに失敗しました
+Update file is corrupted	アップデートファイルが破損しています
+Updates	アップデート
+Version 	バージョン 
+Version available: 	新しいバージョン：
+Very smooth (slight lag)	とてもなめらか（わずかに遅延）
+Vibration	バイブレーション
+Voice	音声
+Voice input needs the microphone	音声入力にはマイクが必要です
+Vol +	音量 +
+Vol −	音量 −
+Volume keys flip the feed in ③	③ では音量ボタンでフィードを送る
+Volume up — next video	音量アップで次の動画
+Volume {0} — next video	音量{0}で次の動画
+Waiting for a new pad — make visible	新しいパッドを待機中 — 検出可能にする
+Waiting for the touchpad	タッチパッドを待っています
+What is this device?	この端末の役割は？
+Where to scroll	スクロールする位置
+Wi‑Fi connections	Wi‑Fi 接続
+Wrong code, attempts left: {0}	コードが違います。残り回数：{0}
+Wrong code. A new code is on the screen	コードが違います。画面に新しいコードが表示されています
+Xiaomi/Redmi/POCO may stop apps in the background. To keep the screen ready:\n• Security → Permissions → Autostart → TouchBridge — on;\n• Settings → Apps → TouchBridge → Battery saver → No restrictions;\n• In Recents, pull the TouchBridge card down and lock it.	Xiaomi/Redmi/POCO ではバックグラウンドのアプリが停止されることがあります。画面側を常に待機させるには：\n• セキュリティ → 権限 → 自動起動 → TouchBridge をオン\n• 設定 → アプリ → TouchBridge → バッテリーセーバー → 制限なし\n• 最近のアプリ画面で TouchBridge のカードを下に引いてロックします。
+Xiaomi: autostart	Xiaomi：自動起動
+You have the latest version	最新バージョンです
+checking…	確認中…
+down	ダウン
+eng	eng
+flipped while the screen was off: {0}	画面オフ中に送った動画：{0}本
+ms	ms
+no TouchBridge screen	TouchBridge の画面ではありません
+up	アップ
+word	単語
+① Screen — the pad is the screen\na touch lands where you touch\nswipe — scroll · tap — click · double tap — like\nhold — the finger stays down · hold and slide — drag\n	① 画面 — パッドがそのまま画面になる\n触れた位置がそのままタッチされる\nスワイプ — スクロール · タップ — クリック · ダブルタップ — いいね\nタッチしたまま — 指が押されたまま · 押したままスライド — ドラッグ\n
+② Mouse\n1 finger — cursor · double tap — click\ntriple tap — double click (like)\nhold — long press\ndouble tap & drag — drag\n	② マウス\n1本指 — カーソル · ダブルタップ — クリック\nトリプルタップ — ダブルクリック（いいね）\nタッチしたまま — 長押し\nダブルタップしてドラッグ — ドラッグ\n
+③ Feed\nany swipe up — next video, down — previous\n(short, long, slow, from the edge — doesn't matter)\nsideways — profile / back · tap — pause · double tap — like\nfinger still — 2× speed · the “×2” tile holds for you\nthe remote's volume keys flip too\nturn the remote's screen off — the volume keys still flip (any mode)\n⟳ — rotate the remote (it doesn't turn by itself) · 👁 — hide everything on the remote's screen	③ フィード\n上へのスワイプはすべて次の動画、下は前の動画\n（短くても長くても、ゆっくりでも端からでも OK）\n横 — プロフィール / 戻る · タップ — 一時停止 · ダブルタップ — いいね\n指を置いたまま — 2× 速で再生 · 「×2」タイルなら自動でキープ\nリモコンの音量ボタンでも送れます\nリモコンの画面をオフにしても音量ボタンで送れます（全モード）\n⟳ — リモコンの向きを変える（自動では回転しません） · 👁 — リモコンの画面表示をすべて隠す
+◫ Two zones: screen left, mouse right	◫ 2ゾーン：左が画面、右がマウス

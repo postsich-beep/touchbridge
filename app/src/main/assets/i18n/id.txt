@@ -1,0 +1,334 @@
+# TouchBridge: английский текст TAB перевод (id)
+2 fingers: short flick ↑↓ — one step, slide — content follows\nflick → — back · ← — forward · pinch — zoom	2 jari: geser cepat singkat ↑↓ — satu langkah, geser perlahan — konten mengikuti\ngeser cepat → — kembali · ← — maju · cubit — zoom
+2 zones	2 zona
+A new version is available	Versi baru tersedia
+A ring where you tap	Lingkaran di tempat Anda mengetuk
+Acceleration	Akselerasi
+Accessibility → TouchBridge → On	Aksesibilitas → TouchBridge → Aktif
+Add and remove like quick-settings tiles	Tambahkan dan hapus seperti kartu Setelan Cepat
+Add to bottom	Tambahkan ke bawah
+Add to top	Tambahkan ke atas
+Allow	Izinkan
+Allow finding devices	Izinkan mencari perangkat
+Allowed touchpads	Touchpad yang diizinkan
+Also accept the pad on the same Wi‑Fi	Juga terima touchpad di Wi‑Fi yang sama
+Another remote connected to the screen	Remote lain terhubung ke layar
+App	Aplikasi
+App “{0}” not found	Aplikasi “{0}” tidak ditemukan
+Apps	Aplikasi
+Apps on the screen	Aplikasi di layar
+As I hold the phone	Sesuai cara saya memegang ponsel
+Assistant	Asisten
+Auto update	Update otomatis
+Available	Tersedia
+Back	Kembali
+Bluetooth mouse and keyboard, no app on the other device	Mouse dan keyboard Bluetooth, tanpa aplikasi di perangkat lain
+Bottom bar — under the thumb	Panel bawah — di bawah ibu jari
+Cancel	Batal
+Center cursor	Kursor ke tengah
+Change role	Ubah peran
+Check GitHub for new versions	Periksa versi baru di GitHub
+Check for update	Periksa update
+Checking…	Memeriksa…
+Clear	Bersihkan
+Click	Klik
+Close	Tutup
+Code for the touchpad	Kode untuk touchpad
+Code from the screen	Kode dari layar
+Command	Perintah
+Command not recognized	Perintah tidak dikenali
+Confirm the installation in the system dialog	Konfirmasi penginstalan di dialog sistem
+Connect	Hubungkan
+Connect a new touchpad	Hubungkan touchpad baru
+Connect by IP	Hubungkan via IP
+Connected	Terhubung
+Connected: 	Terhubung: 
+Connecting	Menghubungkan
+Connecting…	Menghubungkan…
+Connection	Koneksi
+Connection lost, reconnecting…	Koneksi terputus, menghubungkan ulang…
+Connection notification	Notifikasi koneksi
+Control a phone or tablet from a distance. The second device becomes a touchpad and remote.	Kendalikan ponsel atau tablet dari jauh. Perangkat kedua menjadi touchpad dan remote.
+Control screen	Kendalikan layar
+Control service	Layanan kontrol
+Could not open	Tidak dapat membuka
+Cursor size	Ukuran kursor
+Cursor smoothing	Kehalusan kursor
+Cursor speed	Kecepatan kursor
+Dark pad, minimum brightness	Touchpad gelap, kecerahan minimum
+Default	Default
+Didn't catch that, try again	Tidak terdengar jelas, coba lagi
+Different TouchBridge versions. Update the app on both devices	Versi TouchBridge berbeda. Update aplikasi di kedua perangkat
+Dim screen	Redupkan layar
+Disconnect	Putuskan
+Disconnect the remote from “{0}”?	Putuskan remote dari “{0}”?
+Disconnect the touchpad	Putuskan touchpad
+Double tap the center	Ketuk dua kali di tengah
+Double-tap a text field on the screen	Ketuk dua kali kolom teks di layar
+Down — next video, up — previous. No need to look at the remote	Bawah — video berikutnya, atas — sebelumnya. Tak perlu melihat remote
+Downloading update…	Mendownload update…
+E.g. “back”, “louder”, “next”, “open YouTube”	Contoh (bahasa Inggris): “back”, “louder”, “next”, “open YouTube”
+Empty: repeat the gesture on the remote and come back	Kosong: ulangi gestur di remote, lalu kembali ke sini
+Enabled	Aktif
+Enter the code on the touchpad	Masukkan kode di touchpad
+FEED	FEED
+Feed	Feed
+Feedback for clicks and gestures	Respons untuk klik dan gestur
+Find a screen to control	Temukan layar untuk dikendalikan
+Find another…	Cari yang lain…
+First tap a text field on the screen	Ketuk kolom teks di layar terlebih dahulu
+Flip the page to the left	Balik halaman ke kiri
+Flip the page to the right	Balik halaman ke kanan
+Forget	Lupakan
+Forget this screen? A code will be needed to connect again.	Lupakan layar ini? Kode akan diperlukan untuk terhubung lagi.
+Forget this touchpad? It will need a code to connect again.	Lupakan touchpad ini? Kode akan diperlukan untuk terhubung lagi.
+Forward	Maju
+Gesture hints	Petunjuk gestur
+Gestures	Gestur
+Hide	Sembunyikan
+Hide cursor after	Sembunyikan kursor setelah
+Home	Beranda
+How it works	Cara kerjanya
+How to use	Cara menggunakan
+In any mode: turn the screen off with the power key — the link stays, each press is one video with a buzz. Disconnects after 20 min without presses	Di mode apa pun: matikan layar dengan tombol daya — koneksi tetap terjaga, setiap tekanan = satu video disertai getaran. Terputus setelah 20 menit tanpa tekanan
+In ① and ② — the screen's volume	Di ① dan ② — volume layar
+Insert	Sisipkan
+Insert as text	Sisipkan sebagai teks
+Insert right away	Langsung sisipkan
+Inserted	Disisipkan
+Inserted into the field on the screen	Disisipkan ke kolom di layar
+Keep screen on while connected	Layar tetap menyala saat terhubung
+Keep the remote awake	Biarkan layar remote tetap menyala
+Keeps a finger on the screen edge — short-video feeds play at 2×. The finger returns by itself after every swipe (Android 8+ on the screen)	Menahan jari di tepi layar — feed video pendek diputar 2×. Jari kembali sendiri setelah setiap geseran (Android 8+ di perangkat layar)
+Keyboard	Keyboard
+Keyboard layout on the PC	Tata letak keyboard di PC
+Lab	Eksperimental
+Lab: the pad as a Bluetooth mouse, no app needed on the other device	Eksperimental: touchpad sebagai mouse Bluetooth, tanpa aplikasi di perangkat lain
+Language	Bahasa
+Large	Besar
+Later	Nanti
+Launch apps on the screen	Buka aplikasi di layar
+Layout: 	Tata letak: 
+Like	Suka
+Loading…	Memuat…
+Long press	Tekan lama
+Long press to forget	Tekan lama untuk melupakan
+Looking for screens nearby…	Mencari layar di sekitar…
+MOUSE	MOUSE
+Make the phone's screen as dim as possible (gestures still work); again — brightness as before	Buat layar ponsel seredup mungkin (gestur tetap berfungsi); sekali lagi — kecerahan seperti semula
+Make this device the screen	Jadikan perangkat ini layar
+Make this device the touchpad	Jadikan perangkat ini touchpad
+Make visible	Jadikan terlihat
+Medium	Sedang
+Microphone error	Error mikrofon
+Mini screen	Layar mini
+Mini screen needs Android 11+ on the screen	Layar mini memerlukan Android 11+ di perangkat layar
+Mini screen: frames per second	Layar mini: frame per detik
+Mode ① Screen: the pad is the screen. A touch lands where you touch; hold and it stays down	Mode ① Layar: touchpad adalah layar. Sentuhan terjadi di tempat Anda menyentuh; jika ditahan, sentuhan tetap menempel
+Mode ②: trackpad with a cursor, two fingers scroll any way	Mode ②: trackpad dengan kursor, dua jari menggulir ke segala arah
+Mode ③ Feed and open the feed app (set in Settings): any swipe up — next video	Mode ③ Feed dan buka aplikasi feed (diatur di Setelan): geser ke atas apa pun — video berikutnya
+More	Lainnya
+Mouse	Mouse
+Mouse\n1 finger — cursor\ndouble tap — click (open)\nhold — long press\n2 fingers — scroll	Mouse\n1 jari — kursor\nketuk dua kali — klik (buka)\ntahan — tekan lama\n2 jari — gulir
+Mouse for PC and TV	Mouse untuk PC dan TV
+Mute or unmute	Bisukan atau aktifkan suara
+My screens	Layar saya
+Name in search: 	Nama di pencarian: 
+Nearby	Di sekitar
+Needs Android 9 or newer	Perlu Android 9 atau yang lebih baru
+Needs the “Nearby devices” permission	Perlu izin “Perangkat di sekitar”
+Next item	Berikutnya
+Next track	Lagu berikutnya
+Night	Malam
+No action	Tidak ada tindakan
+No address for this screen	Tidak ada alamat untuk layar ini
+No assistant found	Asisten tidak ditemukan
+No internet for recognition. Download the offline language in Google settings	Tidak ada internet untuk pengenalan. Download bahasa offline di setelan Google
+No microphone permission	Tidak ada izin mikrofon
+No speech recognition service. Install or enable the Google app	Tidak ada layanan pengenalan ucapan. Instal atau aktifkan aplikasi Google
+None yet. The first touchpad connects with a code.	Belum ada. Touchpad pertama terhubung dengan kode.
+Not connected	Tidak terhubung
+Nothing (mode ③ only)	Tidak ada (hanya mode ③)
+Nothing found. Open “Screen” on the other device and tap “Search again”.	Tidak ditemukan apa pun. Buka “Layar” di perangkat lain dan ketuk “Cari lagi”.
+Notifs	Notifikasi
+Off	Nonaktif
+Off (instant)	Nonaktif (instan)
+Off: click only with a double tap	Nonaktif: klik hanya dengan ketuk dua kali
+Off: content follows the fingers, like a Mac	Nonaktif: konten mengikuti jari, seperti di Mac
+Off: volume down — next, up — previous	Nonaktif: volume turun — berikutnya, naik — sebelumnya
+On the screen device open TouchBridge and tap “Connect a new touchpad”	Di perangkat layar, buka TouchBridge dan ketuk “Hubungkan touchpad baru”
+Only with the ⟳ button	Hanya dengan tombol ⟳
+Open TouchBridge on the screen device	Buka TouchBridge di perangkat layar
+Open app info → ⋮ → “Allow restricted settings”	Buka Info aplikasi → ⋮ → “Izinkan setelan terbatas”
+Open my role on start	Buka peran saya saat dimulai
+Open settings	Buka setelan
+Opening “{0}”	Membuka “{0}”
+Opening: 	Membuka: 
+Optional: shows who is connected, with a Disconnect button	Opsional: menampilkan siapa yang terhubung, dengan tombol “Putuskan”
+Other devices	Perangkat lain
+Play/Pause	Putar/Jeda
+Power menu	Menu daya
+Prev item	Sebelumnya
+Prev track	Lagu sebelumnya
+Quick set.	Setelan Cepat
+Ready	Siap
+Ready. On the PC/TV open Bluetooth and connect this phone — or pick a device below.	Siap. Di PC/TV, buka Bluetooth dan hubungkan ponsel ini — atau pilih perangkat di bawah.
+Recents	Terbaru
+Recognition error ({0})	Error pengenalan ({0})
+Recognition language	Bahasa pengenalan
+Recognizer busy, try again	Pengenal ucapan sibuk, coba lagi
+Record gestures	Rekam gestur
+Remote	Remote
+Remote Back key	Tombol Kembali remote
+Remote connected · {0}	Remote terhubung · {0}
+Remote rotation	Rotasi remote
+Remote screen off — volume keys flip the feed	Layar remote mati — tombol volume menggeser feed
+Remote screen off: the volume keys flip the feed	Layar remote mati: tombol volume menggeser feed
+Remote volume keys	Tombol volume remote
+Reset to default	Reset ke default
+Reverse scrolling	Gulir terbalik
+Rotate	Putar
+Rotate the remote upright ↔ sideways. It no longer turns by itself when tilted (same as the ⟳ button by the modes)	Putar remote tegak ↔ mendatar. Remote tidak lagi berputar sendiri saat dimiringkan (sama seperti tombol ⟳ di samping mode)
+SCREEN	LAYAR
+Same as app	Sama dengan aplikasi
+Screen	Layar
+Screen address	Alamat layar
+Screen center	Tengah layar
+Screen not answering, retrying…	Layar tidak merespons, mencoba lagi…
+Screen off	Matikan layar
+Screen picture on the pad (Android 11+)	Gambar layar di touchpad (Android 11+)
+Screen — this zone is the screen\na touch lands where you touch\nswipe — scroll · tap — click\nhold — the finger stays on the screen	Layar — zona ini adalah layar\nsentuhan terjadi di tempat Anda menyentuh\ngeser — gulir · ketuk — klik\ntahan — jari tetap menempel di layar
+Screenshot	Screenshot
+Screenshot (Android 9+)	Screenshot (Android 9+)
+Scroll speed	Kecepatan gulir
+Search	Cari
+Search again	Cari lagi
+Send	Kirim
+Send gesture recording	Kirim rekaman gestur
+Send recording	Kirim rekaman
+Service is off	Layanan nonaktif
+Service stopped	Layanan dihentikan
+Settings	Setelan
+Setup	Persiapan
+Show taps	Tampilkan ketukan
+Sideways remote. Off: mouse on the left, screen on the right	Remote mendatar. Nonaktif: mouse di kiri, layar di kanan
+Small	Kecil
+Smooth	Halus
+So the link doesn't fall asleep with the screen off (Xiaomi: also Autostart and No restrictions)	Agar koneksi tidak tertidur saat layar mati (Xiaomi: juga “Mulai otomatis” dan “Tidak ada batasan”)
+So the system does not put the link to sleep	Agar sistem tidak menidurkan koneksi
+Sound	Suara
+Source code and issues	Kode sumber dan masalah
+Speak — text goes into the field on the screen	Bicara — teks masuk ke kolom di layar
+Speak…	Silakan bicara…
+Speech goes straight to the screen (undo available)	Ucapan langsung masuk ke layar (bisa diurungkan)
+Starting…	Memulai…
+Swipe down: previous video	Geser ke bawah: video sebelumnya
+Swipe left	Geser ke kiri
+Swipe left: next photo or tab	Geser ke kiri: foto atau tab berikutnya
+Swipe right	Geser ke kanan
+Swipe to unlock	Geser untuk membuka kunci
+Swipe up after waking (no PIN)	Geser ke atas setelah layar menyala (tanpa PIN)
+Swipe up: next video	Geser ke atas: video berikutnya
+Switch greyed out?	Tombol berwarna abu-abu?
+System	Default sistem
+TWO ZONES	DUA ZONA
+Tap a tile to remove or add it. Hold and drag to reorder. Up to 6 tiles per row.	Ketuk kartu untuk menghapus atau menambahkannya. Tahan dan tarik untuk mengubah urutan. Maksimal 6 kartu per baris.
+Tap and allow TouchBridge autostart	Ketuk dan izinkan mulai otomatis untuk TouchBridge
+Tap center	Ketuk tengah
+Tap to click	Ketuk untuk klik
+Tap to forget	Ketuk untuk melupakan
+Tap to install	Ketuk untuk menginstal
+Tap to update. Settings are kept	Ketuk untuk mengupdate. Setelan tetap tersimpan
+Tap — home, up — recents, down — notifications. Off: a stray touch won't throw you out of the app	Ketuk — layar utama, atas — aplikasi terbaru, bawah — notifikasi. Nonaktif: sentuhan tak sengaja tidak akan mengeluarkan Anda dari aplikasi
+Text	Teks
+Text for the PC	Teks untuk PC
+Text on the screen	Teks di layar
+The Feed tile opens	Kartu “Feed” membuka
+The accessibility service lets TouchBridge tap and scroll for you: move the cursor, click, scroll, type. Nothing goes to the internet — only to your touchpad.\n\nOpen Settings → Accessibility → Downloaded/Installed services → TouchBridge → On.\n\nIf the switch is greyed out (Android 13+): Settings → Apps → TouchBridge → ⋮ top right → “Allow restricted settings”, then enable the service again.	Layanan aksesibilitas memungkinkan TouchBridge mengetuk dan menggulir untuk Anda: menggerakkan kursor, mengklik, menggulir, mengetik. Tidak ada yang dikirim ke internet — hanya ke touchpad Anda.\n\nBuka Setelan → Aksesibilitas → Aplikasi yang didownload/Layanan terinstal → TouchBridge → Aktif.\n\nJika tombol berwarna abu-abu (Android 13+): Setelan → Aplikasi → TouchBridge → ⋮ di kanan atas → “Izinkan setelan terbatas”, lalu aktifkan layanan lagi.
+The address and port are shown on the Screen page (Wi‑Fi line).	Alamat dan port ditampilkan di halaman “Layar” (baris Wi‑Fi).
+The remote keeps the last minute of touches — if a gesture misbehaves, send the recording	Remote menyimpan sentuhan selama satu menit terakhir — jika gestur tidak berfungsi dengan benar, kirim rekamannya
+The remote now rotates only with the ⟳ button	Remote sekarang hanya berputar dengan tombol ⟳
+The screen device needs Android {0} or newer	Perangkat layar memerlukan Android {0} atau yang lebih baru
+The screen disconnected the remote	Layar memutuskan remote
+This build has no updates	Build ini tidak menerima update
+This device as the screen	Perangkat ini sebagai layar
+This device becomes a touchpad and remote in your hand.	Perangkat ini menjadi touchpad dan remote di tangan Anda.
+This device is not in Screen role	Perangkat ini tidak dalam peran Layar
+This device will be controlled. Place it where it's easy to watch.	Perangkat ini akan dikendalikan. Letakkan di tempat yang nyaman untuk ditonton.
+This phone does not support Bluetooth mouse mode ({0})	Ponsel ini tidak mendukung mode mouse Bluetooth ({0})
+This phone's Back = Back on the screen	Kembali di ponsel ini = Kembali di layar
+This phone's volume keys change the screen's volume	Tombol volume ponsel ini mengubah volume layar
+Three fingers down ↓	Tiga jari ke bawah ↓
+Three fingers left ←	Tiga jari ke kiri ←
+Three fingers right →	Tiga jari ke kanan →
+Three fingers up ↑	Tiga jari ke atas ↑
+Three-finger gestures	Gestur tiga jari
+Three-finger tap	Ketuk tiga jari
+Tile labels	Label kartu
+Tile set and order	Pilihan dan urutan kartu
+Tiles	Kartu
+Tip	Tips
+Top bar	Panel atas
+Top tile rows	Baris kartu atas
+TouchBridge update ready	Update TouchBridge siap
+TouchBridge updated to 	TouchBridge diupdate ke versi 
+Touchpad	Touchpad
+Touchpad connected	Touchpad terhubung
+Try again	Coba lagi
+Turn it on below — it is required	Aktifkan di bawah — ini wajib
+Turn on	Aktifkan
+Turn on Bluetooth	Aktifkan Bluetooth
+Turn on location for search (Android requirement)	Aktifkan lokasi untuk pencarian (persyaratan Android)
+Turn on the control service	Aktifkan layanan kontrol
+Turn on “Record gestures” first	Aktifkan “Rekam gestur” terlebih dahulu
+Turn the screen off or on	Matikan atau nyalakan layar
+Turn the screen off — the volume keys will flip the feed	Matikan layar — tombol volume akan menggeser feed
+Two buttons in the top right corner, always visible:\n☀ — the phone's screen as dim as possible (gestures work); again — brightness as before\n👁 — hide everything on the remote: it stays on, gestures, volume and the link work, only ☀ and 👁 remain; tap 👁 to bring it all back\na dot by 👁: amber — reconnecting, red — no link\nlink lost — two long buzzes, back — one short	Dua tombol di pojok kanan atas, selalu terlihat:\n☀ — layar ponsel seredup mungkin (gestur tetap berfungsi); sekali lagi — kecerahan seperti semula\n👁 — sembunyikan semua di remote: remote tetap menyala, gestur, volume, dan koneksi berfungsi, hanya ☀ dan 👁 yang tersisa; ketuk 👁 untuk menampilkan semuanya lagi\ntitik di samping 👁: oranye — menghubungkan ulang, merah — tidak ada koneksi\nkoneksi terputus — dua getaran panjang, tersambung lagi — satu pendek
+Two-finger flick left ←	Geser cepat dua jari ke kiri ←
+Two-finger flick right →	Geser cepat dua jari ke kanan →
+Two-finger tap	Ketuk dua jari
+Type	Ketik
+Type here — the text appears on the screen	Ketik di sini — teks muncul di layar
+Type with this phone's keyboard	Ketik dengan keyboard ponsel ini
+Under the cursor	Di bawah kursor
+Undo	Urungkan
+Undone	Diurungkan
+Unrestricted battery	Baterai tidak dibatasi
+Unrestricted battery for the remote	Baterai tidak dibatasi untuk remote
+Update	Update
+Update failed	Update gagal
+Update file is corrupted	File update rusak
+Updates	Update
+Version 	Versi 
+Version available: 	Versi tersedia: 
+Very smooth (slight lag)	Sangat halus (sedikit tertunda)
+Vibration	Getaran
+Voice	Input suara
+Voice input needs the microphone	Input suara memerlukan mikrofon
+Vol +	Vol +
+Vol −	Vol −
+Volume keys flip the feed in ③	Tombol volume menggeser feed di ③
+Volume up — next video	Volume naik — video berikutnya
+Volume {0} — next video	Tombol volume {0} — video berikutnya
+Waiting for a new pad — make visible	Menunggu touchpad baru — jadikan terlihat
+Waiting for the touchpad	Menunggu touchpad
+What is this device?	Apa peran perangkat ini?
+Where to scroll	Area gulir
+Wi‑Fi connections	Koneksi Wi‑Fi
+Wrong code, attempts left: {0}	Kode salah, sisa percobaan: {0}
+Wrong code. A new code is on the screen	Kode salah. Kode baru ada di layar
+Xiaomi/Redmi/POCO may stop apps in the background. To keep the screen ready:\n• Security → Permissions → Autostart → TouchBridge — on;\n• Settings → Apps → TouchBridge → Battery saver → No restrictions;\n• In Recents, pull the TouchBridge card down and lock it.	Xiaomi/Redmi/POCO dapat menghentikan aplikasi di latar belakang. Agar layar selalu siap:\n• Keamanan → Izin → Mulai otomatis → TouchBridge — aktif;\n• Setelan → Aplikasi → TouchBridge → Penghemat baterai → Tidak ada batasan;\n• Di Terbaru, tarik kartu TouchBridge ke bawah lalu kunci.
+Xiaomi: autostart	Xiaomi: mulai otomatis
+You have the latest version	Anda menggunakan versi terbaru
+checking…	memeriksa…
+down	turun
+eng	eng
+flipped while the screen was off: {0}	video yang dilewati saat layar mati: {0}
+ms	ms
+no TouchBridge screen	bukan layar TouchBridge
+up	naik
+word	kata
+① Screen — the pad is the screen\na touch lands where you touch\nswipe — scroll · tap — click · double tap — like\nhold — the finger stays down · hold and slide — drag\n	① Layar — touchpad adalah layar\nsentuhan terjadi di tempat Anda menyentuh\ngeser — gulir · ketuk — klik · ketuk dua kali — suka\ntahan — jari tetap menempel · tahan lalu geser — seret\n
+② Mouse\n1 finger — cursor · double tap — click\ntriple tap — double click (like)\nhold — long press\ndouble tap & drag — drag\n	② Mouse\n1 jari — kursor · ketuk dua kali — klik\nketuk tiga kali — klik ganda (suka)\ntahan — tekan lama\nketuk dua kali lalu geser — seret\n
+③ Feed\nany swipe up — next video, down — previous\n(short, long, slow, from the edge — doesn't matter)\nsideways — profile / back · tap — pause · double tap — like\nfinger still — 2× speed · the “×2” tile holds for you\nthe remote's volume keys flip too\nturn the remote's screen off — the volume keys still flip (any mode)\n⟳ — rotate the remote (it doesn't turn by itself) · 👁 — hide everything on the remote's screen	③ Feed\ngeser ke atas apa pun — video berikutnya, ke bawah — sebelumnya\n(pendek, panjang, pelan, dari tepi — tidak masalah)\nke samping — profil / kembali · ketuk — jeda · ketuk dua kali — suka\njari diam — kecepatan 2× · kartu “×2” menahan untuk Anda\ntombol volume remote juga menggeser feed\nmatikan layar remote — tombol volume tetap menggeser (mode apa pun)\n⟳ — putar remote (tidak berputar sendiri) · 👁 — sembunyikan semua di layar remote
+◫ Two zones: screen left, mouse right	◫ Dua zona: layar di kiri, mouse di kanan

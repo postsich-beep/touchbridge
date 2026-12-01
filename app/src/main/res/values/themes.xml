@@ -12,6 +12,12 @@
         <item name="android:colorPrimaryDark">#000000</item>
         <item name="android:textColorPrimary">#FFFFFF</item>
     </style>
+    <!-- Диалоги: фон карточки и фирменный голубой на кнопках (вместо бирюзы Material по умолчанию) -->
+    <style name="Theme.TB.Dialog" parent="android:Theme.Material.Dialog.Alert">
+        <item name="android:colorAccent">#3BE0FF</item>
+        <item name="android:colorBackground">#181C22</item>
+        <item name="android:textColorPrimary">#FFFFFF</item>
+    </style>
     <style name="Theme.TB.Transparent" parent="android:Theme.Translucent.NoTitleBar">
         <item name="android:windowAnimationStyle">@null</item>
         <item name="android:windowNoTitle">true</item>

@@ -504,7 +504,7 @@ class GestureEngine(private val sched: Sched, private val out: GestureOut) {
         cancelTimer()
         when (state) {
             S.ONE_PENDING -> if (t - downT <= tapTimeout) {
-                if (tapToClick) { out.feedback(FB_TICK); out.click() }
+                if (tapToClick) { out.feedback(FB_TICK); out.click() } else out.feedback(FB_LONE)
                 lastTapUpT = t; lastTapX = x; lastTapY = y
             }
             S.SECOND_PENDING -> {
@@ -550,6 +550,8 @@ class GestureEngine(private val sched: Sched, private val out: GestureOut) {
         const val FB_HEAVY = 2
         const val FB_GESTURE = 3
         const val FB_STEP = 4
+        /** ②: одиночный тап без «Одиночный тап — нажатие» — ничего не нажал (лёгкий отклик и подсказка). */
+        const val FB_LONE = 5
 
         const val P_DOWN = 0
         const val P_MOVE = 1

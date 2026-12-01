@@ -20,7 +20,7 @@ object VoiceCommands {
         "ліворуч" to Act.SWIPE_LEFT, "swipe left" to Act.SWIPE_LEFT,
         "вправо" to Act.SWIPE_RIGHT, "свайп вправо" to Act.SWIPE_RIGHT, "листай вправо" to Act.SWIPE_RIGHT,
         "праворуч" to Act.SWIPE_RIGHT, "swipe right" to Act.SWIPE_RIGHT,
-        "вперед" to Act.FORWARD, "уперед" to Act.FORWARD, "forward" to Act.FORWARD,
+        "вперед" to Act.FORWARD, "уперед" to Act.FORWARD, "forward" to Act.FORWARD, "go forward" to Act.FORWARD,
         "домой" to Act.HOME, "на главный экран" to Act.HOME, "главный экран" to Act.HOME, "додому" to Act.HOME,
         "на головну" to Act.HOME, "головний екран" to Act.HOME, "home" to Act.HOME, "go home" to Act.HOME,
         "недавние" to Act.RECENTS, "последние приложения" to Act.RECENTS, "недавні" to Act.RECENTS,
@@ -38,8 +38,10 @@ object VoiceCommands {
         "pause" to Act.PLAY, "resume" to Act.PLAY, "продовжи" to Act.PLAY,
         "следующее" to Act.SWIPE_UP, "следующий" to Act.SWIPE_UP, "дальше" to Act.SWIPE_UP, "листай" to Act.SWIPE_UP,
         "следующее видео" to Act.SWIPE_UP, "наступне" to Act.SWIPE_UP, "далі" to Act.SWIPE_UP, "next" to Act.SWIPE_UP,
+        "next video" to Act.SWIPE_UP, "наступне відео" to Act.SWIPE_UP, "skip" to Act.SWIPE_UP,
         "предыдущее" to Act.SWIPE_DOWN, "предыдущий" to Act.SWIPE_DOWN, "предыдущее видео" to Act.SWIPE_DOWN,
-        "попереднє" to Act.SWIPE_DOWN, "previous" to Act.SWIPE_DOWN,
+        "попереднє" to Act.SWIPE_DOWN, "previous" to Act.SWIPE_DOWN, "previous video" to Act.SWIPE_DOWN,
+        "попереднє відео" to Act.SWIPE_DOWN, "go back one" to Act.SWIPE_DOWN,
         "лайк" to Act.LIKE, "поставь лайк" to Act.LIKE, "нравится" to Act.LIKE, "вподобати" to Act.LIKE, "like" to Act.LIKE,
         "ускорь" to Act.SPEED, "ускорение" to Act.SPEED, "скорость" to Act.SPEED, "быстрее" to Act.SPEED,
         "прискор" to Act.SPEED, "швидкість" to Act.SPEED, "швидше" to Act.SPEED, "speed" to Act.SPEED, "faster" to Act.SPEED,
@@ -58,12 +60,12 @@ object VoiceCommands {
     private val numbers = mapOf(
         "два" to 2, "две" to 2, "дважды" to 2, "три" to 3, "трижды" to 3, "четыре" to 4, "пять" to 5,
         "шесть" to 6, "семь" to 7, "восемь" to 8, "девять" to 9, "десять" to 10,
-        "чотири" to 4, "п'ять" to 5, "шість" to 6, "сім" to 7, "вісім" to 8, "дев'ять" to 9, "десять" to 10,
+        "дві" to 2, "двічі" to 2, "тричі" to 3, "чотири" to 4, "п'ять" to 5, "шість" to 6, "сім" to 7, "вісім" to 8, "дев'ять" to 9, "десять" to 10,
         "two" to 2, "twice" to 2, "three" to 3, "four" to 4, "five" to 5, "six" to 6, "seven" to 7,
         "eight" to 8, "nine" to 9, "ten" to 10,
     )
 
-    fun normalize(s: String): String = s.lowercase()
+    fun normalize(s: String): String = s.lowercase(java.util.Locale.ROOT).replace("i\u0307", "i")
         .replace('ё', 'е')
         .replace(Regex("[.,!?;:«»\"“”]"), " ")
         .replace(Regex("\\s+"), " ")
@@ -87,8 +89,8 @@ object VoiceCommands {
         for ((p, a) in phrases) {
             if (n == p) return Cmd.Do(a)
             if (n.startsWith("$p ")) {
-                val rest = n.substring(p.length + 1).replace(" раза", "").replace(" раз", "")
-                    .replace(" рази", "").replace(" times", "").trim()
+                val rest = (" " + n.substring(p.length + 1)).replace(" раза", "").replace(" рази", "").replace(" разів", "")
+                    .replace(" раз", "").replace(" times", "").trim()
                 val times = rest.toIntOrNull() ?: numbers[rest]
                 if (times != null) return Cmd.Do(a, times.coerceIn(1, 10))
                 // «громче громче громче»

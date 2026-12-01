@@ -46,29 +46,43 @@ class AppCatalog(private val ctx: Context) {
 
     /** Лучшее совпадение по названию: учитываем латиницу/кириллицу («тикток» = «TikTok»). */
     fun find(name: String): App? {
-        val q = norm(name)
+        val q = query(name)
         if (q.isEmpty()) return null
         val apps = list()
         var best: App? = null
         var bestScore = 0
         for (a in apps) {
-            val l = norm(a.label)
-            val score = when {
-                l == q -> 100
-                l.startsWith(q) -> 80
-                l.contains(q) -> 60
-                q.contains(l) && l.length >= 3 -> 50
-                else -> {
-                    val d = distance(l, q)
-                    if (d <= maxOf(1, q.length / 4)) 40 - d else 0
-                }
-            }
+            val score = score(norm(a.label), q)
             if (score > bestScore) { bestScore = score; best = a }
         }
         return best
     }
 
     companion object {
+        /** Как часто называют приложения вслух — когда транслитерация не дотягивает («ватсап» ≠ «WhatsApp»). */
+        private val spoken: Map<String, String> by lazy { mapOf(
+            "ватсап" to "whatsapp", "вотсап" to "whatsapp", "вацап" to "whatsapp", "фейсбук" to "facebook",
+            "джимейл" to "gmail", "гмейл" to "gmail", "ютуб" to "youtube", "ютьюб" to "youtube", "телега" to "telegram",
+            "инста" to "instagram", "инстаграм" to "instagram", "інстаграм" to "instagram", "хром" to "chrome",
+            "гугл хром" to "chrome", "вайбер" to "viber", "нетфликс" to "netflix", "спотифай" to "spotify",
+            "гугл карты" to "maps", "карты" to "maps", "мапи" to "maps", "ютуб музыка" to "youtube music",
+        ).mapKeys { norm(it.key) } }
+
+        /** Запрос → строка для сравнения (с учётом привычных названий вслух). */
+        fun query(name: String): String { val q = norm(name); return spoken[q]?.let { norm(it) } ?: q }
+
+        /** Насколько название подходит к запросу (0 — не подходит). */
+        fun score(l: String, q: String): Int = when {
+            l == q -> 100
+            l.startsWith(q) -> 80
+            l.contains(q) -> 60
+            q.contains(l) && l.length >= 3 -> 50
+            else -> {
+                val d = distance(l, q)
+                if (d <= maxOf(1, q.length / 4)) 40 - d else 0
+            }
+        }
+
         private val translit = mapOf(
             'а' to "a", 'б' to "b", 'в' to "v", 'г' to "g", 'ґ' to "g", 'д' to "d", 'е' to "e", 'є' to "e", 'ё' to "e",
             'ж' to "zh", 'з' to "z", 'и' to "i", 'і' to "i", 'ї' to "i", 'й' to "i", 'к' to "k", 'л' to "l", 'м' to "m",

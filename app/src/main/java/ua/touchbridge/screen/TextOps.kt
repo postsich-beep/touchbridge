@@ -23,6 +23,8 @@ class TextOps(private val svc: AccessibilityService) {
 
     private fun currentText(n: AccessibilityNodeInfo): String {
         if (Build.VERSION.SDK_INT >= 26 && n.isShowingHintText) return ""
+        // поле пароля не читаем и на пульт не отправляем
+        if (n.isPassword) return ""
         return n.text?.toString() ?: ""
     }
 

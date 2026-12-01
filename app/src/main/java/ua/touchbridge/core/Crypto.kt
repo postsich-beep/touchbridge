@@ -17,7 +17,7 @@ import javax.crypto.spec.SecretKeySpec
  * Шифрование связи.
  *  · каждое соединение: одноразовые ключи ECDH P-256 → общий секрет → два ключа AES-256-GCM (по направлению);
  *  · вход знакомой панели: HMAC от постоянного ключа сопряжения и «протокола» рукопожатия;
- *  · первое сопряжение: панель доказывает знание 3-значного кода с экрана, после чего экран выдаёт
+ *  · первое сопряжение: панель доказывает знание 6-значного кода с экрана (с 1.2; раньше код был короче), после чего экран выдаёт
  *    постоянный 32-байтный ключ (уже внутри зашифрованного канала).
  */
 object Crypto {
@@ -25,7 +25,13 @@ object Crypto {
 
     fun random(n: Int): ByteArray = ByteArray(n).also { rnd.nextBytes(it) }
 
-    fun code3(): String = "%03d".format(rnd.nextInt(1000))
+    /** Цифр в коде сопряжения: 6 (миллион вариантов на 3 попытки — подобрать нельзя). */
+    const val CODE_LEN = 6
+
+    /** Код для глаз: «123 456» (тройками легче прочитать и набрать). */
+    fun pretty(code: String): String = if (code.length == 6) code.substring(0, 3) + " " + code.substring(3) else code.toCharArray().joinToString(" ")
+
+    fun code(): String = "%06d".format(java.util.Locale.ROOT, rnd.nextInt(1_000_000))
 
     fun sha256(vararg parts: ByteArray): ByteArray {
         val md = MessageDigest.getInstance("SHA-256")

@@ -32,6 +32,7 @@ import ua.touchbridge.core.Out
 import ua.touchbridge.core.P
 import ua.touchbridge.core.hex
 import ua.touchbridge.core.tr
+import ua.touchbridge.core.trf
 import ua.touchbridge.pad.GestureEngine
 import ua.touchbridge.pad.Pad
 import ua.touchbridge.pad.PadController
@@ -160,7 +161,7 @@ class PadActivity : Base() {
         keepLink = false
         // экран пульта снова включили — громкость опять обычная, связь продолжает сам пульт
         val off = PadLinkService.shown()
-        if (off > 0) flashInfo(tr("пролистано, пока экран был погашен: $off", "прогорнуто, поки екран був згашений: $off", "flipped while the screen was off: $off"))
+        if (off > 0) flashInfo(trf("пролистано, пока экран был погашен: {0}", "прогорнуто, поки екран був згашений: {0}", "flipped while the screen was off: {0}", off))
         try { if (tiltListener.canDetectOrientation()) tiltListener.enable() } catch (_: Exception) {}
         Pad.listen(padListener)
         applyOrientation()
@@ -295,6 +296,14 @@ class PadActivity : Base() {
         // поверхность + движок жестов + отправка; у каждой зоны свой набор, поэтому они не мешают друг другу
         fun surface(pad: TouchpadView): Pair<PadController, GestureEngine> {
             val ctl = PadController(this, prefs, TbSink()) { a -> padAction(a) }
+            ctl.onLoneTaps = {
+                if (!prefs.seen("lone_tap")) {
+                    prefs.markSeen("lone_tap")
+                    flashInfo(tr("Нажатие в ② — двойным касанием. Одиночным — включите в настройках «Одиночный тап — нажатие»",
+                        "Натискання в ② — подвійним дотиком. Одиночним — увімкніть у налаштуваннях «Одиночний тап — натискання»",
+                        "In ② click with a double tap. For single taps turn on “Tap to click” in Settings"))
+                }
+            }
             ctl.mapDirect = { x, y -> pad.mapDirect(x, y) }
             ctl.padSize = {
                 val d = resources.displayMetrics.density
@@ -399,7 +408,8 @@ class PadActivity : Base() {
         else -> TouchpadView.LOOK_MOUSE
     }
 
-    private fun markOf(m: String) = when (m) { "touch" -> "①"; "feed" -> "③"; "zones" -> "◫"; else -> "②" }
+    // цифры шрифтом приложения: знаков ①②③ нет в Roboto, а в японском/китайском шрифте они другой ширины
+    private fun markOf(m: String) = when (m) { "touch" -> "1"; "feed" -> "3"; "zones" -> ""; else -> "2" }
 
     private fun nameOf(m: String) = when (m) {
         "touch" -> tr("ЭКРАН", "ЕКРАН", "SCREEN")
@@ -464,6 +474,10 @@ class PadActivity : Base() {
         if (on) {
             voice?.close(); keyboard?.close(); appsPanel?.close()
             if (previewOn) setPreview(false)
+        }
+        if (on && !prefs.seen("hide")) {
+            prefs.markSeen("hide")
+            Ui.toast(this, tr("Всё скрыто, пульт работает. Нажмите 👁 в углу, чтобы показать", "Усе приховано, пульт працює. Натисніть 👁 у куті, щоб показати", "Everything is hidden, the remote still works. Tap 👁 in the corner to show it"))
         }
         prefs.padHidden = on
         hiddenSt = if (on) Pad.state else null
@@ -542,6 +556,10 @@ class PadActivity : Base() {
     /** ☀: экран телефона-экрана — максимально тусклый или как был. Состояние приходит с экрана (STATUS). */
     private fun toggleDim() {
         if (!Pad.isConnected) { buzz(2, 25); return }
+        if (!prefs.seen("dim")) {
+            prefs.markSeen("dim")
+            flashInfo(tr("☀ — яркость другого телефона (экрана), не этого", "☀ — яскравість іншого телефона (екрана), не цього", "☀ dims the other phone (the controlled one), not this one"))
+        }
         controller.run(Act.DIM)
         // сразу показать новое состояние, экран подтвердит своим STATUS
         dimBtn.on = !dimBtn.on
@@ -571,7 +589,7 @@ class PadActivity : Base() {
     /** «Выход» рвёт связь — с подтверждением, чтобы случайный тап не выбрасывал на экран поиска. */
     private fun confirmExit() {
         AlertDialog.Builder(this)
-            .setMessage(tr("Отключить пульт от «${Pad.screenName}»?", "Відключити пульт від «${Pad.screenName}»?", "Disconnect the remote from “${Pad.screenName}”?"))
+            .setMessage(trf("Отключить пульт от «{0}»?", "Відключити пульт від «{0}»?", "Disconnect the remote from “{0}”?", Pad.screenName))
             .setPositiveButton(tr("Отключить", "Відключити", "Disconnect")) { _, _ -> Pad.disconnect(); showSearch() }
             .setNegativeButton(tr("Отмена", "Скасувати", "Cancel"), null)
             .show()
@@ -799,15 +817,19 @@ class PadActivity : Base() {
             codeDigits = ""
             val col = Ui.column(this, 24f).apply { gravity = Gravity.CENTER_HORIZONTAL }
             col.add(Ui.title(this, tr("Код с экрана", "Код з екрана", "Code from the screen")).apply { gravity = Gravity.CENTER }, 24f)
-            col.add(Ui.caption(this, tr("На экране «${Pad.screenName}» показаны 3 цифры. Введите их здесь.",
-                "На екрані «${Pad.screenName}» показано 3 цифри. Введіть їх тут.",
-                "The screen “${Pad.screenName}” shows 3 digits. Enter them here.")).apply { gravity = Gravity.CENTER; textSize = 15f }, 8f)
+            col.add(Ui.caption(this, trf("На экране «{0}» показан код. Введите его здесь.", "На екрані «{0}» показано код. Введіть його тут.", "The screen “{0}” shows a code. Enter it here.", Pad.screenName)).apply { gravity = Gravity.CENTER; textSize = 15f }, 8f)
             val cells = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER }
-            codeCells = (0 until 3).map {
-                Ui.text(this, "", 40f, C.TEXT, Ui.bold).apply {
+            // 6 клеток тройками «___ ___» помещаются и на узкий экран 320 dp
+            val n = Pad.codeLen
+            val wide = n <= 4
+            codeCells = (0 until n).map { i ->
+                Ui.text(this, "", if (wide) 40f else 30f, C.TEXT, Ui.bold).apply {
                     gravity = Gravity.CENTER
-                    background = Ui.rounded(C.CARD, 16f, this@PadActivity, C.LINE, 1.5f)
-                    cells.addView(this, LinearLayout.LayoutParams(dpi(64f), dpi(76f)).apply { leftMargin = dpi(6f); rightMargin = dpi(6f) })
+                    background = Ui.rounded(C.CARD, 14f, this@PadActivity, C.LINE, 1.5f)
+                    cells.addView(this, LinearLayout.LayoutParams(dpi(if (wide) 64f else 44f), dpi(if (wide) 76f else 56f)).apply {
+                        leftMargin = dpi(if (wide) 6f else 3f) + (if (n == 6 && i == 3) dpi(12f) else 0)
+                        rightMargin = dpi(if (wide) 6f else 3f)
+                    })
                 }
             }
             col.add(cells, 24f)
@@ -856,10 +878,10 @@ class PadActivity : Base() {
     private fun key(k: String) {
         if (Pad.state == Pad.St.CHECKING_CODE) return
         if (k == "⌫") codeDigits = codeDigits.dropLast(1)
-        else if (codeDigits.length < 3) codeDigits += k
+        else if (codeDigits.length < codeCells.size) codeDigits += k
         codeMsg?.text = ""
         renderCode()
-        if (codeDigits.length == 3) {
+        if (codeDigits.length == codeCells.size) {
             controller.vibrate(15)
             Pad.submitCode(codeDigits)
         }
@@ -910,9 +932,9 @@ class PadActivity : Base() {
         col.add(Ui.button(this, tr("Подключиться по IP", "Підключитися за IP", "Connect by IP"), "wifi") { askIp() }, 10f)
         col.add(sectionTitle(tr("Подсказка", "Підказка", "Tip")), 6f)
         col.add(Ui.text(this, tr(
-            "На втором устройстве откройте TouchBridge → «Экран». Он покажет своё имя для поиска и сделает себя видимым. Найденный экран попросит 3-значный код.",
-            "На другому пристрої відкрийте TouchBridge → «Екран». Він покаже своє ім'я для пошуку і зробить себе видимим. Знайдений екран попросить 3-значний код.",
-            "On the other device open TouchBridge → “Screen”. It shows its name and becomes visible. The screen will ask for a 3-digit code.",
+            "На втором устройстве откройте TouchBridge → «Экран». Он покажет своё имя для поиска и сделает себя видимым. Найденный экран попросит одноразовый код.",
+            "На другому пристрої відкрийте TouchBridge → «Екран». Він покаже своє ім'я для пошуку і зробить себе видимим. Знайдений екран попросить одноразовий код.",
+            "On the other device open TouchBridge → “Screen”. It shows its name and becomes visible. The screen will ask for a one-time code.",
         ), 14f, C.DIM))
         col.add(Ui.row(this, "screen_role", tr("Сменить роль", "Змінити роль", "Change role"),
             tr("Сделать это устройство экраном", "Зробити цей пристрій екраном", "Make this device the screen")) {
@@ -950,7 +972,7 @@ class PadActivity : Base() {
     }
 
     private fun forgetScreen(id: String, name: String) {
-        AlertDialog.Builder(this, android.R.style.Theme_Material_Dialog_Alert)
+        AlertDialog.Builder(this, ua.touchbridge.R.style.Theme_TB_Dialog)
             .setTitle(name)
             .setMessage(tr("Забыть этот экран? Для нового подключения понадобится код.", "Забути цей екран? Для нового підключення знадобиться код.", "Forget this screen? A code will be needed to connect again."))
             .setPositiveButton(tr("Забыть", "Забути", "Forget")) { _, _ -> prefs.forgetScreen(id); showSearch() }
@@ -965,7 +987,7 @@ class PadActivity : Base() {
             setHintTextColor(C.FAINT)
         }
         val box = FrameLayout(this).apply { setPadding(dpi(20f), dpi(8f), dpi(20f), 0); addView(input) }
-        AlertDialog.Builder(this, android.R.style.Theme_Material_Dialog_Alert)
+        AlertDialog.Builder(this, ua.touchbridge.R.style.Theme_TB_Dialog)
             .setTitle(tr("Адрес экрана", "Адреса екрана", "Screen address"))
             .setMessage(tr("Адрес и порт видны на экране в разделе «Экран» (строка Wi‑Fi).", "Адреса й порт видно на екрані в розділі «Екран» (рядок Wi‑Fi).", "The address and port are shown on the Screen page (Wi‑Fi line)."))
             .setView(box)
@@ -1063,9 +1085,9 @@ class PadActivity : Base() {
         val items = found.values.sortedWith(compareByDescending<Found> { it.probe == 2 }.thenBy { it.probe == 3 }.thenBy { it.name.lowercase() })
         if (items.isEmpty()) {
             list.addView(Ui.caption(this, if (scanning) tr("Ищу экраны поблизости…", "Шукаю екрани поблизу…", "Looking for screens nearby…")
-            else tr("Ничего не найдено. Откройте «Экран» на втором устройстве и нажмите «Искать снова».",
-                "Нічого не знайдено. Відкрийте «Екран» на другому пристрої та натисніть «Шукати знову».",
-                "Nothing found. Open “Screen” on the other device and tap “Search again”.")).apply { setPadding(dpi(4f), dpi(10f), dpi(4f), dpi(10f)) })
+            else tr("Ничего не найдено. На втором устройстве в TouchBridge нажмите «Сделать видимым», потом здесь — «Искать снова».",
+                "Нічого не знайдено. На другому пристрої в TouchBridge натисніть «Зробити видимим», потім тут — «Шукати знову».",
+                "Nothing found. On the other device tap “Make visible” in TouchBridge, then tap “Search again” here.")).apply { setPadding(dpi(4f), dpi(10f), dpi(4f), dpi(10f)) })
             return
         }
         for (f in items) {
@@ -1091,7 +1113,7 @@ class PadActivity : Base() {
         val screens = prefs.screens.sortedByDescending { it.lastUsed }
         val names = screens.map { it.name }.toMutableList()
         names.add(tr("Найти другой…", "Знайти інший…", "Find another…"))
-        AlertDialog.Builder(this, android.R.style.Theme_Material_Dialog_Alert)
+        AlertDialog.Builder(this, ua.touchbridge.R.style.Theme_TB_Dialog)
             .setTitle(tr("Управлять экраном", "Керувати екраном", "Control screen"))
             .setItems(names.toTypedArray()) { _, i ->
                 if (i < screens.size) Pad.connectSaved(screens[i]) else { Pad.disconnect(); showSearch() }

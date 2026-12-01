@@ -6,7 +6,6 @@
     android:accessibilityFlags="flagRetrieveInteractiveWindows|flagIncludeNotImportantViews"
     android:canRetrieveWindowContent="true"
     android:canPerformGestures="true"
-    android:canTakeScreenshot="true"
     android:isAccessibilityTool="false"
     android:notificationTimeout="60"
     android:settingsActivity="ua.touchbridge.ui.ScreenActivity" />

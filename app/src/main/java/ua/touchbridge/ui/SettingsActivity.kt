@@ -14,6 +14,7 @@ import ua.touchbridge.core.Act
 import ua.touchbridge.core.Gest
 import ua.touchbridge.core.L
 import ua.touchbridge.core.tr
+import ua.touchbridge.core.trf
 import ua.touchbridge.ui.Ui.add
 import ua.touchbridge.update.Updater
 
@@ -64,9 +65,19 @@ class SettingsActivity : Base() {
         col.add(switch(tr("Громче — следующее видео", "Гучніше — наступне відео", "Volume up — next video"),
             tr("Выключено: тише — следующее, громче — предыдущее", "Вимкнено: тихіше — наступне, гучніше — попереднє", "Off: volume down — next, up — previous"),
             prefs.volSwap) { prefs.volSwap = it })
-        col.add(choice(tr("Плитка «Лента» открывает", "Плитка «Стрічка» відкриває", "The Feed tile opens"),
-            listOf("TikTok" to "TikTok", "YouTube" to "YouTube", "Instagram" to "Instagram", "" to tr("Ничего (только режим ③)", "Нічого (лише режим ③)", "Nothing (mode ③ only)")),
-            prefs.feedApp) { prefs.feedApp = it })
+        // 1.2: без готового списка чужих брендов — человек сам пишет, какое приложение открывать
+        col.add(Ui.row(this, null, tr("Плитка «Лента» открывает", "Плитка «Стрічка» відкриває", "The Feed tile opens"),
+            prefs.feedApp.ifEmpty { tr("Ничего (только режим ③)", "Нічого (лише режим ③)", "Nothing (mode ③ only)") }, Ui.icon(this, "chevron", 20f, C.DIM)) {
+            val input = android.widget.EditText(this).apply {
+                setTextColor(C.TEXT); setText(prefs.feedApp); hint = tr("Название приложения на экране", "Назва застосунку на екрані", "App name on the screen device")
+            }
+            AlertDialog.Builder(this, ua.touchbridge.R.style.Theme_TB_Dialog)
+                .setTitle(tr("Плитка «Лента» открывает", "Плитка «Стрічка» відкриває", "The Feed tile opens"))
+                .setView(android.widget.FrameLayout(this).apply { setPadding(dpi(20f), dpi(8f), dpi(20f), 0); addView(input) })
+                .setPositiveButton("OK") { _, _ -> prefs.feedApp = input.text.toString().trim(); build() }
+                .setNeutralButton(tr("Ничего", "Нічого", "Nothing")) { _, _ -> prefs.feedApp = ""; build() }
+                .setNegativeButton(tr("Отмена", "Скасувати", "Cancel"), null).show()
+        })
         col.add(sectionTitle(tr("Пульт", "Пульт", "Remote")))
         // пульт держит связь при погашенном экране — на Xiaomi фоновые ограничения могут её усыплять
         if (Build.VERSION.SDK_INT >= 23) {
@@ -128,7 +139,7 @@ class SettingsActivity : Base() {
                 "1" to tr("Плавно", "Плавно", "Smooth"), "2" to tr("Очень плавно (чуть отстаёт)", "Дуже плавно (трохи відстає)", "Very smooth (slight lag)")),
             prefs.cursorSmooth.toString()) { prefs.cursorSmooth = it.toInt() })
         col.add(choice(tr("Прятать курсор через", "Ховати курсор через", "Hide cursor after"),
-            listOf("3" to "3 c", "5" to "5 c", "10" to "10 c", "60" to "1 мин"), prefs.cursorHideSec.toString()) { prefs.cursorHideSec = it.toInt() })
+            listOf("3" to trf("{0} с", "{0} с", "{0} s", 3), "5" to trf("{0} с", "{0} с", "{0} s", 5), "10" to trf("{0} с", "{0} с", "{0} s", 10), "60" to trf("{0} мин", "{0} хв", "{0} min", 1)), prefs.cursorHideSec.toString()) { prefs.cursorHideSec = it.toInt() })
         col.add(choice(tr("Где прокручивать", "Де прокручувати", "Where to scroll"),
             listOf("cursor" to tr("Под курсором", "Під курсором", "Under the cursor"), "center" to tr("В центре экрана", "У центрі екрана", "Screen center")),
             prefs.scrollAnchor) { prefs.scrollAnchor = it })
@@ -150,33 +161,37 @@ class SettingsActivity : Base() {
             if (!it) ua.touchbridge.pad.GestureLog.clear()
         })
         col.add(Ui.row(this, "touch", tr("Отправить запись жестов", "Надіслати запис жестів", "Send gesture recording"), null) { shareGestures() })
-        col.add(Ui.row(this, "computer", tr("Мышь для компьютера и ТВ", "Миша для комп'ютера й ТВ", "Mouse for PC and TV"),
-            tr("Bluetooth-мышь и клавиатура без приложения на втором устройстве", "Bluetooth-миша й клавіатура без застосунку на другому пристрої", "Bluetooth mouse and keyboard, no app on the other device"), Ui.icon(this, "chevron", 20f, C.DIM)) {
-            startActivity(Intent(this, HidActivity::class.java))
+        col.add(Ui.row(this, "laptop", tr("Тачпад для компьютера", "Тачпад для комп'ютера", "Trackpad for a computer"),
+            tr("Телефон — тачпад и клавиатура для компьютера, Mac или ТВ по Bluetooth", "Телефон — тачпад і клавіатура для комп'ютера, Mac або ТВ через Bluetooth", "Your phone as a Bluetooth trackpad and keyboard for a computer, Mac or TV"), Ui.icon(this, "chevron", 20f, C.DIM)) {
+            startActivity(Intent(this, ComputerSettingsActivity::class.java))
         })
 
         col.add(sectionTitle(tr("Приложение", "Застосунок", "App")))
         col.add(choice(tr("Язык", "Мова", "Language"),
-            listOf("auto" to tr("Как в системе", "Як у системі", "System"), "ru" to "Русский", "uk" to "Українська", "en" to "English"),
+            listOf("auto" to tr("Как в системе", "Як у системі", "System")) + L.LANGS.entries.map { it.key to it.value },
             prefs.uiLang) { prefs.uiLang = it; L.apply(it); recreate() })
         col.add(switch(tr("Сразу открывать мою роль", "Одразу відкривати мою роль", "Open my role on start"), null, prefs.openRoleOnStart) { prefs.openRoleOnStart = it })
         col.add(Ui.row(this, "swipe_up", tr("Сменить роль", "Змінити роль", "Change role"), null) {
             startActivity(Intent(this, MainActivity::class.java).putExtra(MainActivity.EXTRA_CHOOSE, true))
         })
-        col.add(switch(tr("Автообновление", "Автооновлення", "Auto update"),
-            tr("Проверять новые версии на GitHub", "Перевіряти нові версії на GitHub", "Check GitHub for new versions"), prefs.autoUpdate) { prefs.autoUpdate = it })
-        col.add(Ui.row(this, "download", tr("Проверить обновление", "Перевірити оновлення", "Check for update"), tr("Версия ", "Версія ", "Version ") + BuildConfig.VERSION_NAME) {
-            if (!Updater.enabled) { Ui.toast(this, tr("Сборка без обновлений", "Збірка без оновлень", "This build has no updates")); return@row }
-            Ui.toast(this, tr("Проверяю…", "Перевіряю…", "Checking…"))
-            Updater.check(this) { info ->
-                if (info == null) Ui.toast(this, tr("У вас последняя версия", "У вас остання версія", "You have the latest version"))
-                else AlertDialog.Builder(this, android.R.style.Theme_Material_Dialog_Alert)
-                    .setTitle(tr("Версия ", "Версія ", "Version ") + info.name)
-                    .setMessage(info.notes.ifEmpty { tr("Доступна новая версия", "Доступна нова версія", "A new version is available") })
-                    .setPositiveButton(tr("Обновить", "Оновити", "Update")) { _, _ -> startUpdate(info, null) }
-                    .setNegativeButton(tr("Позже", "Пізніше", "Later"), null).show()
-            }
-        })
+        // обновления — только в сборке с GitHub (в Play обновляет сам Play)
+        if (Updater.enabled) {
+            col.add(switch(tr("Автообновление", "Автооновлення", "Auto update"),
+                tr("Проверять новые версии на GitHub", "Перевіряти нові версії на GitHub", "Check GitHub for new versions"), prefs.autoUpdate) { prefs.autoUpdate = it })
+            col.add(Ui.row(this, "download", tr("Проверить обновление", "Перевірити оновлення", "Check for update"), tr("Версия ", "Версія ", "Version ") + BuildConfig.VERSION_NAME) {
+                if (!Updater.enabled) { Ui.toast(this, tr("Сборка без обновлений", "Збірка без оновлень", "This build has no updates")); return@row }
+                Ui.toast(this, tr("Проверяю…", "Перевіряю…", "Checking…"))
+                Updater.check(this) { info ->
+                    if (info == null) Ui.toast(this, tr("У вас последняя версия", "У вас остання версія", "You have the latest version"))
+                    else AlertDialog.Builder(this, ua.touchbridge.R.style.Theme_TB_Dialog)
+                        .setTitle(tr("Версия ", "Версія ", "Version ") + info.name)
+                        .setMessage(info.notes.ifEmpty { tr("Доступна новая версия", "Доступна нова версія", "A new version is available") })
+                        .setPositiveButton(tr("Обновить", "Оновити", "Update")) { _, _ -> startUpdate(info, null) }
+                        .setNegativeButton(tr("Позже", "Пізніше", "Later"), null).show()
+                }
+            })
+        }
+        col.add(Ui.row(this, "check", tr("Политика конфиденциальности", "Політика конфіденційності", "Privacy policy"), null) { openUrl(ConsentActivity.PRIVACY_URL) })
         col.add(Ui.row(this, "help", tr("Как пользоваться", "Як користуватися", "How to use"), null) { info("TouchBridge", Help.howItWorks + "\n\n" + Help.touchGestures + "\n\n" + Help.gestures + "\n\n" + Help.feedGestures + "\n\n" + Help.hidden) })
         col.add(Ui.row(this, "lab", tr("Исходный код и вопросы", "Вихідний код і питання", "Source code and issues"), "GitHub") { openUrl(repoUrl()) })
         col.add(footer())
@@ -207,7 +222,7 @@ class SettingsActivity : Base() {
     private fun slider(title: String, lo: Float, hi: Float, value: Float, set: (Float) -> Unit): View {
         val box = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(dpi(4f), dpi(8f), dpi(4f), dpi(4f)) }
         val label = Ui.text(this, "", 16f)
-        fun show(v: Float) { label.text = title + ": " + String.format("%.1f", v) }
+        fun show(v: Float) { label.text = title + ": " + String.format(L.locale, "%.1f", v) }
         show(value)
         box.addView(label)
         val steps = ((hi - lo) * 10).toInt()
@@ -230,7 +245,7 @@ class SettingsActivity : Base() {
     private fun choice(title: String, options: List<Pair<String, String>>, current: String, set: (String) -> Unit): View {
         val name = options.firstOrNull { it.first == current }?.second ?: options.first().second
         return Ui.row(this, null, title, name, Ui.icon(this, "chevron", 20f, C.DIM)) {
-            AlertDialog.Builder(this, android.R.style.Theme_Material_Dialog_Alert)
+            AlertDialog.Builder(this, ua.touchbridge.R.style.Theme_TB_Dialog)
                 .setTitle(title)
                 .setSingleChoiceItems(options.map { it.second }.toTypedArray(), options.indexOfFirst { it.first == current }) { d, i ->
                     set(options[i].first)
@@ -242,7 +257,7 @@ class SettingsActivity : Base() {
 
     private fun pickGesture(g: Gest) {
         val acts = Act.gestureChoices
-        AlertDialog.Builder(this, android.R.style.Theme_Material_Dialog_Alert)
+        AlertDialog.Builder(this, ua.touchbridge.R.style.Theme_TB_Dialog)
             .setTitle(g.title)
             .setSingleChoiceItems(acts.map { it.title }.toTypedArray(), acts.indexOf(prefs.gesture(g))) { d, i ->
                 prefs.setGesture(g, acts[i])

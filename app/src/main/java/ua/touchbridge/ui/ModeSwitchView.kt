@@ -132,16 +132,30 @@ class ModeSwitchView(ctx: Context) : View(ctx) {
                     stroke.color = C.DIM; stroke.alpha = (200 * dim).toInt()
                     c.drawCircle(cx, cy, radius, stroke)
                 }
-                mark.textSize = (if (it.mark.length > 1) 12f else if (vertical) 16f else 19f) * d
-                mark.color = if (on) C.BG else C.TEXT
-                mark.alpha = (255 * dim).toInt()
-                c.drawText(it.mark, cx, cy + mark.textSize * 0.36f, mark)
+                val ic = it.icon
+                if (ic != null) {
+                    val dr = icon(ic)
+                    dr.color = if (on) C.BG else C.TEXT
+                    dr.alpha = (255 * dim).toInt()
+                    val h = radius * 0.62f
+                    dr.setBounds((cx - h).toInt(), (cy - h).toInt(), (cx + h).toInt(), (cy + h).toInt())
+                    dr.draw(c)
+                } else {
+                    mark.textSize = (if (it.mark.length > 1) 12f else if (vertical) 15f else 17f) * d
+                    mark.color = if (on) C.BG else C.TEXT
+                    mark.alpha = (255 * dim).toInt()
+                    c.drawText(it.mark, cx, cy + mark.textSize * 0.36f, mark)
+                }
             }
             if (withLabels) {
                 label.textSize = (if (vertical) 9.5f else 10.5f) * d
+                val room = r.width() - 4 * d
+                val w = label.measureText(it.label)
+                if (w > room) label.textSize = maxOf(label.textSize * room / w, 8f * d)
                 label.color = if (on) C.TEXT else C.DIM
                 label.alpha = (255 * dim).toInt()
-                c.drawText(it.label, cx, r.bottom - (if (vertical) 5 else 3) * d, label)
+                val txt = android.text.TextUtils.ellipsize(it.label, label, room, android.text.TextUtils.TruncateAt.END).toString()
+                c.drawText(txt, cx, r.bottom - (if (vertical) 5 else 3) * d, label)
             }
         }
     }
@@ -207,11 +221,11 @@ class ModeSwitchView(ctx: Context) : View(ctx) {
 
         fun defaultItems(withZones: Boolean): List<Item> {
             val l = arrayListOf(
-                Item("touch", "①", tr("Экран", "Екран", "Screen")),
-                Item("mouse", "②", tr("Мышь", "Миша", "Mouse")),
-                Item("feed", "③", tr("Лента", "Стрічка", "Feed")),
+                Item("touch", "1", tr("Экран", "Екран", "Screen")),
+                Item("mouse", "2", tr("Мышь", "Миша", "Mouse")),
+                Item("feed", "3", tr("Лента", "Стрічка", "Feed")),
             )
-            if (withZones) l.add(Item("zones", "◫", tr("2 зоны", "2 зони", "2 zones")))
+            if (withZones) l.add(Item("zones", "", tr("2 зоны", "2 зони", "2 zones"), icon = "split"))
             l.add(Item(ROTATE, "⟳", tr("Поворот", "Поворот", "Rotate"), icon = "rotate", action = true))
             return l
         }

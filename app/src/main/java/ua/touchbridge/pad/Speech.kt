@@ -8,6 +8,7 @@ import android.speech.RecognizerIntent
 import android.speech.SpeechRecognizer
 import ua.touchbridge.core.L
 import ua.touchbridge.core.tr
+import ua.touchbridge.core.trf
 
 /**
  * Распознавание речи на тач-панели (телефон в руке — микрофон рядом с вами).
@@ -81,6 +82,6 @@ class Speech(private val ctx: Context, private val cb: Callback) {
             tr("Нет доступа к микрофону", "Немає доступу до мікрофона", "No microphone permission")
         SpeechRecognizer.ERROR_RECOGNIZER_BUSY -> tr("Распознавание занято, повторите", "Розпізнавання зайняте, повторіть", "Recognizer busy, try again")
         SpeechRecognizer.ERROR_AUDIO -> tr("Ошибка микрофона", "Помилка мікрофона", "Microphone error")
-        else -> tr("Ошибка распознавания ($e)", "Помилка розпізнавання ($e)", "Recognition error ($e)")
+        else -> trf("Ошибка распознавания ({0})", "Помилка розпізнавання ({0})", "Recognition error ({0})", e)
     }
 }

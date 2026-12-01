@@ -181,8 +181,14 @@ class TileBarView(ctx: Context) : View(ctx) {
             ic.draw(c)
             if (showLabels) {
                 label.alpha = (alpha * 0.8f).toInt()
-                val t = TextUtils.ellipsize(a.title, label, cw - 6 * d, TextUtils.TruncateAt.END).toString()
+                // сначала чуть уменьшить шрифт (до 8.5 dp), и только потом обрезать «…»
+                val base = label.textSize
+                val room = cw - 6 * d
+                val w = label.measureText(a.title)
+                if (w > room) label.textSize = maxOf(base * room / w, 8.5f * d)
+                val t = TextUtils.ellipsize(a.title, label, room, TextUtils.TruncateAt.END).toString()
                 c.drawText(t, cx, cell.top + 52 * d, label)
+                label.textSize = base
             }
         }
         if (pages > 1) {
