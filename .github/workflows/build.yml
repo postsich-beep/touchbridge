@@ -113,7 +113,12 @@ jobs:
           cp app/build/outputs/bundle/playRelease/app-play-release.aab out/touchbridge-play.aab
           SIZE=$(stat -c %s out/touchbridge.apk)
           SHA=$(sha256sum out/touchbridge.apk | cut -d' ' -f1)
-          MSG=$(git log -1 --pretty=%s | python3 -c "import json,sys;print(json.dumps(sys.stdin.read().strip()))")
+          # что нового — из RELEASE_NOTES.txt (если есть), иначе заголовок последнего коммита
+          if [ -s RELEASE_NOTES.txt ]; then
+            MSG=$(python3 -c "import json;print(json.dumps(open('RELEASE_NOTES.txt',encoding='utf-8').read().strip()))")
+          else
+            MSG=$(git log -1 --pretty=%s | python3 -c "import json,sys;print(json.dumps(sys.stdin.read().strip()))")
+          fi
           echo "{\"versionCode\": ${{ steps.v.outputs.code }}, \"versionName\": \"${{ steps.v.outputs.name }}\", \"apk\": \"touchbridge.apk\", \"size\": $SIZE, \"sha256\": \"$SHA\", \"notes\": $MSG}" > out/version.json
           cat out/version.json
           (cd out && sha256sum touchbridge.apk touchbridge-play.aab version.json > SHA256SUMS)
