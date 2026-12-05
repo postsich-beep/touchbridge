@@ -85,44 +85,66 @@ class HidGattTest {
     }
 
     @Test fun queueWaitsForSentAndKeepsOrder() {
-        val q = LeQueue(timeoutMs = 40)
+        val q = LeQueue(watchdogMs = 500)
         assertTrue(q.idle(0))
         q.push(1, byteArrayOf(1)); q.push(1, byteArrayOf(0))
         assertFalse("в очереди есть кнопки — движение ждёт", q.idle(0))
         val first = q.poll()!!
-        q.sent(10)
-        assertFalse(q.free(20))
-        q.done()
+        q.sent(first, 10)
+        assertFalse("одно уведомление в пути — следующее ждёт", q.free(20))
+        assertFalse(q.done(true))
         assertTrue(q.free(20))
-        // Android не принял — тот же отчёт снова первым
         val second = q.poll()!!
-        assertFalse(q.failed())
-        q.pushFront(second)
+        q.sent(second, 30)
+        // стек сообщил, что не ушло (перегрузка) — тот же отчёт снова первым: отпускание кнопки не теряется
+        assertFalse(q.done(false))
         assertArrayEquals(byteArrayOf(0), q.poll()!!.data)
         assertArrayEquals(byteArrayOf(1), first.data)
         assertTrue(q.isEmpty)
     }
 
     @Test fun queueDoesNotWaitForeverForSent() {
-        val q = LeQueue(timeoutMs = 40)
-        q.sent(100)
-        assertFalse(q.free(139))
-        assertTrue("ответа нет 40 мс — канал считаем свободным", q.free(140))
+        val q = LeQueue(watchdogMs = 500)
+        q.sent(LeQueue.Item(1, byteArrayOf(0)), 100)
+        assertFalse("перегрузка: Android задерживает ответ — ждём", q.free(400))
+        assertTrue("ответа нет полсекунды — канал считаем свободным", q.free(600))
+        assertFalse("запоздалый ответ ничего не дублирует", q.done(false))
+        assertTrue(q.isEmpty)
     }
 
     @Test fun queueGivesUpAfterManyFailures() {
         val q = LeQueue()
         repeat(LeQueue.MAX_FAILS) { assertFalse(q.failed()) }
         assertTrue(q.failed())
-        q.sent(0)
-        assertFalse("удачная отправка сбрасывает счёт", q.failed())
+        val r = LeQueue()
+        val item = LeQueue.Item(1, byteArrayOf(1))
+        repeat(LeQueue.MAX_FAILS) { r.sent(r.poll() ?: item, 0); assertFalse(r.done(false)) }
+        r.sent(r.poll()!!, 0)
+        assertTrue("плохие статусы подряд — сдаться", r.done(false))
+        r.clear()
+        r.sent(item, 0); r.done(false); r.sent(r.poll()!!, 0)
+        assertFalse(r.done(true))
+        r.sent(item, 0)
+        assertFalse("удачная отправка сбрасывает счёт", r.done(false))
     }
 
-    @Test fun queueCapDropsOldest() {
-        val q = LeQueue(cap = 3)
-        for (i in 1..5) q.push(1, byteArrayOf(i.toByte()))
-        assertEquals(3, q.size)
-        assertArrayEquals(byteArrayOf(3), q.poll()!!.data)
+    /** Длинный текст — сотни отчётов клавиатуры: ни один не выбрасывается (иначе пропадало бы начало текста). */
+    @Test fun queueKeepsEveryKeystroke() {
+        val q = LeQueue()
+        repeat(1000) { q.push(Hid.ID_KEYBOARD, byteArrayOf(it.toByte())) }
+        assertEquals(1000, q.size)
+        assertArrayEquals(byteArrayOf(0), q.poll()!!.data)
+    }
+
+    @Test fun subscriptionsFollowTheHostToItsPermanentAddress() {
+        val c = CccStore()
+        c.set("7A:11:22:33:44:55", Hid.ID_MOUSE, true)
+        c.set("7A:11:22:33:44:55", Hid.ID_KEYBOARD, true)
+        assertTrue(c.move("7a:11:22:33:44:55", "AC:DE:48:00:11:22"))
+        assertTrue(c.enabled("AC:DE:48:00:11:22", Hid.ID_MOUSE) && c.enabled("AC:DE:48:00:11:22", Hid.ID_KEYBOARD))
+        assertFalse(c.any("7A:11:22:33:44:55"))
+        assertFalse(c.move("00:00:00:00:00:00", "AC:DE:48:00:11:22"))
+        assertEquals(listOf("AC:DE:48:00:11:22"), c.addresses())
     }
 
     @Test fun subscriptionsSurviveRestart() {

@@ -71,7 +71,10 @@ class Hid(private val ctx: Context, private val cb: Listener, val le: Boolean) {
         override fun onReceive(c: Context, i: Intent) {
             when (i.action) {
                 BluetoothAdapter.ACTION_STATE_CHANGED -> when (i.getIntExtra(BluetoothAdapter.EXTRA_STATE, -1)) {
-                    BluetoothAdapter.STATE_ON -> if (running) { BtName.enter(ctx, prefs); port.start(); events.state() }
+                    // на части прошивок (Samsung, MIUI) сразу после включения службы ещё не открываются — пауза
+                    BluetoothAdapter.STATE_ON -> if (running) main.postDelayed({
+                        if (running && Bt.isOn(ctx)) { BtName.enter(ctx, prefs); port.start(); events.state() }
+                    }, ON_DELAY_MS)
                     BluetoothAdapter.STATE_TURNING_OFF, BluetoothAdapter.STATE_OFF -> if (running) { halt(); events.error(HidLe.OFF) }
                 }
                 BluetoothDevice.ACTION_BOND_STATE_CHANGED -> {
@@ -267,6 +270,8 @@ class Hid(private val ctx: Context, private val cb: Listener, val le: Boolean) {
 
         /** Не чаще одного отчёта движения за 8 мс (125 в секунду — как у обычной Bluetooth-мыши). */
         const val TICK_MS = 8L
+        /** Bluetooth включили — запускать канал через столько мс. */
+        private const val ON_DELAY_MS = 800L
         /** Канал занят — проверить снова через столько мс. */
         private const val BUSY_RETRY_MS = 3L
         const val ID_MOUSE = 1

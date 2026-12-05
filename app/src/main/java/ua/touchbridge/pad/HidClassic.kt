@@ -55,13 +55,14 @@ class HidClassic(private val ctx: Context, private val prefs: Prefs, private val
                     host = device
                     connecting = null
                     watch.connected()
+                    retried.clear()
                     device?.let { prefs.compLastHost = PREFIX + it.address }
                 }
                 BluetoothProfile.STATE_CONNECTING -> connecting = device
                 BluetoothProfile.STATE_DISCONNECTED -> {
                     if (host == device) host = null
                     if (connecting == device) connecting = null
-                    if (device != null && watch.failed(device.address, SystemClock.uptimeMillis())) ev.refused(device)
+                    if (device != null && watch.failed(device.address, SystemClock.uptimeMillis())) suspectRefusal(device)
                 }
             }
             ev.state()
@@ -108,6 +109,7 @@ class HidClassic(private val ctx: Context, private val prefs: Prefs, private val
 
     override fun stop() {
         stopped = true
+        retried.clear()
         main.removeCallbacksAndMessages(null)
         try { hid?.unregisterApp() } catch (_: Exception) {}
         try { Bt.adapter(ctx)?.closeProfileProxy(BluetoothProfile.HID_DEVICE, hid) } catch (_: Exception) {}
@@ -128,11 +130,28 @@ class HidClassic(private val ctx: Context, private val prefs: Prefs, private val
         if (user) {
             watch.begin(d.address, SystemClock.uptimeMillis())
             main.postDelayed({
-                if (host == null && watch.timedOut(d.address, SystemClock.uptimeMillis())) { connecting = null; ev.refused(d); ev.state() }
+                if (host == null && watch.timedOut(d.address, SystemClock.uptimeMillis())) { connecting = null; suspectRefusal(d); ev.state() }
             }, WATCH_MS + 200)
         }
         val ok = try { h.connect(d) } catch (_: Exception) { false }
-        if (!ok && user && watch.failed(d.address, SystemClock.uptimeMillis())) ev.refused(d)
+        if (!ok && user && watch.failed(d.address, SystemClock.uptimeMillis())) suspectRefusal(d)
+    }
+
+    /** Кому уже повторили подключение после неудачи. */
+    private val retried = HashSet<String>()
+
+    /**
+     * Подключение не прошло. Сразу после сопряжения Windows ещё ставит драйвер и подключается сам через
+     * несколько секунд — поэтому сначала одна повторная попытка, а подсказку «не принял» показываем, только если
+     * и через 8 с после неё никто не подключился.
+     */
+    private fun suspectRefusal(d: BluetoothDevice) {
+        if (stopped) return
+        if (retried.add(d.address)) {
+            main.postDelayed({ if (!stopped && host == null && connecting == null) connectTo(d, user = true) }, RETRY_MS)
+        } else {
+            main.postDelayed({ if (!stopped && host == null && connecting == null) { ev.refused(d); ev.state() } }, SETTLE_MS)
+        }
     }
 
     override fun disconnect() { host?.let { try { hid?.disconnect(it) } catch (_: Exception) {} } }
@@ -168,5 +187,7 @@ class HidClassic(private val ctx: Context, private val prefs: Prefs, private val
         const val PREFIX = "classic:"
         private const val WATCH_MS = 12_000L
         private const val AFTER_BOND_MS = 2_500L
+        private const val RETRY_MS = 3_000L
+        private const val SETTLE_MS = 8_000L
     }
 }

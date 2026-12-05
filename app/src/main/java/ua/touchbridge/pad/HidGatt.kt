@@ -81,45 +81,56 @@ object HidGatt {
 
 /**
  * Очередь уведомлений BLE. Android принимает следующее уведомление, только когда ушло предыдущее
- * (onNotificationSent), иначе отчёты теряются — а потерянное «отпускание кнопки» оставило бы кнопку зажатой.
- * Кнопки, колесо и клавиши стоят в очереди по порядку; движение курсора в очередь не встаёт — оно копится в
- * HidPace и уходит, когда канал свободен (так курсор не отстаёт от пальца, даже если канал медленнее 125 Гц).
+ * (onNotificationSent), а при перегрузке канала задерживает этот ответ — слать поверх нельзя, иначе стек
+ * отбрасывает отчёты, и потерянное «отпускание кнопки» оставило бы кнопку зажатой. Поэтому: одно уведомление
+ * «в пути»; не ушло (плохой статус) — снова первым в очередь; очередь без ограничения (длинный текст —
+ * сотни отчётов, ни один не теряется). Движение курсора в очередь не копится — оно ждёт в HidPace и уходит,
+ * когда канал свободен (курсор не отстаёт, даже если канал медленнее 125 Гц).
  * Обращения — из одного потока (поток отправки Hid).
  */
-class LeQueue(private val timeoutMs: Long = 40L, private val cap: Int = 256) {
+class LeQueue(private val watchdogMs: Long = 500L) {
     class Item(val id: Int, val data: ByteArray)
 
     private val q = ArrayDeque<Item>()
-    private var busySince = -1L
+    private var inflight: Item? = null
+    private var since = 0L
     private var fails = 0
 
     val size: Int get() = q.size
     val isEmpty: Boolean get() = q.isEmpty()
 
-    /** Предыдущее уведомление ушло (или ответа о нём нет дольше [timeoutMs] — не ждём вечно). */
-    fun free(now: Long): Boolean = busySince < 0 || now - busySince >= timeoutMs
+    /**
+     * Канал свободен: прошлое уведомление ушло. Ответа нет дольше [watchdogMs] — считаем, что ушло (отчёты —
+     * это состояние кнопок, а не события: повтор не страшен, а вечное ожидание остановило бы мышь).
+     */
+    fun free(now: Long): Boolean {
+        if (inflight != null && now - since >= watchdogMs) inflight = null
+        return inflight == null
+    }
 
     /** Канал свободен и очередь пуста — можно слать движение. */
     fun idle(now: Long): Boolean = free(now) && q.isEmpty()
 
-    fun push(id: Int, data: ByteArray) {
-        if (q.size >= cap) q.removeFirst()
-        q.addLast(Item(id, data))
-    }
-
+    fun push(id: Int, data: ByteArray) = q.addLast(Item(id, data))
     fun pushFront(item: Item) = q.addFirst(item)
     fun poll(): Item? = q.removeFirstOrNull()
 
-    /** Уведомление передано Android. */
-    fun sent(now: Long) { busySince = now; fails = 0 }
+    /** Уведомление передано Android и ждёт onNotificationSent. */
+    fun sent(item: Item, now: Long) { inflight = item; since = now }
 
-    /** Android сообщил, что уведомление ушло. */
-    fun done() { busySince = -1L }
+    /** onNotificationSent: [ok] — ушло; иначе отчёт снова первым. true — неудачи подряд, пора сдаться. */
+    fun done(ok: Boolean): Boolean {
+        val it = inflight ?: return false
+        inflight = null
+        if (ok) { fails = 0; return false }
+        q.addFirst(it)
+        return ++fails > MAX_FAILS
+    }
 
-    /** Android не принял уведомление; true — хватит повторять это (≈100 мс попыток). */
+    /** Android сразу не принял уведомление; true — неудачи подряд, пора сдаться. */
     fun failed(): Boolean = ++fails > MAX_FAILS
 
-    fun clear() { q.clear(); busySince = -1L; fails = 0 }
+    fun clear() { q.clear(); inflight = null; fails = 0 }
 
     companion object { const val MAX_FAILS = 25 }
 }
@@ -164,6 +175,18 @@ class CccStore(text: String = "") {
     }
 
     @Synchronized fun forget(addr: String): Boolean = map.remove(addr.uppercase()) != null
+
+    @Synchronized fun addresses(): List<String> = map.keys.toList()
+
+    /**
+     * Перенести подписки на новый адрес. Mac, iPad и ТВ подключаются со сменяемым адресом: в первый раз
+     * подписка записана под временным, а после сопряжения Android называет компьютер постоянным адресом.
+     */
+    @Synchronized fun move(from: String, to: String): Boolean {
+        val m = map.remove(from.uppercase()) ?: return false
+        map[to.uppercase()] = (map[to.uppercase()] ?: 0) or m
+        return true
+    }
 
     @Synchronized fun format(): String = map.entries.joinToString(";") { "${it.key}=${it.value}" }
 
