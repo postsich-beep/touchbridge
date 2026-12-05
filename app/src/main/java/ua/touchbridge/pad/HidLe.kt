@@ -71,9 +71,13 @@ class HidLe(private val ctx: Context, private val prefs: Prefs, private val out:
     // ------------------------------------------------------------------ запуск и остановка
 
     override fun start() {
+        // Bluetooth включили сразу после запуска — второй сервер с теми же службами не нужен
+        if (server != null) stop()
         stopped = false
         nameWait = 0
+        advRetries = 0
         withName = true
+        out.post { retryPosted = false; q.clear() }
         val a = Bt.adapter(ctx) ?: run { ev.error("Bluetooth"); return }
         if (!a.isEnabled) { ev.error(OFF); return }
         if (a.bluetoothLeAdvertiser == null) { ev.error(NO_LE); return }
@@ -124,7 +128,9 @@ class HidLe(private val ctx: Context, private val prefs: Prefs, private val out:
         if (!ok) ev.error("gatt")
     }
 
-    private fun onReady() {
+    /** Службы добавлены (поток Binder) — объявление включаем из главного потока, как и выключаем. */
+    private fun onReady() = main.post {
+        if (stopped) return@post
         registered = true
         ev.state()
         advertise()
@@ -145,11 +151,14 @@ class HidLe(private val ctx: Context, private val prefs: Prefs, private val out:
                 // имя не влезло в ответ на запрос (длинное настоящее имя, если сменить его не дали) — без имени:
                 // компьютер прочитает его после подключения
                 ADVERTISE_FAILED_DATA_TOO_LARGE -> if (withName) { withName = false; advertise() } else ev.error("adv $errorCode")
-                else -> ev.error("adv $errorCode")
+                ADVERTISE_FAILED_FEATURE_UNSUPPORTED -> ev.error("adv $errorCode")
+                // занято другими объявлениями или сбой стека — обычно проходит: ещё три попытки
+                else -> if (advRetries++ < 3) main.postDelayed({ advertise() }, 1_500) else ev.error("adv $errorCode")
             }
         }
     }
     @Volatile private var withName = true
+    private var advRetries = 0
 
     private fun advertise() {
         if (stopped || !registered || host != null || advertising) return
@@ -179,14 +188,14 @@ class HidLe(private val ctx: Context, private val prefs: Prefs, private val out:
     }
 
     private fun stopAdvertising() {
-        if (!advertising && !visible) return
         advertising = false
         visible = false
         try { Bt.adapter(ctx)?.bluetoothLeAdvertiser?.stopAdvertising(advCb) } catch (_: Exception) {}
     }
 
     /** Объявление заново (контроллер мог сам остановить его при подключении). */
-    private fun readvertise() {
+    private fun readvertise() = main.post {
+        if (stopped) return@post
         stopAdvertising()
         main.postDelayed({ advertise() }, 300)
     }
@@ -243,9 +252,11 @@ class HidLe(private val ctx: Context, private val prefs: Prefs, private val out:
             when (newState) {
                 BluetoothProfile.STATE_CONNECTED -> {
                     synchronized(lock) { connected[device.address] = device }
+                    // Android сообщает сюда о каждом LE-подключении телефона (часы, наушники) — «подключается»
+                    // показываем, только когда устройство начнёт сопряжение или обращаться к службе мыши
                     if (isBonded(device) && ccc.enabled(device.address, Hid.ID_MOUSE)) becomeHost(device)
                     else {
-                        connecting = device
+                        if (!isBonded(device)) nudgePairingDialog()
                         // знакомый компьютер, а подписка потерялась (стёрли данные приложения): Windows не
                         // подпишется заново — он считает, что уже подписан. Через 3 с считаем, что подписан.
                         if (isBonded(device) && isLastHost(device)) main.postDelayed({
@@ -267,6 +278,7 @@ class HidLe(private val ctx: Context, private val prefs: Prefs, private val out:
         }
 
         override fun onCharacteristicReadRequest(device: BluetoothDevice?, requestId: Int, offset: Int, c: BluetoothGattCharacteristic?) {
+            if (c?.service?.uuid == HidGatt.HID_SERVICE) joining(device)
             val v: ByteArray = when {
                 c == null -> ByteArray(0)
                 c.uuid == HidGatt.BATTERY_LEVEL -> byteArrayOf(batteryPercent().toByte())
@@ -293,6 +305,7 @@ class HidLe(private val ctx: Context, private val prefs: Prefs, private val out:
                 return
             }
             val on = HidGatt.notifyOn(value)
+            joining(device)
             if (ccc.set(device.address, id, on)) saveCcc()
             if (responseNeeded) reply(device, requestId, BluetoothGatt.GATT_SUCCESS, offset, value)
             // компьютер подписался на мышь — значит, сопряжение прошло и он готов принимать курсор
@@ -331,8 +344,29 @@ class HidLe(private val ctx: Context, private val prefs: Prefs, private val out:
         prefs.compLastHost = PREFIX + d.address
         out.post { q.clear() }
         // один компьютер за раз: пока он подключён, другим телефон не виден
-        stopAdvertising()
+        main.post { if (host != null) stopAdvertising() }
         ev.state()
+    }
+
+    /** Устройство взялось за мышь (сопряжение, чтение службы HID) — показать «подключается». */
+    private fun joining(d: BluetoothDevice?) {
+        if (d == null || host != null || connecting?.address == d.address) return
+        connecting = d
+        ev.state()
+    }
+
+    /**
+     * Чтобы запрос сопряжения появился на телефоне окном, а не уведомлением. Android (AOSP) показывает его
+     * окном, только если открыты настройки Bluetooth или телефон недавно искал устройства (60 с). Компьютер
+     * начал подключаться — запускаем поиск на 2 с. На Android 12+ с разрешением «Устройства поблизости»;
+     * ниже нужен доступ к местоположению — его не просим, там останется уведомление (подсказка на экране).
+     */
+    private fun nudgePairingDialog() {
+        if (Build.VERSION.SDK_INT < 31) return
+        if (ctx.checkSelfPermission(android.Manifest.permission.BLUETOOTH_SCAN) != android.content.pm.PackageManager.PERMISSION_GRANTED) return
+        val a = Bt.adapter(ctx) ?: return
+        try { if (!a.isDiscovering) a.startDiscovery() } catch (_: Exception) { return }
+        main.postDelayed({ try { a.cancelDiscovery() } catch (_: Exception) {} }, 2_000)
     }
 
     private fun saveCcc() { prefs.leCcc = ccc.format() }
@@ -389,6 +423,7 @@ class HidLe(private val ctx: Context, private val prefs: Prefs, private val out:
     private var retryPosted = false
 
     override fun bond(d: BluetoothDevice, state: Int, prev: Int) {
+        if (state == BluetoothDevice.BOND_BONDING && !stopped && isConnected(d)) { joining(d); return }
         if (state != BluetoothDevice.BOND_NONE) return
         // компьютер забыт — забыть и его подписки (при новом сопряжении он подпишется заново)
         if (ccc.forget(d.address)) saveCcc()

@@ -14,9 +14,9 @@ Accessibility → TouchBridge → On	ユーザー補助 → TouchBridge → オ�
 Add and remove like quick-settings tiles	クイック設定のタイルのように追加・削除できます
 Add to bottom	下部に追加
 Add to top	上部に追加
-After that the computer connects by itself whenever you open this screen	以後は、この画面を開くたびにパソコンが自動で接続します
 Allow	許可
 Allow TouchBridge to control this device	TouchBridge にこの端末の操作を許可する
+Allow access to nearby devices — without it the phone can't act as a Bluetooth mouse.	付近のデバイスへのアクセスを許可してください。許可がないとスマートフォンを Bluetooth マウスとして使えません。
 Allow finding devices	デバイスの検出を許可
 Allowed touchpads	許可済みのタッチパッド
 Also accept the pad on the same Wi‑Fi	同じ Wi‑Fi 上のパッドからの接続も受け付ける
@@ -82,6 +82,7 @@ Control service	操作サービス
 Copy	コピー
 Could not open	開けませんでした
 Couldn't connect. Please try again	接続できませんでした。もう一度お試しください
+Couldn't start Bluetooth mouse mode ({0}).	Bluetooth マウスモードを開始できませんでした（{0}）。
 Cursor size	カーソルのサイズ
 Cursor smoothing	カーソルのなめらかさ
 Cursor speed	カーソルの速度
@@ -227,11 +228,12 @@ Off: content follows the fingers, like a Mac	オフ：Mac のように、内容�
 Off: volume down — next, up — previous	オフ：音量ダウンで次、アップで前
 On	オン
 On the Mac open System Settings → Bluetooth	Mac でシステム設定 → Bluetooth を開く
-On the TV: Settings → Remotes & Accessories → “Add accessory”	テレビで：設定 → リモコンとアクセサリ → 「アクセサリを追加」
+On the TV: Settings → Remotes & Accessories → pair an accessory	テレビで：設定 → リモコンとアクセサリ → アクセサリをペア設定
 On the computer open Bluetooth settings	パソコンで Bluetooth 設定を開く
 On the computer, Mac or TV open Bluetooth settings → “Add device” and pick “{0}”. Or tap the computer below if it was connected before.	パソコン、Mac、テレビで Bluetooth 設定 →「デバイスを追加」を開き、「{0}」を選んでください。以前に接続したことがあるパソコンなら、下に表示されたものをタップしても接続できます。
-On the computer: Settings → Bluetooth → “Add device” → Bluetooth	パソコンで：設定 → Bluetooth → 「デバイスの追加」→ Bluetooth
+On the computer: Settings → Bluetooth & devices (Windows 10: Devices) → “Add device” → Bluetooth	パソコンで：設定 → Bluetooth とデバイス（Windows 10 では「デバイス」）→「デバイスの追加」→ Bluetooth
 On the other device open TouchBridge → “Screen”. It shows its name and becomes visible. The screen will ask for a one-time code.	もう1台の端末で TouchBridge →「画面」を開いてください。端末名が表示され、検出可能になります。画面でワンタイムコードを求められます。
+On the phone the request may come as a notification — tap it. After that the computer connects by itself whenever you open this screen.	スマートフォンでは要求が通知で届くことがあります。通知をタップしてください。以後は、この画面を開くたびにパソコンが自動で接続します。
 On the screen device open TouchBridge and tap “Connect a new touchpad”	画面側の端末で TouchBridge を開き、「新しいタッチパッドを接続」をタップしてください
 One purchase, forever, on all your devices with this Google account.	一度購入すれば、この Google アカウントを使うすべての端末でずっとご利用いただけます。
 One-time purchase	買い切り
@@ -246,8 +248,10 @@ Opening: 	起動中：
 Optional: shows who is connected, with a Disconnect button	任意：接続中の相手と「切断」ボタンを表示します
 Other devices	他のデバイス
 Other method	別の方法
+Pairing didn't go through. This happens when the request wasn't confirmed in time or the phone was paired with this computer before.\n\n1. On the computer, remove “{0}” from the Bluetooth devices list.\n2. On the phone, forget “{1}” in Bluetooth settings and come back to this app.\n3. Add the phone on the computer again — follow the steps on this screen.	ペアリングできませんでした。要求を時間内に承認しなかった場合や、スマートフォンが以前このパソコンとペアリングされていた場合に起こります。\n\n1. パソコンで Bluetooth デバイスの一覧から「{0}」を削除します。\n2. スマートフォンの Bluetooth 設定で「{1}」の登録を解除し、このアプリに戻ります。\n3. この画面の手順どおりに、パソコンでスマートフォンをもう一度追加します。
 Paste	貼り付け
 Payment is still in progress — Pro turns on once Play confirms it.	お支払いの処理中です。Play で確認されると Pro が自動的に有効になります。
+Permission needed	許可が必要です
 Phone Bluetooth settings	スマートフォンの Bluetooth 設定
 Pick “{0}” in the list	一覧から「{0}」を選ぶ
 Pinch to zoom is in Pro	ピンチでのズームは Pro の機能です
@@ -365,7 +369,6 @@ This device as the screen	この端末を画面として使う場合
 This device becomes a touchpad and remote in your hand.	この端末が手元のタッチパッド兼リモコンになります。
 This device is not in Screen role	この端末は「画面」の役割になっていません
 This device will be controlled. Place it where it's easy to watch.	この端末が操作される側になります。見やすい場所に置いてください。
-This happens when the phone was paired with this computer before.\n\n1. On the computer, remove “{0}” from the Bluetooth devices list.\n2. On the phone, forget “{1}” in Bluetooth settings.\n3. Add the phone on the computer again — follow the steps on this screen.	スマートフォンが以前このパソコンとペアリングされていた場合に起こります。\n\n1. パソコンで Bluetooth デバイスの一覧から「{0}」を削除します。\n2. スマートフォンの Bluetooth 設定で「{1}」の登録を解除します。\n3. この画面の手順どおりに、パソコンでスマートフォンをもう一度追加します。
 This isn't a TouchBridge screen, or it is closed right now	TouchBridge の画面ではないか、現在閉じられています
 This phone does not support Bluetooth mouse mode ({0})	このスマートフォンは Bluetooth マウスモードに対応していません（{0}）
 This phone's Back = Back on the screen	このスマートフォンの「戻る」＝画面の「戻る」
@@ -392,7 +395,7 @@ Touchpad	タッチパッド
 Touchpad connected	タッチパッド接続中
 Trackpad for a computer	パソコン用トラックパッド
 Try again	再試行
-Try the other connection method.	もう一方の接続方法をお試しください。
+Try again or use the other connection method.	もう一度試すか、もう一方の接続方法をお使いください。
 Turn it on below — it is required	下でオンにしてください（必須）
 Turn on	オンにする
 Turn on Bluetooth	Bluetooth をオンにする
@@ -460,7 +463,7 @@ word	単語
 {0} fingers {1}	{0}本指 {1}
 {0} min	{0}分
 {0} s	{0}秒
-• Bluetooth must be on on the computer, and the phone nearby.\n• Does the computer already know this phone (under its old name or as a phone)? Remove it from the computer's Bluetooth list and add it again as “{0}”.\n• Still nothing — try the other connection method. Now: {1}.	• パソコンの Bluetooth をオンにし、スマートフォンを近くに置いてください。\n• パソコンがこのスマートフォンを既に知っている場合（以前の名前やスマートフォンとして）は、パソコンの Bluetooth 一覧から削除し、「{0}」として追加し直してください。\n• それでも駄目なら、もう一方の接続方法をお試しください。現在：{1}。
+• Turn on Bluetooth on the computer and keep the phone nearby.\n• In Windows 11, select “Show all devices” in the add window if it's there.\n• Does the computer already know this phone (under its old name or as a phone)? Remove it from the computer's Bluetooth list and add it again as “{0}”.\n• Still nothing — try the other connection method. Now: {1}.	• パソコンの Bluetooth をオンにし、スマートフォンを近くに置いてください。\n• Windows 11 では、追加ウィンドウに「すべてのデバイスを表示」があれば選んでください。\n• パソコンがこのスマートフォンを既に知っている場合（以前の名前やスマートフォンとして）は、パソコンの Bluetooth 一覧から削除し、「{0}」として追加し直してください。\n• それでも駄目なら、もう一方の接続方法をお試しください。現在：{1}。
 ← Desktop	← デスクトップ
 ① Screen — the pad is the screen\na touch lands where you touch\nswipe — scroll · tap — click · double tap — like\nhold — the finger stays down · hold and slide — drag\n	① 画面 — パッドがそのまま画面になる\n触れた位置がそのままタッチされる\nスワイプ — スクロール · タップ — クリック · ダブルタップ — いいね\nタッチしたまま — 指が押されたまま · 押したままスライド — ドラッグ\n
 ② Mouse\n1 finger — cursor · double tap — click\ntriple tap — double click (like)\nhold — long press\ndouble tap & drag — drag\n	② マウス\n1本指 — カーソル · ダブルタップ — クリック\nトリプルタップ — ダブルクリック（いいね）\nタッチしたまま — 長押し\nダブルタップしてドラッグ — ドラッグ\n

@@ -14,9 +14,9 @@ Accessibility → TouchBridge → On	Acessibilidade → TouchBridge → Ativar
 Add and remove like quick-settings tiles	Adicione e remova como nas Configurações rápidas
 Add to bottom	Adicionar embaixo
 Add to top	Adicionar em cima
-After that the computer connects by itself whenever you open this screen	Depois disso, o computador se conecta sozinho sempre que você abrir esta tela
 Allow	Permitir
 Allow TouchBridge to control this device	Permita que o TouchBridge controle este dispositivo
+Allow access to nearby devices — without it the phone can't act as a Bluetooth mouse.	Permita o acesso a dispositivos por perto — sem isso o celular não funciona como mouse Bluetooth.
 Allow finding devices	Permitir encontrar dispositivos
 Allowed touchpads	Touchpads autorizados
 Also accept the pad on the same Wi‑Fi	Aceitar também o touchpad na mesma rede Wi‑Fi
@@ -82,6 +82,7 @@ Control service	Serviço de controle
 Copy	Copiar
 Could not open	Não foi possível abrir
 Couldn't connect. Please try again	Não foi possível conectar. Tente de novo
+Couldn't start Bluetooth mouse mode ({0}).	Não foi possível ativar o modo de mouse Bluetooth ({0}).
 Cursor size	Tamanho do cursor
 Cursor smoothing	Suavização do cursor
 Cursor speed	Velocidade do cursor
@@ -227,11 +228,12 @@ Off: content follows the fingers, like a Mac	Desativado: o conteúdo acompanha o
 Off: volume down — next, up — previous	Desativado: diminuir — próximo, aumentar — anterior
 On	Ativado
 On the Mac open System Settings → Bluetooth	No Mac, abra Ajustes do Sistema → Bluetooth
-On the TV: Settings → Remotes & Accessories → “Add accessory”	Na TV: Configurações → Controles remotos e acessórios → “Adicionar acessório”
+On the TV: Settings → Remotes & Accessories → pair an accessory	Na TV: Configurações → Controles remotos e acessórios → parear um acessório
 On the computer open Bluetooth settings	No computador, abra as configurações de Bluetooth
 On the computer, Mac or TV open Bluetooth settings → “Add device” and pick “{0}”. Or tap the computer below if it was connected before.	No computador, Mac ou TV, abra as configurações de Bluetooth → “Adicionar dispositivo” e escolha “{0}”. Ou toque no computador abaixo se ele já foi conectado antes.
-On the computer: Settings → Bluetooth → “Add device” → Bluetooth	No computador: Configurações → Bluetooth → “Adicionar dispositivo” → Bluetooth
+On the computer: Settings → Bluetooth & devices (Windows 10: Devices) → “Add device” → Bluetooth	No computador: Configurações → Bluetooth e dispositivos (Windows 10: Dispositivos) → “Adicionar dispositivo” → Bluetooth
 On the other device open TouchBridge → “Screen”. It shows its name and becomes visible. The screen will ask for a one-time code.	No outro dispositivo, abra o TouchBridge → “Tela”. Ele mostra o nome e fica visível. A tela vai pedir um código de uso único.
+On the phone the request may come as a notification — tap it. After that the computer connects by itself whenever you open this screen.	No celular, a solicitação pode chegar como notificação — toque nela. Depois disso, o computador se conecta sozinho sempre que você abrir esta tela.
 On the screen device open TouchBridge and tap “Connect a new touchpad”	No dispositivo de tela, abra o TouchBridge e toque em “Conectar novo touchpad”
 One purchase, forever, on all your devices with this Google account.	Uma compra, para sempre, em todos os seus dispositivos com esta Conta do Google.
 One-time purchase	Compra única
@@ -246,8 +248,10 @@ Opening: 	Abrindo:
 Optional: shows who is connected, with a Disconnect button	Opcional: mostra quem está conectado, com o botão Desconectar
 Other devices	Outros dispositivos
 Other method	Outro modo
+Pairing didn't go through. This happens when the request wasn't confirmed in time or the phone was paired with this computer before.\n\n1. On the computer, remove “{0}” from the Bluetooth devices list.\n2. On the phone, forget “{1}” in Bluetooth settings and come back to this app.\n3. Add the phone on the computer again — follow the steps on this screen.	O pareamento não foi concluído. Isso acontece quando a solicitação não foi confirmada a tempo ou o celular já foi pareado com este computador antes.\n\n1. No computador, remova “{0}” da lista de dispositivos Bluetooth.\n2. No celular, esqueça “{1}” nas configurações de Bluetooth e volte para este app.\n3. Adicione o celular no computador de novo seguindo os passos desta tela.
 Paste	Colar
 Payment is still in progress — Pro turns on once Play confirms it.	O pagamento ainda está em andamento — o Pro será ativado quando o Google Play confirmar.
+Permission needed	Permissão necessária
 Phone Bluetooth settings	Configurações de Bluetooth do celular
 Pick “{0}” in the list	Escolha “{0}” na lista
 Pinch to zoom is in Pro	Zoom com pinça é um recurso do Pro
@@ -365,7 +369,6 @@ This device as the screen	Este dispositivo como tela
 This device becomes a touchpad and remote in your hand.	Este dispositivo se torna um touchpad e controle remoto na sua mão.
 This device is not in Screen role	Este dispositivo não está na função Tela
 This device will be controlled. Place it where it's easy to watch.	Este dispositivo será controlado. Coloque-o onde for fácil de ver.
-This happens when the phone was paired with this computer before.\n\n1. On the computer, remove “{0}” from the Bluetooth devices list.\n2. On the phone, forget “{1}” in Bluetooth settings.\n3. Add the phone on the computer again — follow the steps on this screen.	Isso acontece quando o celular já foi pareado com este computador antes.\n\n1. No computador, remova “{0}” da lista de dispositivos Bluetooth.\n2. No celular, esqueça “{1}” nas configurações de Bluetooth.\n3. Adicione o celular no computador de novo seguindo os passos desta tela.
 This isn't a TouchBridge screen, or it is closed right now	Esta não é uma tela do TouchBridge, ou ela está fechada agora
 This phone does not support Bluetooth mouse mode ({0})	Este celular não é compatível com o modo mouse Bluetooth ({0})
 This phone's Back = Back on the screen	Voltar deste celular = Voltar na tela
@@ -392,7 +395,7 @@ Touchpad	Touchpad
 Touchpad connected	Touchpad conectado
 Trackpad for a computer	Trackpad para computador
 Try again	Tentar de novo
-Try the other connection method.	Tente o outro modo de conexão.
+Try again or use the other connection method.	Tente de novo ou use o outro modo de conexão.
 Turn it on below — it is required	Ative abaixo — é obrigatório
 Turn on	Ativar
 Turn on Bluetooth	Ativar Bluetooth
@@ -460,7 +463,7 @@ word	palavra
 {0} fingers {1}	{0} dedos {1}
 {0} min	{0} min
 {0} s	{0} s
-• Bluetooth must be on on the computer, and the phone nearby.\n• Does the computer already know this phone (under its old name or as a phone)? Remove it from the computer's Bluetooth list and add it again as “{0}”.\n• Still nothing — try the other connection method. Now: {1}.	• O Bluetooth do computador precisa estar ligado e o celular, por perto.\n• O computador já conhece este celular (com o nome antigo ou como celular)? Remova-o da lista de Bluetooth do computador e adicione de novo como “{0}”.\n• Ainda nada? Tente o outro modo de conexão. Agora: {1}.
+• Turn on Bluetooth on the computer and keep the phone nearby.\n• In Windows 11, select “Show all devices” in the add window if it's there.\n• Does the computer already know this phone (under its old name or as a phone)? Remove it from the computer's Bluetooth list and add it again as “{0}”.\n• Still nothing — try the other connection method. Now: {1}.	• Ligue o Bluetooth do computador e deixe o celular por perto.\n• No Windows 11, selecione “Mostrar todos os dispositivos” na janela de adicionar, se houver.\n• O computador já conhece este celular (com o nome antigo ou como celular)? Remova-o da lista de Bluetooth do computador e adicione de novo como “{0}”.\n• Ainda nada? Tente o outro modo de conexão. Agora: {1}.
 ← Desktop	← Área de trabalho
 ① Screen — the pad is the screen\na touch lands where you touch\nswipe — scroll · tap — click · double tap — like\nhold — the finger stays down · hold and slide — drag\n	① Tela — o touchpad é a tela\no toque acontece onde você toca\ndeslizar — rolar · toque — clique · toque duplo — curtir\nsegurar — o dedo continua pressionado · segurar e deslizar — arrastar\n
 ② Mouse\n1 finger — cursor · double tap — click\ntriple tap — double click (like)\nhold — long press\ndouble tap & drag — drag\n	② Mouse\n1 dedo — cursor · toque duplo — clique\ntoque triplo — clique duplo (curtir)\nsegurar — toque longo\ntoque duplo e arrastar — arrastar\n

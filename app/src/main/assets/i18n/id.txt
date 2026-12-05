@@ -14,9 +14,9 @@ Accessibility → TouchBridge → On	Aksesibilitas → TouchBridge → Aktif
 Add and remove like quick-settings tiles	Tambahkan dan hapus seperti kartu Setelan Cepat
 Add to bottom	Tambahkan ke bawah
 Add to top	Tambahkan ke atas
-After that the computer connects by itself whenever you open this screen	Setelah itu komputer terhubung sendiri setiap kali Anda membuka layar ini
 Allow	Izinkan
 Allow TouchBridge to control this device	Izinkan TouchBridge mengendalikan perangkat ini
+Allow access to nearby devices — without it the phone can't act as a Bluetooth mouse.	Izinkan akses ke perangkat di sekitar — tanpanya ponsel tidak bisa menjadi mouse Bluetooth.
 Allow finding devices	Izinkan mencari perangkat
 Allowed touchpads	Touchpad yang diizinkan
 Also accept the pad on the same Wi‑Fi	Juga terima touchpad di Wi‑Fi yang sama
@@ -82,6 +82,7 @@ Control service	Layanan kontrol
 Copy	Salin
 Could not open	Tidak dapat membuka
 Couldn't connect. Please try again	Tidak dapat terhubung. Coba lagi
+Couldn't start Bluetooth mouse mode ({0}).	Tidak dapat memulai mode mouse Bluetooth ({0}).
 Cursor size	Ukuran kursor
 Cursor smoothing	Kehalusan kursor
 Cursor speed	Kecepatan kursor
@@ -227,11 +228,12 @@ Off: content follows the fingers, like a Mac	Nonaktif: konten mengikuti jari, se
 Off: volume down — next, up — previous	Nonaktif: volume turun — berikutnya, naik — sebelumnya
 On	Aktif
 On the Mac open System Settings → Bluetooth	Di Mac, buka Pengaturan Sistem → Bluetooth
-On the TV: Settings → Remotes & Accessories → “Add accessory”	Di TV: Setelan → Remote & Aksesori → “Tambahkan aksesori”
+On the TV: Settings → Remotes & Accessories → pair an accessory	Di TV: Setelan → Remote & Aksesori → sambungkan aksesori
 On the computer open Bluetooth settings	Di komputer, buka setelan Bluetooth
 On the computer, Mac or TV open Bluetooth settings → “Add device” and pick “{0}”. Or tap the computer below if it was connected before.	Di komputer, Mac, atau TV, buka setelan Bluetooth → “Tambahkan perangkat” lalu pilih “{0}”. Atau ketuk komputer di bawah jika sebelumnya pernah terhubung.
-On the computer: Settings → Bluetooth → “Add device” → Bluetooth	Di komputer: Pengaturan → Bluetooth → “Tambahkan perangkat” → Bluetooth
+On the computer: Settings → Bluetooth & devices (Windows 10: Devices) → “Add device” → Bluetooth	Di komputer: Pengaturan → Bluetooth & perangkat (Windows 10: Perangkat) → “Tambahkan perangkat” → Bluetooth
 On the other device open TouchBridge → “Screen”. It shows its name and becomes visible. The screen will ask for a one-time code.	Di perangkat lain, buka TouchBridge → “Layar”. Perangkat itu akan menampilkan namanya dan menjadi terlihat. Layar akan meminta kode sekali pakai.
+On the phone the request may come as a notification — tap it. After that the computer connects by itself whenever you open this screen.	Permintaan di ponsel bisa datang sebagai notifikasi — ketuk notifikasinya. Setelah itu komputer terhubung sendiri setiap kali Anda membuka layar ini.
 On the screen device open TouchBridge and tap “Connect a new touchpad”	Di perangkat layar, buka TouchBridge dan ketuk “Hubungkan touchpad baru”
 One purchase, forever, on all your devices with this Google account.	Sekali beli, untuk selamanya, di semua perangkat Anda dengan akun Google ini.
 One-time purchase	Pembelian satu kali
@@ -246,8 +248,10 @@ Opening: 	Membuka:
 Optional: shows who is connected, with a Disconnect button	Opsional: menampilkan siapa yang terhubung, dengan tombol “Putuskan”
 Other devices	Perangkat lain
 Other method	Cara lain
+Pairing didn't go through. This happens when the request wasn't confirmed in time or the phone was paired with this computer before.\n\n1. On the computer, remove “{0}” from the Bluetooth devices list.\n2. On the phone, forget “{1}” in Bluetooth settings and come back to this app.\n3. Add the phone on the computer again — follow the steps on this screen.	Penyambungan tidak berhasil. Ini terjadi jika permintaan tidak dikonfirmasi tepat waktu atau ponsel pernah disambungkan dengan komputer ini sebelumnya.\n\n1. Di komputer, hapus “{0}” dari daftar perangkat Bluetooth.\n2. Di ponsel, lupakan “{1}” di setelan Bluetooth lalu kembali ke aplikasi ini.\n3. Tambahkan ponsel di komputer lagi sesuai langkah di layar ini.
 Paste	Tempel
 Payment is still in progress — Pro turns on once Play confirms it.	Pembayaran masih diproses — Pro akan aktif setelah Play mengonfirmasinya.
+Permission needed	Perlu izin
 Phone Bluetooth settings	Setelan Bluetooth ponsel
 Pick “{0}” in the list	Pilih “{0}” di daftar
 Pinch to zoom is in Pro	Cubit untuk zoom tersedia di Pro
@@ -365,7 +369,6 @@ This device as the screen	Perangkat ini sebagai layar
 This device becomes a touchpad and remote in your hand.	Perangkat ini menjadi touchpad dan remote di tangan Anda.
 This device is not in Screen role	Perangkat ini tidak dalam peran Layar
 This device will be controlled. Place it where it's easy to watch.	Perangkat ini akan dikendalikan. Letakkan di tempat yang nyaman untuk ditonton.
-This happens when the phone was paired with this computer before.\n\n1. On the computer, remove “{0}” from the Bluetooth devices list.\n2. On the phone, forget “{1}” in Bluetooth settings.\n3. Add the phone on the computer again — follow the steps on this screen.	Ini terjadi jika ponsel pernah disambungkan dengan komputer ini sebelumnya.\n\n1. Di komputer, hapus “{0}” dari daftar perangkat Bluetooth.\n2. Di ponsel, lupakan “{1}” di setelan Bluetooth.\n3. Tambahkan ponsel di komputer lagi sesuai langkah di layar ini.
 This isn't a TouchBridge screen, or it is closed right now	Ini bukan layar TouchBridge, atau layar sedang ditutup
 This phone does not support Bluetooth mouse mode ({0})	Ponsel ini tidak mendukung mode mouse Bluetooth ({0})
 This phone's Back = Back on the screen	Kembali di ponsel ini = Kembali di layar
@@ -392,7 +395,7 @@ Touchpad	Touchpad
 Touchpad connected	Touchpad terhubung
 Trackpad for a computer	Trackpad untuk komputer
 Try again	Coba lagi
-Try the other connection method.	Coba cara koneksi yang lain.
+Try again or use the other connection method.	Coba lagi atau gunakan cara koneksi yang lain.
 Turn it on below — it is required	Aktifkan di bawah — ini wajib
 Turn on	Aktifkan
 Turn on Bluetooth	Aktifkan Bluetooth
@@ -460,7 +463,7 @@ word	kata
 {0} fingers {1}	{0} jari {1}
 {0} min	{0} mnt
 {0} s	{0} dtk
-• Bluetooth must be on on the computer, and the phone nearby.\n• Does the computer already know this phone (under its old name or as a phone)? Remove it from the computer's Bluetooth list and add it again as “{0}”.\n• Still nothing — try the other connection method. Now: {1}.	• Bluetooth di komputer harus aktif dan ponsel berada di dekatnya.\n• Komputer sudah mengenal ponsel ini (dengan nama lama atau sebagai ponsel)? Hapus dari daftar Bluetooth komputer lalu tambahkan lagi sebagai “{0}”.\n• Masih belum — coba cara koneksi yang lain. Sekarang: {1}.
+• Turn on Bluetooth on the computer and keep the phone nearby.\n• In Windows 11, select “Show all devices” in the add window if it's there.\n• Does the computer already know this phone (under its old name or as a phone)? Remove it from the computer's Bluetooth list and add it again as “{0}”.\n• Still nothing — try the other connection method. Now: {1}.	• Aktifkan Bluetooth di komputer dan dekatkan ponsel.\n• Di Windows 11, pilih “Tampilkan semua perangkat” di jendela penambahan jika ada.\n• Komputer sudah mengenal ponsel ini (dengan nama lama atau sebagai ponsel)? Hapus dari daftar Bluetooth komputer lalu tambahkan lagi sebagai “{0}”.\n• Masih belum — coba cara koneksi yang lain. Sekarang: {1}.
 ← Desktop	← Desktop
 ① Screen — the pad is the screen\na touch lands where you touch\nswipe — scroll · tap — click · double tap — like\nhold — the finger stays down · hold and slide — drag\n	① Layar — touchpad adalah layar\nsentuhan terjadi di tempat Anda menyentuh\ngeser — gulir · ketuk — klik · ketuk dua kali — suka\ntahan — jari tetap menempel · tahan lalu geser — seret\n
 ② Mouse\n1 finger — cursor · double tap — click\ntriple tap — double click (like)\nhold — long press\ndouble tap & drag — drag\n	② Mouse\n1 jari — kursor · ketuk dua kali — klik\nketuk tiga kali — klik ganda (suka)\ntahan — tekan lama\nketuk dua kali lalu geser — seret\n

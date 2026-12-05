@@ -14,9 +14,9 @@ Accessibility → TouchBridge → On	การช่วยเหลือพิ�
 Add and remove like quick-settings tiles	เพิ่มและนำออกได้เหมือนการ์ดในการตั้งค่าด่วน
 Add to bottom	เพิ่มในแถบล่าง
 Add to top	เพิ่มในแถบบน
-After that the computer connects by itself whenever you open this screen	หลังจากนั้นคอมพิวเตอร์จะเชื่อมต่อเองทุกครั้งที่คุณเปิดหน้าจอนี้
 Allow	อนุญาต
 Allow TouchBridge to control this device	อนุญาตให้ TouchBridge ควบคุมอุปกรณ์นี้
+Allow access to nearby devices — without it the phone can't act as a Bluetooth mouse.	อนุญาตให้เข้าถึงอุปกรณ์ใกล้เคียง หากไม่อนุญาต โทรศัพท์จะใช้เป็นเมาส์ Bluetooth ไม่ได้
 Allow finding devices	อนุญาตให้ค้นหาอุปกรณ์
 Allowed touchpads	ทัชแพดที่อนุญาต
 Also accept the pad on the same Wi‑Fi	รับทัชแพดที่อยู่ใน Wi‑Fi เดียวกันด้วย
@@ -82,6 +82,7 @@ Control service	บริการควบคุม
 Copy	คัดลอก
 Could not open	เปิดไม่ได้
 Couldn't connect. Please try again	เชื่อมต่อไม่ได้ โปรดลองอีกครั้ง
+Couldn't start Bluetooth mouse mode ({0}).	เริ่มโหมดเมาส์ Bluetooth ไม่สำเร็จ ({0})
 Cursor size	ขนาดเคอร์เซอร์
 Cursor smoothing	ความลื่นไหลของเคอร์เซอร์
 Cursor speed	ความเร็วเคอร์เซอร์
@@ -227,11 +228,12 @@ Off: content follows the fingers, like a Mac	ปิด: เนื้อหาเ
 Off: volume down — next, up — previous	ปิด: ลดเสียง — ถัดไป, เพิ่มเสียง — ก่อนหน้า
 On	เปิดอยู่
 On the Mac open System Settings → Bluetooth	บน Mac เปิดการตั้งค่าระบบ → Bluetooth
-On the TV: Settings → Remotes & Accessories → “Add accessory”	บนทีวี: การตั้งค่า → รีโมตและอุปกรณ์เสริม → “เพิ่มอุปกรณ์เสริม”
+On the TV: Settings → Remotes & Accessories → pair an accessory	บนทีวี: การตั้งค่า → รีโมตและอุปกรณ์เสริม → จับคู่อุปกรณ์เสริม
 On the computer open Bluetooth settings	บนคอมพิวเตอร์ เปิดการตั้งค่า Bluetooth
 On the computer, Mac or TV open Bluetooth settings → “Add device” and pick “{0}”. Or tap the computer below if it was connected before.	บนคอมพิวเตอร์ Mac หรือทีวี ให้เปิดการตั้งค่า Bluetooth → “เพิ่มอุปกรณ์” แล้วเลือก “{0}” หรือแตะคอมพิวเตอร์ด้านล่างหากเคยเชื่อมต่อไว้แล้ว
-On the computer: Settings → Bluetooth → “Add device” → Bluetooth	บนคอมพิวเตอร์: การตั้งค่า → Bluetooth → “เพิ่มอุปกรณ์” → Bluetooth
+On the computer: Settings → Bluetooth & devices (Windows 10: Devices) → “Add device” → Bluetooth	บนคอมพิวเตอร์: การตั้งค่า → Bluetooth และอุปกรณ์ (Windows 10: อุปกรณ์) → “เพิ่มอุปกรณ์” → Bluetooth
 On the other device open TouchBridge → “Screen”. It shows its name and becomes visible. The screen will ask for a one-time code.	บนอุปกรณ์อีกเครื่อง ให้เปิด TouchBridge → “หน้าจอ” อุปกรณ์จะแสดงชื่อและเปิดให้มองเห็น หน้าจอจะขอรหัสแบบใช้ครั้งเดียว
+On the phone the request may come as a notification — tap it. After that the computer connects by itself whenever you open this screen.	คำขอบนโทรศัพท์อาจมาเป็นการแจ้งเตือน ให้แตะที่การแจ้งเตือน หลังจากนั้นคอมพิวเตอร์จะเชื่อมต่อเองทุกครั้งที่คุณเปิดหน้าจอนี้
 On the screen device open TouchBridge and tap “Connect a new touchpad”	บนอุปกรณ์หน้าจอ ให้เปิด TouchBridge แล้วแตะ “เชื่อมต่อทัชแพดใหม่”
 One purchase, forever, on all your devices with this Google account.	ซื้อครั้งเดียว ใช้ได้ตลอดไปในทุกอุปกรณ์ที่ใช้บัญชี Google นี้
 One-time purchase	ซื้อครั้งเดียว
@@ -246,8 +248,10 @@ Opening: 	กำลังเปิด:
 Optional: shows who is connected, with a Disconnect button	ไม่บังคับ: แสดงว่าใครเชื่อมต่ออยู่ พร้อมปุ่มยกเลิกการเชื่อมต่อ
 Other devices	อุปกรณ์อื่นๆ
 Other method	อีกวิธี
+Pairing didn't go through. This happens when the request wasn't confirmed in time or the phone was paired with this computer before.\n\n1. On the computer, remove “{0}” from the Bluetooth devices list.\n2. On the phone, forget “{1}” in Bluetooth settings and come back to this app.\n3. Add the phone on the computer again — follow the steps on this screen.	การจับคู่ไม่สำเร็จ กรณีนี้เกิดขึ้นเมื่อไม่ได้ยืนยันคำขอทันเวลา หรือโทรศัพท์เคยจับคู่กับคอมพิวเตอร์เครื่องนี้มาก่อน\n\n1. บนคอมพิวเตอร์ ลบ “{0}” ออกจากรายการอุปกรณ์ Bluetooth\n2. บนโทรศัพท์ เลิกจับคู่ “{1}” ในการตั้งค่า Bluetooth แล้วกลับมาที่แอปนี้\n3. เพิ่มโทรศัพท์บนคอมพิวเตอร์อีกครั้งตามขั้นตอนในหน้าจอนี้
 Paste	วาง
 Payment is still in progress — Pro turns on once Play confirms it.	การชำระเงินยังดำเนินการอยู่ — Pro จะเปิดใช้เมื่อ Play ยืนยันแล้ว
+Permission needed	ต้องได้รับอนุญาต
 Phone Bluetooth settings	การตั้งค่า Bluetooth ของโทรศัพท์
 Pick “{0}” in the list	เลือก “{0}” ในรายการ
 Pinch to zoom is in Pro	บีบนิ้วเพื่อซูมมีใน Pro
@@ -365,7 +369,6 @@ This device as the screen	อุปกรณ์นี้ในฐานะหน
 This device becomes a touchpad and remote in your hand.	อุปกรณ์นี้จะเป็นทัชแพดและรีโมตในมือคุณ
 This device is not in Screen role	อุปกรณ์นี้ไม่ได้อยู่ในบทบาท “หน้าจอ”
 This device will be controlled. Place it where it's easy to watch.	อุปกรณ์นี้จะถูกควบคุม วางไว้ในจุดที่ดูได้สะดวก
-This happens when the phone was paired with this computer before.\n\n1. On the computer, remove “{0}” from the Bluetooth devices list.\n2. On the phone, forget “{1}” in Bluetooth settings.\n3. Add the phone on the computer again — follow the steps on this screen.	กรณีนี้เกิดขึ้นเมื่อโทรศัพท์เคยจับคู่กับคอมพิวเตอร์เครื่องนี้มาก่อน\n\n1. บนคอมพิวเตอร์ ลบ “{0}” ออกจากรายการอุปกรณ์ Bluetooth\n2. บนโทรศัพท์ เลิกจับคู่ “{1}” ในการตั้งค่า Bluetooth\n3. เพิ่มโทรศัพท์บนคอมพิวเตอร์อีกครั้งตามขั้นตอนในหน้าจอนี้
 This isn't a TouchBridge screen, or it is closed right now	นี่ไม่ใช่หน้าจอ TouchBridge หรือแอปปิดอยู่ในขณะนี้
 This phone does not support Bluetooth mouse mode ({0})	โทรศัพท์เครื่องนี้ไม่รองรับโหมดเมาส์ Bluetooth ({0})
 This phone's Back = Back on the screen	ปุ่มกลับของโทรศัพท์นี้ = กลับบนหน้าจอ
@@ -392,7 +395,7 @@ Touchpad	ทัชแพด
 Touchpad connected	เชื่อมต่อทัชแพดแล้ว
 Trackpad for a computer	แทร็กแพดสำหรับคอมพิวเตอร์
 Try again	ลองอีกครั้ง
-Try the other connection method.	ลองใช้วิธีเชื่อมต่ออีกแบบ
+Try again or use the other connection method.	ลองอีกครั้งหรือใช้วิธีเชื่อมต่ออีกแบบ
 Turn it on below — it is required	เปิดด้านล่าง — จำเป็นต้องใช้
 Turn on	เปิด
 Turn on Bluetooth	เปิด Bluetooth
@@ -460,7 +463,7 @@ word	คำ
 {0} fingers {1}	{0} นิ้ว {1}
 {0} min	{0} นาที
 {0} s	{0} วินาที
-• Bluetooth must be on on the computer, and the phone nearby.\n• Does the computer already know this phone (under its old name or as a phone)? Remove it from the computer's Bluetooth list and add it again as “{0}”.\n• Still nothing — try the other connection method. Now: {1}.	• ต้องเปิด Bluetooth บนคอมพิวเตอร์ และวางโทรศัพท์ไว้ใกล้ ๆ\n• คอมพิวเตอร์รู้จักโทรศัพท์นี้อยู่แล้ว (ด้วยชื่อเดิมหรือในฐานะโทรศัพท์) หรือไม่ ให้ลบออกจากรายการ Bluetooth ของคอมพิวเตอร์ แล้วเพิ่มใหม่ในชื่อ “{0}”\n• ยังไม่ได้ ลองใช้วิธีเชื่อมต่ออีกแบบ ตอนนี้: {1}
+• Turn on Bluetooth on the computer and keep the phone nearby.\n• In Windows 11, select “Show all devices” in the add window if it's there.\n• Does the computer already know this phone (under its old name or as a phone)? Remove it from the computer's Bluetooth list and add it again as “{0}”.\n• Still nothing — try the other connection method. Now: {1}.	• เปิด Bluetooth บนคอมพิวเตอร์ และวางโทรศัพท์ไว้ใกล้ ๆ\n• ใน Windows 11 ให้เลือก “แสดงอุปกรณ์ทั้งหมด” ในหน้าต่างเพิ่มอุปกรณ์ หากมี\n• คอมพิวเตอร์รู้จักโทรศัพท์นี้อยู่แล้ว (ด้วยชื่อเดิมหรือในฐานะโทรศัพท์) หรือไม่ ให้ลบออกจากรายการ Bluetooth ของคอมพิวเตอร์ แล้วเพิ่มใหม่ในชื่อ “{0}”\n• ยังไม่ได้ ลองใช้วิธีเชื่อมต่ออีกแบบ ตอนนี้: {1}
 ← Desktop	← เดสก์ท็อป
 ① Screen — the pad is the screen\na touch lands where you touch\nswipe — scroll · tap — click · double tap — like\nhold — the finger stays down · hold and slide — drag\n	① หน้าจอ — แพดคือหน้าจอ\nแตะตรงไหน ก็แตะตรงนั้นบนหน้าจอ\nปัด — เลื่อน · แตะ — คลิก · แตะสองครั้ง — ถูกใจ\nค้างนิ้วไว้ — นิ้วค้างอยู่บนหน้าจอ · ค้างแล้วเลื่อน — ลาก\n
 ② Mouse\n1 finger — cursor · double tap — click\ntriple tap — double click (like)\nhold — long press\ndouble tap & drag — drag\n	② เมาส์\n1 นิ้ว — เคอร์เซอร์ · แตะสองครั้ง — คลิก\nแตะสามครั้ง — ดับเบิลคลิก (ถูกใจ)\nค้างนิ้วไว้ — กดค้าง\nแตะสองครั้งแล้วลาก — ลาก\n

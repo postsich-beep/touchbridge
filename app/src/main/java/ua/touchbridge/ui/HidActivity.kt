@@ -70,7 +70,7 @@ class HidActivity : Base(), Hid.Listener, HidTrack.Ui {
         bar.addView(dot, LinearLayout.LayoutParams(dpi(10f), dpi(10f)).apply { rightMargin = dpi(12f) })
         val texts = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
         title = Ui.text(this, "", 16f, C.TEXT, Ui.bold).apply { maxLines = 1; ellipsize = android.text.TextUtils.TruncateAt.END }
-        sub = Ui.text(this, "", 12f, C.DIM).apply { maxLines = 1 }
+        sub = Ui.text(this, "", 12f, C.DIM).apply { maxLines = 2; ellipsize = android.text.TextUtils.TruncateAt.END }
         texts.addView(title); texts.addView(sub)
         bar.addView(texts, Ui.lp(0, -2, 1f))
         proPill = Ui.text(this, "PRO", 12f, C.BG, Ui.bold).apply {
@@ -148,11 +148,17 @@ class HidActivity : Base(), Hid.Listener, HidTrack.Ui {
         Pro.listen(proListener)
         applySettings()
         toSettings = false
-        if (parked != null && parked === hid) {
+        val h = hid
+        // способ подключения сменили в настройках (в том числе ушли оттуда «Домой» и вернулись) — экран заново,
+        // с новым способом; старый канал остановится в onStop
+        if (h != null && h.le != HidLink.useLe(this, prefs)) {
+            if (parked === h) parked = null
+            recreate()
+            return
+        }
+        if (parked != null && parked === h) {
             // вернулись из настроек компьютера — профиль Bluetooth так и работал
             parked = null
-            // а способ подключения там сменили — экран заново, с новым способом (старый остановится в onStop)
-            if (hid?.le != HidLink.useLe(this, prefs)) { recreate(); return }
             render()
             return
         }
@@ -161,13 +167,22 @@ class HidActivity : Base(), Hid.Listener, HidTrack.Ui {
             surface.message = title.text.toString()
             return
         }
-        if (!Bt.hasPermissions(this, forScan = false, forAdvertise = true)) {
-            requestPermissions(Bt.permissions(forScan = false, forAdvertise = true), 1)
+        if (!Bt.hasPermissions(this, forScan = SCAN, forAdvertise = true)) {
+            requestPermissions(Bt.permissions(forScan = SCAN, forAdvertise = true), 1)
             return
         }
+        if (lastError == PERM) lastError = null
         hid?.start()
         render()
     }
+
+    /** Разрешение «Устройства поблизости»: спросить ещё раз или, если Android больше не спрашивает, — в настройки приложения. */
+    private fun askPermission() {
+        if (permDenied) {
+            try { startActivity(Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS, android.net.Uri.fromParts("package", packageName, null))) } catch (_: Exception) {}
+        } else requestPermissions(Bt.permissions(forScan = SCAN, forAdvertise = true), 1)
+    }
+    private var permDenied = false
 
     override fun onStop() {
         super.onStop()
@@ -201,12 +216,23 @@ class HidActivity : Base(), Hid.Listener, HidTrack.Ui {
 
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
-        if (requestCode == 1 && grantResults.isNotEmpty() && grantResults.all { it == PackageManager.PERMISSION_GRANTED }) { hid?.start(); render() }
+        if (requestCode != 1) return
+        if (grantResults.isNotEmpty() && grantResults.all { it == PackageManager.PERMISSION_GRANTED }) {
+            if (lastError == PERM) lastError = null
+            hid?.start()
+        } else {
+            lastError = PERM
+            // «Больше не спрашивать» — дальше только через настройки приложения
+            permDenied = permissions.none { shouldShowRequestPermissionRationale(it) }
+        }
+        render()
     }
 
     override fun onHidState(registered: Boolean, host: BluetoothDevice?, connecting: Boolean) {
         if (host == null) { engine.cancel(); track?.reset() }
-        if (registered || host != null) lastError = null
+        // ошибка снимается, когда всё заработало: LE — когда телефон снова виден (объявление могло не начаться)
+        val h = hid
+        if (host != null || (registered && (h == null || !h.le || h.visible))) { if (lastError != PERM) lastError = null }
         applySettings()
         render()
     }
@@ -222,10 +248,10 @@ class HidActivity : Base(), Hid.Listener, HidTrack.Ui {
         AlertDialog.Builder(this, ua.touchbridge.R.style.Theme_TB_Dialog)
             .setTitle(tr("Компьютер не принял телефон", "Комп'ютер не прийняв телефон", "The computer didn't accept the phone"))
             .setMessage(trf(
-                "Так бывает, если телефон уже был сопряжён с этим компьютером раньше.\n\n1. На компьютере удалите «{0}» из списка Bluetooth-устройств.\n2. На телефоне забудьте «{1}» в настройках Bluetooth.\n3. Добавьте телефон на компьютере заново — по шагам на этом экране.",
-                "Так буває, якщо телефон уже був сполучений із цим комп'ютером раніше.\n\n1. На комп'ютері видаліть «{0}» зі списку Bluetooth-пристроїв.\n2. На телефоні забудьте «{1}» у налаштуваннях Bluetooth.\n3. Додайте телефон на комп'ютері заново — за кроками на цьому екрані.",
-                "This happens when the phone was paired with this computer before.\n\n1. On the computer, remove “{0}” from the Bluetooth devices list.\n2. On the phone, forget “{1}” in Bluetooth settings.\n3. Add the phone on the computer again — follow the steps on this screen.",
-                Bt.myName(this), Bt.deviceName(device)))
+                "Сопряжение не прошло. Так бывает, если запрос не подтвердили вовремя или телефон уже был сопряжён с этим компьютером раньше.\n\n1. На компьютере удалите «{0}» из списка Bluetooth-устройств.\n2. На телефоне забудьте «{1}» в настройках Bluetooth и вернитесь в это приложение.\n3. Добавьте телефон на компьютере заново — по шагам на этом экране.",
+                "Створення пари не вдалося. Так буває, якщо запит не підтвердили вчасно або телефон уже був у парі з цим комп'ютером раніше.\n\n1. На комп'ютері видаліть «{0}» зі списку Bluetooth-пристроїв.\n2. На телефоні забудьте «{1}» у налаштуваннях Bluetooth і поверніться в цей застосунок.\n3. Додайте телефон на комп'ютері заново — за кроками на цьому екрані.",
+                "Pairing didn't go through. This happens when the request wasn't confirmed in time or the phone was paired with this computer before.\n\n1. On the computer, remove “{0}” from the Bluetooth devices list.\n2. On the phone, forget “{1}” in Bluetooth settings and come back to this app.\n3. Add the phone on the computer again — follow the steps on this screen.",
+                phoneNames(), Bt.deviceName(device)))
             .setNegativeButton(tr("Настройки Bluetooth телефона", "Налаштування Bluetooth телефона", "Phone Bluetooth settings")) { _, _ -> openBtSettings() }
             .setPositiveButton(tr("Готово", "Готово", "Done"), null)
             .show()
@@ -255,8 +281,18 @@ class HidActivity : Base(), Hid.Listener, HidTrack.Ui {
         surface.message = null
         connectBox.visibility = View.VISIBLE
         connectBox.removeAllViews()
+        if (lastError == HidLe.OFF && Bt.isOn(this)) lastError = null
         val err = lastError
-        if (err == HidLe.OFF || !Bt.isOn(this)) {
+        if (err == PERM) {
+            title.text = tr("Нужно разрешение", "Потрібен дозвіл", "Permission needed")
+            sub.text = ""
+            connectBox.add(Ui.text(this, tr("Разрешите доступ к устройствам поблизости — без него телефон не может стать Bluetooth-мышью.",
+                "Дозвольте доступ до пристроїв поблизу — без нього телефон не може стати Bluetooth-мишею.",
+                "Allow access to nearby devices — without it the phone can't act as a Bluetooth mouse."), 14f, C.DIM))
+            connectBox.add(chips(chipButton(tr("Разрешить", "Дозволити", "Allow"), primary = true) { askPermission() }), 10f)
+            return
+        }
+        if (!Bt.isOn(this)) {
             title.text = tr("Bluetooth выключен", "Bluetooth вимкнено", "Bluetooth is off")
             sub.text = ""
             connectBox.add(chips(chipButton(tr("Включить Bluetooth", "Увімкнути Bluetooth", "Turn on Bluetooth"), primary = true) {
@@ -267,9 +303,11 @@ class HidActivity : Base(), Hid.Listener, HidTrack.Ui {
         if (err != null) {
             title.text = tr("Не получилось", "Не вийшло", "Didn't work")
             sub.text = ""
-            connectBox.add(Ui.text(this, trf("Этот телефон не поддерживает режим Bluetooth-мыши ({0})", "Цей телефон не підтримує режим Bluetooth-миші ({0})", "This phone does not support Bluetooth mouse mode ({0})", err) +
-                " " + tr("Попробуйте другой способ подключения.", "Спробуйте інший спосіб підключення.", "Try the other connection method."), 14f, C.DIM))
-            connectBox.add(chips(chipButton(tr("Другой способ", "Інший спосіб", "Other method"), primary = true) { switchLink() }), 10f)
+            connectBox.add(Ui.text(this, trf("Не удалось включить режим Bluetooth-мыши ({0}).", "Не вдалося ввімкнути режим Bluetooth-миші ({0}).", "Couldn't start Bluetooth mouse mode ({0}).", err) +
+                " " + tr("Попробуйте ещё раз или другой способ подключения.", "Спробуйте ще раз або інший спосіб підключення.", "Try again or use the other connection method."), 14f, C.DIM))
+            connectBox.add(chips(
+                chipButton(tr("Повторить", "Повторити", "Try again"), primary = true) { lastError = null; hid?.stop(); hid?.start(); render() },
+                chipButton(tr("Другой способ", "Інший спосіб", "Other method")) { switchLink() }), 10f)
             return
         }
 
@@ -278,7 +316,7 @@ class HidActivity : Base(), Hid.Listener, HidTrack.Ui {
         when {
             joining != null -> {
                 title.text = trf("Подключается {0}…", "Підключається {0}…", "Connecting {0}…", Bt.deviceName(joining))
-                sub.text = tr("Подтвердите сопряжение на телефоне и компьютере", "Підтвердьте сполучення на телефоні й комп'ютері", "Confirm pairing on the phone and the computer")
+                sub.text = tr("Подтвердите сопряжение на телефоне и компьютере", "Підтвердьте створення пари на телефоні й комп'ютері", "Confirm pairing on the phone and the computer")
             }
             !h.registered -> {
                 title.text = tr("Запускаю…", "Запускаю…", "Starting…")
@@ -291,16 +329,20 @@ class HidActivity : Base(), Hid.Listener, HidTrack.Ui {
             }
         }
 
-        // как подключить — по шагам
+        // как подключить — по шагам; кнопки ОС меняют шаг 1 (и профиль жестов — это та же настройка)
         connectBox.add(Ui.text(this, tr("Как подключить", "Як підключити", "How to connect"), 14f, C.TEXT, Ui.bold))
+        val shown = Computer.effective(prefs.compOs, null)
+        connectBox.add(chips(*listOf(Computer.WIN, Computer.MAC, Computer.TV, Computer.LINUX).map { o ->
+            chipButton(osName(o), primary = o == shown) { prefs.compOs = o; applySettings(); render() }
+        }.toTypedArray()), 6f)
         var n = 0
         if (!h.le) connectBox.add(step(++n, tr("Нажмите «Сделать видимым» ниже", "Натисніть «Зробити видимим» нижче", "Tap “Make visible” below")), 6f)
-        connectBox.add(step(++n, osStep(os)), 6f)
+        connectBox.add(step(++n, osStep(shown)), 6f)
         connectBox.add(step(++n, trf("В списке выберите «{0}»", "У списку виберіть «{0}»", "Pick “{0}” in the list", name)), 6f)
-        connectBox.add(step(++n, tr("Подтвердите сопряжение на телефоне и компьютере", "Підтвердьте сполучення на телефоні й комп'ютері", "Confirm pairing on the phone and the computer")), 6f)
-        connectBox.add(Ui.text(this, tr("Дальше компьютер подключается сам, как только вы открываете этот экран",
-            "Далі комп'ютер підключається сам, щойно ви відкриваєте цей екран",
-            "After that the computer connects by itself whenever you open this screen"), 13f, C.DIM), 8f)
+        connectBox.add(step(++n, tr("Подтвердите сопряжение на телефоне и компьютере", "Підтвердьте створення пари на телефоні й комп'ютері", "Confirm pairing on the phone and the computer")), 6f)
+        connectBox.add(Ui.text(this, tr("Запрос на телефоне может прийти уведомлением — нажмите на него. Дальше компьютер подключается сам, как только вы открываете этот экран.",
+            "Запит на телефоні може прийти сповіщенням — натисніть на нього. Далі комп'ютер підключається сам, щойно ви відкриваєте цей екран.",
+            "On the phone the request may come as a notification — tap it. After that the computer connects by itself whenever you open this screen."), 13f, C.DIM), 8f)
 
         val row = ArrayList<View>()
         if (!h.le) row.add(chipButton(tr("Сделать видимым (2 мин)", "Зробити видимим (2 хв)", "Make visible (2 min)"), primary = true) {
@@ -317,6 +359,13 @@ class HidActivity : Base(), Hid.Listener, HidTrack.Ui {
             for (d in sorted) row.add(chipButton(Bt.deviceName(d)) { h.connect(d); Ui.toast(this, tr("Подключаюсь…", "Підключаюся…", "Connecting…")) })
         }
         connectBox.add(chips(*row.toTypedArray()), 10f)
+    }
+
+    /** Как телефон может называться в списке компьютера: «TouchBridge» и настоящее имя, если оно сейчас подменено. */
+    private fun phoneNames(): String {
+        val real = prefs.btNameBackup
+        val now = Bt.myName(this)
+        return if (real.isNotEmpty() && real != now) "$now / $real" else now
     }
 
     /** Ряд кнопок с прокруткой вбок (каждый раз новый — старый ряд уходит вместе с connectBox.removeAllViews). */
@@ -340,9 +389,11 @@ class HidActivity : Base(), Hid.Listener, HidTrack.Ui {
     /** Где на этом компьютере добавляют Bluetooth-устройство. */
     private fun osStep(os: String): String = when (os) {
         Computer.MAC -> tr("На Mac откройте Системные настройки → Bluetooth", "На Mac відкрийте Системні параметри → Bluetooth", "On the Mac open System Settings → Bluetooth")
-        Computer.TV -> tr("На телевизоре: Настройки → Пульты и аксессуары → «Добавить аксессуар»", "На телевізорі: Налаштування → Пульти й аксесуари → «Додати аксесуар»", "On the TV: Settings → Remotes & Accessories → “Add accessory”")
+        Computer.TV -> tr("На телевизоре: Настройки → Пульты и аксессуары → добавить аксессуар", "На телевізорі: Налаштування → Пульти й аксесуари → додати аксесуар", "On the TV: Settings → Remotes & Accessories → pair an accessory")
         Computer.LINUX -> tr("На компьютере откройте настройки Bluetooth", "На комп'ютері відкрийте налаштування Bluetooth", "On the computer open Bluetooth settings")
-        else -> tr("На компьютере: Параметры → Bluetooth → «Добавить устройство» → Bluetooth", "На комп'ютері: Параметри → Bluetooth → «Додати пристрій» → Bluetooth", "On the computer: Settings → Bluetooth → “Add device” → Bluetooth")
+        else -> tr("На компьютере: Параметры → Bluetooth и устройства (в Windows 10 — Устройства) → «Добавить устройство» → Bluetooth",
+            "На комп'ютері: Настройки → Bluetooth і пристрої (у Windows 10 — Пристрої) → «Додати пристрій» → Bluetooth",
+            "On the computer: Settings → Bluetooth & devices (Windows 10: Devices) → “Add device” → Bluetooth")
     }
 
     /** «Не появляется?» — частые причины и другой способ подключения. */
@@ -351,9 +402,9 @@ class HidActivity : Base(), Hid.Listener, HidTrack.Ui {
         AlertDialog.Builder(this, ua.touchbridge.R.style.Theme_TB_Dialog)
             .setTitle(tr("Не появляется?", "Не з'являється?", "Not showing up?"))
             .setMessage(trf(
-                "• Bluetooth на компьютере должен быть включён, телефон — рядом.\n• Компьютер уже знает этот телефон (под старым именем или как телефон)? Удалите его из списка Bluetooth на компьютере и добавьте заново как «{0}».\n• Не помогло — попробуйте другой способ подключения. Сейчас: {1}.",
-                "• Bluetooth на комп'ютері має бути ввімкнено, телефон — поруч.\n• Комп'ютер уже знає цей телефон (під старим ім'ям або як телефон)? Видаліть його зі списку Bluetooth на комп'ютері й додайте заново як «{0}».\n• Не допомогло — спробуйте інший спосіб підключення. Зараз: {1}.",
-                "• Bluetooth must be on on the computer, and the phone nearby.\n• Does the computer already know this phone (under its old name or as a phone)? Remove it from the computer's Bluetooth list and add it again as “{0}”.\n• Still nothing — try the other connection method. Now: {1}.",
+                "• Включите Bluetooth на компьютере, телефон держите рядом.\n• В Windows 11 в окне добавления нажмите «Показать все устройства», если он есть.\n• Компьютер уже знает этот телефон (под старым именем или как телефон)? Удалите его из списка Bluetooth на компьютере и добавьте заново как «{0}».\n• Не помогло — попробуйте другой способ подключения. Сейчас: {1}.",
+                "• Увімкніть Bluetooth на комп'ютері, телефон тримайте поруч.\n• У Windows 11 у вікні додавання натисніть «Показати всі пристрої», якщо є.\n• Комп'ютер уже знає цей телефон (під старим ім'ям або як телефон)? Видаліть його зі списку Bluetooth на комп'ютері й додайте заново як «{0}».\n• Не допомогло — спробуйте інший спосіб підключення. Зараз: {1}.",
+                "• Turn on Bluetooth on the computer and keep the phone nearby.\n• In Windows 11, select “Show all devices” in the add window if it's there.\n• Does the computer already know this phone (under its old name or as a phone)? Remove it from the computer's Bluetooth list and add it again as “{0}”.\n• Still nothing — try the other connection method. Now: {1}.",
                 Bt.myName(this), linkName(h.le)))
             .setNeutralButton(tr("Другой способ", "Інший спосіб", "Other method")) { _, _ -> switchLink() }
             .setNegativeButton(tr("Настройки Bluetooth телефона", "Налаштування Bluetooth телефона", "Phone Bluetooth settings")) { _, _ -> openBtSettings() }
@@ -543,6 +594,11 @@ class HidActivity : Base(), Hid.Listener, HidTrack.Ui {
 
         /** Ни одного окна приложения не видно — отпустить Bluetooth-мышь (App). */
         fun release() { parked?.stop(); parked = null }
+
+        /** Ошибка «нет разрешения Устройства поблизости» (своя, не от канала). */
+        private const val PERM = "perm"
+        /** Android 12+: просим и «поиск» (та же группа «Устройства поблизости», отдельного окна нет) — нужен для окна сопряжения. */
+        private val SCAN = Build.VERSION.SDK_INT >= 31
 
         /** Название способа подключения для подсказок и настроек. */
         fun linkName(le: Boolean): String = if (le) tr("Bluetooth LE — компьютер сам находит телефон-мышь", "Bluetooth LE — комп'ютер сам знаходить телефон-мишу", "Bluetooth LE — the computer finds the phone as a mouse")

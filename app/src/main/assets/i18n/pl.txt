@@ -14,9 +14,9 @@ Accessibility → TouchBridge → On	Ułatwienia dostępu → TouchBridge → W�
 Add and remove like quick-settings tiles	Dodawaj i usuwaj jak kafelki szybkich ustawień
 Add to bottom	Dodawaj na dół
 Add to top	Dodawaj na górę
-After that the computer connects by itself whenever you open this screen	Potem komputer łączy się sam, gdy tylko otworzysz ten ekran
 Allow	Zezwól
 Allow TouchBridge to control this device	Zezwól TouchBridge na sterowanie tym urządzeniem
+Allow access to nearby devices — without it the phone can't act as a Bluetooth mouse.	Zezwól na dostęp do urządzeń w pobliżu — bez tego telefon nie może działać jako mysz Bluetooth.
 Allow finding devices	Zezwól na wyszukiwanie urządzeń
 Allowed touchpads	Dozwolone touchpady
 Also accept the pad on the same Wi‑Fi	Akceptuj touchpad także w tej samej sieci Wi‑Fi
@@ -82,6 +82,7 @@ Control service	Usługa sterowania
 Copy	Kopiuj
 Could not open	Nie udało się otworzyć
 Couldn't connect. Please try again	Nie udało się połączyć. Spróbuj ponownie
+Couldn't start Bluetooth mouse mode ({0}).	Nie udało się włączyć trybu myszy Bluetooth ({0}).
 Cursor size	Rozmiar kursora
 Cursor smoothing	Płynność kursora
 Cursor speed	Szybkość kursora
@@ -227,11 +228,12 @@ Off: content follows the fingers, like a Mac	Wył.: treść podąża za palcami,
 Off: volume down — next, up — previous	Wył.: ciszej — następny, głośniej — poprzedni
 On	Włączone
 On the Mac open System Settings → Bluetooth	Na Macu otwórz Ustawienia systemowe → Bluetooth
-On the TV: Settings → Remotes & Accessories → “Add accessory”	Na telewizorze: Ustawienia → Piloty i akcesoria → „Dodaj akcesorium”
+On the TV: Settings → Remotes & Accessories → pair an accessory	Na telewizorze: Ustawienia → Piloty i akcesoria → sparuj akcesorium
 On the computer open Bluetooth settings	Na komputerze otwórz ustawienia Bluetooth
 On the computer, Mac or TV open Bluetooth settings → “Add device” and pick “{0}”. Or tap the computer below if it was connected before.	Na komputerze, Macu lub telewizorze otwórz ustawienia Bluetooth → „Dodaj urządzenie” i wybierz „{0}”. Albo dotknij komputera poniżej, jeśli był już połączony.
-On the computer: Settings → Bluetooth → “Add device” → Bluetooth	Na komputerze: Ustawienia → Bluetooth → „Dodaj urządzenie” → Bluetooth
+On the computer: Settings → Bluetooth & devices (Windows 10: Devices) → “Add device” → Bluetooth	Na komputerze: Ustawienia → Bluetooth i urządzenia (Windows 10: Urządzenia) → „Dodaj urządzenie” → Bluetooth
 On the other device open TouchBridge → “Screen”. It shows its name and becomes visible. The screen will ask for a one-time code.	Na drugim urządzeniu otwórz TouchBridge → „Ekran”. Pokaże swoją nazwę i stanie się widoczne. Ekran poprosi o jednorazowy kod.
+On the phone the request may come as a notification — tap it. After that the computer connects by itself whenever you open this screen.	Prośba na telefonie może przyjść jako powiadomienie — stuknij je. Potem komputer łączy się sam, gdy tylko otworzysz ten ekran.
 On the screen device open TouchBridge and tap “Connect a new touchpad”	Na urządzeniu-ekranie otwórz TouchBridge i dotknij „Połącz nowy touchpad”
 One purchase, forever, on all your devices with this Google account.	Jeden zakup, na zawsze, na wszystkich twoich urządzeniach z tym kontem Google.
 One-time purchase	Jednorazowy zakup
@@ -246,8 +248,10 @@ Opening: 	Otwieram:
 Optional: shows who is connected, with a Disconnect button	Opcjonalne: pokazuje, kto jest połączony, z przyciskiem „Odłącz”
 Other devices	Inne urządzenia
 Other method	Inny sposób
+Pairing didn't go through. This happens when the request wasn't confirmed in time or the phone was paired with this computer before.\n\n1. On the computer, remove “{0}” from the Bluetooth devices list.\n2. On the phone, forget “{1}” in Bluetooth settings and come back to this app.\n3. Add the phone on the computer again — follow the steps on this screen.	Parowanie się nie udało. Tak bywa, gdy prośby nie potwierdzono na czas albo telefon był już wcześniej sparowany z tym komputerem.\n\n1. Na komputerze usuń „{0}” z listy urządzeń Bluetooth.\n2. Na telefonie zapomnij „{1}” w ustawieniach Bluetooth i wróć do tej aplikacji.\n3. Dodaj telefon na komputerze od nowa według kroków na tym ekranie.
 Paste	Wklej
 Payment is still in progress — Pro turns on once Play confirms it.	Płatność jest w toku — Pro włączy się, gdy Play ją potwierdzi.
+Permission needed	Potrzebne uprawnienie
 Phone Bluetooth settings	Ustawienia Bluetooth telefonu
 Pick “{0}” in the list	Wybierz „{0}” z listy
 Pinch to zoom is in Pro	Powiększanie szczypaniem jest w Pro
@@ -365,7 +369,6 @@ This device as the screen	To urządzenie jako ekran
 This device becomes a touchpad and remote in your hand.	To urządzenie stanie się touchpadem i pilotem w twojej dłoni.
 This device is not in Screen role	To urządzenie nie ma roli „Ekran”
 This device will be controlled. Place it where it's easy to watch.	To urządzenie będzie sterowane. Postaw je tam, gdzie dobrze je widać.
-This happens when the phone was paired with this computer before.\n\n1. On the computer, remove “{0}” from the Bluetooth devices list.\n2. On the phone, forget “{1}” in Bluetooth settings.\n3. Add the phone on the computer again — follow the steps on this screen.	Tak bywa, gdy telefon był już wcześniej sparowany z tym komputerem.\n\n1. Na komputerze usuń „{0}” z listy urządzeń Bluetooth.\n2. Na telefonie zapomnij „{1}” w ustawieniach Bluetooth.\n3. Dodaj telefon na komputerze od nowa według kroków na tym ekranie.
 This isn't a TouchBridge screen, or it is closed right now	To nie jest ekran TouchBridge albo jest teraz zamknięty
 This phone does not support Bluetooth mouse mode ({0})	Ten telefon nie obsługuje trybu myszy Bluetooth ({0})
 This phone's Back = Back on the screen	Wstecz na tym telefonie = Wstecz na ekranie
@@ -392,7 +395,7 @@ Touchpad	Touchpad
 Touchpad connected	Touchpad połączony
 Trackpad for a computer	Gładzik do komputera
 Try again	Spróbuj ponownie
-Try the other connection method.	Spróbuj innego sposobu połączenia.
+Try again or use the other connection method.	Spróbuj ponownie albo użyj innego sposobu połączenia.
 Turn it on below — it is required	Włącz ją poniżej — jest wymagana
 Turn on	Włącz
 Turn on Bluetooth	Włącz Bluetooth
@@ -460,7 +463,7 @@ word	słowo
 {0} fingers {1}	{0} palce {1}
 {0} min	{0} min
 {0} s	{0} s
-• Bluetooth must be on on the computer, and the phone nearby.\n• Does the computer already know this phone (under its old name or as a phone)? Remove it from the computer's Bluetooth list and add it again as “{0}”.\n• Still nothing — try the other connection method. Now: {1}.	• Bluetooth w komputerze musi być włączony, a telefon w pobliżu.\n• Komputer zna już ten telefon (pod starą nazwą albo jako telefon)? Usuń go z listy Bluetooth na komputerze i dodaj ponownie jako „{0}”.\n• Nadal nic — spróbuj innego sposobu połączenia. Teraz: {1}.
+• Turn on Bluetooth on the computer and keep the phone nearby.\n• In Windows 11, select “Show all devices” in the add window if it's there.\n• Does the computer already know this phone (under its old name or as a phone)? Remove it from the computer's Bluetooth list and add it again as “{0}”.\n• Still nothing — try the other connection method. Now: {1}.	• Włącz Bluetooth na komputerze i trzymaj telefon w pobliżu.\n• W Windows 11 w oknie dodawania wybierz „Pokaż wszystkie urządzenia”, jeśli jest.\n• Komputer zna już ten telefon (pod starą nazwą albo jako telefon)? Usuń go z listy Bluetooth na komputerze i dodaj ponownie jako „{0}”.\n• Nadal nic — spróbuj innego sposobu połączenia. Teraz: {1}.
 ← Desktop	← Pulpit
 ① Screen — the pad is the screen\na touch lands where you touch\nswipe — scroll · tap — click · double tap — like\nhold — the finger stays down · hold and slide — drag\n	① Ekran — touchpad jest ekranem\ndotyk trafia tam, gdzie dotykasz\nprzesunięcie — przewijanie · dotknięcie — kliknięcie · podwójne dotknięcie — polubienie\nprzytrzymanie — palec zostaje · przytrzymaj i przesuń — przeciąganie\n
 ② Mouse\n1 finger — cursor · double tap — click\ntriple tap — double click (like)\nhold — long press\ndouble tap & drag — drag\n	② Mysz\n1 palec — kursor · podwójne dotknięcie — kliknięcie\npotrójne dotknięcie — dwuklik (polubienie)\nprzytrzymanie — długie naciśnięcie\npodwójne dotknięcie i przesunięcie — przeciąganie\n

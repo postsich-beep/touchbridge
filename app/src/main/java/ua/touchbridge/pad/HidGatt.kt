@@ -177,11 +177,16 @@ class CccStore(text: String = "") {
 object BtNamePlan {
     const val NAME = "TouchBridge"
 
-    /** Что сделать при входе: (новое сохранённое имя, какое имя поставить или null). */
-    fun enter(current: String?, backup: String): Pair<String, String?> = when {
-        current.isNullOrBlank() -> backup to null              // Bluetooth выключен — имени не узнать
-        current == NAME -> backup to null                      // уже так (или настоящее имя и есть TouchBridge)
-        else -> current to NAME                                // запомнить настоящее имя и сменить
+    /**
+     * Что сделать при входе: (новое сохранённое имя, какое имя поставить или null). [recent] — имя, которое
+     * мы только что вернули: Android меняет имя не мгновенно, и сразу после возврата ещё отдаёт «TouchBridge».
+     */
+    fun enter(current: String?, backup: String, recent: String? = null): Pair<String, String?> = when {
+        current.isNullOrBlank() -> backup to null                                    // Bluetooth выключен — имени не узнать
+        current == NAME && backup.isEmpty() && !recent.isNullOrBlank() && recent != NAME ->
+            recent to NAME                                                           // вернули только что — снова сменить
+        current == NAME -> backup to null                                            // уже так (или настоящее имя и есть TouchBridge)
+        else -> current to NAME                                                      // запомнить настоящее имя и сменить
     }
 
     /** Что сделать при выходе: (новое сохранённое имя, какое имя вернуть или null). */
@@ -189,6 +194,8 @@ object BtNamePlan {
         backup.isEmpty() -> "" to null                         // ничего не меняли
         current.isNullOrBlank() -> backup to null              // Bluetooth выключен — вернём в другой раз
         current == NAME -> "" to backup                        // вернуть настоящее имя
+        // смену на TouchBridge Android ещё не применил — поставить настоящее имя ещё раз, чтобы она не «доехала»
+        current == backup -> "" to backup
         else -> "" to null                                     // имя уже сменили вручную — не трогаем
     }
 }

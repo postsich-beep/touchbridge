@@ -14,9 +14,9 @@ Accessibility → TouchBridge → On	Hỗ trợ tiếp cận → TouchBridge →
 Add and remove like quick-settings tiles	Thêm và xóa giống như các ô Cài đặt nhanh
 Add to bottom	Thêm vào dưới
 Add to top	Thêm vào trên
-After that the computer connects by itself whenever you open this screen	Sau đó máy tính tự kết nối mỗi khi bạn mở màn hình này
 Allow	Cho phép
 Allow TouchBridge to control this device	Cho phép TouchBridge điều khiển thiết bị này
+Allow access to nearby devices — without it the phone can't act as a Bluetooth mouse.	Cho phép truy cập thiết bị ở gần — nếu không, điện thoại không thể làm chuột Bluetooth.
 Allow finding devices	Cho phép tìm thiết bị
 Allowed touchpads	Bàn di chuột được phép
 Also accept the pad on the same Wi‑Fi	Cũng chấp nhận bàn di chuột trên cùng mạng Wi‑Fi
@@ -82,6 +82,7 @@ Control service	Dịch vụ điều khiển
 Copy	Sao chép
 Could not open	Không mở được
 Couldn't connect. Please try again	Không kết nối được. Vui lòng thử lại
+Couldn't start Bluetooth mouse mode ({0}).	Không bật được chế độ chuột Bluetooth ({0}).
 Cursor size	Kích thước con trỏ
 Cursor smoothing	Làm mượt con trỏ
 Cursor speed	Tốc độ con trỏ
@@ -227,11 +228,12 @@ Off: content follows the fingers, like a Mac	Tắt: nội dung di chuyển theo 
 Off: volume down — next, up — previous	Tắt: giảm âm lượng — tiếp theo, tăng — trước
 On	Đã bật
 On the Mac open System Settings → Bluetooth	Trên Mac, mở Cài đặt hệ thống → Bluetooth
-On the TV: Settings → Remotes & Accessories → “Add accessory”	Trên TV: Cài đặt → Điều khiển từ xa và phụ kiện → “Thêm phụ kiện”
+On the TV: Settings → Remotes & Accessories → pair an accessory	Trên TV: Cài đặt → Điều khiển từ xa và phụ kiện → ghép nối phụ kiện
 On the computer open Bluetooth settings	Trên máy tính, mở cài đặt Bluetooth
 On the computer, Mac or TV open Bluetooth settings → “Add device” and pick “{0}”. Or tap the computer below if it was connected before.	Trên máy tính, Mac hoặc TV, mở cài đặt Bluetooth → “Thêm thiết bị” rồi chọn “{0}”. Hoặc nhấn vào máy tính bên dưới nếu trước đây đã kết nối.
-On the computer: Settings → Bluetooth → “Add device” → Bluetooth	Trên máy tính: Cài đặt → Bluetooth → “Thêm thiết bị” → Bluetooth
+On the computer: Settings → Bluetooth & devices (Windows 10: Devices) → “Add device” → Bluetooth	Trên máy tính: Cài đặt → Bluetooth & thiết bị (Windows 10: Thiết bị) → “Thêm thiết bị” → Bluetooth
 On the other device open TouchBridge → “Screen”. It shows its name and becomes visible. The screen will ask for a one-time code.	Trên thiết bị kia, mở TouchBridge → “Màn hình”. Thiết bị sẽ hiển thị tên và có thể được tìm thấy. Màn hình sẽ yêu cầu mã dùng một lần.
+On the phone the request may come as a notification — tap it. After that the computer connects by itself whenever you open this screen.	Yêu cầu trên điện thoại có thể đến dưới dạng thông báo — hãy chạm vào đó. Sau đó máy tính tự kết nối mỗi khi bạn mở màn hình này.
 On the screen device open TouchBridge and tap “Connect a new touchpad”	Trên thiết bị màn hình, mở TouchBridge và nhấn “Kết nối bàn di chuột mới”
 One purchase, forever, on all your devices with this Google account.	Mua một lần, dùng mãi mãi trên mọi thiết bị của bạn có tài khoản Google này.
 One-time purchase	Mua một lần
@@ -246,8 +248,10 @@ Opening: 	Đang mở:
 Optional: shows who is connected, with a Disconnect button	Không bắt buộc: hiển thị ai đang kết nối, kèm nút “Ngắt kết nối”
 Other devices	Thiết bị khác
 Other method	Cách khác
+Pairing didn't go through. This happens when the request wasn't confirmed in time or the phone was paired with this computer before.\n\n1. On the computer, remove “{0}” from the Bluetooth devices list.\n2. On the phone, forget “{1}” in Bluetooth settings and come back to this app.\n3. Add the phone on the computer again — follow the steps on this screen.	Ghép nối không thành công. Điều này xảy ra khi yêu cầu không được xác nhận kịp hoặc điện thoại đã từng ghép nối với máy tính này.\n\n1. Trên máy tính, xóa “{0}” khỏi danh sách thiết bị Bluetooth.\n2. Trên điện thoại, quên “{1}” trong cài đặt Bluetooth rồi quay lại ứng dụng này.\n3. Thêm lại điện thoại trên máy tính theo các bước trên màn hình này.
 Paste	Dán
 Payment is still in progress — Pro turns on once Play confirms it.	Thanh toán vẫn đang được xử lý — Pro sẽ bật khi Play xác nhận.
+Permission needed	Cần cấp quyền
 Phone Bluetooth settings	Cài đặt Bluetooth của điện thoại
 Pick “{0}” in the list	Chọn “{0}” trong danh sách
 Pinch to zoom is in Pro	Chụm để thu phóng có trong Pro
@@ -365,7 +369,6 @@ This device as the screen	Thiết bị này làm màn hình
 This device becomes a touchpad and remote in your hand.	Thiết bị này trở thành bàn di chuột và điều khiển trong tay bạn.
 This device is not in Screen role	Thiết bị này không ở vai trò Màn hình
 This device will be controlled. Place it where it's easy to watch.	Thiết bị này sẽ được điều khiển. Hãy đặt ở nơi dễ xem.
-This happens when the phone was paired with this computer before.\n\n1. On the computer, remove “{0}” from the Bluetooth devices list.\n2. On the phone, forget “{1}” in Bluetooth settings.\n3. Add the phone on the computer again — follow the steps on this screen.	Điều này xảy ra khi điện thoại đã từng ghép nối với máy tính này.\n\n1. Trên máy tính, xóa “{0}” khỏi danh sách thiết bị Bluetooth.\n2. Trên điện thoại, quên “{1}” trong cài đặt Bluetooth.\n3. Thêm lại điện thoại trên máy tính theo các bước trên màn hình này.
 This isn't a TouchBridge screen, or it is closed right now	Đây không phải màn hình TouchBridge, hoặc ứng dụng đang đóng
 This phone does not support Bluetooth mouse mode ({0})	Điện thoại này không hỗ trợ chế độ chuột Bluetooth ({0})
 This phone's Back = Back on the screen	Quay lại trên điện thoại này = Quay lại trên màn hình
@@ -392,7 +395,7 @@ Touchpad	Bàn di chuột
 Touchpad connected	Đã kết nối bàn di chuột
 Trackpad for a computer	Bàn di chuột cho máy tính
 Try again	Thử lại
-Try the other connection method.	Hãy thử cách kết nối còn lại.
+Try again or use the other connection method.	Hãy thử lại hoặc dùng cách kết nối còn lại.
 Turn it on below — it is required	Bật ở bên dưới — bắt buộc
 Turn on	Bật
 Turn on Bluetooth	Bật Bluetooth
@@ -460,7 +463,7 @@ word	từ
 {0} fingers {1}	{0} ngón {1}
 {0} min	{0} phút
 {0} s	{0} giây
-• Bluetooth must be on on the computer, and the phone nearby.\n• Does the computer already know this phone (under its old name or as a phone)? Remove it from the computer's Bluetooth list and add it again as “{0}”.\n• Still nothing — try the other connection method. Now: {1}.	• Bluetooth trên máy tính phải bật và điện thoại ở gần.\n• Máy tính đã biết điện thoại này (với tên cũ hoặc là điện thoại)? Xóa nó khỏi danh sách Bluetooth trên máy tính rồi thêm lại với tên “{0}”.\n• Vẫn không được — hãy thử cách kết nối còn lại. Hiện tại: {1}.
+• Turn on Bluetooth on the computer and keep the phone nearby.\n• In Windows 11, select “Show all devices” in the add window if it's there.\n• Does the computer already know this phone (under its old name or as a phone)? Remove it from the computer's Bluetooth list and add it again as “{0}”.\n• Still nothing — try the other connection method. Now: {1}.	• Bật Bluetooth trên máy tính và để điện thoại ở gần.\n• Trên Windows 11, chọn “Hiển thị tất cả thiết bị” trong cửa sổ thêm nếu có.\n• Máy tính đã biết điện thoại này (với tên cũ hoặc là điện thoại)? Xóa nó khỏi danh sách Bluetooth trên máy tính rồi thêm lại với tên “{0}”.\n• Vẫn không được — hãy thử cách kết nối còn lại. Hiện tại: {1}.
 ← Desktop	← Màn hình nền
 ① Screen — the pad is the screen\na touch lands where you touch\nswipe — scroll · tap — click · double tap — like\nhold — the finger stays down · hold and slide — drag\n	① Màn hình — bàn di chuột chính là màn hình\nchạm ở đâu thì chạm đúng chỗ đó\nvuốt — cuộn · nhấn — nhấp · nhấn đúp — thích\ngiữ — ngón tay giữ nguyên · giữ và kéo — kéo thả\n
 ② Mouse\n1 finger — cursor · double tap — click\ntriple tap — double click (like)\nhold — long press\ndouble tap & drag — drag\n	② Chuột\n1 ngón — con trỏ · nhấn đúp — nhấp\nnhấn ba lần — nhấp đúp (thích)\ngiữ — nhấn giữ\nnhấn đúp rồi kéo — kéo thả\n

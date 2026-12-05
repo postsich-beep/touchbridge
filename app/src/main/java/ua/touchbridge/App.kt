@@ -33,7 +33,19 @@ class App : Application() {
         PadLinkService.restoreMusic(this)
         // процесс убили, пока телефон назывался в Bluetooth «TouchBridge» (экран компьютера) — вернуть настоящее имя;
         // если сейчас откроется экран компьютера, он снова сменит имя
-        if (prefs.btNameBackup.isNotEmpty()) ua.touchbridge.core.BtName.leave(this, prefs)
+        if (prefs.btNameBackup.isNotEmpty()) ua.touchbridge.core.BtName.restore(this, prefs)
+        // Bluetooth выключили, пока был открыт экран компьютера, — имя тогда не вернуть; вернём, как только включат
+        val btOn = object : android.content.BroadcastReceiver() {
+            override fun onReceive(c: android.content.Context, i: android.content.Intent) {
+                if (i.getIntExtra(android.bluetooth.BluetoothAdapter.EXTRA_STATE, -1) != android.bluetooth.BluetoothAdapter.STATE_ON) return
+                val p = Prefs(c)
+                if (p.btNameBackup.isNotEmpty()) main.postDelayed({ ua.touchbridge.core.BtName.restore(this@App, p) }, 500)
+            }
+        }
+        val f = android.content.IntentFilter(android.bluetooth.BluetoothAdapter.ACTION_STATE_CHANGED)
+        try {
+            if (android.os.Build.VERSION.SDK_INT >= 33) registerReceiver(btOn, f, android.content.Context.RECEIVER_EXPORTED) else registerReceiver(btOn, f)
+        } catch (_: Exception) {}
         registerActivityLifecycleCallbacks(object : ActivityLifecycleCallbacks {
             override fun onActivityStarted(a: Activity) { started++; main.removeCallbacks(leave) }
             override fun onActivityStopped(a: Activity) {

@@ -14,9 +14,9 @@ Accessibility → TouchBridge → On	无障碍 → TouchBridge → 开启
 Add and remove like quick-settings tiles	像快捷设置图块一样添加和移除
 Add to bottom	添加到底部
 Add to top	添加到顶部
-After that the computer connects by itself whenever you open this screen	之后，每次打开此页面，电脑都会自动连接
 Allow	允许
 Allow TouchBridge to control this device	允许 TouchBridge 控制此设备
+Allow access to nearby devices — without it the phone can't act as a Bluetooth mouse.	请允许访问附近的设备，否则手机无法用作 Bluetooth 鼠标。
 Allow finding devices	允许查找设备
 Allowed touchpads	已授权的触控板
 Also accept the pad on the same Wi‑Fi	同时接受同一 Wi‑Fi 网络中的触控板
@@ -82,6 +82,7 @@ Control service	控制服务
 Copy	复制
 Could not open	无法打开
 Couldn't connect. Please try again	无法连接，请重试
+Couldn't start Bluetooth mouse mode ({0}).	无法启动 Bluetooth 鼠标模式（{0}）。
 Cursor size	光标大小
 Cursor smoothing	光标平滑
 Cursor speed	光标速度
@@ -227,11 +228,12 @@ Off: content follows the fingers, like a Mac	关闭时：内容跟随手指移�
 Off: volume down — next, up — previous	关闭时：音量减 — 下一个，音量加 — 上一个
 On	已开启
 On the Mac open System Settings → Bluetooth	在 Mac 上打开系统设置 → 蓝牙
-On the TV: Settings → Remotes & Accessories → “Add accessory”	在电视上：设置 → 遥控器和配件 → “添加配件”
+On the TV: Settings → Remotes & Accessories → pair an accessory	在电视上：设置 → 遥控器和配件 → 配对配件
 On the computer open Bluetooth settings	在电脑上打开蓝牙设置
 On the computer, Mac or TV open Bluetooth settings → “Add device” and pick “{0}”. Or tap the computer below if it was connected before.	在电脑、Mac 或电视上打开 Bluetooth 设置 → “添加设备”，然后选择“{0}”。如果之前连接过，也可以点按下方的电脑。
-On the computer: Settings → Bluetooth → “Add device” → Bluetooth	在电脑上：设置 → 蓝牙 → “添加设备” → 蓝牙
+On the computer: Settings → Bluetooth & devices (Windows 10: Devices) → “Add device” → Bluetooth	在电脑上：设置 → 蓝牙和设备（Windows 10：设备）→“添加设备”→ 蓝牙
 On the other device open TouchBridge → “Screen”. It shows its name and becomes visible. The screen will ask for a one-time code.	在另一台设备上打开 TouchBridge → “屏幕”。它会显示自己的名称并变为可见。屏幕会要求输入一次性配对码。
+On the phone the request may come as a notification — tap it. After that the computer connects by itself whenever you open this screen.	手机上的请求可能以通知形式出现，请点按通知。之后，每次打开此页面，电脑都会自动连接。
 On the screen device open TouchBridge and tap “Connect a new touchpad”	请在屏幕设备上打开 TouchBridge，然后点按“连接新触控板”
 One purchase, forever, on all your devices with this Google account.	一次购买，永久有效，适用于使用此 Google 账号的所有设备。
 One-time purchase	一次性购买
@@ -246,8 +248,10 @@ Opening: 	正在打开：
 Optional: shows who is connected, with a Disconnect button	可选：显示已连接的设备，并提供“断开连接”按钮
 Other devices	其他设备
 Other method	另一种方式
+Pairing didn't go through. This happens when the request wasn't confirmed in time or the phone was paired with this computer before.\n\n1. On the computer, remove “{0}” from the Bluetooth devices list.\n2. On the phone, forget “{1}” in Bluetooth settings and come back to this app.\n3. Add the phone on the computer again — follow the steps on this screen.	配对没有完成。如果没有及时确认请求，或这部手机以前和这台电脑配对过，就会出现这种情况。\n\n1. 在电脑上，从 Bluetooth 设备列表中删除“{0}”。\n2. 在手机上，于 Bluetooth 设置中取消配对“{1}”，然后回到本应用。\n3. 按本页的步骤，在电脑上重新添加手机。
 Paste	粘贴
 Payment is still in progress — Pro turns on once Play confirms it.	付款仍在处理中 — Play 确认后 Pro 会自动开启。
+Permission needed	需要权限
 Phone Bluetooth settings	手机的 Bluetooth 设置
 Pick “{0}” in the list	在列表中选择“{0}”
 Pinch to zoom is in Pro	双指张合缩放为 Pro 功能
@@ -365,7 +369,6 @@ This device as the screen	此设备用作屏幕时
 This device becomes a touchpad and remote in your hand.	这台设备将成为您手中的触控板和遥控器。
 This device is not in Screen role	此设备不是“屏幕”角色
 This device will be controlled. Place it where it's easy to watch.	这台设备将被控制。请把它放在便于观看的位置。
-This happens when the phone was paired with this computer before.\n\n1. On the computer, remove “{0}” from the Bluetooth devices list.\n2. On the phone, forget “{1}” in Bluetooth settings.\n3. Add the phone on the computer again — follow the steps on this screen.	如果这部手机以前和这台电脑配对过，就会出现这种情况。\n\n1. 在电脑上，从 Bluetooth 设备列表中删除“{0}”。\n2. 在手机上，于 Bluetooth 设置中取消配对“{1}”。\n3. 按本页的步骤，在电脑上重新添加手机。
 This isn't a TouchBridge screen, or it is closed right now	这不是 TouchBridge 屏幕，或者它目前已关闭
 This phone does not support Bluetooth mouse mode ({0})	此手机不支持 Bluetooth 鼠标模式（{0}）
 This phone's Back = Back on the screen	此手机的返回键 = 屏幕设备的返回
@@ -392,7 +395,7 @@ Touchpad	触控板
 Touchpad connected	触控板已连接
 Trackpad for a computer	电脑触控板
 Try again	重试
-Try the other connection method.	请试试另一种连接方式。
+Try again or use the other connection method.	请重试，或改用另一种连接方式。
 Turn it on below — it is required	请在下方开启 — 这是必需的
 Turn on	开启
 Turn on Bluetooth	开启 Bluetooth
@@ -460,7 +463,7 @@ word	词
 {0} fingers {1}	{0} 指 {1}
 {0} min	{0} 分钟
 {0} s	{0} 秒
-• Bluetooth must be on on the computer, and the phone nearby.\n• Does the computer already know this phone (under its old name or as a phone)? Remove it from the computer's Bluetooth list and add it again as “{0}”.\n• Still nothing — try the other connection method. Now: {1}.	• 电脑的 Bluetooth 必须开启，手机放在附近。\n• 电脑已经认识这部手机（用旧名称或作为手机）？请在电脑的蓝牙列表中删除它，再以“{0}”重新添加。\n• 仍然不行，请试试另一种连接方式。当前：{1}。
+• Turn on Bluetooth on the computer and keep the phone nearby.\n• In Windows 11, select “Show all devices” in the add window if it's there.\n• Does the computer already know this phone (under its old name or as a phone)? Remove it from the computer's Bluetooth list and add it again as “{0}”.\n• Still nothing — try the other connection method. Now: {1}.	• 打开电脑的蓝牙，并把手机放在附近。\n• 在 Windows 11 的添加窗口中，如有“显示所有设备”，请选择它。\n• 电脑已经认识这部手机（用旧名称或作为手机）？请在电脑的蓝牙列表中删除它，再以“{0}”重新添加。\n• 仍然不行，请试试另一种连接方式。当前：{1}。
 ← Desktop	← 桌面
 ① Screen — the pad is the screen\na touch lands where you touch\nswipe — scroll · tap — click · double tap — like\nhold — the finger stays down · hold and slide — drag\n	① 屏幕 — 触控板就是屏幕\n触摸哪里就点到哪里\n滑动 — 滚动 · 点按 — 点击 · 点按两次 — 点赞\n按住 — 手指保持按下 · 按住并滑动 — 拖拽\n
 ② Mouse\n1 finger — cursor · double tap — click\ntriple tap — double click (like)\nhold — long press\ndouble tap & drag — drag\n	② 鼠标\n单指 — 光标 · 点按两次 — 单击\n点按三次 — 双击（点赞）\n按住 — 长按\n点按两次并拖动 — 拖拽\n

@@ -169,6 +169,16 @@ class HidGattTest {
         assertEquals("Redmi Note 12" to null, BtNamePlan.leave(null, "Redmi Note 12"))
     }
 
+    /** Android меняет имя с задержкой: быстрый выход сразу после входа и вход сразу после выхода. */
+    @Test fun phoneNameRacesWithSlowRename() {
+        // вышли, пока смена на TouchBridge ещё не применилась: поставить настоящее имя ещё раз
+        assertEquals("" to "Redmi Note 12", BtNamePlan.leave("Redmi Note 12", "Redmi Note 12"))
+        // вошли снова, пока возврат имени ещё не применился: Android отдаёт «TouchBridge», сохранённого нет
+        assertEquals("Redmi Note 12" to BtNamePlan.NAME, BtNamePlan.enter(BtNamePlan.NAME, "", recent = "Redmi Note 12"))
+        // без недавнего возврата «TouchBridge» — это и есть имя телефона
+        assertEquals("" to null, BtNamePlan.enter(BtNamePlan.NAME, ""))
+    }
+
     @Test fun refusalOnlyForOurOwnFreshAttempt() {
         val w = ConnWatch(windowMs = 15_000)
         assertFalse("не подключались — не отказ", w.failed("AA", 0))
