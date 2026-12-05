@@ -31,6 +31,9 @@ class App : Application() {
         ua.touchbridge.store.Pro.init(this)
         // процесс убили, пока экран пульта был погашен и громкость музыки стояла «посередине» — вернуть свою
         PadLinkService.restoreMusic(this)
+        // процесс убили, пока телефон назывался в Bluetooth «TouchBridge» (экран компьютера) — вернуть настоящее имя;
+        // если сейчас откроется экран компьютера, он снова сменит имя
+        if (prefs.btNameBackup.isNotEmpty()) ua.touchbridge.core.BtName.leave(this, prefs)
         registerActivityLifecycleCallbacks(object : ActivityLifecycleCallbacks {
             override fun onActivityStarted(a: Activity) { started++; main.removeCallbacks(leave) }
             override fun onActivityStopped(a: Activity) {

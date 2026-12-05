@@ -14,6 +14,7 @@ Accessibility → TouchBridge → On	Hỗ trợ tiếp cận → TouchBridge →
 Add and remove like quick-settings tiles	Thêm và xóa giống như các ô Cài đặt nhanh
 Add to bottom	Thêm vào dưới
 Add to top	Thêm vào trên
+After that the computer connects by itself whenever you open this screen	Sau đó máy tính tự kết nối mỗi khi bạn mở màn hình này
 Allow	Cho phép
 Allow TouchBridge to control this device	Cho phép TouchBridge điều khiển thiết bị này
 Allow finding devices	Cho phép tìm thiết bị
@@ -33,6 +34,8 @@ Auto update	Tự động cập nhật
 Available	Có sẵn
 Back	Quay lại
 Below normal	Dưới mức thường
+Bluetooth LE — the computer finds the phone as a mouse	Bluetooth LE — máy tính tự tìm thấy điện thoại như một con chuột
+Bluetooth is off	Bluetooth đang tắt
 Bottom bar — under the thumb	Thanh dưới — dưới ngón cái
 Buy	Mua
 Buy — {0}	Mua — {0}
@@ -44,6 +47,7 @@ Check again	Kiểm tra lại
 Check for update	Kiểm tra bản cập nhật
 Checking purchases…	Đang kiểm tra giao dịch mua…
 Checking…	Đang kiểm tra…
+Classic Bluetooth — for older computers and TVs	Bluetooth cổ điển — cho máy tính và TV đời cũ
 Clear	Xóa hết
 Click	Nhấp
 Clicks	Nhấp chuột
@@ -56,15 +60,20 @@ Command not recognized	Không nhận ra lệnh
 Commands work in English, Russian and Ukrainian: “back”, “louder”, “next video”, “open camera”	Lệnh được hiểu bằng tiếng Anh, tiếng Nga và tiếng Ukraina: “back”, “louder”, “next video”, “open camera”
 Computer	Máy tính
 Computer settings	Cài đặt máy tính
+Computers see this phone as “{0}”	Máy tính thấy điện thoại này với tên “{0}”
+Confirm pairing on the phone and the computer	Xác nhận ghép nối trên điện thoại và máy tính
 Confirm the installation in the system dialog	Xác nhận cài đặt trong hộp thoại hệ thống
 Connect	Kết nối
 Connect a new touchpad	Kết nối bàn di chuột mới
 Connect by IP	Kết nối bằng IP
 Connected	Đã kết nối
 Connecting	Đang kết nối
+Connecting {0}…	Đang kết nối {0}…
 Connecting…	Đang kết nối…
 Connection	Kết nối
 Connection lost, reconnecting…	Mất kết nối, đang kết nối lại…
+Connection method	Cách kết nối
+Connection method: {0}	Cách kết nối: {0}
 Connection notification	Thông báo kết nối
 Content follows your fingers, like a Mac	Nội dung di chuyển theo ngón tay, như trên Mac
 Control a phone or tablet from a distance. The second device becomes a touchpad and remote.	Điều khiển điện thoại hoặc máy tính bảng từ xa. Thiết bị thứ hai trở thành bàn di chuột và điều khiển.
@@ -127,6 +136,7 @@ Hide	Ẩn
 Hide cursor after	Ẩn con trỏ sau
 Home	Màn hình chính
 How it works	Cách hoạt động
+How to connect	Cách kết nối
 How to use	Cách sử dụng
 I agree	Tôi đồng ý
 In any mode: turn the screen off with the power key — the link stays, each press is one video with a buzz. Disconnects after 20 min without presses	Ở mọi chế độ: tắt màn hình bằng nút nguồn — kết nối vẫn duy trì, mỗi lần nhấn là một video kèm rung. Ngắt kết nối sau 20 phút không nhấn
@@ -203,6 +213,7 @@ No speech recognition service. Install or enable the Google app	Không có dịc
 None yet. The first touchpad connects with a code.	Chưa có. Bàn di chuột đầu tiên kết nối bằng mã.
 Normal	Bình thường
 Not now	Để sau
+Not showing up?	Không thấy xuất hiện?
 Nothing	Không có
 Nothing (mode ③ only)	Không mở gì (chỉ chế độ ③)
 Nothing found. On the other device tap “Make visible” in TouchBridge, then tap “Search again” here.	Không tìm thấy gì. Trên thiết bị kia, nhấn “Cho phép tìm thấy” trong TouchBridge, rồi nhấn “Tìm lại” tại đây.
@@ -215,7 +226,11 @@ Off: click only with a double tap	Tắt: chỉ nhấp bằng nhấn đúp
 Off: content follows the fingers, like a Mac	Tắt: nội dung di chuyển theo ngón tay, như trên Mac
 Off: volume down — next, up — previous	Tắt: giảm âm lượng — tiếp theo, tăng — trước
 On	Đã bật
+On the Mac open System Settings → Bluetooth	Trên Mac, mở Cài đặt hệ thống → Bluetooth
+On the TV: Settings → Remotes & Accessories → “Add accessory”	Trên TV: Cài đặt → Điều khiển từ xa và phụ kiện → “Thêm phụ kiện”
+On the computer open Bluetooth settings	Trên máy tính, mở cài đặt Bluetooth
 On the computer, Mac or TV open Bluetooth settings → “Add device” and pick “{0}”. Or tap the computer below if it was connected before.	Trên máy tính, Mac hoặc TV, mở cài đặt Bluetooth → “Thêm thiết bị” rồi chọn “{0}”. Hoặc nhấn vào máy tính bên dưới nếu trước đây đã kết nối.
+On the computer: Settings → Bluetooth → “Add device” → Bluetooth	Trên máy tính: Cài đặt → Bluetooth → “Thêm thiết bị” → Bluetooth
 On the other device open TouchBridge → “Screen”. It shows its name and becomes visible. The screen will ask for a one-time code.	Trên thiết bị kia, mở TouchBridge → “Màn hình”. Thiết bị sẽ hiển thị tên và có thể được tìm thấy. Màn hình sẽ yêu cầu mã dùng một lần.
 On the screen device open TouchBridge and tap “Connect a new touchpad”	Trên thiết bị màn hình, mở TouchBridge và nhấn “Kết nối bàn di chuột mới”
 One purchase, forever, on all your devices with this Google account.	Mua một lần, dùng mãi mãi trên mọi thiết bị của bạn có tài khoản Google này.
@@ -230,8 +245,11 @@ Opening “{0}”	Đang mở “{0}”
 Opening: 	Đang mở: 
 Optional: shows who is connected, with a Disconnect button	Không bắt buộc: hiển thị ai đang kết nối, kèm nút “Ngắt kết nối”
 Other devices	Thiết bị khác
+Other method	Cách khác
 Paste	Dán
 Payment is still in progress — Pro turns on once Play confirms it.	Thanh toán vẫn đang được xử lý — Pro sẽ bật khi Play xác nhận.
+Phone Bluetooth settings	Cài đặt Bluetooth của điện thoại
+Pick “{0}” in the list	Chọn “{0}” trong danh sách
 Pinch to zoom is in Pro	Chụm để thu phóng có trong Pro
 Play / pause	Phát / tạm dừng
 Play/Pause	Phát/Tạm dừng
@@ -326,12 +344,14 @@ Tap to customize	Nhấn để tùy chỉnh
 Tap to forget	Nhấn để quên
 Tap to update. Settings are kept	Nhấn để cập nhật. Cài đặt được giữ nguyên
 Tap — home, up — recents, down — notifications. Off: a stray touch won't throw you out of the app	Nhấn — màn hình chính, lên — gần đây, xuống — thông báo. Tắt: chạm nhầm sẽ không đẩy bạn ra khỏi ứng dụng
+Tap “Make visible” below	Chạm “Cho phép tìm thấy” bên dưới
 Text	Văn bản
 Text for the computer	Văn bản cho máy tính
 Text on the screen	Văn bản trên màn hình
 The Feed tile opens	Ô “Bảng tin” mở
 The accessibility service lets TouchBridge tap and scroll for you: move the cursor, click, scroll, type. Nothing goes to the internet — only to your touchpad.\n\nOpen Settings → Accessibility → Downloaded/Installed services → TouchBridge → On.\n\nIf the switch is greyed out (Android 13+): Settings → Apps → TouchBridge → ⋮ top right → “Allow restricted settings”, then enable the service again.	Dịch vụ hỗ trợ tiếp cận cho phép TouchBridge nhấn và cuộn thay bạn: di chuyển con trỏ, nhấp, cuộn, nhập văn bản. Không có gì được gửi lên Internet — chỉ đến bàn di chuột của bạn.\n\nMở Cài đặt → Hỗ trợ tiếp cận → Ứng dụng đã tải xuống/Dịch vụ đã cài đặt → TouchBridge → Bật.\n\nNếu nút chuyển bị mờ (Android 13+): Cài đặt → Ứng dụng → TouchBridge → ⋮ ở góc trên bên phải → “Cho phép các chế độ cài đặt bị hạn chế”, sau đó bật lại dịch vụ.
 The address and port are shown on the Screen page (Wi‑Fi line).	Địa chỉ và cổng hiển thị trên trang “Màn hình” (dòng Wi‑Fi).
+The computer didn't accept the phone	Máy tính không chấp nhận điện thoại
 The device didn't answer. Open TouchBridge → “Screen” on it	Thiết bị không phản hồi. Hãy mở TouchBridge → “Màn hình” trên thiết bị đó
 The field does not accept text	Trường không nhận văn bản
 The field has no Enter action	Trường không có thao tác Enter
@@ -345,6 +365,7 @@ This device as the screen	Thiết bị này làm màn hình
 This device becomes a touchpad and remote in your hand.	Thiết bị này trở thành bàn di chuột và điều khiển trong tay bạn.
 This device is not in Screen role	Thiết bị này không ở vai trò Màn hình
 This device will be controlled. Place it where it's easy to watch.	Thiết bị này sẽ được điều khiển. Hãy đặt ở nơi dễ xem.
+This happens when the phone was paired with this computer before.\n\n1. On the computer, remove “{0}” from the Bluetooth devices list.\n2. On the phone, forget “{1}” in Bluetooth settings.\n3. Add the phone on the computer again — follow the steps on this screen.	Điều này xảy ra khi điện thoại đã từng ghép nối với máy tính này.\n\n1. Trên máy tính, xóa “{0}” khỏi danh sách thiết bị Bluetooth.\n2. Trên điện thoại, quên “{1}” trong cài đặt Bluetooth.\n3. Thêm lại điện thoại trên máy tính theo các bước trên màn hình này.
 This isn't a TouchBridge screen, or it is closed right now	Đây không phải màn hình TouchBridge, hoặc ứng dụng đang đóng
 This phone does not support Bluetooth mouse mode ({0})	Điện thoại này không hỗ trợ chế độ chuột Bluetooth ({0})
 This phone's Back = Back on the screen	Quay lại trên điện thoại này = Quay lại trên màn hình
@@ -371,6 +392,7 @@ Touchpad	Bàn di chuột
 Touchpad connected	Đã kết nối bàn di chuột
 Trackpad for a computer	Bàn di chuột cho máy tính
 Try again	Thử lại
+Try the other connection method.	Hãy thử cách kết nối còn lại.
 Turn it on below — it is required	Bật ở bên dưới — bắt buộc
 Turn on	Bật
 Turn on Bluetooth	Bật Bluetooth
@@ -438,6 +460,7 @@ word	từ
 {0} fingers {1}	{0} ngón {1}
 {0} min	{0} phút
 {0} s	{0} giây
+• Bluetooth must be on on the computer, and the phone nearby.\n• Does the computer already know this phone (under its old name or as a phone)? Remove it from the computer's Bluetooth list and add it again as “{0}”.\n• Still nothing — try the other connection method. Now: {1}.	• Bluetooth trên máy tính phải bật và điện thoại ở gần.\n• Máy tính đã biết điện thoại này (với tên cũ hoặc là điện thoại)? Xóa nó khỏi danh sách Bluetooth trên máy tính rồi thêm lại với tên “{0}”.\n• Vẫn không được — hãy thử cách kết nối còn lại. Hiện tại: {1}.
 ← Desktop	← Màn hình nền
 ① Screen — the pad is the screen\na touch lands where you touch\nswipe — scroll · tap — click · double tap — like\nhold — the finger stays down · hold and slide — drag\n	① Màn hình — bàn di chuột chính là màn hình\nchạm ở đâu thì chạm đúng chỗ đó\nvuốt — cuộn · nhấn — nhấp · nhấn đúp — thích\ngiữ — ngón tay giữ nguyên · giữ và kéo — kéo thả\n
 ② Mouse\n1 finger — cursor · double tap — click\ntriple tap — double click (like)\nhold — long press\ndouble tap & drag — drag\n	② Chuột\n1 ngón — con trỏ · nhấn đúp — nhấp\nnhấn ba lần — nhấp đúp (thích)\ngiữ — nhấn giữ\nnhấn đúp rồi kéo — kéo thả\n

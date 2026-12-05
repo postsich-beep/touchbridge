@@ -14,6 +14,7 @@ Accessibility → TouchBridge → On	ユーザー補助 → TouchBridge → オ�
 Add and remove like quick-settings tiles	クイック設定のタイルのように追加・削除できます
 Add to bottom	下部に追加
 Add to top	上部に追加
+After that the computer connects by itself whenever you open this screen	以後は、この画面を開くたびにパソコンが自動で接続します
 Allow	許可
 Allow TouchBridge to control this device	TouchBridge にこの端末の操作を許可する
 Allow finding devices	デバイスの検出を許可
@@ -33,6 +34,8 @@ Auto update	自動更新
 Available	利用可能
 Back	戻る
 Below normal	やや遅い
+Bluetooth LE — the computer finds the phone as a mouse	Bluetooth LE — パソコンがスマートフォンをマウスとして検出
+Bluetooth is off	Bluetooth がオフです
 Bottom bar — under the thumb	下部バー — 親指の届く位置
 Buy	購入
 Buy — {0}	購入 — {0}
@@ -44,6 +47,7 @@ Check again	もう一度確認
 Check for update	アップデートを確認
 Checking purchases…	購入状況を確認しています…
 Checking…	確認中…
+Classic Bluetooth — for older computers and TVs	クラシック Bluetooth — 古いパソコンやテレビ向け
 Clear	クリア
 Click	クリック
 Clicks	クリック
@@ -56,15 +60,20 @@ Command not recognized	コマンドを認識できませんでした
 Commands work in English, Russian and Ukrainian: “back”, “louder”, “next video”, “open camera”	コマンドは英語、ロシア語、ウクライナ語で認識されます：「back」「louder」「next video」「open camera」
 Computer	パソコン
 Computer settings	パソコンの設定
+Computers see this phone as “{0}”	パソコンからはこのスマートフォンが「{0}」として見えます
+Confirm pairing on the phone and the computer	スマートフォンとパソコンの両方でペアリングを確認してください
 Confirm the installation in the system dialog	システムのダイアログでインストールを承認してください
 Connect	接続
 Connect a new touchpad	新しいタッチパッドを接続
 Connect by IP	IP で接続
 Connected	接続済み
 Connecting	接続しています
+Connecting {0}…	{0} に接続中…
 Connecting…	接続中…
 Connection	接続
 Connection lost, reconnecting…	接続が切れました。再接続中…
+Connection method	接続方法
+Connection method: {0}	接続方法：{0}
 Connection notification	接続の通知
 Content follows your fingers, like a Mac	Mac のように、内容が指の動きについてきます
 Control a phone or tablet from a distance. The second device becomes a touchpad and remote.	スマートフォンやタブレットを離れた場所から操作できます。もう1台の端末がタッチパッド兼リモコンになります。
@@ -127,6 +136,7 @@ Hide	非表示
 Hide cursor after	カーソルを隠すまでの時間
 Home	ホーム
 How it works	仕組み
+How to connect	接続のしかた
 How to use	使い方
 I agree	同意する
 In any mode: turn the screen off with the power key — the link stays, each press is one video with a buzz. Disconnects after 20 min without presses	どのモードでも：電源ボタンで画面をオフにしても接続は維持され、1回押すごとに振動とともに動画が1本進みます。20分間押さないと切断されます
@@ -203,6 +213,7 @@ No speech recognition service. Install or enable the Google app	音声認識サ�
 None yet. The first touchpad connects with a code.	まだありません。最初のタッチパッドはコードで接続します。
 Normal	標準
 Not now	後で
+Not showing up?	表示されない場合
 Nothing	なし
 Nothing (mode ③ only)	なし（モード③のみ）
 Nothing found. On the other device tap “Make visible” in TouchBridge, then tap “Search again” here.	見つかりませんでした。もう1台の端末の TouchBridge で「検出可能にする」をタップしてから、ここで「再検索」をタップしてください。
@@ -215,7 +226,11 @@ Off: click only with a double tap	オフ：ダブルタップでのみクリッ�
 Off: content follows the fingers, like a Mac	オフ：Mac のように、内容が指の動きについてきます
 Off: volume down — next, up — previous	オフ：音量ダウンで次、アップで前
 On	オン
+On the Mac open System Settings → Bluetooth	Mac でシステム設定 → Bluetooth を開く
+On the TV: Settings → Remotes & Accessories → “Add accessory”	テレビで：設定 → リモコンとアクセサリ → 「アクセサリを追加」
+On the computer open Bluetooth settings	パソコンで Bluetooth 設定を開く
 On the computer, Mac or TV open Bluetooth settings → “Add device” and pick “{0}”. Or tap the computer below if it was connected before.	パソコン、Mac、テレビで Bluetooth 設定 →「デバイスを追加」を開き、「{0}」を選んでください。以前に接続したことがあるパソコンなら、下に表示されたものをタップしても接続できます。
+On the computer: Settings → Bluetooth → “Add device” → Bluetooth	パソコンで：設定 → Bluetooth → 「デバイスの追加」→ Bluetooth
 On the other device open TouchBridge → “Screen”. It shows its name and becomes visible. The screen will ask for a one-time code.	もう1台の端末で TouchBridge →「画面」を開いてください。端末名が表示され、検出可能になります。画面でワンタイムコードを求められます。
 On the screen device open TouchBridge and tap “Connect a new touchpad”	画面側の端末で TouchBridge を開き、「新しいタッチパッドを接続」をタップしてください
 One purchase, forever, on all your devices with this Google account.	一度購入すれば、この Google アカウントを使うすべての端末でずっとご利用いただけます。
@@ -230,8 +245,11 @@ Opening “{0}”	「{0}」を開いています
 Opening: 	起動中： 
 Optional: shows who is connected, with a Disconnect button	任意：接続中の相手と「切断」ボタンを表示します
 Other devices	他のデバイス
+Other method	別の方法
 Paste	貼り付け
 Payment is still in progress — Pro turns on once Play confirms it.	お支払いの処理中です。Play で確認されると Pro が自動的に有効になります。
+Phone Bluetooth settings	スマートフォンの Bluetooth 設定
+Pick “{0}” in the list	一覧から「{0}」を選ぶ
 Pinch to zoom is in Pro	ピンチでのズームは Pro の機能です
 Play / pause	再生 / 一時停止
 Play/Pause	再生/停止
@@ -326,12 +344,14 @@ Tap to customize	タップしてカスタマイズ
 Tap to forget	タップして削除
 Tap to update. Settings are kept	タップして更新。設定はそのまま引き継がれます
 Tap — home, up — recents, down — notifications. Off: a stray touch won't throw you out of the app	タップ — ホーム、上 — 履歴、下 — 通知。オフ：誤って触れてもアプリから抜けません
+Tap “Make visible” below	下の「検出可能にする」をタップ
 Text	テキスト
 Text for the computer	パソコンに送るテキスト
 Text on the screen	画面のテキスト
 The Feed tile opens	「フィード」タイルで開くアプリ
 The accessibility service lets TouchBridge tap and scroll for you: move the cursor, click, scroll, type. Nothing goes to the internet — only to your touchpad.\n\nOpen Settings → Accessibility → Downloaded/Installed services → TouchBridge → On.\n\nIf the switch is greyed out (Android 13+): Settings → Apps → TouchBridge → ⋮ top right → “Allow restricted settings”, then enable the service again.	ユーザー補助サービスを使うと、TouchBridge があなたの代わりにタップやスクロールを行えます（カーソル移動、クリック、スクロール、文字入力）。データがインターネットに送られることはなく、やり取りするのはお使いのタッチパッドだけです。\n\n設定 → ユーザー補助 → ダウンロードしたアプリ/インストール済みサービス → TouchBridge → オン の順に開いてください。\n\nスイッチがグレー表示の場合（Android 13 以降）：設定 → アプリ → TouchBridge → 右上の ⋮ →「制限付き設定を許可」を選び、もう一度サービスをオンにしてください。
 The address and port are shown on the Screen page (Wi‑Fi line).	アドレスとポートは「画面」ページ（Wi‑Fi の行）に表示されます。
+The computer didn't accept the phone	パソコンがスマートフォンを受け付けませんでした
 The device didn't answer. Open TouchBridge → “Screen” on it	端末が応答しませんでした。その端末で TouchBridge →「画面」を開いてください
 The field does not accept text	この入力欄はテキストを受け付けません
 The field has no Enter action	この入力欄には Enter 操作がありません
@@ -345,6 +365,7 @@ This device as the screen	この端末を画面として使う場合
 This device becomes a touchpad and remote in your hand.	この端末が手元のタッチパッド兼リモコンになります。
 This device is not in Screen role	この端末は「画面」の役割になっていません
 This device will be controlled. Place it where it's easy to watch.	この端末が操作される側になります。見やすい場所に置いてください。
+This happens when the phone was paired with this computer before.\n\n1. On the computer, remove “{0}” from the Bluetooth devices list.\n2. On the phone, forget “{1}” in Bluetooth settings.\n3. Add the phone on the computer again — follow the steps on this screen.	スマートフォンが以前このパソコンとペアリングされていた場合に起こります。\n\n1. パソコンで Bluetooth デバイスの一覧から「{0}」を削除します。\n2. スマートフォンの Bluetooth 設定で「{1}」の登録を解除します。\n3. この画面の手順どおりに、パソコンでスマートフォンをもう一度追加します。
 This isn't a TouchBridge screen, or it is closed right now	TouchBridge の画面ではないか、現在閉じられています
 This phone does not support Bluetooth mouse mode ({0})	このスマートフォンは Bluetooth マウスモードに対応していません（{0}）
 This phone's Back = Back on the screen	このスマートフォンの「戻る」＝画面の「戻る」
@@ -371,6 +392,7 @@ Touchpad	タッチパッド
 Touchpad connected	タッチパッド接続中
 Trackpad for a computer	パソコン用トラックパッド
 Try again	再試行
+Try the other connection method.	もう一方の接続方法をお試しください。
 Turn it on below — it is required	下でオンにしてください（必須）
 Turn on	オンにする
 Turn on Bluetooth	Bluetooth をオンにする
@@ -438,6 +460,7 @@ word	単語
 {0} fingers {1}	{0}本指 {1}
 {0} min	{0}分
 {0} s	{0}秒
+• Bluetooth must be on on the computer, and the phone nearby.\n• Does the computer already know this phone (under its old name or as a phone)? Remove it from the computer's Bluetooth list and add it again as “{0}”.\n• Still nothing — try the other connection method. Now: {1}.	• パソコンの Bluetooth をオンにし、スマートフォンを近くに置いてください。\n• パソコンがこのスマートフォンを既に知っている場合（以前の名前やスマートフォンとして）は、パソコンの Bluetooth 一覧から削除し、「{0}」として追加し直してください。\n• それでも駄目なら、もう一方の接続方法をお試しください。現在：{1}。
 ← Desktop	← デスクトップ
 ① Screen — the pad is the screen\na touch lands where you touch\nswipe — scroll · tap — click · double tap — like\nhold — the finger stays down · hold and slide — drag\n	① 画面 — パッドがそのまま画面になる\n触れた位置がそのままタッチされる\nスワイプ — スクロール · タップ — クリック · ダブルタップ — いいね\nタッチしたまま — 指が押されたまま · 押したままスライド — ドラッグ\n
 ② Mouse\n1 finger — cursor · double tap — click\ntriple tap — double click (like)\nhold — long press\ndouble tap & drag — drag\n	② マウス\n1本指 — カーソル · ダブルタップ — クリック\nトリプルタップ — ダブルクリック（いいね）\nタッチしたまま — 長押し\nダブルタップしてドラッグ — ドラッグ\n

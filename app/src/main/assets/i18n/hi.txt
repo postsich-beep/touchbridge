@@ -14,6 +14,7 @@ Accessibility → TouchBridge → On	सुलभता → TouchBridge → च�
 Add and remove like quick-settings tiles	फटाफट सेटिंग की टाइलों की तरह जोड़ें और हटाएं
 Add to bottom	नीचे जोड़ें
 Add to top	ऊपर जोड़ें
+After that the computer connects by itself whenever you open this screen	इसके बाद जब भी आप यह स्क्रीन खोलेंगे, कंप्यूटर अपने आप कनेक्ट हो जाएगा
 Allow	अनुमति दें
 Allow TouchBridge to control this device	TouchBridge को इस डिवाइस को कंट्रोल करने की अनुमति दें
 Allow finding devices	डिवाइस खोजने की अनुमति दें
@@ -33,6 +34,8 @@ Auto update	ऑटो अपडेट
 Available	उपलब्ध
 Back	वापस
 Below normal	सामान्य से धीमी
+Bluetooth LE — the computer finds the phone as a mouse	Bluetooth LE — कंप्यूटर फ़ोन को माउस की तरह ढूंढ लेता है
+Bluetooth is off	Bluetooth बंद है
 Bottom bar — under the thumb	निचला बार — अंगूठे के पास
 Buy	खरीदें
 Buy — {0}	खरीदें — {0}
@@ -44,6 +47,7 @@ Check again	फिर से जांचें
 Check for update	अपडेट देखें
 Checking purchases…	खरीदारी की जांच हो रही है…
 Checking…	जांच हो रही है…
+Classic Bluetooth — for older computers and TVs	क्लासिक Bluetooth — पुराने कंप्यूटर और TV के लिए
 Clear	मिटाएं
 Click	क्लिक
 Clicks	क्लिक
@@ -56,15 +60,20 @@ Command not recognized	कमांड समझ नहीं आई
 Commands work in English, Russian and Ukrainian: “back”, “louder”, “next video”, “open camera”	कमांड अंग्रेज़ी, रूसी और यूक्रेनी में काम करती हैं: “back”, “louder”, “next video”, “open camera”
 Computer	कंप्यूटर
 Computer settings	कंप्यूटर सेटिंग
+Computers see this phone as “{0}”	कंप्यूटर इस फ़ोन को “{0}” के नाम से देखते हैं
+Confirm pairing on the phone and the computer	फ़ोन और कंप्यूटर पर पेयरिंग की पुष्टि करें
 Confirm the installation in the system dialog	सिस्टम डायलॉग में इंस्टॉल करने की पुष्टि करें
 Connect	कनेक्ट करें
 Connect a new touchpad	नया टचपैड कनेक्ट करें
 Connect by IP	IP से कनेक्ट करें
 Connected	कनेक्ट हो गया
 Connecting	कनेक्ट हो रहा है
+Connecting {0}…	{0} कनेक्ट हो रहा है…
 Connecting…	कनेक्ट हो रहा है…
 Connection	कनेक्शन
 Connection lost, reconnecting…	कनेक्शन टूट गया, फिर से कनेक्ट हो रहा है…
+Connection method	कनेक्ट करने का तरीका
+Connection method: {0}	कनेक्ट करने का तरीका: {0}
 Connection notification	कनेक्शन की सूचना
 Content follows your fingers, like a Mac	कॉन्टेंट आपकी उंगलियों के साथ चलता है, Mac की तरह
 Control a phone or tablet from a distance. The second device becomes a touchpad and remote.	फ़ोन या टैबलेट को दूर से कंट्रोल करें। दूसरा डिवाइस टचपैड और रिमोट बन जाता है।
@@ -127,6 +136,7 @@ Hide	छिपाएं
 Hide cursor after	कर्सर कितनी देर बाद छिपे
 Home	होम
 How it works	यह कैसे काम करता है
+How to connect	कैसे कनेक्ट करें
 How to use	इस्तेमाल कैसे करें
 I agree	मैं सहमत हूं
 In any mode: turn the screen off with the power key — the link stays, each press is one video with a buzz. Disconnects after 20 min without presses	किसी भी मोड में: पावर बटन से स्क्रीन बंद करें — कनेक्शन बना रहता है, हर बार दबाने पर एक वीडियो और हल्का वाइब्रेशन। 20 मिनट तक कुछ न दबाने पर डिस्कनेक्ट हो जाता है
@@ -203,6 +213,7 @@ No speech recognition service. Install or enable the Google app	बोली प
 None yet. The first touchpad connects with a code.	अभी कोई नहीं। पहला टचपैड कोड से कनेक्ट होता है।
 Normal	सामान्य
 Not now	अभी नहीं
+Not showing up?	दिखाई नहीं दे रहा?
 Nothing	कुछ नहीं
 Nothing (mode ③ only)	कुछ नहीं (सिर्फ़ मोड ③)
 Nothing found. On the other device tap “Make visible” in TouchBridge, then tap “Search again” here.	कुछ नहीं मिला। दूसरे डिवाइस पर TouchBridge में “दिखने योग्य बनाएं” पर टैप करें, फिर यहां “फिर से खोजें” पर टैप करें।
@@ -215,7 +226,11 @@ Off: click only with a double tap	बंद: क्लिक सिर्फ़ 
 Off: content follows the fingers, like a Mac	बंद: कॉन्टेंट उंगलियों के साथ चलता है, Mac की तरह
 Off: volume down — next, up — previous	बंद: वॉल्यूम नीचे — अगला, ऊपर — पिछला
 On	चालू
+On the Mac open System Settings → Bluetooth	Mac पर सिस्टम सेटिंग्स → Bluetooth खोलें
+On the TV: Settings → Remotes & Accessories → “Add accessory”	TV पर: सेटिंग → रिमोट और ऐक्सेसरी → “ऐक्सेसरी जोड़ें”
+On the computer open Bluetooth settings	कंप्यूटर पर Bluetooth सेटिंग खोलें
 On the computer, Mac or TV open Bluetooth settings → “Add device” and pick “{0}”. Or tap the computer below if it was connected before.	कंप्यूटर, Mac या TV पर Bluetooth सेटिंग → “डिवाइस जोड़ें” खोलें और “{0}” चुनें। या अगर कंप्यूटर पहले कनेक्ट हो चुका है, तो नीचे उस पर टैप करें।
+On the computer: Settings → Bluetooth → “Add device” → Bluetooth	कंप्यूटर पर: सेटिंग्स → Bluetooth → “डिवाइस जोड़ें” → Bluetooth
 On the other device open TouchBridge → “Screen”. It shows its name and becomes visible. The screen will ask for a one-time code.	दूसरे डिवाइस पर TouchBridge → “स्क्रीन” खोलें। वह अपना नाम दिखाएगा और दिखने योग्य हो जाएगा। स्क्रीन एक बार इस्तेमाल होने वाला कोड मांगेगी।
 On the screen device open TouchBridge and tap “Connect a new touchpad”	स्क्रीन वाले डिवाइस पर TouchBridge खोलें और “नया टचपैड कनेक्ट करें” पर टैप करें
 One purchase, forever, on all your devices with this Google account.	एक बार खरीदें, हमेशा के लिए — इस Google खाते वाले आपके सभी डिवाइस पर।
@@ -230,8 +245,11 @@ Opening “{0}”	“{0}” खोला जा रहा है
 Opening: 	खोला जा रहा है: 
 Optional: shows who is connected, with a Disconnect button	वैकल्पिक: दिखाती है कि कौन कनेक्ट है, साथ में “डिस्कनेक्ट करें” बटन
 Other devices	दूसरे डिवाइस
+Other method	दूसरा तरीका
 Paste	पेस्ट
 Payment is still in progress — Pro turns on once Play confirms it.	भुगतान अभी प्रोसेस हो रहा है — Play से पुष्टि होते ही Pro चालू हो जाएगा।
+Phone Bluetooth settings	फ़ोन की Bluetooth सेटिंग
+Pick “{0}” in the list	सूची में “{0}” चुनें
 Pinch to zoom is in Pro	पिंच करके ज़ूम Pro में है
 Play / pause	चलाएं / रोकें
 Play/Pause	चलाएं/रोकें
@@ -326,12 +344,14 @@ Tap to customize	बदलने के लिए टैप करें
 Tap to forget	भूलने के लिए टैप करें
 Tap to update. Settings are kept	अपडेट करने के लिए टैप करें। सेटिंग बनी रहेंगी
 Tap — home, up — recents, down — notifications. Off: a stray touch won't throw you out of the app	टैप — होम, ऊपर — हाल के ऐप, नीचे — सूचनाएं। बंद: गलती से छू जाने पर आप ऐप से बाहर नहीं होंगे
+Tap “Make visible” below	नीचे “दिखने योग्य बनाएं” पर टैप करें
 Text	टेक्स्ट
 Text for the computer	कंप्यूटर के लिए टेक्स्ट
 Text on the screen	स्क्रीन पर टेक्स्ट
 The Feed tile opens	फ़ीड टाइल क्या खोले
 The accessibility service lets TouchBridge tap and scroll for you: move the cursor, click, scroll, type. Nothing goes to the internet — only to your touchpad.\n\nOpen Settings → Accessibility → Downloaded/Installed services → TouchBridge → On.\n\nIf the switch is greyed out (Android 13+): Settings → Apps → TouchBridge → ⋮ top right → “Allow restricted settings”, then enable the service again.	सुलभता सेवा की मदद से TouchBridge आपके लिए टैप और स्क्रॉल कर पाता है: कर्सर चलाना, क्लिक करना, स्क्रॉल करना, टाइप करना। कुछ भी इंटरनेट पर नहीं जाता — सिर्फ़ आपके टचपैड तक।\n\nखोलें: सेटिंग → सुलभता → डाउनलोड किए गए ऐप्लिकेशन/इंस्टॉल की गई सेवाएं → TouchBridge → चालू करें।\n\nअगर स्विच धूसर है (Android 13+): सेटिंग → ऐप्लिकेशन → TouchBridge → ऊपर दाईं ओर ⋮ → “प्रतिबंधित सेटिंग की अनुमति दें”, फिर सेवा को दोबारा चालू करें।
 The address and port are shown on the Screen page (Wi‑Fi line).	पता और पोर्ट “स्क्रीन” पेज पर (Wi‑Fi वाली लाइन में) दिखते हैं।
+The computer didn't accept the phone	कंप्यूटर ने फ़ोन को स्वीकार नहीं किया
 The device didn't answer. Open TouchBridge → “Screen” on it	डिवाइस ने जवाब नहीं दिया। उस पर TouchBridge → “स्क्रीन” खोलें
 The field does not accept text	यह फ़ील्ड टेक्स्ट स्वीकार नहीं करता
 The field has no Enter action	इस फ़ील्ड में Enter कार्रवाई नहीं है
@@ -345,6 +365,7 @@ This device as the screen	यह डिवाइस स्क्रीन के
 This device becomes a touchpad and remote in your hand.	यह डिवाइस आपके हाथ में टचपैड और रिमोट बन जाएगा।
 This device is not in Screen role	यह डिवाइस “स्क्रीन” भूमिका में नहीं है
 This device will be controlled. Place it where it's easy to watch.	इस डिवाइस को कंट्रोल किया जाएगा। इसे ऐसी जगह रखें जहां से देखना आसान हो।
+This happens when the phone was paired with this computer before.\n\n1. On the computer, remove “{0}” from the Bluetooth devices list.\n2. On the phone, forget “{1}” in Bluetooth settings.\n3. Add the phone on the computer again — follow the steps on this screen.	ऐसा तब होता है जब फ़ोन पहले भी इस कंप्यूटर से पेयर किया गया हो।\n\n1. कंप्यूटर पर Bluetooth डिवाइस की सूची से “{0}” हटाएं।\n2. फ़ोन पर Bluetooth सेटिंग में “{1}” को भूल जाएं।\n3. इस स्क्रीन के चरणों के अनुसार कंप्यूटर पर फ़ोन को फिर से जोड़ें।
 This isn't a TouchBridge screen, or it is closed right now	यह TouchBridge स्क्रीन नहीं है, या अभी बंद है
 This phone does not support Bluetooth mouse mode ({0})	यह फ़ोन Bluetooth माउस मोड सपोर्ट नहीं करता ({0})
 This phone's Back = Back on the screen	इस फ़ोन का “वापस” = स्क्रीन पर “वापस”
@@ -371,6 +392,7 @@ Touchpad	टचपैड
 Touchpad connected	टचपैड कनेक्ट है
 Trackpad for a computer	कंप्यूटर के लिए ट्रैकपैड
 Try again	फिर से कोशिश करें
+Try the other connection method.	कनेक्ट करने का दूसरा तरीका आज़माएं।
 Turn it on below — it is required	इसे नीचे चालू करें — यह ज़रूरी है
 Turn on	चालू करें
 Turn on Bluetooth	Bluetooth चालू करें
@@ -438,6 +460,7 @@ word	शब्द
 {0} fingers {1}	{0} उंगलियां {1}
 {0} min	{0} मिनट
 {0} s	{0} सेकंड
+• Bluetooth must be on on the computer, and the phone nearby.\n• Does the computer already know this phone (under its old name or as a phone)? Remove it from the computer's Bluetooth list and add it again as “{0}”.\n• Still nothing — try the other connection method. Now: {1}.	• कंप्यूटर पर Bluetooth चालू हो और फ़ोन पास में हो।\n• क्या कंप्यूटर इस फ़ोन को पहले से जानता है (पुराने नाम से या फ़ोन के रूप में)? उसे कंप्यूटर की Bluetooth सूची से हटाएं और “{0}” के रूप में फिर से जोड़ें।\n• फिर भी नहीं — कनेक्ट करने का दूसरा तरीका आज़माएं। अभी: {1}।
 ← Desktop	← डेस्कटॉप
 ① Screen — the pad is the screen\na touch lands where you touch\nswipe — scroll · tap — click · double tap — like\nhold — the finger stays down · hold and slide — drag\n	① स्क्रीन — पैड ही स्क्रीन है\nजहां छुएंगे, वहीं टच होगा\nस्वाइप — स्क्रॉल · टैप — क्लिक · डबल टैप — लाइक\nदबाकर रखें — उंगली टिकी रहती है · दबाकर खिसकाएं — ड्रैग\n
 ② Mouse\n1 finger — cursor · double tap — click\ntriple tap — double click (like)\nhold — long press\ndouble tap & drag — drag\n	② माउस\n1 उंगली — कर्सर · डबल टैप — क्लिक\nट्रिपल टैप — डबल क्लिक (लाइक)\nदबाकर रखें — देर तक दबाना\nडबल टैप करके खींचें — ड्रैग\n

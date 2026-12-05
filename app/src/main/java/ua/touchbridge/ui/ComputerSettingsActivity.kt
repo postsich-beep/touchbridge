@@ -9,6 +9,7 @@ import ua.touchbridge.core.tr
 import ua.touchbridge.core.trf
 import ua.touchbridge.pad.Computer
 import ua.touchbridge.pad.HidKeymap
+import ua.touchbridge.pad.HidLink
 import ua.touchbridge.pad.TrackEngine
 import ua.touchbridge.store.Pro
 import ua.touchbridge.ui.Ui.add
@@ -47,6 +48,10 @@ class ComputerSettingsActivity : Base() {
         col.add(proRow(pro), 12f)
 
         col.add(choice(tr("Компьютер", "Комп'ютер", "Computer"), (listOf("auto") + Computer.OSES).map { it to osName(it) }, prefs.compOs) { prefs.compOs = it }, 8f)
+        // способ подключения (1.3): сменили — экран компьютера перезапустит связь новым способом, когда вернёмся
+        val link = if (HidLink.useLe(this, prefs)) HidLink.LE else HidLink.CLASSIC
+        col.add(choice(tr("Способ подключения", "Спосіб підключення", "Connection method"),
+            listOf(HidLink.LE to HidActivity.linkName(true), HidLink.CLASSIC to HidActivity.linkName(false)), link) { prefs.compLink = it })
         col.add(choice(tr("Раскладка клавиатуры", "Розкладка клавіатури", "Keyboard layout"), HidKeymap.LAYOUTS.entries.map { it.key to it.value }, prefs.hidLayout) { prefs.hidLayout = it })
 
         col.add(sectionTitle(tr("Курсор", "Курсор", "Pointer")))

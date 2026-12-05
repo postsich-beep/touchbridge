@@ -14,6 +14,7 @@ Accessibility → TouchBridge → On	การช่วยเหลือพิ�
 Add and remove like quick-settings tiles	เพิ่มและนำออกได้เหมือนการ์ดในการตั้งค่าด่วน
 Add to bottom	เพิ่มในแถบล่าง
 Add to top	เพิ่มในแถบบน
+After that the computer connects by itself whenever you open this screen	หลังจากนั้นคอมพิวเตอร์จะเชื่อมต่อเองทุกครั้งที่คุณเปิดหน้าจอนี้
 Allow	อนุญาต
 Allow TouchBridge to control this device	อนุญาตให้ TouchBridge ควบคุมอุปกรณ์นี้
 Allow finding devices	อนุญาตให้ค้นหาอุปกรณ์
@@ -33,6 +34,8 @@ Auto update	อัปเดตอัตโนมัติ
 Available	การ์ดที่เพิ่มได้
 Back	กลับ
 Below normal	ค่อนข้างช้า
+Bluetooth LE — the computer finds the phone as a mouse	Bluetooth LE — คอมพิวเตอร์พบโทรศัพท์เป็นเมาส์
+Bluetooth is off	Bluetooth ปิดอยู่
 Bottom bar — under the thumb	แถบด้านล่าง — ใต้นิ้วโป้ง
 Buy	ซื้อ
 Buy — {0}	ซื้อ — {0}
@@ -44,6 +47,7 @@ Check again	ตรวจสอบอีกครั้ง
 Check for update	ตรวจหาอัปเดต
 Checking purchases…	กำลังตรวจสอบการซื้อ…
 Checking…	กำลังตรวจสอบ…
+Classic Bluetooth — for older computers and TVs	Bluetooth แบบคลาสสิก — สำหรับคอมพิวเตอร์และทีวีรุ่นเก่า
 Clear	ล้าง
 Click	คลิก
 Clicks	การคลิก
@@ -56,15 +60,20 @@ Command not recognized	ไม่รู้จักคำสั่ง
 Commands work in English, Russian and Ukrainian: “back”, “louder”, “next video”, “open camera”	คำสั่งเสียงใช้ได้ในภาษาอังกฤษ รัสเซีย และยูเครน: “back”, “louder”, “next video”, “open camera”
 Computer	คอมพิวเตอร์
 Computer settings	การตั้งค่าคอมพิวเตอร์
+Computers see this phone as “{0}”	คอมพิวเตอร์เห็นโทรศัพท์นี้ในชื่อ “{0}”
+Confirm pairing on the phone and the computer	ยืนยันการจับคู่บนโทรศัพท์และคอมพิวเตอร์
 Confirm the installation in the system dialog	ยืนยันการติดตั้งในกล่องโต้ตอบของระบบ
 Connect	เชื่อมต่อ
 Connect a new touchpad	เชื่อมต่อทัชแพดใหม่
 Connect by IP	เชื่อมต่อด้วย IP
 Connected	เชื่อมต่อแล้ว
 Connecting	กำลังเชื่อมต่อ
+Connecting {0}…	กำลังเชื่อมต่อ {0}…
 Connecting…	กำลังเชื่อมต่อ…
 Connection	การเชื่อมต่อ
 Connection lost, reconnecting…	การเชื่อมต่อขาดหาย กำลังเชื่อมต่อใหม่…
+Connection method	วิธีเชื่อมต่อ
+Connection method: {0}	วิธีเชื่อมต่อ: {0}
 Connection notification	การแจ้งเตือนการเชื่อมต่อ
 Content follows your fingers, like a Mac	เนื้อหาเลื่อนตามนิ้ว เหมือนบน Mac
 Control a phone or tablet from a distance. The second device becomes a touchpad and remote.	ควบคุมโทรศัพท์หรือแท็บเล็ตจากระยะไกล อุปกรณ์เครื่องที่สองจะกลายเป็นทัชแพดและรีโมต
@@ -127,6 +136,7 @@ Hide	ซ่อน
 Hide cursor after	ซ่อนเคอร์เซอร์หลังจาก
 Home	หน้าแรก
 How it works	วิธีการทำงาน
+How to connect	วิธีเชื่อมต่อ
 How to use	วิธีใช้
 I agree	ยอมรับ
 In any mode: turn the screen off with the power key — the link stays, each press is one video with a buzz. Disconnects after 20 min without presses	ทุกโหมด: ปิดหน้าจอด้วยปุ่มเปิด/ปิด — การเชื่อมต่อยังอยู่ กดหนึ่งครั้งคือหนึ่งวิดีโอพร้อมการสั่น ตัดการเชื่อมต่อหากไม่มีการกด 20 นาที
@@ -203,6 +213,7 @@ No speech recognition service. Install or enable the Google app	ไม่มี�
 None yet. The first touchpad connects with a code.	ยังไม่มี ทัชแพดเครื่องแรกจะเชื่อมต่อด้วยรหัส
 Normal	ปกติ
 Not now	ไว้ทีหลัง
+Not showing up?	ไม่ปรากฏ?
 Nothing	ไม่มี
 Nothing (mode ③ only)	ไม่มี (เฉพาะโหมด ③)
 Nothing found. On the other device tap “Make visible” in TouchBridge, then tap “Search again” here.	ไม่พบอุปกรณ์ บนอุปกรณ์อีกเครื่องให้แตะ “เปิดให้มองเห็น” ใน TouchBridge แล้วแตะ “ค้นหาอีกครั้ง” ที่นี่
@@ -215,7 +226,11 @@ Off: click only with a double tap	ปิด: คลิกด้วยการ�
 Off: content follows the fingers, like a Mac	ปิด: เนื้อหาเลื่อนตามนิ้ว เหมือนบน Mac
 Off: volume down — next, up — previous	ปิด: ลดเสียง — ถัดไป, เพิ่มเสียง — ก่อนหน้า
 On	เปิดอยู่
+On the Mac open System Settings → Bluetooth	บน Mac เปิดการตั้งค่าระบบ → Bluetooth
+On the TV: Settings → Remotes & Accessories → “Add accessory”	บนทีวี: การตั้งค่า → รีโมตและอุปกรณ์เสริม → “เพิ่มอุปกรณ์เสริม”
+On the computer open Bluetooth settings	บนคอมพิวเตอร์ เปิดการตั้งค่า Bluetooth
 On the computer, Mac or TV open Bluetooth settings → “Add device” and pick “{0}”. Or tap the computer below if it was connected before.	บนคอมพิวเตอร์ Mac หรือทีวี ให้เปิดการตั้งค่า Bluetooth → “เพิ่มอุปกรณ์” แล้วเลือก “{0}” หรือแตะคอมพิวเตอร์ด้านล่างหากเคยเชื่อมต่อไว้แล้ว
+On the computer: Settings → Bluetooth → “Add device” → Bluetooth	บนคอมพิวเตอร์: การตั้งค่า → Bluetooth → “เพิ่มอุปกรณ์” → Bluetooth
 On the other device open TouchBridge → “Screen”. It shows its name and becomes visible. The screen will ask for a one-time code.	บนอุปกรณ์อีกเครื่อง ให้เปิด TouchBridge → “หน้าจอ” อุปกรณ์จะแสดงชื่อและเปิดให้มองเห็น หน้าจอจะขอรหัสแบบใช้ครั้งเดียว
 On the screen device open TouchBridge and tap “Connect a new touchpad”	บนอุปกรณ์หน้าจอ ให้เปิด TouchBridge แล้วแตะ “เชื่อมต่อทัชแพดใหม่”
 One purchase, forever, on all your devices with this Google account.	ซื้อครั้งเดียว ใช้ได้ตลอดไปในทุกอุปกรณ์ที่ใช้บัญชี Google นี้
@@ -230,8 +245,11 @@ Opening “{0}”	กำลังเปิด “{0}”
 Opening: 	กำลังเปิด: 
 Optional: shows who is connected, with a Disconnect button	ไม่บังคับ: แสดงว่าใครเชื่อมต่ออยู่ พร้อมปุ่มยกเลิกการเชื่อมต่อ
 Other devices	อุปกรณ์อื่นๆ
+Other method	อีกวิธี
 Paste	วาง
 Payment is still in progress — Pro turns on once Play confirms it.	การชำระเงินยังดำเนินการอยู่ — Pro จะเปิดใช้เมื่อ Play ยืนยันแล้ว
+Phone Bluetooth settings	การตั้งค่า Bluetooth ของโทรศัพท์
+Pick “{0}” in the list	เลือก “{0}” ในรายการ
 Pinch to zoom is in Pro	บีบนิ้วเพื่อซูมมีใน Pro
 Play / pause	เล่น / หยุด
 Play/Pause	เล่น/หยุด
@@ -326,12 +344,14 @@ Tap to customize	แตะเพื่อปรับแต่ง
 Tap to forget	แตะเพื่อไม่จำ
 Tap to update. Settings are kept	แตะเพื่ออัปเดต การตั้งค่าจะยังอยู่
 Tap — home, up — recents, down — notifications. Off: a stray touch won't throw you out of the app	แตะ — หน้าแรก, ปัดขึ้น — แอปล่าสุด, ปัดลง — การแจ้งเตือน ปิด: แตะพลาดก็จะไม่หลุดออกจากแอป
+Tap “Make visible” below	แตะ “เปิดให้มองเห็น” ด้านล่าง
 Text	ข้อความ
 Text for the computer	ข้อความสำหรับคอมพิวเตอร์
 Text on the screen	ข้อความบนหน้าจอ
 The Feed tile opens	การ์ด “ฟีด” จะเปิด
 The accessibility service lets TouchBridge tap and scroll for you: move the cursor, click, scroll, type. Nothing goes to the internet — only to your touchpad.\n\nOpen Settings → Accessibility → Downloaded/Installed services → TouchBridge → On.\n\nIf the switch is greyed out (Android 13+): Settings → Apps → TouchBridge → ⋮ top right → “Allow restricted settings”, then enable the service again.	บริการการช่วยเหลือพิเศษช่วยให้ TouchBridge แตะและเลื่อนแทนคุณได้: ขยับเคอร์เซอร์ คลิก เลื่อน พิมพ์ ไม่มีข้อมูลใดส่งไปยังอินเทอร์เน็ต — ส่งไปที่ทัชแพดของคุณเท่านั้น\n\nเปิด การตั้งค่า → การช่วยเหลือพิเศษ → แอปที่ดาวน์โหลด/บริการที่ติดตั้ง → TouchBridge → เปิด\n\nหากสวิตช์เป็นสีเทา (Android 13 ขึ้นไป): การตั้งค่า → แอป → TouchBridge → ⋮ ที่มุมขวาบน → “อนุญาตการตั้งค่าที่จำกัด” แล้วเปิดบริการอีกครั้ง
 The address and port are shown on the Screen page (Wi‑Fi line).	ที่อยู่และพอร์ตแสดงอยู่ในหน้า “หน้าจอ” (บรรทัด Wi‑Fi)
+The computer didn't accept the phone	คอมพิวเตอร์ไม่ยอมรับโทรศัพท์
 The device didn't answer. Open TouchBridge → “Screen” on it	อุปกรณ์ไม่ตอบสนอง เปิด TouchBridge → “หน้าจอ” บนเครื่องนั้น
 The field does not accept text	ช่องนี้ไม่รับข้อความ
 The field has no Enter action	ช่องนี้ไม่มีการทำงาน Enter
@@ -345,6 +365,7 @@ This device as the screen	อุปกรณ์นี้ในฐานะหน
 This device becomes a touchpad and remote in your hand.	อุปกรณ์นี้จะเป็นทัชแพดและรีโมตในมือคุณ
 This device is not in Screen role	อุปกรณ์นี้ไม่ได้อยู่ในบทบาท “หน้าจอ”
 This device will be controlled. Place it where it's easy to watch.	อุปกรณ์นี้จะถูกควบคุม วางไว้ในจุดที่ดูได้สะดวก
+This happens when the phone was paired with this computer before.\n\n1. On the computer, remove “{0}” from the Bluetooth devices list.\n2. On the phone, forget “{1}” in Bluetooth settings.\n3. Add the phone on the computer again — follow the steps on this screen.	กรณีนี้เกิดขึ้นเมื่อโทรศัพท์เคยจับคู่กับคอมพิวเตอร์เครื่องนี้มาก่อน\n\n1. บนคอมพิวเตอร์ ลบ “{0}” ออกจากรายการอุปกรณ์ Bluetooth\n2. บนโทรศัพท์ เลิกจับคู่ “{1}” ในการตั้งค่า Bluetooth\n3. เพิ่มโทรศัพท์บนคอมพิวเตอร์อีกครั้งตามขั้นตอนในหน้าจอนี้
 This isn't a TouchBridge screen, or it is closed right now	นี่ไม่ใช่หน้าจอ TouchBridge หรือแอปปิดอยู่ในขณะนี้
 This phone does not support Bluetooth mouse mode ({0})	โทรศัพท์เครื่องนี้ไม่รองรับโหมดเมาส์ Bluetooth ({0})
 This phone's Back = Back on the screen	ปุ่มกลับของโทรศัพท์นี้ = กลับบนหน้าจอ
@@ -371,6 +392,7 @@ Touchpad	ทัชแพด
 Touchpad connected	เชื่อมต่อทัชแพดแล้ว
 Trackpad for a computer	แทร็กแพดสำหรับคอมพิวเตอร์
 Try again	ลองอีกครั้ง
+Try the other connection method.	ลองใช้วิธีเชื่อมต่ออีกแบบ
 Turn it on below — it is required	เปิดด้านล่าง — จำเป็นต้องใช้
 Turn on	เปิด
 Turn on Bluetooth	เปิด Bluetooth
@@ -438,6 +460,7 @@ word	คำ
 {0} fingers {1}	{0} นิ้ว {1}
 {0} min	{0} นาที
 {0} s	{0} วินาที
+• Bluetooth must be on on the computer, and the phone nearby.\n• Does the computer already know this phone (under its old name or as a phone)? Remove it from the computer's Bluetooth list and add it again as “{0}”.\n• Still nothing — try the other connection method. Now: {1}.	• ต้องเปิด Bluetooth บนคอมพิวเตอร์ และวางโทรศัพท์ไว้ใกล้ ๆ\n• คอมพิวเตอร์รู้จักโทรศัพท์นี้อยู่แล้ว (ด้วยชื่อเดิมหรือในฐานะโทรศัพท์) หรือไม่ ให้ลบออกจากรายการ Bluetooth ของคอมพิวเตอร์ แล้วเพิ่มใหม่ในชื่อ “{0}”\n• ยังไม่ได้ ลองใช้วิธีเชื่อมต่ออีกแบบ ตอนนี้: {1}
 ← Desktop	← เดสก์ท็อป
 ① Screen — the pad is the screen\na touch lands where you touch\nswipe — scroll · tap — click · double tap — like\nhold — the finger stays down · hold and slide — drag\n	① หน้าจอ — แพดคือหน้าจอ\nแตะตรงไหน ก็แตะตรงนั้นบนหน้าจอ\nปัด — เลื่อน · แตะ — คลิก · แตะสองครั้ง — ถูกใจ\nค้างนิ้วไว้ — นิ้วค้างอยู่บนหน้าจอ · ค้างแล้วเลื่อน — ลาก\n
 ② Mouse\n1 finger — cursor · double tap — click\ntriple tap — double click (like)\nhold — long press\ndouble tap & drag — drag\n	② เมาส์\n1 นิ้ว — เคอร์เซอร์ · แตะสองครั้ง — คลิก\nแตะสามครั้ง — ดับเบิลคลิก (ถูกใจ)\nค้างนิ้วไว้ — กดค้าง\nแตะสองครั้งแล้วลาก — ลาก\n

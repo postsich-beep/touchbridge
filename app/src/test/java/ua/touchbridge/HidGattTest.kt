@@ -1,0 +1,206 @@
+package ua.touchbridge
+
+import org.junit.Assert.assertArrayEquals
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import ua.touchbridge.pad.BtNamePlan
+import ua.touchbridge.pad.CccStore
+import ua.touchbridge.pad.ConnWatch
+import ua.touchbridge.pad.Hid
+import ua.touchbridge.pad.HidGatt
+import ua.touchbridge.pad.HidPace
+import ua.touchbridge.pad.LeQueue
+
+/** 1.3: Bluetooth LE-мышь (HID over GATT) и подключение к компьютеру — всё, что проверяется без телефона. */
+class HidGattTest {
+
+    /** Биты входных отчётов по номерам — из самого дескриптора (Report Size × Report Count у каждого Input). */
+    private fun inputBits(d: ByteArray): Map<Int, Int> {
+        val bits = LinkedHashMap<Int, Int>()
+        var size = 0; var count = 0; var id = 0
+        var i = 0
+        while (i < d.size) {
+            val b = d[i].toInt() and 0xFF
+            val n = when (b and 3) { 3 -> 4; else -> b and 3 }
+            var v = 0
+            for (k in 0 until n) v = v or ((d[i + 1 + k].toInt() and 0xFF) shl (8 * k))
+            when (b and 0xFC) {
+                0x74 -> size = v
+                0x94 -> count = v
+                0x84 -> { id = v; bits.putIfAbsent(id, 0) }
+                0x80 -> bits[id] = (bits[id] ?: 0) + size * count
+            }
+            i += 1 + n
+        }
+        return bits
+    }
+
+    @Test fun everyReportGetsItsOwnCharacteristic() {
+        assertEquals(listOf(Hid.ID_MOUSE, Hid.ID_CONSUMER, Hid.ID_KEYBOARD), HidGatt.reportIds(Hid.DESCRIPTOR))
+    }
+
+    @Test fun reportLengthsMatchTheDescriptor() {
+        val bits = inputBits(Hid.DESCRIPTOR)
+        for (id in HidGatt.reportIds(Hid.DESCRIPTOR)) {
+            assertEquals("отчёт $id: целое число байт", 0, bits.getValue(id) % 8)
+            assertEquals("длина отчёта $id", bits.getValue(id) / 8, HidGatt.reportLength(id))
+        }
+    }
+
+    @Test fun fixedValues() {
+        assertArrayEquals(byteArrayOf(0x11, 0x01, 0x00, 0x02), HidGatt.HID_INFO_VALUE)
+        assertEquals(7, HidGatt.PNP_ID_VALUE.size)
+        assertArrayEquals(byteArrayOf(3, 1), HidGatt.reportRef(3))
+        assertEquals("00001812-0000-1000-8000-00805f9b34fb", HidGatt.HID_SERVICE.toString())
+        assertEquals("00002a4d-0000-1000-8000-00805f9b34fb", HidGatt.REPORT.toString())
+        assertEquals("00002902-0000-1000-8000-00805f9b34fb", HidGatt.CCCD.toString())
+    }
+
+    /** Report Map длиннее одного пакета: компьютер читает его кусками с отступом. */
+    @Test fun longReadsBySlices() {
+        val map = Hid.DESCRIPTOR
+        val got = ArrayList<Byte>()
+        var off = 0
+        while (true) {
+            val part = HidGatt.slice(map, off)!!.take(22)
+            if (part.isEmpty()) break
+            got.addAll(part); off += part.size
+        }
+        assertArrayEquals(map, got.toByteArray())
+        assertEquals(0, HidGatt.slice(map, map.size)!!.size)
+        assertNull(HidGatt.slice(map, map.size + 1))
+        assertNull(HidGatt.slice(map, -1))
+    }
+
+    @Test fun subscriptionValue() {
+        assertTrue(HidGatt.notifyOn(byteArrayOf(1, 0)))
+        assertFalse(HidGatt.notifyOn(byteArrayOf(0, 0)))
+        assertFalse("индикации мышь не шлёт", HidGatt.notifyOn(byteArrayOf(2, 0)))
+        assertFalse(HidGatt.notifyOn(null))
+        assertFalse(HidGatt.notifyOn(ByteArray(0)))
+        assertArrayEquals(byteArrayOf(1, 0), HidGatt.cccValue(true))
+    }
+
+    @Test fun queueWaitsForSentAndKeepsOrder() {
+        val q = LeQueue(timeoutMs = 40)
+        assertTrue(q.idle(0))
+        q.push(1, byteArrayOf(1)); q.push(1, byteArrayOf(0))
+        assertFalse("в очереди есть кнопки — движение ждёт", q.idle(0))
+        val first = q.poll()!!
+        q.sent(10)
+        assertFalse(q.free(20))
+        q.done()
+        assertTrue(q.free(20))
+        // Android не принял — тот же отчёт снова первым
+        val second = q.poll()!!
+        assertFalse(q.failed())
+        q.pushFront(second)
+        assertArrayEquals(byteArrayOf(0), q.poll()!!.data)
+        assertArrayEquals(byteArrayOf(1), first.data)
+        assertTrue(q.isEmpty)
+    }
+
+    @Test fun queueDoesNotWaitForeverForSent() {
+        val q = LeQueue(timeoutMs = 40)
+        q.sent(100)
+        assertFalse(q.free(139))
+        assertTrue("ответа нет 40 мс — канал считаем свободным", q.free(140))
+    }
+
+    @Test fun queueGivesUpAfterManyFailures() {
+        val q = LeQueue()
+        repeat(LeQueue.MAX_FAILS) { assertFalse(q.failed()) }
+        assertTrue(q.failed())
+        q.sent(0)
+        assertFalse("удачная отправка сбрасывает счёт", q.failed())
+    }
+
+    @Test fun queueCapDropsOldest() {
+        val q = LeQueue(cap = 3)
+        for (i in 1..5) q.push(1, byteArrayOf(i.toByte()))
+        assertEquals(3, q.size)
+        assertArrayEquals(byteArrayOf(3), q.poll()!!.data)
+    }
+
+    @Test fun subscriptionsSurviveRestart() {
+        val c = CccStore()
+        assertTrue(c.set("aa:bb:cc:dd:ee:01", Hid.ID_MOUSE, true))
+        assertFalse("уже подписан", c.set("AA:BB:CC:DD:EE:01", Hid.ID_MOUSE, true))
+        assertTrue(c.set("AA:BB:CC:DD:EE:01", HidGatt.BATTERY_ID, true))
+        val again = CccStore(c.format())
+        assertTrue(again.enabled("AA:BB:CC:DD:EE:01", Hid.ID_MOUSE))
+        assertTrue(again.enabled("aa:bb:cc:dd:ee:01", HidGatt.BATTERY_ID))
+        assertFalse(again.enabled("AA:BB:CC:DD:EE:01", Hid.ID_KEYBOARD))
+        assertTrue(again.set("AA:BB:CC:DD:EE:01", Hid.ID_MOUSE, false))
+        assertFalse(again.enabled("AA:BB:CC:DD:EE:01", Hid.ID_MOUSE))
+        assertTrue(again.forget("AA:BB:CC:DD:EE:01"))
+        assertFalse(again.any("AA:BB:CC:DD:EE:01"))
+        assertEquals("", again.format())
+    }
+
+    @Test fun subscriptionsIgnoreGarbageAndStayBounded() {
+        val c = CccStore("junk;=5;AA=x;BB=0;CC=2")
+        assertTrue(c.enabled("cc", 1))
+        assertFalse(c.any("BB"))
+        for (i in 0 until 20) c.set("D$i", 1, true)
+        assertTrue(c.format().split(';').size <= CccStore.MAX_HOSTS)
+        assertTrue("последний компьютер остаётся", c.enabled("D19", 1))
+        assertTrue(c.setAll("E", listOf(0, 1, 2, 3)))
+        assertTrue(c.enabled("E", 3) && c.enabled("E", 0))
+    }
+
+    @Test fun phoneNameDuringComputerMode() {
+        // вход: запомнить настоящее имя и назваться TouchBridge
+        assertEquals("Redmi Note 12" to BtNamePlan.NAME, BtNamePlan.enter("Redmi Note 12", ""))
+        // второй вход (имя уже сменено) не затирает сохранённое
+        assertEquals("Redmi Note 12" to null, BtNamePlan.enter(BtNamePlan.NAME, "Redmi Note 12"))
+        // Bluetooth выключен — имени не узнать, ничего не трогаем
+        assertEquals("Redmi Note 12" to null, BtNamePlan.enter(null, "Redmi Note 12"))
+        // выход: вернуть настоящее имя
+        assertEquals("" to "Redmi Note 12", BtNamePlan.leave(BtNamePlan.NAME, "Redmi Note 12"))
+        // человек сам переименовал телефон, пока экран был открыт — не трогаем
+        assertEquals("" to null, BtNamePlan.leave("Мой телефон", "Redmi Note 12"))
+        // ничего не меняли
+        assertEquals("" to null, BtNamePlan.leave("Redmi Note 12", ""))
+        // Bluetooth выключен — вернём в другой раз
+        assertEquals("Redmi Note 12" to null, BtNamePlan.leave(null, "Redmi Note 12"))
+    }
+
+    @Test fun refusalOnlyForOurOwnFreshAttempt() {
+        val w = ConnWatch(windowMs = 15_000)
+        assertFalse("не подключались — не отказ", w.failed("AA", 0))
+        w.begin("aa", 1_000)
+        assertFalse("другой компьютер", w.failed("BB", 2_000))
+        assertTrue(w.failed("AA", 3_000))
+        assertFalse("отказ сообщаем один раз", w.failed("AA", 3_500))
+        w.begin("AA", 10_000)
+        w.connected()
+        assertFalse("подключился — не отказ", w.failed("AA", 11_000))
+        w.begin("AA", 20_000)
+        assertFalse(w.timedOut("AA", 30_000))
+        assertTrue(w.timedOut("AA", 35_000))
+        w.begin("AA", 40_000)
+        assertFalse("давнее подключение оборвалось — это не отказ", w.failed("AA", 60_000))
+    }
+
+    /** Канал LE медленнее 125 Гц: такты пропускаются, но движение не теряется и не отстаёт — уходит крупнее. */
+    @Test fun busyChannelKeepsAllMotion() {
+        val p = HidPace(tickMs = 8, delayMs = 20)
+        var sum = 0
+        var t = 0L
+        repeat(100) { p.add(t, t + 8, 3f, 0f); t += 8 }
+        var now = 0L
+        var reports = 0
+        while (now < 2_000) {
+            now += 8
+            // канал свободен только на каждом втором такте
+            if ((now / 8) % 2 == 0L) p.take(now)?.let { sum += it[0]; reports++ }
+        }
+        p.drain(now).forEach { sum += it[0] }
+        assertEquals(300, sum)
+        assertTrue("отчётов ≈ вдвое меньше тактов", reports in 40..60)
+    }
+}

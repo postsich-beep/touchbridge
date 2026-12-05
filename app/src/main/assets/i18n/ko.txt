@@ -14,6 +14,7 @@ Accessibility → TouchBridge → On	접근성 → TouchBridge → 사용
 Add and remove like quick-settings tiles	빠른 설정 타일처럼 추가 및 제거
 Add to bottom	하단에 추가
 Add to top	상단에 추가
+After that the computer connects by itself whenever you open this screen	이후에는 이 화면을 열 때마다 컴퓨터가 자동으로 연결됩니다
 Allow	허용
 Allow TouchBridge to control this device	TouchBridge가 이 기기를 제어하도록 허용
 Allow finding devices	기기 검색 허용
@@ -33,6 +34,8 @@ Auto update	자동 업데이트
 Available	추가 가능
 Back	뒤로
 Below normal	조금 느리게
+Bluetooth LE — the computer finds the phone as a mouse	Bluetooth LE — 컴퓨터가 휴대전화를 마우스로 찾습니다
+Bluetooth is off	Bluetooth가 꺼져 있음
 Bottom bar — under the thumb	하단 바 — 엄지손가락 아래
 Buy	구매
 Buy — {0}	구매 — {0}
@@ -44,6 +47,7 @@ Check again	다시 확인
 Check for update	업데이트 확인
 Checking purchases…	구매 내역 확인 중…
 Checking…	확인 중…
+Classic Bluetooth — for older computers and TVs	클래식 Bluetooth — 오래된 컴퓨터와 TV용
 Clear	지우기
 Click	클릭
 Clicks	클릭
@@ -56,15 +60,20 @@ Command not recognized	명령을 인식하지 못했습니다
 Commands work in English, Russian and Ukrainian: “back”, “louder”, “next video”, “open camera”	명령은 영어, 러시아어, 우크라이나어로 인식됩니다: “back”, “louder”, “next video”, “open camera”
 Computer	컴퓨터
 Computer settings	컴퓨터 설정
+Computers see this phone as “{0}”	컴퓨터에는 이 휴대전화가 “{0}”(으)로 표시됩니다
+Confirm pairing on the phone and the computer	휴대전화와 컴퓨터에서 페어링을 확인하세요
 Confirm the installation in the system dialog	시스템 대화상자에서 설치를 확인하세요
 Connect	연결
 Connect a new touchpad	새 터치패드 연결
 Connect by IP	IP로 연결
 Connected	연결됨
 Connecting	연결 중
+Connecting {0}…	{0} 연결 중…
 Connecting…	연결 중…
 Connection	연결
 Connection lost, reconnecting…	연결이 끊겼습니다. 다시 연결하는 중…
+Connection method	연결 방식
+Connection method: {0}	연결 방식: {0}
 Connection notification	연결 알림
 Content follows your fingers, like a Mac	Mac처럼 콘텐츠가 손가락을 따라 움직입니다
 Control a phone or tablet from a distance. The second device becomes a touchpad and remote.	휴대전화나 태블릿을 멀리서 제어하세요. 다른 기기가 터치패드 겸 리모컨이 됩니다.
@@ -127,6 +136,7 @@ Hide	숨기기
 Hide cursor after	커서 자동 숨김
 Home	홈
 How it works	작동 방식
+How to connect	연결 방법
 How to use	사용 방법
 I agree	동의
 In any mode: turn the screen off with the power key — the link stays, each press is one video with a buzz. Disconnects after 20 min without presses	모든 모드: 전원 키로 화면을 꺼도 연결이 유지되며, 한 번 누를 때마다 진동과 함께 동영상이 하나씩 넘어갑니다. 20분 동안 누르지 않으면 연결이 끊깁니다
@@ -203,6 +213,7 @@ No speech recognition service. Install or enable the Google app	음성 인식 �
 None yet. The first touchpad connects with a code.	아직 없습니다. 첫 터치패드는 코드로 연결합니다.
 Normal	보통
 Not now	나중에
+Not showing up?	목록에 안 보이나요?
 Nothing	없음
 Nothing (mode ③ only)	없음(③ 모드만)
 Nothing found. On the other device tap “Make visible” in TouchBridge, then tap “Search again” here.	찾은 기기가 없습니다. 다른 기기의 TouchBridge에서 “검색 허용”을 탭한 다음 여기에서 “다시 검색”을 탭하세요.
@@ -215,7 +226,11 @@ Off: click only with a double tap	끄면: 두 번 탭해야 클릭됩니다
 Off: content follows the fingers, like a Mac	끄면: Mac처럼 콘텐츠가 손가락을 따라 움직입니다
 Off: volume down — next, up — previous	끄면: 볼륨 다운 — 다음, 업 — 이전
 On	켜짐
+On the Mac open System Settings → Bluetooth	Mac에서 시스템 설정 → Bluetooth를 여세요
+On the TV: Settings → Remotes & Accessories → “Add accessory”	TV에서: 설정 → 리모컨 및 액세서리 → “액세서리 추가”
+On the computer open Bluetooth settings	컴퓨터에서 Bluetooth 설정을 여세요
 On the computer, Mac or TV open Bluetooth settings → “Add device” and pick “{0}”. Or tap the computer below if it was connected before.	컴퓨터, Mac 또는 TV에서 Bluetooth 설정 → “기기 추가”를 열고 “{0}”을(를) 선택하세요. 이전에 연결한 적이 있는 컴퓨터라면 아래에서 탭해도 됩니다.
+On the computer: Settings → Bluetooth → “Add device” → Bluetooth	컴퓨터에서: 설정 → Bluetooth → “장치 추가” → Bluetooth
 On the other device open TouchBridge → “Screen”. It shows its name and becomes visible. The screen will ask for a one-time code.	다른 기기에서 TouchBridge → “화면”을 여세요. 기기 이름이 표시되고 검색할 수 있게 됩니다. 화면에서 일회용 코드를 요청합니다.
 On the screen device open TouchBridge and tap “Connect a new touchpad”	화면 기기에서 TouchBridge를 열고 “새 터치패드 연결”을 탭하세요
 One purchase, forever, on all your devices with this Google account.	한 번 구매하면 이 Google 계정을 사용하는 모든 기기에서 계속 사용할 수 있습니다.
@@ -230,8 +245,11 @@ Opening “{0}”	“{0}” 여는 중
 Opening: 	여는 중: 
 Optional: shows who is connected, with a Disconnect button	선택 사항: 연결된 기기와 연결 해제 버튼을 표시합니다
 Other devices	다른 기기
+Other method	다른 방식
 Paste	붙여넣기
 Payment is still in progress — Pro turns on once Play confirms it.	결제가 아직 진행 중입니다 — Play에서 확인되면 Pro가 켜집니다.
+Phone Bluetooth settings	휴대전화 Bluetooth 설정
+Pick “{0}” in the list	목록에서 “{0}”을(를) 선택하세요
 Pinch to zoom is in Pro	핀치로 확대/축소는 Pro 기능입니다
 Play / pause	재생 / 일시정지
 Play/Pause	재생/일시정지
@@ -326,12 +344,14 @@ Tap to customize	탭하여 맞춤설정
 Tap to forget	탭하여 삭제
 Tap to update. Settings are kept	탭하여 업데이트하세요. 설정은 유지됩니다
 Tap — home, up — recents, down — notifications. Off: a stray touch won't throw you out of the app	탭 — 홈, 위로 — 최근 앱, 아래로 — 알림. 끄면: 실수로 터치해도 앱에서 나가지 않습니다
+Tap “Make visible” below	아래의 “검색 허용”을 탭하세요
 Text	텍스트
 Text for the computer	컴퓨터로 보낼 텍스트
 Text on the screen	화면에 텍스트 입력
 The Feed tile opens	피드 타일로 열 앱
 The accessibility service lets TouchBridge tap and scroll for you: move the cursor, click, scroll, type. Nothing goes to the internet — only to your touchpad.\n\nOpen Settings → Accessibility → Downloaded/Installed services → TouchBridge → On.\n\nIf the switch is greyed out (Android 13+): Settings → Apps → TouchBridge → ⋮ top right → “Allow restricted settings”, then enable the service again.	접근성 서비스를 통해 TouchBridge가 대신 탭하고 스크롤합니다: 커서 이동, 클릭, 스크롤, 입력. 인터넷으로는 아무것도 전송되지 않으며 터치패드로만 전송됩니다.\n\n설정 → 접근성 → 다운로드한 앱/설치된 앱 → TouchBridge → 사용으로 설정하세요.\n\n스위치가 비활성화되어 있다면(Android 13 이상): 설정 → 앱 → TouchBridge → 오른쪽 위 ⋮ → “제한된 설정 허용”을 선택한 뒤 서비스를 다시 켜세요.
 The address and port are shown on the Screen page (Wi‑Fi line).	주소와 포트는 화면 페이지의 Wi‑Fi 줄에 표시됩니다.
+The computer didn't accept the phone	컴퓨터가 휴대전화를 받아들이지 않았습니다
 The device didn't answer. Open TouchBridge → “Screen” on it	기기가 응답하지 않았습니다. 해당 기기에서 TouchBridge → “화면”을 여세요
 The field does not accept text	이 입력란은 텍스트를 받지 않습니다
 The field has no Enter action	이 입력란에는 Enter 동작이 없습니다
@@ -345,6 +365,7 @@ This device as the screen	이 기기가 화면일 때
 This device becomes a touchpad and remote in your hand.	이 기기가 손에 쥐는 터치패드 겸 리모컨이 됩니다.
 This device is not in Screen role	이 기기는 화면 역할이 아닙니다
 This device will be controlled. Place it where it's easy to watch.	이 기기가 제어됩니다. 보기 편한 곳에 두세요.
+This happens when the phone was paired with this computer before.\n\n1. On the computer, remove “{0}” from the Bluetooth devices list.\n2. On the phone, forget “{1}” in Bluetooth settings.\n3. Add the phone on the computer again — follow the steps on this screen.	휴대전화가 이전에 이 컴퓨터와 페어링된 적이 있으면 이런 일이 생깁니다.\n\n1. 컴퓨터의 Bluetooth 기기 목록에서 “{0}”을(를) 제거하세요.\n2. 휴대전화의 Bluetooth 설정에서 “{1}”을(를) 등록 해제하세요.\n3. 이 화면의 단계에 따라 컴퓨터에서 휴대전화를 다시 추가하세요.
 This isn't a TouchBridge screen, or it is closed right now	TouchBridge 화면이 아니거나 지금 닫혀 있습니다
 This phone does not support Bluetooth mouse mode ({0})	이 휴대전화는 Bluetooth 마우스 모드를 지원하지 않습니다({0})
 This phone's Back = Back on the screen	이 휴대전화의 뒤로 = 화면 기기의 뒤로
@@ -371,6 +392,7 @@ Touchpad	터치패드
 Touchpad connected	터치패드 연결됨
 Trackpad for a computer	컴퓨터용 트랙패드
 Try again	다시 시도
+Try the other connection method.	다른 연결 방식을 사용해 보세요.
 Turn it on below — it is required	아래에서 켜 주세요 — 반드시 필요합니다
 Turn on	켜기
 Turn on Bluetooth	Bluetooth 켜기
@@ -438,6 +460,7 @@ word	단어
 {0} fingers {1}	손가락 {0}개 {1}
 {0} min	{0}분
 {0} s	{0}초
+• Bluetooth must be on on the computer, and the phone nearby.\n• Does the computer already know this phone (under its old name or as a phone)? Remove it from the computer's Bluetooth list and add it again as “{0}”.\n• Still nothing — try the other connection method. Now: {1}.	• 컴퓨터의 Bluetooth가 켜져 있고 휴대전화가 가까이 있어야 합니다.\n• 컴퓨터가 이미 이 휴대전화를 알고 있나요(이전 이름 또는 휴대전화로)? 컴퓨터의 Bluetooth 목록에서 제거한 뒤 “{0}”(으)로 다시 추가하세요.\n• 그래도 안 되면 다른 연결 방식을 사용해 보세요. 현재: {1}.
 ← Desktop	← 데스크톱
 ① Screen — the pad is the screen\na touch lands where you touch\nswipe — scroll · tap — click · double tap — like\nhold — the finger stays down · hold and slide — drag\n	① 화면 — 패드가 곧 화면\n터치한 곳이 그대로 터치됨\n스와이프 — 스크롤 · 탭 — 클릭 · 두 번 탭 — 좋아요\n누르고 있기 — 손가락이 계속 닿아 있음 · 누른 채 밀기 — 드래그\n
 ② Mouse\n1 finger — cursor · double tap — click\ntriple tap — double click (like)\nhold — long press\ndouble tap & drag — drag\n	② 마우스\n한 손가락 — 커서 · 두 번 탭 — 클릭\n세 번 탭 — 더블 클릭(좋아요)\n누르고 있기 — 길게 누르기\n두 번 탭 후 끌기 — 드래그\n

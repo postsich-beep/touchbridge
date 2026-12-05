@@ -227,6 +227,14 @@ class Prefs(ctx: Context) {
     fun compGestures(os: String): String = s("comp_g_$os", "")
     fun setCompGestures(os: String, v: String) = put("comp_g_$os", v)
     var compHintsSeen: Boolean get() = sp.getBoolean("comp_hints_seen", false); set(v) = put("comp_hints_seen", v)
+    /** Способ подключения к компьютеру (1.3): "" — сам выбрать (Bluetooth LE, если телефон умеет), "le", "classic". */
+    var compLink: String get() = s("comp_link", ""); set(v) = put("comp_link", v)
+    /** Последний компьютер: "le:АДРЕС" или "classic:АДРЕС" — к нему подключаемся сами. */
+    var compLastHost: String get() = s("comp_last_host", ""); set(v) = put("comp_last_host", v)
+    /** Подписки компьютеров на отчёты BLE-мыши (CccStore). */
+    var leCcc: String get() = s("le_ccc", ""); set(v) = put("le_ccc", v)
+    /** Настоящее имя телефона в Bluetooth, пока он называется «TouchBridge» (BtName); "" — не меняли. */
+    var btNameBackup: String get() = s("bt_name_backup", ""); set(v) = put("bt_name_backup", v)
 
     // ---- Pro и согласие
     /** Последнее известное состояние покупки Pro (проверяется в Play при каждом запуске). */

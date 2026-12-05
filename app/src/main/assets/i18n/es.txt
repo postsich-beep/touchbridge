@@ -14,6 +14,7 @@ Accessibility → TouchBridge → On	Accesibilidad → TouchBridge → Activar
 Add and remove like quick-settings tiles	Agrega y quita como en Configuración rápida
 Add to bottom	Agregar abajo
 Add to top	Agregar arriba
+After that the computer connects by itself whenever you open this screen	Después, la computadora se conecta sola cada vez que abres esta pantalla
 Allow	Permitir
 Allow TouchBridge to control this device	Permite que TouchBridge controle este dispositivo
 Allow finding devices	Permitir buscar dispositivos
@@ -33,6 +34,8 @@ Auto update	Actualización automática
 Available	Disponibles
 Back	Atrás
 Below normal	Algo lenta
+Bluetooth LE — the computer finds the phone as a mouse	Bluetooth LE: la computadora encuentra el teléfono como ratón
+Bluetooth is off	Bluetooth desactivado
 Bottom bar — under the thumb	Barra inferior — bajo el pulgar
 Buy	Comprar
 Buy — {0}	Comprar — {0}
@@ -44,6 +47,7 @@ Check again	Volver a comprobar
 Check for update	Buscar actualización
 Checking purchases…	Verificando compras…
 Checking…	Verificando…
+Classic Bluetooth — for older computers and TVs	Bluetooth clásico: para computadoras y televisores antiguos
 Clear	Borrar
 Click	Clic
 Clicks	Clics
@@ -56,15 +60,20 @@ Command not recognized	Comando no reconocido
 Commands work in English, Russian and Ukrainian: “back”, “louder”, “next video”, “open camera”	Los comandos funcionan en inglés, ruso y ucraniano: «back», «louder», «next video», «open camera»
 Computer	Computadora
 Computer settings	Ajustes de la computadora
+Computers see this phone as “{0}”	Las computadoras ven este teléfono como «{0}»
+Confirm pairing on the phone and the computer	Confirma la vinculación en el teléfono y en la computadora
 Confirm the installation in the system dialog	Confirma la instalación en la ventana del sistema
 Connect	Conectar
 Connect a new touchpad	Conectar un panel táctil nuevo
 Connect by IP	Conectar por IP
 Connected	Conectado
 Connecting	Conectando
+Connecting {0}…	Conectando {0}…
 Connecting…	Conectando…
 Connection	Conexión
 Connection lost, reconnecting…	Conexión perdida, reconectando…
+Connection method	Método de conexión
+Connection method: {0}	Método de conexión: {0}
 Connection notification	Notificación de conexión
 Content follows your fingers, like a Mac	El contenido sigue a tus dedos, como en Mac
 Control a phone or tablet from a distance. The second device becomes a touchpad and remote.	Controla un teléfono o una tablet a distancia. El segundo dispositivo se convierte en panel táctil y control remoto.
@@ -127,6 +136,7 @@ Hide	Ocultar
 Hide cursor after	Ocultar el cursor tras
 Home	Inicio
 How it works	Cómo funciona
+How to connect	Cómo conectar
 How to use	Cómo usar
 I agree	Acepto
 In any mode: turn the screen off with the power key — the link stays, each press is one video with a buzz. Disconnects after 20 min without presses	En cualquier modo: apaga la pantalla con el botón de encendido — la conexión se mantiene y cada pulsación pasa un video con una vibración. Se desconecta tras 20 min sin pulsaciones
@@ -203,6 +213,7 @@ No speech recognition service. Install or enable the Google app	No hay servicio 
 None yet. The first touchpad connects with a code.	Todavía no hay ninguno. El primer panel táctil se conecta con un código.
 Normal	Normal
 Not now	Ahora no
+Not showing up?	¿No aparece?
 Nothing	Nada
 Nothing (mode ③ only)	Nada (solo modo ③)
 Nothing found. On the other device tap “Make visible” in TouchBridge, then tap “Search again” here.	No se encontró nada. En el otro dispositivo toca «Hacer visible» en TouchBridge y luego toca «Buscar de nuevo» aquí.
@@ -215,7 +226,11 @@ Off: click only with a double tap	Desactivado: clic solo con doble toque
 Off: content follows the fingers, like a Mac	Desactivado: el contenido sigue a los dedos, como en Mac
 Off: volume down — next, up — previous	Desactivado: bajar volumen — siguiente, subir — anterior
 On	Activado
+On the Mac open System Settings → Bluetooth	En el Mac abre Ajustes del Sistema → Bluetooth
+On the TV: Settings → Remotes & Accessories → “Add accessory”	En el televisor: Ajustes → Controles remotos y accesorios → «Vincular accesorio»
+On the computer open Bluetooth settings	En la computadora abre los ajustes de Bluetooth
 On the computer, Mac or TV open Bluetooth settings → “Add device” and pick “{0}”. Or tap the computer below if it was connected before.	En la computadora, Mac o TV, abre la configuración de Bluetooth → «Agregar dispositivo» y elige «{0}». O toca la computadora abajo si ya se conectó antes.
+On the computer: Settings → Bluetooth → “Add device” → Bluetooth	En la computadora: Configuración → Bluetooth → «Agregar dispositivo» → Bluetooth
 On the other device open TouchBridge → “Screen”. It shows its name and becomes visible. The screen will ask for a one-time code.	En el otro dispositivo abre TouchBridge → «Pantalla». Mostrará su nombre y se hará visible. La pantalla pedirá un código de un solo uso.
 On the screen device open TouchBridge and tap “Connect a new touchpad”	En el dispositivo de pantalla abre TouchBridge y toca «Conectar un panel táctil nuevo»
 One purchase, forever, on all your devices with this Google account.	Una sola compra, para siempre, en todos tus dispositivos con esta cuenta de Google.
@@ -230,8 +245,11 @@ Opening “{0}”	Abriendo «{0}»
 Opening: 	Abriendo: 
 Optional: shows who is connected, with a Disconnect button	Opcional: muestra quién está conectado, con un botón Desconectar
 Other devices	Otros dispositivos
+Other method	Otro método
 Paste	Pegar
 Payment is still in progress — Pro turns on once Play confirms it.	El pago aún está en proceso — Pro se activará cuando Google Play lo confirme.
+Phone Bluetooth settings	Ajustes de Bluetooth del teléfono
+Pick “{0}” in the list	Elige «{0}» en la lista
 Pinch to zoom is in Pro	El zoom con pellizco es parte de Pro
 Play / pause	Reproducir / pausar
 Play/Pause	Play/Pausa
@@ -326,12 +344,14 @@ Tap to customize	Toca para personalizar
 Tap to forget	Toca para olvidar
 Tap to update. Settings are kept	Toca para actualizar. Se conservarán los ajustes
 Tap — home, up — recents, down — notifications. Off: a stray touch won't throw you out of the app	Toque — inicio, arriba — recientes, abajo — notificaciones. Desactivado: un toque accidental no te sacará de la app
+Tap “Make visible” below	Toca «Hacer visible» abajo
 Text	Texto
 Text for the computer	Texto para la computadora
 Text on the screen	Texto en la pantalla
 The Feed tile opens	El botón Feed abre
 The accessibility service lets TouchBridge tap and scroll for you: move the cursor, click, scroll, type. Nothing goes to the internet — only to your touchpad.\n\nOpen Settings → Accessibility → Downloaded/Installed services → TouchBridge → On.\n\nIf the switch is greyed out (Android 13+): Settings → Apps → TouchBridge → ⋮ top right → “Allow restricted settings”, then enable the service again.	El servicio de accesibilidad permite que TouchBridge toque y desplace por ti: mover el cursor, hacer clic, desplazarse, escribir. Nada se envía a internet, solo a tu panel táctil.\n\nAbre Configuración → Accesibilidad → Servicios descargados/instalados → TouchBridge → Activar.\n\nSi el interruptor está gris (Android 13+): Configuración → Aplicaciones → TouchBridge → ⋮ arriba a la derecha → «Permitir configuración restringida» y luego vuelve a activar el servicio.
 The address and port are shown on the Screen page (Wi‑Fi line).	La dirección y el puerto aparecen en la página Pantalla (línea Wi‑Fi).
+The computer didn't accept the phone	La computadora no aceptó el teléfono
 The device didn't answer. Open TouchBridge → “Screen” on it	El dispositivo no respondió. Abre TouchBridge → «Pantalla» en él
 The field does not accept text	El campo no acepta texto
 The field has no Enter action	El campo no tiene acción Enter
@@ -345,6 +365,7 @@ This device as the screen	Este dispositivo como pantalla
 This device becomes a touchpad and remote in your hand.	Este dispositivo será un panel táctil y control remoto en tu mano.
 This device is not in Screen role	Este dispositivo no tiene el rol Pantalla
 This device will be controlled. Place it where it's easy to watch.	Este dispositivo será controlado. Colócalo donde sea fácil de ver.
+This happens when the phone was paired with this computer before.\n\n1. On the computer, remove “{0}” from the Bluetooth devices list.\n2. On the phone, forget “{1}” in Bluetooth settings.\n3. Add the phone on the computer again — follow the steps on this screen.	Pasa cuando el teléfono ya estuvo vinculado con esta computadora.\n\n1. En la computadora, quita «{0}» de la lista de dispositivos Bluetooth.\n2. En el teléfono, olvida «{1}» en los ajustes de Bluetooth.\n3. Vuelve a agregar el teléfono en la computadora siguiendo los pasos de esta pantalla.
 This isn't a TouchBridge screen, or it is closed right now	No es una pantalla de TouchBridge o está cerrada en este momento
 This phone does not support Bluetooth mouse mode ({0})	Este teléfono no admite el modo mouse Bluetooth ({0})
 This phone's Back = Back on the screen	Atrás en este teléfono = Atrás en la pantalla
@@ -371,6 +392,7 @@ Touchpad	Panel táctil
 Touchpad connected	Panel táctil conectado
 Trackpad for a computer	Trackpad para computadora
 Try again	Reintentar
+Try the other connection method.	Prueba el otro método de conexión.
 Turn it on below — it is required	Actívalo abajo — es obligatorio
 Turn on	Activar
 Turn on Bluetooth	Activar Bluetooth
@@ -438,6 +460,7 @@ word	palabra
 {0} fingers {1}	{0} dedos {1}
 {0} min	{0} min
 {0} s	{0} s
+• Bluetooth must be on on the computer, and the phone nearby.\n• Does the computer already know this phone (under its old name or as a phone)? Remove it from the computer's Bluetooth list and add it again as “{0}”.\n• Still nothing — try the other connection method. Now: {1}.	• El Bluetooth de la computadora debe estar activado y el teléfono, cerca.\n• ¿La computadora ya conoce este teléfono (con su nombre anterior o como teléfono)? Quítalo de la lista de Bluetooth de la computadora y agrégalo de nuevo como «{0}».\n• Si sigue sin aparecer, prueba el otro método de conexión. Ahora: {1}.
 ← Desktop	← Escritorio
 ① Screen — the pad is the screen\na touch lands where you touch\nswipe — scroll · tap — click · double tap — like\nhold — the finger stays down · hold and slide — drag\n	① Pantalla — el panel es la pantalla\nel toque llega justo donde tocas\ndeslizar — desplazar · toque — clic · doble toque — me gusta\ndejar el dedo — sigue apoyado · mantener y deslizar — arrastrar\n
 ② Mouse\n1 finger — cursor · double tap — click\ntriple tap — double click (like)\nhold — long press\ndouble tap & drag — drag\n	② Mouse\n1 dedo — cursor · doble toque — clic\ntriple toque — doble clic (me gusta)\ndejar el dedo — mantener presionado\ndoble toque y arrastrar — arrastrar\n
