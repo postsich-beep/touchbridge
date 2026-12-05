@@ -95,16 +95,20 @@ class LeQueue(private val watchdogMs: Long = 500L) {
     private var inflight: Item? = null
     private var since = 0L
     private var fails = 0
+    /** Ответов onNotificationSent, которые придут за уведомления, брошенные сторожем (их не засчитывать). */
+    private var staleAcks = 0
 
     val size: Int get() = q.size
     val isEmpty: Boolean get() = q.isEmpty()
 
     /**
-     * Канал свободен: прошлое уведомление ушло. Ответа нет дольше [watchdogMs] — считаем, что ушло (отчёты —
-     * это состояние кнопок, а не события: повтор не страшен, а вечное ожидание остановило бы мышь).
+     * Канал свободен: прошлое уведомление ушло. Ответа нет дольше [watchdogMs] — отчёт снова первым в очередь
+     * (отчёты — это состояние кнопок, а не события: повтор не страшен, а вечное ожидание остановило бы мышь);
+     * запоздалый ответ на него потом не засчитываем — иначе все ответы сдвинулись бы на один отчёт.
      */
     fun free(now: Long): Boolean {
-        if (inflight != null && now - since >= watchdogMs) inflight = null
+        val it = inflight
+        if (it != null && now - since >= watchdogMs) { q.addFirst(it); inflight = null; staleAcks++ }
         return inflight == null
     }
 
@@ -120,6 +124,7 @@ class LeQueue(private val watchdogMs: Long = 500L) {
 
     /** onNotificationSent: [ok] — ушло; иначе отчёт снова первым. true — неудачи подряд, пора сдаться. */
     fun done(ok: Boolean): Boolean {
+        if (staleAcks > 0) { staleAcks--; return false }
         val it = inflight ?: return false
         inflight = null
         if (ok) { fails = 0; return false }
@@ -130,7 +135,7 @@ class LeQueue(private val watchdogMs: Long = 500L) {
     /** Android сразу не принял уведомление; true — неудачи подряд, пора сдаться. */
     fun failed(): Boolean = ++fails > MAX_FAILS
 
-    fun clear() { q.clear(); inflight = null; fails = 0 }
+    fun clear() { q.clear(); inflight = null; fails = 0; staleAcks = 0 }
 
     companion object { const val MAX_FAILS = 25 }
 }

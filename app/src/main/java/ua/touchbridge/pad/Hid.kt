@@ -72,9 +72,7 @@ class Hid(private val ctx: Context, private val cb: Listener, val le: Boolean) {
             when (i.action) {
                 BluetoothAdapter.ACTION_STATE_CHANGED -> when (i.getIntExtra(BluetoothAdapter.EXTRA_STATE, -1)) {
                     // на части прошивок (Samsung, MIUI) сразу после включения службы ещё не открываются — пауза
-                    BluetoothAdapter.STATE_ON -> if (running) main.postDelayed({
-                        if (running && Bt.isOn(ctx)) { BtName.enter(ctx, prefs); port.start(); events.state() }
-                    }, ON_DELAY_MS)
+                    BluetoothAdapter.STATE_ON -> if (running) { main.removeCallbacks(restart); main.postDelayed(restart, ON_DELAY_MS) }
                     BluetoothAdapter.STATE_TURNING_OFF, BluetoothAdapter.STATE_OFF -> if (running) { halt(); events.error(HidLe.OFF) }
                 }
                 BluetoothDevice.ACTION_BOND_STATE_CHANGED -> {
@@ -88,6 +86,9 @@ class Hid(private val ctx: Context, private val cb: Listener, val le: Boolean) {
         }
     }
     private var listening = false
+
+    /** Запуск канала после включения Bluetooth — один, даже если Bluetooth быстро выключили и включили дважды. */
+    private val restart = Runnable { if (running && Bt.isOn(ctx)) { BtName.enter(ctx, prefs); port.start(); events.state() } }
 
     fun start() {
         if (!supported) { cb.onHidError("Android 9+"); return }
@@ -114,6 +115,7 @@ class Hid(private val ctx: Context, private val cb: Listener, val le: Boolean) {
 
     /** Остановить канал (экран закрыт или Bluetooth выключили). */
     private fun halt() {
+        main.removeCallbacks(restart)
         synchronized(pace) {
             out.removeCallbacksAndMessages(null)
             tickPosted = false

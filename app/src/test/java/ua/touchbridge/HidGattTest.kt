@@ -105,10 +105,18 @@ class HidGattTest {
 
     @Test fun queueDoesNotWaitForeverForSent() {
         val q = LeQueue(watchdogMs = 500)
-        q.sent(LeQueue.Item(1, byteArrayOf(0)), 100)
+        q.sent(LeQueue.Item(1, byteArrayOf(7)), 100)
         assertFalse("перегрузка: Android задерживает ответ — ждём", q.free(400))
-        assertTrue("ответа нет полсекунды — канал считаем свободным", q.free(600))
-        assertFalse("запоздалый ответ ничего не дублирует", q.done(false))
+        assertTrue("ответа нет полсекунды — канал свободен", q.free(600))
+        assertEquals("а сам отчёт — снова первым (повтор состояния не страшен)", 1, q.size)
+        val again = q.poll()!!
+        q.sent(again, 610)
+        // пришёл запоздалый ответ на брошенное сторожем — его не засчитываем за отчёт, который сейчас в пути
+        assertFalse(q.done(false))
+        assertTrue(q.isEmpty)
+        assertFalse("в пути по-прежнему повтор", q.free(620))
+        assertFalse(q.done(true))
+        assertTrue(q.free(620))
         assertTrue(q.isEmpty)
     }
 

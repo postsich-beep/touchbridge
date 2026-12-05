@@ -93,9 +93,10 @@ class HidLe(ctx: Context, private val prefs: Prefs, private val out: Handler, pr
         host = null
         connecting = null
         out.post { q.clear() }
-        Gatt.detach(this)
-        // компьютер сразу видит, что мышь ушла; вернётся сам, когда экран снова откроют
-        if (h != null) Gatt.drop(h)
+        val mine = Gatt.detach(this)
+        // компьютер сразу видит, что мышь ушла; вернётся сам, когда экран снова откроют (связь отпускает только
+        // тот экран, который её держал — не старый, остановленный позже нового)
+        if (mine && h != null) Gatt.drop(h)
         // Bluetooth выключается — службы больше не годны
         if (!Bt.isOn(app)) Gatt.close()
     }
@@ -112,7 +113,7 @@ class HidLe(ctx: Context, private val prefs: Prefs, private val out: Handler, pr
         openRetried = false
         ev.state()
         // компьютер мог остаться подключённым с прошлого раза — он уже подписан, сразу мышь
-        for (d in Gatt.links()) if (isBonded(d) && Gatt.ccc.enabled(d.address, Hid.ID_MOUSE)) { becomeHost(d); break }
+        for (d in Gatt.links()) if (Gatt.reallyLinked(d) && isBonded(d) && Gatt.ccc.enabled(d.address, Hid.ID_MOUSE)) { becomeHost(d); break }
         advertise()
     }
 
@@ -188,7 +189,11 @@ class HidLe(ctx: Context, private val prefs: Prefs, private val out: Handler, pr
             if (host?.address == d.address) return               // повтор (наше удержание связи)
             if (isBonded(d)) {
                 // знакомый компьютер: он уже подписан (Windows после переподключения подписку заново не пишет)
-                if (Gatt.ccc.enabled(d.address, Hid.ID_MOUSE) || Gatt.adoptOrphan(d.address)) { becomeHost(d); return }
+                if (Gatt.ccc.enabled(d.address, Hid.ID_MOUSE)) { becomeHost(d); return }
+                // Mac / iPad / ТВ впервые сопряглись под временным адресом: подписки перенести на постоянный. Только
+                // для свежего подключения на наше объявление и только с адреса последнего компьютера — иначе
+                // часы или наушники, уже подключённые к телефону, «забрали» бы подписку компьютера
+                if (visible && !looksLikeGadget(d) && Gatt.adoptOrphan(d.address, prefs.compLastHost.removePrefix(PREFIX))) { becomeHost(d); return }
                 // подписка потерялась (стёрли данные приложения), а это последний компьютер: через 3 с считаем,
                 // что он подписан, — сам он подписываться заново не станет
                 if (isLastHost(d)) main.postDelayed({
@@ -269,6 +274,13 @@ class HidLe(ctx: Context, private val prefs: Prefs, private val out: Handler, pr
     }
 
     private fun isBonded(d: BluetoothDevice) = try { d.bondState == BluetoothDevice.BOND_BONDED } catch (_: Exception) { false }
+
+    /** Часы, телефоны, наушники, медицинские приборы — точно не компьютер. */
+    private fun looksLikeGadget(d: BluetoothDevice): Boolean {
+        val c = try { d.bluetoothClass?.majorDeviceClass } catch (_: Exception) { null } ?: return false
+        return c == android.bluetooth.BluetoothClass.Device.Major.WEARABLE || c == android.bluetooth.BluetoothClass.Device.Major.PHONE ||
+            c == android.bluetooth.BluetoothClass.Device.Major.HEALTH || c == android.bluetooth.BluetoothClass.Device.Major.AUDIO_VIDEO
+    }
     private fun isLastHost(d: BluetoothDevice) = prefs.compLastHost.equals(PREFIX + d.address, ignoreCase = true)
 
     // ------------------------------------------------------------------ отчёты (поток отправки)
@@ -367,7 +379,8 @@ internal object Gatt {
         }
     }
 
-    fun detach(h: HidLe) { synchronized(lock) { if (sink === h) sink = null } }
+    /** true — этот экран и был подключён к службам. */
+    fun detach(h: HidLe): Boolean = synchronized(lock) { if (sink === h) { sink = null; true } else false }
 
     /** Открыть службы, если ещё не открыты; уже готовы — сразу сообщить экрану. false — не открылись. */
     fun open(ctx: Context): Boolean {
@@ -424,6 +437,12 @@ internal object Gatt {
     fun links(): List<BluetoothDevice> = synchronized(lock) { linked.values.toList() }
     fun isLinked(d: BluetoothDevice): Boolean = synchronized(lock) { linked.containsKey(d.address) }
 
+    /** Связь есть на самом деле (список [linked] мог устареть, пока экран был закрыт). */
+    fun reallyLinked(d: BluetoothDevice): Boolean = try {
+        val bm = app?.getSystemService(BluetoothManager::class.java)
+        bm == null || bm.getConnectedDevices(BluetoothProfile.GATT_SERVER).any { it.address == d.address }
+    } catch (_: Exception) { isLinked(d) }
+
     /** Связь с компьютером держим и мы (иначе cancelConnection её не разорвёт: открыл её компьютер). */
     fun hold(d: BluetoothDevice) { try { server?.connect(d, false) } catch (_: Exception) {} }
     fun drop(d: BluetoothDevice) { try { server?.cancelConnection(d) } catch (_: Exception) {} }
@@ -434,11 +453,11 @@ internal object Gatt {
      * Сопряжённый компьютер подключился, а подписок под его адресом нет: если ровно одна запись осталась от
      * адреса, который больше не сопряжён (временный адрес Mac / iPad / ТВ при первом подключении), — это он.
      */
-    fun adoptOrphan(addr: String): Boolean {
+    fun adoptOrphan(addr: String, lastHost: String): Boolean {
         val ctx = app ?: return false
         val bonded = try { Bt.adapter(ctx)?.bondedDevices?.map { it.address.uppercase() }?.toSet() } catch (_: Exception) { null } ?: return false
         val orphans = ccc.addresses().filter { it !in bonded && it != addr.uppercase() }
-        if (orphans.size != 1 || !ccc.enabled(orphans[0], Hid.ID_MOUSE)) return false
+        if (orphans.size != 1 || !orphans[0].equals(lastHost, ignoreCase = true) || !ccc.enabled(orphans[0], Hid.ID_MOUSE)) return false
         val moved = ccc.move(orphans[0], addr)
         if (moved) saveCcc()
         return moved
