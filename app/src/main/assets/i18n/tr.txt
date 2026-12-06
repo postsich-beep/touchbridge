@@ -474,6 +474,7 @@ auto	otomatik
 checking…	denetleniyor…
 down	kısma
 flipped while the screen was off: {0}	ekran kapalıyken geçilen video: {0}
+link {0} ms	bağlantı {0} ms
 macOS, Windows, Linux and TV profiles — your own action for each gesture	macOS, Windows, Linux ve TV profilleri — her hareket için kendi eyleminiz
 ms	ms
 no TouchBridge screen	TouchBridge ekranı değil

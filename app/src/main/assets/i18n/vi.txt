@@ -474,6 +474,7 @@ auto	tự động
 checking…	đang kiểm tra…
 down	giảm
 flipped while the screen was off: {0}	số video đã lướt khi tắt màn hình: {0}
+link {0} ms	kết nối {0} ms
 macOS, Windows, Linux and TV profiles — your own action for each gesture	Hồ sơ macOS, Windows, Linux và TV — thao tác riêng cho từng cử chỉ
 ms	ms
 no TouchBridge screen	không phải màn hình TouchBridge

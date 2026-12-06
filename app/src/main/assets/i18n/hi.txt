@@ -474,6 +474,7 @@ auto	ऑटो
 checking…	जांच हो रही है…
 down	नीचे
 flipped while the screen was off: {0}	स्क्रीन बंद रहते बदले गए वीडियो: {0}
+link {0} ms	लिंक {0} मि.से.
 macOS, Windows, Linux and TV profiles — your own action for each gesture	macOS, Windows, Linux और TV प्रोफ़ाइल — हर जेस्चर के लिए अपनी कार्रवाई
 ms	ms
 no TouchBridge screen	TouchBridge स्क्रीन नहीं मिली

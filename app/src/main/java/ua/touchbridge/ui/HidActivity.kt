@@ -292,11 +292,14 @@ class HidActivity : Base(), Hid.Listener, HidTrack.Ui {
         val host = h.host
         val pro = Pro.unlocked
         proPill.visibility = if (pro) View.GONE else View.VISIBLE
-        dot.background = Ui.rounded(if (host != null) C.OK else if (h.registered) C.WARN else C.BAD, 5f, this)
+        // связь LE медленнее 16 мс — курсор идёт рывками: точка жёлтая, а интервал виден в строке ниже
+        val slowLink = host != null && h.le && h.linkMs > ua.touchbridge.pad.LinkPace.SLOW_MS
+        dot.background = Ui.rounded(if (host != null && !slowLink) C.OK else if (h.registered || slowLink) C.WARN else C.BAD, 5f, this)
         val os = currentOs()
         if (host != null) {
             title.text = Bt.deviceName(host)
-            sub.text = osName(os) + (if (prefs.compOs == "auto") " · " + tr("авто", "авто", "auto") else "") + (if (pro) " · Pro" else "")
+            sub.text = osName(os) + (if (prefs.compOs == "auto") " · " + tr("авто", "авто", "auto") else "") + (if (pro) " · Pro" else "") +
+                (if (h.le && h.linkMs > 0f) " · " + trf("связь {0} мс", "зв'язок {0} мс", "link {0} ms", Math.round(h.linkMs).toString()) else "")
             surface.message = null
             connectScroll.visibility = View.GONE
             surface.visibility = View.VISIBLE

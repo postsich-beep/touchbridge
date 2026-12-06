@@ -474,6 +474,7 @@ auto	otomatis
 checking…	memeriksa…
 down	turun
 flipped while the screen was off: {0}	video yang dilewati saat layar mati: {0}
+link {0} ms	koneksi {0} md
 macOS, Windows, Linux and TV profiles — your own action for each gesture	Profil macOS, Windows, Linux, dan TV — tindakan Anda sendiri untuk setiap gestur
 ms	ms
 no TouchBridge screen	bukan layar TouchBridge

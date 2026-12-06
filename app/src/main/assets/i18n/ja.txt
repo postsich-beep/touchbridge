@@ -474,6 +474,7 @@ auto	自動
 checking…	確認中…
 down	ダウン
 flipped while the screen was off: {0}	画面オフ中に送った動画：{0}本
+link {0} ms	接続間隔 {0} ms
 macOS, Windows, Linux and TV profiles — your own action for each gesture	macOS、Windows、Linux、テレビ用のプロファイル — ジェスチャーごとに好きな操作を設定
 ms	ms
 no TouchBridge screen	TouchBridge の画面ではありません

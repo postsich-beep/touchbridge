@@ -474,6 +474,7 @@ auto	自動
 checking…	正在檢查…
 down	下
 flipped while the screen was off: {0}	關閉螢幕期間已切換：{0}
+link {0} ms	連線間隔 {0} 毫秒
 macOS, Windows, Linux and TV profiles — your own action for each gesture	macOS、Windows、Linux 和電視設定檔 — 每個手勢都能自訂動作
 ms	毫秒
 no TouchBridge screen	不是 TouchBridge 螢幕

@@ -474,6 +474,7 @@ auto	auto
 checking…	verifica…
 down	giù
 flipped while the screen was off: {0}	scorsi a schermo spento: {0}
+link {0} ms	collegamento {0} ms
 macOS, Windows, Linux and TV profiles — your own action for each gesture	Profili macOS, Windows, Linux e TV — un'azione personalizzata per ogni gesto
 ms	ms
 no TouchBridge screen	nessuno schermo TouchBridge

@@ -474,6 +474,7 @@ auto	자동
 checking…	확인 중…
 down	다운
 flipped while the screen was off: {0}	화면이 꺼진 동안 넘긴 동영상: {0}
+link {0} ms	연결 간격 {0}ms
 macOS, Windows, Linux and TV profiles — your own action for each gesture	macOS, Windows, Linux, TV 프로필 — 제스처마다 원하는 동작 지정
 ms	ms
 no TouchBridge screen	TouchBridge 화면 아님

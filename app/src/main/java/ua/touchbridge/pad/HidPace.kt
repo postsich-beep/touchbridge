@@ -77,6 +77,9 @@ class HidPace(val tickMs: Long = 8L, val delayMs: Long = 20L) {
         return intArrayOf(ix, iy)
     }
 
+    /** В отчёт не влезло (быстрый взмах при редких отчётах): остаток больше предела оси — нужен ещё отчёт сразу. */
+    val saturated: Boolean get() = abs(ax) >= 127f || abs(ay) >= 127f
+
     /** Отдать всё сразу (перед нажатием кнопки — чтобы клик пришёлся туда, где палец). */
     fun drain(now: Long): List<IntArray> {
         release(Long.MAX_VALUE)
@@ -114,5 +117,37 @@ class OneEuro(var minCutoff: Float = 3f, var beta: Float = 0.04f, var dCutoff: F
     private fun alpha(cutoff: Float, dt: Float): Float {
         val tau = 1f / (2f * Math.PI.toFloat() * cutoff)
         return 1f / (1f + tau / dt)
+    }
+}
+
+/**
+ * Темп отчётов движения под связь Bluetooth LE (1.3.1). Компьютер забирает данные у телефона раз в «интервал
+ * связи». Отчёты чаще интервала приходят пачками по 2–6 штук — курсор прыгает; реже — простаивают такты. Поэтому
+ * шаг отчётов равен интервалу: в каждый обмен — ровно один отчёт с движением за это время.
+ */
+object LinkPace {
+    /** Классический Bluetooth и предел сверху: 125 отчётов в секунду. */
+    const val CLASSIC_MS = 8.0
+    /** LE, интервал неизвестен: быструю связь просим 11,25–15 мс — берём середину. */
+    const val LE_GUESS_MS = 12.5
+    /** Медленнее этого курсор заметно дёргается: просим компьютер ускорить связь. */
+    const val SLOW_MS = 16f
+    /** Реже 20 раз в секунду не шлём, даже если связь ещё медленнее (в отчёт тогда идёт несколько шагов). */
+    const val MAX_MS = 50.0
+
+    /** Шаг отчётов, мс: [le] — связь LE, [intervalMs] — её интервал (0 — неизвестен). */
+    fun period(le: Boolean, intervalMs: Float): Double = when {
+        !le -> CLASSIC_MS
+        intervalMs <= 0f -> LE_GUESS_MS
+        else -> intervalMs.toDouble().coerceIn(CLASSIC_MS, MAX_MS)
+    }
+
+    /**
+     * Когда слать следующий отчёт: ровно через шаг от прошлого планового момента (а не от «сейчас» — иначе
+     * задержки потока копятся и шаг плывёт); отстали больше чем на шаг — начинаем заново от «сейчас».
+     */
+    fun next(due: Double, now: Long, period: Double): Double {
+        val n = due + period
+        return if (n < now) now + period else n
     }
 }

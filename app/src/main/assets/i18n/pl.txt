@@ -474,6 +474,7 @@ auto	auto
 checking…	sprawdzanie…
 down	w dół
 flipped while the screen was off: {0}	przewinięto przy wyłączonym ekranie: {0}
+link {0} ms	łącze {0} ms
 macOS, Windows, Linux and TV profiles — your own action for each gesture	Profile macOS, Windows, Linux i telewizora — własna akcja dla każdego gestu
 ms	ms
 no TouchBridge screen	brak ekranu TouchBridge

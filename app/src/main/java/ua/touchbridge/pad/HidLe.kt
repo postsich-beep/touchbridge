@@ -5,6 +5,7 @@ import android.annotation.TargetApi
 import android.bluetooth.BluetoothAdapter
 import android.bluetooth.BluetoothDevice
 import android.bluetooth.BluetoothGatt
+import android.bluetooth.BluetoothGattCallback
 import android.bluetooth.BluetoothGattCharacteristic
 import android.bluetooth.BluetoothGattDescriptor
 import android.bluetooth.BluetoothGattServer
@@ -56,6 +57,10 @@ class HidLe(ctx: Context, private val prefs: Prefs, private val out: Handler, pr
     @Volatile override var host: BluetoothDevice? = null
         private set
     override val registered: Boolean get() = !stopped && Gatt.ready
+    override val intervalMs: Float get() = if (host != null) Gatt.linkMs else 0f
+    override val fastAsked: Boolean get() = host != null && fastAsks > 0
+    /** Сколько раз просили у компьютера быструю связь (главный поток). */
+    @Volatile private var fastAsks = 0
     @Volatile override var visible = false
         private set
     @Volatile override var connecting: BluetoothDevice? = null
@@ -212,7 +217,7 @@ class HidLe(ctx: Context, private val prefs: Prefs, private val out: Handler, pr
             } else nudgePairingDialog()
             // «подключается» не показываем: так сообщают и о часах, и о наушниках — см. joining
         } else {
-            if (host?.address == d.address) { host = null; out.post { q.clear() } }
+            if (host?.address == d.address) { host = null; fastAsks = 0; Gatt.slow(); out.post { q.clear() } }
             if (connecting?.address == d.address) connecting = null
             if (host == null) readvertise()
         }
@@ -255,7 +260,38 @@ class HidLe(ctx: Context, private val prefs: Prefs, private val out: Handler, pr
         Gatt.hold(d)
         // один компьютер за раз: пока он подключён, другим телефон не виден
         main.post { if (host != null) stopAdvertising() }
+        // и просим частую связь — иначе курсор идёт рывками (см. speedUp)
+        fastAsks = 0
+        main.postDelayed({ speedUp(d) }, 300)
         ev.state()
+    }
+
+    /**
+     * Частая связь с компьютером. Windows по умолчанию опрашивает новое устройство Bluetooth LE редко (раз в
+     * 30–50 мс): отчёты мыши приходят пачками, курсор дёргается. Мышь должна сама попросить интервал покороче.
+     * У «сервера» Android такой просьбы нет, она есть у «клиента» — поэтому поверх той же связи открываем
+     * клиентское подключение и просим CONNECTION_PRIORITY_HIGH (11,25–15 мс). Windows после сопряжения и чтения
+     * служб нередко сам меняет параметры — проверяем ещё несколько раз и просим снова, если связь медленная.
+     */
+    private fun speedUp(d: BluetoothDevice) {
+        if (stopped || host?.address != d.address) return
+        val ms = Gatt.linkMs
+        if (fastAsks > 0 && ms > 0f && ms <= LinkPace.SLOW_MS) return      // уже быстро
+        if (fastAsks >= FAST_TRIES) return
+        fastAsks++
+        Gatt.fast(d)
+        main.postDelayed({ speedUp(d) }, if (fastAsks == 1) 2_500L else 5_000L)
+    }
+
+    /** Компьютер сменил интервал связи (поток Binder). */
+    internal fun onInterval(ms: Float) {
+        if (stopped) return
+        val h = host ?: return
+        ev.state()
+        // компьютер сам вернул медленную связь (например, после простоя) — попросить снова, но не бесконечно
+        if (ms > LinkPace.SLOW_MS && fastAsks < FAST_TRIES + 2) main.postDelayed({
+            if (!stopped && host?.address == h.address && Gatt.linkMs > LinkPace.SLOW_MS) { fastAsks++; Gatt.fast(h) }
+        }, 1_500)
     }
 
     /**
@@ -353,6 +389,8 @@ class HidLe(ctx: Context, private val prefs: Prefs, private val out: Handler, pr
         const val OFF = "off"
         const val NO_LE = "le"
         private const val RETRY_MS = 4L
+        /** Сколько раз подряд просим быструю связь после подключения. */
+        private const val FAST_TRIES = 4
     }
 }
 
@@ -426,6 +464,7 @@ internal object Gatt {
             linked.clear(); toAdd.clear()
             if (listening) { try { app?.unregisterReceiver(adapterOff) } catch (_: Exception) {}; listening = false }
         }
+        slow()
         try { s?.close() } catch (_: Exception) {}
     }
 
@@ -459,7 +498,72 @@ internal object Gatt {
 
     /** Связь с компьютером держим и мы (иначе cancelConnection её не разорвёт: открыл её компьютер). */
     fun hold(d: BluetoothDevice) { try { server?.connect(d, false) } catch (_: Exception) {} }
-    fun drop(d: BluetoothDevice) { try { server?.cancelConnection(d) } catch (_: Exception) {} }
+    fun drop(d: BluetoothDevice) {
+        slow()
+        try { server?.cancelConnection(d) } catch (_: Exception) {}
+    }
+
+    /** Интервал связи с компьютером, мс (0 — неизвестен). Сообщает система, см. onConnectionUpdated. */
+    @Volatile var linkMs = 0f
+        private set
+    /** Клиентское подключение поверх той же связи — только чтобы попросить частую связь (см. HidLe.speedUp). */
+    private var client: BluetoothGatt? = null
+    private var clientAddr = ""
+
+    /** Попросить у компьютера частую связь (11,25–15 мс). Можно звать повторно. */
+    fun fast(d: BluetoothDevice) {
+        val ctx = app ?: return
+        val g = synchronized(lock) { if (clientAddr == d.address) client else null }
+        if (g != null) { askFast(g); return }
+        slow()
+        // адрес запоминаем сразу: интервал связи может сообщить и сервер, даже если клиент не откроется
+        synchronized(lock) { clientAddr = d.address }
+        try {
+            // связь уже есть — Android просто привязывает к ней клиента; просьба уйдёт из onConnectionStateChange
+            val n = d.connectGatt(ctx, false, clientCb, BluetoothDevice.TRANSPORT_LE)
+            synchronized(lock) { if (clientAddr == d.address) client = n }
+        } catch (_: Exception) {}
+    }
+
+    /** Закрыть клиентское подключение (компьютер отключился или экран закрыт). */
+    fun slow() {
+        val g = synchronized(lock) { val c = client; client = null; clientAddr = ""; c }
+        linkMs = 0f
+        if (g != null) { try { g.disconnect() } catch (_: Exception) {}; try { g.close() } catch (_: Exception) {} }
+    }
+
+    private fun askFast(g: BluetoothGatt) {
+        try { g.requestConnectionPriority(BluetoothGatt.CONNECTION_PRIORITY_HIGH) } catch (_: Exception) {}
+    }
+
+    private fun linkUpdated(units: Int, status: Int) {
+        if (status != BluetoothGatt.GATT_SUCCESS || units <= 0) return
+        val ms = units * 1.25f
+        if (ms == linkMs) return
+        linkMs = ms
+        sink?.onInterval(ms)
+    }
+
+    private val clientCb = object : BluetoothGattCallback() {
+        override fun onConnectionStateChange(gatt: BluetoothGatt, status: Int, newState: Int) {
+            if (newState == BluetoothProfile.STATE_CONNECTED) askFast(gatt)
+            else if (newState == BluetoothProfile.STATE_DISCONNECTED) {
+                val mine = synchronized(lock) { if (client === gatt) { client = null; true } else false }
+                if (mine) linkMs = 0f
+                try { gatt.close() } catch (_: Exception) {}
+            }
+        }
+
+        /**
+         * Фактический интервал связи (в единицах 1,25 мс). Метод есть в Android с 8-й версии, но в SDK скрыт:
+         * объявляем с той же подписью — система вызывает его сама (так делает и библиотека Nordic). Если на
+         * какой-то версии Android его не вызовут, интервал останется неизвестным, остальное работает.
+         */
+        @Suppress("unused")
+        fun onConnectionUpdated(gatt: BluetoothGatt, interval: Int, latency: Int, timeout: Int, status: Int) {
+            if (synchronized(lock) { client === gatt }) linkUpdated(interval, status)
+        }
+    }
 
     fun saveCcc() { prefs?.leCcc = ccc.format() }
 
@@ -599,6 +703,12 @@ internal object Gatt {
 
         override fun onNotificationSent(device: BluetoothDevice?, status: Int) {
             sink?.onSent(status)
+        }
+
+        /** Интервал связи со стороны сервера — тот же скрытый в SDK вызов, что у клиента (см. clientCb). */
+        @Suppress("unused")
+        fun onConnectionUpdated(device: BluetoothDevice, interval: Int, latency: Int, timeout: Int, status: Int) {
+            if (synchronized(lock) { clientAddr } == device.address) linkUpdated(interval, status)
         }
     }
 

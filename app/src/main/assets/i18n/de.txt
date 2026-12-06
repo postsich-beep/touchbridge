@@ -474,6 +474,7 @@ auto	auto
 checking…	wird geprüft…
 down	runter
 flipped while the screen was off: {0}	bei ausgeschaltetem Display geblättert: {0}
+link {0} ms	Verbindung {0} ms
 macOS, Windows, Linux and TV profiles — your own action for each gesture	Profile für macOS, Windows, Linux und TV – eigene Aktion für jede Geste
 ms	ms
 no TouchBridge screen	kein TouchBridge-Bildschirm

@@ -60,6 +60,8 @@ class Hid(private val ctx: Context, private val cb: Listener, val le: Boolean) {
     val registered: Boolean get() = port.registered
     /** Телефон сейчас виден компьютерам. */
     val visible: Boolean get() = port.visible
+    /** Интервал связи LE с компьютером, мс (0 — неизвестен): для строки состояния и подсказок. */
+    val linkMs: Float get() = port.intervalMs
     /** Компьютер подключается (сопряжение, настройка). */
     val connectingTo: BluetoothDevice? get() = port.connecting
 
@@ -144,19 +146,32 @@ class Hid(private val ctx: Context, private val cb: Listener, val le: Boolean) {
         synchronized(pace) {
             if (tickPosted) return
             tickPosted = true
-            out.postAtTime(tick, maxOf(now, pace.lastSend + TICK_MS))
+            due = maxOf(now.toDouble(), pace.lastSend + period())
+            out.postAtTime(tick, Math.round(due))
         }
     }
+
+    /** Плановый момент следующего отчёта движения, мс (дробный: шаг LE — 11,25 мс и подобные). */
+    private var due = 0.0
+
+    /** Шаг отчётов движения: у LE — интервал связи с компьютером (см. [LinkPace]). */
+    private fun period(): Double = LinkPace.period(le, port.intervalMs)
 
     private fun onTick() {
         val now = android.os.SystemClock.uptimeMillis()
         // канал занят (LE: прошлое уведомление ещё не ушло) — движение копится и уйдёт следующим отчётом
         if (port.host != null && !port.idle()) { out.postAtTime(tick, now + BUSY_RETRY_MS); return }
-        val m = synchronized(pace) { pace.take(now) }
+        var m = synchronized(pace) { pace.take(now) }
         if (m != null) sendNow(ID_MOUSE, motionReport(m))
-        // ещё есть движение (в том числе «на будущее» из буфера) — следующий отчёт ровно через такт
+        // быстрый взмах при редких отчётах: в один отчёт (±127) не влезло — остаток сразу, а не через шаг
+        var extra = 0
+        while (m != null && extra++ < 3 && synchronized(pace) { pace.saturated }) {
+            m = synchronized(pace) { pace.take(now) }
+            if (m != null) sendNow(ID_MOUSE, motionReport(m))
+        }
+        // ещё есть движение (в том числе «на будущее» из буфера) — следующий отчёт ровно через шаг
         synchronized(pace) {
-            if (pace.pending) out.postAtTime(tick, now + TICK_MS) else tickPosted = false
+            if (pace.pending) { due = LinkPace.next(due, now, period()); out.postAtTime(tick, Math.round(due)) } else tickPosted = false
         }
     }
 
@@ -268,7 +283,10 @@ class Hid(private val ctx: Context, private val cb: Listener, val le: Boolean) {
 
     companion object {
         /** Один поток отправки на всё приложение (экран компьютера пересоздаётся — поток остаётся). */
-        private val outLooper by lazy { android.os.HandlerThread("hid-out").apply { start() }.looper }
+        private val outLooper by lazy {
+            // приоритет как у отрисовки: отчёты уходят ровно, даже когда телефон занят другим
+            android.os.HandlerThread("hid-out", android.os.Process.THREAD_PRIORITY_DISPLAY).apply { start() }.looper
+        }
 
         /** Не чаще одного отчёта движения за 8 мс (125 в секунду — как у обычной Bluetooth-мыши). */
         const val TICK_MS = 8L

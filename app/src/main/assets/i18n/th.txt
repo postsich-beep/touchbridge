@@ -474,6 +474,7 @@ auto	อัตโนมัติ
 checking…	กำลังตรวจสอบ…
 down	ลดเสียง
 flipped while the screen was off: {0}	เลื่อนไปขณะปิดหน้าจอ: {0}
+link {0} ms	เชื่อมต่อ {0} มิลลิวินาที
 macOS, Windows, Linux and TV profiles — your own action for each gesture	โปรไฟล์ macOS, Windows, Linux และทีวี — กำหนดการทำงานของแต่ละท่าทางสัมผัสได้เอง
 ms	ms
 no TouchBridge screen	ไม่ใช่หน้าจอ TouchBridge

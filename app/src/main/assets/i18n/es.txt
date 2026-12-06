@@ -474,6 +474,7 @@ auto	auto
 checking…	verificando…
 down	Bajar
 flipped while the screen was off: {0}	videos pasados con la pantalla apagada: {0}
+link {0} ms	enlace {0} ms
 macOS, Windows, Linux and TV profiles — your own action for each gesture	Perfiles para macOS, Windows, Linux y TV — tu propia acción para cada gesto
 ms	ms
 no TouchBridge screen	no es una pantalla TouchBridge

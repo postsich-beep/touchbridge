@@ -474,6 +474,7 @@ auto	auto
 checking…	vérification…
 down	bas
 flipped while the screen was off: {0}	vidéos passées écran éteint : {0}
+link {0} ms	liaison {0} ms
 macOS, Windows, Linux and TV profiles — your own action for each gesture	Profils macOS, Windows, Linux et TV — votre propre action pour chaque geste
 ms	ms
 no TouchBridge screen	pas un écran TouchBridge
