@@ -540,3 +540,16 @@ word	शब्द
 ③ Feed\nany swipe up — next video, down — previous\n(short, long, slow, from the edge — doesn't matter)\nsideways — profile / back · tap — pause · double tap — like\nfinger still — 2× speed · the “×2” tile holds for you\nthe remote's volume keys flip too\nturn the remote's screen off — the volume keys still flip (any mode)\n⟳ — rotate the remote (it doesn't turn by itself) · 👁 — hide everything on the remote's screen	③ फ़ीड\nकोई भी स्वाइप ऊपर — अगला वीडियो, नीचे — पिछला\n(छोटा, लंबा, धीमा, किनारे से — कोई फ़र्क नहीं)\nबगल में — प्रोफ़ाइल / वापस · टैप — पॉज़ · डबल टैप — लाइक\nउंगली रोककर रखें — 2× स्पीड · “×2” टाइल यह आपके लिए करती है\nरिमोट के वॉल्यूम बटन से भी वीडियो बदलते हैं\nरिमोट की स्क्रीन बंद करें — वॉल्यूम बटन फिर भी वीडियो बदलेंगे (किसी भी मोड में)\n⟳ — रिमोट घुमाएं (वह अपने आप नहीं घूमता) · 👁 — रिमोट की स्क्रीन पर सब कुछ छिपाएं
 ◫ Two zones: screen left, mouse right	◫ दो ज़ोन: बाएं स्क्रीन, दाएं माउस
 ☀ dims the other phone (the controlled one), not this one	☀ दूसरे फ़ोन (जिसे कंट्रोल किया जा रहा है) को मंद करता है, इसे नहीं
+Almost ready…	लगभग तैयार…
+Connected to “{0}”	“{0}” से कनेक्ट हो गया
+Getting the phone ready…	फ़ोन तैयार हो रहा है…
+On the computer, turn Bluetooth off and on again	कंप्यूटर पर Bluetooth बंद करके फिर से चालू करें
+Remove from list	सूची से हटाएँ
+Securing the connection…	कनेक्शन सुरक्षित किया जा रहा है…
+The computer is connecting…	कंप्यूटर कनेक्ट हो रहा है…
+Wake the computer and check that its Bluetooth is on	कंप्यूटर को जगाएँ और देखें कि उस पर Bluetooth चालू है
+Your computers	आपके कंप्यूटर
+classic Bluetooth	क्लासिक Bluetooth
+just now	अभी-अभी
+today, {0}	आज, {0}
+yesterday, {0}	कल, {0}

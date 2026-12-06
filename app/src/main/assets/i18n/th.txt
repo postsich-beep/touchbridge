@@ -540,3 +540,16 @@ word	คำ
 ③ Feed\nany swipe up — next video, down — previous\n(short, long, slow, from the edge — doesn't matter)\nsideways — profile / back · tap — pause · double tap — like\nfinger still — 2× speed · the “×2” tile holds for you\nthe remote's volume keys flip too\nturn the remote's screen off — the volume keys still flip (any mode)\n⟳ — rotate the remote (it doesn't turn by itself) · 👁 — hide everything on the remote's screen	③ ฟีด\nปัดขึ้นแบบใดก็ได้ — วิดีโอถัดไป, ปัดลง — ก่อนหน้า\n(สั้น ยาว ช้า หรือจากขอบจอ — ได้ทั้งหมด)\nปัดด้านข้าง — โปรไฟล์ / กลับ · แตะ — หยุดชั่วคราว · แตะสองครั้ง — ถูกใจ\nค้างนิ้วนิ่งๆ — ความเร็ว 2× · การ์ด “×2” ค้างนิ้วไว้ให้แทนคุณ\nปุ่มปรับเสียงของรีโมตก็เลื่อนฟีดได้\nปิดจอรีโมต — ปุ่มปรับเสียงยังเลื่อนฟีดได้ (ทุกโหมด)\n⟳ — หมุนรีโมต (รีโมตไม่หมุนเอง) · 👁 — ซ่อนทุกอย่างบนจอรีโมต
 ◫ Two zones: screen left, mouse right	◫ 2 โซน: หน้าจอซ้าย เมาส์ขวา
 ☀ dims the other phone (the controlled one), not this one	☀ หรี่จอของโทรศัพท์อีกเครื่อง (เครื่องที่ถูกควบคุม) ไม่ใช่เครื่องนี้
+Almost ready…	ใกล้เสร็จแล้ว…
+Connected to “{0}”	เชื่อมต่อกับ “{0}” แล้ว
+Getting the phone ready…	กำลังเตรียมโทรศัพท์…
+On the computer, turn Bluetooth off and on again	บนคอมพิวเตอร์ ให้ปิด Bluetooth แล้วเปิดใหม่
+Remove from list	นำออกจากรายการ
+Securing the connection…	กำลังรักษาความปลอดภัยการเชื่อมต่อ…
+The computer is connecting…	คอมพิวเตอร์กำลังเชื่อมต่อ…
+Wake the computer and check that its Bluetooth is on	ปลุกคอมพิวเตอร์และตรวจสอบว่าเปิด Bluetooth อยู่
+Your computers	คอมพิวเตอร์ของคุณ
+classic Bluetooth	Bluetooth แบบคลาสสิก
+just now	เมื่อสักครู่
+today, {0}	วันนี้ {0}
+yesterday, {0}	เมื่อวาน {0}

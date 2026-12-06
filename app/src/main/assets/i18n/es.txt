@@ -540,3 +540,16 @@ word	palabra
 ③ Feed\nany swipe up — next video, down — previous\n(short, long, slow, from the edge — doesn't matter)\nsideways — profile / back · tap — pause · double tap — like\nfinger still — 2× speed · the “×2” tile holds for you\nthe remote's volume keys flip too\nturn the remote's screen off — the volume keys still flip (any mode)\n⟳ — rotate the remote (it doesn't turn by itself) · 👁 — hide everything on the remote's screen	③ Feed\ncualquier deslizamiento hacia arriba — siguiente video, hacia abajo — anterior\n(corto, largo, lento, desde el borde — da igual)\nhacia un lado — perfil / atrás · toque — pausa · doble toque — me gusta\ndedo quieto — velocidad 2× · el botón «×2» lo mantiene por ti\nlas teclas de volumen del control también pasan videos\napaga la pantalla del control — las teclas de volumen siguen pasando videos (en cualquier modo)\n⟳ — girar el control (no gira solo) · 👁 — ocultar todo en la pantalla del control
 ◫ Two zones: screen left, mouse right	◫ Dos zonas: pantalla a la izquierda, mouse a la derecha
 ☀ dims the other phone (the controlled one), not this one	☀ atenúa el otro teléfono (el controlado), no este
+Almost ready…	Casi listo…
+Connected to “{0}”	Conectado a «{0}»
+Getting the phone ready…	Preparando el teléfono…
+On the computer, turn Bluetooth off and on again	En el ordenador, apaga y vuelve a encender el Bluetooth
+Remove from list	Quitar de la lista
+Securing the connection…	Protegiendo la conexión…
+The computer is connecting…	El ordenador se está conectando…
+Wake the computer and check that its Bluetooth is on	Activa el ordenador y comprueba que tiene el Bluetooth encendido
+Your computers	Tus ordenadores
+classic Bluetooth	Bluetooth clásico
+just now	ahora mismo
+today, {0}	hoy, {0}
+yesterday, {0}	ayer, {0}

@@ -26,11 +26,14 @@ import ua.touchbridge.core.tr
 import ua.touchbridge.core.trf
 import ua.touchbridge.pad.Computer
 import ua.touchbridge.pad.Hid
-import ua.touchbridge.pad.HidClassic
 import ua.touchbridge.pad.HidKeymap
 import ua.touchbridge.pad.HidLink
 import ua.touchbridge.pad.HidLe
 import ua.touchbridge.pad.HidTrack
+import ua.touchbridge.pad.ConnectFlow
+import ua.touchbridge.pad.HostPolicy
+import ua.touchbridge.pad.HostsStore
+import ua.touchbridge.pad.KnownHosts
 import ua.touchbridge.pad.Sched
 import ua.touchbridge.pad.Speech
 import ua.touchbridge.pad.TrackEngine
@@ -62,6 +65,12 @@ class HidActivity : Base(), Hid.Listener, HidTrack.Ui {
     /** Последняя ошибка канала (HidLe.OFF — Bluetooth выключен); сбрасывается, когда всё заработало. */
     private var lastError: String? = null
     private lateinit var surface: TrackSurface
+    /** «Ваши компьютеры» в строке состояния — когда компьютер подключён и есть из чего выбирать (1.7). */
+    private lateinit var hostsBtn: View
+    /** Компьютер был подключён при прошлой перерисовке — успех («Подключено к …», вибрация) только при переходе. */
+    private var wasHost = false
+    /** Этап затянулся — перерисовать, чтобы показать подсказку. */
+    private val stallCheck = Runnable { if (!isFinishing) render() }
     private var proHintAt = 0L
     /** Кнопки внизу, которые требуют Pro (метка «Pro» без него — см. applySettings). */
     private var proKeys: List<Pair<View, FreePro.F>> = emptyList()
@@ -89,6 +98,9 @@ class HidActivity : Base(), Hid.Listener, HidTrack.Ui {
             setOnClickListener { proSheet() }
         }
         // значок PRO на рабочем экране не показываем (система стиля 1.5): Pro — в настройках
+        // 1.7: свои компьютеры — переключиться одним нажатием, не закрывая тачпад
+        hostsBtn = iconButton("laptop", HostsView.title()) { hostsSheet() }.apply { visibility = View.GONE }
+        bar.addView(hostsBtn)
         bar.addView(iconButton("help", tr("Жесты", "Жести", "Gestures")) { surface.hint = hintText() })
         bar.addView(iconButton("settings", tr("Настройки компьютера", "Налаштування комп'ютера", "Computer settings")) {
             // в свои настройки — связь с компьютером не рвём
@@ -159,6 +171,7 @@ class HidActivity : Base(), Hid.Listener, HidTrack.Ui {
 
     override fun onStart() {
         super.onStart()
+        openedAt = android.os.SystemClock.uptimeMillis()
         Pro.listen(proListener)
         ProGate.noticeTrialEnd(this)
         applySettings()
@@ -172,10 +185,14 @@ class HidActivity : Base(), Hid.Listener, HidTrack.Ui {
             return
         }
         // чужой «припаркованный» канал (другой экземпляр экрана) — остановить: два сразу мешают друг другу
-        if (parked != null && parked !== h) release()
+        if (parked != null && parked !== h) releaseNow()
         if (parked != null && parked === h) {
-            // вернулись из настроек компьютера — профиль Bluetooth так и работал
+            // вернулись из настроек компьютера (или вернулись на экран, пока компьютер ещё держится, 1.7) —
+            // профиль Bluetooth так и работал: курсор сразу, без переподключения
             parked = null
+            main0.removeCallbacks(graceEnd)
+            ua.touchbridge.core.Events.log("hid", "resumed", "connected" to (h?.host != null))
+            wasHost = h?.host != null
             render()
             return
         }
@@ -193,7 +210,10 @@ class HidActivity : Base(), Hid.Listener, HidTrack.Ui {
             return
         }
         if (lastError == PERM) lastError = null
-        hid?.start()
+        wasHost = false
+        hid?.start(openedAt)
+        // компьютер выбрали в списке, и для него сменился способ подключения — ждать (звать) именно его
+        pendingPick?.let { pendingPick = null; hid?.pick(it) }
         render()
         // в роли «Компьютер» обновление тоже скачивается заранее (ставится, когда приложение свернут)
         ua.touchbridge.update.Updater.prefetch(this)
@@ -213,8 +233,22 @@ class HidActivity : Base(), Hid.Listener, HidTrack.Ui {
         Pro.unlisten(proListener)
         engine.cancel()
         track?.reset()
-        if (toSettings && hid != null) parked = hid else hid?.stop()
+        main.removeCallbacks(stallCheck)
+        val h = hid
+        when {
+            toSettings && h != null -> parked = h
+            // 1.7: компьютер подключён, экран закрыли (погасили, переключились на другое приложение) — связь держим
+            // ещё [GRACE_MS]: вернулись — курсор сразу, без нового подключения; не вернулись — отпускаем
+            h != null && h.host != null && !isFinishing && !isChangingConfigurations -> {
+                parked = h
+                ua.touchbridge.core.Events.log("hid", "kept for return", "grace_ms" to GRACE_MS)
+            }
+            else -> h?.stop()
+        }
     }
+
+    /** Когда экран открыли (для журнала: время этапов подключения). */
+    private var openedAt = 0L
 
     /** Настройки компьютера → движок и сочетания. */
     private fun applySettings() {
@@ -255,6 +289,10 @@ class HidActivity : Base(), Hid.Listener, HidTrack.Ui {
     }
 
     override fun onHidState(registered: Boolean, host: BluetoothDevice?, connecting: Boolean) {
+        // экран закрыт, а компьютер ушёл — держать больше нечего (иначе телефон объявлялся бы в фоне)
+        if (host == null && parked != null && parked === hid && !toSettings) { releaseNow(); return }
+        if (host != null && !wasHost) connected(host)
+        wasHost = host != null
         if (host == null) { engine.cancel(); track?.reset() }
         else {
             // роль запоминаем, когда компьютер действительно подключился: заглянуть сюда из «Тач-панели» — не значит
@@ -272,6 +310,13 @@ class HidActivity : Base(), Hid.Listener, HidTrack.Ui {
     override fun onHidError(msg: String) {
         lastError = msg
         render()
+    }
+
+    /** Компьютер подключился (1.7): ясное «Подключено к …» на тачпаде и лёгкая вибрация. */
+    private fun connected(host: BluetoothDevice) {
+        surface.flash(trf("Подключено к «{0}»", "Підключено до «{0}»", "Connected to “{0}”", Bt.deviceName(host)))
+        if (prefs.haptics) window.decorView.performHapticFeedback(
+            if (Build.VERSION.SDK_INT >= 30) android.view.HapticFeedbackConstants.CONFIRM else android.view.HapticFeedbackConstants.VIRTUAL_KEY)
     }
 
     /**
@@ -316,6 +361,8 @@ class HidActivity : Base(), Hid.Listener, HidTrack.Ui {
         val host = h.host
         val pro = Pro.unlocked
         proPill.visibility = if (pro) View.GONE else View.VISIBLE
+        main.removeCallbacks(stallCheck)
+        hostsBtn.visibility = if (host != null && hostRows(h).size >= 2) View.VISIBLE else View.GONE
         // связь LE медленнее 16 мс — курсор идёт рывками: точка жёлтая, а интервал виден в строке ниже
         val slowLink = host != null && h.le && h.linkMs > ua.touchbridge.pad.LinkPace.SLOW_MS
         dot.background = Ui.rounded(if (host != null && !slowLink) C.OK else if (h.registered || slowLink) C.WARN else C.BAD, 5f, this)
@@ -380,12 +427,14 @@ class HidActivity : Base(), Hid.Listener, HidTrack.Ui {
         }
 
         val name = Bt.myName(this)
-        mark.mode = LogoView.Mode.SEARCH
         val joining = h.connectingTo
+        val st = h.stage
+        // 1.7: знак живой, пока идёт работа: ждём — точки бегут туда-обратно; компьютер подключается — текут к монитору
+        mark.mode = if (st.linking || joining != null) LogoView.Mode.FLOW else LogoView.Mode.SEARCH
         // 1.6: предупреждения «сначала удалите старое сопряжение» больше нет: оно срабатывало и тогда, когда компьютер
         // уже сопрягся как «Too-Touch» (Windows: «Устройство готово»). Такой компьютер телефон принимает сам (HidLe.adoptLater).
         // знакомый компьютер подключается сам — шаги первого подключения тогда только путают
-        val known = if (showSteps || joining != null) null else knownHost(h.le)
+        val known = if (showSteps || joining != null) null else waitingFor(h)
         when {
             joining != null -> {
                 title.text = trf("Подключается {0}…", "Підключається {0}…", "Connecting {0}…", Bt.deviceName(joining))
@@ -396,35 +445,37 @@ class HidActivity : Base(), Hid.Listener, HidTrack.Ui {
                 sub.text = ""
             }
             known != null -> {
-                title.text = trf("Жду «{0}»…", "Чекаю «{0}»…", "Waiting for “{0}”…", Bt.deviceName(known))
+                title.text = trf("Жду «{0}»…", "Чекаю «{0}»…", "Waiting for “{0}”…", known.name)
                 sub.text = tr("Подключится сам", "Підключиться сам", "Connects by itself")
             }
             else -> {
                 title.text = tr("Компьютер не подключён", "Комп'ютер не підключено", "No computer connected")
-                sub.text = when {
-                    h.visible -> trf("Компьютер видит телефон как «{0}»", "Комп'ютер бачить телефон як «{0}»", "Computers see this phone as “{0}”", name)
-                    else -> trf("Имя этого телефона: {0}", "Ім'я цього телефона: {0}", "This phone's name: {0}", name)
-                }
+                sub.text = ""
             }
         }
 
+        // одна строка — что происходит сейчас (по событиям Bluetooth, не по таймеру), под ней — подсказка, если затянулось
+        connectBox.add(Ui.text(this, stageText(st, h.visible, name), 16f, C.TEXT).apply { gravity = Gravity.CENTER })
+        val hint = stallHint(h.hint(known != null), name)
+        if (hint != null) connectBox.add(Ui.text(this, hint, 13f, C.DIM).apply { gravity = Gravity.CENTER }, 6f)
+        val wait = h.stallIn()
+        if (wait > 0) main.postDelayed(stallCheck, wait + 50)
+
         if (known != null) {
-            connectBox.add(Ui.text(this, tr("Компьютер подключится сам, как только он включён и Bluetooth на нём работает. Обычно это несколько секунд.",
-                "Комп'ютер підключиться сам, щойно він увімкнений і Bluetooth на ньому працює. Зазвичай це кілька секунд.",
-                "The computer connects by itself as soon as it is on and its Bluetooth works. It usually takes a few seconds."), 14f, C.DIM))
             val row = ArrayList<View>()
             if (!h.le) row.add(chipButton(tr("Подключить", "Підключити", "Connect"), primary = true) {
-                h.connect(known); Ui.toast(this, tr("Подключаюсь…", "Підключаюся…", "Connecting…"))
+                h.pick(known.addr); Ui.toast(this, tr("Подключаюсь…", "Підключаюся…", "Connecting…"))
             })
             row.add(chipButton(tr("Не подключается?", "Не підключається?", "Not connecting?")) { troubleSheet() })
             row.add(chipButton(tr("Другой компьютер", "Інший комп'ютер", "Another computer")) { showSteps = true; render() })
-            connectBox.add(chips(*row.toTypedArray()), 10f)
+            connectBox.add(chips(*row.toTypedArray()), 14f)
+            hostsSection(h)
             connectBox.add(roleRow(), 14f)
             return
         }
 
         // как подключить — по шагам; кнопки ОС меняют шаг 1 (и профиль жестов — это та же настройка)
-        connectBox.add(Ui.text(this, tr("Как подключить", "Як підключити", "How to connect"), 14f, C.TEXT, Ui.bold))
+        connectBox.add(Ui.text(this, tr("Как подключить", "Як підключити", "How to connect"), 14f, C.TEXT, Ui.bold), 16f)
         val shown = Computer.effective(prefs.compOs, null)
         val oses = listOf(Computer.WIN, Computer.MAC, Computer.TV) + (if (shown == Computer.LINUX) listOf(Computer.LINUX) else emptyList())
         connectBox.add(chips(*oses.map { o ->
@@ -452,29 +503,114 @@ class HidActivity : Base(), Hid.Listener, HidTrack.Ui {
         })
         row.add(chipButton(tr("Не появляется?", "Не з'являється?", "Not showing up?")) { troubleSheet() })
         if (!h.le) {
-            // компьютеры, с которыми телефон уже сопряжён: наушники и колонки в этом списке не нужны
+            // компьютеры, с которыми телефон уже сопряжён (и их нет в списке ниже): наушники и колонки здесь не нужны
+            val listed = hostRows(h).map { it.addr }.toSet()
             val bonded = try { Bt.adapter(this)?.bondedDevices?.toList() ?: emptyList() } catch (_: Exception) { emptyList() }
-            val sorted = bonded.sortedBy { d ->
+            val sorted = bonded.filter { it.address.uppercase() !in listed }.sortedBy { d ->
                 val cls = try { d.bluetoothClass?.majorDeviceClass ?: 0 } catch (_: Exception) { 0 }
                 when (cls) { android.bluetooth.BluetoothClass.Device.Major.COMPUTER -> 0; android.bluetooth.BluetoothClass.Device.Major.AUDIO_VIDEO -> 2; else -> 1 }
             }
             for (d in sorted) row.add(chipButton(Bt.deviceName(d)) { h.connect(d); Ui.toast(this, tr("Подключаюсь…", "Підключаюся…", "Connecting…")) })
         }
         connectBox.add(chips(*row.toTypedArray()), 10f)
+        hostsSection(h)
         connectBox.add(roleRow(), 14f)
+    }
+
+    /** Строка этапа: что происходит прямо сейчас — простыми словами. */
+    private fun stageText(st: ConnectFlow.Stage, visible: Boolean, name: String): String = when (st) {
+        ConnectFlow.Stage.IDLE, ConnectFlow.Stage.STARTING -> tr("Готовим телефон…", "Готуємо телефон…", "Getting the phone ready…")
+        ConnectFlow.Stage.LINKED -> tr("Компьютер подключается…", "Комп'ютер підключається…", "The computer is connecting…")
+        ConnectFlow.Stage.SECURING -> tr("Защищаем связь…", "Захищаємо зв'язок…", "Securing the connection…")
+        ConnectFlow.Stage.SETTING_UP -> tr("Почти готово…", "Майже готово…", "Almost ready…")
+        ConnectFlow.Stage.VISIBLE, ConnectFlow.Stage.READY ->
+            if (visible) trf("Компьютер видит телефон как «{0}»", "Комп'ютер бачить телефон як «{0}»", "Computers see this phone as “{0}”", name)
+            else trf("Имя этого телефона: {0}", "Ім'я цього телефона: {0}", "This phone's name: {0}", name)
+    }
+
+    /** Этап затянулся — одна подсказка, что сделать на компьютере. */
+    private fun stallHint(hint: ConnectFlow.Hint, name: String): String? = when (hint) {
+        ConnectFlow.Hint.NONE -> null
+        ConnectFlow.Hint.WAKE -> tr("Разбудите компьютер и проверьте, что на нём включён Bluetooth",
+            "Розбудіть комп'ютер і перевірте, що на ньому ввімкнено Bluetooth", "Wake the computer and check that its Bluetooth is on")
+        ConnectFlow.Hint.PICK -> trf("В списке выберите «{0}»", "У списку виберіть «{0}»", "Pick “{0}” in the list", name)
+        ConnectFlow.Hint.CONFIRM -> tr("Подтвердите запрос на компьютере и на телефоне (на телефоне он может быть в уведомлениях)",
+            "Підтвердьте запит на комп'ютері й на телефоні (на телефоні він може бути у сповіщеннях)",
+            "Confirm the request on the computer and on the phone (on the phone it may be in notifications)")
+        ConnectFlow.Hint.RETRY -> tr("На компьютере выключите и снова включите Bluetooth", "На комп'ютері вимкніть і знову ввімкніть Bluetooth",
+            "On the computer, turn Bluetooth off and on again")
+    }
+
+    // ------------------------------------------------------------------ «Ваши компьютеры» (1.7)
+
+    /** Строки списка: знакомые и ещё сопряжённые; бесплатно второй и следующие — с отметкой Pro. */
+    private fun hostRows(h: Hid): List<HostPolicy.Row> {
+        val near = h.nearby()
+        return HostPolicy.rows(HostsStore.get(this), Pro.unlocked, h.host?.address, near.keys, HostsStore.bonded(this), near)
+    }
+
+    /** Список под шагами подключения — если есть хоть один знакомый компьютер. */
+    private fun hostsSection(h: Hid) {
+        val rows = hostRows(h)
+        if (rows.isEmpty()) return
+        connectBox.add(Ui.text(this, HostsView.title(), 14f, C.TEXT, Ui.bold), 20f)
+        connectBox.add(HostsView.card(this, rows, { pickHost(it) }, { removeHost(it) }, { ProSheet.show(this) }), 8f)
+    }
+
+    /** Окно со списком, когда компьютер подключён: переключиться, не закрывая тачпад. */
+    private fun hostsSheet() {
+        val h = hid ?: return
+        var dialog: AlertDialog? = null
+        val box = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(dpi(16f), dpi(8f), dpi(16f), 0) }
+        fun fill() {
+            box.removeAllViews()
+            box.addView(HostsView.card(this, hostRows(h), { dialog?.dismiss(); pickHost(it) }, { removeHost(it); fill() }, { dialog?.dismiss(); ProSheet.show(this) }))
+        }
+        fill()
+        dialog = AlertDialog.Builder(this, ua.touchbridge.R.style.Theme_TB_Dialog)
+            .setTitle(HostsView.title())
+            .setView(ScrollView(this).apply { addView(box) })
+            .setPositiveButton(tr("Готово", "Готово", "Done"), null)
+            .show()
+    }
+
+    /** Выбрать компьютер: другим способом подключения — переключить способ; этим — сразу к нему. */
+    private fun pickHost(r: HostPolicy.Row) {
+        val h = hid ?: return
+        if ((r.link == KnownHosts.CLASSIC) == h.le) {
+            prefs.compLink = if (r.link == KnownHosts.CLASSIC) HidLink.CLASSIC else HidLink.LE
+            pendingPick = r.addr
+            Ui.toast(this, trf("Способ подключения: {0}", "Спосіб підключення: {0}", "Connection method: {0}", linkName(!h.le)))
+            recreate()
+            return
+        }
+        showSteps = false
+        h.pick(r.addr)
+        render()
+    }
+
+    /** Убрать из списка — сразу, без вопросов: сам он больше мышью не станет (сопряжение остаётся — вернуть просто). */
+    private fun removeHost(r: HostPolicy.Row) {
+        val k = HostsStore.get(this)
+        if (k.remove(r.addr)) HostsStore.save()
+        ua.touchbridge.core.Events.log("hid", "computer removed", "addr" to ua.touchbridge.core.EventLog.mac(r.addr), "left" to k.all().size)
+        render()
+    }
+
+    /** Кого ждём: выбранный, иначе свой (бесплатно) или последний этого способа (Pro); только ещё сопряжённые. */
+    private fun waitingFor(h: Hid): KnownHosts.Host? {
+        val bonded = HostsStore.bonded(this)
+        val link = if (h.le) KnownHosts.LE else KnownHosts.CLASSIC
+        val k = HostsStore.get(this)
+        val w = HostPolicy.waitFor(k, link, Pro.unlocked, h.target, bonded) ?: return null
+        if (bonded != null && w.addr !in bonded) return null
+        // выбранный, которого нет в списке (убранный, «рядом»), — имя из Bluetooth
+        if (w.name == w.addr) return w.copy(name = h.nearby()[w.addr] ?: Bt.adapter(this)?.let { a -> try { Bt.deviceName(a.getRemoteDevice(w.addr)) } catch (_: Exception) { null } } ?: w.addr)
+        return w
     }
 
     /** Настоящее имя телефона в Bluetooth (пока открыт этот экран, он называется «TouchBridge»). */
     private fun realName(): String = prefs.btNameBackup.ifEmpty { Bt.myName(this) }
-
-    /** Компьютер, который уже подключался этим способом и до сих пор сопряжён, — он подключится сам. */
-    private fun knownHost(le: Boolean): BluetoothDevice? {
-        val last = prefs.compLastHost
-        val prefix = if (le) HidLe.PREFIX else HidClassic.PREFIX
-        if (!last.startsWith(prefix)) return null
-        val addr = last.removePrefix(prefix)
-        return try { Bt.adapter(this)?.bondedDevices?.firstOrNull { it.address.equals(addr, ignoreCase = true) } } catch (_: Exception) { null }
-    }
 
     /**
      * Выход из роли «Компьютер» — на виду, пока компьютер не подключён (потом — в настройках компьютера).
@@ -724,16 +860,45 @@ class HidActivity : Base(), Hid.Listener, HidTrack.Ui {
 
     override fun onDestroy() {
         speech?.stop()
-        if (parked === hid) release()
+        if (parked === hid) releaseNow()
+        main.removeCallbacks(stallCheck)
         super.onDestroy()
     }
 
     companion object {
-        /** Связь с компьютером, оставленная на время своих настроек. */
+        /** Связь с компьютером, оставленная на время своих настроек (и, 1.7, на [GRACE_MS] после ухода с экрана). */
         @Volatile private var parked: Hid? = null
+        /** Компьютер, выбранный в списке перед сменой способа подключения: выбрать его, когда экран пересоздан. */
+        @Volatile private var pendingPick: String? = null
+        private val main0 = Handler(Looper.getMainLooper())
+        /** Сколько держать подключённый компьютер после ухода с экрана (погасили экран, открыли другое приложение). */
+        const val GRACE_MS = 30_000L
+        private val graceEnd = Runnable {
+            if (parked != null) ua.touchbridge.core.Events.log("hid", "released after grace", "grace_ms" to GRACE_MS)
+            releaseNow()
+        }
 
-        /** Ни одного окна приложения не видно — отпустить Bluetooth-мышь (App). */
-        fun release() { parked?.stop(); parked = null }
+        /**
+         * Ни одного окна приложения не видно (App) или роль сменили (выбор роли, настройки компьютера) — отпустить
+         * Bluetooth-мышь. 1.7: если приложение ушло в фон с подключённым компьютером — не сразу, а через [GRACE_MS]:
+         * человек погасил экран или заглянул в сообщение и вернулся — курсор работает сразу, без нового подключения.
+         * Смена роли (окно приложения видно) — сразу.
+         */
+        fun release() {
+            val p = parked ?: return
+            if (!ua.touchbridge.App.anyVisible && p.host != null) {
+                main0.removeCallbacks(graceEnd)
+                main0.postDelayed(graceEnd, GRACE_MS)
+                return
+            }
+            releaseNow()
+        }
+
+        /** Отпустить сразу. */
+        fun releaseNow() { main0.removeCallbacks(graceEnd); parked?.stop(); parked = null }
+
+        /** Экран компьютера закрыт, но связь с компьютером ещё держится (настройки или [GRACE_MS] после ухода). */
+        val holding: Boolean get() = parked != null
 
         /** Ошибка «нет разрешения Устройства поблизости» (своя, не от канала). */
         private const val PERM = "perm"

@@ -540,3 +540,16 @@ word	単語
 ③ Feed\nany swipe up — next video, down — previous\n(short, long, slow, from the edge — doesn't matter)\nsideways — profile / back · tap — pause · double tap — like\nfinger still — 2× speed · the “×2” tile holds for you\nthe remote's volume keys flip too\nturn the remote's screen off — the volume keys still flip (any mode)\n⟳ — rotate the remote (it doesn't turn by itself) · 👁 — hide everything on the remote's screen	③ フィード\n上へのスワイプはすべて次の動画、下は前の動画\n（短くても長くても、ゆっくりでも端からでも OK）\n横 — プロフィール / 戻る · タップ — 一時停止 · ダブルタップ — いいね\n指を置いたまま — 2× 速で再生 · 「×2」タイルなら自動でキープ\nリモコンの音量ボタンでも送れます\nリモコンの画面をオフにしても音量ボタンで送れます（全モード）\n⟳ — リモコンの向きを変える（自動では回転しません） · 👁 — リモコンの画面表示をすべて隠す
 ◫ Two zones: screen left, mouse right	◫ 2ゾーン：左が画面、右がマウス
 ☀ dims the other phone (the controlled one), not this one	☀ で暗くなるのはもう1台のスマートフォン（操作される側）で、この端末ではありません
+Almost ready…	もうすぐ完了…
+Connected to “{0}”	「{0}」に接続しました
+Getting the phone ready…	スマートフォンを準備しています…
+On the computer, turn Bluetooth off and on again	コンピュータで Bluetooth をオフにしてから、もう一度オンにしてください
+Remove from list	リストから削除
+Securing the connection…	接続を保護しています…
+The computer is connecting…	コンピュータが接続しています…
+Wake the computer and check that its Bluetooth is on	コンピュータをスリープから復帰させ、Bluetooth がオンになっているか確認してください
+Your computers	あなたのコンピュータ
+classic Bluetooth	クラシック Bluetooth
+just now	たった今
+today, {0}	今日 {0}
+yesterday, {0}	昨日 {0}

@@ -540,3 +540,16 @@ word	kelime
 ③ Feed\nany swipe up — next video, down — previous\n(short, long, slow, from the edge — doesn't matter)\nsideways — profile / back · tap — pause · double tap — like\nfinger still — 2× speed · the “×2” tile holds for you\nthe remote's volume keys flip too\nturn the remote's screen off — the volume keys still flip (any mode)\n⟳ — rotate the remote (it doesn't turn by itself) · 👁 — hide everything on the remote's screen	③ Akış\nyukarı her kaydırma — sonraki video, aşağı — önceki\n(kısa, uzun, yavaş, kenardan — fark etmez)\nyana — profil / geri · dokunma — duraklat · çift dokunma — beğeni\nparmak sabit — 2× hız · “×2” kutusu sizin yerinize tutar\nkumandanın ses tuşları da video geçirir\nkumandanın ekranını kapatın — ses tuşları yine video geçirir (her modda)\n⟳ — kumandayı döndür (kendiliğinden dönmez) · 👁 — kumanda ekranındaki her şeyi gizle
 ◫ Two zones: screen left, mouse right	◫ İki bölge: solda ekran, sağda fare
 ☀ dims the other phone (the controlled one), not this one	☀ bu telefonu değil, diğer telefonu (kontrol edileni) karartır
+Almost ready…	Neredeyse hazır…
+Connected to “{0}”	“{0}” cihazına bağlandı
+Getting the phone ready…	Telefon hazırlanıyor…
+On the computer, turn Bluetooth off and on again	Bilgisayarda Bluetooth’u kapatıp yeniden açın
+Remove from list	Listeden kaldır
+Securing the connection…	Bağlantı güvenli hâle getiriliyor…
+The computer is connecting…	Bilgisayar bağlanıyor…
+Wake the computer and check that its Bluetooth is on	Bilgisayarı uyandırın ve Bluetooth’unun açık olduğunu kontrol edin
+Your computers	Bilgisayarlarınız
+classic Bluetooth	klasik Bluetooth
+just now	az önce
+today, {0}	bugün, {0}
+yesterday, {0}	dün, {0}

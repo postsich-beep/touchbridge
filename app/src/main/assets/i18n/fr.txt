@@ -540,3 +540,16 @@ word	mot
 ③ Feed\nany swipe up — next video, down — previous\n(short, long, slow, from the edge — doesn't matter)\nsideways — profile / back · tap — pause · double tap — like\nfinger still — 2× speed · the “×2” tile holds for you\nthe remote's volume keys flip too\nturn the remote's screen off — the volume keys still flip (any mode)\n⟳ — rotate the remote (it doesn't turn by itself) · 👁 — hide everything on the remote's screen	③ Fil\nn'importe quel balayage vers le haut — vidéo suivante, vers le bas — précédente\n(court, long, lent, depuis le bord — peu importe)\nsur le côté — profil / retour · appui — pause · double appui — j'aime\ndoigt immobile — vitesse 2× · le bouton « ×2 » maintient pour vous\nles touches de volume de la télécommande font aussi défiler\néteignez l'écran de la télécommande — les touches de volume font toujours défiler (dans tous les modes)\n⟳ — pivoter la télécommande (elle ne tourne pas toute seule) · 👁 — tout masquer sur l'écran de la télécommande
 ◫ Two zones: screen left, mouse right	◫ Deux zones : écran à gauche, souris à droite
 ☀ dims the other phone (the controlled one), not this one	☀ assombrit l'autre téléphone (celui qui est contrôlé), pas celui-ci
+Almost ready…	Presque prêt…
+Connected to “{0}”	Connecté à « {0} »
+Getting the phone ready…	Préparation du téléphone…
+On the computer, turn Bluetooth off and on again	Sur l’ordinateur, désactivez puis réactivez le Bluetooth
+Remove from list	Retirer de la liste
+Securing the connection…	Sécurisation de la connexion…
+The computer is connecting…	L’ordinateur se connecte…
+Wake the computer and check that its Bluetooth is on	Réveillez l’ordinateur et vérifiez que son Bluetooth est activé
+Your computers	Vos ordinateurs
+classic Bluetooth	Bluetooth classique
+just now	à l’instant
+today, {0}	aujourd’hui, {0}
+yesterday, {0}	hier, {0}

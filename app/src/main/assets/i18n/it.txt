@@ -540,3 +540,16 @@ word	parola
 ③ Feed\nany swipe up — next video, down — previous\n(short, long, slow, from the edge — doesn't matter)\nsideways — profile / back · tap — pause · double tap — like\nfinger still — 2× speed · the “×2” tile holds for you\nthe remote's volume keys flip too\nturn the remote's screen off — the volume keys still flip (any mode)\n⟳ — rotate the remote (it doesn't turn by itself) · 👁 — hide everything on the remote's screen	③ Feed\nqualsiasi scorrimento verso l'alto — video successivo, verso il basso — precedente\n(breve, lungo, lento, dal bordo — non importa)\ndi lato — profilo / indietro · tocco — pausa · doppio tocco — mi piace\ndito fermo — velocità 2× · il riquadro «×2» tiene premuto per te\nanche i tasti volume del telecomando scorrono\nspegni lo schermo del telecomando — i tasti volume scorrono comunque (in ogni modalità)\n⟳ — ruota il telecomando (non ruota da solo) · 👁 — nascondi tutto sullo schermo del telecomando
 ◫ Two zones: screen left, mouse right	◫ Due zone: schermo a sinistra, mouse a destra
 ☀ dims the other phone (the controlled one), not this one	☀ oscura l'altro telefono (quello controllato), non questo
+Almost ready…	Quasi pronto…
+Connected to “{0}”	Connesso a «{0}»
+Getting the phone ready…	Preparazione del telefono…
+On the computer, turn Bluetooth off and on again	Sul computer, spegni e riaccendi il Bluetooth
+Remove from list	Rimuovi dall’elenco
+Securing the connection…	Protezione della connessione…
+The computer is connecting…	Il computer si sta connettendo…
+Wake the computer and check that its Bluetooth is on	Riattiva il computer e controlla che il Bluetooth sia acceso
+Your computers	I tuoi computer
+classic Bluetooth	Bluetooth classico
+just now	proprio ora
+today, {0}	oggi, {0}
+yesterday, {0}	ieri, {0}

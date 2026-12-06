@@ -540,3 +540,16 @@ word	词
 ③ Feed\nany swipe up — next video, down — previous\n(short, long, slow, from the edge — doesn't matter)\nsideways — profile / back · tap — pause · double tap — like\nfinger still — 2× speed · the “×2” tile holds for you\nthe remote's volume keys flip too\nturn the remote's screen off — the volume keys still flip (any mode)\n⟳ — rotate the remote (it doesn't turn by itself) · 👁 — hide everything on the remote's screen	③ 短视频\n任意上滑 — 下一个视频，下滑 — 上一个\n（短滑、长滑、慢滑、从边缘滑 — 都可以）\n左右滑 — 个人主页 / 返回 · 点按 — 暂停 · 点按两次 — 点赞\n手指停住不动 — 2× 速度 · “×2”图块可替您按住\n遥控器的音量键也能切换视频\n关闭遥控器屏幕 — 音量键仍可切换（任何模式）\n⟳ — 旋转遥控器（不会自动旋转）· 👁 — 隐藏遥控器屏幕上的所有内容
 ◫ Two zones: screen left, mouse right	◫ 双区：左侧屏幕，右侧鼠标
 ☀ dims the other phone (the controlled one), not this one	☀ 调暗的是另一台手机（被控制的那台），而不是这台
+Almost ready…	马上就好…
+Connected to “{0}”	已连接到“{0}”
+Getting the phone ready…	正在准备手机…
+On the computer, turn Bluetooth off and on again	在电脑上关闭蓝牙，然后重新打开
+Remove from list	从列表中移除
+Securing the connection…	正在保护连接…
+The computer is connecting…	电脑正在连接…
+Wake the computer and check that its Bluetooth is on	请唤醒电脑，并确认电脑上的蓝牙已打开
+Your computers	你的电脑
+classic Bluetooth	经典蓝牙
+just now	刚刚
+today, {0}	今天 {0}
+yesterday, {0}	昨天 {0}
