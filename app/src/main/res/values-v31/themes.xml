@@ -10,5 +10,7 @@
         <item name="android:colorPrimaryDark">@color/tt_bg</item>
         <item name="android:textColorPrimary">#FFFFFF</item>
         <item name="android:windowSplashScreenBackground">@color/tt_bg</item>
+        <!-- любое окно-вопрос — в стиле приложения, даже если его создали без темы -->
+        <item name="android:alertDialogTheme">@style/Theme.TB.Dialog</item>
     </style>
 </resources>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Резервная копия Android 12+: облачная копия в аккаунте Google и перенос на новый телефон. Только запись о
+     пробном Pro (store/Trial.kt: файл trial.xml — дата начала и отсчёт). Настройки, сопряжённые устройства и их
+     ключи (tb.xml) не попадают никуда — ни в облако, ни при переносе (раньше allowBackup="false" на части телефонов
+     перенос не запрещал). -->
+<data-extraction-rules>
+    <cloud-backup>
+        <include domain="sharedpref" path="trial.xml" />
+    </cloud-backup>
+    <device-transfer>
+        <include domain="sharedpref" path="trial.xml" />
+    </device-transfer>
+</data-extraction-rules>

@@ -9,6 +9,7 @@ This privacy policy explains how the Too-Touch app for Android ("Too-Touch", "th
 - **We do not collect any personal data.** Too-Touch has no servers, no user accounts, no analytics, no advertising and no crash-reporting code.
 - Your two devices talk **directly to each other** over Bluetooth or your local Wi-Fi network. The connection is **end-to-end encrypted**, and only your two paired devices hold the keys.
 - Nothing the app reads on your devices is sent to us or to anyone else.
+- *Google Play version only:* to give the free Pro trial only once, the app keeps the trial dates in your own Google backup on your device and in your Google account. We cannot see them (see "Free Pro trial and backup" below).
 
 ## How Too-Touch works
 
@@ -18,6 +19,8 @@ You install Too-Touch on two Android devices that you own or use:
 - **Touchpad**: the device in your hand that sends commands.
 
 The devices find each other over Bluetooth or the local Wi-Fi network. The first time you connect them, you enter a 6-digit code that the Screen displays. After that, the devices reconnect automatically.
+
+Too-Touch can also work as a **Computer trackpad**: your phone becomes a standard Bluetooth mouse and keyboard for your own computer, laptop or TV. Nothing is installed on the computer. Pointer movements, clicks, scrolling and the text you type or dictate are sent over Bluetooth only to the computer you paired, exactly like an ordinary Bluetooth mouse or keyboard does. They are not stored and never reach us.
 
 ## What the app accesses on your devices, and why
 
@@ -61,26 +64,40 @@ Too-Touch stores the following **only on your devices**, in the app's private st
 
 - your settings;
 - the list of paired devices (name, identifier, pairing key);
+- the list of computers you connected in Computer trackpad mode (the computer's Bluetooth name and when it was last connected), so the app can reconnect to it;
+- the **event log**: short technical entries about connections (for example "computer connected", the connection interval, error codes), with the phone model, Android version and the Bluetooth names of connected devices. It never contains typed or dictated text, pairing codes or keys. It stays on your phone (up to about 600 KB, oldest entries are removed first) and you can delete it any time with **Clear log** in Settings;
 - *optional:* the **gesture recording**. It is off by default. When you turn it on in Settings, the Touchpad keeps the touch coordinates of the last 60 seconds **in memory**.
 
-The app does not use Android backup. All this data is deleted when you uninstall the app or clear its data. You can also remove a paired device with **Forget**.
+Your settings, the list of paired devices and the pairing keys are **never included in any backup** and are not copied to a new phone. All this data is deleted when you uninstall the app or clear its data. You can also remove a paired device with **Forget**.
+
+### Free Pro trial and backup (Google Play version only)
+
+The Google Play version gives you 10 days of Pro for free, once. So that the trial does not start again after you uninstall and reinstall the app, the app keeps a small **trial record**: when your trial started, the latest date and time the app has seen on your device's clock, and how much of the trial has been used (three numbers). The record contains no name, account, device identifier, contacts, location or information about how you use the app.
+
+The app keeps a copy of this record, and of nothing else, in two Android services that store it **under your Google account, not with us**:
+
+- **Android Backup** (Auto Backup). If backup is on, Android may include the trial record in your device backup in your Google account, restore it when you reinstall the app, and copy it to a new phone when you transfer your data. On Android 9 and newer with a screen lock, Google encrypts this backup with your screen lock PIN, pattern or password, so no one, including Google, can read it without it.
+- **Block Store** in Google Play services. It keeps the trial record on your device so that it survives uninstalling the app (if Google backup is on). If your device supports end-to-end encryption (Android 9 or newer with a screen lock), the record is also included, end-to-end encrypted, in your Google backup and can be restored on a new phone.
+
+We (the developer) **have no access** to this data: it is stored by Google for your account, and Google's privacy policy applies. You can turn backup off in your device settings (for example, Settings > Google > Backup); the record then stays only on your device. The version from GitHub has no trial and puts nothing in backups.
 
 ## Data you choose to send us
 
 We receive information only if you decide to send it, for example:
 
 - if you open an issue on our public GitHub page or write to us;
+- if you use **Send log** to send the event log described above, to help us find why a connection does not work. It is sent only when you tap the button, by the app you pick in the Android share menu;
 - if you use **Send gesture recording** to send a gesture recording. It contains only touch coordinates and timings, the app version, the device model, the Android version and the screen size. It is sent by the app you pick in the Android share menu, such as your email app.
 
 We use such information only to answer you and fix problems. We do not share it with anyone. We delete it when it is no longer needed, and at the latest 12 months after the issue is resolved, or sooner if you ask. Information you post publicly on GitHub is subject to GitHub's terms.
 
 ## Purchases through Google Play
 
-Too-Touch Pro is a one-time in-app purchase through Google Play (the GitHub version has no purchases). Google processes your payment under Google's own privacy policy. The app checks whether you own Pro through Google Play on your device; we have no server and keep no purchase records of our own. We do not receive your payment card details. Google provides us with limited order information, such as an order number, date, price and country, which we use only for accounting and to handle refunds. Google Play may also give us aggregated, anonymous statistics (for example, number of installs) and crash reports from users who allowed Google to collect them. That data is collected by Google, not by Too-Touch.
+Too-Touch Pro is a one-time in-app purchase through Google Play (the GitHub version has no purchases). The Google Play version also gives a free 10-day Pro trial from the first launch; how the trial dates are kept is described in "Free Pro trial and backup" above. Google processes your payment under Google's own privacy policy. The app checks whether you own Pro through Google Play on your device; we have no server and keep no purchase records of our own. We do not receive your payment card details. Google provides us with limited order information, such as an order number, date, price and country, which we use only for accounting and to handle refunds. Google Play may also give us aggregated, anonymous statistics (for example, number of installs) and crash reports from users who allowed Google to collect them. That data is collected by Google, not by Too-Touch.
 
 ## Sharing with third parties
 
-We do not sell, rent or share any personal data. The app contains **no advertising, analytics, tracking or crash-reporting libraries**. The Google Play version includes Google's Play Billing Library, used only to make and check the Pro purchase.
+We do not sell, rent or share any personal data. The app contains **no advertising, analytics, tracking or crash-reporting libraries**. The Google Play version includes Google's Play Billing Library, used only to make and check the Pro purchase, and the Block Store library of Google Play services, used only to keep the trial record described above.
 
 ## Children
 

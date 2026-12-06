@@ -3,8 +3,10 @@
 1 finger — pointer · tap — click\nTwo-finger tap — right click\nTwo fingers — scroll\nTap twice and slide — drag	1 Finger – Zeiger · tippen – Klick\nMit zwei Fingern tippen – Rechtsklick\nZwei Finger – scrollen\nZweimal tippen und gleiten – ziehen
 1. Install Too-Touch on both devices (any Android phone or tablet).\n2. On the one you want to control, choose “Screen” and enable the control service.\n3. On the other, choose “Remote” — it finds the screen over Bluetooth or Wi‑Fi.\n4. Enter the code shown on the screen. Next time just open the app on both.	1. Installieren Sie Too-Touch auf beiden Geräten (beliebiges Android-Smartphone oder -Tablet).\n2. Wählen Sie auf dem Gerät, das gesteuert werden soll, „Bildschirm“ und aktivieren Sie den Steuerungsdienst.\n3. Wählen Sie auf dem anderen „Fernbedienung“ – sie findet den Bildschirm über Bluetooth oder Wi‑Fi.\n4. Geben Sie den Code ein, den der Bildschirm anzeigt. Beim nächsten Mal einfach die App auf beiden öffnen.
 1. Install Too-Touch on both devices (any Android phone or tablet).\n2. On the one you want to control, choose “Screen” and enable the control service.\n3. On the other, choose “Touchpad” — it finds the screen over Bluetooth or Wi‑Fi.\n4. Enter the code shown on the screen. Next time just open the app on both.	1. Installieren Sie Too-Touch auf beiden Geräten (beliebiges Android-Smartphone oder -Tablet).\n2. Wählen Sie auf dem Gerät, das gesteuert werden soll, „Bildschirm“ und aktivieren Sie den Steuerungsdienst.\n3. Wählen Sie auf dem anderen „Touchpad“ – es findet den Bildschirm über Bluetooth oder Wi‑Fi.\n4. Geben Sie den Code ein, den der Bildschirm anzeigt. Beim nächsten Mal einfach die App auf beiden öffnen.
+1. On this phone choose “Computer trackpad”.\n2. On the computer, Mac or TV open Bluetooth settings and add the device “Too-Touch”.\n3. If the computer asks you to confirm, confirm. After that it connects by itself. Nothing to install on the computer.	1. Wähle auf diesem Smartphone „Trackpad für den Computer“.\n2. Öffne am Computer, Mac oder TV die Bluetooth-Einstellungen und füge das Gerät „Too-Touch“ hinzu.\n3. Wenn der Computer um Bestätigung bittet, bestätige. Danach verbindet er sich von selbst. Auf dem Computer muss nichts installiert werden.
 2 fingers: short flick ↑↓ — one step, slide — content follows\nflick → — back · ← — forward · pinch — zoom	2 Finger: kurz wischen ↑↓ – ein Schritt, ziehen – Inhalt folgt\nwischen → – zurück · ← – vorwärts · zusammenziehen – Zoom
 2 zones	2 Zonen
+3- and 4-finger gestures and pinch to zoom	Gesten mit 3 und 4 Fingern und Zoomen durch Zusammenziehen
 3- and 4-finger gestures are in Pro	Gesten mit 3 und 4 Fingern gibt es in Pro
 3- and 4-finger gestures · {0}	Gesten mit 3 und 4 Fingern · {0}
 3- and 4-finger gestures — windows, desktops, apps	Gesten mit 3 und 4 Fingern – Fenster, Desktops, Apps
@@ -102,6 +104,7 @@ Couldn't start Bluetooth mouse mode ({0}).	Bluetooth-Mausmodus konnte nicht gest
 Cursor size	Cursorgröße
 Cursor smoothing	Cursorglättung
 Cursor speed	Cursorgeschwindigkeit
+Custom tiles are part of Pro	Eigene Kacheln gibt es in Pro
 Cut	Ausschneiden
 Dark pad, minimum brightness	Dunkles Touchpad, minimale Helligkeit
 Default	Standard
@@ -127,9 +130,12 @@ Enabled	Aktiviert
 Enter needs Android 11+	Enter erfordert Android 11+
 Enter the code on the remote	Code auf der Fernbedienung eingeben
 Enter the code on the touchpad	Code auf dem Touchpad eingeben
+Entries: {0}. No typed text or codes; includes the phone model and Bluetooth device names	Einträge: {0}. Kein eingegebener Text und keine Codes; enthält das Telefonmodell und Bluetooth-Gerätenamen
 Entries: {0}. Nothing personal: no text, codes or addresses	Einträge: {0}. Nichts Persönliches: kein Text, keine Codes, keine Adressen
 Error	Fehler
+Everything already works. If you like it, buy Pro to keep it forever.	Alles funktioniert schon. Wenn es Ihnen gefällt, kaufen Sie Pro und behalten Sie es für immer.
 Everything is hidden, the remote still works. Tap 👁 in the corner to show it	Alles ist ausgeblendet, die Fernbedienung funktioniert weiter. Tippen Sie auf 👁 in der Ecke, um es wieder anzuzeigen
+Everything is hidden, the remote still works. To show it, tap the eye icon in the top right corner	Alles ist ausgeblendet, die Fernbedienung funktioniert weiter. Zum Anzeigen tippe oben rechts auf das Augensymbol
 FEED	FEED
 Fast	Schnell
 Faster	Etwas schneller
@@ -140,6 +146,7 @@ Find Too-Touch → On → Allow, then press Back	Too-Touch suchen → An → Zul
 Find Too-Touch → “Unrestricted”	Too-Touch suchen → „Uneingeschränkt“
 Find a screen to control	Bildschirm zum Steuern finden
 Find another…	Anderen suchen…
+Fine-tuning: acceleration, gestures, three-finger drag	Feineinstellungen: Beschleunigung, Gesten, mit drei Fingern ziehen
 First tap a text field on the screen	Tippen Sie zuerst auf ein Textfeld auf dem Bildschirm
 Flick and let go — the page keeps gliding; a touch stops it	Wischen und loslassen – die Seite gleitet weiter; eine Berührung stoppt sie
 Flip the page to the left	Seite nach links blättern
@@ -149,6 +156,8 @@ Forget this remote? It will need a code to connect again.	Diese Fernbedienung ve
 Forget this screen? A code will be needed to connect again.	Diesen Bildschirm entfernen? Für eine erneute Verbindung ist dann ein Code nötig.
 Forget this touchpad? It will need a code to connect again.	Dieses Touchpad entfernen? Für eine erneute Verbindung ist dann ein Code nötig.
 Forward	Vorwärts
+Free forever: pointer, click and right click, scrolling, one computer and the remote's main buttons.	Für immer kostenlos: Zeiger, Klick und Rechtsklick, Scrollen, ein Computer und die wichtigsten Tasten der Fernbedienung.
+Free version	Kostenlose Version
 Gentle	Leicht
 Gesture hints	Gestenhinweise
 Gestures	Gesten
@@ -178,6 +187,7 @@ Keyboard	Tastatur
 Keyboard layout	Tastaturlayout
 Keyboard layout on the computer	Tastaturlayout am Computer
 Keyboard layout on the computer: {0} (tap to change)	Tastaturlayout am Computer: {0} (zum Ändern tippen)
+Keyboard, shortcuts and voice typing	Tastatur, Tastenkürzel und Spracheingabe
 Keys	Tasten
 Lab	Labor
 Language	Sprache
@@ -247,6 +257,7 @@ Not now	Jetzt nicht
 Not showing up?	Erscheint nicht?
 Nothing	Nichts
 Nothing (mode ③ only)	Nichts (nur Modus ③)
+Nothing found	Nichts gefunden
 Nothing found. On the other device tap “Make visible” in Too-Touch, then tap “Search again” here.	Nichts gefunden. Tippen Sie auf dem anderen Gerät in Too-Touch auf „Sichtbar machen“ und dann hier auf „Erneut suchen“.
 Nothing goes to the internet or to the developer. Data travels only between your devices, encrypted. You can turn it off at any time in Settings → Accessibility.	Nichts geht ins Internet oder an den Entwickler. Daten werden nur verschlüsselt zwischen Ihren Geräten übertragen. Sie können den Dienst jederzeit unter Einstellungen → Bedienungshilfen ausschalten.
 Notifs	Benachr.
@@ -296,6 +307,8 @@ Prev track	Vorh. Titel
 Previous track	Vorheriger Titel
 Privacy policy	Datenschutzerklärung
 Pro is on. Thank you!	Pro ist aktiv. Vielen Dank!
+Pro trial: last day	Pro-Testphase: letzter Tag
+Pro trial: {0} days left	Pro-Testphase: noch {0} Tage
 Quick set.	Schnelleinst.
 Ready	Bereit
 Recents	Letzte Apps
@@ -313,6 +326,7 @@ Remote rotation	Drehung der Fernbedienung
 Remote screen off — volume keys flip the feed	Display der Fernbedienung aus – Lautstärketasten blättern im Feed
 Remote screen off: the volume keys flip the feed	Display der Fernbedienung aus: Lautstärketasten blättern im Feed
 Remote volume keys	Lautstärketasten der Fernbedienung
+Remote: voice, text input and your own tiles	Fernbedienung: Sprache, Texteingabe und eigene Kacheln
 Reopen tab	Tab wieder öffnen
 Reset to default	Standard wiederherstellen
 Restore	Wiederherstellen
@@ -346,6 +360,7 @@ Service is off	Dienst ist aus
 Service stopped	Dienst beendet
 Settings	Einstellungen
 Setup	Einrichtung
+Several computers	Mehrere Computer
 Shortcuts: copy, paste, tabs, screenshot	Tastenkürzel: Kopieren, Einfügen, Tabs, Screenshot
 Show desktop	Desktop anzeigen
 Show taps	Fingertipps anzeigen
@@ -354,6 +369,7 @@ Skipped characters: {0} — not on the computer's layout	Übersprungene Zeichen:
 Slow	Langsam
 Small	Klein
 Smooth	Sanft
+Smooth momentum scrolling	Sanftes Scrollen mit Schwung
 So the link doesn't fall asleep with the screen off (Xiaomi: also Autostart and No restrictions)	Damit die Verbindung bei ausgeschaltetem Display nicht einschläft (Xiaomi: auch „Autostart“ und „Keine Einschränkungen“)
 So the system does not put the link to sleep	Damit das System die Verbindung nicht in den Ruhezustand versetzt
 Sound	Ton
@@ -400,6 +416,7 @@ The field has no Enter action	Das Feld hat keine Enter-Aktion
 The phone becomes its Bluetooth mouse and keyboard	Das Smartphone wird seine Bluetooth-Maus und -Tastatur
 The phone is already paired with “{0}” as a plain phone — the computer won't see a mouse this way.\n1. On the computer, remove this phone from the Bluetooth list: “{1}” and, if present, “Bluetooth LE Device…”.\n2. On the phone, forget “{0}” in Bluetooth settings and come back here.	Das Smartphone ist mit „{0}“ schon als normales Telefon gekoppelt – so sieht der Computer keine Maus.\n1. Entferne am Computer dieses Smartphone aus der Bluetooth-Liste: „{1}“ und, falls vorhanden, „Bluetooth LE Device…“.\n2. Entferne am Smartphone „{0}“ in den Bluetooth-Einstellungen und komm hierher zurück.
 The remote keeps the last minute of touches — if a gesture misbehaves, send the recording	Die Fernbedienung speichert die Berührungen der letzten Minute – wenn eine Geste falsch reagiert, senden Sie die Aufzeichnung
+The remote now rotates only with the Rotate button	Die Fernbedienung dreht sich jetzt nur noch mit der Taste „Drehen“
 The remote now rotates only with the ⟳ button	Die Fernbedienung dreht sich jetzt nur noch mit der Taste ⟳
 The screen device needs Android {0} or newer	Das Bildschirm-Gerät benötigt Android {0} oder höher
 The screen disconnected the remote	Der Bildschirm hat die Fernbedienung getrennt
@@ -448,6 +465,7 @@ Turn the screen off or on	Display aus- oder einschalten
 Turn the screen off — the volume keys will flip the feed	Display ausschalten – die Lautstärketasten blättern dann im Feed
 Two buttons in the top right corner, always visible:\n☀ — the phone's screen as dim as possible (gestures work); again — brightness as before\n👁 — hide everything on the remote: it stays on, gestures, volume and the link work, only ☀ and 👁 remain; tap 👁 to bring it all back\na dot by 👁: amber — reconnecting, red — no link\nlink lost — two long buzzes, back — one short	Zwei Tasten oben rechts, immer sichtbar:\n☀ – Display des Smartphones so dunkel wie möglich (Gesten funktionieren); erneut – Helligkeit wie zuvor\n👁 – alles auf der Fernbedienung ausblenden: Die Fernbedienung bleibt an, Gesten, Lautstärke und Verbindung funktionieren, nur ☀ und 👁 bleiben; auf 👁 tippen holt alles zurück\nPunkt neben 👁: orange – Verbindung wird wiederhergestellt, rot – keine Verbindung\nVerbindung weg – zweimal lang vibrieren, wieder da – einmal kurz
 Two phones	Zwei Telefone
+Two zones	Zwei Zonen
 Two-finger flick left ←	Zwei Finger nach links wischen ←
 Two-finger flick right →	Zwei Finger nach rechts wischen →
 Two-finger tap	Mit zwei Fingern tippen
@@ -493,8 +511,11 @@ You have the latest version	Sie haben die neueste Version
 Your phone as a Bluetooth trackpad and keyboard	Ihr Smartphone als Bluetooth-Trackpad und -Tastatur
 Your phone as a Bluetooth trackpad and keyboard for a computer, Mac or TV	Ihr Smartphone als Bluetooth-Trackpad und -Tastatur für Computer, Mac oder TV
 Your phone becomes a trackpad and keyboard for a computer, Mac or TV. Nothing to install there.	Ihr Smartphone wird zu Trackpad und Tastatur für Computer, Mac oder TV. Dort muss nichts installiert werden.
+Your trial has ended — the basics stay free.	Die Testphase ist vorbei – die Grundfunktionen bleiben kostenlos.
 a picture of the screen, only while Mini screen is on;	ein Bild des Bildschirms, nur solange der Mini-Bildschirm aktiv ist;
 auto	auto
+battery {0}%	Akku {0} %
+charging	lädt
 checking…	wird geprüft…
 down	runter
 flipped while the screen was off: {0}	bei ausgeschaltetem Display geblättert: {0}
@@ -519,3 +540,16 @@ word	Wort
 ③ Feed\nany swipe up — next video, down — previous\n(short, long, slow, from the edge — doesn't matter)\nsideways — profile / back · tap — pause · double tap — like\nfinger still — 2× speed · the “×2” tile holds for you\nthe remote's volume keys flip too\nturn the remote's screen off — the volume keys still flip (any mode)\n⟳ — rotate the remote (it doesn't turn by itself) · 👁 — hide everything on the remote's screen	③ Feed\nbeliebig nach oben wischen – nächstes Video, nach unten – vorheriges\n(kurz, lang, langsam, vom Rand – egal)\nseitlich – Profil / zurück · tippen – Pause · zweimal tippen – Like\nFinger ruhig halten – 2× Tempo · die Kachel „×2“ hält für Sie\nauch die Lautstärketasten der Fernbedienung blättern\nDisplay der Fernbedienung aus – die Lautstärketasten blättern weiter (in jedem Modus)\n⟳ – Fernbedienung drehen (dreht sich nicht von selbst) · 👁 – alles auf dem Display der Fernbedienung ausblenden
 ◫ Two zones: screen left, mouse right	◫ Zwei Zonen: Bildschirm links, Maus rechts
 ☀ dims the other phone (the controlled one), not this one	☀ dunkelt das andere Smartphone ab (das gesteuerte), nicht dieses
+Almost ready…	Fast fertig…
+Connected to “{0}”	Verbunden mit „{0}“
+Getting the phone ready…	Telefon wird vorbereitet…
+On the computer, turn Bluetooth off and on again	Schalten Sie am Computer Bluetooth aus und wieder ein
+Remove from list	Aus der Liste entfernen
+Securing the connection…	Verbindung wird gesichert…
+The computer is connecting…	Der Computer verbindet sich…
+Wake the computer and check that its Bluetooth is on	Wecken Sie den Computer auf und prüfen Sie, ob Bluetooth dort eingeschaltet ist
+Your computers	Ihre Computer
+classic Bluetooth	klassisches Bluetooth
+just now	gerade eben
+today, {0}	heute, {0}
+yesterday, {0}	gestern, {0}

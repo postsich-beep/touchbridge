@@ -33,6 +33,8 @@ class TileBarView(ctx: Context) : View(ctx) {
         set(v) { if (field != v) { field = v; page = 0; requestLayout(); invalidate() } }
     var isActive: (Act) -> Boolean = { false }
     var isEnabled: (Act) -> Boolean = { true }
+    /** Плитка из Pro, а Pro нет: видна приглушённой с меткой «Pro» (нажатие решает экран — окно Pro). */
+    var isLocked: (Act) -> Boolean = { false }
     var iconFor: (Act) -> String = { it.icon }
     var onTap: (Act) -> Unit = {}
     var onLong: () -> Unit = {}
@@ -44,6 +46,7 @@ class TileBarView(ctx: Context) : View(ctx) {
     private val fill = Paint(Paint.ANTI_ALIAS_FLAG)
     private val dot = Paint(Paint.ANTI_ALIAS_FLAG)
     private val cell = RectF()
+    private val proBadge by lazy { ProBadge(context, C.CARD2) }
     private var pressed = -1
     private var downX = 0f
     private var downY = 0f
@@ -152,7 +155,8 @@ class TileBarView(ctx: Context) : View(ctx) {
             val iconY = if (compact) cell.centerY() else cell.top + (if (showLabels) 22f else 25f) * d
             val active = isActive(a)
             val enabled = isEnabled(a)
-            val alpha = ((if (enabled) 1f else 0.3f) * dim * 255).toInt()
+            val locked = isLocked(a)
+            val alpha = ((if (enabled) 1f else 0.3f) * (if (locked) 0.55f else 1f) * dim * 255).toInt()
             if (pressed == i) {
                 fill.style = Paint.Style.FILL; fill.color = C.CARD2
                 c.drawCircle(cx, iconY, rr + 3 * d, fill)
@@ -162,7 +166,7 @@ class TileBarView(ctx: Context) : View(ctx) {
                     fill.style = Paint.Style.FILL; fill.color = C.TEXT; fill.alpha = alpha
                     c.drawCircle(cx, iconY, rr, fill)
                 }
-                a == Act.VOICE -> {
+                a == Act.VOICE && !locked -> {
                     fill.style = Paint.Style.STROKE; fill.strokeWidth = 1.6f * d; fill.color = C.ACCENT; fill.alpha = alpha
                     c.drawCircle(cx, iconY, rr, fill)
                 }
@@ -172,7 +176,7 @@ class TileBarView(ctx: Context) : View(ctx) {
                 }
             }
             val ic = icon(iconFor(a))
-            ic.color = if (active) C.BG else if (a == Act.VOICE) C.ACCENT else C.TEXT
+            ic.color = if (active) C.BG else if (a == Act.VOICE && !locked) C.ACCENT else C.TEXT
             ic.background = if (active) C.TEXT else C.BG
             ic.strokeWidth = if (isMode(a) && a != Act.TIKTOK) 2.1f else 1.7f
             ic.alpha = alpha
@@ -189,6 +193,11 @@ class TileBarView(ctx: Context) : View(ctx) {
                 val t = TextUtils.ellipsize(a.title, label, room, TextUtils.TruncateAt.END).toString()
                 c.drawText(t, cx, cell.top + 52 * d, label)
                 label.textSize = base
+            }
+            if (locked) {
+                // в плотной строке — под значком (соседи близко), иначе — у правого верхнего края кружка
+                if (compact) proBadge.draw(c, cx, iconY + rr - 4 * d, (255 * dim).toInt())
+                else proBadge.draw(c, cx + rr * 0.2f + proBadge.width / 2, iconY - rr * 0.8f, (255 * dim).toInt())
             }
         }
         if (pages > 1) {

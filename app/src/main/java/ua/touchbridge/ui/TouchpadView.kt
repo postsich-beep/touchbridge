@@ -65,9 +65,17 @@ class TouchpadView(ctx: Context) : View(ctx) {
     /** Крупный номер режима (①②③) и короткое имя рядом. */
     var modeNumber = ""
         set(v) { field = v; invalidate() }
-    /** Имя режима рядом с номером — обычным регистром (без КАПСА), даже если пришло заглавными. */
+    /**
+     * Имя режима рядом с номером — обычным регистром (без КАПСА). Заглавными пришло — переводим в обычный
+     * регистр; уже обычным («Zwei Zonen», «Две зоны») — оставляем как есть, иначе немецкие существительные
+     * потеряли бы заглавную букву.
+     */
     var modeLabel = ""
-        set(v) { field = ua.touchbridge.core.L.sentence(v); invalidate() }
+        set(v) {
+            val loc = ua.touchbridge.core.L.locale
+            field = if (v.isNotEmpty() && v == v.uppercase(loc) && v != v.lowercase(loc)) ua.touchbridge.core.L.sentence(v) else v
+            invalidate()
+        }
     var message: String? = null
         set(v) { field = v; invalidate() }
     var preview: Bitmap? = null
@@ -378,8 +386,9 @@ class TouchpadView(ctx: Context) : View(ctx) {
             val nx = l + 10 * d
             val ny = b - 10 * d
             c.drawText(modeNumber, nx, ny, numPaint)
-            labelPaint.color = tint
-            labelPaint.alpha = (120 * dim).toInt()
+            // имя режима мелкое (11) — второстепенным серым, а не прозрачным синим: читается (WCAG AA), не отвлекает
+            labelPaint.color = C.DIM
+            labelPaint.alpha = (255 * dim).toInt()
             val lx = nx + (if (modeNumber.isNotEmpty()) numPaint.measureText(modeNumber) + 8 * d else 0f)
             c.drawText(modeLabel, lx, ny - 4 * d, labelPaint)
         }

@@ -14,12 +14,17 @@ import android.os.Looper
 import android.os.SystemClock
 import ua.touchbridge.core.Bt
 import ua.touchbridge.core.Prefs
+import ua.touchbridge.store.Pro
 
 /**
  * Классический Bluetooth HID (профиль HID Device, Android 9+) — запасной способ (1.3) для компьютеров и ТВ
  * без Bluetooth LE. Компьютер добавляет телефон сам («Добавить устройство», телефон видим 2 минуты), а
  * дальше телефон подключается к нему сам: сразу после сопряжения и каждый раз, когда открыт экран.
  * Не все прошивки разрешают этот профиль: если регистрация не удалась, устройство его не поддерживает.
+ *
+ * 1.7: кого звать — по списку «Ваши компьютеры» (выбранный; бесплатно — свой; в Pro — последний); выключенный
+ * или спящий компьютер телефон зовёт снова несколько раз, пока экран открыт (подключение HID начинает сам телефон —
+ * компьютеру ничего нажимать не нужно).
  */
 @SuppressLint("MissingPermission")
 @TargetApi(28)
@@ -37,14 +42,21 @@ class HidClassic(private val ctx: Context, private val prefs: Prefs, private val
     private val main = Handler(Looper.getMainLooper())
     private val watch = ConnWatch(WATCH_MS)
     @Volatile private var stopped = true
+    private val hosts = HostsStore.get(ctx)
+    /** Компьютер, выбранный человеком в списке (1.7). */
+    @Volatile override var target: String? = null
+        private set
+    /** Тихие попытки позвать знакомый компьютер (он может спать): сколько уже было. */
+    private var calls = 0
 
     private val callback = object : BluetoothHidDevice.Callback() {
         override fun onAppStatusChanged(pluggedDevice: BluetoothDevice?, reg: Boolean) {
             registered = reg
+            if (reg) ev.stage(ConnectFlow.Ev.ADVERTISING, null)
             if (reg && host == null) {
-                // Android помнит, к какому компьютеру телефон был «подключён кабелем»; нет — к последнему знакомому
-                val target = pluggedDevice ?: lastHost()
-                if (target != null) main.post { if (host == null && connecting == null) connectTo(target, user = false) }
+                // 1.7: кого ждать — по списку компьютеров; нет в списке — тот, к кому Android помнит «кабель»
+                val who = callTarget() ?: pluggedDevice
+                if (who != null) main.post { if (host == null && connecting == null) { calls = 0; connectTo(who, user = false) } }
             }
             ev.state()
         }
@@ -54,15 +66,29 @@ class HidClassic(private val ctx: Context, private val prefs: Prefs, private val
                 BluetoothProfile.STATE_CONNECTED -> {
                     host = device
                     connecting = null
+                    target = null
                     watch.connected()
                     retried.clear()
-                    device?.let { prefs.compLastHost = PREFIX + it.address }
+                    main.removeCallbacks(callAgain)
+                    device?.let {
+                        prefs.compLastHost = PREFIX + it.address
+                        HostsStore.used(ctx, it.address, Bt.deviceName(it), KnownHosts.CLASSIC)
+                        ev.stage(ConnectFlow.Ev.LINK_UP, it)
+                        ev.stage(ConnectFlow.Ev.HOST, it)
+                    }
                 }
+                // «подключается» здесь — это телефон зовёт компьютер (может, спящий), а не компьютер берёт связь:
+                // этап не меняем — экран так и ждёт, а затянется — подскажет разбудить компьютер
                 BluetoothProfile.STATE_CONNECTING -> connecting = device
                 BluetoothProfile.STATE_DISCONNECTED -> {
+                    val wasHost = host != null && host == device
                     if (host == device) host = null
                     if (connecting == device) connecting = null
+                    ev.stage(if (wasHost) ConnectFlow.Ev.HOST_LOST else ConnectFlow.Ev.LINK_DOWN, device)
+                    if (wasHost) calls = 0
+                    // компьютер ушёл или не ответил — звать снова, пока экран открыт (заснул — проснётся)
                     if (device != null && watch.failed(device.address, SystemClock.uptimeMillis())) suspectRefusal(device)
+                    else scheduleCall()
                 }
             }
             ev.state()
@@ -111,6 +137,7 @@ class HidClassic(private val ctx: Context, private val prefs: Prefs, private val
 
     override fun stop() {
         stopped = true
+        target = null
         retried.clear()
         main.removeCallbacksAndMessages(null)
         try { hid?.unregisterApp() } catch (_: Exception) {}
@@ -122,6 +149,49 @@ class HidClassic(private val ctx: Context, private val prefs: Prefs, private val
     }
 
     override fun connect(d: BluetoothDevice) = connectTo(d, user = true)
+
+    /** Выбор в списке: отпустить нынешний компьютер (если другой) и позвать выбранный. */
+    override fun pick(addr: String) {
+        if (stopped) return
+        val a = addr.uppercase()
+        val h = host
+        if (h != null && h.address.equals(a, ignoreCase = true)) return
+        target = a
+        val d = try { Bt.adapter(ctx)?.getRemoteDevice(a) } catch (_: Exception) { null } ?: return
+        calls = 0
+        main.removeCallbacks(callAgain)
+        if (h != null) {
+            // профиль держит одного хозяина: сначала отпустить нынешний, потом звать выбранный
+            try { hid?.disconnect(h) } catch (_: Exception) {}
+            main.postDelayed({ if (!stopped && host == null) connectTo(d, user = true) }, SWITCH_MS)
+        } else connectTo(d, user = true)
+        ev.state()
+    }
+
+    /** Кого звать: выбранный; бесплатно — свой компьютер; в Pro — последний (только этого способа и ещё сопряжённый). */
+    private fun callTarget(): BluetoothDevice? {
+        val bonded = try { Bt.adapter(ctx)?.bondedDevices?.toList() } catch (_: Exception) { null } ?: return lastHost()
+        val want = HostPolicy.waitFor(hosts, KnownHosts.CLASSIC, Pro.unlocked, target, bonded.map { it.address.uppercase() }.toSet())
+            ?: return if (hosts.isEmpty()) lastHost() else null
+        return bonded.firstOrNull { it.address.equals(want.addr, ignoreCase = true) }
+    }
+
+    /**
+     * Компьютер не ответил (выключен, спит, Bluetooth на нём выключен) — позвать снова, пока экран открыт:
+     * через 4, 6, 8… с, до [CALLS] раз. Подключение начинает телефон, на компьютере ничего нажимать не нужно.
+     */
+    private fun scheduleCall() {
+        if (stopped || host != null || calls >= CALLS) return
+        main.removeCallbacks(callAgain)
+        main.postDelayed(callAgain, CALL_MS + calls * 2_000L)
+    }
+
+    private val callAgain = Runnable {
+        if (stopped || host != null || connecting != null || !registered) return@Runnable
+        val d = callTarget() ?: return@Runnable
+        calls++
+        connectTo(d, user = false)
+    }
 
     /**
      * [user] — подключение просил человек (кнопкой) или только что прошло сопряжение: если компьютер его не
@@ -137,6 +207,7 @@ class HidClassic(private val ctx: Context, private val prefs: Prefs, private val
         }
         val ok = try { h.connect(d) } catch (_: Exception) { false }
         if (!ok && user && watch.failed(d.address, SystemClock.uptimeMillis())) suspectRefusal(d)
+        if (!ok && !user) scheduleCall()
     }
 
     /** Кому уже повторили подключение после неудачи. */
@@ -177,7 +248,7 @@ class HidClassic(private val ctx: Context, private val prefs: Prefs, private val
         }
     }
 
-    /** Последний компьютер этого способа, если он ещё сопряжён. */
+    /** Последний компьютер этого способа, если он ещё сопряжён (до 1.7 — без списка компьютеров). */
     private fun lastHost(): BluetoothDevice? {
         val last = prefs.compLastHost
         if (!last.startsWith(PREFIX)) return null
@@ -191,5 +262,10 @@ class HidClassic(private val ctx: Context, private val prefs: Prefs, private val
         private const val AFTER_BOND_MS = 2_500L
         private const val RETRY_MS = 3_000L
         private const val SETTLE_MS = 8_000L
+        /** Тихие повторы: первый через столько мс, дальше на 2 с реже. */
+        private const val CALL_MS = 4_000L
+        private const val CALLS = 8
+        /** Переключение: пауза между «отпустить нынешний» и «позвать выбранный». */
+        private const val SWITCH_MS = 700L
     }
 }

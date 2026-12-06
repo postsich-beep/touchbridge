@@ -207,6 +207,7 @@ class ControlService : AccessibilityService(), SharedPreferences.OnSharedPrefere
         super.onConfigurationChanged(newConfig)
         val ow = size[0].toFloat().coerceAtLeast(1f)
         val oh = size[1].toFloat().coerceAtLeast(1f)
+        if (!::injector.isInitialized) return   // служба ещё не подключена системой
         updateSize()
         // тема, шрифт, язык — размер тот же: ничего не трогаем (раньше терялись шаги в очереди)
         if (size[0].toFloat() == ow && size[1].toFloat() == oh) return
@@ -228,8 +229,8 @@ class ControlService : AccessibilityService(), SharedPreferences.OnSharedPrefere
         main.removeCallbacksAndMessages(null)
         server?.stop()
         server = null
-        preview.stop()
-        overlay.release()
+        if (::preview.isInitialized) preview.stop()
+        if (::overlay.isInitialized) overlay.release()
         ScreenHub.set(ScreenHub.Snap(ScreenHub.St.NO_SERVICE))
         super.onDestroy()
     }
@@ -301,7 +302,8 @@ class ControlService : AccessibilityService(), SharedPreferences.OnSharedPrefere
         if (Build.VERSION.SDK_INT >= 24) c = c or P.CAP_GESTURES
         if (Build.VERSION.SDK_INT >= 26) c = c or P.CAP_STREAM
         if (Build.VERSION.SDK_INT >= 28) c = c or P.CAP_LOCK
-        if (Build.VERSION.SDK_INT >= 30) c = c or P.CAP_SCREENSHOT or P.CAP_IME_ENTER
+        // снимки экрана («Мини-экран») — только в сборке с GitHub: в Play этой функции нет и в раскрытии её нет
+        if (Build.VERSION.SDK_INT >= 30) c = c or P.CAP_IME_ENTER or (if (Act.previewAllowed) P.CAP_SCREENSHOT else 0)
         return c or P.CAP_POINT or P.CAP_FLICK
     }
 

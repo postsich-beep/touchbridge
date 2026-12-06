@@ -3,8 +3,10 @@
 1 finger — pointer · tap — click\nTwo-finger tap — right click\nTwo fingers — scroll\nTap twice and slide — drag	单指 — 指针 · 点按 — 点击\n双指点按 — 右键点击\n双指 — 滚动\n点按两次并滑动 — 拖拽
 1. Install Too-Touch on both devices (any Android phone or tablet).\n2. On the one you want to control, choose “Screen” and enable the control service.\n3. On the other, choose “Remote” — it finds the screen over Bluetooth or Wi‑Fi.\n4. Enter the code shown on the screen. Next time just open the app on both.	1. 在两台设备上都安装 Too-Touch（任意 Android 手机或平板均可）。\n2. 在要控制的设备上选择“屏幕”，并开启控制服务。\n3. 在另一台设备上选择“遥控器” — 它会通过 Bluetooth 或 Wi‑Fi 找到屏幕。\n4. 输入屏幕上显示的配对码。以后只需在两台设备上打开应用即可。
 1. Install Too-Touch on both devices (any Android phone or tablet).\n2. On the one you want to control, choose “Screen” and enable the control service.\n3. On the other, choose “Touchpad” — it finds the screen over Bluetooth or Wi‑Fi.\n4. Enter the code shown on the screen. Next time just open the app on both.	1. 在两台设备上都安装 Too-Touch（任意 Android 手机或平板均可）。\n2. 在要控制的设备上选择“屏幕”，并开启控制服务。\n3. 在另一台设备上选择“触控板” — 它会通过 Bluetooth 或 Wi‑Fi 找到屏幕。\n4. 输入屏幕上显示的配对码。以后只需在两台设备上打开应用即可。
+1. On this phone choose “Computer trackpad”.\n2. On the computer, Mac or TV open Bluetooth settings and add the device “Too-Touch”.\n3. If the computer asks you to confirm, confirm. After that it connects by itself. Nothing to install on the computer.	1. 在这部手机上选择“电脑触控板”。\n2. 在电脑、Mac 或电视上打开蓝牙设置，添加设备“Too-Touch”。\n3. 如果电脑要求确认，请确认。之后它会自动连接。电脑上无需安装任何东西。
 2 fingers: short flick ↑↓ — one step, slide — content follows\nflick → — back · ← — forward · pinch — zoom	双指：短促轻扫 ↑↓ — 翻动一步，滑动 — 内容跟随手指\n轻扫 → — 返回 · ← — 前进 · 双指张合 — 缩放
 2 zones	双区
+3- and 4-finger gestures and pinch to zoom	三指和四指手势以及双指张合缩放
 3- and 4-finger gestures are in Pro	三指和四指手势为 Pro 功能
 3- and 4-finger gestures · {0}	三指和四指手势 · {0}
 3- and 4-finger gestures — windows, desktops, apps	三指和四指手势 — 窗口、桌面、应用
@@ -102,6 +104,7 @@ Couldn't start Bluetooth mouse mode ({0}).	无法启动 Bluetooth 鼠标模式�
 Cursor size	光标大小
 Cursor smoothing	光标平滑
 Cursor speed	光标速度
+Custom tiles are part of Pro	自定义图块是 Pro 功能
 Cut	剪切
 Dark pad, minimum brightness	触控板变暗，最低亮度
 Default	默认
@@ -127,9 +130,12 @@ Enabled	已开启
 Enter needs Android 11+	Enter 需要 Android 11 或更高版本
 Enter the code on the remote	请在遥控器上输入代码
 Enter the code on the touchpad	请在触控板上输入配对码
+Entries: {0}. No typed text or codes; includes the phone model and Bluetooth device names	记录：{0} 条。不含输入的文字和代码；包含手机型号和蓝牙设备名称
 Entries: {0}. Nothing personal: no text, codes or addresses	记录：{0} 条。不含个人信息：没有文字、代码或地址
 Error	错误
+Everything already works. If you like it, buy Pro to keep it forever.	所有功能现在都能用。喜欢的话，购买 Pro 即可永久使用。
 Everything is hidden, the remote still works. Tap 👁 in the corner to show it	所有内容已隐藏，遥控器仍可使用。点按角落的 👁 即可显示
+Everything is hidden, the remote still works. To show it, tap the eye icon in the top right corner	所有内容已隐藏，遥控器仍可使用。点按右上角的眼睛图标即可显示
 FEED	短视频
 Fast	快
 Faster	较快
@@ -140,6 +146,7 @@ Find Too-Touch → On → Allow, then press Back	找到 Too-Touch → 开启 →
 Find Too-Touch → “Unrestricted”	找到 Too-Touch → “不受限制”
 Find a screen to control	查找要控制的屏幕
 Find another…	查找其他…
+Fine-tuning: acceleration, gestures, three-finger drag	细节设置：加速、手势、三指拖拽
 First tap a text field on the screen	请先点按屏幕设备上的输入框
 Flick and let go — the page keeps gliding; a touch stops it	轻扫后松开手指 — 页面会继续滑动；触摸即可停止
 Flip the page to the left	向左翻页
@@ -149,6 +156,8 @@ Forget this remote? It will need a code to connect again.	要忘记这个遥控�
 Forget this screen? A code will be needed to connect again.	要移除此屏幕吗？之后需要输入配对码才能重新连接。
 Forget this touchpad? It will need a code to connect again.	要移除此触控板吗？之后需要输入配对码才能重新连接。
 Forward	前进
+Free forever: pointer, click and right click, scrolling, one computer and the remote's main buttons.	永久免费：指针、点击和右键点击、滚动、一台电脑以及遥控器的主要按钮。
+Free version	免费版
 Gentle	轻微
 Gesture hints	手势提示
 Gestures	手势
@@ -178,6 +187,7 @@ Keyboard	键盘
 Keyboard layout	键盘布局
 Keyboard layout on the computer	电脑键盘布局
 Keyboard layout on the computer: {0} (tap to change)	电脑键盘布局：{0}（点按即可更改）
+Keyboard, shortcuts and voice typing	键盘、快捷键和语音输入
 Keys	按键
 Lab	实验功能
 Language	语言
@@ -247,6 +257,7 @@ Not now	以后再说
 Not showing up?	没有出现？
 Nothing	无
 Nothing (mode ③ only)	无（仅切换到模式 ③）
+Nothing found	未找到任何内容
 Nothing found. On the other device tap “Make visible” in Too-Touch, then tap “Search again” here.	未找到设备。请在另一台设备的 Too-Touch 中点按“设为可见”，然后在此点按“重新搜索”。
 Nothing goes to the internet or to the developer. Data travels only between your devices, encrypted. You can turn it off at any time in Settings → Accessibility.	不会向互联网或开发者发送任何内容。数据仅在您的设备之间加密传输。您可以随时在 设置 → 无障碍 中关闭此服务。
 Notifs	通知
@@ -296,6 +307,8 @@ Prev track	上一曲
 Previous track	上一曲
 Privacy policy	隐私权政策
 Pro is on. Thank you!	Pro 已开启。谢谢！
+Pro trial: last day	Pro 试用：最后一天
+Pro trial: {0} days left	Pro 试用：还剩 {0} 天
 Quick set.	快捷设置
 Ready	就绪
 Recents	最近任务
@@ -313,6 +326,7 @@ Remote rotation	遥控器旋转
 Remote screen off — volume keys flip the feed	遥控器息屏 — 音量键切换视频
 Remote screen off: the volume keys flip the feed	遥控器已息屏：音量键可切换视频
 Remote volume keys	遥控器音量键
+Remote: voice, text input and your own tiles	遥控器：语音、文字输入和自定义图块
 Reopen tab	重新打开标签页
 Reset to default	恢复默认
 Restore	恢复购买
@@ -346,6 +360,7 @@ Service is off	服务已关闭
 Service stopped	服务已停止
 Settings	设置
 Setup	准备工作
+Several computers	多台电脑
 Shortcuts: copy, paste, tabs, screenshot	快捷键：复制、粘贴、标签页、截屏
 Show desktop	显示桌面
 Show taps	显示点按操作
@@ -354,6 +369,7 @@ Skipped characters: {0} — not on the computer's layout	已跳过 {0} 个字符
 Slow	慢
 Small	小
 Smooth	平滑
+Smooth momentum scrolling	带惯性的流畅滚动
 So the link doesn't fall asleep with the screen off (Xiaomi: also Autostart and No restrictions)	防止息屏时连接休眠（Xiaomi：还需开启自启动并设为“无限制”）
 So the system does not put the link to sleep	防止系统让连接进入休眠
 Sound	静音
@@ -400,6 +416,7 @@ The field has no Enter action	该输入框没有 Enter 操作
 The phone becomes its Bluetooth mouse and keyboard	手机将成为它的 Bluetooth 鼠标和键盘
 The phone is already paired with “{0}” as a plain phone — the computer won't see a mouse this way.\n1. On the computer, remove this phone from the Bluetooth list: “{1}” and, if present, “Bluetooth LE Device…”.\n2. On the phone, forget “{0}” in Bluetooth settings and come back here.	这部手机已作为普通手机与“{0}”配对，这样电脑不会把它识别为鼠标。\n1. 在电脑的蓝牙列表中删除这部手机：“{1}”，如有“Bluetooth LE Device…”也一并删除。\n2. 在手机的 Bluetooth 设置中取消配对“{0}”，然后回到这里。
 The remote keeps the last minute of touches — if a gesture misbehaves, send the recording	遥控器会保存最近一分钟的触控 — 如果手势表现异常，请发送记录
+The remote now rotates only with the Rotate button	遥控器现在仅通过“旋转”按钮旋转
 The remote now rotates only with the ⟳ button	遥控器现在仅通过 ⟳ 按钮旋转
 The screen device needs Android {0} or newer	屏幕设备需要 Android {0} 或更高版本
 The screen disconnected the remote	屏幕已断开遥控器
@@ -448,6 +465,7 @@ Turn the screen off or on	关闭或打开屏幕
 Turn the screen off — the volume keys will flip the feed	关闭屏幕 — 音量键即可切换视频
 Two buttons in the top right corner, always visible:\n☀ — the phone's screen as dim as possible (gestures work); again — brightness as before\n👁 — hide everything on the remote: it stays on, gestures, volume and the link work, only ☀ and 👁 remain; tap 👁 to bring it all back\na dot by 👁: amber — reconnecting, red — no link\nlink lost — two long buzzes, back — one short	右上角始终显示两个按钮：\n☀ — 将屏幕设备调至最暗（手势仍可用）；再按一次 — 恢复原亮度\n👁 — 隐藏遥控器上的所有内容：屏幕保持开启，手势、音量和连接照常工作，只保留 ☀ 和 👁；点按 👁 即可全部恢复\n👁 旁的圆点：琥珀色 — 正在重新连接，红色 — 无连接\n连接断开 — 两次长振动，恢复连接 — 一次短振动
 Two phones	两部手机
+Two zones	双区
 Two-finger flick left ←	双指向左轻扫 ←
 Two-finger flick right →	双指向右轻扫 →
 Two-finger tap	双指点按
@@ -493,8 +511,11 @@ You have the latest version	已是最新版本
 Your phone as a Bluetooth trackpad and keyboard	将手机用作 Bluetooth 触控板和键盘
 Your phone as a Bluetooth trackpad and keyboard for a computer, Mac or TV	将手机用作电脑、Mac 或电视的 Bluetooth 触控板和键盘
 Your phone becomes a trackpad and keyboard for a computer, Mac or TV. Nothing to install there.	手机将变成电脑、Mac 或电视的触控板和键盘，对方设备无需安装任何软件。
+Your trial has ended — the basics stay free.	试用已结束——基础功能仍然免费。
 a picture of the screen, only while Mini screen is on;	屏幕画面，仅在“迷你屏幕”开启时读取；
 auto	自动
+battery {0}%	电量 {0}%
+charging	充电中
 checking…	正在检查…
 down	减
 flipped while the screen was off: {0}	息屏期间已切换：{0}
@@ -519,3 +540,16 @@ word	词
 ③ Feed\nany swipe up — next video, down — previous\n(short, long, slow, from the edge — doesn't matter)\nsideways — profile / back · tap — pause · double tap — like\nfinger still — 2× speed · the “×2” tile holds for you\nthe remote's volume keys flip too\nturn the remote's screen off — the volume keys still flip (any mode)\n⟳ — rotate the remote (it doesn't turn by itself) · 👁 — hide everything on the remote's screen	③ 短视频\n任意上滑 — 下一个视频，下滑 — 上一个\n（短滑、长滑、慢滑、从边缘滑 — 都可以）\n左右滑 — 个人主页 / 返回 · 点按 — 暂停 · 点按两次 — 点赞\n手指停住不动 — 2× 速度 · “×2”图块可替您按住\n遥控器的音量键也能切换视频\n关闭遥控器屏幕 — 音量键仍可切换（任何模式）\n⟳ — 旋转遥控器（不会自动旋转）· 👁 — 隐藏遥控器屏幕上的所有内容
 ◫ Two zones: screen left, mouse right	◫ 双区：左侧屏幕，右侧鼠标
 ☀ dims the other phone (the controlled one), not this one	☀ 调暗的是另一台手机（被控制的那台），而不是这台
+Almost ready…	马上就好…
+Connected to “{0}”	已连接到“{0}”
+Getting the phone ready…	正在准备手机…
+On the computer, turn Bluetooth off and on again	在电脑上关闭蓝牙，然后重新打开
+Remove from list	从列表中移除
+Securing the connection…	正在保护连接…
+The computer is connecting…	电脑正在连接…
+Wake the computer and check that its Bluetooth is on	请唤醒电脑，并确认电脑上的蓝牙已打开
+Your computers	你的电脑
+classic Bluetooth	经典蓝牙
+just now	刚刚
+today, {0}	今天 {0}
+yesterday, {0}	昨天 {0}

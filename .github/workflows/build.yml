@@ -47,6 +47,11 @@ jobs:
         if: github.ref != 'refs/heads/main' || github.event_name == 'pull_request'
         run: ./gradlew --no-daemon :app:assembleGithubDebug :app:assemblePlayDebug -PvCode=${{ steps.v.outputs.code }} -PvName=${{ steps.v.outputs.name }}-dev
 
+      - name: Проверка R8 (сборки release без подписи, не main)
+        # чтобы ошибки сжатия кода R8 всплывали в ветке, а не только при выпуске в main
+        if: github.ref != 'refs/heads/main' || github.event_name == 'pull_request'
+        run: ./gradlew --no-daemon :app:bundlePlayRelease :app:assembleGithubRelease -PvCode=${{ steps.v.outputs.code }} -PvName=${{ steps.v.outputs.name }}-dev
+
       - name: Ключ подписи
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         env:
@@ -128,7 +133,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v${{ steps.v.outputs.name }}
-          name: TouchBridge ${{ steps.v.outputs.name }}
+          name: Too-Touch ${{ steps.v.outputs.name }}
           make_latest: 'true'
           body: |
             **Установка:** скачайте `touchbridge.apk` на оба устройства и откройте файл.

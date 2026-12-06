@@ -14,7 +14,7 @@ import java.io.ByteArrayOutputStream
  * Окна с защитой (банки, пароли) система не отдаёт — тогда картинка просто не обновляется.
  */
 class Preview(private val svc: AccessibilityService, private val main: Handler, private val send: (ByteArray, Int, Int) -> Unit) {
-    val supported: Boolean get() = Build.VERSION.SDK_INT >= 30
+    val supported: Boolean get() = Build.VERSION.SDK_INT >= 30 && ua.touchbridge.core.Act.previewAllowed
     private var running = false
     private var busy = false
     var intervalMs = 1000L

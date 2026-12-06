@@ -111,6 +111,8 @@ class PadActivity : Base() {
     private var searchLogo: LogoView? = null
 
     private val padListener: (Pad.Ev) -> Unit = { onPadEvent(it) }
+    /** Pro купили (или закончился пробный) — метки «Pro» на плитках перерисовать. */
+    private val proListener: () -> Unit = { refreshTiles() }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -164,6 +166,9 @@ class PadActivity : Base() {
         if (off > 0) flashInfo(trf("пролистано, пока экран был погашен: {0}", "прогорнуто, поки екран був згашений: {0}", "flipped while the screen was off: {0}", off))
         try { if (tiltListener.canDetectOrientation()) tiltListener.enable() } catch (_: Exception) {}
         Pad.listen(padListener)
+        ua.touchbridge.store.Pro.listen(proListener)
+        // пробный закончился — сказать один раз при входе в роль (в скрытом режиме — не сейчас, в другой раз)
+        if (!prefs.padHidden) ProGate.noticeTrialEnd(this)
         applyOrientation()
         arrange()   // могли поменять зоны местами в настройках
         applyPrefs()
@@ -194,6 +199,7 @@ class PadActivity : Base() {
         PadLinkService.padVisible = false
         try { tiltListener.disable() } catch (_: Exception) {}
         Pad.unlisten(padListener)
+        ua.touchbridge.store.Pro.unlisten(proListener)
         stopScan()
         voice?.close()
         if (previewOn) setPreview(false)
@@ -252,7 +258,10 @@ class PadActivity : Base() {
         // горизонтально: одна плотная строка в строке состояния
         fun tileBar() = TileBarView(this).apply {
             onTap = { a -> controller.run(a) }
+            // свои плитки — Pro: редактор без Pro открывается для просмотра и «Как было по умолчанию», правки в нём закрыты
             onLong = { openOwn(TileEditorActivity::class.java) }
+            // голос и ввод текста — Pro: плитки видны с меткой «Pro», нажатие открывает окно Pro (padAction)
+            isLocked = { a -> !ProGate.allowedAct(a) }
             isActive = { a ->
                 when (a) {
                     Act.MUTE -> Pad.status?.muted == true
@@ -358,7 +367,7 @@ class PadActivity : Base() {
             statusInfo.maxWidth = dpi(104f)
             bar.addView(texts, LinearLayout.LayoutParams(-2, -2).apply { rightMargin = dpi(6f) })
             bar.addView(tiles, LinearLayout.LayoutParams(0, -2, 1f))
-            for (v in barIcons) { v.setPadding(dpi(8f), dpi(9f), dpi(8f), dpi(9f)); bar.addView(v, LinearLayout.LayoutParams(dpi(38f), dpi(40f))) }
+            for (v in barIcons) { v.setPadding(dpi(12f), dpi(10f), dpi(12f), dpi(10f)); bar.addView(v, LinearLayout.LayoutParams(dpi(48f), dpi(44f))) }
             zones.addView(modeSwitch, LinearLayout.LayoutParams(-2, -1))
             if (two) {
                 val left = if (prefs.swapZones) swipePad else touchpad
@@ -376,9 +385,9 @@ class PadActivity : Base() {
             statusInfo.maxWidth = Int.MAX_VALUE
             barRow1.addView(statusDot, LinearLayout.LayoutParams(dpi(9f), dpi(9f)).apply { rightMargin = dpi(8f) })
             barRow1.addView(texts, Ui.lp(0, -2, 1f))
-            for (v in barIcons) { v.setPadding(dpi(10f), dpi(8f), dpi(10f), dpi(8f)); barRow2.addView(v, LinearLayout.LayoutParams(dpi(44f), dpi(40f))) }
+            for (v in barIcons) { v.setPadding(dpi(13f), dpi(13f), dpi(13f), dpi(13f)); barRow2.addView(v, LinearLayout.LayoutParams(dpi(48f), dpi(48f))) }
             barLeft.addView(barRow1, LinearLayout.LayoutParams(-1, -2))
-            barLeft.addView(barRow2, LinearLayout.LayoutParams(-1, -2).apply { leftMargin = -dpi(10f) })
+            barLeft.addView(barRow2, LinearLayout.LayoutParams(-1, -2).apply { leftMargin = -dpi(13f) })
             bar.addView(barLeft, LinearLayout.LayoutParams(0, -2, 1f))
             bar.addView(corner, LinearLayout.LayoutParams(-2, -2))
             padBox.addView(bar, LinearLayout.LayoutParams(-1, -2))
@@ -412,10 +421,10 @@ class PadActivity : Base() {
     private fun markOf(m: String) = when (m) { "touch" -> "1"; "feed" -> "3"; "zones" -> ""; else -> "2" }
 
     private fun nameOf(m: String) = when (m) {
-        "touch" -> tr("ЭКРАН", "ЕКРАН", "SCREEN")
-        "feed" -> tr("ЛЕНТА", "СТРІЧКА", "FEED")
-        "zones" -> tr("ДВЕ ЗОНЫ", "ДВІ ЗОНИ", "TWO ZONES")
-        else -> tr("МЫШЬ", "МИША", "MOUSE")
+        "touch" -> tr("Экран", "Екран", "Screen")
+        "feed" -> tr("Лента", "Стрічка", "Feed")
+        "zones" -> tr("Две зоны", "Дві зони", "Two zones")
+        else -> tr("Мышь", "Миша", "Mouse")
     }
 
     private fun helpOf(m: String) = when (m) {
@@ -477,7 +486,7 @@ class PadActivity : Base() {
         }
         if (on && !prefs.seen("hide")) {
             prefs.markSeen("hide")
-            Ui.toast(this, tr("Всё скрыто, пульт работает. Нажмите 👁 в углу, чтобы показать", "Усе приховано, пульт працює. Натисніть 👁 у куті, щоб показати", "Everything is hidden, the remote still works. Tap 👁 in the corner to show it"))
+            Ui.toast(this, tr("Всё скрыто, пульт работает. Чтобы показать, нажмите значок глаза в правом верхнем углу", "Усе приховано, пульт працює. Щоб показати, натисніть значок ока в правому верхньому куті", "Everything is hidden, the remote still works. To show it, tap the eye icon in the top right corner"))
         }
         prefs.padHidden = on
         hiddenSt = if (on) Pad.state else null
@@ -654,7 +663,7 @@ class PadActivity : Base() {
         applyOrientation()
         refreshTiles()
         if (prefs.haptics) controller.vibrate(18)
-        if (wasAuto) say(tr("Пульт теперь поворачивается только кнопкой ⟳", "Пульт тепер повертається лише кнопкою ⟳", "The remote now rotates only with the ⟳ button"))
+        if (wasAuto) say(tr("Пульт теперь поворачивается только кнопкой «Поворот»", "Пульт тепер повертається лише кнопкою «Поворот»", "The remote now rotates only with the Rotate button"))
     }
 
     private fun applyNight() {
@@ -691,6 +700,8 @@ class PadActivity : Base() {
     /** Действия самой панели (плитки и жесты). */
     private fun padAction(a: Act) {
         if (prefs.padHidden && (a == Act.VOICE || a == Act.KEYBOARD || a == Act.APPS)) { buzz(2, 25); return }
+        // голос и ввод текста — Pro (плитка, жест или голосовая команда — всё сюда)
+        if (!ProGate.checkAct(this, a)) return
         when (a) {
             Act.VOICE -> openVoice(prefs.voiceMode)
             Act.KEYBOARD -> openKeyboard()
@@ -739,9 +750,9 @@ class PadActivity : Base() {
         val parts = ArrayList<String>()
         if (!land) parts.add(via)   // в горизонтальной строке места мало — только заряд и задержка
         if (Pad.rtt >= 0) parts.add("${Pad.rtt} " + tr("мс", "мс", "ms"))
-        if (s != null) parts.add("🔋" + s.battery + "%" + (if (s.charging) "⚡" else ""))
+        if (s != null) parts.add(trf("заряд {0}%", "заряд {0}%", "battery {0}%", s.battery) + (if (s.charging && !land) " · " + tr("заряжается", "заряджається", "charging") else ""))
         statusName.text = Pad.screenName
-        statusInfo.text = if (android.os.SystemClock.uptimeMillis() < infoUntil) infoText else parts.joinToString(" · ")
+        statusInfo.text = if (android.os.SystemClock.uptimeMillis() < infoUntil) Ui.iconize(this, infoText, C.DIM, statusInfo.textSize) else parts.joinToString(" · ")
     }
 
     private fun renderState() {
@@ -878,7 +889,7 @@ class PadActivity : Base() {
                     if (k.isNotEmpty()) {
                         background = Ui.pressable(Ui.rounded(C.CARD, 40f, this@PadActivity))
                         isClickable = true
-                        setOnClickListener { key(k) }
+                        setOnClickListener { performHapticFeedback(android.view.HapticFeedbackConstants.KEYBOARD_TAP); key(k) }
                     }
                 }
                 row.addView(b, LinearLayout.LayoutParams(dpi(76f), dpi(64f)).apply { setMargins(dpi(8f), dpi(5f), dpi(8f), dpi(5f)) })
@@ -1232,6 +1243,8 @@ class PadActivity : Base() {
             keyboard?.let { if (it.view === top) { it.close(); return } }
             appsPanel?.let { if (it.view === top) { it.close(); return } }
         }
+        // на вводе кода и при подключении «Назад» возвращает к поиску, а не закрывает пульт
+        if (screenMode == "code" || screenMode == "connecting") { Pad.disconnect(); showSearch(); return }
         if (Pad.isConnected && prefs.backKey && padBox.visibility == View.VISIBLE) {
             controller.run(Act.BACK)
             return

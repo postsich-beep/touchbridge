@@ -14,6 +14,10 @@ import ua.touchbridge.pad.PadLinkService
 class App : Application() {
     private val main = Handler(Looper.getMainLooper())
     private val leave = Runnable { leaveCheck() }
+    /** 1.7: обновление в роли «Компьютер» — после того как экран отпустит связь (удержание [GRACE_MS]). */
+    private val installAfterHold = Runnable {
+        if (started == 0 && !ua.touchbridge.ui.HidActivity.holding) ua.touchbridge.update.Updater.installIfReady(this)
+    }
 
     override fun onCreate() {
         super.onCreate()
@@ -72,7 +76,7 @@ class App : Application() {
             if (android.os.Build.VERSION.SDK_INT >= 33) registerReceiver(btOn, f, android.content.Context.RECEIVER_EXPORTED) else registerReceiver(btOn, f)
         } catch (_: Exception) {}
         registerActivityLifecycleCallbacks(object : ActivityLifecycleCallbacks {
-            override fun onActivityStarted(a: Activity) { started++; main.removeCallbacks(leave) }
+            override fun onActivityStarted(a: Activity) { started++; main.removeCallbacks(leave); main.removeCallbacks(installAfterHold) }
             override fun onActivityStopped(a: Activity) {
                 started = (started - 1).coerceAtLeast(0)
                 if (started == 0) { main.removeCallbacks(leave); main.postDelayed(leave, LEAVE_MS) }
@@ -98,7 +102,12 @@ class App : Application() {
         ua.touchbridge.ui.HidActivity.release()
         val prefs = Prefs(this)
         // роль «Компьютер»: связь уже отпущена выше — можно ставить скачанное обновление
-        if (prefs.role == "computer") { ua.touchbridge.update.Updater.installIfReady(this); return }
+        // 1.7: пока экран компьютера держит связь для быстрого возврата, обновление не ставим (оно перезапустит процесс)
+        if (prefs.role == "computer") {
+            if (!ua.touchbridge.ui.HidActivity.holding) ua.touchbridge.update.Updater.installIfReady(this)
+            else main.postDelayed(installAfterHold, ua.touchbridge.ui.HidActivity.GRACE_MS + 1_000)
+            return
+        }
         if (prefs.role != "pad" || Pad.state == Pad.St.IDLE) return
         val pm = getSystemService(POWER_SERVICE) as PowerManager
         val linked = Pad.state == Pad.St.CONNECTED || Pad.state == Pad.St.CONNECTING

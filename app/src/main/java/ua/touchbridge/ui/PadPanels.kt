@@ -92,7 +92,7 @@ class VoicePanel(private val act: Activity, private val prefs: Prefs, private va
         view = LinearLayout(act).apply {
             orientation = LinearLayout.VERTICAL
             gravity = Gravity.CENTER_HORIZONTAL
-            background = Ui.rounded(0xF20B0E12.toInt(), 26f, act, C.ACCENT, 1f)
+            background = Ui.rounded(C.CARD2, 24f, act)
             setPadding(act.dpi(18f), act.dpi(16f), act.dpi(18f), act.dpi(22f))
             isClickable = true
         }
@@ -256,7 +256,12 @@ class KeyboardPanel(private val act: Activity, private val onClose: (View) -> Un
         }
         val head = LinearLayout(act).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
         head.addView(Ui.text(act, tr("Текст на экране", "Текст на екрані", "Text on the screen"), 15f, C.TEXT, Ui.bold), Ui.lp(0, -2, 1f))
-        head.addView(Ui.icon(act, "close", 22f, C.DIM).apply { setOnClickListener { close() } })
+        head.addView(Ui.icon(act, "close", 22f, C.DIM).apply {
+            setPadding(act.dpi(13f), act.dpi(13f), act.dpi(13f), act.dpi(13f))
+            background = Ui.pressable(Ui.rounded(0, 24f, act))
+            contentDescription = tr("Закрыть", "Закрити", "Close")
+            setOnClickListener { close() }
+        }, LinearLayout.LayoutParams(act.dpi(48f), act.dpi(48f)))
         view.addView(head)
         note = Ui.text(act, "", 13f, C.WARN)
         view.add(note, 4f)
@@ -342,7 +347,12 @@ class AppsPanel(private val act: Activity, private val onClose: (View) -> Unit) 
         val col = LinearLayout(act).apply { orientation = LinearLayout.VERTICAL; setPadding(act.dpi(16f), act.dpi(14f), act.dpi(16f), 0) }
         val head = LinearLayout(act).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
         head.addView(Ui.text(act, tr("Приложения на экране", "Застосунки на екрані", "Apps on the screen"), 18f, C.TEXT, Ui.bold), Ui.lp(0, -2, 1f))
-        head.addView(Ui.icon(act, "close", 24f, C.DIM).apply { setOnClickListener { close() } })
+        head.addView(Ui.icon(act, "close", 24f, C.DIM).apply {
+            setPadding(act.dpi(12f), act.dpi(12f), act.dpi(12f), act.dpi(12f))
+            background = Ui.pressable(Ui.rounded(0, 24f, act))
+            contentDescription = tr("Закрыть", "Закрити", "Close")
+            setOnClickListener { close() }
+        }, LinearLayout.LayoutParams(act.dpi(48f), act.dpi(48f)))
         col.addView(head)
         search = EditText(act).apply {
             setTextColor(C.TEXT); setHintTextColor(C.FAINT)
@@ -388,6 +398,7 @@ class AppsPanel(private val act: Activity, private val onClose: (View) -> Unit) 
         countShown = apps.size
         status.text = if (apps.isEmpty()) tr("Загружаю список…", "Завантажую список…", "Loading…") else ""
         val list = if (q.isEmpty()) apps else apps.filter { ua.touchbridge.core.L.fold(it.second).contains(q) }
+        if (apps.isNotEmpty() && list.isEmpty()) status.text = tr("Ничего не найдено", "Нічого не знайдено", "Nothing found")
         val cols = 4
         var row: LinearLayout? = null
         list.forEachIndexed { i, (pkg, label) ->

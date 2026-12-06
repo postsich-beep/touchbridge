@@ -40,6 +40,13 @@ class ScreenActivity : Base() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         prefs.role = "screen"
+        // поворот экрана не должен заново открывать согласие, окно службы и запросы разрешений (1.7)
+        savedInstanceState?.let {
+            askedConsent = it.getBoolean("askedConsent")
+            askedPerms = it.getBoolean("askedPerms")
+            askedService = it.getBoolean("askedService")
+            askedDiscoverable = it.getBoolean("askedDiscoverable")
+        }
         val col = Ui.column(this)
         val head = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
         logo = LogoView(this)
@@ -58,6 +65,8 @@ class ScreenActivity : Base() {
             gravity = Gravity.CENTER
             visibility = View.GONE
             letterSpacing = 0.08f
+            // код — всегда одной строкой: с крупным шрифтом системы «123 456» иначе ломался на две (размер — fitCode)
+            isSingleLine = true
             background = Ui.rounded(C.CARD, 22f, this@ScreenActivity, C.ACCENT, 2f)
             setPadding(0, dpi(16f), 0, dpi(16f))
         }
@@ -76,8 +85,7 @@ class ScreenActivity : Base() {
 
         col.add(sectionTitle(tr("Ещё", "Ще", "More")), 8f)
         col.add(Ui.row(this, "settings", tr("Настройки", "Налаштування", "Settings")) { startActivity(Intent(this, SettingsActivity::class.java)) })
-        col.add(Ui.row(this, "pad", tr("Сменить роль", "Змінити роль", "Change role"),
-            tr("Сделать это устройство пультом", "Зробити цей пристрій пультом", "Make this device the remote")) {
+        col.add(Ui.row(this, "pad", tr("Сменить роль", "Змінити роль", "Change role")) {
             startActivity(Intent(this, MainActivity::class.java).putExtra(MainActivity.EXTRA_CHOOSE, true))
         })
         col.add(Ui.row(this, "help", tr("Как пользоваться", "Як користуватися", "How to use")) { info("Too-Touch", Help.howItWorks) })
@@ -109,6 +117,14 @@ class ScreenActivity : Base() {
 
     private var askedPerms = false
     private var askedConsent = false
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putBoolean("askedConsent", askedConsent)
+        outState.putBoolean("askedPerms", askedPerms)
+        outState.putBoolean("askedService", askedService)
+        outState.putBoolean("askedDiscoverable", askedDiscoverable)
+    }
 
     override fun onPause() {
         super.onPause()
@@ -162,11 +178,17 @@ class ScreenActivity : Base() {
         }
         codeText.visibility = if (s.code != null) View.VISIBLE else View.GONE
         codeText.text = s.code?.let { Crypto.pretty(it) } ?: ""
+        if (s.code != null) { fitCode(); codeText.post { fitCode() } }
 
         actions.removeAllViews()
-        if (on && s.state == ScreenHub.St.CONNECTED) {
+        if (!on) {
+            // без службы ничего не работает — включить её главная кнопка экрана, а не строка в списке ниже (1.7)
+            actions.add(Ui.button(this, tr("Включить службу управления", "Увімкнути службу керування", "Turn on the control service"), "check", primary = true) {
+                Consent.ask(this)
+            })
+        } else if (s.state == ScreenHub.St.CONNECTED) {
             actions.add(Ui.button(this, tr("Отключить пульт", "Відключити пульт", "Disconnect the remote"), "close") { ScreenHub.service?.disconnect() })
-        } else if (on) {
+        } else {
             val open = ScreenHub.pairingOpen
             actions.add(Ui.button(this,
                 if (open) tr("Сделать видимым (5 мин)", "Зробити видимим (5 хв)", "Make visible (5 min)")
@@ -185,8 +207,23 @@ class ScreenActivity : Base() {
         renderPads()
     }
 
-    private fun checkRow(ok: Boolean, title: String, sub: String, button: String?, onClick: () -> Unit): View {
-        val mark = Ui.icon(this, if (ok) "check" else "close", 22f, if (ok) C.OK else C.WARN)
+    /** Код сопряжения — как можно крупнее, но в одну строку по ширине карточки (крупный шрифт, узкий экран). */
+    private fun fitCode() {
+        val text = codeText.text?.toString().orEmpty()
+        // до первой раскладки ширины ещё нет — берём ширину экрана без полей
+        val width = if (codeText.width > 0) codeText.width else resources.displayMetrics.widthPixels - dpi(Ui.PAD * 2)
+        val room = width - codeText.paddingLeft - codeText.paddingRight - dpi(24f)
+        if (text.isEmpty() || room <= 0) return
+        val max = android.util.TypedValue.applyDimension(android.util.TypedValue.COMPLEX_UNIT_SP, 56f, resources.displayMetrics)
+        codeText.paint.textSize = max
+        val w = codeText.paint.measureText(text)
+        val size = if (w > room) max * room / w else max
+        codeText.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, size)
+    }
+
+    /** optional — необязательный пункт: без него всё работает, поэтому не «крестик тревоги», а спокойный значок. */
+    private fun checkRow(ok: Boolean, title: String, sub: String, button: String?, optional: Boolean = false, onClick: () -> Unit): View {
+        val mark = Ui.icon(this, if (ok) "check" else if (optional) "bell" else "close", 22f, if (ok) C.OK else if (optional) C.DIM else C.WARN)
         val trailing: View? = if (!ok && button != null) Ui.text(this, button, 14f, C.ACCENT, Ui.bold).apply {
             setPadding(dpi(12f), dpi(8f), dpi(4f), dpi(8f))
         } else null
@@ -226,7 +263,7 @@ class ScreenActivity : Base() {
             val n = checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED
             checks.addView(checkRow(n, tr("Уведомление о подключении", "Сповіщення про підключення", "Connection notification"),
                 tr("Необязательно: видно, кто подключён, и кнопка «Отключить»", "Необов'язково: видно, хто підключений, і кнопка «Відключити»", "Optional: shows who is connected, with a Disconnect button"),
-                tr("Разрешить", "Дозволити", "Allow")) { requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), REQ_NOTIF) })
+                tr("Разрешить", "Дозволити", "Allow"), optional = true) { requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), REQ_NOTIF) })
         }
         if (Build.VERSION.SDK_INT >= 23) {
             val pm = getSystemService(POWER_SERVICE) as PowerManager

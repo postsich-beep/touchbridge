@@ -128,10 +128,16 @@ abstract class Base : Activity() {
         }
 
     /** Подпись внизу экранов: версия и ссылка на исходники. */
-    fun footer(): TextView = Ui.text(this, "Too-Touch " + BuildConfig.VERSION_NAME + " · GitHub", 12f, C.FAINT).apply {
-        gravity = Gravity.CENTER
-        setPadding(0, dpi(20f), 0, dpi(8f))
-        setOnClickListener { openUrl(repoUrl()) }
+    fun footer(): TextView {
+        // в сборке для Play — только версия, без ссылки на GitHub (там отдельная версия с самообновлением)
+        val play = BuildConfig.STORE == "play"
+        return Ui.text(this, "Too-Touch " + BuildConfig.VERSION_NAME + (if (play) "" else " · GitHub"), 12f, C.FAINT).apply {
+            gravity = Gravity.CENTER
+            setPadding(0, dpi(20f), 0, dpi(8f))
+            // это ссылка: цель нажатия не меньше 48 dp
+            minHeight = dpi(48f)
+            if (!play) setOnClickListener { openUrl(repoUrl()) }
+        }
     }
 
     /** Заголовок раздела: обычным регистром, без разрядки (система стиля 1.5 — без КАПСА, один голос). */
