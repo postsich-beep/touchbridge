@@ -22,6 +22,7 @@ Allow access to nearby devices — without it the phone can't act as a Bluetooth
 Allow finding devices	อนุญาตให้ค้นหาอุปกรณ์
 Allowed remotes	รีโมตที่อนุญาต
 Allowed touchpads	ทัชแพดที่อนุญาต
+Almost ready…	ใกล้เสร็จแล้ว…
 Also accept the pad on the same Wi‑Fi	รับทัชแพดที่อยู่ใน Wi‑Fi เดียวกันด้วย
 Another computer	คอมพิวเตอร์เครื่องอื่น
 Another remote connected to the screen	รีโมตอื่นเชื่อมต่อกับหน้าจอแล้ว
@@ -80,6 +81,7 @@ Connect a new remote	เชื่อมต่อรีโมตใหม่
 Connect a new touchpad	เชื่อมต่อทัชแพดใหม่
 Connect by IP	เชื่อมต่อด้วย IP
 Connected	เชื่อมต่อแล้ว
+Connected to “{0}”	เชื่อมต่อกับ “{0}” แล้ว
 Connecting	กำลังเชื่อมต่อ
 Connecting {0}…	กำลังเชื่อมต่อ {0}…
 Connecting…	กำลังเชื่อมต่อ…
@@ -152,6 +154,7 @@ Forward	ไปข้างหน้า
 Gentle	เบา
 Gesture hints	คำแนะนำท่าทางสัมผัส
 Gestures	ท่าทางสัมผัส
+Getting the phone ready…	กำลังเตรียมโทรศัพท์…
 Google Play is unavailable right now	Google Play ไม่พร้อมใช้งานในขณะนี้
 Google Play purchases aren't available on this phone right now. Check that you're signed in to the Play Store and online.	การซื้อผ่าน Google Play ใช้ไม่ได้ในโทรศัพท์นี้ขณะนี้ ตรวจสอบว่าคุณลงชื่อเข้าใช้ Play Store และออนไลน์อยู่
 Hide	ซ่อน
@@ -261,6 +264,7 @@ On the Mac open System Settings → Bluetooth	บน Mac เปิดการ�
 On the TV: Settings → Remotes & Accessories → pair an accessory	บนทีวี: การตั้งค่า → รีโมตและอุปกรณ์เสริม → จับคู่อุปกรณ์เสริม
 On the computer open Bluetooth settings	บนคอมพิวเตอร์ เปิดการตั้งค่า Bluetooth
 On the computer, Mac or TV open Bluetooth settings → “Add device” and pick “{0}”. Or tap the computer below if it was connected before.	บนคอมพิวเตอร์ Mac หรือทีวี ให้เปิดการตั้งค่า Bluetooth → “เพิ่มอุปกรณ์” แล้วเลือก “{0}” หรือแตะคอมพิวเตอร์ด้านล่างหากเคยเชื่อมต่อไว้แล้ว
+On the computer, turn Bluetooth off and on again	บนคอมพิวเตอร์ ให้ปิด Bluetooth แล้วเปิดใหม่
 On the computer: Settings → Bluetooth & devices (Windows 10: Devices) → “Add device” → Bluetooth	บนคอมพิวเตอร์: การตั้งค่า → Bluetooth และอุปกรณ์ (Windows 10: อุปกรณ์) → “เพิ่มอุปกรณ์” → Bluetooth
 On the computer: Settings → Devices → “Add Bluetooth or other device” → Bluetooth (Windows 11: Bluetooth & devices → “Add device”)	บนคอมพิวเตอร์: การตั้งค่า → อุปกรณ์ → “เพิ่ม Bluetooth หรืออุปกรณ์อื่น” → Bluetooth (Windows 11: Bluetooth และอุปกรณ์ → “เพิ่มอุปกรณ์”)
 On the other device open Too-Touch → “Screen”. It shows its name and becomes visible. The screen will ask for a one-time code.	บนอุปกรณ์อีกเครื่อง ให้เปิด Too-Touch → “หน้าจอ” อุปกรณ์จะแสดงชื่อและเปิดให้มองเห็น หน้าจอจะขอรหัสแบบใช้ครั้งเดียว
@@ -313,6 +317,7 @@ Remote rotation	การหมุนรีโมต
 Remote screen off — volume keys flip the feed	ปิดจอรีโมต — ปุ่มปรับเสียงเลื่อนฟีด
 Remote screen off: the volume keys flip the feed	ปิดจอรีโมตแล้ว: ปุ่มปรับเสียงเลื่อนฟีด
 Remote volume keys	ปุ่มปรับเสียงของรีโมต
+Remove from list	นำออกจากรายการ
 Reopen tab	เปิดแท็บอีกครั้ง
 Reset to default	รีเซ็ตเป็นค่าเริ่มต้น
 Restore	กู้คืนการซื้อ
@@ -337,6 +342,7 @@ Scroll speed	ความเร็วการเลื่อน
 Scrolling	การเลื่อน
 Search	ค้นหา
 Search again	ค้นหาอีกครั้ง
+Securing the connection…	กำลังรักษาความปลอดภัยการเชื่อมต่อ…
 Select all	เลือกทั้งหมด
 Send	ส่ง
 Send gesture recording	ส่งบันทึกท่าทางสัมผัส
@@ -394,6 +400,7 @@ The accessibility service lets Too-Touch tap and scroll for you: move the cursor
 The address and port are shown on the Screen page (Wi‑Fi line).	ที่อยู่และพอร์ตแสดงอยู่ในหน้า “หน้าจอ” (บรรทัด Wi‑Fi)
 The computer connects by itself as soon as it is on and its Bluetooth works. It usually takes a few seconds.	คอมพิวเตอร์จะเชื่อมต่อเองทันทีที่เปิดเครื่องและ Bluetooth ทำงาน โดยปกติใช้เวลาไม่กี่วินาที
 The computer didn't accept the phone	คอมพิวเตอร์ไม่ยอมรับโทรศัพท์
+The computer is connecting…	คอมพิวเตอร์กำลังเชื่อมต่อ…
 The device didn't answer. Open Too-Touch → “Screen” on it	อุปกรณ์ไม่ตอบสนอง เปิด Too-Touch → “หน้าจอ” บนเครื่องนั้น
 The field does not accept text	ช่องนี้ไม่รับข้อความ
 The field has no Enter action	ช่องนี้ไม่มีการทำงาน Enter
@@ -478,6 +485,7 @@ Volume {0} — next video	ปุ่ม{0} — วิดีโอถัดไป
 Waiting for the remote	กำลังรอรีโมต
 Waiting for the touchpad	กำลังรอทัชแพด
 Waiting for “{0}”…	กำลังรอ “{0}”…
+Wake the computer and check that its Bluetooth is on	ปลุกคอมพิวเตอร์และตรวจสอบว่าเปิด Bluetooth อยู่
 What is this device?	อุปกรณ์นี้จะใช้เป็นอะไร
 What it reads	ข้อมูลที่แอปอ่าน
 What will this phone do?	โทรศัพท์เครื่องนี้จะทำอะไร?
@@ -490,14 +498,17 @@ Wrong code. A new code is on the screen	รหัสไม่ถูกต้อ�
 Xiaomi/Redmi/POCO may stop apps in the background. To keep the screen ready:\n• Security → Permissions → Autostart → Too-Touch — on;\n• Settings → Apps → Too-Touch → Battery saver → No restrictions;\n• In Recents, pull the Too-Touch card down and lock it.	Xiaomi/Redmi/POCO อาจหยุดแอปที่ทำงานอยู่เบื้องหลัง เพื่อให้หน้าจอพร้อมใช้งานอยู่เสมอ:\n• ความปลอดภัย → การอนุญาต → เริ่มอัตโนมัติ → Too-Touch — เปิด;\n• การตั้งค่า → แอป → Too-Touch → ตัวประหยัดแบตเตอรี่ → ไม่มีข้อจำกัด;\n• ในหน้าแอปล่าสุด ให้ดึงการ์ด Too-Touch ลงแล้วล็อกไว้
 Xiaomi: autostart	Xiaomi: เริ่มอัตโนมัติ
 You have the latest version	คุณใช้เวอร์ชันล่าสุดแล้ว
+Your computers	คอมพิวเตอร์ของคุณ
 Your phone as a Bluetooth trackpad and keyboard	ใช้โทรศัพท์เป็นแทร็กแพดและแป้นพิมพ์ Bluetooth
 Your phone as a Bluetooth trackpad and keyboard for a computer, Mac or TV	ใช้โทรศัพท์เป็นแทร็กแพดและแป้นพิมพ์ Bluetooth สำหรับคอมพิวเตอร์ Mac หรือทีวี
 Your phone becomes a trackpad and keyboard for a computer, Mac or TV. Nothing to install there.	โทรศัพท์ของคุณจะเป็นแทร็กแพดและแป้นพิมพ์สำหรับคอมพิวเตอร์ Mac หรือทีวี ไม่ต้องติดตั้งอะไรบนเครื่องนั้น
 a picture of the screen, only while Mini screen is on;	ภาพของหน้าจอ เฉพาะตอนที่เปิด “หน้าจอย่อ” อยู่;
 auto	อัตโนมัติ
 checking…	กำลังตรวจสอบ…
+classic Bluetooth	Bluetooth แบบคลาสสิก
 down	ลดเสียง
 flipped while the screen was off: {0}	เลื่อนไปขณะปิดหน้าจอ: {0}
+just now	เมื่อสักครู่
 link {0} ms	เชื่อมต่อ {0} มิลลิวินาที
 macOS, Windows, Linux and TV profiles — your own action for each gesture	โปรไฟล์ macOS, Windows, Linux และทีวี — กำหนดการทำงานของแต่ละท่าทางสัมผัสได้เอง
 ms	ms
@@ -506,8 +517,10 @@ on-screen labels, to check that a swipe worked — this stays on this device.	�
 reports/s {0} · ack {1} ms · retries {2}	รายงาน/วินาที {0} · ตอบกลับ {1} มิลลิวินาที · ส่งซ้ำ {2}
 the list of installed apps, so you can open them from the remote;	รายการแอปที่ติดตั้ง เพื่อให้เปิดแอปจากรีโมตได้;
 the text in the field you are typing in, so you can type from the remote (never passwords);	ข้อความในช่องที่คุณกำลังพิมพ์ เพื่อให้พิมพ์จากรีโมตได้ (ไม่อ่านรหัสผ่าน);
+today, {0}	วันนี้ {0}
 up	เพิ่มเสียง
 word	คำ
+yesterday, {0}	เมื่อวาน {0}
 {0} defaults	ค่าเริ่มต้นของ {0}
 {0} fingers {1}	{0} นิ้ว {1}
 {0} min	{0} นาที

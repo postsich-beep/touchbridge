@@ -22,6 +22,7 @@ Allow access to nearby devices — without it the phone can't act as a Bluetooth
 Allow finding devices	デバイスの検出を許可
 Allowed remotes	許可したリモコン
 Allowed touchpads	許可済みのタッチパッド
+Almost ready…	もうすぐ完了…
 Also accept the pad on the same Wi‑Fi	同じ Wi‑Fi 上のパッドからの接続も受け付ける
 Another computer	別のパソコン
 Another remote connected to the screen	別のリモコンが画面に接続しました
@@ -80,6 +81,7 @@ Connect a new remote	新しいリモコンを接続
 Connect a new touchpad	新しいタッチパッドを接続
 Connect by IP	IP で接続
 Connected	接続済み
+Connected to “{0}”	「{0}」に接続しました
 Connecting	接続しています
 Connecting {0}…	{0} に接続中…
 Connecting…	接続中…
@@ -152,6 +154,7 @@ Forward	進む
 Gentle	弱
 Gesture hints	ジェスチャーのヒント
 Gestures	ジェスチャー
+Getting the phone ready…	スマートフォンを準備しています…
 Google Play is unavailable right now	現在 Google Play を利用できません
 Google Play purchases aren't available on this phone right now. Check that you're signed in to the Play Store and online.	このスマートフォンでは現在 Google Play での購入を利用できません。Play ストアにログインしていること、インターネットに接続していることを確認してください。
 Hide	非表示
@@ -261,6 +264,7 @@ On the Mac open System Settings → Bluetooth	Mac でシステム設定 → Blue
 On the TV: Settings → Remotes & Accessories → pair an accessory	テレビで：設定 → リモコンとアクセサリ → アクセサリをペア設定
 On the computer open Bluetooth settings	パソコンで Bluetooth 設定を開く
 On the computer, Mac or TV open Bluetooth settings → “Add device” and pick “{0}”. Or tap the computer below if it was connected before.	パソコン、Mac、テレビで Bluetooth 設定 →「デバイスを追加」を開き、「{0}」を選んでください。以前に接続したことがあるパソコンなら、下に表示されたものをタップしても接続できます。
+On the computer, turn Bluetooth off and on again	コンピュータで Bluetooth をオフにしてから、もう一度オンにしてください
 On the computer: Settings → Bluetooth & devices (Windows 10: Devices) → “Add device” → Bluetooth	パソコンで：設定 → Bluetooth とデバイス（Windows 10 では「デバイス」）→「デバイスの追加」→ Bluetooth
 On the computer: Settings → Devices → “Add Bluetooth or other device” → Bluetooth (Windows 11: Bluetooth & devices → “Add device”)	パソコンで：設定 → デバイス →「Bluetooth またはその他のデバイスを追加する」→ Bluetooth（Windows 11：Bluetooth とデバイス →「デバイスの追加」）
 On the other device open Too-Touch → “Screen”. It shows its name and becomes visible. The screen will ask for a one-time code.	もう1台の端末で Too-Touch →「画面」を開いてください。端末名が表示され、検出可能になります。画面でワンタイムコードを求められます。
@@ -313,6 +317,7 @@ Remote rotation	リモコンの向き
 Remote screen off — volume keys flip the feed	リモコンの画面オフ中も音量ボタンでフィードを送る
 Remote screen off: the volume keys flip the feed	リモコン画面オフ：音量ボタンでフィードを送れます
 Remote volume keys	リモコンの音量ボタン
+Remove from list	リストから削除
 Reopen tab	タブを再度開く
 Reset to default	デフォルトに戻す
 Restore	購入を復元
@@ -337,6 +342,7 @@ Scroll speed	スクロールの速度
 Scrolling	スクロール
 Search	検索
 Search again	再検索
+Securing the connection…	接続を保護しています…
 Select all	すべて選択
 Send	送信
 Send gesture recording	ジェスチャーの記録を送信
@@ -394,6 +400,7 @@ The accessibility service lets Too-Touch tap and scroll for you: move the cursor
 The address and port are shown on the Screen page (Wi‑Fi line).	アドレスとポートは「画面」ページ（Wi‑Fi の行）に表示されます。
 The computer connects by itself as soon as it is on and its Bluetooth works. It usually takes a few seconds.	パソコンの電源が入り Bluetooth が動いていれば、自動で接続します。通常は数秒です。
 The computer didn't accept the phone	パソコンがスマートフォンを受け付けませんでした
+The computer is connecting…	コンピュータが接続しています…
 The device didn't answer. Open Too-Touch → “Screen” on it	端末が応答しませんでした。その端末で Too-Touch →「画面」を開いてください
 The field does not accept text	この入力欄はテキストを受け付けません
 The field has no Enter action	この入力欄には Enter 操作がありません
@@ -478,6 +485,7 @@ Volume {0} — next video	音量{0}で次の動画
 Waiting for the remote	リモコンを待っています
 Waiting for the touchpad	タッチパッドを待っています
 Waiting for “{0}”…	「{0}」を待っています…
+Wake the computer and check that its Bluetooth is on	コンピュータをスリープから復帰させ、Bluetooth がオンになっているか確認してください
 What is this device?	この端末の役割は？
 What it reads	読み取る情報
 What will this phone do?	このスマホで何をしますか？
@@ -490,14 +498,17 @@ Wrong code. A new code is on the screen	コードが違います。画面に新�
 Xiaomi/Redmi/POCO may stop apps in the background. To keep the screen ready:\n• Security → Permissions → Autostart → Too-Touch — on;\n• Settings → Apps → Too-Touch → Battery saver → No restrictions;\n• In Recents, pull the Too-Touch card down and lock it.	Xiaomi/Redmi/POCO ではバックグラウンドのアプリが停止されることがあります。画面側を常に待機させるには：\n• セキュリティ → 権限 → 自動起動 → Too-Touch をオン\n• 設定 → アプリ → Too-Touch → バッテリーセーバー → 制限なし\n• 最近のアプリ画面で Too-Touch のカードを下に引いてロックします。
 Xiaomi: autostart	Xiaomi：自動起動
 You have the latest version	最新バージョンです
+Your computers	あなたのコンピュータ
 Your phone as a Bluetooth trackpad and keyboard	スマートフォンを Bluetooth トラックパッド兼キーボードとして使用
 Your phone as a Bluetooth trackpad and keyboard for a computer, Mac or TV	スマートフォンを Bluetooth トラックパッド兼キーボードとしてパソコン、Mac、テレビで使用
 Your phone becomes a trackpad and keyboard for a computer, Mac or TV. Nothing to install there.	スマートフォンがパソコン、Mac、テレビ用のトラックパッド兼キーボードになります。相手側には何もインストールする必要はありません。
 a picture of the screen, only while Mini screen is on;	画面の映像（「ミニ画面」がオンのときのみ）
 auto	自動
 checking…	確認中…
+classic Bluetooth	クラシック Bluetooth
 down	ダウン
 flipped while the screen was off: {0}	画面オフ中に送った動画：{0}本
+just now	たった今
 link {0} ms	接続間隔 {0} ms
 macOS, Windows, Linux and TV profiles — your own action for each gesture	macOS、Windows、Linux、テレビ用のプロファイル — ジェスチャーごとに好きな操作を設定
 ms	ms
@@ -506,8 +517,10 @@ on-screen labels, to check that a swipe worked — this stays on this device.	�
 reports/s {0} · ack {1} ms · retries {2}	レポート/秒 {0} · 応答 {1} ms · 再送 {2}
 the list of installed apps, so you can open them from the remote;	インストール済みアプリのリスト（リモコンからアプリを開くため）
 the text in the field you are typing in, so you can type from the remote (never passwords);	入力中の欄のテキスト（リモコンから文字を入力するため。パスワードは読み取りません）
+today, {0}	今日 {0}
 up	アップ
 word	単語
+yesterday, {0}	昨日 {0}
 {0} defaults	{0} のデフォルトに戻す
 {0} fingers {1}	{0}本指 {1}
 {0} min	{0}分

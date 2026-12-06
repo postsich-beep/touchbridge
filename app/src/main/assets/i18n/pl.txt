@@ -22,6 +22,7 @@ Allow access to nearby devices — without it the phone can't act as a Bluetooth
 Allow finding devices	Zezwól na wyszukiwanie urządzeń
 Allowed remotes	Dozwolone piloty
 Allowed touchpads	Dozwolone touchpady
+Almost ready…	Prawie gotowe…
 Also accept the pad on the same Wi‑Fi	Akceptuj touchpad także w tej samej sieci Wi‑Fi
 Another computer	Inny komputer
 Another remote connected to the screen	Inny pilot połączył się z ekranem
@@ -80,6 +81,7 @@ Connect a new remote	Połącz nowego pilota
 Connect a new touchpad	Połącz nowy touchpad
 Connect by IP	Połącz przez IP
 Connected	Połączono
+Connected to “{0}”	Połączono z „{0}”
 Connecting	Łączenie
 Connecting {0}…	Łączenie: {0}…
 Connecting…	Łączenie…
@@ -152,6 +154,7 @@ Forward	Dalej
 Gentle	Łagodne
 Gesture hints	Podpowiedzi gestów
 Gestures	Gesty
+Getting the phone ready…	Przygotowuję telefon…
 Google Play is unavailable right now	Google Play jest teraz niedostępny
 Google Play purchases aren't available on this phone right now. Check that you're signed in to the Play Store and online.	Zakupy w Google Play są teraz niedostępne na tym telefonie. Sprawdź logowanie do Sklepu Play i połączenie z internetem.
 Hide	Ukryj
@@ -261,6 +264,7 @@ On the Mac open System Settings → Bluetooth	Na Macu otwórz Ustawienia systemo
 On the TV: Settings → Remotes & Accessories → pair an accessory	Na telewizorze: Ustawienia → Piloty i akcesoria → sparuj akcesorium
 On the computer open Bluetooth settings	Na komputerze otwórz ustawienia Bluetooth
 On the computer, Mac or TV open Bluetooth settings → “Add device” and pick “{0}”. Or tap the computer below if it was connected before.	Na komputerze, Macu lub telewizorze otwórz ustawienia Bluetooth → „Dodaj urządzenie” i wybierz „{0}”. Albo dotknij komputera poniżej, jeśli był już połączony.
+On the computer, turn Bluetooth off and on again	Na komputerze wyłącz i ponownie włącz Bluetooth
 On the computer: Settings → Bluetooth & devices (Windows 10: Devices) → “Add device” → Bluetooth	Na komputerze: Ustawienia → Bluetooth i urządzenia (Windows 10: Urządzenia) → „Dodaj urządzenie” → Bluetooth
 On the computer: Settings → Devices → “Add Bluetooth or other device” → Bluetooth (Windows 11: Bluetooth & devices → “Add device”)	Na komputerze: Ustawienia → Urządzenia → „Dodaj urządzenie Bluetooth lub inne” → Bluetooth (Windows 11: Bluetooth i urządzenia → „Dodaj urządzenie”)
 On the other device open Too-Touch → “Screen”. It shows its name and becomes visible. The screen will ask for a one-time code.	Na drugim urządzeniu otwórz Too-Touch → „Ekran”. Pokaże swoją nazwę i stanie się widoczne. Ekran poprosi o jednorazowy kod.
@@ -313,6 +317,7 @@ Remote rotation	Obracanie pilota
 Remote screen off — volume keys flip the feed	Ekran pilota wyłączony — przyciski głośności przewijają feed
 Remote screen off: the volume keys flip the feed	Ekran pilota wyłączony: przyciski głośności przewijają feed
 Remote volume keys	Przyciski głośności pilota
+Remove from list	Usuń z listy
 Reopen tab	Przywróć kartę
 Reset to default	Przywróć domyślne
 Restore	Przywróć
@@ -337,6 +342,7 @@ Scroll speed	Szybkość przewijania
 Scrolling	Przewijanie
 Search	Szukaj
 Search again	Szukaj ponownie
+Securing the connection…	Zabezpieczam połączenie…
 Select all	Zaznacz wszystko
 Send	Wyślij
 Send gesture recording	Wyślij nagranie gestów
@@ -394,6 +400,7 @@ The accessibility service lets Too-Touch tap and scroll for you: move the cursor
 The address and port are shown on the Screen page (Wi‑Fi line).	Adres i port są widoczne na stronie Ekran (wiersz Wi‑Fi).
 The computer connects by itself as soon as it is on and its Bluetooth works. It usually takes a few seconds.	Komputer połączy się sam, gdy tylko będzie włączony i jego Bluetooth będzie działał. Zwykle trwa to kilka sekund.
 The computer didn't accept the phone	Komputer nie przyjął telefonu
+The computer is connecting…	Komputer się łączy…
 The device didn't answer. Open Too-Touch → “Screen” on it	Urządzenie nie odpowiedziało. Otwórz na nim Too-Touch → „Ekran”
 The field does not accept text	Pole nie przyjmuje tekstu
 The field has no Enter action	Pole nie obsługuje Enter
@@ -478,6 +485,7 @@ Volume {0} — next video	Głośność {0} — następny film
 Waiting for the remote	Czekam na pilota
 Waiting for the touchpad	Czekam na touchpad
 Waiting for “{0}”…	Czekam na „{0}”…
+Wake the computer and check that its Bluetooth is on	Wybudź komputer i sprawdź, czy ma włączony Bluetooth
 What is this device?	Jaką rolę pełni to urządzenie?
 What it reads	Co odczytuje
 What will this phone do?	Co będzie robić ten telefon?
@@ -490,14 +498,17 @@ Wrong code. A new code is on the screen	Błędny kod. Nowy kod jest na ekranie
 Xiaomi/Redmi/POCO may stop apps in the background. To keep the screen ready:\n• Security → Permissions → Autostart → Too-Touch — on;\n• Settings → Apps → Too-Touch → Battery saver → No restrictions;\n• In Recents, pull the Too-Touch card down and lock it.	Xiaomi/Redmi/POCO mogą zatrzymywać aplikacje w tle. Aby ekran był zawsze gotowy:\n• Zabezpieczenia → Uprawnienia → Autostart → Too-Touch — wł.;\n• Ustawienia → Aplikacje → Too-Touch → Oszczędzanie baterii → Brak ograniczeń;\n• W ostatnich aplikacjach pociągnij kartę Too-Touch w dół i zablokuj ją.
 Xiaomi: autostart	Xiaomi: autostart
 You have the latest version	Masz najnowszą wersję
+Your computers	Twoje komputery
 Your phone as a Bluetooth trackpad and keyboard	Telefon jako gładzik i klawiatura Bluetooth
 Your phone as a Bluetooth trackpad and keyboard for a computer, Mac or TV	Telefon jako gładzik i klawiatura Bluetooth dla komputera, Maca lub telewizora
 Your phone becomes a trackpad and keyboard for a computer, Mac or TV. Nothing to install there.	Telefon stanie się gładzikiem i klawiaturą dla komputera, Maca lub telewizora. Nic nie trzeba tam instalować.
 a picture of the screen, only while Mini screen is on;	obraz ekranu, tylko gdy włączony jest Mini ekran;
 auto	auto
 checking…	sprawdzanie…
+classic Bluetooth	klasyczny Bluetooth
 down	w dół
 flipped while the screen was off: {0}	przewinięto przy wyłączonym ekranie: {0}
+just now	przed chwilą
 link {0} ms	łącze {0} ms
 macOS, Windows, Linux and TV profiles — your own action for each gesture	Profile macOS, Windows, Linux i telewizora — własna akcja dla każdego gestu
 ms	ms
@@ -506,8 +517,10 @@ on-screen labels, to check that a swipe worked — this stays on this device.	na
 reports/s {0} · ack {1} ms · retries {2}	raportów/s {0} · odpowiedź {1} ms · powtórzeń {2}
 the list of installed apps, so you can open them from the remote;	listę zainstalowanych aplikacji, aby można było otwierać je z pilota;
 the text in the field you are typing in, so you can type from the remote (never passwords);	tekst w polu, w którym piszesz, aby można było pisać z pilota (nigdy hasła);
+today, {0}	dziś, {0}
 up	w górę
 word	słowo
+yesterday, {0}	wczoraj, {0}
 {0} defaults	Domyślne: {0}
 {0} fingers {1}	{0} palce {1}
 {0} min	{0} min

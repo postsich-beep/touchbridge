@@ -55,16 +55,46 @@ class Hid(private val ctx: Context, private val cb: Listener, val le: Boolean) {
         override fun state() { main.post { snapshot(); if (running) cb.onHidState(registered, host, port.connecting != null) } }
         override fun error(msg: String) { main.post { ua.touchbridge.core.Events.log("hid", "error", "what" to msg, "le" to le); if (running) cb.onHidError(msg) } }
         override fun refused(d: BluetoothDevice) { main.post { ua.touchbridge.core.Events.log("hid", "refused", "device" to Bt.deviceName(d), "addr" to EventLog.mac(d.address)); if (running) cb.onHidRefused(d) } }
+        override fun stage(ev: ConnectFlow.Ev, d: BluetoothDevice?) { main.post { onStage(ev, d) } }
     }
+
+    /**
+     * Этапы подключения (1.7, главный поток): что показывает экран, пока человек ждёт, и строка журнала «stage» с
+     * временем от открытия экрана (мс) — по журналу видно, на каком шаге теряются секунды.
+     */
+    private val flow = ConnectFlow()
+    val stage: ConnectFlow.Stage get() = flow.stage
+    /** Подсказка, что сделать на компьютере, если этап затянулся ([known] — ждём знакомый компьютер). */
+    fun hint(known: Boolean): ConnectFlow.Hint {
+        val now = android.os.SystemClock.uptimeMillis()
+        val h = flow.hint(now, known)
+        if (h != ConnectFlow.Hint.NONE && !flow.stallLogged) {
+            flow.stallLogged = true
+            Events.log("hid", "stage stalled", "stage" to flow.stage.name.lowercase(), "hint" to h.name.lowercase(), "ms" to flow.elapsed(now), "le" to le)
+        }
+        return h
+    }
+    /** Через сколько мс этап будет считаться затянувшимся (−1 — сейчас не ждём). */
+    fun stallIn(): Long = flow.stallIn(android.os.SystemClock.uptimeMillis())
+
+    private fun onStage(ev: ConnectFlow.Ev, d: BluetoothDevice?) {
+        if (!running) return
+        val now = android.os.SystemClock.uptimeMillis()
+        val r = flow.on(ev, now)
+        if (ev == ConnectFlow.Ev.HOST) moveArmed = true
+        if (r.log) Events.log("hid", "stage", "event" to ev.name.lowercase(), "stage" to flow.stage.name.lowercase(), "ms" to flow.elapsed(now),
+            "device" to d?.let { Bt.deviceName(it) }, "addr" to d?.let { EventLog.mac(it.address) },
+            "link_ms" to (if (ev == ConnectFlow.Ev.INTERVAL && port.intervalMs > 0f) Math.round(port.intervalMs) else null), "le" to le)
+        if (r.changed) cb.onHidState(registered, host, port.connecting != null)
+    }
+
+    /** Первое движение курсора после подключения ещё не записано (поток отправки читает, главный ставит). */
+    @Volatile private var moveArmed = false
 
     /** Журнал (1.6): состояние канала — только когда оно изменилось (state() зовут часто). */
     private var lastSnap = ""
     private fun snapshot() {
         val h = port.host
-        if (h != null && startedAt > 0L) {
-            Events.log("hid", "connected", "after_ms" to (android.os.SystemClock.uptimeMillis() - startedAt), "device" to Bt.deviceName(h))
-            startedAt = 0L
-        }
         val c = port.connecting
         val snap = "reg=${port.registered} visible=${port.visible} host=${h?.let { Bt.deviceName(it) + " " + EventLog.mac(it.address) } ?: "-"}" +
             " connecting=${c?.let { Bt.deviceName(it) + " " + EventLog.mac(it.address) } ?: "-"}"
@@ -109,10 +139,17 @@ class Hid(private val ctx: Context, private val cb: Listener, val le: Boolean) {
             "ack_ms" to (if (port.ackMs >= 0) port.ackMs else null), "retries" to port.retries, "le" to le)
     }
 
-    /** Журнал: сколько прошло от открытия экрана до подключённого компьютера. */
-    private var startedAt = 0L
     /** Компьютер подключается (сопряжение, настройка). */
     val connectingTo: BluetoothDevice? get() = port.connecting
+    /** Компьютер, выбранный в списке (ждём его); null — любой знакомый. */
+    val target: String? get() = port.target
+    /** Знакомые компьютеры на связи, мышью которых телефон сейчас не является: адрес → имя. */
+    fun nearby(): Map<String, String> = port.nearby()
+    /** Выбор в списке «Ваши компьютеры» (главный поток). */
+    fun pick(addr: String) {
+        Events.log("hid", "pick computer", "addr" to EventLog.mac(addr), "le" to le)
+        try { port.pick(addr) } catch (e: Exception) { Events.log("hid", "pick failed", "error" to e.javaClass.simpleName) }
+    }
 
     val supported: Boolean get() = Build.VERSION.SDK_INT >= 28
     @Volatile private var running = false
@@ -143,11 +180,14 @@ class Hid(private val ctx: Context, private val cb: Listener, val le: Boolean) {
     private var listening = false
 
     /** Запуск канала после включения Bluetooth — один, даже если Bluetooth быстро выключили и включили дважды. */
-    private val restart = Runnable { if (running && Bt.isOn(ctx)) { BtName.enter(ctx, prefs); port.start(); events.state() } }
+    private val restart = Runnable { if (running && Bt.isOn(ctx)) { flow.restart(android.os.SystemClock.uptimeMillis()); BtName.enter(ctx, prefs); port.start(); events.state() } }
 
-    fun start() {
-        Events.log("hid", "start", "le" to le, "bt_on" to Bt.isOn(ctx), "name" to Bt.myName(ctx))
-        startedAt = android.os.SystemClock.uptimeMillis()
+    /** [openedAt] — когда открыли экран (uptimeMillis): от него считается время этапов в журнале. */
+    fun start(openedAt: Long = android.os.SystemClock.uptimeMillis()) {
+        Events.log("hid", "start", "le" to le, "bt_on" to Bt.isOn(ctx), "name" to Bt.myName(ctx),
+            "since_open_ms" to (android.os.SystemClock.uptimeMillis() - openedAt))
+        flow.start(openedAt)
+        moveArmed = false
         if (!supported) { cb.onHidError("Android 9+"); return }
         running = true
         if (!listening) {
@@ -164,8 +204,9 @@ class Hid(private val ctx: Context, private val cb: Listener, val le: Boolean) {
     }
 
     fun stop() {
-        Events.log("hid", "stop", "le" to le)
+        Events.log("hid", "stop", "le" to le, "stage" to flow.stage.name.lowercase())
         running = false
+        flow.on(ConnectFlow.Ev.STOP, android.os.SystemClock.uptimeMillis())
         if (listening) { try { ctx.unregisterReceiver(receiver) } catch (_: Exception) {}; listening = false }
         halt()
         BtName.leave(ctx, prefs)
@@ -197,6 +238,13 @@ class Hid(private val ctx: Context, private val cb: Listener, val le: Boolean) {
         try { port.send(id, data) } catch (_: Exception) {}
     }
 
+    /** Отчёт движения ушёл (поток отправки): первое после подключения — в журнал с временем от открытия экрана. */
+    private fun moved() {
+        if (!moveArmed) return
+        moveArmed = false
+        main.post { onStage(ConnectFlow.Ev.FIRST_MOVE, port.host) }
+    }
+
     private fun motionReport(m: IntArray) = byteArrayOf(buttons.toByte(), m[0].toByte(), m[1].toByte(), 0, 0)
 
     /** Запланировать такт отправки, если он ещё не стоит (один на всех — иначе отчёты пошли бы чаще). */
@@ -221,7 +269,7 @@ class Hid(private val ctx: Context, private val cb: Listener, val le: Boolean) {
         // канал занят (LE: прошлое уведомление ещё не ушло) — движение копится и уйдёт следующим отчётом
         if (port.host != null && !port.idle()) { out.postAtTime(tick, now + BUSY_RETRY_MS); return }
         var m = synchronized(pace) { pace.take(now) }
-        if (m != null) { sendNow(ID_MOUSE, motionReport(m)); countReport(now) }
+        if (m != null) { sendNow(ID_MOUSE, motionReport(m)); countReport(now); moved() }
         // быстрый взмах при редких отчётах: в один отчёт (±127) не влезло — остаток сразу, а не через шаг
         var extra = 0
         while (m != null && extra++ < 3 && synchronized(pace) { pace.saturated }) {

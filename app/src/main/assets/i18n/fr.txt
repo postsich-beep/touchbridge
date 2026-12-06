@@ -22,6 +22,7 @@ Allow access to nearby devices — without it the phone can't act as a Bluetooth
 Allow finding devices	Autoriser la recherche d'appareils
 Allowed remotes	Télécommandes autorisées
 Allowed touchpads	Pavés tactiles autorisés
+Almost ready…	Presque prêt…
 Also accept the pad on the same Wi‑Fi	Accepter aussi le pavé tactile sur le même réseau Wi‑Fi
 Another computer	Un autre ordinateur
 Another remote connected to the screen	Une autre télécommande s'est connectée à l'écran
@@ -80,6 +81,7 @@ Connect a new remote	Connecter une nouvelle télécommande
 Connect a new touchpad	Connecter un nouveau pavé tactile
 Connect by IP	Connexion par IP
 Connected	Connecté
+Connected to “{0}”	Connecté à « {0} »
 Connecting	Connexion
 Connecting {0}…	Connexion de {0}…
 Connecting…	Connexion…
@@ -152,6 +154,7 @@ Forward	Avancer
 Gentle	Douce
 Gesture hints	Indications de gestes
 Gestures	Gestes
+Getting the phone ready…	Préparation du téléphone…
 Google Play is unavailable right now	Google Play est indisponible pour le moment
 Google Play purchases aren't available on this phone right now. Check that you're signed in to the Play Store and online.	Les achats Google Play ne sont pas disponibles sur ce téléphone pour le moment. Vérifiez que vous êtes connecté au Play Store et à Internet.
 Hide	Masquer
@@ -261,6 +264,7 @@ On the Mac open System Settings → Bluetooth	Sur le Mac, ouvrez Réglages Syst�
 On the TV: Settings → Remotes & Accessories → pair an accessory	Sur la TV : Paramètres → Télécommandes et accessoires → associer un accessoire
 On the computer open Bluetooth settings	Sur l'ordinateur, ouvrez les paramètres Bluetooth
 On the computer, Mac or TV open Bluetooth settings → “Add device” and pick “{0}”. Or tap the computer below if it was connected before.	Sur l'ordinateur, le Mac ou la TV, ouvrez les réglages Bluetooth → « Ajouter un appareil » et choisissez « {0} ». Ou appuyez sur l'ordinateur ci-dessous s'il a déjà été connecté.
+On the computer, turn Bluetooth off and on again	Sur l’ordinateur, désactivez puis réactivez le Bluetooth
 On the computer: Settings → Bluetooth & devices (Windows 10: Devices) → “Add device” → Bluetooth	Sur l'ordinateur : Paramètres → Bluetooth et appareils (Windows 10 : Périphériques) → « Ajouter un appareil » → Bluetooth
 On the computer: Settings → Devices → “Add Bluetooth or other device” → Bluetooth (Windows 11: Bluetooth & devices → “Add device”)	Sur l'ordinateur : Paramètres → Périphériques → « Ajouter un appareil Bluetooth ou un autre appareil » → Bluetooth (Windows 11 : Bluetooth et appareils → « Ajouter un appareil »)
 On the other device open Too-Touch → “Screen”. It shows its name and becomes visible. The screen will ask for a one-time code.	Sur l'autre appareil, ouvrez Too-Touch → « Écran ». Il affiche son nom et devient visible. L'écran demandera un code à usage unique.
@@ -313,6 +317,7 @@ Remote rotation	Rotation de la télécommande
 Remote screen off — volume keys flip the feed	Écran de la télécommande éteint — les touches de volume font défiler le fil
 Remote screen off: the volume keys flip the feed	Écran de la télécommande éteint : les touches de volume font défiler le fil
 Remote volume keys	Touches de volume de la télécommande
+Remove from list	Retirer de la liste
 Reopen tab	Rouvrir l'onglet
 Reset to default	Réinitialiser
 Restore	Restaurer
@@ -337,6 +342,7 @@ Scroll speed	Vitesse de défilement
 Scrolling	Défilement
 Search	Rechercher
 Search again	Rechercher à nouveau
+Securing the connection…	Sécurisation de la connexion…
 Select all	Tout sélectionner
 Send	Envoyer
 Send gesture recording	Envoyer l'enregistrement des gestes
@@ -394,6 +400,7 @@ The accessibility service lets Too-Touch tap and scroll for you: move the cursor
 The address and port are shown on the Screen page (Wi‑Fi line).	L'adresse et le port s'affichent sur la page Écran (ligne Wi‑Fi).
 The computer connects by itself as soon as it is on and its Bluetooth works. It usually takes a few seconds.	L'ordinateur se connecte tout seul dès qu'il est allumé et que son Bluetooth fonctionne. Cela prend en général quelques secondes.
 The computer didn't accept the phone	L'ordinateur n'a pas accepté le téléphone
+The computer is connecting…	L’ordinateur se connecte…
 The device didn't answer. Open Too-Touch → “Screen” on it	L'appareil n'a pas répondu. Ouvrez Too-Touch → « Écran » sur celui-ci
 The field does not accept text	Le champ n’accepte pas de texte
 The field has no Enter action	Le champ n’a pas d’action Entrée
@@ -478,6 +485,7 @@ Volume {0} — next video	Volume {0} — vidéo suivante
 Waiting for the remote	En attente de la télécommande
 Waiting for the touchpad	En attente du pavé tactile
 Waiting for “{0}”…	En attente de « {0} »…
+Wake the computer and check that its Bluetooth is on	Réveillez l’ordinateur et vérifiez que son Bluetooth est activé
 What is this device?	Quel rôle pour cet appareil ?
 What it reads	Ce que le service lit
 What will this phone do?	Que fera ce téléphone ?
@@ -490,14 +498,17 @@ Wrong code. A new code is on the screen	Code incorrect. Un nouveau code est affi
 Xiaomi/Redmi/POCO may stop apps in the background. To keep the screen ready:\n• Security → Permissions → Autostart → Too-Touch — on;\n• Settings → Apps → Too-Touch → Battery saver → No restrictions;\n• In Recents, pull the Too-Touch card down and lock it.	Xiaomi/Redmi/POCO peuvent arrêter les applis en arrière-plan. Pour que l'écran reste prêt :\n• Sécurité → Autorisations → Démarrage automatique → Too-Touch — activé ;\n• Paramètres → Applications → Too-Touch → Économiseur de batterie → Aucune restriction ;\n• Dans les Récents, tirez la carte Too-Touch vers le bas pour la verrouiller.
 Xiaomi: autostart	Xiaomi : démarrage automatique
 You have the latest version	Vous avez la dernière version
+Your computers	Vos ordinateurs
 Your phone as a Bluetooth trackpad and keyboard	Votre téléphone comme trackpad et clavier Bluetooth
 Your phone as a Bluetooth trackpad and keyboard for a computer, Mac or TV	Votre téléphone comme trackpad et clavier Bluetooth pour un ordinateur, un Mac ou une TV
 Your phone becomes a trackpad and keyboard for a computer, Mac or TV. Nothing to install there.	Votre téléphone devient un trackpad et un clavier pour un ordinateur, un Mac ou une TV. Rien à installer dessus.
 a picture of the screen, only while Mini screen is on;	une image de l'écran, uniquement quand le Mini-écran est activé ;
 auto	auto
 checking…	vérification…
+classic Bluetooth	Bluetooth classique
 down	bas
 flipped while the screen was off: {0}	vidéos passées écran éteint : {0}
+just now	à l’instant
 link {0} ms	liaison {0} ms
 macOS, Windows, Linux and TV profiles — your own action for each gesture	Profils macOS, Windows, Linux et TV — votre propre action pour chaque geste
 ms	ms
@@ -506,8 +517,10 @@ on-screen labels, to check that a swipe worked — this stays on this device.	le
 reports/s {0} · ack {1} ms · retries {2}	rapports/s {0} · réponse {1} ms · reprises {2}
 the list of installed apps, so you can open them from the remote;	la liste des applis installées, pour les ouvrir depuis la télécommande ;
 the text in the field you are typing in, so you can type from the remote (never passwords);	le texte du champ dans lequel vous écrivez, pour saisir depuis la télécommande (jamais les mots de passe) ;
+today, {0}	aujourd’hui, {0}
 up	haut
 word	mot
+yesterday, {0}	hier, {0}
 {0} defaults	Réglages par défaut de {0}
 {0} fingers {1}	{0} doigts {1}
 {0} min	{0} min

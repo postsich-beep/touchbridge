@@ -22,6 +22,7 @@ Allow access to nearby devices — without it the phone can't act as a Bluetooth
 Allow finding devices	Cihaz aramaya izin ver
 Allowed remotes	İzin verilen kumandalar
 Allowed touchpads	İzin verilen dokunmatik yüzeyler
+Almost ready…	Neredeyse hazır…
 Also accept the pad on the same Wi‑Fi	Aynı Wi‑Fi ağındaki dokunmatik yüzeyi de kabul et
 Another computer	Başka bir bilgisayar
 Another remote connected to the screen	Ekrana başka bir kumanda bağlandı
@@ -80,6 +81,7 @@ Connect a new remote	Yeni kumanda bağla
 Connect a new touchpad	Yeni dokunmatik yüzey bağla
 Connect by IP	IP ile bağlan
 Connected	Bağlandı
+Connected to “{0}”	“{0}” cihazına bağlandı
 Connecting	Bağlanıyor
 Connecting {0}…	{0} bağlanıyor…
 Connecting…	Bağlanıyor…
@@ -152,6 +154,7 @@ Forward	İleri
 Gentle	Hafif
 Gesture hints	Hareket ipuçları
 Gestures	Hareketler
+Getting the phone ready…	Telefon hazırlanıyor…
 Google Play is unavailable right now	Google Play şu anda kullanılamıyor
 Google Play purchases aren't available on this phone right now. Check that you're signed in to the Play Store and online.	Google Play satın alımları şu anda bu telefonda kullanılamıyor. Play Store'da oturum açtığınızdan ve internete bağlı olduğunuzdan emin olun.
 Hide	Gizle
@@ -261,6 +264,7 @@ On the Mac open System Settings → Bluetooth	Mac'te Sistem Ayarları → Blueto
 On the TV: Settings → Remotes & Accessories → pair an accessory	TV'de: Ayarlar → Uzaktan kumandalar ve aksesuarlar → aksesuar eşleştir
 On the computer open Bluetooth settings	Bilgisayarda Bluetooth ayarlarını açın
 On the computer, Mac or TV open Bluetooth settings → “Add device” and pick “{0}”. Or tap the computer below if it was connected before.	Bilgisayarda, Mac'te veya TV'de Bluetooth ayarlarını açın → “Cihaz ekle” seçeneğine dokunup “{0}” öğesini seçin. Daha önce bağlandıysa aşağıdaki bilgisayara da dokunabilirsiniz.
+On the computer, turn Bluetooth off and on again	Bilgisayarda Bluetooth’u kapatıp yeniden açın
 On the computer: Settings → Bluetooth & devices (Windows 10: Devices) → “Add device” → Bluetooth	Bilgisayarda: Ayarlar → Bluetooth ve cihazlar (Windows 10: Cihazlar) → “Cihaz ekle” → Bluetooth
 On the computer: Settings → Devices → “Add Bluetooth or other device” → Bluetooth (Windows 11: Bluetooth & devices → “Add device”)	Bilgisayarda: Ayarlar → Cihazlar → “Bluetooth veya başka cihaz ekle” → Bluetooth (Windows 11: Bluetooth ve cihazlar → “Cihaz ekle”)
 On the other device open Too-Touch → “Screen”. It shows its name and becomes visible. The screen will ask for a one-time code.	Diğer cihazda Too-Touch → “Ekran” bölümünü açın. Cihaz adını gösterir ve görünür olur. Ekran tek seferlik bir kod isteyecek.
@@ -313,6 +317,7 @@ Remote rotation	Kumanda yönü
 Remote screen off — volume keys flip the feed	Kumanda ekranı kapalı — ses tuşları akışı kaydırır
 Remote screen off: the volume keys flip the feed	Kumanda ekranı kapalı: ses tuşları akışı kaydırır
 Remote volume keys	Kumandanın ses tuşları
+Remove from list	Listeden kaldır
 Reopen tab	Sekmeyi geri aç
 Reset to default	Varsayılana sıfırla
 Restore	Geri yükle
@@ -337,6 +342,7 @@ Scroll speed	Kaydırma hızı
 Scrolling	Kaydırma
 Search	Ara
 Search again	Tekrar ara
+Securing the connection…	Bağlantı güvenli hâle getiriliyor…
 Select all	Tümünü seç
 Send	Gönder
 Send gesture recording	Hareket kaydını gönder
@@ -394,6 +400,7 @@ The accessibility service lets Too-Touch tap and scroll for you: move the cursor
 The address and port are shown on the Screen page (Wi‑Fi line).	Adres ve bağlantı noktası “Ekran” sayfasında (Wi‑Fi satırı) gösterilir.
 The computer connects by itself as soon as it is on and its Bluetooth works. It usually takes a few seconds.	Bilgisayar açık olduğunda ve Bluetooth'u çalıştığında kendiliğinden bağlanır. Genellikle birkaç saniye sürer.
 The computer didn't accept the phone	Bilgisayar telefonu kabul etmedi
+The computer is connecting…	Bilgisayar bağlanıyor…
 The device didn't answer. Open Too-Touch → “Screen” on it	Cihaz yanıt vermedi. Cihazda Too-Touch → “Ekran” bölümünü açın
 The field does not accept text	Alan metin kabul etmiyor
 The field has no Enter action	Alanın Enter işlemi yok
@@ -478,6 +485,7 @@ Volume {0} — next video	Ses {0} tuşu — sonraki video
 Waiting for the remote	Kumanda bekleniyor
 Waiting for the touchpad	Dokunmatik yüzey bekleniyor
 Waiting for “{0}”…	“{0}” bekleniyor…
+Wake the computer and check that its Bluetooth is on	Bilgisayarı uyandırın ve Bluetooth’unun açık olduğunu kontrol edin
 What is this device?	Bu cihazın rolü ne olacak?
 What it reads	Neleri okur
 What will this phone do?	Bu telefon ne yapacak?
@@ -490,14 +498,17 @@ Wrong code. A new code is on the screen	Yanlış kod. Ekranda yeni bir kod var
 Xiaomi/Redmi/POCO may stop apps in the background. To keep the screen ready:\n• Security → Permissions → Autostart → Too-Touch — on;\n• Settings → Apps → Too-Touch → Battery saver → No restrictions;\n• In Recents, pull the Too-Touch card down and lock it.	Xiaomi/Redmi/POCO arka plandaki uygulamaları durdurabilir. Ekranın hazır kalması için:\n• Güvenlik → İzinler → Otomatik başlatma → Too-Touch — açık;\n• Ayarlar → Uygulamalar → Too-Touch → Pil tasarrufu → Kısıtlama yok;\n• Son uygulamalarda Too-Touch kartını aşağı çekip kilitleyin.
 Xiaomi: autostart	Xiaomi: otomatik başlatma
 You have the latest version	En son sürümü kullanıyorsunuz
+Your computers	Bilgisayarlarınız
 Your phone as a Bluetooth trackpad and keyboard	Telefonunuz Bluetooth üzerinden dokunmatik yüzey ve klavye olur
 Your phone as a Bluetooth trackpad and keyboard for a computer, Mac or TV	Telefonunuz bilgisayar, Mac veya TV için Bluetooth dokunmatik yüzey ve klavye olur
 Your phone becomes a trackpad and keyboard for a computer, Mac or TV. Nothing to install there.	Telefonunuz bilgisayar, Mac veya TV için dokunmatik yüzey ve klavye olur. O cihaza hiçbir şey yüklemeniz gerekmez.
 a picture of the screen, only while Mini screen is on;	ekranın görüntüsü — yalnızca Mini ekran açıkken;
 auto	otomatik
 checking…	denetleniyor…
+classic Bluetooth	klasik Bluetooth
 down	kısma
 flipped while the screen was off: {0}	ekran kapalıyken geçilen video: {0}
+just now	az önce
 link {0} ms	bağlantı {0} ms
 macOS, Windows, Linux and TV profiles — your own action for each gesture	macOS, Windows, Linux ve TV profilleri — her hareket için kendi eyleminiz
 ms	ms
@@ -506,8 +517,10 @@ on-screen labels, to check that a swipe worked — this stays on this device.	ek
 reports/s {0} · ack {1} ms · retries {2}	rapor/sn {0} · yanıt {1} ms · yineleme {2}
 the list of installed apps, so you can open them from the remote;	yüklü uygulamaların listesi — onları kumandadan açabilmeniz için;
 the text in the field you are typing in, so you can type from the remote (never passwords);	yazı yazdığınız alandaki metin — kumandadan yazabilmeniz için (şifreler asla okunmaz);
+today, {0}	bugün, {0}
 up	açma
 word	kelime
+yesterday, {0}	dün, {0}
 {0} defaults	{0} varsayılanları
 {0} fingers {1}	{0} parmak {1}
 {0} min	{0} dk

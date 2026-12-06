@@ -22,6 +22,7 @@ Allow access to nearby devices — without it the phone can't act as a Bluetooth
 Allow finding devices	Cho phép tìm thiết bị
 Allowed remotes	Bộ điều khiển được phép
 Allowed touchpads	Bàn di chuột được phép
+Almost ready…	Sắp xong…
 Also accept the pad on the same Wi‑Fi	Cũng chấp nhận bàn di chuột trên cùng mạng Wi‑Fi
 Another computer	Máy tính khác
 Another remote connected to the screen	Một điều khiển khác đã kết nối với màn hình
@@ -80,6 +81,7 @@ Connect a new remote	Kết nối bộ điều khiển mới
 Connect a new touchpad	Kết nối bàn di chuột mới
 Connect by IP	Kết nối bằng IP
 Connected	Đã kết nối
+Connected to “{0}”	Đã kết nối với “{0}”
 Connecting	Đang kết nối
 Connecting {0}…	Đang kết nối {0}…
 Connecting…	Đang kết nối…
@@ -152,6 +154,7 @@ Forward	Tiến
 Gentle	Nhẹ
 Gesture hints	Gợi ý cử chỉ
 Gestures	Cử chỉ
+Getting the phone ready…	Đang chuẩn bị điện thoại…
 Google Play is unavailable right now	Google Play hiện không khả dụng
 Google Play purchases aren't available on this phone right now. Check that you're signed in to the Play Store and online.	Hiện không thể mua qua Google Play trên điện thoại này. Hãy kiểm tra xem bạn đã đăng nhập Cửa hàng Play và đang có kết nối Internet chưa.
 Hide	Ẩn
@@ -261,6 +264,7 @@ On the Mac open System Settings → Bluetooth	Trên Mac, mở Cài đặt hệ t
 On the TV: Settings → Remotes & Accessories → pair an accessory	Trên TV: Cài đặt → Điều khiển từ xa và phụ kiện → ghép nối phụ kiện
 On the computer open Bluetooth settings	Trên máy tính, mở cài đặt Bluetooth
 On the computer, Mac or TV open Bluetooth settings → “Add device” and pick “{0}”. Or tap the computer below if it was connected before.	Trên máy tính, Mac hoặc TV, mở cài đặt Bluetooth → “Thêm thiết bị” rồi chọn “{0}”. Hoặc nhấn vào máy tính bên dưới nếu trước đây đã kết nối.
+On the computer, turn Bluetooth off and on again	Trên máy tính, tắt Bluetooth rồi bật lại
 On the computer: Settings → Bluetooth & devices (Windows 10: Devices) → “Add device” → Bluetooth	Trên máy tính: Cài đặt → Bluetooth & thiết bị (Windows 10: Thiết bị) → “Thêm thiết bị” → Bluetooth
 On the computer: Settings → Devices → “Add Bluetooth or other device” → Bluetooth (Windows 11: Bluetooth & devices → “Add device”)	Trên máy tính: Cài đặt → Thiết bị → “Thêm Bluetooth hoặc thiết bị khác” → Bluetooth (Windows 11: Bluetooth & thiết bị → “Thêm thiết bị”)
 On the other device open Too-Touch → “Screen”. It shows its name and becomes visible. The screen will ask for a one-time code.	Trên thiết bị kia, mở Too-Touch → “Màn hình”. Thiết bị sẽ hiển thị tên và có thể được tìm thấy. Màn hình sẽ yêu cầu mã dùng một lần.
@@ -313,6 +317,7 @@ Remote rotation	Xoay điều khiển
 Remote screen off — volume keys flip the feed	Tắt màn hình điều khiển — nút âm lượng lướt bảng tin
 Remote screen off: the volume keys flip the feed	Màn hình điều khiển đã tắt: nút âm lượng lướt bảng tin
 Remote volume keys	Nút âm lượng trên điều khiển
+Remove from list	Xóa khỏi danh sách
 Reopen tab	Mở lại thẻ
 Reset to default	Đặt lại về mặc định
 Restore	Khôi phục
@@ -337,6 +342,7 @@ Scroll speed	Tốc độ cuộn
 Scrolling	Cuộn
 Search	Tìm kiếm
 Search again	Tìm lại
+Securing the connection…	Đang bảo mật kết nối…
 Select all	Chọn tất cả
 Send	Gửi
 Send gesture recording	Gửi bản ghi cử chỉ
@@ -394,6 +400,7 @@ The accessibility service lets Too-Touch tap and scroll for you: move the cursor
 The address and port are shown on the Screen page (Wi‑Fi line).	Địa chỉ và cổng hiển thị trên trang “Màn hình” (dòng Wi‑Fi).
 The computer connects by itself as soon as it is on and its Bluetooth works. It usually takes a few seconds.	Máy tính tự kết nối ngay khi nó bật và Bluetooth của nó hoạt động. Thường mất vài giây.
 The computer didn't accept the phone	Máy tính không chấp nhận điện thoại
+The computer is connecting…	Máy tính đang kết nối…
 The device didn't answer. Open Too-Touch → “Screen” on it	Thiết bị không phản hồi. Hãy mở Too-Touch → “Màn hình” trên thiết bị đó
 The field does not accept text	Trường không nhận văn bản
 The field has no Enter action	Trường không có thao tác Enter
@@ -478,6 +485,7 @@ Volume {0} — next video	Nút {0} âm lượng — video tiếp theo
 Waiting for the remote	Đang chờ bộ điều khiển
 Waiting for the touchpad	Đang chờ bàn di chuột
 Waiting for “{0}”…	Đang chờ “{0}”…
+Wake the computer and check that its Bluetooth is on	Đánh thức máy tính và kiểm tra Bluetooth trên máy đã bật
 What is this device?	Thiết bị này sẽ đóng vai trò gì?
 What it reads	Những gì được đọc
 What will this phone do?	Điện thoại này sẽ làm gì?
@@ -490,14 +498,17 @@ Wrong code. A new code is on the screen	Sai mã. Mã mới đã hiện trên mà
 Xiaomi/Redmi/POCO may stop apps in the background. To keep the screen ready:\n• Security → Permissions → Autostart → Too-Touch — on;\n• Settings → Apps → Too-Touch → Battery saver → No restrictions;\n• In Recents, pull the Too-Touch card down and lock it.	Xiaomi/Redmi/POCO có thể dừng ứng dụng chạy nền. Để màn hình luôn sẵn sàng:\n• Bảo mật → Quyền → Tự khởi động → Too-Touch — bật;\n• Cài đặt → Ứng dụng → Too-Touch → Tiết kiệm pin → Không hạn chế;\n• Trong Gần đây, kéo thẻ Too-Touch xuống và khóa lại.
 Xiaomi: autostart	Xiaomi: tự khởi động
 You have the latest version	Bạn đang dùng phiên bản mới nhất
+Your computers	Máy tính của bạn
 Your phone as a Bluetooth trackpad and keyboard	Điện thoại làm bàn di chuột và bàn phím Bluetooth
 Your phone as a Bluetooth trackpad and keyboard for a computer, Mac or TV	Điện thoại làm bàn di chuột và bàn phím Bluetooth cho máy tính, Mac hoặc TV
 Your phone becomes a trackpad and keyboard for a computer, Mac or TV. Nothing to install there.	Điện thoại trở thành bàn di chuột và bàn phím cho máy tính, Mac hoặc TV. Không cần cài gì trên thiết bị đó.
 a picture of the screen, only while Mini screen is on;	hình ảnh màn hình, chỉ khi Màn hình mini đang bật;
 auto	tự động
 checking…	đang kiểm tra…
+classic Bluetooth	Bluetooth cổ điển
 down	giảm
 flipped while the screen was off: {0}	số video đã lướt khi tắt màn hình: {0}
+just now	vừa xong
 link {0} ms	kết nối {0} ms
 macOS, Windows, Linux and TV profiles — your own action for each gesture	Hồ sơ macOS, Windows, Linux và TV — thao tác riêng cho từng cử chỉ
 ms	ms
@@ -506,8 +517,10 @@ on-screen labels, to check that a swipe worked — this stays on this device.	nh
 reports/s {0} · ack {1} ms · retries {2}	báo cáo/giây {0} · phản hồi {1} ms · lặp lại {2}
 the list of installed apps, so you can open them from the remote;	danh sách ứng dụng đã cài đặt, để bạn mở chúng từ điều khiển;
 the text in the field you are typing in, so you can type from the remote (never passwords);	văn bản trong trường bạn đang nhập, để bạn nhập từ điều khiển (không bao giờ đọc mật khẩu);
+today, {0}	hôm nay, {0}
 up	tăng
 word	từ
+yesterday, {0}	hôm qua, {0}
 {0} defaults	Mặc định của {0}
 {0} fingers {1}	{0} ngón {1}
 {0} min	{0} phút

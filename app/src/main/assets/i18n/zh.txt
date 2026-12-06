@@ -22,6 +22,7 @@ Allow access to nearby devices — without it the phone can't act as a Bluetooth
 Allow finding devices	允许查找设备
 Allowed remotes	允许的遥控器
 Allowed touchpads	已授权的触控板
+Almost ready…	马上就好…
 Also accept the pad on the same Wi‑Fi	同时接受同一 Wi‑Fi 网络中的触控板
 Another computer	另一台电脑
 Another remote connected to the screen	另一个遥控器已连接到屏幕
@@ -80,6 +81,7 @@ Connect a new remote	连接新遥控器
 Connect a new touchpad	连接新触控板
 Connect by IP	通过 IP 连接
 Connected	已连接
+Connected to “{0}”	已连接到“{0}”
 Connecting	正在连接
 Connecting {0}…	正在连接 {0}…
 Connecting…	正在连接…
@@ -152,6 +154,7 @@ Forward	前进
 Gentle	轻微
 Gesture hints	手势提示
 Gestures	手势
+Getting the phone ready…	正在准备手机…
 Google Play is unavailable right now	Google Play 目前无法使用
 Google Play purchases aren't available on this phone right now. Check that you're signed in to the Play Store and online.	此手机目前无法通过 Google Play 购买。请检查是否已登录 Play 商店并已连接网络。
 Hide	隐藏
@@ -261,6 +264,7 @@ On the Mac open System Settings → Bluetooth	在 Mac 上打开系统设置 → 
 On the TV: Settings → Remotes & Accessories → pair an accessory	在电视上：设置 → 遥控器和配件 → 配对配件
 On the computer open Bluetooth settings	在电脑上打开蓝牙设置
 On the computer, Mac or TV open Bluetooth settings → “Add device” and pick “{0}”. Or tap the computer below if it was connected before.	在电脑、Mac 或电视上打开 Bluetooth 设置 → “添加设备”，然后选择“{0}”。如果之前连接过，也可以点按下方的电脑。
+On the computer, turn Bluetooth off and on again	在电脑上关闭蓝牙，然后重新打开
 On the computer: Settings → Bluetooth & devices (Windows 10: Devices) → “Add device” → Bluetooth	在电脑上：设置 → 蓝牙和设备（Windows 10：设备）→“添加设备”→ 蓝牙
 On the computer: Settings → Devices → “Add Bluetooth or other device” → Bluetooth (Windows 11: Bluetooth & devices → “Add device”)	在电脑上：设置 → 设备 →“添加蓝牙或其他设备”→ 蓝牙（Windows 11：蓝牙和设备 →“添加设备”）
 On the other device open Too-Touch → “Screen”. It shows its name and becomes visible. The screen will ask for a one-time code.	在另一台设备上打开 Too-Touch → “屏幕”。它会显示自己的名称并变为可见。屏幕会要求输入一次性配对码。
@@ -313,6 +317,7 @@ Remote rotation	遥控器旋转
 Remote screen off — volume keys flip the feed	遥控器息屏 — 音量键切换视频
 Remote screen off: the volume keys flip the feed	遥控器已息屏：音量键可切换视频
 Remote volume keys	遥控器音量键
+Remove from list	从列表中移除
 Reopen tab	重新打开标签页
 Reset to default	恢复默认
 Restore	恢复购买
@@ -337,6 +342,7 @@ Scroll speed	滚动速度
 Scrolling	滚动
 Search	搜索
 Search again	重新搜索
+Securing the connection…	正在保护连接…
 Select all	全选
 Send	发送
 Send gesture recording	发送手势记录
@@ -394,6 +400,7 @@ The accessibility service lets Too-Touch tap and scroll for you: move the cursor
 The address and port are shown on the Screen page (Wi‑Fi line).	地址和端口显示在“屏幕”页面上（Wi‑Fi 一行）。
 The computer connects by itself as soon as it is on and its Bluetooth works. It usually takes a few seconds.	只要电脑已开机且蓝牙正常，它就会自动连接，通常只需几秒。
 The computer didn't accept the phone	电脑没有接受这部手机
+The computer is connecting…	电脑正在连接…
 The device didn't answer. Open Too-Touch → “Screen” on it	设备没有响应。请在该设备上打开 Too-Touch → “屏幕”
 The field does not accept text	该输入框不接受文本
 The field has no Enter action	该输入框没有 Enter 操作
@@ -478,6 +485,7 @@ Volume {0} — next video	音量{0}键 — 下一个视频
 Waiting for the remote	正在等待遥控器
 Waiting for the touchpad	正在等待触控板
 Waiting for “{0}”…	正在等待“{0}”…
+Wake the computer and check that its Bluetooth is on	请唤醒电脑，并确认电脑上的蓝牙已打开
 What is this device?	将这台设备用作？
 What it reads	读取的内容
 What will this phone do?	这部手机要做什么？
@@ -490,14 +498,17 @@ Wrong code. A new code is on the screen	配对码错误。屏幕上已显示新�
 Xiaomi/Redmi/POCO may stop apps in the background. To keep the screen ready:\n• Security → Permissions → Autostart → Too-Touch — on;\n• Settings → Apps → Too-Touch → Battery saver → No restrictions;\n• In Recents, pull the Too-Touch card down and lock it.	Xiaomi/Redmi/POCO 可能会在后台停止应用。为使屏幕设备随时就绪：\n• 安全 → 权限 → 自启动 → Too-Touch — 开启；\n• 设置 → 应用 → Too-Touch → 省电策略 → 无限制；\n• 在最近任务中，将 Too-Touch 卡片下拉锁定。
 Xiaomi: autostart	Xiaomi：自启动
 You have the latest version	已是最新版本
+Your computers	你的电脑
 Your phone as a Bluetooth trackpad and keyboard	将手机用作 Bluetooth 触控板和键盘
 Your phone as a Bluetooth trackpad and keyboard for a computer, Mac or TV	将手机用作电脑、Mac 或电视的 Bluetooth 触控板和键盘
 Your phone becomes a trackpad and keyboard for a computer, Mac or TV. Nothing to install there.	手机将变成电脑、Mac 或电视的触控板和键盘，对方设备无需安装任何软件。
 a picture of the screen, only while Mini screen is on;	屏幕画面，仅在“迷你屏幕”开启时读取；
 auto	自动
 checking…	正在检查…
+classic Bluetooth	经典蓝牙
 down	减
 flipped while the screen was off: {0}	息屏期间已切换：{0}
+just now	刚刚
 link {0} ms	连接间隔 {0} 毫秒
 macOS, Windows, Linux and TV profiles — your own action for each gesture	macOS、Windows、Linux 和电视配置文件 — 为每个手势设置自己的操作
 ms	毫秒
@@ -506,8 +517,10 @@ on-screen labels, to check that a swipe worked — this stays on this device.	�
 reports/s {0} · ack {1} ms · retries {2}	报告/秒 {0} · 响应 {1} 毫秒 · 重发 {2}
 the list of installed apps, so you can open them from the remote;	已安装应用的列表，以便从遥控器打开应用；
 the text in the field you are typing in, so you can type from the remote (never passwords);	您正在输入的输入框中的文字，以便从遥控器输入（绝不读取密码）；
+today, {0}	今天 {0}
 up	加
 word	词
+yesterday, {0}	昨天 {0}
 {0} defaults	恢复 {0} 默认设置
 {0} fingers {1}	{0} 指 {1}
 {0} min	{0} 分钟

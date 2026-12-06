@@ -15,12 +15,13 @@ import kotlin.math.hypot
  * Знак Too-Touch внутри приложения — без плитки, на тёмном фоне: синяя буква T из квадратиков — телефон
  * (тачскрин), оранжевая — монитор, между ними дуга из белых точек — связь. Тот же рисунок, что и значок приложения.
  *  · SEARCH — ждём подключения: точки бегут по дуге 3 с к монитору и 3 с обратно, по кругу;
+ *  · FLOW (1.7) — компьютер уже подключается: точки ровно текут от телефона к монитору, пока не подключится;
  *  · IDLE, LINKED — точки стоят;
  *  · OFFLINE — знак приглушён (Bluetooth выключен, ошибка).
  * Системная настройка «Убрать анимации» (масштаб анимации 0) — точки стоят всегда.
  */
 class LogoView(ctx: Context) : View(ctx) {
-    enum class Mode { IDLE, SEARCH, LINKED, OFFLINE }
+    enum class Mode { IDLE, SEARCH, FLOW, LINKED, OFFLINE }
 
     var mode: Mode = Mode.IDLE
         set(v) { field = v; invalidate() }
@@ -45,8 +46,9 @@ class LogoView(ctx: Context) : View(ctx) {
         canvas.translate((width - 100f * s) / 2f, (height - 100f * s) / 2f)
         canvas.scale(s, s)
         val off = mode == Mode.OFFLINE
-        val run = mode == Mode.SEARCH && motion
-        val shift = if (run) LogoMark.shift(SystemClock.uptimeMillis() - start) else 0f
+        val run = (mode == Mode.SEARCH || mode == Mode.FLOW) && motion
+        val t = SystemClock.uptimeMillis() - start
+        val shift = if (!run) 0f else if (mode == Mode.FLOW) LogoMark.flow(t) else LogoMark.shift(t)
 
         // дуга из точек: каждая точка — короткий штрих с круглыми концами, как в макете
         dot.color = if (off) C.FAINT else C.TEXT
@@ -174,6 +176,14 @@ object LogoMark {
         val t = ((ms % period) + period) % period
         val p = if (t <= HALF_MS) t.toFloat() / HALF_MS else (period - t).toFloat() / HALF_MS
         return TRAVEL * p
+    }
+
+    /** Поток (1.7): узор сдвигается на шаг точек за [FLOW_STEP_MS] — точки ровно текут к монитору, без рывка на повторе. */
+    const val FLOW_STEP_MS = 600L
+
+    fun flow(ms: Long): Float {
+        val t = ((ms % FLOW_STEP_MS) + FLOW_STEP_MS) % FLOW_STEP_MS
+        return STEP * t / FLOW_STEP_MS
     }
 
     /** Штрихи узора, попавшие на дугу при сдвиге [shift]: начало и конец каждого (как обрезает браузер). */

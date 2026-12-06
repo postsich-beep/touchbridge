@@ -22,6 +22,7 @@ Allow access to nearby devices — without it the phone can't act as a Bluetooth
 Allow finding devices	Gerätesuche erlauben
 Allowed remotes	Zugelassene Fernbedienungen
 Allowed touchpads	Zugelassene Touchpads
+Almost ready…	Fast fertig…
 Also accept the pad on the same Wi‑Fi	Touchpad auch im selben Wi‑Fi annehmen
 Another computer	Anderer Computer
 Another remote connected to the screen	Eine andere Fernbedienung hat sich mit dem Bildschirm verbunden
@@ -80,6 +81,7 @@ Connect a new remote	Neue Fernbedienung verbinden
 Connect a new touchpad	Neues Touchpad verbinden
 Connect by IP	Per IP verbinden
 Connected	Verbunden
+Connected to “{0}”	Verbunden mit „{0}“
 Connecting	Verbindungsaufbau
 Connecting {0}…	Verbinde {0}…
 Connecting…	Verbindung wird hergestellt…
@@ -152,6 +154,7 @@ Forward	Vorwärts
 Gentle	Leicht
 Gesture hints	Gestenhinweise
 Gestures	Gesten
+Getting the phone ready…	Telefon wird vorbereitet…
 Google Play is unavailable right now	Google Play ist gerade nicht verfügbar
 Google Play purchases aren't available on this phone right now. Check that you're signed in to the Play Store and online.	Käufe über Google Play sind auf diesem Smartphone gerade nicht möglich. Prüfen Sie, ob Sie im Play Store angemeldet und online sind.
 Hide	Ausblenden
@@ -261,6 +264,7 @@ On the Mac open System Settings → Bluetooth	Öffne auf dem Mac Systemeinstellu
 On the TV: Settings → Remotes & Accessories → pair an accessory	Am Fernseher: Einstellungen → Fernbedienungen und Zubehör → Zubehör koppeln
 On the computer open Bluetooth settings	Öffne am Computer die Bluetooth-Einstellungen
 On the computer, Mac or TV open Bluetooth settings → “Add device” and pick “{0}”. Or tap the computer below if it was connected before.	Öffnen Sie am Computer, Mac oder TV die Bluetooth-Einstellungen → „Gerät hinzufügen“ und wählen Sie „{0}“. Oder tippen Sie unten auf den Computer, falls er schon einmal verbunden war.
+On the computer, turn Bluetooth off and on again	Schalten Sie am Computer Bluetooth aus und wieder ein
 On the computer: Settings → Bluetooth & devices (Windows 10: Devices) → “Add device” → Bluetooth	Am Computer: Einstellungen → Bluetooth und Geräte (Windows 10: Geräte) → „Gerät hinzufügen“ → Bluetooth
 On the computer: Settings → Devices → “Add Bluetooth or other device” → Bluetooth (Windows 11: Bluetooth & devices → “Add device”)	Am Computer: Einstellungen → Geräte → „Bluetooth- oder anderes Gerät hinzufügen“ → Bluetooth (Windows 11: Bluetooth und Geräte → „Gerät hinzufügen“)
 On the other device open Too-Touch → “Screen”. It shows its name and becomes visible. The screen will ask for a one-time code.	Öffnen Sie auf dem anderen Gerät Too-Touch → „Bildschirm“. Es zeigt seinen Namen an und wird sichtbar. Der Bildschirm fragt dann nach einem Einmalcode.
@@ -313,6 +317,7 @@ Remote rotation	Drehung der Fernbedienung
 Remote screen off — volume keys flip the feed	Display der Fernbedienung aus – Lautstärketasten blättern im Feed
 Remote screen off: the volume keys flip the feed	Display der Fernbedienung aus: Lautstärketasten blättern im Feed
 Remote volume keys	Lautstärketasten der Fernbedienung
+Remove from list	Aus der Liste entfernen
 Reopen tab	Tab wieder öffnen
 Reset to default	Standard wiederherstellen
 Restore	Wiederherstellen
@@ -337,6 +342,7 @@ Scroll speed	Scrollgeschwindigkeit
 Scrolling	Scrollen
 Search	Suchen
 Search again	Erneut suchen
+Securing the connection…	Verbindung wird gesichert…
 Select all	Alles auswählen
 Send	Senden
 Send gesture recording	Gestenaufzeichnung senden
@@ -394,6 +400,7 @@ The accessibility service lets Too-Touch tap and scroll for you: move the cursor
 The address and port are shown on the Screen page (Wi‑Fi line).	Adresse und Port stehen auf der Bildschirm-Seite (Zeile Wi‑Fi).
 The computer connects by itself as soon as it is on and its Bluetooth works. It usually takes a few seconds.	Der Computer verbindet sich von selbst, sobald er eingeschaltet ist und sein Bluetooth läuft. Meist dauert das ein paar Sekunden.
 The computer didn't accept the phone	Der Computer hat das Smartphone nicht angenommen
+The computer is connecting…	Der Computer verbindet sich…
 The device didn't answer. Open Too-Touch → “Screen” on it	Das Gerät hat nicht geantwortet. Öffnen Sie dort Too-Touch → „Bildschirm“
 The field does not accept text	Das Feld akzeptiert keinen Text
 The field has no Enter action	Das Feld hat keine Enter-Aktion
@@ -478,6 +485,7 @@ Volume {0} — next video	Lautstärke {0} – nächstes Video
 Waiting for the remote	Warte auf die Fernbedienung
 Waiting for the touchpad	Warte auf das Touchpad
 Waiting for “{0}”…	Warte auf „{0}“…
+Wake the computer and check that its Bluetooth is on	Wecken Sie den Computer auf und prüfen Sie, ob Bluetooth dort eingeschaltet ist
 What is this device?	Welche Rolle hat dieses Gerät?
 What it reads	Was der Dienst liest
 What will this phone do?	Was soll dieses Telefon tun?
@@ -490,14 +498,17 @@ Wrong code. A new code is on the screen	Falscher Code. Ein neuer Code wird auf d
 Xiaomi/Redmi/POCO may stop apps in the background. To keep the screen ready:\n• Security → Permissions → Autostart → Too-Touch — on;\n• Settings → Apps → Too-Touch → Battery saver → No restrictions;\n• In Recents, pull the Too-Touch card down and lock it.	Xiaomi/Redmi/POCO können Apps im Hintergrund beenden. Damit der Bildschirm bereit bleibt:\n• Sicherheit → Berechtigungen → Autostart → Too-Touch – an;\n• Einstellungen → Apps → Too-Touch → Energiesparmodus → Keine Einschränkungen;\n• Ziehen Sie in den letzten Apps die Too-Touch-Karte nach unten und sperren Sie sie.
 Xiaomi: autostart	Xiaomi: Autostart
 You have the latest version	Sie haben die neueste Version
+Your computers	Ihre Computer
 Your phone as a Bluetooth trackpad and keyboard	Ihr Smartphone als Bluetooth-Trackpad und -Tastatur
 Your phone as a Bluetooth trackpad and keyboard for a computer, Mac or TV	Ihr Smartphone als Bluetooth-Trackpad und -Tastatur für Computer, Mac oder TV
 Your phone becomes a trackpad and keyboard for a computer, Mac or TV. Nothing to install there.	Ihr Smartphone wird zu Trackpad und Tastatur für Computer, Mac oder TV. Dort muss nichts installiert werden.
 a picture of the screen, only while Mini screen is on;	ein Bild des Bildschirms, nur solange der Mini-Bildschirm aktiv ist;
 auto	auto
 checking…	wird geprüft…
+classic Bluetooth	klassisches Bluetooth
 down	runter
 flipped while the screen was off: {0}	bei ausgeschaltetem Display geblättert: {0}
+just now	gerade eben
 link {0} ms	Verbindung {0} ms
 macOS, Windows, Linux and TV profiles — your own action for each gesture	Profile für macOS, Windows, Linux und TV – eigene Aktion für jede Geste
 ms	ms
@@ -506,8 +517,10 @@ on-screen labels, to check that a swipe worked — this stays on this device.	Be
 reports/s {0} · ack {1} ms · retries {2}	Berichte/s {0} · Antwort {1} ms · Wiederholungen {2}
 the list of installed apps, so you can open them from the remote;	die Liste der installierten Apps, damit Sie sie über die Fernbedienung öffnen können;
 the text in the field you are typing in, so you can type from the remote (never passwords);	den Text im Feld, in das Sie gerade tippen, damit Sie über die Fernbedienung schreiben können (niemals Passwörter);
+today, {0}	heute, {0}
 up	hoch
 word	Wort
+yesterday, {0}	gestern, {0}
 {0} defaults	Standard für {0}
 {0} fingers {1}	{0} Finger {1}
 {0} min	{0} Min.

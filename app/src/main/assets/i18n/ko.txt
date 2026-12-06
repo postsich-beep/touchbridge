@@ -22,6 +22,7 @@ Allow access to nearby devices — without it the phone can't act as a Bluetooth
 Allow finding devices	기기 검색 허용
 Allowed remotes	허용된 리모컨
 Allowed touchpads	허용된 터치패드
+Almost ready…	거의 다 됐어요…
 Also accept the pad on the same Wi‑Fi	같은 Wi‑Fi의 패드도 허용
 Another computer	다른 컴퓨터
 Another remote connected to the screen	다른 리모컨이 화면에 연결되었습니다
@@ -80,6 +81,7 @@ Connect a new remote	새 리모컨 연결
 Connect a new touchpad	새 터치패드 연결
 Connect by IP	IP로 연결
 Connected	연결됨
+Connected to “{0}”	“{0}”에 연결됨
 Connecting	연결 중
 Connecting {0}…	{0} 연결 중…
 Connecting…	연결 중…
@@ -152,6 +154,7 @@ Forward	앞으로
 Gentle	약하게
 Gesture hints	제스처 힌트
 Gestures	제스처
+Getting the phone ready…	휴대폰 준비 중…
 Google Play is unavailable right now	지금은 Google Play를 사용할 수 없습니다
 Google Play purchases aren't available on this phone right now. Check that you're signed in to the Play Store and online.	지금은 이 휴대전화에서 Google Play 구매를 이용할 수 없습니다. Play 스토어에 로그인되어 있고 인터넷에 연결되어 있는지 확인하세요.
 Hide	숨기기
@@ -261,6 +264,7 @@ On the Mac open System Settings → Bluetooth	Mac에서 시스템 설정 → Blu
 On the TV: Settings → Remotes & Accessories → pair an accessory	TV에서: 설정 → 리모컨 및 액세서리 → 액세서리 페어링
 On the computer open Bluetooth settings	컴퓨터에서 Bluetooth 설정을 여세요
 On the computer, Mac or TV open Bluetooth settings → “Add device” and pick “{0}”. Or tap the computer below if it was connected before.	컴퓨터, Mac 또는 TV에서 Bluetooth 설정 → “기기 추가”를 열고 “{0}”을(를) 선택하세요. 이전에 연결한 적이 있는 컴퓨터라면 아래에서 탭해도 됩니다.
+On the computer, turn Bluetooth off and on again	컴퓨터에서 Bluetooth를 껐다가 다시 켜세요
 On the computer: Settings → Bluetooth & devices (Windows 10: Devices) → “Add device” → Bluetooth	컴퓨터에서: 설정 → Bluetooth 및 장치(Windows 10: 장치) → “장치 추가” → Bluetooth
 On the computer: Settings → Devices → “Add Bluetooth or other device” → Bluetooth (Windows 11: Bluetooth & devices → “Add device”)	컴퓨터에서: 설정 → 장치 → “Bluetooth 또는 기타 장치 추가” → Bluetooth (Windows 11: Bluetooth 및 장치 → “장치 추가”)
 On the other device open Too-Touch → “Screen”. It shows its name and becomes visible. The screen will ask for a one-time code.	다른 기기에서 Too-Touch → “화면”을 여세요. 기기 이름이 표시되고 검색할 수 있게 됩니다. 화면에서 일회용 코드를 요청합니다.
@@ -313,6 +317,7 @@ Remote rotation	리모컨 회전
 Remote screen off — volume keys flip the feed	리모컨 화면 꺼짐 — 볼륨 키로 피드 넘기기
 Remote screen off: the volume keys flip the feed	리모컨 화면 꺼짐: 볼륨 키로 피드 넘기기
 Remote volume keys	리모컨 볼륨 키
+Remove from list	목록에서 삭제
 Reopen tab	탭 다시 열기
 Reset to default	기본값으로 재설정
 Restore	구매 복원
@@ -337,6 +342,7 @@ Scroll speed	스크롤 속도
 Scrolling	스크롤
 Search	검색
 Search again	다시 검색
+Securing the connection…	연결을 보호하는 중…
 Select all	모두 선택
 Send	보내기
 Send gesture recording	제스처 기록 보내기
@@ -394,6 +400,7 @@ The accessibility service lets Too-Touch tap and scroll for you: move the cursor
 The address and port are shown on the Screen page (Wi‑Fi line).	주소와 포트는 화면 페이지의 Wi‑Fi 줄에 표시됩니다.
 The computer connects by itself as soon as it is on and its Bluetooth works. It usually takes a few seconds.	컴퓨터가 켜져 있고 Bluetooth가 작동하면 자동으로 연결됩니다. 보통 몇 초 걸립니다.
 The computer didn't accept the phone	컴퓨터가 휴대전화를 받아들이지 않았습니다
+The computer is connecting…	컴퓨터가 연결하는 중…
 The device didn't answer. Open Too-Touch → “Screen” on it	기기가 응답하지 않았습니다. 해당 기기에서 Too-Touch → “화면”을 여세요
 The field does not accept text	이 입력란은 텍스트를 받지 않습니다
 The field has no Enter action	이 입력란에는 Enter 동작이 없습니다
@@ -478,6 +485,7 @@ Volume {0} — next video	볼륨 {0} — 다음 동영상
 Waiting for the remote	리모컨을 기다리는 중
 Waiting for the touchpad	터치패드를 기다리는 중
 Waiting for “{0}”…	“{0}” 기다리는 중…
+Wake the computer and check that its Bluetooth is on	컴퓨터를 깨우고 Bluetooth가 켜져 있는지 확인하세요
 What is this device?	이 기기를 무엇으로 사용할까요?
 What it reads	읽는 정보
 What will this phone do?	이 휴대폰으로 무엇을 할까요?
@@ -490,14 +498,17 @@ Wrong code. A new code is on the screen	코드가 틀렸습니다. 화면에 새
 Xiaomi/Redmi/POCO may stop apps in the background. To keep the screen ready:\n• Security → Permissions → Autostart → Too-Touch — on;\n• Settings → Apps → Too-Touch → Battery saver → No restrictions;\n• In Recents, pull the Too-Touch card down and lock it.	Xiaomi/Redmi/POCO는 백그라운드에서 앱을 중지할 수 있습니다. 화면 기기를 항상 준비 상태로 두려면:\n• 보안 → 권한 → 자동 시작 → Too-Touch — 켜기\n• 설정 → 앱 → Too-Touch → 배터리 세이버 → 제한 없음\n• 최근 앱에서 Too-Touch 카드를 아래로 당겨 잠그세요.
 Xiaomi: autostart	Xiaomi: 자동 시작
 You have the latest version	최신 버전입니다
+Your computers	내 컴퓨터
 Your phone as a Bluetooth trackpad and keyboard	휴대전화를 Bluetooth 트랙패드 겸 키보드로 사용
 Your phone as a Bluetooth trackpad and keyboard for a computer, Mac or TV	휴대전화를 컴퓨터, Mac 또는 TV용 Bluetooth 트랙패드 겸 키보드로 사용
 Your phone becomes a trackpad and keyboard for a computer, Mac or TV. Nothing to install there.	휴대전화가 컴퓨터, Mac 또는 TV용 트랙패드 겸 키보드가 됩니다. 상대 기기에는 아무것도 설치할 필요가 없습니다.
 a picture of the screen, only while Mini screen is on;	화면 이미지 — “미니 화면”이 켜져 있을 때만
 auto	자동
 checking…	확인 중…
+classic Bluetooth	클래식 Bluetooth
 down	다운
 flipped while the screen was off: {0}	화면이 꺼진 동안 넘긴 동영상: {0}
+just now	방금
 link {0} ms	연결 간격 {0}ms
 macOS, Windows, Linux and TV profiles — your own action for each gesture	macOS, Windows, Linux, TV 프로필 — 제스처마다 원하는 동작 지정
 ms	ms
@@ -506,8 +517,10 @@ on-screen labels, to check that a swipe worked — this stays on this device.	�
 reports/s {0} · ack {1} ms · retries {2}	보고/초 {0} · 응답 {1}ms · 재시도 {2}
 the list of installed apps, so you can open them from the remote;	설치된 앱 목록 — 리모컨으로 앱을 열 수 있도록
 the text in the field you are typing in, so you can type from the remote (never passwords);	입력 중인 입력란의 텍스트 — 리모컨으로 입력할 수 있도록(비밀번호는 읽지 않음)
+today, {0}	오늘 {0}
 up	업
 word	단어
+yesterday, {0}	어제 {0}
 {0} defaults	{0} 기본값으로 재설정
 {0} fingers {1}	손가락 {0}개 {1}
 {0} min	{0}분
