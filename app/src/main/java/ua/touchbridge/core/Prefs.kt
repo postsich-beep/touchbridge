@@ -243,6 +243,13 @@ class Prefs(ctx: Context) {
     // ---- Pro и согласие
     /** Последнее известное состояние покупки Pro (проверяется в Play при каждом запуске). */
     var proCached: Boolean get() = sp.getBoolean("pro_cached", false); set(v) = put("pro_cached", v)
+    /**
+     * Пробный Pro (1.7, сборка play): последний отсчёт на этом телефоне (store.TrialMark). Сама запись о пробном —
+     * в отдельном файле trial.xml (его берёт резервная копия); этот файл (tb.xml) в копию не уходит.
+     */
+    var trialMark: String get() = s("trial_mark", ""); set(v) = put("trial_mark", v)
+    /** Сообщение «пробный Pro закончился» уже показано (Pro.markTrialEndSeen). */
+    var trialEndSeen: Boolean get() = sp.getBoolean("trial_end_seen", false); set(v) = put("trial_end_seen", v)
     /** Согласие на службу спецвозможностей: версия текста раскрытия и время (0 — не давали). */
     var a11yConsentVer: Int get() = sp.getInt("a11y_consent_ver", 0); set(v) = put("a11y_consent_ver", v)
     var a11yConsentAt: Long get() = sp.getLong("a11y_consent_at", 0L); set(v) = put("a11y_consent_at", v)

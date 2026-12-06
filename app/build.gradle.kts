@@ -78,5 +78,7 @@ kotlin {
 dependencies {
     // покупка Pro в Google Play — только в сборке play
     "playImplementation"("com.android.billingclient:billing:9.1.0")
+    // пробный Pro: дата начала переживает переустановку на этом телефоне и переезжает на новый (store/BlockStoreTrial)
+    "playImplementation"("com.google.android.gms:play-services-auth-blockstore:16.4.0")
     testImplementation("junit:junit:4.13.2")
 }

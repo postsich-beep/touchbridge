@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Резервная копия Android 6–11 (Auto Backup и перенос на новый телефон). Только запись о пробном Pro
+     (store/Trial.kt: файл trial.xml — дата начала и отсчёт). Настройки, сопряжённые устройства и их ключи (tb.xml)
+     в копию НЕ попадают: при <include> Android копирует только перечисленное. -->
+<full-backup-content>
+    <include domain="sharedpref" path="trial.xml" />
+</full-backup-content>
