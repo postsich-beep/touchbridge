@@ -209,6 +209,24 @@ class HidGattTest {
         assertEquals("" to null, BtNamePlan.enter(BtNamePlan.NAME, ""))
     }
 
+    /** Swift Pair: имя должно быть в том же пакете объявления, что и маяк, — проверяем, что «TouchBridge» влезает. */
+    @Test fun swiftPairBeaconLeavesRoomForTheName() {
+        assertEquals(0x0006, HidGatt.MS_COMPANY)
+        assertArrayEquals(byteArrayOf(0x03, 0x00, 0x80.toByte()), HidGatt.SWIFT_PAIR)
+        assertTrue(HidGatt.nameFitsAdv(BtNamePlan.NAME, swiftPair = true))
+        assertTrue("15 байт — предел с маяком", HidGatt.nameFitsAdv("x".repeat(15), swiftPair = true))
+        assertFalse(HidGatt.nameFitsAdv("x".repeat(16), swiftPair = true))
+        assertTrue("без маяка — до 22 байт", HidGatt.nameFitsAdv("x".repeat(22), swiftPair = false))
+        assertFalse(HidGatt.nameFitsAdv("x".repeat(23), swiftPair = false))
+        assertFalse("кириллица — по 2 байта на букву", HidGatt.nameFitsAdv("Телефон Алексея", swiftPair = true))
+        assertFalse(HidGatt.nameFitsAdv("", swiftPair = true))
+        // маяк — только пока ни один компьютер не подписывался
+        val c = CccStore()
+        assertTrue(c.isEmpty())
+        c.set("AA:BB:CC:DD:EE:01", Hid.ID_MOUSE, true)
+        assertFalse(c.isEmpty())
+    }
+
     /** В «Тач-панели» компьютер ведёт в роль «Тачпад для компьютера»; планшеты и телефоны остаются экранами. */
     @Test fun desktopsAndLaptopsAreComputersTabletsAreNot() {
         assertTrue("настольный", ua.touchbridge.pad.Computer.isPcClass(0x0104))

@@ -156,13 +156,18 @@ class HidLe(ctx: Context, private val prefs: Prefs, private val out: Handler, pr
             .setConnectable(true)
             .setTimeout(0)
             .build()
+        // первое сопряжение (ни один компьютер ещё не подписывался) — с маяком Swift Pair: Windows сам предложит
+        // подключить «TouchBridge». Имя — в том же пакете, если помещается (Windows читает его только оттуда),
+        // иначе — в ответе на активный поиск (его делает окно «Добавить устройство»).
+        val swift = Gatt.ccc.isEmpty()
+        val nameInData = withName && HidGatt.nameFitsAdv(a.name ?: "", swift)
         val data = AdvertiseData.Builder()
-            .setIncludeDeviceName(false)
+            .setIncludeDeviceName(nameInData)
             .setIncludeTxPowerLevel(false)
             .addServiceUuid(ParcelUuid(HidGatt.HID_SERVICE))
+            .apply { if (swift) addManufacturerData(HidGatt.MS_COMPANY, HidGatt.SWIFT_PAIR) }
             .build()
-        // имя — в ответе на активный поиск (его делает окно «Добавить устройство»)
-        val scan = AdvertiseData.Builder().setIncludeDeviceName(withName).build()
+        val scan = AdvertiseData.Builder().setIncludeDeviceName(withName && !nameInData).build()
         advertising = true
         try { adv.startAdvertising(settings, data, scan, advCb) } catch (_: Exception) { advertising = false; ev.error("adv") }
     }

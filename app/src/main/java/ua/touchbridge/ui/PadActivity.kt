@@ -820,7 +820,7 @@ class PadActivity : Base() {
     private fun openComputer() {
         stopScan()
         Pad.disconnect()
-        prefs.role = "computer"
+        // роль телефона пока не меняем: её запомнит экран компьютера, когда компьютер подключится
         startActivity(Intent(this, HidActivity::class.java))
         finish()
     }

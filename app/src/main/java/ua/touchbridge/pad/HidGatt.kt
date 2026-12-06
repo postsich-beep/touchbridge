@@ -29,6 +29,23 @@ object HidGatt {
     val BATTERY: UUID = u16(0x180F)
     val BATTERY_LEVEL: UUID = u16(0x2A19)
 
+    /**
+     * Swift Pair (Windows 10 1803+): устройство, которое объявляет себя рядом с таким блоком данных производителя,
+     * Windows сам предлагает подключить уведомлением — в настройки заходить не нужно. Блок Microsoft (0x0006):
+     * маяк 0x03, сценарий 0x00 «только Bluetooth LE», байт уровня сигнала 0x80. Имя Windows берёт только из
+     * того же пакета объявления (ответ на запрос он не читает). Маяк — только пока телефон ни с кем не сопряжён
+     * как мышь: Microsoft просит не слать его постоянно.
+     */
+    const val MS_COMPANY = 0x0006
+    val SWIFT_PAIR = byteArrayOf(0x03, 0x00, 0x80.toByte())
+
+    /**
+     * Помещается ли имя в основной пакет объявления (31 байт): флаги 3, служба HID 4, Swift Pair 7, имя 2 + длина.
+     * «TouchBridge» помещается всегда; длинное настоящее имя (если сменить его не дали) уходит в ответ на запрос.
+     */
+    fun nameFitsAdv(name: String, swiftPair: Boolean): Boolean =
+        name.toByteArray(Charsets.UTF_8).size in 1..(31 - 3 - 4 - (if (swiftPair) 7 else 0) - 2)
+
     /** Подписка на уровень заряда хранится как «отчёт» с этим номером. */
     const val BATTERY_ID = 0
 
@@ -182,6 +199,9 @@ class CccStore(text: String = "") {
     @Synchronized fun forget(addr: String): Boolean = map.remove(addr.uppercase()) != null
 
     @Synchronized fun addresses(): List<String> = map.keys.toList()
+
+    /** Ни один компьютер ещё не подписывался — телефон как мышь ни с кем не сопряжён. */
+    @Synchronized fun isEmpty(): Boolean = map.isEmpty()
 
     /**
      * Перенести подписки на новый адрес. Mac, iPad и ТВ подключаются со сменяемым адресом: в первый раз
