@@ -176,7 +176,10 @@ class HidActivity : Base(), Hid.Listener, HidTrack.Ui {
             return
         }
         if (!Bt.hasPermissions(this, forScan = SCAN, forAdvertise = true)) {
-            requestPermissions(Bt.permissions(forScan = SCAN, forAdvertise = true), 1)
+            // сами спрашиваем один раз: если экран перезапустится после отказа, окно разрешения не должно
+            // выскакивать по кругу — дальше только по кнопке «Разрешить»
+            if (!askedPerm) { askedPerm = true; requestPermissions(Bt.permissions(forScan = SCAN, forAdvertise = true), 1) }
+            else { lastError = PERM; render() }
             return
         }
         if (lastError == PERM) lastError = null
@@ -193,6 +196,7 @@ class HidActivity : Base(), Hid.Listener, HidTrack.Ui {
         } else requestPermissions(Bt.permissions(forScan = SCAN, forAdvertise = true), 1)
     }
     private var permDenied = false
+    private var askedPerm = false
 
     override fun onStop() {
         super.onStop()
