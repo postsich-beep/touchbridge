@@ -43,14 +43,35 @@ class ConsentActivity : Base() {
             "Nothing goes to the internet or to the developer. Data travels only between your devices, encrypted. You can turn it off at any time in Settings → Accessibility.",
         ), 15f), 14f)
         col.add(Ui.row(this, "help", tr("Политика конфиденциальности", "Політика конфіденційності", "Privacy policy"), null) { openUrl(PRIVACY_URL) }, 8f)
-        col.add(Ui.button(this, tr("Согласен", "Згоден", "I agree"), "check", primary = true) {
+
+        // «Согласен» и «Не сейчас» — всегда на виду внизу, под большим пальцем (1.7): раньше их надо было
+        // искать прокруткой под длинным текстом. Текст раскрытия — прямо над ними (правила Play соблюдены).
+        val agree = Ui.button(this, tr("Согласен", "Згоден", "I agree"), "check", primary = true) {
             Consent.give(prefs)
             Consent.openSettings(this)
             Ui.toast(this, tr("Найдите Too-Touch → Вкл. → Разрешить, затем «Назад»", "Знайдіть Too-Touch → Увімк. → Дозволити, потім «Назад»", "Find Too-Touch → On → Allow, then press Back"))
             finish()
-        }, 18f)
-        col.add(Ui.button(this, tr("Не сейчас", "Не зараз", "Not now")) { finish() }, 10f)
-        setContentView(Ui.scroll(this, col))
+        }
+        val later = Ui.button(this, tr("Не сейчас", "Не зараз", "Not now")) { finish() }
+        val land = resources.configuration.orientation == android.content.res.Configuration.ORIENTATION_LANDSCAPE
+        val bottom = LinearLayout(this).apply {
+            // горизонтально высоты мало — кнопки рядом, вертикально — друг под другом
+            orientation = if (land) LinearLayout.HORIZONTAL else LinearLayout.VERTICAL
+            gravity = Gravity.CENTER_VERTICAL
+            setBackgroundColor(C.BG)
+            setPadding(dpi(Ui.PAD), dpi(12f), dpi(Ui.PAD), dpi(16f))
+        }
+        if (land) {
+            bottom.addView(later, Ui.lp(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f).apply { rightMargin = dpi(12f) })
+            bottom.addView(agree, Ui.lp(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
+        } else {
+            bottom.addView(agree, Ui.lp())
+            bottom.addView(later, Ui.lp().apply { topMargin = dpi(10f) })
+        }
+        val root = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setBackgroundColor(C.BG) }
+        root.addView(Ui.scroll(this, col), Ui.lp(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f))
+        root.addView(bottom, Ui.lp())
+        setContentView(root)
     }
 
     companion object {

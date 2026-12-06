@@ -3,6 +3,7 @@
 1 finger — pointer · tap — click\nTwo-finger tap — right click\nTwo fingers — scroll\nTap twice and slide — drag	1 उंगली — पॉइंटर · टैप — क्लिक\nदो उंगलियों से टैप — राइट क्लिक\nदो उंगलियां — स्क्रॉल\nदो बार टैप करके खिसकाएं — ड्रैग
 1. Install Too-Touch on both devices (any Android phone or tablet).\n2. On the one you want to control, choose “Screen” and enable the control service.\n3. On the other, choose “Remote” — it finds the screen over Bluetooth or Wi‑Fi.\n4. Enter the code shown on the screen. Next time just open the app on both.	1. दोनों डिवाइस पर Too-Touch इंस्टॉल करें (कोई भी Android फ़ोन या टैबलेट)।\n2. जिस डिवाइस को कंट्रोल करना है, उस पर “स्क्रीन” चुनें और कंट्रोल सेवा चालू करें।\n3. दूसरे पर “रिमोट” चुनें — वह Bluetooth या Wi‑Fi से स्क्रीन ढूंढ लेगा।\n4. स्क्रीन पर दिखा कोड डालें। अगली बार बस दोनों पर ऐप खोलें।
 1. Install Too-Touch on both devices (any Android phone or tablet).\n2. On the one you want to control, choose “Screen” and enable the control service.\n3. On the other, choose “Touchpad” — it finds the screen over Bluetooth or Wi‑Fi.\n4. Enter the code shown on the screen. Next time just open the app on both.	1. दोनों डिवाइस पर Too-Touch इंस्टॉल करें (कोई भी Android फ़ोन या टैबलेट)।\n2. जिस डिवाइस को कंट्रोल करना है, उस पर “स्क्रीन” चुनें और कंट्रोल सेवा चालू करें।\n3. दूसरे पर “टचपैड” चुनें — वह Bluetooth या Wi‑Fi से स्क्रीन ढूंढ लेगा।\n4. स्क्रीन पर दिखा कोड डालें। अगली बार बस दोनों पर ऐप खोलें।
+1. On this phone choose “Computer trackpad”.\n2. On the computer, Mac or TV open Bluetooth settings and add the device “Too-Touch”.\n3. If the computer asks you to confirm, confirm. After that it connects by itself. Nothing to install on the computer.	1. इस फ़ोन पर “कंप्यूटर के लिए ट्रैकपैड” चुनें।\n2. कंप्यूटर, Mac या TV पर Bluetooth सेटिंग खोलें और “Too-Touch” डिवाइस जोड़ें।\n3. अगर कंप्यूटर पुष्टि मांगे, तो पुष्टि करें। इसके बाद वह अपने आप कनेक्ट होगा। कंप्यूटर पर कुछ भी इंस्टॉल नहीं करना है।
 2 fingers: short flick ↑↓ — one step, slide — content follows\nflick → — back · ← — forward · pinch — zoom	2 उंगलियां: छोटी फ़्लिक ↑↓ — एक कदम, खिसकाएं — कॉन्टेंट साथ चलेगा\nफ़्लिक → — वापस · ← — आगे · पिंच — ज़ूम
 2 zones	2 ज़ोन
 3- and 4-finger gestures are in Pro	3 और 4 उंगलियों वाले जेस्चर Pro में हैं
@@ -130,6 +131,7 @@ Enter the code on the touchpad	टचपैड पर कोड डालें
 Entries: {0}. Nothing personal: no text, codes or addresses	प्रविष्टियाँ: {0}। कुछ भी निजी नहीं: न टेक्स्ट, न कोड, न पते
 Error	गड़बड़ी
 Everything is hidden, the remote still works. Tap 👁 in the corner to show it	सब कुछ छिप गया है, रिमोट काम करता रहेगा। दिखाने के लिए कोने में 👁 पर टैप करें
+Everything is hidden, the remote still works. To show it, tap the eye icon in the top right corner	सब कुछ छिप गया है, रिमोट काम करता रहेगा। दिखाने के लिए ऊपर दाएँ कोने में आँख वाले आइकन पर टैप करें
 FEED	फ़ीड
 Fast	तेज़
 Faster	थोड़ी तेज़
@@ -247,6 +249,7 @@ Not now	अभी नहीं
 Not showing up?	दिखाई नहीं दे रहा?
 Nothing	कुछ नहीं
 Nothing (mode ③ only)	कुछ नहीं (सिर्फ़ मोड ③)
+Nothing found	कुछ नहीं मिला
 Nothing found. On the other device tap “Make visible” in Too-Touch, then tap “Search again” here.	कुछ नहीं मिला। दूसरे डिवाइस पर Too-Touch में “दिखने योग्य बनाएं” पर टैप करें, फिर यहां “फिर से खोजें” पर टैप करें।
 Nothing goes to the internet or to the developer. Data travels only between your devices, encrypted. You can turn it off at any time in Settings → Accessibility.	इंटरनेट पर या डेवलपर को कुछ भी नहीं भेजा जाता। डेटा सिर्फ़ आपके डिवाइस के बीच, एन्क्रिप्ट होकर जाता है। आप इसे कभी भी सेटिंग → सुलभता में जाकर बंद कर सकते हैं।
 Notifs	सूचनाएं
@@ -400,6 +403,7 @@ The field has no Enter action	इस फ़ील्ड में Enter का�
 The phone becomes its Bluetooth mouse and keyboard	फ़ोन उसका Bluetooth माउस और कीबोर्ड बन जाएगा
 The phone is already paired with “{0}” as a plain phone — the computer won't see a mouse this way.\n1. On the computer, remove this phone from the Bluetooth list: “{1}” and, if present, “Bluetooth LE Device…”.\n2. On the phone, forget “{0}” in Bluetooth settings and come back here.	फ़ोन पहले से “{0}” के साथ सामान्य फ़ोन के रूप में पेयर है — इस तरह कंप्यूटर को माउस नहीं दिखेगा।\n1. कंप्यूटर पर Bluetooth सूची से यह फ़ोन हटाएं: “{1}” और, अगर हो, “Bluetooth LE Device…”।\n2. फ़ोन पर Bluetooth सेटिंग में “{0}” को भूल जाएं और यहां लौट आएं।
 The remote keeps the last minute of touches — if a gesture misbehaves, send the recording	रिमोट पिछले एक मिनट के टच सहेजकर रखता है — अगर कोई जेस्चर ठीक से काम न करे, तो रिकॉर्डिंग भेजें
+The remote now rotates only with the Rotate button	अब रिमोट सिर्फ़ “घुमाएं” बटन से घूमेगा
 The remote now rotates only with the ⟳ button	अब रिमोट सिर्फ़ ⟳ बटन से घूमेगा
 The screen device needs Android {0} or newer	स्क्रीन वाले डिवाइस पर Android {0} या उससे नया वर्शन चाहिए
 The screen disconnected the remote	स्क्रीन ने रिमोट को डिस्कनेक्ट कर दिया
@@ -448,6 +452,7 @@ Turn the screen off or on	स्क्रीन बंद या चालू �
 Turn the screen off — the volume keys will flip the feed	स्क्रीन बंद करें — वॉल्यूम बटन से फ़ीड बदलेगी
 Two buttons in the top right corner, always visible:\n☀ — the phone's screen as dim as possible (gestures work); again — brightness as before\n👁 — hide everything on the remote: it stays on, gestures, volume and the link work, only ☀ and 👁 remain; tap 👁 to bring it all back\na dot by 👁: amber — reconnecting, red — no link\nlink lost — two long buzzes, back — one short	ऊपर दाएं कोने में दो बटन, हमेशा दिखते हैं:\n☀ — फ़ोन की स्क्रीन जितनी हो सके उतनी मंद (जेस्चर काम करते हैं); दोबारा दबाएं — चमक पहले जैसी\n👁 — रिमोट पर सब कुछ छिपाएं: स्क्रीन चालू रहती है, जेस्चर, वॉल्यूम और कनेक्शन काम करते हैं, सिर्फ़ ☀ और 👁 दिखते हैं; सब वापस लाने के लिए 👁 पर टैप करें\n👁 के पास बिंदु: नारंगी — फिर से कनेक्ट हो रहा है, लाल — कनेक्शन नहीं\nकनेक्शन टूटा — दो लंबे वाइब्रेशन, वापस जुड़ा — एक छोटा
 Two phones	दो फ़ोन
+Two zones	दो ज़ोन
 Two-finger flick left ←	दो उंगलियों से बाएं फ़्लिक ←
 Two-finger flick right →	दो उंगलियों से दाएं फ़्लिक →
 Two-finger tap	दो उंगलियों से टैप
@@ -495,6 +500,8 @@ Your phone as a Bluetooth trackpad and keyboard for a computer, Mac or TV	आप
 Your phone becomes a trackpad and keyboard for a computer, Mac or TV. Nothing to install there.	आपका फ़ोन कंप्यूटर, Mac या TV के लिए ट्रैकपैड और कीबोर्ड बन जाता है। वहां कुछ भी इंस्टॉल नहीं करना पड़ता।
 a picture of the screen, only while Mini screen is on;	स्क्रीन की तस्वीर, सिर्फ़ तब जब “मिनी स्क्रीन” चालू हो;
 auto	ऑटो
+battery {0}%	बैटरी {0}%
+charging	चार्ज हो रहा है
 checking…	जांच हो रही है…
 down	नीचे
 flipped while the screen was off: {0}	स्क्रीन बंद रहते बदले गए वीडियो: {0}

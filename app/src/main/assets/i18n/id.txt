@@ -3,6 +3,7 @@
 1 finger — pointer · tap — click\nTwo-finger tap — right click\nTwo fingers — scroll\nTap twice and slide — drag	1 jari — kursor · ketuk — klik\nKetuk dua jari — klik kanan\nDua jari — gulir\nKetuk dua kali lalu geser — seret
 1. Install Too-Touch on both devices (any Android phone or tablet).\n2. On the one you want to control, choose “Screen” and enable the control service.\n3. On the other, choose “Remote” — it finds the screen over Bluetooth or Wi‑Fi.\n4. Enter the code shown on the screen. Next time just open the app on both.	1. Instal Too-Touch di kedua perangkat (ponsel atau tablet Android apa pun).\n2. Di perangkat yang ingin dikendalikan, pilih “Layar” dan aktifkan layanan kontrol.\n3. Di perangkat lainnya, pilih “Remote” — remote akan menemukan layar melalui Bluetooth atau Wi‑Fi.\n4. Masukkan kode yang ditampilkan di layar. Selanjutnya cukup buka aplikasi di kedua perangkat.
 1. Install Too-Touch on both devices (any Android phone or tablet).\n2. On the one you want to control, choose “Screen” and enable the control service.\n3. On the other, choose “Touchpad” — it finds the screen over Bluetooth or Wi‑Fi.\n4. Enter the code shown on the screen. Next time just open the app on both.	1. Instal Too-Touch di kedua perangkat (ponsel atau tablet Android apa pun).\n2. Di perangkat yang ingin dikendalikan, pilih “Layar” dan aktifkan layanan kontrol.\n3. Di perangkat lainnya, pilih “Touchpad” — touchpad akan menemukan layar melalui Bluetooth atau Wi‑Fi.\n4. Masukkan kode yang ditampilkan di layar. Selanjutnya cukup buka aplikasi di kedua perangkat.
+1. On this phone choose “Computer trackpad”.\n2. On the computer, Mac or TV open Bluetooth settings and add the device “Too-Touch”.\n3. If the computer asks you to confirm, confirm. After that it connects by itself. Nothing to install on the computer.	1. Di ponsel ini, pilih “Trackpad untuk komputer”.\n2. Di komputer, Mac, atau TV, buka setelan Bluetooth dan tambahkan perangkat “Too-Touch”.\n3. Jika komputer meminta konfirmasi, konfirmasikan. Setelah itu komputer terhubung sendiri. Tidak perlu memasang apa pun di komputer.
 2 fingers: short flick ↑↓ — one step, slide — content follows\nflick → — back · ← — forward · pinch — zoom	2 jari: geser cepat singkat ↑↓ — satu langkah, geser perlahan — konten mengikuti\ngeser cepat → — kembali · ← — maju · cubit — zoom
 2 zones	2 zona
 3- and 4-finger gestures are in Pro	Gestur 3 dan 4 jari tersedia di Pro
@@ -130,6 +131,7 @@ Enter the code on the touchpad	Masukkan kode di touchpad
 Entries: {0}. Nothing personal: no text, codes or addresses	Entri: {0}. Tidak ada yang pribadi: tanpa teks, kode, atau alamat
 Error	Error
 Everything is hidden, the remote still works. Tap 👁 in the corner to show it	Semua disembunyikan, remote tetap berfungsi. Ketuk 👁 di pojok untuk menampilkannya
+Everything is hidden, the remote still works. To show it, tap the eye icon in the top right corner	Semua disembunyikan, remote tetap berfungsi. Untuk menampilkannya, ketuk ikon mata di pojok kanan atas
 FEED	FEED
 Fast	Cepat
 Faster	Lebih cepat
@@ -247,6 +249,7 @@ Not now	Lain kali
 Not showing up?	Tidak muncul?
 Nothing	Tidak ada
 Nothing (mode ③ only)	Tidak ada (hanya mode ③)
+Nothing found	Tidak ada yang ditemukan
 Nothing found. On the other device tap “Make visible” in Too-Touch, then tap “Search again” here.	Tidak ditemukan apa pun. Di perangkat lain, ketuk “Jadikan terlihat” di Too-Touch, lalu ketuk “Cari lagi” di sini.
 Nothing goes to the internet or to the developer. Data travels only between your devices, encrypted. You can turn it off at any time in Settings → Accessibility.	Tidak ada yang dikirim ke internet atau ke developer. Data hanya berpindah antar-perangkat Anda, dalam bentuk terenkripsi. Anda dapat menonaktifkannya kapan saja di Setelan → Aksesibilitas.
 Notifs	Notifikasi
@@ -400,6 +403,7 @@ The field has no Enter action	Kolom tidak memiliki tindakan Enter
 The phone becomes its Bluetooth mouse and keyboard	Ponsel menjadi mouse dan keyboard Bluetooth-nya
 The phone is already paired with “{0}” as a plain phone — the computer won't see a mouse this way.\n1. On the computer, remove this phone from the Bluetooth list: “{1}” and, if present, “Bluetooth LE Device…”.\n2. On the phone, forget “{0}” in Bluetooth settings and come back here.	Ponsel sudah disambungkan dengan “{0}” sebagai ponsel biasa — dengan begitu komputer tidak akan melihat mouse.\n1. Di komputer, hapus ponsel ini dari daftar Bluetooth: “{1}” dan, jika ada, “Bluetooth LE Device…”.\n2. Di ponsel, lupakan “{0}” di setelan Bluetooth lalu kembali ke sini.
 The remote keeps the last minute of touches — if a gesture misbehaves, send the recording	Remote menyimpan sentuhan selama satu menit terakhir — jika gestur tidak berfungsi dengan benar, kirim rekamannya
+The remote now rotates only with the Rotate button	Remote sekarang hanya berputar dengan tombol “Putar”
 The remote now rotates only with the ⟳ button	Remote sekarang hanya berputar dengan tombol ⟳
 The screen device needs Android {0} or newer	Perangkat layar memerlukan Android {0} atau yang lebih baru
 The screen disconnected the remote	Layar memutuskan remote
@@ -448,6 +452,7 @@ Turn the screen off or on	Matikan atau nyalakan layar
 Turn the screen off — the volume keys will flip the feed	Matikan layar — tombol volume akan menggeser feed
 Two buttons in the top right corner, always visible:\n☀ — the phone's screen as dim as possible (gestures work); again — brightness as before\n👁 — hide everything on the remote: it stays on, gestures, volume and the link work, only ☀ and 👁 remain; tap 👁 to bring it all back\na dot by 👁: amber — reconnecting, red — no link\nlink lost — two long buzzes, back — one short	Dua tombol di pojok kanan atas, selalu terlihat:\n☀ — layar ponsel seredup mungkin (gestur tetap berfungsi); sekali lagi — kecerahan seperti semula\n👁 — sembunyikan semua di remote: remote tetap menyala, gestur, volume, dan koneksi berfungsi, hanya ☀ dan 👁 yang tersisa; ketuk 👁 untuk menampilkan semuanya lagi\ntitik di samping 👁: oranye — menghubungkan ulang, merah — tidak ada koneksi\nkoneksi terputus — dua getaran panjang, tersambung lagi — satu pendek
 Two phones	Dua ponsel
+Two zones	Dua zona
 Two-finger flick left ←	Geser cepat dua jari ke kiri ←
 Two-finger flick right →	Geser cepat dua jari ke kanan →
 Two-finger tap	Ketuk dua jari
@@ -495,6 +500,8 @@ Your phone as a Bluetooth trackpad and keyboard for a computer, Mac or TV	Ponsel
 Your phone becomes a trackpad and keyboard for a computer, Mac or TV. Nothing to install there.	Ponsel Anda menjadi trackpad dan keyboard untuk komputer, Mac, atau TV. Tidak perlu menginstal apa pun di sana.
 a picture of the screen, only while Mini screen is on;	gambar layar, hanya saat Layar mini aktif;
 auto	otomatis
+battery {0}%	baterai {0}%
+charging	mengisi daya
 checking…	memeriksa…
 down	turun
 flipped while the screen was off: {0}	video yang dilewati saat layar mati: {0}

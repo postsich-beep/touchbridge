@@ -40,7 +40,8 @@ object C {
     const val LINE = 0xFF2E3238.toInt()
     const val TEXT = 0xFFFFFFFF.toInt()
     const val DIM = 0xFFA9AFB8.toInt()
-    const val FAINT = 0xFF7A848F.toInt()
+    /** Третий тон (подсказки в полях, подпись версии): #838D98 — не ниже 4.5:1 и на фоне, и на окнах #1F232A (WCAG AA). */
+    const val FAINT = 0xFF838D98.toInt()
     const val ACCENT = 0xFF4D82FF.toInt()
     const val OK = 0xFF4BE08A.toInt()
     const val WARN = 0xFFFFC44D.toInt()
@@ -275,6 +276,8 @@ object Ui {
     }
 
     fun scroll(ctx: Context, content: View): ScrollView = ScrollView(ctx).apply {
+        // постоянный id: Android сам сохраняет и возвращает место прокрутки при повороте экрана
+        id = ua.touchbridge.R.id.tt_scroll
         isFillViewport = true
         setBackgroundColor(C.BG)
         addView(content, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
@@ -305,6 +308,8 @@ object Ui {
             if (onClick != null) {
                 background = pressable(rounded(0, 12f, ctx))
                 isClickable = true
+                // и для внешней клавиатуры / TalkBack: строка — одна цель с заголовком и описанием
+                isFocusable = true
                 setOnClickListener { onClick() }
             }
         }
@@ -322,7 +327,8 @@ object Ui {
         return r
     }
 
-    fun toast(ctx: Context, s: String) = Toast.makeText(ctx, s, Toast.LENGTH_SHORT).show()
+    /** Длинную весть (подсказку с шагами) за 2 секунды не дочитать — ей 3,5 с. */
+    fun toast(ctx: Context, s: String) = Toast.makeText(ctx, s, if (s.length > 40) Toast.LENGTH_LONG else Toast.LENGTH_SHORT).show()
 
     /**
      * Android 15+ при target 35+ рисует окно под строкой состояния и навигацией («от края до края»), цвет полос

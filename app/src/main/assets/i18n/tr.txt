@@ -3,6 +3,7 @@
 1 finger — pointer · tap — click\nTwo-finger tap — right click\nTwo fingers — scroll\nTap twice and slide — drag	1 parmak — imleç · dokunma — tıklama\nİki parmakla dokunma — sağ tık\nİki parmak — kaydırma\nİki kez dokunup kaydırma — sürükleme
 1. Install Too-Touch on both devices (any Android phone or tablet).\n2. On the one you want to control, choose “Screen” and enable the control service.\n3. On the other, choose “Remote” — it finds the screen over Bluetooth or Wi‑Fi.\n4. Enter the code shown on the screen. Next time just open the app on both.	1. Too-Touch uygulamasını iki cihaza da yükleyin (herhangi bir Android telefon veya tablet).\n2. Kontrol etmek istediğiniz cihazda “Ekran” rolünü seçin ve kontrol hizmetini açın.\n3. Diğerinde “Kumanda” rolünü seçin — ekranı Bluetooth veya Wi‑Fi üzerinden bulur.\n4. Ekranda görünen kodu girin. Sonraki seferlerde uygulamayı iki cihazda da açmanız yeterli.
 1. Install Too-Touch on both devices (any Android phone or tablet).\n2. On the one you want to control, choose “Screen” and enable the control service.\n3. On the other, choose “Touchpad” — it finds the screen over Bluetooth or Wi‑Fi.\n4. Enter the code shown on the screen. Next time just open the app on both.	1. Too-Touch uygulamasını iki cihaza da yükleyin (herhangi bir Android telefon veya tablet).\n2. Kontrol etmek istediğiniz cihazda “Ekran” rolünü seçin ve kontrol hizmetini açın.\n3. Diğerinde “Dokunmatik yüzey” rolünü seçin — ekranı Bluetooth veya Wi‑Fi üzerinden bulur.\n4. Ekranda görünen kodu girin. Sonraki seferlerde uygulamayı iki cihazda da açmanız yeterli.
+1. On this phone choose “Computer trackpad”.\n2. On the computer, Mac or TV open Bluetooth settings and add the device “Too-Touch”.\n3. If the computer asks you to confirm, confirm. After that it connects by itself. Nothing to install on the computer.	1. Bu telefonda “Bilgisayar için izleme paneli”ni seçin.\n2. Bilgisayarda, Mac'te veya TV'de Bluetooth ayarlarını açın ve “Too-Touch” cihazını ekleyin.\n3. Bilgisayar onay isterse onaylayın. Sonrasında kendiliğinden bağlanır. Bilgisayara hiçbir şey kurmanız gerekmez.
 2 fingers: short flick ↑↓ — one step, slide — content follows\nflick → — back · ← — forward · pinch — zoom	2 parmak: kısa hızlı kaydırma ↑↓ — bir adım, sürükleme — içerik parmakları izler\nhızlı kaydırma → — geri · ← — ileri · sıkıştırma — yakınlaştırma
 2 zones	2 bölge
 3- and 4-finger gestures are in Pro	3 ve 4 parmak hareketleri Pro'da
@@ -130,6 +131,7 @@ Enter the code on the touchpad	Kodu dokunmatik yüzeye girin
 Entries: {0}. Nothing personal: no text, codes or addresses	Kayıt: {0}. Kişisel bir şey yok: metin, kod ve adres yok
 Error	Hata
 Everything is hidden, the remote still works. Tap 👁 in the corner to show it	Her şey gizlendi, kumanda çalışmaya devam ediyor. Göstermek için köşedeki 👁 simgesine dokunun
+Everything is hidden, the remote still works. To show it, tap the eye icon in the top right corner	Her şey gizlendi, kumanda çalışmaya devam ediyor. Göstermek için sağ üst köşedeki göz simgesine dokunun
 FEED	AKIŞ
 Fast	Hızlı
 Faster	Daha hızlı
@@ -247,6 +249,7 @@ Not now	Şimdi değil
 Not showing up?	Görünmüyor mu?
 Nothing	Hiçbiri
 Nothing (mode ③ only)	Hiçbiri (yalnızca ③ modu)
+Nothing found	Hiçbir şey bulunamadı
 Nothing found. On the other device tap “Make visible” in Too-Touch, then tap “Search again” here.	Hiçbir şey bulunamadı. Diğer cihazda Too-Touch'ta “Görünür yap” düğmesine, ardından burada “Tekrar ara” düğmesine dokunun.
 Nothing goes to the internet or to the developer. Data travels only between your devices, encrypted. You can turn it off at any time in Settings → Accessibility.	İnternete veya geliştiriciye hiçbir şey gönderilmez. Veriler yalnızca cihazlarınız arasında, şifrelenmiş olarak aktarılır. Hizmeti istediğiniz zaman Ayarlar → Erişilebilirlik bölümünden kapatabilirsiniz.
 Notifs	Bildirimler
@@ -400,6 +403,7 @@ The field has no Enter action	Alanın Enter işlemi yok
 The phone becomes its Bluetooth mouse and keyboard	Telefon onun Bluetooth faresi ve klavyesi olur
 The phone is already paired with “{0}” as a plain phone — the computer won't see a mouse this way.\n1. On the computer, remove this phone from the Bluetooth list: “{1}” and, if present, “Bluetooth LE Device…”.\n2. On the phone, forget “{0}” in Bluetooth settings and come back here.	Telefon “{0}” ile zaten sıradan bir telefon olarak eşleştirilmiş — bilgisayar bu şekilde fare görmez.\n1. Bilgisayarda bu telefonu Bluetooth listesinden kaldırın: “{1}” ve varsa “Bluetooth LE Device…”.\n2. Telefonda Bluetooth ayarlarından “{0}” cihazını unutun ve buraya dönün.
 The remote keeps the last minute of touches — if a gesture misbehaves, send the recording	Kumanda son bir dakikadaki dokunmaları saklar — bir hareket hatalı çalışırsa kaydı gönderin
+The remote now rotates only with the Rotate button	Kumanda artık yalnızca “Döndür” düğmesiyle döner
 The remote now rotates only with the ⟳ button	Kumanda artık yalnızca ⟳ düğmesiyle döner
 The screen device needs Android {0} or newer	Ekran cihazında Android {0} veya üstü gerekir
 The screen disconnected the remote	Ekran, kumandanın bağlantısını kesti
@@ -448,6 +452,7 @@ Turn the screen off or on	Ekranı kapat veya aç
 Turn the screen off — the volume keys will flip the feed	Ekranı kapatın — ses tuşları akışı kaydıracak
 Two buttons in the top right corner, always visible:\n☀ — the phone's screen as dim as possible (gestures work); again — brightness as before\n👁 — hide everything on the remote: it stays on, gestures, volume and the link work, only ☀ and 👁 remain; tap 👁 to bring it all back\na dot by 👁: amber — reconnecting, red — no link\nlink lost — two long buzzes, back — one short	Sağ üst köşede her zaman görünen iki düğme:\n☀ — telefonun ekranı olabildiğince kararır (hareketler çalışır); tekrar — parlaklık eski haline döner\n👁 — kumandadaki her şeyi gizler: ekran açık kalır, hareketler, ses ve bağlantı çalışır, yalnızca ☀ ve 👁 kalır; her şeyi geri getirmek için 👁 simgesine dokunun\n👁 yanındaki nokta: turuncu — yeniden bağlanıyor, kırmızı — bağlantı yok\nbağlantı koptu — iki uzun titreşim, geri geldi — bir kısa
 Two phones	İki telefon
+Two zones	İki bölge
 Two-finger flick left ←	İki parmakla sola hızlı kaydırma ←
 Two-finger flick right →	İki parmakla sağa hızlı kaydırma →
 Two-finger tap	İki parmakla dokunma
@@ -495,6 +500,8 @@ Your phone as a Bluetooth trackpad and keyboard for a computer, Mac or TV	Telefo
 Your phone becomes a trackpad and keyboard for a computer, Mac or TV. Nothing to install there.	Telefonunuz bilgisayar, Mac veya TV için dokunmatik yüzey ve klavye olur. O cihaza hiçbir şey yüklemeniz gerekmez.
 a picture of the screen, only while Mini screen is on;	ekranın görüntüsü — yalnızca Mini ekran açıkken;
 auto	otomatik
+battery {0}%	pil %{0}
+charging	şarj oluyor
 checking…	denetleniyor…
 down	kısma
 flipped while the screen was off: {0}	ekran kapalıyken geçilen video: {0}

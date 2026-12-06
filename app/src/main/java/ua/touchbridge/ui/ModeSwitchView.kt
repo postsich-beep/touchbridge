@@ -56,6 +56,8 @@ class ModeSwitchView(ctx: Context) : View(ctx) {
     private val icons = HashMap<String, IconDrawable>()
 
     private val radius: Float get() = (if (vertical) 15f else 18f) * d
+    /** 11 sp с учётом размера шрифта в настройках телефона. */
+    private val labelPx: Float get() = android.util.TypedValue.applyDimension(android.util.TypedValue.COMPLEX_UNIT_SP, 11f, resources.displayMetrics)
     /** Длина ячейки вдоль ряда/колонки; кнопки-действия короче, перед ними зазор. */
     private fun lenOf(it: Item): Float = (if (vertical) (if (it.action) 50f else 56f) else (if (it.action) 64f else 74f)) * d
     private val gap: Float get() = 10f * d
@@ -148,10 +150,11 @@ class ModeSwitchView(ctx: Context) : View(ctx) {
                 }
             }
             if (withLabels) {
-                label.textSize = (if (vertical) 9.5f else 10.5f) * d
+                // подпись — наименьший размер шкалы (11) и с крупным шрифтом системы, но не выше 13 dp: над ней круг
+                label.textSize = minOf(labelPx, 13f * d)
                 val room = r.width() - 4 * d
                 val w = label.measureText(it.label)
-                if (w > room) label.textSize = maxOf(label.textSize * room / w, 8f * d)
+                if (w > room) label.textSize = maxOf(label.textSize * room / w, 9f * d)
                 label.color = if (on) C.TEXT else C.DIM
                 label.alpha = (255 * dim).toInt()
                 val txt = android.text.TextUtils.ellipsize(it.label, label, room, android.text.TextUtils.TruncateAt.END).toString()
