@@ -26,6 +26,13 @@ object Pro {
         internal set
     /** Pro включён только благодаря пробному периоду. */
     val inTrial: Boolean get() = !owned && trialDaysLeft > 0
+    /** Длина пробного периода в сборке для Play. */
+    const val TRIAL_DAYS = 10
+    /** Пробный Pro закончился, а человек ещё не видел сообщения об этом (показать один раз). */
+    @Volatile var trialEndedUnseen = false
+        internal set
+    /** Сообщение об окончании пробного показано — больше не показывать. Реализует пробный период. */
+    fun markTrialEndSeen(ctx: Context) { trialEndedUnseen = false }
     /** Цена из Play в валюте покупателя («$2.99», «109 ₴»); null — ещё не знаем. */
     @Volatile var price: String? = null
         internal set
