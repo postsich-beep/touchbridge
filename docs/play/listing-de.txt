@@ -1,62 +1,56 @@
 ### TITLE (≤30)
-TouchBridge: Handy-Touchpad
+Too-Touch: Touchpad & Maus
 
 ### SHORT (≤80)
-Handy als Touchpad: Fernbedienung für ein zweites Handy, Trackpad für den PC
+Handy als Bluetooth-Maus und Touchpad für PC, Laptop und TV. Ohne PC-Software
 
 ### FULL (≤4000)
-Machen Sie Ihr Smartphone zum Touchpad. Steuern Sie ein Smartphone oder Tablet auf dem Ständer bequem vom Sofa aus: scrollen, Cursor bewegen, tippen, schreiben und diktieren, ohne seinen Bildschirm zu berühren. Oder nutzen Sie Ihr Smartphone als Trackpad im Mac-Stil und als Tastatur für Computer oder TV.
+Too-Touch macht Ihr Smartphone zum kabellosen Touchpad und zur Maus für Computer, Laptop oder Fernseher. Verbindung per Bluetooth, auf dem Computer muss nichts installiert werden: Er erkennt das Smartphone als normale Bluetooth-Maus. Funktioniert mit Windows, macOS, Linux, ChromeOS und Android TV.
 
-FERNBEDIENUNG FÜR SMARTPHONE ODER TABLET
-• TouchBridge auf beiden Geräten installieren.
-• Auf dem zu steuernden Gerät „Bildschirm“ wählen und den Steuerungsdienst erlauben.
-• Auf dem anderen Gerät „Touchpad“ wählen. Es findet den Bildschirm per Bluetooth oder im selben Wi-Fi.
-• Den 6-stelligen Code vom Bildschirm eingeben. Danach verbinden sich die Geräte automatisch.
+EINMAL VERBINDEN
+• In der App „Trackpad für den Computer“ öffnen.
+• Am Computer ein Bluetooth-Gerät hinzufügen und „Too-Touch“ wählen. Die Kopplung auf beiden Bildschirmen bestätigen.
+• Beim nächsten Mal einfach die App öffnen: Der Computer verbindet sich von selbst.
 
-VIER STEUERUNGSARTEN
-1 Bildschirm: Das Touchpad bildet den Bildschirm ab. Tippen, wischen und halten Sie genau dort, wo Sie wollen.
-2 Maus: ein Cursor wie am Laptop. Zweimal tippen zum Klicken, halten für langes Drücken, ziehen, mit zwei Fingern scrollen.
-3 Feed: für vertikale Kurzvideo-Feeds. Wischen nach oben – nächstes Video, nach unten – vorheriges, zweimal tippen – Like, Finger halten – 2× Tempo.
-Zwei Zonen: Bildschirm und Maus nebeneinander, für ein quer gehaltenes Smartphone.
+ENTHALTEN
+• Ein flüssiger Zeiger, genau wie in Pro.
+• Tippen zum Klicken, mit zwei Fingern tippen für Rechtsklick.
+• Scrollen mit zwei Fingern.
+• Ein Computer.
+• Die Fernbedienung für ein zweites Smartphone (siehe unten).
 
-FERNBEDIENUNG FÜR DIE HOSENTASCHE
-• Die Lautstärketasten blättern im Feed – auch bei ausgeschaltetem Display.
-• Gesteuerten Bildschirm per Tastendruck abdunkeln oder alles auf dem Touchpad ausblenden.
-• Zurück, Start, letzte Apps, Benachrichtigungen, Schnelleinstellungen, Lautstärke, Wiedergabe/Pause, Bildschirm sperren/aufwecken.
-• Kacheln für Lieblingsaktionen, App-Starter, Sprachbefehle, Texteingabe per Tastatur oder Diktat.
+TOO-TOUCH PRO: EINMALKAUF
+Pro kaufen Sie einmal und behalten es. Kein Abo. Ein Kauf gilt auf allen Ihren Geräten mit demselben Google-Konto.
+• Gesten mit drei und vier Fingern: Fensterübersicht, Desktops, App-Wechsel – so, wie Ihr System es vorsieht. Zoomen durch Zusammenziehen, Ziehen mit drei Fingern.
+• Flüssiges Scrollen mit Schwung.
+• Tastatur und Spracheingabe: Auf dem Smartphone tippen oder diktieren, der Text erscheint am Computer. Layouts: Englisch, Deutsch, Französisch, Russisch, Ukrainisch. Tastenkürzel: Kopieren, Einfügen, Rückgängig, Tabs, Screenshot, Sperren.
+• Mehrere Computer: PC, Laptop und TV gekoppelt lassen und wechseln.
+• Feineinstellungen: Zeiger- und Scrollgeschwindigkeit, Gestenprofile für macOS, Windows, Linux und TV, eigene Aktion für jede Geste.
+Erst ausprobieren: Beim ersten Start sind alle Pro-Funktionen 10 Tage lang an. Nichts zu kündigen. Danach bleibt alles Enthaltene, Pro können Sie jederzeit kaufen.
 
-TRACKPAD FÜR COMPUTER, MAC ODER TV
-Ihr Smartphone verbindet sich per Bluetooth als Maus und Tastatur – ohne Installation auf dem Computer.
-• Ein Finger bewegt den Zeiger, Tippen klickt, Tippen mit zwei Fingern ist ein Rechtsklick, zwei Finger scrollen.
-• Zweimal tippen und gleiten zum Ziehen. Text eingeben und diktieren (Layouts: Englisch, Deutsch, Französisch, Russisch, Ukrainisch).
-• Für Windows, macOS, Linux, Chromebooks und Android TV (nicht jedes Smartphone unterstützt den Bluetooth-Mausmodus).
+FERNBEDIENUNG FÜR EIN ZWEITES SMARTPHONE ODER TABLET
+Stellen Sie ein Smartphone oder Tablet auf einen Ständer und steuern Sie es vom Sofa aus mit einem anderen Smartphone.
+• Too-Touch auf beiden Geräten installieren: auf dem gesteuerten „Bildschirm“ wählen, auf dem anderen „Fernbedienung“. Den 6-stelligen Code vom Bildschirm eingeben; danach verbinden sich die Geräte von selbst.
+• Drei Steuerungsarten: Bildschirm (das Touchpad bildet den Bildschirm ab), Maus (Zeiger wie am Laptop) und Feed (eine Wischbewegung = ein Kurzvideo).
+• Zurück, Start, letzte Apps, Lautstärke, Pause, Sperre; Kacheln, App-Liste, Sprachbefehle, Texteingabe.
 
-TOUCHBRIDGE PRO (EINMALKAUF)
-• Gesten mit drei und vier Fingern für Fenster, Desktops und Apps – wie auf Ihrem System gewohnt.
-• Scrollen mit Schwung und Zoomen durch Zusammenziehen.
-• Mit drei Fingern ziehen, wie auf dem Mac.
-• Profile für macOS, Windows, Linux und TV mit eigener Aktion für jede Geste.
-• Tastenkürzel: Kopieren, Einfügen, Rückgängig, Tabs, Screenshot, Sperren.
-Ein Kauf gilt auf allen Ihren Geräten mit demselben Google-Konto.
-
-DATENSCHUTZ VON GRUND AUF
+DATENSCHUTZ
 • Keine Konten, keine Server, keine Werbung, keine Analyse.
-• Direkte Verbindung per Bluetooth oder im lokalen Wi-Fi, Ende-zu-Ende-verschlüsselt; das Koppeln erfordert einen Code.
-• Nichts wird ins Internet oder an den Entwickler gesendet.
+• Ihre Geräte verbinden sich direkt per Bluetooth oder in Ihrem eigenen WLAN. Die Verbindung zwischen Smartphones ist verschlüsselt, das Koppeln erfordert einen Code.
+• Was Sie tippen und tun, geht weder ins Internet noch an den Entwickler. Käufe wickelt Google Play ab.
 
 ÜBER DEN DIENST FÜR BEDIENUNGSHILFEN
-TouchBridge nutzt auf dem gesteuerten Gerät (Bildschirm) die Android Accessibility Service API (Bedienungshilfen), um die Fingertipps, Wischgesten, Scrollbewegungen, Texteingaben und Systemaktionen auszuführen, die Sie vom Touchpad senden. Außerdem liest die App das Textfeld, in das Sie tippen (niemals Passwörter), die Liste der installierten Apps, wenn Sie den App-Starter öffnen, und kurz den sichtbaren Text, um zu bestätigen, dass im Feed weitergeblättert wurde. Diese Daten gehen nur verschlüsselt an Ihr eigenes gekoppeltes Touchpad und werden weder gespeichert noch anderswohin gesendet. Der Dienst handelt nie von selbst. Die App erklärt dies ausführlich und bittet um Ihre Zustimmung, bevor der Dienst aktiviert wird. Das Trackpad für Computer nutzt diesen Dienst nicht.
+Too-Touch nutzt die Android Accessibility Service API (Bedienungshilfen) nur auf dem gesteuerten Gerät (Rolle „Bildschirm“), um die Fingertipps, Wischgesten, Scrollbewegungen, Texteingaben und Systemaktionen auszuführen, die Sie von der Fernbedienung senden. Außerdem liest der Dienst das Textfeld, in das Sie tippen (niemals Passwörter), die Liste der installierten Apps, wenn Sie sie auf der Fernbedienung öffnen, und kurz den sichtbaren Text, um zu bestätigen, dass im Feed weitergeblättert wurde. Diese Daten gehen nur verschlüsselt an Ihre eigene gekoppelte Fernbedienung und werden weder gespeichert noch anderswohin gesendet. Der Dienst handelt nie von selbst. Die App erklärt dies ausführlich und bittet um Ihre Zustimmung, bevor der Dienst eingeschaltet wird. Das Trackpad für den Computer nutzt diesen Dienst nicht.
 
 VORAUSSETZUNGEN
-• Fernbedienung: zwei Android-Smartphones oder -Tablets; das gesteuerte Gerät ab Android 7.0, einige Funktionen ab Android 9 oder 11.
-• Computer: ein Smartphone ab Android 9 mit Bluetooth-Mausunterstützung und ein Computer, Mac oder TV mit Bluetooth.
+• Trackpad für den Computer: ein Smartphone ab Android 9, das als Bluetooth-Maus arbeiten kann (nicht jedes kann das), und ein Computer oder TV mit Bluetooth.
+• Fernbedienung: zwei Android-Geräte. Das gesteuerte braucht Android 7.0 oder neuer, einige Funktionen Android 9 oder 11.
 
-TouchBridge funktioniert mit jeder App und ist mit keiner davon verbunden.
+Too-Touch funktioniert mit jeder App und ist mit keiner davon verbunden.
 
 ### WHATS_NEW (≤500)
-Neu in 1.2:
-• Trackpad für Computer, Mac oder TV – mit Gesten im Mac-Stil in TouchBridge Pro
-• 6-stelliger Kopplungscode
-• 15 neue Sprachen
-• Aktualisiert für Android 16
-• Klare Erklärung, worauf der Steuerungsdienst zugreifen kann – angezeigt, bevor Sie ihn einschalten
+Too-Touch ist jetzt bei Google Play:
+• Bluetooth-Touchpad und Maus für Computer oder TV, ohne Installation auf dem Computer
+• Too-Touch Pro als Einmalkauf: Gesten mit mehreren Fingern, Tastatur und Spracheingabe, mehrere Computer. In den ersten 10 Tagen sind alle Pro-Funktionen eingeschaltet
+• Fernbedienung für ein zweites Smartphone oder Tablet
+• 18 Sprachen

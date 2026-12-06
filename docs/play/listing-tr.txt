@@ -1,65 +1,57 @@
 ### TITLE (≤30)
-TouchBridge: Dokunmatik Yüzey
+Too-Touch: touchpad ve fare
 
 ### SHORT (≤80)
-Telefonunuz dokunmatik yüzey: telefona kumanda, bilgisayara fare ve klavye
+Telefonunuz PC ve TV için Bluetooth fare ve touchpad olsun. PC'ye kurulum yok
 
 ### FULL (≤4000)
-Telefonunuzu dokunmatik yüzeye dönüştürün: ikinci bir telefonu veya tableti elinizden kontrol edin ya da telefonu bilgisayar veya TV için Mac tarzı dokunmatik yüzey ve klavye olarak kullanın.
+Too-Touch telefonunuzu bilgisayar, dizüstü bilgisayar veya televizyon için kablosuz bir touchpad'e (izleme paneli) ve fareye dönüştürür. Bluetooth ile bağlanır ve bilgisayara hiçbir şey kurmanız gerekmez: bilgisayar telefonu sıradan bir Bluetooth fare olarak görür. Windows, macOS, Linux, ChromeOS ve Android TV ile çalışır.
 
-Bir cihazı standa, masaya veya TV'nin yanına koyun ve koltuktan kontrol edin: ekranına dokunmadan videoları kaydırın, imleci hareket ettirin, dokunun, yazın ve dikte edin.
+BİR KEZ BAĞLAYIN
+• Uygulamada "Bilgisayar için izleme paneli"ni açın.
+• Bilgisayarda bir Bluetooth cihazı ekleyin ve "Too-Touch"ı seçin. Eşleştirmeyi iki ekranda da onaylayın.
+• Sonraki seferde uygulamayı açmanız yeterli: bilgisayar kendiliğinden bağlanır.
 
-BAŞKA BİR TELEFON VEYA TABLET İÇİN KUMANDA
-• TouchBridge'i iki cihaza da yükleyin.
-• Kontrol edilecek cihazda "Ekran" rolünü seçin ve TouchBridge kontrol hizmetine izin verin.
-• Diğer cihazda "Dokunmatik yüzey" rolünü seçin. Ekranı Bluetooth veya aynı Wi-Fi ağı üzerinden bulur.
-• Ekrandaki 6 haneli kodu girin. Sonraki seferlerde cihazlar kendiliğinden bağlanır.
+DAHİL OLANLAR
+• Akıcı bir imleç, Pro'dakiyle tamamen aynı.
+• Dokunarak tıklama, iki parmakla dokunarak sağ tıklama.
+• İki parmakla kaydırma.
+• Bir bilgisayar.
+• İkinci bir telefon için kumanda (aşağıda).
 
-DÖRT KONTROL MODU
-1 Ekran modu: dokunmatik yüzey ekranın haritasıdır. Tam istediğiniz yere dokunun, kaydırın, basılı tutun.
-2 Fare modu: dizüstü bilgisayardaki gibi imleç. Çift dokunma tıklar, basılı tutma uzun basmadır; sürükleyin, iki parmakla kaydırın.
-3 Akış modu: dikey kısa video akışları için. Yukarı her kaydırma sonraki video, aşağı önceki; çift dokunma beğenir, basılı tutulan parmak 2× hız verir.
-İki bölge: bir yanda ekran, diğer yanda fare; yan tutulan telefon için.
+TOO-TOUCH PRO: TEK SEFERLİK SATIN ALMA
+Pro'yu bir kez satın alırsınız ve sizde kalır. Abonelik yok. Tek satın alma, aynı Google hesabıyla kullandığınız tüm cihazlarınızda geçerlidir.
+• Üç ve dört parmak hareketleri: pencere genel görünümü, masaüstleri, uygulama değiştirme; sisteminizde nasıl çalışıyorsa öyle. Kıstırarak yakınlaştırma, üç parmakla sürükleme.
+• Ataletli akıcı kaydırma.
+• Klavye ve sesle yazma: telefonda yazın veya dikte edin, metin bilgisayarda görünsün. Düzenler: İngilizce, Almanca, Fransızca, Rusça, Ukraynaca. Kısayollar: kopyala, yapıştır, geri al, sekmeler, ekran görüntüsü, kilitle.
+• Birden fazla bilgisayar: PC, dizüstü ve TV eşli kalır, aralarında geçiş yaparsınız.
+• İnce ayarlar: imleç ve kaydırma hızı, macOS, Windows, Linux ve TV için hareket profilleri, her hareket için kendi eyleminiz.
+Önce deneyin: Too-Touch'ı ilk açtığınızda tüm Pro özellikleri 10 gün boyunca açıktır. İptal edilecek bir şey yoktur. Sonrasında dahil olan her şey kalır, Pro'yu istediğiniz zaman satın alabilirsiniz.
 
-CEBİNİZDE BİLE ÇALIŞAN KUMANDA
-• Kumandanın ses tuşları, ekranı kapalıyken bile akışı kaydırır.
-• Kontrol edilen ekranı tek düğmeyle karartın veya kumandadaki her şeyi gizleyin.
-• Geri, Ana ekran, Son uygulamalar, bildirimler, hızlı ayarlar, ses, oynat/duraklat, ekran kilidi ve uyandırma.
-• Sık kullanılan işlemler için kutular, simgeli uygulama başlatıcı ve basit sesli komutlar.
-• Klavyeyle yazın veya dikte edin: metin, Ekran'daki alana gider.
+İKİNCİ TELEFON VEYA TABLET İÇİN KUMANDA
+Bir telefonu veya tableti standa koyun ve kanepeden başka bir telefonla kontrol edin.
+• Too-Touch'ı iki cihaza da kurun: kontrol ettiğinizde "Ekran"ı, diğerinde "Kumanda"yı seçin. Ekranda görünen 6 haneli kodu girin; sonraki seferde kendiliğinden bağlanırlar.
+• Üç mod: Ekran (touchpad ekranın haritasıdır), Fare (dizüstündeki gibi imleç) ve Akış (bir kaydırma = bir kısa video).
+• Geri, Ana ekran, son uygulamalar, bildirimler, ses, oynat/duraklat, ekran kilidi; favori eylem kutucukları, uygulama listesi, sesli komutlar, metin girişi.
+• Kumandanın ses tuşları, kumandanın ekranı kapalıyken bile akışta geçiş yapar.
 
-BİLGİSAYAR, MAC VEYA TV İÇİN DOKUNMATİK YÜZEY
-Telefon, Bluetooth ile fare ve klavye olarak bağlanır; bilgisayara hiçbir şey yüklenmez.
-• Tek parmak imleci taşır, dokunma tıklar, iki parmakla dokunma sağ tıktır, iki parmak kaydırır.
-• Sürüklemek için iki kez dokunup kaydırın. Metin yazın ve dikte edin (İngilizce, Almanca, Fransızca, Rusça, Ukraynaca düzen).
-• Windows, macOS, Linux, Chromebook ve Android TV ile çalışır (Android 9+; her telefon Bluetooth fare modunu desteklemez).
-
-TOUCHBRIDGE PRO (TEK SEFERLİK SATIN ALMA)
-• Pencere, masaüstü ve uygulama yönetimi için üç ve dört parmak hareketleri.
-• Eylemsizlikli kaydırma ve sıkıştırarak yakınlaştırma.
-• Mac'teki gibi üç parmakla sürükleme.
-• macOS, Windows, Linux ve TV profilleri; her harekete kendi eyleminizi atayın.
-• Kısayollar: kopyala, yapıştır, geri al, sekmeler, ekran görüntüsü, kilitle.
-Tek satın alma, aynı Google hesabını kullanan tüm cihazlarınızda geçerlidir.
-
-GİZLİLİK EN BAŞTAN TASARIMDA
+GİZLİLİK
 • Hesap yok, sunucu yok, reklam yok, analiz yok.
-• Cihazlar doğrudan Bluetooth veya yerel Wi-Fi üzerinden bağlanır. Bağlantı uçtan uca şifrelidir, eşleme kod gerektirir.
-• İnternete veya geliştiriciye hiçbir şey gönderilmez.
+• Cihazlarınız doğrudan Bluetooth ile veya kendi Wi-Fi ağınız üzerinden konuşur. Telefonlar arasındaki bağlantı şifrelidir ve eşleştirme için kod gerekir.
+• Yazdıklarınız ve yaptıklarınız asla internete veya geliştiriciye gönderilmez. Satın almaları Google Play yürütür.
 
 ERİŞİLEBİLİRLİK HİZMETİ HAKKINDA
-TouchBridge, dokunmatik yüzeyinizden gönderdiğiniz dokunma, kaydırma, metin girişi ve sistem işlemlerini gerçekleştirmek için kontrol edilen cihazda (Ekran) Android Erişilebilirlik Hizmeti API'sini kullanır. Ayrıca yazı yazdığınız metin alanını (şifreleri asla), uygulama başlatıcıyı açtığınızda yüklü uygulamaların listesini ve bir akış adımının gerçekleştiğini doğrulamak için ekranda görünen metni kısa bir süreliğine okur. Bu veriler yalnızca kendi eşlenmiş dokunmatik yüzeyinize, şifrelenmiş olarak gider; saklanmaz ve başka hiçbir yere gönderilmez. Hizmet hiçbir zaman kendi başına işlem yapmaz. Uygulama bunu ayrıntılı olarak açıklar ve hizmet açılmadan önce onayınızı ister. Bilgisayar için dokunmatik yüzey özelliği Erişilebilirlik Hizmeti'ni kullanmaz.
+Too-Touch, Android Erişilebilirlik Hizmeti API'sini yalnızca kontrol edilen cihazda ("Ekran" rolü) kullanır; kumandanızdan gönderdiğiniz dokunmaları, kaydırmaları, metin girişini ve sistem eylemlerini gerçekleştirmek için. Ayrıca yazdığınız metin alanını (asla şifreleri değil), kumandada açtığınızda yüklü uygulamaların listesini ve bir videonun geçtiğini doğrulamak için kısa bir an görünen metni okur. Bu veriler yalnızca şifreli olarak kendi eşleştirilmiş kumandanıza gider; hiçbir yerde saklanmaz ve başka yere gönderilmez. Hizmet asla kendiliğinden hareket etmez. Uygulama bunu ayrıntılı olarak açıklar ve hizmet açılmadan önce onayınızı ister. Bilgisayar için izleme paneli erişilebilirlik hizmetini kullanmaz.
 
 GEREKSİNİMLER
-• Kumanda modu: iki Android telefon veya tablet. Kontrol edilen cihazda Android 7.0+ gerekir; bazı özellikler Android 9 veya 11 ister.
-• Bilgisayar modu: Bluetooth fare desteği olan Android 9+ bir telefon ve Bluetooth'lu bir bilgisayar, Mac veya TV.
+• Bilgisayar için izleme paneli: Bluetooth fare olarak çalışabilen (her telefon çalışamaz) Android 9 veya üzeri bir telefon ve Bluetooth'lu bir bilgisayar veya TV.
+• Kumanda: iki Android cihaz. Kontrol edilen cihaz Android 7.0 veya üzerini gerektirir; bazı özellikler Android 9 veya 11 gerektirir.
 
-TouchBridge her uygulamayla çalışır ve hiçbiriyle bağlantılı değildir.
+Too-Touch her uygulamayla çalışır ve hiçbiriyle bağlantılı değildir.
 
 ### WHATS_NEW (≤500)
-1.2 sürümündeki yenilikler:
-• Bilgisayarınız, Mac'iniz veya TV'niz için dokunmatik yüzey — TouchBridge Pro'da Mac tarzı hareketlerle
-• 6 haneli eşleme kodu
-• 15 yeni dil
-• Android 16 için güncellendi
-• Kontrol hizmetinin nelere erişebildiğine dair, hizmeti açmadan önce gösterilen açık bir açıklama
+Too-Touch artık Google Play'de:
+• Bilgisayar veya TV için Bluetooth touchpad ve fare, bilgisayara kurulum yok
+• Too-Touch Pro, tek seferlik satın alma: çok parmaklı hareketler, klavye ve sesle yazma, birden fazla bilgisayar. İlk 10 gün tüm Pro özellikleri açık
+• İkinci bir telefon veya tablet için kumanda
+• 18 dil
