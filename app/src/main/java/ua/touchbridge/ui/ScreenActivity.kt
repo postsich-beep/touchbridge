@@ -40,7 +40,7 @@ class ScreenActivity : Base() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         prefs.role = "screen"
-        val col = Ui.column(this, 20f)
+        val col = Ui.column(this)
         val head = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
         logo = LogoView(this)
         head.addView(logo, LinearLayout.LayoutParams(dpi(84f), dpi(84f)))

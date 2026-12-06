@@ -3,19 +3,19 @@
     <color name="ic_bg_start">#16263A</color>
     <color name="ic_bg_end">#06080C</color>
     <style name="Theme.TB" parent="android:Theme.Material.NoActionBar">
-        <item name="android:windowBackground">@android:color/black</item>
-        <item name="android:colorBackground">@android:color/black</item>
-        <item name="android:statusBarColor">@android:color/black</item>
-        <item name="android:navigationBarColor">@android:color/black</item>
-        <item name="android:colorAccent">#3BE0FF</item>
-        <item name="android:colorPrimary">#000000</item>
-        <item name="android:colorPrimaryDark">#000000</item>
+        <item name="android:windowBackground">@color/tt_bg</item>
+        <item name="android:colorBackground">@color/tt_bg</item>
+        <item name="android:statusBarColor">@color/tt_bg</item>
+        <item name="android:navigationBarColor">@color/tt_bg</item>
+        <item name="android:colorAccent">@color/tt_accent</item>
+        <item name="android:colorPrimary">@color/tt_bg</item>
+        <item name="android:colorPrimaryDark">@color/tt_bg</item>
         <item name="android:textColorPrimary">#FFFFFF</item>
     </style>
-    <!-- Диалоги: фон карточки и фирменный голубой на кнопках (вместо бирюзы Material по умолчанию) -->
+    <!-- Диалоги: фон карточки и фирменный синий на кнопках (вместо бирюзы Material по умолчанию) -->
     <style name="Theme.TB.Dialog" parent="android:Theme.Material.Dialog.Alert">
-        <item name="android:colorAccent">#3BE0FF</item>
-        <item name="android:colorBackground">#181C22</item>
+        <item name="android:colorAccent">@color/tt_accent</item>
+        <item name="android:colorBackground">@color/tt_card</item>
         <item name="android:textColorPrimary">#FFFFFF</item>
     </style>
     <style name="Theme.TB.Transparent" parent="android:Theme.Translucent.NoTitleBar">

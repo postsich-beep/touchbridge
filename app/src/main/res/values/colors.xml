@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Цвета приложения (решение 06.12.2026: всё на тёмном фоне). В коде — те же значения в объекте C (Ui.kt). -->
+<resources>
+    <color name="tt_bg">#0B0D10</color>
+    <color name="tt_card">#1A1D23</color>
+    <color name="tt_accent">#4D82FF</color>
+</resources>

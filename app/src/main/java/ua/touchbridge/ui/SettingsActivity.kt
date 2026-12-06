@@ -33,7 +33,7 @@ class SettingsActivity : Base() {
     }
 
     private fun build() {
-        col = Ui.column(this, 18f)
+        col = Ui.column(this)
         col.add(Ui.title(this, tr("Настройки", "Налаштування", "Settings")))
 
         col.add(sectionTitle(tr("Тач-панель", "Тач-панель", "Touchpad")))

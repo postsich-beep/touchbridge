@@ -21,7 +21,7 @@ import ua.touchbridge.ui.Ui.add
 class ConsentActivity : Base() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        val col = Ui.column(this, 24f)
+        val col = Ui.column(this)
         col.add(Ui.icon(this, "screen_role", 48f, C.ACCENT).apply { (layoutParams as LinearLayout.LayoutParams).gravity = Gravity.START }, 8f)
         col.add(Ui.title(this, tr("Разрешите Too-Touch управлять этим устройством", "Дозвольте Too-Touch керувати цим пристроєм", "Allow Too-Touch to control this device")), 16f)
         col.add(Ui.text(this, tr(
