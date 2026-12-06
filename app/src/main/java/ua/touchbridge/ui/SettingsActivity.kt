@@ -18,24 +18,68 @@ import ua.touchbridge.core.trf
 import ua.touchbridge.ui.Ui.add
 import ua.touchbridge.update.Updater
 
-/** Все настройки: тач-панель, жесты, плитки, голос, экран, лаборатория, обновления. */
+/**
+ * Все настройки: пульт, кнопки громкости, плитки, жесты, голос, экран, компьютер, лаборатория, приложение.
+ * 1.7: разделы роли этого телефона — первыми (компьютер не прячется в «Лаборатории»); выбор в списке
+ * и возврат на экран не сбрасывают прокрутку наверх; место прокрутки переживает поворот.
+ */
 class SettingsActivity : Base() {
     private lateinit var col: LinearLayout
+    private var scroll: android.widget.ScrollView? = null
+    /** Куда прокрутить после пересборки (поворот экрана). */
+    private var restoreY = 0
+    private var resumedOnce = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        restoreY = savedInstanceState?.getInt(KEY_SCROLL) ?: 0
         build()
     }
 
     override fun onResume() {
         super.onResume()
-        if (::col.isInitialized) build()
+        // первый показ уже собран в onCreate; дальше — пересобрать (могли сменить роль, плитки, язык)
+        if (resumedOnce) build() else resumedOnce = true
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putInt(KEY_SCROLL, scroll?.scrollY ?: 0)
     }
 
     private fun build() {
+        val y = scroll?.scrollY ?: restoreY
+        restoreY = 0
         col = Ui.column(this)
         col.add(Ui.title(this, tr("Настройки", "Налаштування", "Settings")))
 
+        // сначала — то, чем этот телефон занят сейчас
+        val blocks: List<() -> Unit> = when (prefs.role) {
+            "computer" -> listOf({ computerBlock() }, { padBlock() }, { screenBlock() })
+            "screen" -> listOf({ screenBlock() }, { padBlock() }, { computerBlock() })
+            else -> listOf({ padBlock() }, { screenBlock() }, { computerBlock() })
+        }
+        for (b in blocks) b()
+        labBlock()
+        appBlock()
+        col.add(footer())
+        val sv = Ui.scroll(this, col)
+        scroll = sv
+        setContentView(sv)
+        if (y > 0) sv.post { sv.scrollTo(0, y) }
+    }
+
+    /** Тачпад для компьютера: свои настройки — отдельным экраном. */
+    private fun computerBlock() {
+        col.add(sectionTitle(tr("Компьютер", "Комп'ютер", "Computer")))
+        col.add(Ui.row(this, "laptop", tr("Тачпад для компьютера", "Тачпад для комп'ютера", "Computer trackpad"),
+            tr("Телефон — тачпад и клавиатура для компьютера, Mac или ТВ по Bluetooth", "Телефон — тачпад і клавіатура для комп'ютера, Mac або ТВ через Bluetooth", "Your phone as a Bluetooth trackpad and keyboard for a computer, Mac or TV"), Ui.icon(this, "chevron", 20f, C.DIM)) {
+            startActivity(Intent(this, ComputerSettingsActivity::class.java))
+        })
+    }
+
+    /** Пульт: курсор, касания, кнопки телефона, плитки, жесты, голос. */
+    private fun padBlock() {
         col.add(sectionTitle(tr("Пульт", "Пульт", "Remote")))
         col.add(slider(tr("Скорость курсора", "Швидкість курсора", "Cursor speed"), 0.5f, 4f, prefs.speed) { prefs.speed = it })
         col.add(slider(tr("Ускорение", "Прискорення", "Acceleration"), 0f, 2f, prefs.accel) { prefs.accel = it })
@@ -50,35 +94,6 @@ class SettingsActivity : Base() {
                 "Tap — home, up — recents, down — notifications. Off: a stray touch won't throw you out of the app"), prefs.threeFingers) { prefs.threeFingers = it })
         col.add(switch(tr("Вибрация", "Вібрація", "Vibration"), tr("Отклик на нажатия и жесты", "Відгук на натискання й жести", "Feedback for clicks and gestures"), prefs.haptics) { prefs.haptics = it })
         col.add(switch(tr("Подсказки жестов", "Підказки жестів", "Gesture hints"), null, prefs.hints) { prefs.hints = it })
-        col.add(sectionTitle(tr("Кнопки громкости пульта", "Кнопки гучності пульта", "Remote volume keys")))
-        col.add(switch(tr("В ① и ② — громкость экрана", "В ① і ② — гучність екрана", "In ① and ② — the screen's volume"),
-            tr("Кнопки громкости этого телефона меняют громкость экрана", "Кнопки гучності цього телефона змінюють гучність екрана", "This phone's volume keys change the screen's volume"), prefs.volumeKeys) { prefs.volumeKeys = it })
-        col.add(switch(tr("Кнопки громкости листают ленту в ③", "Кнопки гучності гортають стрічку в ③", "Volume keys flip the feed in ③"),
-            tr("Вниз — следующее видео, вверх — предыдущее. Можно совсем не смотреть на пульт",
-                "Вниз — наступне відео, вгору — попереднє. Можна взагалі не дивитися на пульт",
-                "Down — next video, up — previous. No need to look at the remote"), prefs.feedVolumeKeys) { prefs.feedVolumeKeys = it })
-        col.add(switch(tr("Экран пульта погашен — громкость листает ленту", "Екран пульта згашено — гучність гортає стрічку", "Remote screen off — volume keys flip the feed"),
-            tr("В любом режиме: погасите экран кнопкой питания — связь держится, каждое нажатие — одно видео с вибрацией. Без нажатий 20 мин пульт отключится сам",
-                "У будь-якому режимі: згасіть екран кнопкою живлення — зв'язок тримається, кожне натискання — одне відео з вібрацією. Без натискань 20 хв пульт відключиться сам",
-                "In any mode: turn the screen off with the power key — the link stays, each press is one video with a buzz. Disconnects after 20 min without presses"),
-            prefs.screenOffFeed) { prefs.screenOffFeed = it })
-        col.add(switch(tr("Громче — следующее видео", "Гучніше — наступне відео", "Volume up — next video"),
-            tr("Выключено: тише — следующее, громче — предыдущее", "Вимкнено: тихіше — наступне, гучніше — попереднє", "Off: volume down — next, up — previous"),
-            prefs.volSwap) { prefs.volSwap = it })
-        // 1.2: без готового списка чужих брендов — человек сам пишет, какое приложение открывать
-        col.add(Ui.row(this, null, tr("Плитка «Лента» открывает", "Плитка «Стрічка» відкриває", "The Feed tile opens"),
-            prefs.feedApp.ifEmpty { tr("Ничего (только режим ③)", "Нічого (лише режим ③)", "Nothing (mode ③ only)") }, Ui.icon(this, "chevron", 20f, C.DIM)) {
-            val input = android.widget.EditText(this).apply {
-                setTextColor(C.TEXT); setText(prefs.feedApp); hint = tr("Название приложения на экране", "Назва застосунку на екрані", "App name on the screen device")
-            }
-            AlertDialog.Builder(this, ua.touchbridge.R.style.Theme_TB_Dialog)
-                .setTitle(tr("Плитка «Лента» открывает", "Плитка «Стрічка» відкриває", "The Feed tile opens"))
-                .setView(android.widget.FrameLayout(this).apply { setPadding(dpi(20f), dpi(8f), dpi(20f), 0); addView(input) })
-                .setPositiveButton("OK") { _, _ -> prefs.feedApp = input.text.toString().trim(); build() }
-                .setNeutralButton(tr("Ничего", "Нічого", "Nothing")) { _, _ -> prefs.feedApp = ""; build() }
-                .setNegativeButton(tr("Отмена", "Скасувати", "Cancel"), null).show()
-        })
-        col.add(sectionTitle(tr("Пульт", "Пульт", "Remote")))
         // пульт держит связь при погашенном экране — на Xiaomi фоновые ограничения могут её усыплять
         if (Build.VERSION.SDK_INT >= 23) {
             val pm = getSystemService(POWER_SERVICE) as android.os.PowerManager
@@ -115,6 +130,22 @@ class SettingsActivity : Base() {
             tr("Горизонтальный пульт. Выключено: слева мышь, справа экран", "Горизонтальний пульт. Вимкнено: ліворуч миша, праворуч екран",
                 "Sideways remote. Off: mouse on the left, screen on the right"), prefs.swapZones) { prefs.swapZones = it })
 
+        col.add(sectionTitle(tr("Кнопки громкости пульта", "Кнопки гучності пульта", "Remote volume keys")))
+        col.add(switch(tr("В ① и ② — громкость экрана", "В ① і ② — гучність екрана", "In ① and ② — the screen's volume"),
+            tr("Кнопки громкости этого телефона меняют громкость экрана", "Кнопки гучності цього телефона змінюють гучність екрана", "This phone's volume keys change the screen's volume"), prefs.volumeKeys) { prefs.volumeKeys = it })
+        col.add(switch(tr("Кнопки громкости листают ленту в ③", "Кнопки гучності гортають стрічку в ③", "Volume keys flip the feed in ③"),
+            tr("Вниз — следующее видео, вверх — предыдущее. Можно совсем не смотреть на пульт",
+                "Вниз — наступне відео, вгору — попереднє. Можна взагалі не дивитися на пульт",
+                "Down — next video, up — previous. No need to look at the remote"), prefs.feedVolumeKeys) { prefs.feedVolumeKeys = it })
+        col.add(switch(tr("Экран пульта погашен — громкость листает ленту", "Екран пульта згашено — гучність гортає стрічку", "Remote screen off — volume keys flip the feed"),
+            tr("В любом режиме: погасите экран кнопкой питания — связь держится, каждое нажатие — одно видео с вибрацией. Без нажатий 20 мин пульт отключится сам",
+                "У будь-якому режимі: згасіть екран кнопкою живлення — зв'язок тримається, кожне натискання — одне відео з вібрацією. Без натискань 20 хв пульт відключиться сам",
+                "In any mode: turn the screen off with the power key — the link stays, each press is one video with a buzz. Disconnects after 20 min without presses"),
+            prefs.screenOffFeed) { prefs.screenOffFeed = it })
+        col.add(switch(tr("Громче — следующее видео", "Гучніше — наступне відео", "Volume up — next video"),
+            tr("Выключено: тише — следующее, громче — предыдущее", "Вимкнено: тихіше — наступне, гучніше — попереднє", "Off: volume down — next, up — previous"),
+            prefs.volSwap) { prefs.volSwap = it })
+
         col.add(sectionTitle(tr("Плитки", "Плитки", "Tiles")))
         col.add(Ui.row(this, "edit", tr("Набор и порядок плиток", "Набір і порядок плиток", "Tile set and order"),
             tr("Добавляйте и убирайте, как плитки в шторке", "Додавайте й прибирайте, як плитки в шторці", "Add and remove like quick-settings tiles"), Ui.icon(this, "chevron", 20f, C.DIM)) {
@@ -122,6 +153,19 @@ class SettingsActivity : Base() {
         })
         col.add(choice(tr("Рядов плиток сверху", "Рядів плиток згори", "Top tile rows"), listOf("1" to "1", "2" to "2", "3" to "3"), prefs.tileRows.toString()) { prefs.tileRows = it.toInt() })
         col.add(switch(tr("Подписи под плитками", "Підписи під плитками", "Tile labels"), null, prefs.tileLabels) { prefs.tileLabels = it })
+        // 1.2: без готового списка чужих брендов — человек сам пишет, какое приложение открывать
+        col.add(Ui.row(this, null, tr("Плитка «Лента» открывает", "Плитка «Стрічка» відкриває", "The Feed tile opens"),
+            prefs.feedApp.ifEmpty { tr("Ничего (только режим ③)", "Нічого (лише режим ③)", "Nothing (mode ③ only)") }, Ui.icon(this, "chevron", 20f, C.DIM)) {
+            val input = android.widget.EditText(this).apply {
+                setTextColor(C.TEXT); setText(prefs.feedApp); hint = tr("Название приложения на экране", "Назва застосунку на екрані", "App name on the screen device")
+            }
+            AlertDialog.Builder(this, ua.touchbridge.R.style.Theme_TB_Dialog)
+                .setTitle(tr("Плитка «Лента» открывает", "Плитка «Стрічка» відкриває", "The Feed tile opens"))
+                .setView(android.widget.FrameLayout(this).apply { setPadding(dpi(20f), dpi(8f), dpi(20f), 0); addView(input) })
+                .setPositiveButton("OK") { _, _ -> prefs.feedApp = input.text.toString().trim(); build() }
+                .setNeutralButton(tr("Ничего", "Нічого", "Nothing")) { _, _ -> prefs.feedApp = ""; build() }
+                .setNegativeButton(tr("Отмена", "Скасувати", "Cancel"), null).show()
+        })
 
         col.add(sectionTitle(tr("Жесты", "Жести", "Gestures")))
         for (g in Gest.values()) {
@@ -134,7 +178,10 @@ class SettingsActivity : Base() {
             prefs.voiceLang) { prefs.voiceLang = it })
         col.add(switch(tr("Вставлять сразу", "Вставляти одразу", "Insert right away"),
             tr("Сказанное сразу появляется на экране (можно отменить)", "Сказане одразу з'являється на екрані (можна скасувати)", "Speech goes straight to the screen (undo available)"), prefs.voiceAutoInsert) { prefs.voiceAutoInsert = it })
+    }
 
+    /** Этот телефон как экран: курсор и поведение на управляемом телефоне. */
+    private fun screenBlock() {
         col.add(sectionTitle(tr("Этот телефон как экран", "Цей телефон як екран", "This device as the screen")))
         col.add(choice(tr("Размер курсора", "Розмір курсора", "Cursor size"),
             listOf("0" to tr("Маленький", "Малий", "Small"), "1" to tr("Средний", "Середній", "Medium"), "2" to tr("Большой", "Великий", "Large")),
@@ -154,7 +201,9 @@ class SettingsActivity : Base() {
             tr("После включения экрана провести вверх (без PIN-кода)", "Після ввімкнення екрана провести вгору (без PIN-коду)", "Swipe up after waking (no PIN)"), prefs.swipeUnlock) { prefs.swipeUnlock = it })
         col.add(switch(tr("Подключение по Wi‑Fi", "Підключення через Wi‑Fi", "Wi‑Fi connections"),
             tr("Кроме Bluetooth, ждать панель в той же сети Wi‑Fi", "Окрім Bluetooth, чекати панель у тій самій мережі", "Also accept the pad on the same Wi‑Fi"), prefs.lanEnabled) { prefs.lanEnabled = it })
+    }
 
+    private fun labBlock() {
         col.add(sectionTitle(tr("Лаборатория", "Лабораторія", "Lab")))
         col.add(slider(tr("Мини-экран: кадров в секунду", "Міні-екран: кадрів за секунду", "Mini screen: frames per second"), 0.5f, 3f, prefs.previewFps) { prefs.previewFps = it })
         col.add(switch(tr("Записывать жесты", "Записувати жести", "Record gestures"),
@@ -166,11 +215,9 @@ class SettingsActivity : Base() {
             if (!it) ua.touchbridge.pad.GestureLog.clear()
         })
         col.add(Ui.row(this, "touch", tr("Отправить запись жестов", "Надіслати запис жестів", "Send gesture recording"), null) { shareGestures() })
-        col.add(Ui.row(this, "laptop", tr("Тачпад для компьютера", "Тачпад для комп'ютера", "Computer trackpad"),
-            tr("Телефон — тачпад и клавиатура для компьютера, Mac или ТВ по Bluetooth", "Телефон — тачпад і клавіатура для комп'ютера, Mac або ТВ через Bluetooth", "Your phone as a Bluetooth trackpad and keyboard for a computer, Mac or TV"), Ui.icon(this, "chevron", 20f, C.DIM)) {
-            startActivity(Intent(this, ComputerSettingsActivity::class.java))
-        })
+    }
 
+    private fun appBlock() {
         col.add(sectionTitle(tr("Приложение", "Застосунок", "App")))
         col.add(choice(tr("Язык", "Мова", "Language"),
             listOf("auto" to tr("Как в системе", "Як у системі", "System")) + L.LANGS.entries.map { it.key to it.value },
@@ -204,13 +251,11 @@ class SettingsActivity : Base() {
             ua.touchbridge.core.Events.clear()
             ua.touchbridge.core.Events.log("app", "log cleared")
             Ui.toast(this, tr("Журнал очищен", "Журнал очищено", "Log cleared"))
-            recreate()
+            build()
         })
         col.add(Ui.row(this, "check", tr("Политика конфиденциальности", "Політика конфіденційності", "Privacy policy"), null) { openUrl(ConsentActivity.PRIVACY_URL) })
-        col.add(Ui.row(this, "help", tr("Как пользоваться", "Як користуватися", "How to use"), null) { info("Too-Touch", Help.howItWorks + "\n\n" + Help.touchGestures + "\n\n" + Help.gestures + "\n\n" + Help.feedGestures + "\n\n" + Help.hidden) })
+        col.add(Ui.row(this, "help", tr("Как пользоваться", "Як користуватися", "How to use"), null) { info("Too-Touch", Help.overview + "\n\n" + Help.touchGestures + "\n\n" + Help.gestures + "\n\n" + Help.feedGestures + "\n\n" + Help.hidden) })
         col.add(Ui.row(this, "lab", tr("Исходный код и вопросы", "Вихідний код і питання", "Source code and issues"), "GitHub") { openUrl(repoUrl()) })
-        col.add(footer())
-        setContentView(Ui.scroll(this, col))
     }
 
     /** «Чёрный ящик»: запись последней минуты касаний — текстом в любой мессенджер или почту. */
@@ -285,4 +330,8 @@ class SettingsActivity : Base() {
 
     @Suppress("unused")
     private val center = Gravity.CENTER
+
+    companion object {
+        private const val KEY_SCROLL = "scrollY"
+    }
 }

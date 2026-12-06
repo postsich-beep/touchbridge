@@ -3,6 +3,7 @@
 1 finger — pointer · tap — click\nTwo-finger tap — right click\nTwo fingers — scroll\nTap twice and slide — drag	1本指 — ポインタ · タップ — クリック\n2本指でタップ — 右クリック\n2本指 — スクロール\n2回タップしてスライド — ドラッグ
 1. Install Too-Touch on both devices (any Android phone or tablet).\n2. On the one you want to control, choose “Screen” and enable the control service.\n3. On the other, choose “Remote” — it finds the screen over Bluetooth or Wi‑Fi.\n4. Enter the code shown on the screen. Next time just open the app on both.	1. 両方の端末に Too-Touch をインストールします（Android のスマートフォンやタブレットならどれでも可）。\n2. 操作したい端末で「画面」を選び、操作サービスをオンにします。\n3. もう1台で「リモコン」を選ぶと、Bluetooth または Wi‑Fi で画面を見つけます。\n4. 画面に表示されたコードを入力します。次回からは両方でアプリを開くだけです。
 1. Install Too-Touch on both devices (any Android phone or tablet).\n2. On the one you want to control, choose “Screen” and enable the control service.\n3. On the other, choose “Touchpad” — it finds the screen over Bluetooth or Wi‑Fi.\n4. Enter the code shown on the screen. Next time just open the app on both.	1. 両方の端末に Too-Touch をインストールします（Android のスマートフォンやタブレットならどれでも可）。\n2. 操作したい端末で「画面」を選び、操作サービスをオンにします。\n3. もう1台で「タッチパッド」を選ぶと、Bluetooth または Wi‑Fi で画面を見つけます。\n4. 画面に表示されたコードを入力します。次回からは両方でアプリを開くだけです。
+1. On this phone choose “Computer trackpad”.\n2. On the computer, Mac or TV open Bluetooth settings and add the device “Too-Touch”.\n3. If the computer asks you to confirm, confirm. After that it connects by itself. Nothing to install on the computer.	1. このスマートフォンで「パソコン用トラックパッド」を選びます。\n2. パソコン、Mac、またはテレビで Bluetooth 設定を開き、デバイス「Too-Touch」を追加します。\n3. パソコンで確認を求められたら承認します。その後は自動で接続します。パソコンには何もインストール不要です。
 2 fingers: short flick ↑↓ — one step, slide — content follows\nflick → — back · ← — forward · pinch — zoom	2本指：短くフリック ↑↓ — 1ステップ、スライド — 内容が指についてくる\nフリック → — 戻る · ← — 進む · ピンチ — ズーム
 2 zones	2ゾーン
 3- and 4-finger gestures are in Pro	3本指・4本指ジェスチャーは Pro の機能です
@@ -130,6 +131,7 @@ Enter the code on the touchpad	タッチパッドでコードを入力してく�
 Entries: {0}. Nothing personal: no text, codes or addresses	記録: {0} 件。個人的な情報はありません（文字・コード・アドレスなし）
 Error	エラー
 Everything is hidden, the remote still works. Tap 👁 in the corner to show it	すべて非表示になりましたが、リモコンは動作しています。表示するには隅の 👁 をタップしてください
+Everything is hidden, the remote still works. To show it, tap the eye icon in the top right corner	すべて非表示になりましたが、リモコンは動作しています。表示するには右上の目のアイコンをタップしてください
 FEED	フィード
 Fast	速い
 Faster	やや速い
@@ -247,6 +249,7 @@ Not now	後で
 Not showing up?	表示されない場合
 Nothing	なし
 Nothing (mode ③ only)	なし（モード③のみ）
+Nothing found	見つかりません
 Nothing found. On the other device tap “Make visible” in Too-Touch, then tap “Search again” here.	見つかりませんでした。もう1台の端末の Too-Touch で「検出可能にする」をタップしてから、ここで「再検索」をタップしてください。
 Nothing goes to the internet or to the developer. Data travels only between your devices, encrypted. You can turn it off at any time in Settings → Accessibility.	インターネットやデベロッパーには何も送信されません。データは暗号化され、お使いの端末間でのみやり取りされます。設定 → ユーザー補助 でいつでもオフにできます。
 Notifs	通知
@@ -400,6 +403,7 @@ The field has no Enter action	この入力欄には Enter 操作がありませ�
 The phone becomes its Bluetooth mouse and keyboard	スマートフォンが Bluetooth マウスとキーボードになります
 The phone is already paired with “{0}” as a plain phone — the computer won't see a mouse this way.\n1. On the computer, remove this phone from the Bluetooth list: “{1}” and, if present, “Bluetooth LE Device…”.\n2. On the phone, forget “{0}” in Bluetooth settings and come back here.	このスマートフォンは「{0}」と通常のスマートフォンとして既にペアリングされています。このままではパソコンにマウスとして認識されません。\n1. パソコンの Bluetooth 一覧からこのスマートフォンを削除します：「{1}」と、あれば「Bluetooth LE Device…」。\n2. スマートフォンの Bluetooth 設定で「{0}」の登録を解除し、ここに戻ります。
 The remote keeps the last minute of touches — if a gesture misbehaves, send the recording	リモコンが直近1分間のタッチを記録します。ジェスチャーがうまく動かないときは記録を送信してください
+The remote now rotates only with the Rotate button	リモコンの向きは「回転」ボタンでのみ変わるようになりました
 The remote now rotates only with the ⟳ button	リモコンの向きは ⟳ ボタンでのみ変わるようになりました
 The screen device needs Android {0} or newer	画面側の端末に Android {0} 以降が必要です
 The screen disconnected the remote	画面側がリモコンを切断しました
@@ -448,6 +452,7 @@ Turn the screen off or on	画面をオフ/オンにする
 Turn the screen off — the volume keys will flip the feed	画面をオフにすると音量ボタンでフィードを送れます
 Two buttons in the top right corner, always visible:\n☀ — the phone's screen as dim as possible (gestures work); again — brightness as before\n👁 — hide everything on the remote: it stays on, gestures, volume and the link work, only ☀ and 👁 remain; tap 👁 to bring it all back\na dot by 👁: amber — reconnecting, red — no link\nlink lost — two long buzzes, back — one short	右上の2つのボタンは常に表示されます：\n☀ — スマートフォンの画面をできるだけ暗くする（ジェスチャーは使えます）。もう一度押すと元の明るさに戻る\n👁 — リモコンの表示をすべて隠す：画面はオンのままで、ジェスチャー・音量・接続も有効。☀ と 👁 だけが残り、👁 をタップすると元に戻る\n👁 の横の点：オレンジ — 再接続中、赤 — 未接続\n接続が切れると長い振動が2回、復帰すると短い振動が1回
 Two phones	スマホ2台で
+Two zones	2ゾーン
 Two-finger flick left ←	2本指で左にフリック ←
 Two-finger flick right →	2本指で右にフリック →
 Two-finger tap	2本指でタップ
@@ -495,6 +500,8 @@ Your phone as a Bluetooth trackpad and keyboard for a computer, Mac or TV	スマ
 Your phone becomes a trackpad and keyboard for a computer, Mac or TV. Nothing to install there.	スマートフォンがパソコン、Mac、テレビ用のトラックパッド兼キーボードになります。相手側には何もインストールする必要はありません。
 a picture of the screen, only while Mini screen is on;	画面の映像（「ミニ画面」がオンのときのみ）
 auto	自動
+battery {0}%	バッテリー {0}%
+charging	充電中
 checking…	確認中…
 down	ダウン
 flipped while the screen was off: {0}	画面オフ中に送った動画：{0}本

@@ -137,8 +137,8 @@ class TextOps(private val svc: AccessibilityService) {
 
     companion object {
         val NO_FIELD: String get() = tr(
-            "Нет активного поля ввода — дважды тапните по полю",
-            "Немає активного поля — двічі тапніть по полю",
+            "Нет активного поля ввода — сначала дважды нажмите на поле",
+            "Немає активного поля — спершу двічі натисніть на поле",
             "No active text field — double-tap a field first",
         )
 

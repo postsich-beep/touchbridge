@@ -131,6 +131,8 @@ abstract class Base : Activity() {
     fun footer(): TextView = Ui.text(this, "Too-Touch " + BuildConfig.VERSION_NAME + " · GitHub", 12f, C.FAINT).apply {
         gravity = Gravity.CENTER
         setPadding(0, dpi(20f), 0, dpi(8f))
+        // это ссылка: цель нажатия не меньше 48 dp
+        minHeight = dpi(48f)
         setOnClickListener { openUrl(repoUrl()) }
     }
 

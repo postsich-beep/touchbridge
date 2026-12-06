@@ -3,6 +3,7 @@
 1 finger — pointer · tap — click\nTwo-finger tap — right click\nTwo fingers — scroll\nTap twice and slide — drag	1 Finger – Zeiger · tippen – Klick\nMit zwei Fingern tippen – Rechtsklick\nZwei Finger – scrollen\nZweimal tippen und gleiten – ziehen
 1. Install Too-Touch on both devices (any Android phone or tablet).\n2. On the one you want to control, choose “Screen” and enable the control service.\n3. On the other, choose “Remote” — it finds the screen over Bluetooth or Wi‑Fi.\n4. Enter the code shown on the screen. Next time just open the app on both.	1. Installieren Sie Too-Touch auf beiden Geräten (beliebiges Android-Smartphone oder -Tablet).\n2. Wählen Sie auf dem Gerät, das gesteuert werden soll, „Bildschirm“ und aktivieren Sie den Steuerungsdienst.\n3. Wählen Sie auf dem anderen „Fernbedienung“ – sie findet den Bildschirm über Bluetooth oder Wi‑Fi.\n4. Geben Sie den Code ein, den der Bildschirm anzeigt. Beim nächsten Mal einfach die App auf beiden öffnen.
 1. Install Too-Touch on both devices (any Android phone or tablet).\n2. On the one you want to control, choose “Screen” and enable the control service.\n3. On the other, choose “Touchpad” — it finds the screen over Bluetooth or Wi‑Fi.\n4. Enter the code shown on the screen. Next time just open the app on both.	1. Installieren Sie Too-Touch auf beiden Geräten (beliebiges Android-Smartphone oder -Tablet).\n2. Wählen Sie auf dem Gerät, das gesteuert werden soll, „Bildschirm“ und aktivieren Sie den Steuerungsdienst.\n3. Wählen Sie auf dem anderen „Touchpad“ – es findet den Bildschirm über Bluetooth oder Wi‑Fi.\n4. Geben Sie den Code ein, den der Bildschirm anzeigt. Beim nächsten Mal einfach die App auf beiden öffnen.
+1. On this phone choose “Computer trackpad”.\n2. On the computer, Mac or TV open Bluetooth settings and add the device “Too-Touch”.\n3. If the computer asks you to confirm, confirm. After that it connects by itself. Nothing to install on the computer.	1. Wähle auf diesem Smartphone „Trackpad für den Computer“.\n2. Öffne am Computer, Mac oder TV die Bluetooth-Einstellungen und füge das Gerät „Too-Touch“ hinzu.\n3. Wenn der Computer um Bestätigung bittet, bestätige. Danach verbindet er sich von selbst. Auf dem Computer muss nichts installiert werden.
 2 fingers: short flick ↑↓ — one step, slide — content follows\nflick → — back · ← — forward · pinch — zoom	2 Finger: kurz wischen ↑↓ – ein Schritt, ziehen – Inhalt folgt\nwischen → – zurück · ← – vorwärts · zusammenziehen – Zoom
 2 zones	2 Zonen
 3- and 4-finger gestures are in Pro	Gesten mit 3 und 4 Fingern gibt es in Pro
@@ -130,6 +131,7 @@ Enter the code on the touchpad	Code auf dem Touchpad eingeben
 Entries: {0}. Nothing personal: no text, codes or addresses	Einträge: {0}. Nichts Persönliches: kein Text, keine Codes, keine Adressen
 Error	Fehler
 Everything is hidden, the remote still works. Tap 👁 in the corner to show it	Alles ist ausgeblendet, die Fernbedienung funktioniert weiter. Tippen Sie auf 👁 in der Ecke, um es wieder anzuzeigen
+Everything is hidden, the remote still works. To show it, tap the eye icon in the top right corner	Alles ist ausgeblendet, die Fernbedienung funktioniert weiter. Zum Anzeigen tippe oben rechts auf das Augensymbol
 FEED	FEED
 Fast	Schnell
 Faster	Etwas schneller
@@ -247,6 +249,7 @@ Not now	Jetzt nicht
 Not showing up?	Erscheint nicht?
 Nothing	Nichts
 Nothing (mode ③ only)	Nichts (nur Modus ③)
+Nothing found	Nichts gefunden
 Nothing found. On the other device tap “Make visible” in Too-Touch, then tap “Search again” here.	Nichts gefunden. Tippen Sie auf dem anderen Gerät in Too-Touch auf „Sichtbar machen“ und dann hier auf „Erneut suchen“.
 Nothing goes to the internet or to the developer. Data travels only between your devices, encrypted. You can turn it off at any time in Settings → Accessibility.	Nichts geht ins Internet oder an den Entwickler. Daten werden nur verschlüsselt zwischen Ihren Geräten übertragen. Sie können den Dienst jederzeit unter Einstellungen → Bedienungshilfen ausschalten.
 Notifs	Benachr.
@@ -400,6 +403,7 @@ The field has no Enter action	Das Feld hat keine Enter-Aktion
 The phone becomes its Bluetooth mouse and keyboard	Das Smartphone wird seine Bluetooth-Maus und -Tastatur
 The phone is already paired with “{0}” as a plain phone — the computer won't see a mouse this way.\n1. On the computer, remove this phone from the Bluetooth list: “{1}” and, if present, “Bluetooth LE Device…”.\n2. On the phone, forget “{0}” in Bluetooth settings and come back here.	Das Smartphone ist mit „{0}“ schon als normales Telefon gekoppelt – so sieht der Computer keine Maus.\n1. Entferne am Computer dieses Smartphone aus der Bluetooth-Liste: „{1}“ und, falls vorhanden, „Bluetooth LE Device…“.\n2. Entferne am Smartphone „{0}“ in den Bluetooth-Einstellungen und komm hierher zurück.
 The remote keeps the last minute of touches — if a gesture misbehaves, send the recording	Die Fernbedienung speichert die Berührungen der letzten Minute – wenn eine Geste falsch reagiert, senden Sie die Aufzeichnung
+The remote now rotates only with the Rotate button	Die Fernbedienung dreht sich jetzt nur noch mit der Taste „Drehen“
 The remote now rotates only with the ⟳ button	Die Fernbedienung dreht sich jetzt nur noch mit der Taste ⟳
 The screen device needs Android {0} or newer	Das Bildschirm-Gerät benötigt Android {0} oder höher
 The screen disconnected the remote	Der Bildschirm hat die Fernbedienung getrennt
@@ -448,6 +452,7 @@ Turn the screen off or on	Display aus- oder einschalten
 Turn the screen off — the volume keys will flip the feed	Display ausschalten – die Lautstärketasten blättern dann im Feed
 Two buttons in the top right corner, always visible:\n☀ — the phone's screen as dim as possible (gestures work); again — brightness as before\n👁 — hide everything on the remote: it stays on, gestures, volume and the link work, only ☀ and 👁 remain; tap 👁 to bring it all back\na dot by 👁: amber — reconnecting, red — no link\nlink lost — two long buzzes, back — one short	Zwei Tasten oben rechts, immer sichtbar:\n☀ – Display des Smartphones so dunkel wie möglich (Gesten funktionieren); erneut – Helligkeit wie zuvor\n👁 – alles auf der Fernbedienung ausblenden: Die Fernbedienung bleibt an, Gesten, Lautstärke und Verbindung funktionieren, nur ☀ und 👁 bleiben; auf 👁 tippen holt alles zurück\nPunkt neben 👁: orange – Verbindung wird wiederhergestellt, rot – keine Verbindung\nVerbindung weg – zweimal lang vibrieren, wieder da – einmal kurz
 Two phones	Zwei Telefone
+Two zones	Zwei Zonen
 Two-finger flick left ←	Zwei Finger nach links wischen ←
 Two-finger flick right →	Zwei Finger nach rechts wischen →
 Two-finger tap	Mit zwei Fingern tippen
@@ -495,6 +500,8 @@ Your phone as a Bluetooth trackpad and keyboard for a computer, Mac or TV	Ihr Sm
 Your phone becomes a trackpad and keyboard for a computer, Mac or TV. Nothing to install there.	Ihr Smartphone wird zu Trackpad und Tastatur für Computer, Mac oder TV. Dort muss nichts installiert werden.
 a picture of the screen, only while Mini screen is on;	ein Bild des Bildschirms, nur solange der Mini-Bildschirm aktiv ist;
 auto	auto
+battery {0}%	Akku {0} %
+charging	lädt
 checking…	wird geprüft…
 down	runter
 flipped while the screen was off: {0}	bei ausgeschaltetem Display geblättert: {0}

@@ -3,6 +3,7 @@
 1 finger — pointer · tap — click\nTwo-finger tap — right click\nTwo fingers — scroll\nTap twice and slide — drag	單指 — 移動指標 · 輕觸 — 點擊\n雙指輕觸 — 右鍵點擊\n雙指 — 捲動\n輕觸兩下並滑動 — 拖移
 1. Install Too-Touch on both devices (any Android phone or tablet).\n2. On the one you want to control, choose “Screen” and enable the control service.\n3. On the other, choose “Remote” — it finds the screen over Bluetooth or Wi‑Fi.\n4. Enter the code shown on the screen. Next time just open the app on both.	1. 在兩台裝置上安裝 Too-Touch（任何 Android 手機或平板電腦皆可）。\n2. 在要控制的裝置上選擇「螢幕」，並開啟控制服務。\n3. 在另一台裝置上選擇「遙控器」— 它會透過 Bluetooth 或 Wi‑Fi 找到螢幕端。\n4. 輸入螢幕上顯示的配對碼。下次只要在兩台裝置上開啟應用程式即可。
 1. Install Too-Touch on both devices (any Android phone or tablet).\n2. On the one you want to control, choose “Screen” and enable the control service.\n3. On the other, choose “Touchpad” — it finds the screen over Bluetooth or Wi‑Fi.\n4. Enter the code shown on the screen. Next time just open the app on both.	1. 在兩台裝置上安裝 Too-Touch（任何 Android 手機或平板電腦皆可）。\n2. 在要控制的裝置上選擇「螢幕」，並開啟控制服務。\n3. 在另一台裝置上選擇「觸控板」— 它會透過 Bluetooth 或 Wi‑Fi 找到螢幕端。\n4. 輸入螢幕上顯示的配對碼。下次只要在兩台裝置上開啟應用程式即可。
+1. On this phone choose “Computer trackpad”.\n2. On the computer, Mac or TV open Bluetooth settings and add the device “Too-Touch”.\n3. If the computer asks you to confirm, confirm. After that it connects by itself. Nothing to install on the computer.	1. 在這支手機上選擇「電腦觸控板」。\n2. 在電腦、Mac 或電視上開啟藍牙設定，新增裝置「Too-Touch」。\n3. 如果電腦要求確認，請確認。之後它會自動連線。電腦上不必安裝任何東西。
 2 fingers: short flick ↑↓ — one step, slide — content follows\nflick → — back · ← — forward · pinch — zoom	雙指：快速短滑 ↑↓ — 捲動一步，慢慢滑動 — 內容跟著移動\n快滑 → — 返回 · ← — 前進 · 雙指開合 — 縮放
 2 zones	雙區
 3- and 4-finger gestures are in Pro	三指和四指手勢是 Pro 功能
@@ -130,6 +131,7 @@ Enter the code on the touchpad	請在觸控板上輸入配對碼
 Entries: {0}. Nothing personal: no text, codes or addresses	記錄：{0} 筆。不含個人資料：沒有文字、代碼或位址
 Error	錯誤
 Everything is hidden, the remote still works. Tap 👁 in the corner to show it	所有內容都已隱藏，遙控器仍可正常使用。輕觸角落的 👁 即可重新顯示
+Everything is hidden, the remote still works. To show it, tap the eye icon in the top right corner	所有內容都已隱藏，遙控器仍可正常使用。輕觸右上角的眼睛圖示即可重新顯示
 FEED	短影音
 Fast	快
 Faster	稍快
@@ -247,6 +249,7 @@ Not now	暫時不要
 Not showing up?	沒有出現？
 Nothing	無
 Nothing (mode ③ only)	無（僅切換至模式 ③）
+Nothing found	找不到任何項目
 Nothing found. On the other device tap “Make visible” in Too-Touch, then tap “Search again” here.	找不到任何裝置。請在另一台裝置的 Too-Touch 中輕觸「設為可偵測」，然後在這裡輕觸「重新搜尋」。
 Nothing goes to the internet or to the developer. Data travels only between your devices, encrypted. You can turn it off at any time in Settings → Accessibility.	不會將任何資料傳送到網際網路或開發人員。資料只會以加密方式在您的裝置之間傳輸。您隨時可以在「設定 → 無障礙設定」中關閉這項服務。
 Notifs	通知
@@ -400,6 +403,7 @@ The field has no Enter action	此欄位沒有 Enter 動作
 The phone becomes its Bluetooth mouse and keyboard	手機會成為它的 Bluetooth 滑鼠和鍵盤
 The phone is already paired with “{0}” as a plain phone — the computer won't see a mouse this way.\n1. On the computer, remove this phone from the Bluetooth list: “{1}” and, if present, “Bluetooth LE Device…”.\n2. On the phone, forget “{0}” in Bluetooth settings and come back here.	這支手機已以一般手機的身分與「{0}」配對，這樣電腦不會把它辨識為滑鼠。\n1. 在電腦的藍牙清單中移除這支手機：「{1}」，如有「Bluetooth LE Device…」也一併移除。\n2. 在手機的 Bluetooth 設定中取消配對「{0}」，然後回到這裡。
 The remote keeps the last minute of touches — if a gesture misbehaves, send the recording	遙控器會保留最近一分鐘的觸控記錄 — 如果手勢運作異常，請傳送記錄
+The remote now rotates only with the Rotate button	遙控器現在只能透過「旋轉」按鈕旋轉
 The remote now rotates only with the ⟳ button	遙控器現在只能透過 ⟳ 按鈕旋轉
 The screen device needs Android {0} or newer	螢幕端裝置需要 Android {0} 以上版本
 The screen disconnected the remote	螢幕端已中斷與遙控器的連線
@@ -448,6 +452,7 @@ Turn the screen off or on	關閉或開啟螢幕
 Turn the screen off — the volume keys will flip the feed	關閉螢幕 — 音量鍵就能切換影片
 Two buttons in the top right corner, always visible:\n☀ — the phone's screen as dim as possible (gestures work); again — brightness as before\n👁 — hide everything on the remote: it stays on, gestures, volume and the link work, only ☀ and 👁 remain; tap 👁 to bring it all back\na dot by 👁: amber — reconnecting, red — no link\nlink lost — two long buzzes, back — one short	右上角有兩個按鈕，隨時都會顯示：\n☀ — 將螢幕端手機調到最暗（手勢仍可使用）；再按一次 — 恢復原本亮度\n👁 — 隱藏遙控器上的所有內容：螢幕保持開啟，手勢、音量和連線照常運作，只保留 ☀ 和 👁；輕觸 👁 即可全部恢復\n👁 旁的圓點：琥珀色 — 正在重新連線，紅色 — 沒有連線\n連線中斷 — 長震動兩次，恢復連線 — 短震動一次
 Two phones	兩支手機
+Two zones	雙區
 Two-finger flick left ←	雙指向左快滑 ←
 Two-finger flick right →	雙指向右快滑 →
 Two-finger tap	雙指輕觸
@@ -495,6 +500,8 @@ Your phone as a Bluetooth trackpad and keyboard for a computer, Mac or TV	將手
 Your phone becomes a trackpad and keyboard for a computer, Mac or TV. Nothing to install there.	手機會變成電腦、Mac 或電視的觸控板和鍵盤，對方無需安裝任何東西。
 a picture of the screen, only while Mini screen is on;	螢幕畫面，僅在「迷你螢幕」開啟時讀取；
 auto	自動
+battery {0}%	電量 {0}%
+charging	充電中
 checking…	正在檢查…
 down	下
 flipped while the screen was off: {0}	關閉螢幕期間已切換：{0}

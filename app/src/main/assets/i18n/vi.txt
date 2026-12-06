@@ -3,6 +3,7 @@
 1 finger — pointer · tap — click\nTwo-finger tap — right click\nTwo fingers — scroll\nTap twice and slide — drag	1 ngón — con trỏ · nhấn — nhấp\nNhấn hai ngón — nhấp chuột phải\nHai ngón — cuộn\nNhấn hai lần rồi trượt — kéo
 1. Install Too-Touch on both devices (any Android phone or tablet).\n2. On the one you want to control, choose “Screen” and enable the control service.\n3. On the other, choose “Remote” — it finds the screen over Bluetooth or Wi‑Fi.\n4. Enter the code shown on the screen. Next time just open the app on both.	1. Cài Too-Touch trên cả hai thiết bị (điện thoại hoặc máy tính bảng Android bất kỳ).\n2. Trên thiết bị bạn muốn điều khiển, chọn “Màn hình” và bật dịch vụ điều khiển.\n3. Trên thiết bị còn lại, chọn “Điều khiển” — thiết bị sẽ tìm màn hình qua Bluetooth hoặc Wi‑Fi.\n4. Nhập mã hiển thị trên màn hình. Lần sau chỉ cần mở ứng dụng trên cả hai thiết bị.
 1. Install Too-Touch on both devices (any Android phone or tablet).\n2. On the one you want to control, choose “Screen” and enable the control service.\n3. On the other, choose “Touchpad” — it finds the screen over Bluetooth or Wi‑Fi.\n4. Enter the code shown on the screen. Next time just open the app on both.	1. Cài Too-Touch trên cả hai thiết bị (điện thoại hoặc máy tính bảng Android bất kỳ).\n2. Trên thiết bị bạn muốn điều khiển, chọn “Màn hình” và bật dịch vụ điều khiển.\n3. Trên thiết bị còn lại, chọn “Bàn di chuột” — thiết bị sẽ tìm màn hình qua Bluetooth hoặc Wi‑Fi.\n4. Nhập mã hiển thị trên màn hình. Lần sau chỉ cần mở ứng dụng trên cả hai thiết bị.
+1. On this phone choose “Computer trackpad”.\n2. On the computer, Mac or TV open Bluetooth settings and add the device “Too-Touch”.\n3. If the computer asks you to confirm, confirm. After that it connects by itself. Nothing to install on the computer.	1. Trên điện thoại này, chọn “Bàn di chuột cho máy tính”.\n2. Trên máy tính, Mac hoặc TV, mở cài đặt Bluetooth và thêm thiết bị “Too-Touch”.\n3. Nếu máy tính yêu cầu xác nhận, hãy xác nhận. Sau đó máy tính sẽ tự kết nối. Không cần cài gì trên máy tính.
 2 fingers: short flick ↑↓ — one step, slide — content follows\nflick → — back · ← — forward · pinch — zoom	2 ngón: vuốt nhanh ngắn ↑↓ — một bước, kéo — nội dung chạy theo\nvuốt nhanh → — quay lại · ← — tiến · chụm — thu phóng
 2 zones	2 vùng
 3- and 4-finger gestures are in Pro	Cử chỉ 3 và 4 ngón có trong Pro
@@ -130,6 +131,7 @@ Enter the code on the touchpad	Nhập mã trên bàn di chuột
 Entries: {0}. Nothing personal: no text, codes or addresses	Mục: {0}. Không có gì riêng tư: không văn bản, mã hay địa chỉ
 Error	Lỗi
 Everything is hidden, the remote still works. Tap 👁 in the corner to show it	Mọi thứ đã được ẩn, điều khiển vẫn hoạt động. Nhấn 👁 ở góc để hiện lại
+Everything is hidden, the remote still works. To show it, tap the eye icon in the top right corner	Mọi thứ đã được ẩn, điều khiển vẫn hoạt động. Nhấn biểu tượng con mắt ở góc trên bên phải để hiện lại
 FEED	BẢNG TIN
 Fast	Nhanh
 Faster	Nhanh hơn
@@ -247,6 +249,7 @@ Not now	Để sau
 Not showing up?	Không thấy xuất hiện?
 Nothing	Không có
 Nothing (mode ③ only)	Không mở gì (chỉ chế độ ③)
+Nothing found	Không tìm thấy gì
 Nothing found. On the other device tap “Make visible” in Too-Touch, then tap “Search again” here.	Không tìm thấy gì. Trên thiết bị kia, nhấn “Cho phép tìm thấy” trong Too-Touch, rồi nhấn “Tìm lại” tại đây.
 Nothing goes to the internet or to the developer. Data travels only between your devices, encrypted. You can turn it off at any time in Settings → Accessibility.	Không có gì được gửi lên Internet hoặc cho nhà phát triển. Dữ liệu chỉ truyền giữa các thiết bị của bạn và được mã hóa. Bạn có thể tắt bất cứ lúc nào trong Cài đặt → Hỗ trợ tiếp cận.
 Notifs	Thông báo
@@ -400,6 +403,7 @@ The field has no Enter action	Trường không có thao tác Enter
 The phone becomes its Bluetooth mouse and keyboard	Điện thoại sẽ thành chuột và bàn phím Bluetooth của nó
 The phone is already paired with “{0}” as a plain phone — the computer won't see a mouse this way.\n1. On the computer, remove this phone from the Bluetooth list: “{1}” and, if present, “Bluetooth LE Device…”.\n2. On the phone, forget “{0}” in Bluetooth settings and come back here.	Điện thoại đã ghép nối với “{0}” như một điện thoại thông thường — như vậy máy tính sẽ không thấy chuột.\n1. Trên máy tính, xóa điện thoại này khỏi danh sách Bluetooth: “{1}” và “Bluetooth LE Device…” nếu có.\n2. Trên điện thoại, quên “{0}” trong cài đặt Bluetooth rồi quay lại đây.
 The remote keeps the last minute of touches — if a gesture misbehaves, send the recording	Điều khiển lưu các lần chạm trong một phút gần nhất — nếu cử chỉ hoạt động sai, hãy gửi bản ghi
+The remote now rotates only with the Rotate button	Giờ điều khiển chỉ xoay bằng nút “Xoay”
 The remote now rotates only with the ⟳ button	Giờ điều khiển chỉ xoay bằng nút ⟳
 The screen device needs Android {0} or newer	Thiết bị màn hình cần Android {0} trở lên
 The screen disconnected the remote	Màn hình đã ngắt kết nối điều khiển
@@ -448,6 +452,7 @@ Turn the screen off or on	Tắt hoặc bật màn hình
 Turn the screen off — the volume keys will flip the feed	Tắt màn hình — nút âm lượng sẽ lướt bảng tin
 Two buttons in the top right corner, always visible:\n☀ — the phone's screen as dim as possible (gestures work); again — brightness as before\n👁 — hide everything on the remote: it stays on, gestures, volume and the link work, only ☀ and 👁 remain; tap 👁 to bring it all back\na dot by 👁: amber — reconnecting, red — no link\nlink lost — two long buzzes, back — one short	Hai nút ở góc trên bên phải, luôn hiển thị:\n☀ — màn hình điện thoại tối nhất có thể (cử chỉ vẫn hoạt động); nhấn lại — độ sáng như cũ\n👁 — ẩn mọi thứ trên điều khiển: màn hình vẫn sáng, cử chỉ, âm lượng và kết nối vẫn hoạt động, chỉ còn ☀ và 👁; nhấn 👁 để hiện lại tất cả\nchấm cạnh 👁: vàng cam — đang kết nối lại, đỏ — mất kết nối\nmất kết nối — rung dài hai lần, kết nối lại — rung ngắn một lần
 Two phones	Hai điện thoại
+Two zones	Hai vùng
 Two-finger flick left ←	Vuốt nhanh hai ngón sang trái ←
 Two-finger flick right →	Vuốt nhanh hai ngón sang phải →
 Two-finger tap	Nhấn bằng hai ngón
@@ -495,6 +500,8 @@ Your phone as a Bluetooth trackpad and keyboard for a computer, Mac or TV	Điệ
 Your phone becomes a trackpad and keyboard for a computer, Mac or TV. Nothing to install there.	Điện thoại trở thành bàn di chuột và bàn phím cho máy tính, Mac hoặc TV. Không cần cài gì trên thiết bị đó.
 a picture of the screen, only while Mini screen is on;	hình ảnh màn hình, chỉ khi Màn hình mini đang bật;
 auto	tự động
+battery {0}%	pin {0}%
+charging	đang sạc
 checking…	đang kiểm tra…
 down	giảm
 flipped while the screen was off: {0}	số video đã lướt khi tắt màn hình: {0}

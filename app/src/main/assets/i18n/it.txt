@@ -3,6 +3,7 @@
 1 finger — pointer · tap — click\nTwo-finger tap — right click\nTwo fingers — scroll\nTap twice and slide — drag	1 dito — puntatore · tocco — clic\nTocco con due dita — clic destro\nDue dita — scorrimento\nDoppio tocco e trascina — trascinamento
 1. Install Too-Touch on both devices (any Android phone or tablet).\n2. On the one you want to control, choose “Screen” and enable the control service.\n3. On the other, choose “Remote” — it finds the screen over Bluetooth or Wi‑Fi.\n4. Enter the code shown on the screen. Next time just open the app on both.	1. Installa Too-Touch su entrambi i dispositivi (qualsiasi telefono o tablet Android).\n2. Su quello che vuoi controllare scegli «Schermo» e attiva il servizio di controllo.\n3. Sull'altro scegli «Telecomando»: troverà lo schermo tramite Bluetooth o Wi‑Fi.\n4. Inserisci il codice mostrato sullo schermo. Le volte successive basta aprire l'app su entrambi.
 1. Install Too-Touch on both devices (any Android phone or tablet).\n2. On the one you want to control, choose “Screen” and enable the control service.\n3. On the other, choose “Touchpad” — it finds the screen over Bluetooth or Wi‑Fi.\n4. Enter the code shown on the screen. Next time just open the app on both.	1. Installa Too-Touch su entrambi i dispositivi (qualsiasi telefono o tablet Android).\n2. Su quello che vuoi controllare scegli «Schermo» e attiva il servizio di controllo.\n3. Sull'altro scegli «Touchpad»: troverà lo schermo tramite Bluetooth o Wi‑Fi.\n4. Inserisci il codice mostrato sullo schermo. Le volte successive basta aprire l'app su entrambi.
+1. On this phone choose “Computer trackpad”.\n2. On the computer, Mac or TV open Bluetooth settings and add the device “Too-Touch”.\n3. If the computer asks you to confirm, confirm. After that it connects by itself. Nothing to install on the computer.	1. Su questo telefono scegli «Trackpad per il computer».\n2. Sul computer, Mac o TV apri le impostazioni Bluetooth e aggiungi il dispositivo «Too-Touch».\n3. Se il computer chiede di confermare, conferma. Poi si connetterà da solo. Non serve installare nulla sul computer.
 2 fingers: short flick ↑↓ — one step, slide — content follows\nflick → — back · ← — forward · pinch — zoom	2 dita: scorrimento breve ↑↓ — un passo, trascina — il contenuto segue\nscorri → — indietro · ← — avanti · pizzica — zoom
 2 zones	2 zone
 3- and 4-finger gestures are in Pro	I gesti con 3 e 4 dita sono in Pro
@@ -130,6 +131,7 @@ Enter the code on the touchpad	Inserisci il codice sul touchpad
 Entries: {0}. Nothing personal: no text, codes or addresses	Voci: {0}. Niente di personale: niente testo, codici o indirizzi
 Error	Errore
 Everything is hidden, the remote still works. Tap 👁 in the corner to show it	Tutto è nascosto, il telecomando funziona comunque. Tocca 👁 nell'angolo per mostrarlo
+Everything is hidden, the remote still works. To show it, tap the eye icon in the top right corner	Tutto è nascosto, il telecomando funziona comunque. Per mostrarlo, tocca l'icona dell'occhio in alto a destra
 FEED	FEED
 Fast	Veloce
 Faster	Più veloce
@@ -247,6 +249,7 @@ Not now	Non ora
 Not showing up?	Non compare?
 Nothing	Niente
 Nothing (mode ③ only)	Niente (solo modalità ③)
+Nothing found	Nessun risultato
 Nothing found. On the other device tap “Make visible” in Too-Touch, then tap “Search again” here.	Nessun risultato. Sull'altro dispositivo tocca «Rendi visibile» in Too-Touch, poi qui tocca «Cerca di nuovo».
 Nothing goes to the internet or to the developer. Data travels only between your devices, encrypted. You can turn it off at any time in Settings → Accessibility.	Nulla viene inviato a internet o allo sviluppatore. I dati viaggiano solo tra i tuoi dispositivi, crittografati. Puoi disattivarlo in qualsiasi momento in Impostazioni → Accessibilità.
 Notifs	Notifiche
@@ -400,6 +403,7 @@ The field has no Enter action	Il campo non ha l’azione Invio
 The phone becomes its Bluetooth mouse and keyboard	Il telefono diventa il suo mouse e la sua tastiera Bluetooth
 The phone is already paired with “{0}” as a plain phone — the computer won't see a mouse this way.\n1. On the computer, remove this phone from the Bluetooth list: “{1}” and, if present, “Bluetooth LE Device…”.\n2. On the phone, forget “{0}” in Bluetooth settings and come back here.	Il telefono è già associato a «{0}» come un normale telefono: così il computer non vedrà un mouse.\n1. Sul computer rimuovi questo telefono dall'elenco Bluetooth: «{1}» e, se c'è, «Bluetooth LE Device…».\n2. Sul telefono dimentica «{0}» nelle impostazioni Bluetooth e torna qui.
 The remote keeps the last minute of touches — if a gesture misbehaves, send the recording	Il telecomando conserva i tocchi dell'ultimo minuto: se un gesto non funziona bene, invia la registrazione
+The remote now rotates only with the Rotate button	Ora il telecomando ruota solo con il pulsante «Ruota»
 The remote now rotates only with the ⟳ button	Ora il telecomando ruota solo con il pulsante ⟳
 The screen device needs Android {0} or newer	Il dispositivo schermo richiede Android {0} o versioni successive
 The screen disconnected the remote	Lo schermo ha disconnesso il telecomando
@@ -448,6 +452,7 @@ Turn the screen off or on	Spegni o accendi lo schermo
 Turn the screen off — the volume keys will flip the feed	Spegni lo schermo — i tasti volume scorreranno il feed
 Two buttons in the top right corner, always visible:\n☀ — the phone's screen as dim as possible (gestures work); again — brightness as before\n👁 — hide everything on the remote: it stays on, gestures, volume and the link work, only ☀ and 👁 remain; tap 👁 to bring it all back\na dot by 👁: amber — reconnecting, red — no link\nlink lost — two long buzzes, back — one short	Due pulsanti in alto a destra, sempre visibili:\n☀ — schermo del telefono il più scuro possibile (i gesti funzionano); di nuovo — luminosità come prima\n👁 — nascondi tutto sul telecomando: resta acceso, gesti, volume e connessione funzionano, restano solo ☀ e 👁; tocca 👁 per far tornare tutto\nun punto accanto a 👁: ambra — riconnessione, rosso — nessuna connessione\nconnessione persa — due vibrazioni lunghe, ripristinata — una breve
 Two phones	Due telefoni
+Two zones	Due zone
 Two-finger flick left ←	Scorrimento con due dita a sinistra ←
 Two-finger flick right →	Scorrimento con due dita a destra →
 Two-finger tap	Tocco con due dita
@@ -495,6 +500,8 @@ Your phone as a Bluetooth trackpad and keyboard for a computer, Mac or TV	Il tel
 Your phone becomes a trackpad and keyboard for a computer, Mac or TV. Nothing to install there.	Il telefono diventa trackpad e tastiera per computer, Mac o TV. Lì non serve installare nulla.
 a picture of the screen, only while Mini screen is on;	un'immagine dello schermo, solo mentre il Mini schermo è attivo;
 auto	auto
+battery {0}%	batteria {0}%
+charging	in carica
 checking…	verifica…
 down	giù
 flipped while the screen was off: {0}	scorsi a schermo spento: {0}

@@ -3,6 +3,7 @@
 1 finger — pointer · tap — click\nTwo-finger tap — right click\nTwo fingers — scroll\nTap twice and slide — drag	한 손가락 — 포인터 · 탭 — 클릭\n두 손가락 탭 — 오른쪽 클릭\n두 손가락 — 스크롤\n두 번 탭하고 밀기 — 드래그
 1. Install Too-Touch on both devices (any Android phone or tablet).\n2. On the one you want to control, choose “Screen” and enable the control service.\n3. On the other, choose “Remote” — it finds the screen over Bluetooth or Wi‑Fi.\n4. Enter the code shown on the screen. Next time just open the app on both.	1. 두 기기 모두에 Too-Touch를 설치하세요(Android 휴대전화나 태블릿이면 됩니다).\n2. 제어할 기기에서 “화면”을 선택하고 제어 서비스를 켜세요.\n3. 다른 기기에서 “리모컨”을 선택하세요 — Bluetooth 또는 Wi‑Fi로 화면을 찾습니다.\n4. 화면에 표시된 코드를 입력하세요. 다음부터는 두 기기에서 앱만 열면 됩니다.
 1. Install Too-Touch on both devices (any Android phone or tablet).\n2. On the one you want to control, choose “Screen” and enable the control service.\n3. On the other, choose “Touchpad” — it finds the screen over Bluetooth or Wi‑Fi.\n4. Enter the code shown on the screen. Next time just open the app on both.	1. 두 기기 모두에 Too-Touch를 설치하세요(Android 휴대전화나 태블릿이면 됩니다).\n2. 제어할 기기에서 “화면”을 선택하고 제어 서비스를 켜세요.\n3. 다른 기기에서 “터치패드”를 선택하세요 — Bluetooth 또는 Wi‑Fi로 화면을 찾습니다.\n4. 화면에 표시된 코드를 입력하세요. 다음부터는 두 기기에서 앱만 열면 됩니다.
+1. On this phone choose “Computer trackpad”.\n2. On the computer, Mac or TV open Bluetooth settings and add the device “Too-Touch”.\n3. If the computer asks you to confirm, confirm. After that it connects by itself. Nothing to install on the computer.	1. 이 휴대전화에서 “컴퓨터용 트랙패드”를 선택하세요.\n2. 컴퓨터, Mac 또는 TV에서 Bluetooth 설정을 열고 “Too-Touch” 기기를 추가하세요.\n3. 컴퓨터가 확인을 요청하면 확인하세요. 그다음부터는 자동으로 연결됩니다. 컴퓨터에 아무것도 설치할 필요가 없습니다.
 2 fingers: short flick ↑↓ — one step, slide — content follows\nflick → — back · ← — forward · pinch — zoom	두 손가락: 짧게 튕기기 ↑↓ — 한 칸, 밀기 — 콘텐츠가 따라옴\n튕기기 → — 뒤로 · ← — 앞으로 · 핀치 — 확대/축소
 2 zones	2분할
 3- and 4-finger gestures are in Pro	세 손가락과 네 손가락 제스처는 Pro 기능입니다
@@ -130,6 +131,7 @@ Enter the code on the touchpad	터치패드에 코드를 입력하세요
 Entries: {0}. Nothing personal: no text, codes or addresses	항목: {0}개. 개인 정보 없음: 텍스트, 코드, 주소 없음
 Error	오류
 Everything is hidden, the remote still works. Tap 👁 in the corner to show it	모두 숨겨졌지만 리모컨은 계속 작동합니다. 다시 표시하려면 모서리의 👁을 탭하세요
+Everything is hidden, the remote still works. To show it, tap the eye icon in the top right corner	모두 숨겨졌지만 리모컨은 계속 작동합니다. 다시 표시하려면 오른쪽 위의 눈 아이콘을 탭하세요
 FEED	피드
 Fast	빠르게
 Faster	조금 빠르게
@@ -247,6 +249,7 @@ Not now	나중에
 Not showing up?	목록에 안 보이나요?
 Nothing	없음
 Nothing (mode ③ only)	없음(③ 모드만)
+Nothing found	찾은 항목이 없습니다
 Nothing found. On the other device tap “Make visible” in Too-Touch, then tap “Search again” here.	찾은 기기가 없습니다. 다른 기기의 Too-Touch에서 “검색 허용”을 탭한 다음 여기에서 “다시 검색”을 탭하세요.
 Nothing goes to the internet or to the developer. Data travels only between your devices, encrypted. You can turn it off at any time in Settings → Accessibility.	인터넷이나 개발자에게는 아무것도 전송되지 않습니다. 데이터는 암호화되어 내 기기 간에만 전송됩니다. 설정 → 접근성에서 언제든지 끌 수 있습니다.
 Notifs	알림
@@ -400,6 +403,7 @@ The field has no Enter action	이 입력란에는 Enter 동작이 없습니다
 The phone becomes its Bluetooth mouse and keyboard	휴대전화가 Bluetooth 마우스와 키보드가 됩니다
 The phone is already paired with “{0}” as a plain phone — the computer won't see a mouse this way.\n1. On the computer, remove this phone from the Bluetooth list: “{1}” and, if present, “Bluetooth LE Device…”.\n2. On the phone, forget “{0}” in Bluetooth settings and come back here.	휴대전화가 이미 “{0}”와(과) 일반 휴대전화로 페어링되어 있습니다. 이 상태로는 컴퓨터가 마우스로 인식하지 못합니다.\n1. 컴퓨터의 Bluetooth 목록에서 이 휴대전화를 제거하세요: “{1}”, 그리고 있다면 “Bluetooth LE Device…”.\n2. 휴대전화의 Bluetooth 설정에서 “{0}”을(를) 등록 해제한 뒤 여기로 돌아오세요.
 The remote keeps the last minute of touches — if a gesture misbehaves, send the recording	리모컨이 최근 1분 동안의 터치를 저장합니다 — 제스처가 이상하게 작동하면 기록을 보내 주세요
+The remote now rotates only with the Rotate button	이제 리모컨은 “회전” 버튼으로만 회전합니다
 The remote now rotates only with the ⟳ button	이제 리모컨은 ⟳ 버튼으로만 회전합니다
 The screen device needs Android {0} or newer	화면 기기에 Android {0} 이상이 필요합니다
 The screen disconnected the remote	화면에서 리모컨 연결을 해제했습니다
@@ -448,6 +452,7 @@ Turn the screen off or on	화면 끄기 또는 켜기
 Turn the screen off — the volume keys will flip the feed	화면을 끄면 볼륨 키로 피드를 넘길 수 있습니다
 Two buttons in the top right corner, always visible:\n☀ — the phone's screen as dim as possible (gestures work); again — brightness as before\n👁 — hide everything on the remote: it stays on, gestures, volume and the link work, only ☀ and 👁 remain; tap 👁 to bring it all back\na dot by 👁: amber — reconnecting, red — no link\nlink lost — two long buzzes, back — one short	오른쪽 위 모서리에 항상 보이는 버튼 두 개:\n☀ — 화면 기기를 최대한 어둡게(제스처는 작동), 한 번 더 — 원래 밝기로\n👁 — 리모컨의 모든 것 숨기기: 화면은 켜진 채 제스처, 볼륨, 연결이 작동하며 ☀, 👁만 남음. 👁 버튼을 탭하면 모두 다시 표시\n👁 옆의 점: 주황색 — 다시 연결 중, 빨간색 — 연결 없음\n연결 끊김 — 긴 진동 두 번, 다시 연결됨 — 짧은 진동 한 번
 Two phones	휴대폰 두 대
+Two zones	2분할
 Two-finger flick left ←	두 손가락 왼쪽 튕기기 ←
 Two-finger flick right →	두 손가락 오른쪽 튕기기 →
 Two-finger tap	두 손가락 탭
@@ -495,6 +500,8 @@ Your phone as a Bluetooth trackpad and keyboard for a computer, Mac or TV	휴대
 Your phone becomes a trackpad and keyboard for a computer, Mac or TV. Nothing to install there.	휴대전화가 컴퓨터, Mac 또는 TV용 트랙패드 겸 키보드가 됩니다. 상대 기기에는 아무것도 설치할 필요가 없습니다.
 a picture of the screen, only while Mini screen is on;	화면 이미지 — “미니 화면”이 켜져 있을 때만
 auto	자동
+battery {0}%	배터리 {0}%
+charging	충전 중
 checking…	확인 중…
 down	다운
 flipped while the screen was off: {0}	화면이 꺼진 동안 넘긴 동영상: {0}
