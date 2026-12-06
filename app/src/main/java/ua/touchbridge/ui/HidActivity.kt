@@ -54,6 +54,9 @@ class HidActivity : Base(), Hid.Listener, HidTrack.Ui {
     private lateinit var dot: View
     private lateinit var proPill: TextView
     private lateinit var connectBox: LinearLayout
+    /** Прокрутка вокруг шагов подключения: в альбомной ориентации и на маленьких экранах они не помещаются. */
+    private lateinit var connectScroll: android.widget.ScrollView
+    private lateinit var keysRow: LinearLayout
     /** Последняя ошибка канала (HidLe.OFF — Bluetooth выключен); сбрасывается, когда всё заработало. */
     private var lastError: String? = null
     private lateinit var surface: TrackSurface
@@ -90,8 +93,10 @@ class HidActivity : Base(), Hid.Listener, HidTrack.Ui {
         root.addView(bar)
 
         // как подключить — пока компьютер не подключён
-        connectBox = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(dpi(16f), dpi(4f), dpi(16f), dpi(8f)) }
-        root.addView(connectBox)
+        // (пока он не подключён, тачпад и клавиши скрыты: всё место — шагам, см. render)
+        connectBox = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(dpi(16f), dpi(4f), dpi(16f), dpi(16f)) }
+        connectScroll = android.widget.ScrollView(this).apply { visibility = View.GONE; addView(connectBox, android.widget.FrameLayout.LayoutParams(-1, -2)) }
+        root.addView(connectScroll, LinearLayout.LayoutParams(-1, 0, 1f))
 
         surface = TrackSurface(this)
         root.addView(surface, LinearLayout.LayoutParams(-1, 0, 1f))
@@ -110,6 +115,7 @@ class HidActivity : Base(), Hid.Listener, HidTrack.Ui {
         key("vol_down", tr("Тише", "Тихіше", "Volume down")) { track?.perform(Computer.A.VOL_DOWN) }
         key("vol_up", tr("Громче", "Гучніше", "Volume up")) { track?.perform(Computer.A.VOL_UP) }
         root.addView(keys)
+        keysRow = keys
         setContentView(root)
 
         val sched = object : Sched {
@@ -278,11 +284,15 @@ class HidActivity : Base(), Hid.Listener, HidTrack.Ui {
             title.text = Bt.deviceName(host)
             sub.text = osName(os) + (if (prefs.compOs == "auto") " · " + tr("авто", "авто", "auto") else "") + (if (pro) " · Pro" else "")
             surface.message = null
-            connectBox.visibility = View.GONE
+            connectScroll.visibility = View.GONE
+            surface.visibility = View.VISIBLE
+            keysRow.visibility = View.VISIBLE
             return
         }
         surface.message = null
-        connectBox.visibility = View.VISIBLE
+        connectScroll.visibility = View.VISIBLE
+        surface.visibility = View.GONE
+        keysRow.visibility = View.GONE
         connectBox.removeAllViews()
         if (lastError == HidLe.OFF && Bt.isOn(this)) lastError = null
         val err = lastError
