@@ -227,6 +227,8 @@ class TrialTest {
         val cloud = Cloud(TrialRecord(t0 - 4 * day, t0 - day, 3 * day).encode(), instant = false)
         val t = trial(c, local, clouds = listOf(cloud))
         assertEquals(10, t.tick().daysLeft)
+        t.load()
+        c.pass(2 * hour); t.tick()
         assertTrue("до ответа облака туда не пишем", cloud.written.isEmpty())
         cloud.answer()
         assertEquals(6, t.state.daysLeft)
