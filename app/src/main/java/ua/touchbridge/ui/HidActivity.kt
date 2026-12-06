@@ -58,6 +58,8 @@ class HidActivity : Base(), Hid.Listener, HidTrack.Ui {
     /** Прокрутка вокруг шагов подключения: в альбомной ориентации и на маленьких экранах они не помещаются. */
     private lateinit var connectScroll: android.widget.ScrollView
     private lateinit var keysRow: LinearLayout
+    /** Знак Too-Touch над шагами подключения: пока ждём компьютер, точки бегут; ошибка — знак приглушён. */
+    private lateinit var mark: LogoView
     /** Последняя ошибка канала (HidLe.OFF — Bluetooth выключен); сбрасывается, когда всё заработало. */
     private var lastError: String? = null
     private lateinit var surface: TrackSurface
@@ -82,7 +84,7 @@ class HidActivity : Base(), Hid.Listener, HidTrack.Ui {
         proPill = Ui.text(this, "PRO", 12f, C.BG, Ui.bold).apply {
             background = Ui.pressable(Ui.rounded(C.ACCENT, 12f, this@HidActivity))
             setPadding(dpi(12f), dpi(5f), dpi(12f), dpi(5f))
-            contentDescription = "TouchBridge Pro"
+            contentDescription = "Too-Touch Pro"
             setOnClickListener { proSheet() }
         }
         bar.addView(proPill, LinearLayout.LayoutParams(-2, -2).apply { rightMargin = dpi(4f) })
@@ -118,6 +120,7 @@ class HidActivity : Base(), Hid.Listener, HidTrack.Ui {
         key("vol_up", tr("Громче", "Гучніше", "Volume up")) { track?.perform(Computer.A.VOL_UP) }
         root.addView(keys)
         keysRow = keys
+        mark = LogoView(this).apply { mode = LogoView.Mode.SEARCH }
         setContentView(root)
 
         val sched = object : Sched {
@@ -272,9 +275,9 @@ class HidActivity : Base(), Hid.Listener, HidTrack.Ui {
         AlertDialog.Builder(this, ua.touchbridge.R.style.Theme_TB_Dialog)
             .setTitle(tr("Компьютер не принял телефон", "Комп'ютер не прийняв телефон", "The computer didn't accept the phone"))
             .setMessage(trf(
-                "Попробуйте ещё раз и подтвердите запрос на обоих экранах.\n\nЕсли снова не выйдет:\n1. На компьютере удалите «{0}» и «TouchBridge» из устройств Bluetooth, если они там есть.\n2. На телефоне отмените сопряжение с «{1}», если оно есть.\n3. Добавьте «TouchBridge» на компьютере заново.",
-                "Спробуйте ще раз і підтвердьте запит на обох екранах.\n\nЯкщо знову не вийде:\n1. На комп'ютері видаліть «{0}» і «TouchBridge» з пристроїв Bluetooth, якщо вони там є.\n2. На телефоні скасуйте сполучення з «{1}», якщо воно є.\n3. Додайте «TouchBridge» на комп'ютері заново.",
-                "Try again and confirm the request on both screens.\n\nIf it fails again:\n1. On the computer, remove “{0}” and “TouchBridge” from Bluetooth devices, if listed.\n2. On the phone, unpair “{1}”, if paired.\n3. Add “TouchBridge” on the computer again.",
+                "Попробуйте ещё раз и подтвердите запрос на обоих экранах.\n\nЕсли снова не выйдет:\n1. На компьютере удалите «{0}» и «Too-Touch» из устройств Bluetooth, если они там есть.\n2. На телефоне отмените сопряжение с «{1}», если оно есть.\n3. Добавьте «Too-Touch» на компьютере заново.",
+                "Спробуйте ще раз і підтвердьте запит на обох екранах.\n\nЯкщо знову не вийде:\n1. На комп'ютері видаліть «{0}» і «Too-Touch» з пристроїв Bluetooth, якщо вони там є.\n2. На телефоні скасуйте сполучення з «{1}», якщо воно є.\n3. Додайте «Too-Touch» на комп'ютері заново.",
+                "Try again and confirm the request on both screens.\n\nIf it fails again:\n1. On the computer, remove “{0}” and “Too-Touch” from Bluetooth devices, if listed.\n2. On the phone, unpair “{1}”, if paired.\n3. Add “Too-Touch” on the computer again.",
                 realName(), Bt.deviceName(device)))
             .setNegativeButton(tr("Настройки Bluetooth телефона", "Налаштування Bluetooth телефона", "Phone Bluetooth settings")) { _, _ -> openBtSettings() }
             .setPositiveButton(tr("Готово", "Готово", "Done"), null)
@@ -316,6 +319,9 @@ class HidActivity : Base(), Hid.Listener, HidTrack.Ui {
         surface.visibility = View.GONE
         keysRow.visibility = View.GONE
         connectBox.removeAllViews()
+        // один и тот же знак при каждой перерисовке — иначе бег точек начинался бы заново
+        connectBox.addView(mark, LinearLayout.LayoutParams(dpi(88f), dpi(88f)).apply { gravity = Gravity.CENTER_HORIZONTAL; bottomMargin = dpi(8f) })
+        mark.mode = LogoView.Mode.OFFLINE
         if (lastError == HidLe.OFF && Bt.isOn(this)) lastError = null
         val err = lastError
         if (err == PERM) {
@@ -354,6 +360,7 @@ class HidActivity : Base(), Hid.Listener, HidTrack.Ui {
         }
 
         val name = Bt.myName(this)
+        mark.mode = LogoView.Mode.SEARCH
         val joining = h.connectingTo
         // компьютер уже сопряжён с этим телефоном «как с телефоном» (например, его выбрали в «Тач-панели» или добавили
         // телефон в Windows): пока это сопряжение не удалить с обеих сторон, компьютер не покажет TouchBridge в списке
@@ -385,6 +392,7 @@ class HidActivity : Base(), Hid.Listener, HidTrack.Ui {
 
         // сначала — только про старое сопряжение; шаги появятся сами, когда его удалят на телефоне
         if (stale.isNotEmpty()) {
+            mark.mode = LogoView.Mode.IDLE
             val pc = stale.joinToString(", ") { Bt.deviceName(it) }
             val real = realName()
             staleName = real
@@ -566,8 +574,9 @@ class HidActivity : Base(), Hid.Listener, HidTrack.Ui {
         try { startActivity(Intent(android.provider.Settings.ACTION_BLUETOOTH_SETTINGS)) } catch (_: Exception) {}
     }
 
+    /** Кнопка-«таблетка»: главная — белая с тёмным текстом, как Ui.button и переключатели на других экранах. */
     private fun chipButton(label: String, primary: Boolean = false, f: () -> Unit) = Ui.text(this, label, 14f, if (primary) C.BG else C.TEXT, Ui.bold).apply {
-        background = Ui.pressable(if (primary) Ui.rounded(C.ACCENT, 18f, this@HidActivity) else Ui.rounded(C.CARD, 18f, this@HidActivity, C.LINE, 1f))
+        background = Ui.pressable(if (primary) Ui.rounded(C.TEXT, 18f, this@HidActivity) else Ui.rounded(C.CARD, 18f, this@HidActivity, C.LINE, 1f))
         setPadding(dpi(14f), dpi(9f), dpi(14f), dpi(9f))
         layoutParams = LinearLayout.LayoutParams(-2, -2).apply { rightMargin = dpi(8f) }
         setOnClickListener { f() }

@@ -42,7 +42,7 @@ class ComputerSettingsActivity : Base() {
 
     private fun build() {
         val pro = Pro.unlocked
-        col = Ui.column(this, 18f)
+        col = Ui.column(this)
         col.add(Ui.title(this, tr("Тачпад для компьютера", "Тачпад для комп'ютера", "Trackpad for a computer")))
         col.add(Ui.caption(this, tr("Телефон — тачпад и клавиатура по Bluetooth", "Телефон — тачпад і клавіатура через Bluetooth", "Your phone as a Bluetooth trackpad and keyboard")), 4f)
 
@@ -93,7 +93,7 @@ class ComputerSettingsActivity : Base() {
     }
 
     private fun proRow(pro: Boolean): View = Ui.row(this, "sparkle",
-        if (pro) "TouchBridge Pro" else tr("TouchBridge Pro — больше жестов", "TouchBridge Pro — більше жестів", "TouchBridge Pro — more gestures"),
+        if (pro) "Too-Touch Pro" else tr("Too-Touch Pro — больше жестов", "Too-Touch Pro — більше жестів", "Too-Touch Pro — more gestures"),
         if (pro) tr("Включено", "Увімкнено", "On") else (Pro.price ?: tr("Разовая покупка", "Разова покупка", "One-time purchase")),
         Ui.icon(this, "chevron", 20f, C.DIM)) { ProSheet.show(this) }
 

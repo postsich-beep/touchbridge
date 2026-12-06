@@ -1,7 +1,7 @@
-# TouchBridge: английский текст TAB перевод (vi)
+# Too-Touch: английский текст TAB перевод (vi)
 \n\nPro: 3 fingers ↑ ↓ ← → — windows and desktops · 4 fingers — your own actions · pinch — zoom · three-finger tap — middle click	\n\nPro: 3 ngón ↑ ↓ ← → — cửa sổ và màn hình nền · 4 ngón — thao tác của riêng bạn · chụm — thu phóng · nhấn ba ngón — nhấp chuột giữa
 1 finger — pointer · tap — click\nTwo-finger tap — right click\nTwo fingers — scroll\nTap twice and slide — drag	1 ngón — con trỏ · nhấn — nhấp\nNhấn hai ngón — nhấp chuột phải\nHai ngón — cuộn\nNhấn hai lần rồi trượt — kéo
-1. Install TouchBridge on both devices (any Android phone or tablet).\n2. On the one you want to control, choose “Screen” and enable the control service.\n3. On the other, choose “Touchpad” — it finds the screen over Bluetooth or Wi‑Fi.\n4. Enter the code shown on the screen. Next time just open the app on both.	1. Cài TouchBridge trên cả hai thiết bị (điện thoại hoặc máy tính bảng Android bất kỳ).\n2. Trên thiết bị bạn muốn điều khiển, chọn “Màn hình” và bật dịch vụ điều khiển.\n3. Trên thiết bị còn lại, chọn “Bàn di chuột” — thiết bị sẽ tìm màn hình qua Bluetooth hoặc Wi‑Fi.\n4. Nhập mã hiển thị trên màn hình. Lần sau chỉ cần mở ứng dụng trên cả hai thiết bị.
+1. Install Too-Touch on both devices (any Android phone or tablet).\n2. On the one you want to control, choose “Screen” and enable the control service.\n3. On the other, choose “Touchpad” — it finds the screen over Bluetooth or Wi‑Fi.\n4. Enter the code shown on the screen. Next time just open the app on both.	1. Cài Too-Touch trên cả hai thiết bị (điện thoại hoặc máy tính bảng Android bất kỳ).\n2. Trên thiết bị bạn muốn điều khiển, chọn “Màn hình” và bật dịch vụ điều khiển.\n3. Trên thiết bị còn lại, chọn “Bàn di chuột” — thiết bị sẽ tìm màn hình qua Bluetooth hoặc Wi‑Fi.\n4. Nhập mã hiển thị trên màn hình. Lần sau chỉ cần mở ứng dụng trên cả hai thiết bị.
 2 fingers: short flick ↑↓ — one step, slide — content follows\nflick → — back · ← — forward · pinch — zoom	2 ngón: vuốt nhanh ngắn ↑↓ — một bước, kéo — nội dung chạy theo\nvuốt nhanh → — quay lại · ← — tiến · chụm — thu phóng
 2 zones	2 vùng
 3- and 4-finger gestures are in Pro	Cử chỉ 3 và 4 ngón có trong Pro
@@ -10,12 +10,12 @@
 A new version is available	Đã có phiên bản mới
 A ring where you tap	Vòng tròn tại nơi bạn nhấn
 Acceleration	Gia tốc
-Accessibility → TouchBridge → On	Hỗ trợ tiếp cận → TouchBridge → Bật
+Accessibility → Too-Touch → On	Hỗ trợ tiếp cận → Too-Touch → Bật
 Add and remove like quick-settings tiles	Thêm và xóa giống như các ô Cài đặt nhanh
 Add to bottom	Thêm vào dưới
 Add to top	Thêm vào trên
 Allow	Cho phép
-Allow TouchBridge to control this device	Cho phép TouchBridge điều khiển thiết bị này
+Allow Too-Touch to control this device	Cho phép Too-Touch điều khiển thiết bị này
 Allow access to nearby devices — without it the phone can't act as a Bluetooth mouse.	Cho phép truy cập thiết bị ở gần — nếu không, điện thoại không thể làm chuột Bluetooth.
 Allow finding devices	Cho phép tìm thiết bị
 Allowed touchpads	Bàn di chuột được phép
@@ -100,7 +100,7 @@ Detect from its name	Nhận biết theo tên
 Dictate	Đọc chính tả
 Didn't catch that, try again	Không nghe rõ, hãy thử lại
 Didn't work	Không thành công
-Different TouchBridge versions. Update the app on both devices	Phiên bản TouchBridge khác nhau. Hãy cập nhật ứng dụng trên cả hai thiết bị
+Different Too-Touch versions. Update the app on both devices	Phiên bản Too-Touch khác nhau. Hãy cập nhật ứng dụng trên cả hai thiết bị
 Dim screen	Làm tối màn hình
 Disconnect	Ngắt kết nối
 Disconnect the remote from “{0}”?	Ngắt kết nối điều khiển khỏi “{0}”?
@@ -123,8 +123,8 @@ Faster	Nhanh hơn
 Feed	Bảng tin
 Feedback for clicks and gestures	Phản hồi khi nhấp và dùng cử chỉ
 Find	Tìm
-Find TouchBridge → On → Allow, then press Back	Tìm TouchBridge → Bật → Cho phép, rồi nhấn Quay lại
-Find TouchBridge → “Unrestricted”	Tìm TouchBridge → “Không hạn chế”
+Find Too-Touch → On → Allow, then press Back	Tìm Too-Touch → Bật → Cho phép, rồi nhấn Quay lại
+Find Too-Touch → “Unrestricted”	Tìm Too-Touch → “Không hạn chế”
 Find a screen to control	Tìm màn hình để điều khiển
 Find another…	Tìm thiết bị khác…
 First tap a text field on the screen	Trước tiên, hãy nhấn vào một trường văn bản trên màn hình
@@ -229,7 +229,7 @@ Not now	Để sau
 Not showing up?	Không thấy xuất hiện?
 Nothing	Không có
 Nothing (mode ③ only)	Không mở gì (chỉ chế độ ③)
-Nothing found. On the other device tap “Make visible” in TouchBridge, then tap “Search again” here.	Không tìm thấy gì. Trên thiết bị kia, nhấn “Cho phép tìm thấy” trong TouchBridge, rồi nhấn “Tìm lại” tại đây.
+Nothing found. On the other device tap “Make visible” in Too-Touch, then tap “Search again” here.	Không tìm thấy gì. Trên thiết bị kia, nhấn “Cho phép tìm thấy” trong Too-Touch, rồi nhấn “Tìm lại” tại đây.
 Nothing goes to the internet or to the developer. Data travels only between your devices, encrypted. You can turn it off at any time in Settings → Accessibility.	Không có gì được gửi lên Internet hoặc cho nhà phát triển. Dữ liệu chỉ truyền giữa các thiết bị của bạn và được mã hóa. Bạn có thể tắt bất cứ lúc nào trong Cài đặt → Hỗ trợ tiếp cận.
 Notifs	Thông báo
 Off	Tắt
@@ -246,14 +246,14 @@ On the computer, Mac or TV open Bluetooth settings → “Add device” and pick
 On the computer, remove “{0}” from Bluetooth devices if you haven't yet	Trên máy tính, xóa “{0}” khỏi các thiết bị Bluetooth nếu bạn chưa xóa
 On the computer: Settings → Bluetooth & devices (Windows 10: Devices) → “Add device” → Bluetooth	Trên máy tính: Cài đặt → Bluetooth & thiết bị (Windows 10: Thiết bị) → “Thêm thiết bị” → Bluetooth
 On the computer: Settings → Devices → “Add Bluetooth or other device” → Bluetooth (Windows 11: Bluetooth & devices → “Add device”)	Trên máy tính: Cài đặt → Thiết bị → “Thêm Bluetooth hoặc thiết bị khác” → Bluetooth (Windows 11: Bluetooth & thiết bị → “Thêm thiết bị”)
-On the other device open TouchBridge → “Screen”. It shows its name and becomes visible. The screen will ask for a one-time code.	Trên thiết bị kia, mở TouchBridge → “Màn hình”. Thiết bị sẽ hiển thị tên và có thể được tìm thấy. Màn hình sẽ yêu cầu mã dùng một lần.
+On the other device open Too-Touch → “Screen”. It shows its name and becomes visible. The screen will ask for a one-time code.	Trên thiết bị kia, mở Too-Touch → “Màn hình”. Thiết bị sẽ hiển thị tên và có thể được tìm thấy. Màn hình sẽ yêu cầu mã dùng một lần.
 On the phone the request may come as a notification — tap it. After that the computer connects by itself whenever you open this screen.	Yêu cầu trên điện thoại có thể đến dưới dạng thông báo — hãy chạm vào đó. Sau đó máy tính tự kết nối mỗi khi bạn mở màn hình này.
-On the screen device open TouchBridge and tap “Connect a new touchpad”	Trên thiết bị màn hình, mở TouchBridge và nhấn “Kết nối bàn di chuột mới”
+On the screen device open Too-Touch and tap “Connect a new touchpad”	Trên thiết bị màn hình, mở Too-Touch và nhấn “Kết nối bàn di chuột mới”
 One purchase, forever, on all your devices with this Google account.	Mua một lần, dùng mãi mãi trên mọi thiết bị của bạn có tài khoản Google này.
 One-time purchase	Mua một lần
 Only with the ⟳ button	Chỉ bằng nút ⟳
-Open TouchBridge and allow control	Mở TouchBridge và cho phép điều khiển
-Open TouchBridge on the screen device	Mở TouchBridge trên thiết bị màn hình
+Open Too-Touch and allow control	Mở Too-Touch và cho phép điều khiển
+Open Too-Touch on the screen device	Mở Too-Touch trên thiết bị màn hình
 Open app info → ⋮ → “Allow restricted settings”	Mở Thông tin ứng dụng → ⋮ → “Cho phép các chế độ cài đặt bị hạn chế”
 Open my role on start	Mở vai trò của tôi khi khởi động
 Open settings	Mở cài đặt
@@ -358,7 +358,7 @@ System	Hệ thống
 TV	TV
 TWO ZONES	HAI VÙNG
 Tap a tile to remove or add it. Hold and drag to reorder. Up to 6 tiles per row.	Nhấn vào một ô để xóa hoặc thêm. Giữ và kéo để sắp xếp lại. Tối đa 6 ô mỗi hàng.
-Tap and allow TouchBridge autostart	Nhấn và cho phép TouchBridge tự khởi động
+Tap and allow Too-Touch autostart	Nhấn và cho phép Too-Touch tự khởi động
 Tap center	Nhấn giữa
 Tap to click	Nhấn để nhấp
 Tap to customize	Nhấn để tùy chỉnh
@@ -370,11 +370,11 @@ Text	Văn bản
 Text for the computer	Văn bản cho máy tính
 Text on the screen	Văn bản trên màn hình
 The Feed tile opens	Ô “Bảng tin” mở
-The accessibility service lets TouchBridge tap and scroll for you: move the cursor, click, scroll, type. Nothing goes to the internet — only to your touchpad.\n\nOpen Settings → Accessibility → Downloaded/Installed services → TouchBridge → On.\n\nIf the switch is greyed out (Android 13+): Settings → Apps → TouchBridge → ⋮ top right → “Allow restricted settings”, then enable the service again.	Dịch vụ hỗ trợ tiếp cận cho phép TouchBridge nhấn và cuộn thay bạn: di chuyển con trỏ, nhấp, cuộn, nhập văn bản. Không có gì được gửi lên Internet — chỉ đến bàn di chuột của bạn.\n\nMở Cài đặt → Hỗ trợ tiếp cận → Ứng dụng đã tải xuống/Dịch vụ đã cài đặt → TouchBridge → Bật.\n\nNếu nút chuyển bị mờ (Android 13+): Cài đặt → Ứng dụng → TouchBridge → ⋮ ở góc trên bên phải → “Cho phép các chế độ cài đặt bị hạn chế”, sau đó bật lại dịch vụ.
+The accessibility service lets Too-Touch tap and scroll for you: move the cursor, click, scroll, type. Nothing goes to the internet — only to your touchpad.\n\nOpen Settings → Accessibility → Downloaded/Installed services → Too-Touch → On.\n\nIf the switch is greyed out (Android 13+): Settings → Apps → Too-Touch → ⋮ top right → “Allow restricted settings”, then enable the service again.	Dịch vụ hỗ trợ tiếp cận cho phép Too-Touch nhấn và cuộn thay bạn: di chuyển con trỏ, nhấp, cuộn, nhập văn bản. Không có gì được gửi lên Internet — chỉ đến bàn di chuột của bạn.\n\nMở Cài đặt → Hỗ trợ tiếp cận → Ứng dụng đã tải xuống/Dịch vụ đã cài đặt → Too-Touch → Bật.\n\nNếu nút chuyển bị mờ (Android 13+): Cài đặt → Ứng dụng → Too-Touch → ⋮ ở góc trên bên phải → “Cho phép các chế độ cài đặt bị hạn chế”, sau đó bật lại dịch vụ.
 The address and port are shown on the Screen page (Wi‑Fi line).	Địa chỉ và cổng hiển thị trên trang “Màn hình” (dòng Wi‑Fi).
 The computer connects by itself as soon as it is on and its Bluetooth works. It usually takes a few seconds.	Máy tính tự kết nối ngay khi nó bật và Bluetooth của nó hoạt động. Thường mất vài giây.
 The computer didn't accept the phone	Máy tính không chấp nhận điện thoại
-The device didn't answer. Open TouchBridge → “Screen” on it	Thiết bị không phản hồi. Hãy mở TouchBridge → “Màn hình” trên thiết bị đó
+The device didn't answer. Open Too-Touch → “Screen” on it	Thiết bị không phản hồi. Hãy mở Too-Touch → “Màn hình” trên thiết bị đó
 The field does not accept text	Trường không nhận văn bản
 The field has no Enter action	Trường không có thao tác Enter
 The phone becomes its Bluetooth mouse and keyboard	Điện thoại sẽ thành chuột và bàn phím Bluetooth của nó
@@ -389,7 +389,7 @@ This device as the screen	Thiết bị này làm màn hình
 This device becomes a touchpad and remote in your hand.	Thiết bị này trở thành bàn di chuột và điều khiển trong tay bạn.
 This device is not in Screen role	Thiết bị này không ở vai trò Màn hình
 This device will be controlled. Place it where it's easy to watch.	Thiết bị này sẽ được điều khiển. Hãy đặt ở nơi dễ xem.
-This isn't a TouchBridge screen, or it is closed right now	Đây không phải màn hình TouchBridge, hoặc ứng dụng đang đóng
+This isn't a Too-Touch screen, or it is closed right now	Đây không phải màn hình Too-Touch, hoặc ứng dụng đang đóng
 This phone does not support Bluetooth mouse mode ({0})	Điện thoại này không hỗ trợ chế độ chuột Bluetooth ({0})
 This phone's Back = Back on the screen	Quay lại trên điện thoại này = Quay lại trên màn hình
 This phone's name: {0}	Tên điện thoại này: {0}
@@ -408,14 +408,14 @@ Tiles	Các ô
 Tip	Mẹo
 Top bar	Thanh trên
 Top tile rows	Số hàng ô phía trên
-TouchBridge Pro — more gestures	TouchBridge Pro — thêm cử chỉ
-TouchBridge updated to 	TouchBridge đã cập nhật lên phiên bản 
-TouchBridge uses the Accessibility Service to tap, swipe, scroll and type on this device — only on commands from your paired remote. It never acts on its own.	TouchBridge dùng dịch vụ hỗ trợ tiếp cận để nhấn, vuốt, cuộn và nhập văn bản trên thiết bị này — chỉ theo lệnh từ điều khiển đã ghép nối của bạn. Ứng dụng không bao giờ tự hành động.
+Too-Touch Pro — more gestures	Too-Touch Pro — thêm cử chỉ
+Too-Touch updated to 	Too-Touch đã cập nhật lên phiên bản 
+Too-Touch uses the Accessibility Service to tap, swipe, scroll and type on this device — only on commands from your paired remote. It never acts on its own.	Too-Touch dùng dịch vụ hỗ trợ tiếp cận để nhấn, vuốt, cuộn và nhập văn bản trên thiết bị này — chỉ theo lệnh từ điều khiển đã ghép nối của bạn. Ứng dụng không bao giờ tự hành động.
 Touchpad	Bàn di chuột
 Touchpad connected	Đã kết nối bàn di chuột
 Trackpad for a computer	Bàn di chuột cho máy tính
 Try again	Thử lại
-Try again and confirm the request on both screens.\n\nIf it fails again:\n1. On the computer, remove “{0}” and “TouchBridge” from Bluetooth devices, if listed.\n2. On the phone, unpair “{1}”, if paired.\n3. Add “TouchBridge” on the computer again.	Hãy thử lại và xác nhận yêu cầu trên cả hai màn hình.\n\nNếu vẫn không được:\n1. Trên máy tính, xóa “{0}” và “TouchBridge” khỏi các thiết bị Bluetooth, nếu có.\n2. Trên điện thoại, hủy ghép nối với “{1}”, nếu đã ghép nối.\n3. Thêm lại “TouchBridge” trên máy tính.
+Try again and confirm the request on both screens.\n\nIf it fails again:\n1. On the computer, remove “{0}” and “Too-Touch” from Bluetooth devices, if listed.\n2. On the phone, unpair “{1}”, if paired.\n3. Add “Too-Touch” on the computer again.	Hãy thử lại và xác nhận yêu cầu trên cả hai màn hình.\n\nNếu vẫn không được:\n1. Trên máy tính, xóa “{0}” và “Too-Touch” khỏi các thiết bị Bluetooth, nếu có.\n2. Trên điện thoại, hủy ghép nối với “{1}”, nếu đã ghép nối.\n3. Thêm lại “Too-Touch” trên máy tính.
 Try again or use the other connection method.	Hãy thử lại hoặc dùng cách kết nối còn lại.
 Turn it on below — it is required	Bật ở bên dưới — bắt buộc
 Turn on	Bật
@@ -463,7 +463,7 @@ Windows may show its own notification about a new device “{0}” — then just
 Wi‑Fi connections	Kết nối Wi‑Fi
 Wrong code, attempts left: {0}	Sai mã, còn {0} lần thử
 Wrong code. A new code is on the screen	Sai mã. Mã mới đã hiện trên màn hình
-Xiaomi/Redmi/POCO may stop apps in the background. To keep the screen ready:\n• Security → Permissions → Autostart → TouchBridge — on;\n• Settings → Apps → TouchBridge → Battery saver → No restrictions;\n• In Recents, pull the TouchBridge card down and lock it.	Xiaomi/Redmi/POCO có thể dừng ứng dụng chạy nền. Để màn hình luôn sẵn sàng:\n• Bảo mật → Quyền → Tự khởi động → TouchBridge — bật;\n• Cài đặt → Ứng dụng → TouchBridge → Tiết kiệm pin → Không hạn chế;\n• Trong Gần đây, kéo thẻ TouchBridge xuống và khóa lại.
+Xiaomi/Redmi/POCO may stop apps in the background. To keep the screen ready:\n• Security → Permissions → Autostart → Too-Touch — on;\n• Settings → Apps → Too-Touch → Battery saver → No restrictions;\n• In Recents, pull the Too-Touch card down and lock it.	Xiaomi/Redmi/POCO có thể dừng ứng dụng chạy nền. Để màn hình luôn sẵn sàng:\n• Bảo mật → Quyền → Tự khởi động → Too-Touch — bật;\n• Cài đặt → Ứng dụng → Too-Touch → Tiết kiệm pin → Không hạn chế;\n• Trong Gần đây, kéo thẻ Too-Touch xuống và khóa lại.
 Xiaomi: autostart	Xiaomi: tự khởi động
 You have the latest version	Bạn đang dùng phiên bản mới nhất
 Your phone as a Bluetooth trackpad and keyboard	Điện thoại làm bàn di chuột và bàn phím Bluetooth
@@ -477,7 +477,7 @@ flipped while the screen was off: {0}	số video đã lướt khi tắt màn hì
 link {0} ms	kết nối {0} ms
 macOS, Windows, Linux and TV profiles — your own action for each gesture	Hồ sơ macOS, Windows, Linux và TV — thao tác riêng cho từng cử chỉ
 ms	ms
-no TouchBridge screen	không phải màn hình TouchBridge
+no Too-Touch screen	không phải màn hình Too-Touch
 on-screen labels, to check that a swipe worked — this stays on this device.	nhãn trên màn hình, để kiểm tra thao tác vuốt đã có tác dụng — dữ liệu này chỉ ở trên thiết bị này.
 reports/s {0} · ack {1} ms · retries {2}	báo cáo/giây {0} · phản hồi {1} ms · lặp lại {2}
 the list of installed apps, so you can open them from the remote;	danh sách ứng dụng đã cài đặt, để bạn mở chúng từ điều khiển;

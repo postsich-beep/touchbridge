@@ -27,16 +27,20 @@ import android.widget.ScrollView
 import android.widget.TextView
 import android.widget.Toast
 
-/** Цвета: чёрный фон, белые линии, один акцент — голубой трос моста с логотипа. */
+/**
+ * Цвета (решение 06.12.2026: всё приложение — на тёмном фоне): фон #0B0D10, текст белый, второстепенный #A9AFB8.
+ * Акцент — синий квадрат логотипа, чуть светлее (#4D82FF), чтобы и он на тёмном, и тёмный текст на нём
+ * читались не хуже 4.5:1.
+ */
 object C {
-    const val BG = 0xFF000000.toInt()
-    const val CARD = 0xFF101317.toInt()
-    const val CARD2 = 0xFF181C22.toInt()
-    const val LINE = 0xFF2A3038.toInt()
+    const val BG = 0xFF0B0D10.toInt()
+    const val CARD = 0xFF15181D.toInt()
+    const val CARD2 = 0xFF1A1D23.toInt()
+    const val LINE = 0xFF2E3238.toInt()
     const val TEXT = 0xFFFFFFFF.toInt()
-    const val DIM = 0xFF9AA4AF.toInt()
+    const val DIM = 0xFFA9AFB8.toInt()
     const val FAINT = 0xFF7A848F.toInt()
-    const val ACCENT = 0xFF3BE0FF.toInt()
+    const val ACCENT = 0xFF4D82FF.toInt()
     const val OK = 0xFF4BE08A.toInt()
     const val WARN = 0xFFFFC44D.toInt()
     const val BAD = 0xFFFF5A5F.toInt()
@@ -111,6 +115,8 @@ class IconDrawable(private val ctx: Context, name: String, var color: Int = C.TE
 
 /** Небольшой набор «кирпичиков» для экранов, собранных кодом (без XML-разметки). */
 object Ui {
+    /** Поля экрана — одинаковые везде. */
+    const val PAD = 20f
     val bold: Typeface = Typeface.create("sans-serif-medium", Typeface.NORMAL)
     val light: Typeface = Typeface.create("sans-serif-light", Typeface.NORMAL)
     val mono: Typeface = Typeface.MONOSPACE
@@ -173,7 +179,8 @@ object Ui {
         setPadding(ctx.dpi(16f), ctx.dpi(14f), ctx.dpi(16f), ctx.dpi(14f))
     }
 
-    fun column(ctx: Context, padDp: Float = 20f): LinearLayout = LinearLayout(ctx).apply {
+    /** Колонка экрана: поля 20 dp на всех экранах. */
+    fun column(ctx: Context, padDp: Float = PAD): LinearLayout = LinearLayout(ctx).apply {
         orientation = LinearLayout.VERTICAL
         setPadding(ctx.dpi(padDp), ctx.dpi(padDp), ctx.dpi(padDp), ctx.dpi(padDp))
     }
@@ -245,11 +252,11 @@ object Ui {
         content.requestApplyInsets()
     }
 
-    /** Чёрные системные полосы и светлые значки на них. */
+    /** Системные полосы цвета фона и светлые значки на них. */
     @Suppress("DEPRECATION")
     fun darkBars(a: Activity) {
-        a.window.statusBarColor = Color.BLACK
-        a.window.navigationBarColor = Color.BLACK
+        a.window.statusBarColor = C.BG
+        a.window.navigationBarColor = C.BG
         if (Build.VERSION.SDK_INT >= 23) a.window.decorView.systemUiVisibility = 0
     }
 }

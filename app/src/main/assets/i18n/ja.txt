@@ -1,7 +1,7 @@
-# TouchBridge: английский текст TAB перевод (ja)
+# Too-Touch: английский текст TAB перевод (ja)
 \n\nPro: 3 fingers ↑ ↓ ← → — windows and desktops · 4 fingers — your own actions · pinch — zoom · three-finger tap — middle click	\n\nPro：3本指 ↑ ↓ ← → — ウインドウとデスクトップ · 4本指 — 自分で設定した操作 · ピンチ — ズーム · 3本指でタップ — 中クリック
 1 finger — pointer · tap — click\nTwo-finger tap — right click\nTwo fingers — scroll\nTap twice and slide — drag	1本指 — ポインタ · タップ — クリック\n2本指でタップ — 右クリック\n2本指 — スクロール\n2回タップしてスライド — ドラッグ
-1. Install TouchBridge on both devices (any Android phone or tablet).\n2. On the one you want to control, choose “Screen” and enable the control service.\n3. On the other, choose “Touchpad” — it finds the screen over Bluetooth or Wi‑Fi.\n4. Enter the code shown on the screen. Next time just open the app on both.	1. 両方の端末に TouchBridge をインストールします（Android のスマートフォンやタブレットならどれでも可）。\n2. 操作したい端末で「画面」を選び、操作サービスをオンにします。\n3. もう1台で「タッチパッド」を選ぶと、Bluetooth または Wi‑Fi で画面を見つけます。\n4. 画面に表示されたコードを入力します。次回からは両方でアプリを開くだけです。
+1. Install Too-Touch on both devices (any Android phone or tablet).\n2. On the one you want to control, choose “Screen” and enable the control service.\n3. On the other, choose “Touchpad” — it finds the screen over Bluetooth or Wi‑Fi.\n4. Enter the code shown on the screen. Next time just open the app on both.	1. 両方の端末に Too-Touch をインストールします（Android のスマートフォンやタブレットならどれでも可）。\n2. 操作したい端末で「画面」を選び、操作サービスをオンにします。\n3. もう1台で「タッチパッド」を選ぶと、Bluetooth または Wi‑Fi で画面を見つけます。\n4. 画面に表示されたコードを入力します。次回からは両方でアプリを開くだけです。
 2 fingers: short flick ↑↓ — one step, slide — content follows\nflick → — back · ← — forward · pinch — zoom	2本指：短くフリック ↑↓ — 1ステップ、スライド — 内容が指についてくる\nフリック → — 戻る · ← — 進む · ピンチ — ズーム
 2 zones	2ゾーン
 3- and 4-finger gestures are in Pro	3本指・4本指ジェスチャーは Pro の機能です
@@ -10,12 +10,12 @@
 A new version is available	新しいバージョンがあります
 A ring where you tap	タップした位置にリングを表示
 Acceleration	加速
-Accessibility → TouchBridge → On	ユーザー補助 → TouchBridge → オン
+Accessibility → Too-Touch → On	ユーザー補助 → Too-Touch → オン
 Add and remove like quick-settings tiles	クイック設定のタイルのように追加・削除できます
 Add to bottom	下部に追加
 Add to top	上部に追加
 Allow	許可
-Allow TouchBridge to control this device	TouchBridge にこの端末の操作を許可する
+Allow Too-Touch to control this device	Too-Touch にこの端末の操作を許可する
 Allow access to nearby devices — without it the phone can't act as a Bluetooth mouse.	付近のデバイスへのアクセスを許可してください。許可がないとスマートフォンを Bluetooth マウスとして使えません。
 Allow finding devices	デバイスの検出を許可
 Allowed touchpads	許可済みのタッチパッド
@@ -100,7 +100,7 @@ Detect from its name	名前から判別
 Dictate	音声入力
 Didn't catch that, try again	聞き取れませんでした。もう一度お試しください
 Didn't work	うまくいきませんでした
-Different TouchBridge versions. Update the app on both devices	TouchBridge のバージョンが異なります。両方の端末でアプリを更新してください
+Different Too-Touch versions. Update the app on both devices	Too-Touch のバージョンが異なります。両方の端末でアプリを更新してください
 Dim screen	画面を暗く
 Disconnect	切断
 Disconnect the remote from “{0}”?	リモコンを「{0}」から切断しますか？
@@ -123,8 +123,8 @@ Faster	やや速い
 Feed	フィード
 Feedback for clicks and gestures	クリックやジェスチャー時に振動で知らせます
 Find	検索
-Find TouchBridge → On → Allow, then press Back	TouchBridge を選択 → オン →「許可」をタップしてから、戻るボタンを押してください
-Find TouchBridge → “Unrestricted”	TouchBridge を選択 →「制限なし」
+Find Too-Touch → On → Allow, then press Back	Too-Touch を選択 → オン →「許可」をタップしてから、戻るボタンを押してください
+Find Too-Touch → “Unrestricted”	Too-Touch を選択 →「制限なし」
 Find a screen to control	操作する画面を探す
 Find another…	別の画面を探す…
 First tap a text field on the screen	先に画面上の入力欄をタップしてください
@@ -229,7 +229,7 @@ Not now	後で
 Not showing up?	表示されない場合
 Nothing	なし
 Nothing (mode ③ only)	なし（モード③のみ）
-Nothing found. On the other device tap “Make visible” in TouchBridge, then tap “Search again” here.	見つかりませんでした。もう1台の端末の TouchBridge で「検出可能にする」をタップしてから、ここで「再検索」をタップしてください。
+Nothing found. On the other device tap “Make visible” in Too-Touch, then tap “Search again” here.	見つかりませんでした。もう1台の端末の Too-Touch で「検出可能にする」をタップしてから、ここで「再検索」をタップしてください。
 Nothing goes to the internet or to the developer. Data travels only between your devices, encrypted. You can turn it off at any time in Settings → Accessibility.	インターネットやデベロッパーには何も送信されません。データは暗号化され、お使いの端末間でのみやり取りされます。設定 → ユーザー補助 でいつでもオフにできます。
 Notifs	通知
 Off	オフ
@@ -246,14 +246,14 @@ On the computer, Mac or TV open Bluetooth settings → “Add device” and pick
 On the computer, remove “{0}” from Bluetooth devices if you haven't yet	まだの場合は、パソコンの Bluetooth デバイスから「{0}」を削除してください
 On the computer: Settings → Bluetooth & devices (Windows 10: Devices) → “Add device” → Bluetooth	パソコンで：設定 → Bluetooth とデバイス（Windows 10 では「デバイス」）→「デバイスの追加」→ Bluetooth
 On the computer: Settings → Devices → “Add Bluetooth or other device” → Bluetooth (Windows 11: Bluetooth & devices → “Add device”)	パソコンで：設定 → デバイス →「Bluetooth またはその他のデバイスを追加する」→ Bluetooth（Windows 11：Bluetooth とデバイス →「デバイスの追加」）
-On the other device open TouchBridge → “Screen”. It shows its name and becomes visible. The screen will ask for a one-time code.	もう1台の端末で TouchBridge →「画面」を開いてください。端末名が表示され、検出可能になります。画面でワンタイムコードを求められます。
+On the other device open Too-Touch → “Screen”. It shows its name and becomes visible. The screen will ask for a one-time code.	もう1台の端末で Too-Touch →「画面」を開いてください。端末名が表示され、検出可能になります。画面でワンタイムコードを求められます。
 On the phone the request may come as a notification — tap it. After that the computer connects by itself whenever you open this screen.	スマートフォンでは要求が通知で届くことがあります。通知をタップしてください。以後は、この画面を開くたびにパソコンが自動で接続します。
-On the screen device open TouchBridge and tap “Connect a new touchpad”	画面側の端末で TouchBridge を開き、「新しいタッチパッドを接続」をタップしてください
+On the screen device open Too-Touch and tap “Connect a new touchpad”	画面側の端末で Too-Touch を開き、「新しいタッチパッドを接続」をタップしてください
 One purchase, forever, on all your devices with this Google account.	一度購入すれば、この Google アカウントを使うすべての端末でずっとご利用いただけます。
 One-time purchase	買い切り
 Only with the ⟳ button	⟳ ボタンでのみ
-Open TouchBridge and allow control	TouchBridge を開いて操作を許可してください
-Open TouchBridge on the screen device	画面側の端末で TouchBridge を開いてください
+Open Too-Touch and allow control	Too-Touch を開いて操作を許可してください
+Open Too-Touch on the screen device	画面側の端末で Too-Touch を開いてください
 Open app info → ⋮ → “Allow restricted settings”	アプリ情報を開く → ⋮ →「制限付き設定を許可」
 Open my role on start	起動時に自分の役割を開く
 Open settings	設定を開く
@@ -358,7 +358,7 @@ System	システム
 TV	テレビ
 TWO ZONES	2ゾーン
 Tap a tile to remove or add it. Hold and drag to reorder. Up to 6 tiles per row.	タイルをタップすると削除・追加できます。長押ししてドラッグすると並べ替えられます。1行に最大6個まで。
-Tap and allow TouchBridge autostart	タップして TouchBridge の自動起動を許可してください
+Tap and allow Too-Touch autostart	タップして Too-Touch の自動起動を許可してください
 Tap center	中央をタップ
 Tap to click	タップでクリック
 Tap to customize	タップしてカスタマイズ
@@ -370,11 +370,11 @@ Text	テキスト
 Text for the computer	パソコンに送るテキスト
 Text on the screen	画面のテキスト
 The Feed tile opens	「フィード」タイルで開くアプリ
-The accessibility service lets TouchBridge tap and scroll for you: move the cursor, click, scroll, type. Nothing goes to the internet — only to your touchpad.\n\nOpen Settings → Accessibility → Downloaded/Installed services → TouchBridge → On.\n\nIf the switch is greyed out (Android 13+): Settings → Apps → TouchBridge → ⋮ top right → “Allow restricted settings”, then enable the service again.	ユーザー補助サービスを使うと、TouchBridge があなたの代わりにタップやスクロールを行えます（カーソル移動、クリック、スクロール、文字入力）。データがインターネットに送られることはなく、やり取りするのはお使いのタッチパッドだけです。\n\n設定 → ユーザー補助 → ダウンロードしたアプリ/インストール済みサービス → TouchBridge → オン の順に開いてください。\n\nスイッチがグレー表示の場合（Android 13 以降）：設定 → アプリ → TouchBridge → 右上の ⋮ →「制限付き設定を許可」を選び、もう一度サービスをオンにしてください。
+The accessibility service lets Too-Touch tap and scroll for you: move the cursor, click, scroll, type. Nothing goes to the internet — only to your touchpad.\n\nOpen Settings → Accessibility → Downloaded/Installed services → Too-Touch → On.\n\nIf the switch is greyed out (Android 13+): Settings → Apps → Too-Touch → ⋮ top right → “Allow restricted settings”, then enable the service again.	ユーザー補助サービスを使うと、Too-Touch があなたの代わりにタップやスクロールを行えます（カーソル移動、クリック、スクロール、文字入力）。データがインターネットに送られることはなく、やり取りするのはお使いのタッチパッドだけです。\n\n設定 → ユーザー補助 → ダウンロードしたアプリ/インストール済みサービス → Too-Touch → オン の順に開いてください。\n\nスイッチがグレー表示の場合（Android 13 以降）：設定 → アプリ → Too-Touch → 右上の ⋮ →「制限付き設定を許可」を選び、もう一度サービスをオンにしてください。
 The address and port are shown on the Screen page (Wi‑Fi line).	アドレスとポートは「画面」ページ（Wi‑Fi の行）に表示されます。
 The computer connects by itself as soon as it is on and its Bluetooth works. It usually takes a few seconds.	パソコンの電源が入り Bluetooth が動いていれば、自動で接続します。通常は数秒です。
 The computer didn't accept the phone	パソコンがスマートフォンを受け付けませんでした
-The device didn't answer. Open TouchBridge → “Screen” on it	端末が応答しませんでした。その端末で TouchBridge →「画面」を開いてください
+The device didn't answer. Open Too-Touch → “Screen” on it	端末が応答しませんでした。その端末で Too-Touch →「画面」を開いてください
 The field does not accept text	この入力欄はテキストを受け付けません
 The field has no Enter action	この入力欄には Enter 操作がありません
 The phone becomes its Bluetooth mouse and keyboard	スマートフォンが Bluetooth マウスとキーボードになります
@@ -389,7 +389,7 @@ This device as the screen	この端末を画面として使う場合
 This device becomes a touchpad and remote in your hand.	この端末が手元のタッチパッド兼リモコンになります。
 This device is not in Screen role	この端末は「画面」の役割になっていません
 This device will be controlled. Place it where it's easy to watch.	この端末が操作される側になります。見やすい場所に置いてください。
-This isn't a TouchBridge screen, or it is closed right now	TouchBridge の画面ではないか、現在閉じられています
+This isn't a Too-Touch screen, or it is closed right now	Too-Touch の画面ではないか、現在閉じられています
 This phone does not support Bluetooth mouse mode ({0})	このスマートフォンは Bluetooth マウスモードに対応していません（{0}）
 This phone's Back = Back on the screen	このスマートフォンの「戻る」＝画面の「戻る」
 This phone's name: {0}	このスマートフォンの名前：{0}
@@ -408,14 +408,14 @@ Tiles	タイル
 Tip	ヒント
 Top bar	上部バー
 Top tile rows	上部タイルの行数
-TouchBridge Pro — more gestures	TouchBridge Pro — さらに多くのジェスチャー
-TouchBridge updated to 	TouchBridge を更新しました： 
-TouchBridge uses the Accessibility Service to tap, swipe, scroll and type on this device — only on commands from your paired remote. It never acts on its own.	TouchBridge はユーザー補助サービスを使用して、この端末でタップ、スワイプ、スクロール、文字入力を行います。これはペア設定したリモコンからの指示があったときだけで、勝手に動作することはありません。
+Too-Touch Pro — more gestures	Too-Touch Pro — さらに多くのジェスチャー
+Too-Touch updated to 	Too-Touch を更新しました： 
+Too-Touch uses the Accessibility Service to tap, swipe, scroll and type on this device — only on commands from your paired remote. It never acts on its own.	Too-Touch はユーザー補助サービスを使用して、この端末でタップ、スワイプ、スクロール、文字入力を行います。これはペア設定したリモコンからの指示があったときだけで、勝手に動作することはありません。
 Touchpad	タッチパッド
 Touchpad connected	タッチパッド接続中
 Trackpad for a computer	パソコン用トラックパッド
 Try again	再試行
-Try again and confirm the request on both screens.\n\nIf it fails again:\n1. On the computer, remove “{0}” and “TouchBridge” from Bluetooth devices, if listed.\n2. On the phone, unpair “{1}”, if paired.\n3. Add “TouchBridge” on the computer again.	もう一度試し、両方の画面で要求を承認してください。\n\nそれでも失敗する場合：\n1. パソコンの Bluetooth デバイスに「{0}」や「TouchBridge」があれば削除します。\n2. スマートフォンで「{1}」とペアリングされていれば解除します。\n3. パソコンで「TouchBridge」を追加し直します。
+Try again and confirm the request on both screens.\n\nIf it fails again:\n1. On the computer, remove “{0}” and “Too-Touch” from Bluetooth devices, if listed.\n2. On the phone, unpair “{1}”, if paired.\n3. Add “Too-Touch” on the computer again.	もう一度試し、両方の画面で要求を承認してください。\n\nそれでも失敗する場合：\n1. パソコンの Bluetooth デバイスに「{0}」や「Too-Touch」があれば削除します。\n2. スマートフォンで「{1}」とペアリングされていれば解除します。\n3. パソコンで「Too-Touch」を追加し直します。
 Try again or use the other connection method.	もう一度試すか、もう一方の接続方法をお使いください。
 Turn it on below — it is required	下でオンにしてください（必須）
 Turn on	オンにする
@@ -463,7 +463,7 @@ Windows may show its own notification about a new device “{0}” — then just
 Wi‑Fi connections	Wi‑Fi 接続
 Wrong code, attempts left: {0}	コードが違います。残り回数：{0}
 Wrong code. A new code is on the screen	コードが違います。画面に新しいコードが表示されています
-Xiaomi/Redmi/POCO may stop apps in the background. To keep the screen ready:\n• Security → Permissions → Autostart → TouchBridge — on;\n• Settings → Apps → TouchBridge → Battery saver → No restrictions;\n• In Recents, pull the TouchBridge card down and lock it.	Xiaomi/Redmi/POCO ではバックグラウンドのアプリが停止されることがあります。画面側を常に待機させるには：\n• セキュリティ → 権限 → 自動起動 → TouchBridge をオン\n• 設定 → アプリ → TouchBridge → バッテリーセーバー → 制限なし\n• 最近のアプリ画面で TouchBridge のカードを下に引いてロックします。
+Xiaomi/Redmi/POCO may stop apps in the background. To keep the screen ready:\n• Security → Permissions → Autostart → Too-Touch — on;\n• Settings → Apps → Too-Touch → Battery saver → No restrictions;\n• In Recents, pull the Too-Touch card down and lock it.	Xiaomi/Redmi/POCO ではバックグラウンドのアプリが停止されることがあります。画面側を常に待機させるには：\n• セキュリティ → 権限 → 自動起動 → Too-Touch をオン\n• 設定 → アプリ → Too-Touch → バッテリーセーバー → 制限なし\n• 最近のアプリ画面で Too-Touch のカードを下に引いてロックします。
 Xiaomi: autostart	Xiaomi：自動起動
 You have the latest version	最新バージョンです
 Your phone as a Bluetooth trackpad and keyboard	スマートフォンを Bluetooth トラックパッド兼キーボードとして使用
@@ -477,7 +477,7 @@ flipped while the screen was off: {0}	画面オフ中に送った動画：{0}本
 link {0} ms	接続間隔 {0} ms
 macOS, Windows, Linux and TV profiles — your own action for each gesture	macOS、Windows、Linux、テレビ用のプロファイル — ジェスチャーごとに好きな操作を設定
 ms	ms
-no TouchBridge screen	TouchBridge の画面ではありません
+no Too-Touch screen	Too-Touch の画面ではありません
 on-screen labels, to check that a swipe worked — this stays on this device.	画面上のラベル（スワイプが成功したか確認するため）。この情報はこの端末の外には出ません。
 reports/s {0} · ack {1} ms · retries {2}	レポート/秒 {0} · 応答 {1} ms · 再送 {2}
 the list of installed apps, so you can open them from the remote;	インストール済みアプリのリスト（リモコンからアプリを開くため）

@@ -1,18 +1,18 @@
-# TouchBridge — Privacy Policy
+# Too-Touch — Privacy Policy
 
-**Last updated: December 1, 2026**
+**Last updated: December 6, 2026**
 
-This privacy policy explains how the TouchBridge app for Android ("TouchBridge", "the app") handles your information. TouchBridge is developed by an independent developer in Ukraine ("we", "us"), the same developer named on the app's Google Play page. If you have any question about privacy, open an issue at https://github.com/postsich-beep/touchbridge/issues.
+This privacy policy explains how the Too-Touch app for Android ("Too-Touch", "the app") handles your information. Too-Touch is developed by an independent developer in Ukraine ("we", "us"), the same developer named on the app's Google Play page. If you have any question about privacy, open an issue at https://github.com/postsich-beep/touchbridge/issues.
 
 ## Summary
 
-- **We do not collect any personal data.** TouchBridge has no servers, no user accounts, no analytics, no advertising and no crash-reporting code.
+- **We do not collect any personal data.** Too-Touch has no servers, no user accounts, no analytics, no advertising and no crash-reporting code.
 - Your two devices talk **directly to each other** over Bluetooth or your local Wi-Fi network. The connection is **end-to-end encrypted**, and only your two paired devices hold the keys.
 - Nothing the app reads on your devices is sent to us or to anyone else.
 
-## How TouchBridge works
+## How Too-Touch works
 
-You install TouchBridge on two Android devices that you own or use:
+You install Too-Touch on two Android devices that you own or use:
 
 - **Screen**: the device being controlled.
 - **Touchpad**: the device in your hand that sends commands.
@@ -23,7 +23,7 @@ The devices find each other over Bluetooth or the local Wi-Fi network. The first
 
 ### On the Screen device (Accessibility Service)
 
-TouchBridge uses the Android Accessibility Service API so that your Touchpad can control the Screen. Before you enable the service, the app shows a full explanation and asks for your consent. The service acts **only on commands you send** from your paired Touchpad. It never acts on its own.
+Too-Touch uses the Android Accessibility Service API so that your Touchpad can control the Screen. Before you enable the service, the app shows a full explanation and asks for your consent. The service acts **only on commands you send** from your paired Touchpad. It never acts on its own.
 
 With your consent, the service:
 
@@ -36,13 +36,13 @@ With your consent, the service:
 
 ### On the Touchpad device
 
-- **Microphone (optional).** When you tap the microphone button, TouchBridge asks the speech recognition service installed on your device (for example, the Google app) to turn your speech into text. The app needs the Microphone permission for this. **TouchBridge itself does not record, receive or store audio.** It only receives the recognized text and sends it to your Screen. The speech recognition service may process audio on the device or on its provider's servers, depending on its settings. That processing is governed by the provider's own privacy policy.
+- **Microphone (optional).** When you tap the microphone button, Too-Touch asks the speech recognition service installed on your device (for example, the Google app) to turn your speech into text. The app needs the Microphone permission for this. **Too-Touch itself does not record, receive or store audio.** It only receives the recognized text and sends it to your Screen. The speech recognition service may process audio on the device or on its provider's servers, depending on its settings. That processing is governed by the provider's own privacy policy.
 - **Touches on the touchpad** are turned into commands and sent to your Screen. They are not stored, except for the optional gesture recording described below.
 
 ### Bluetooth, Wi-Fi and "Location"
 
 - **Bluetooth** and **Nearby devices** permissions are used to find, connect to and talk to your other device. In **Trackpad for a computer** mode, they also let your phone work as a Bluetooth mouse and keyboard for a computer, Mac or TV. In that mode the phone only sends pointer movements, clicks and the keys or text you type to the computer you connected; nothing is read from the computer, and the Accessibility Service is not used.
-- On **Android 6 to 11 only**, Android requires the **Location** permission before an app can search for Bluetooth devices. TouchBridge requests it only for this search. **The app never reads or uses your location.** On Android 12 and newer, the app does not request Location.
+- On **Android 6 to 11 only**, Android requires the **Location** permission before an app can search for Bluetooth devices. Too-Touch requests it only for this search. **The app never reads or uses your location.** On Android 12 and newer, the app does not request Location.
 - **Wi-Fi / local network** access is used to connect the two devices when they are on the same network. Nothing is sent to the internet.
 - Your device's **name** (for example, "Galaxy A54") is visible to nearby devices during search and pairing, as it is for any Bluetooth device. On a local Wi-Fi network it is announced so that your Touchpad can find the Screen.
 
@@ -57,7 +57,7 @@ Every connection between your devices is encrypted with fresh keys (ECDH P-256 k
 
 ## Data stored on your devices
 
-TouchBridge stores the following **only on your devices**, in the app's private storage:
+Too-Touch stores the following **only on your devices**, in the app's private storage:
 
 - your settings;
 - the list of paired devices (name, identifier, pairing key);
@@ -76,7 +76,7 @@ We use such information only to answer you and fix problems. We do not share it 
 
 ## Purchases through Google Play
 
-TouchBridge Pro is a one-time in-app purchase through Google Play (the GitHub version has no purchases). Google processes your payment under Google's own privacy policy. The app checks whether you own Pro through Google Play on your device; we have no server and keep no purchase records of our own. We do not receive your payment card details. Google provides us with limited order information, such as an order number, date, price and country, which we use only for accounting and to handle refunds. Google Play may also give us aggregated, anonymous statistics (for example, number of installs) and crash reports from users who allowed Google to collect them. That data is collected by Google, not by TouchBridge.
+Too-Touch Pro is a one-time in-app purchase through Google Play (the GitHub version has no purchases). Google processes your payment under Google's own privacy policy. The app checks whether you own Pro through Google Play on your device; we have no server and keep no purchase records of our own. We do not receive your payment card details. Google provides us with limited order information, such as an order number, date, price and country, which we use only for accounting and to handle refunds. Google Play may also give us aggregated, anonymous statistics (for example, number of installs) and crash reports from users who allowed Google to collect them. That data is collected by Google, not by Too-Touch.
 
 ## Sharing with third parties
 
@@ -84,7 +84,7 @@ We do not sell, rent or share any personal data. The app contains **no advertisi
 
 ## Children
 
-TouchBridge is not directed at children under 13. It does not knowingly collect any data from anyone, including children.
+Too-Touch is not directed at children under 13. It does not knowingly collect any data from anyone, including children.
 
 ## Your rights
 
@@ -96,6 +96,6 @@ If the way the app handles data changes, we will update this page and the "Last 
 
 ## Contact
 
-TouchBridge developer, Ukraine
+Too-Touch developer, Ukraine
 Questions and requests: https://github.com/postsich-beep/touchbridge/issues
 Source code: https://github.com/postsich-beep/touchbridge

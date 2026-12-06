@@ -1,7 +1,7 @@
-# TouchBridge: английский текст TAB перевод (th)
+# Too-Touch: английский текст TAB перевод (th)
 \n\nPro: 3 fingers ↑ ↓ ← → — windows and desktops · 4 fingers — your own actions · pinch — zoom · three-finger tap — middle click	\n\nPro: 3 นิ้ว ↑ ↓ ← → — หน้าต่างและเดสก์ท็อป · 4 นิ้ว — การทำงานที่คุณกำหนดเอง · บีบนิ้ว — ซูม · แตะด้วยสามนิ้ว — คลิกกลาง
 1 finger — pointer · tap — click\nTwo-finger tap — right click\nTwo fingers — scroll\nTap twice and slide — drag	1 นิ้ว — ตัวชี้ · แตะ — คลิก\nแตะด้วยสองนิ้ว — คลิกขวา\nสองนิ้ว — เลื่อน\nแตะสองครั้งแล้วเลื่อนนิ้ว — ลาก
-1. Install TouchBridge on both devices (any Android phone or tablet).\n2. On the one you want to control, choose “Screen” and enable the control service.\n3. On the other, choose “Touchpad” — it finds the screen over Bluetooth or Wi‑Fi.\n4. Enter the code shown on the screen. Next time just open the app on both.	1. ติดตั้ง TouchBridge บนอุปกรณ์ทั้งสองเครื่อง (โทรศัพท์หรือแท็บเล็ต Android เครื่องใดก็ได้)\n2. บนเครื่องที่ต้องการควบคุม ให้เลือก “หน้าจอ” และเปิดบริการควบคุม\n3. บนอีกเครื่อง ให้เลือก “ทัชแพด” — แอปจะหาหน้าจอผ่าน Bluetooth หรือ Wi‑Fi\n4. ป้อนรหัสที่แสดงบนหน้าจอ ครั้งต่อไปเพียงเปิดแอปบนทั้งสองเครื่อง
+1. Install Too-Touch on both devices (any Android phone or tablet).\n2. On the one you want to control, choose “Screen” and enable the control service.\n3. On the other, choose “Touchpad” — it finds the screen over Bluetooth or Wi‑Fi.\n4. Enter the code shown on the screen. Next time just open the app on both.	1. ติดตั้ง Too-Touch บนอุปกรณ์ทั้งสองเครื่อง (โทรศัพท์หรือแท็บเล็ต Android เครื่องใดก็ได้)\n2. บนเครื่องที่ต้องการควบคุม ให้เลือก “หน้าจอ” และเปิดบริการควบคุม\n3. บนอีกเครื่อง ให้เลือก “ทัชแพด” — แอปจะหาหน้าจอผ่าน Bluetooth หรือ Wi‑Fi\n4. ป้อนรหัสที่แสดงบนหน้าจอ ครั้งต่อไปเพียงเปิดแอปบนทั้งสองเครื่อง
 2 fingers: short flick ↑↓ — one step, slide — content follows\nflick → — back · ← — forward · pinch — zoom	2 นิ้ว: ปัดสั้นๆ ↑↓ — ทีละขั้น, ลากช้าๆ — เนื้อหาเลื่อนตาม\nปัด → — กลับ · ← — ไปข้างหน้า · บีบนิ้ว — ซูม
 2 zones	2 โซน
 3- and 4-finger gestures are in Pro	ท่าทางสัมผัส 3 และ 4 นิ้วมีใน Pro
@@ -10,12 +10,12 @@
 A new version is available	มีเวอร์ชันใหม่
 A ring where you tap	แสดงวงกลมตรงจุดที่แตะ
 Acceleration	ความเร่ง
-Accessibility → TouchBridge → On	การช่วยเหลือพิเศษ → TouchBridge → เปิด
+Accessibility → Too-Touch → On	การช่วยเหลือพิเศษ → Too-Touch → เปิด
 Add and remove like quick-settings tiles	เพิ่มและนำออกได้เหมือนการ์ดในการตั้งค่าด่วน
 Add to bottom	เพิ่มในแถบล่าง
 Add to top	เพิ่มในแถบบน
 Allow	อนุญาต
-Allow TouchBridge to control this device	อนุญาตให้ TouchBridge ควบคุมอุปกรณ์นี้
+Allow Too-Touch to control this device	อนุญาตให้ Too-Touch ควบคุมอุปกรณ์นี้
 Allow access to nearby devices — without it the phone can't act as a Bluetooth mouse.	อนุญาตให้เข้าถึงอุปกรณ์ใกล้เคียง หากไม่อนุญาต โทรศัพท์จะใช้เป็นเมาส์ Bluetooth ไม่ได้
 Allow finding devices	อนุญาตให้ค้นหาอุปกรณ์
 Allowed touchpads	ทัชแพดที่อนุญาต
@@ -100,7 +100,7 @@ Detect from its name	ตรวจหาจากชื่อ
 Dictate	พูดเพื่อพิมพ์
 Didn't catch that, try again	ฟังไม่ทัน โปรดลองอีกครั้ง
 Didn't work	ไม่สำเร็จ
-Different TouchBridge versions. Update the app on both devices	TouchBridge คนละเวอร์ชัน อัปเดตแอปบนทั้งสองเครื่อง
+Different Too-Touch versions. Update the app on both devices	Too-Touch คนละเวอร์ชัน อัปเดตแอปบนทั้งสองเครื่อง
 Dim screen	หรี่หน้าจอ
 Disconnect	ยกเลิกการเชื่อมต่อ
 Disconnect the remote from “{0}”?	ยกเลิกการเชื่อมต่อรีโมตจาก “{0}” ใช่ไหม
@@ -123,8 +123,8 @@ Faster	ค่อนข้างเร็ว
 Feed	ฟีด
 Feedback for clicks and gestures	สั่นเมื่อคลิกและใช้ท่าทางสัมผัส
 Find	ค้นหาในหน้า
-Find TouchBridge → On → Allow, then press Back	หา TouchBridge → เปิด → อนุญาต แล้วกด “กลับ”
-Find TouchBridge → “Unrestricted”	หา TouchBridge → “ไม่จำกัด”
+Find Too-Touch → On → Allow, then press Back	หา Too-Touch → เปิด → อนุญาต แล้วกด “กลับ”
+Find Too-Touch → “Unrestricted”	หา Too-Touch → “ไม่จำกัด”
 Find a screen to control	หาหน้าจอที่จะควบคุม
 Find another…	หาเครื่องอื่น…
 First tap a text field on the screen	แตะช่องข้อความบนหน้าจอก่อน
@@ -229,7 +229,7 @@ Not now	ไว้ทีหลัง
 Not showing up?	ไม่ปรากฏ?
 Nothing	ไม่มี
 Nothing (mode ③ only)	ไม่มี (เฉพาะโหมด ③)
-Nothing found. On the other device tap “Make visible” in TouchBridge, then tap “Search again” here.	ไม่พบอุปกรณ์ บนอุปกรณ์อีกเครื่องให้แตะ “เปิดให้มองเห็น” ใน TouchBridge แล้วแตะ “ค้นหาอีกครั้ง” ที่นี่
+Nothing found. On the other device tap “Make visible” in Too-Touch, then tap “Search again” here.	ไม่พบอุปกรณ์ บนอุปกรณ์อีกเครื่องให้แตะ “เปิดให้มองเห็น” ใน Too-Touch แล้วแตะ “ค้นหาอีกครั้ง” ที่นี่
 Nothing goes to the internet or to the developer. Data travels only between your devices, encrypted. You can turn it off at any time in Settings → Accessibility.	ไม่มีข้อมูลใดส่งไปยังอินเทอร์เน็ตหรือนักพัฒนา ข้อมูลจะส่งระหว่างอุปกรณ์ของคุณเท่านั้นและมีการเข้ารหัส คุณปิดบริการได้ทุกเมื่อใน การตั้งค่า → การช่วยเหลือพิเศษ
 Notifs	แจ้งเตือน
 Off	ปิดอยู่
@@ -246,14 +246,14 @@ On the computer, Mac or TV open Bluetooth settings → “Add device” and pick
 On the computer, remove “{0}” from Bluetooth devices if you haven't yet	บนคอมพิวเตอร์ ลบ “{0}” ออกจากอุปกรณ์ Bluetooth หากยังไม่ได้ลบ
 On the computer: Settings → Bluetooth & devices (Windows 10: Devices) → “Add device” → Bluetooth	บนคอมพิวเตอร์: การตั้งค่า → Bluetooth และอุปกรณ์ (Windows 10: อุปกรณ์) → “เพิ่มอุปกรณ์” → Bluetooth
 On the computer: Settings → Devices → “Add Bluetooth or other device” → Bluetooth (Windows 11: Bluetooth & devices → “Add device”)	บนคอมพิวเตอร์: การตั้งค่า → อุปกรณ์ → “เพิ่ม Bluetooth หรืออุปกรณ์อื่น” → Bluetooth (Windows 11: Bluetooth และอุปกรณ์ → “เพิ่มอุปกรณ์”)
-On the other device open TouchBridge → “Screen”. It shows its name and becomes visible. The screen will ask for a one-time code.	บนอุปกรณ์อีกเครื่อง ให้เปิด TouchBridge → “หน้าจอ” อุปกรณ์จะแสดงชื่อและเปิดให้มองเห็น หน้าจอจะขอรหัสแบบใช้ครั้งเดียว
+On the other device open Too-Touch → “Screen”. It shows its name and becomes visible. The screen will ask for a one-time code.	บนอุปกรณ์อีกเครื่อง ให้เปิด Too-Touch → “หน้าจอ” อุปกรณ์จะแสดงชื่อและเปิดให้มองเห็น หน้าจอจะขอรหัสแบบใช้ครั้งเดียว
 On the phone the request may come as a notification — tap it. After that the computer connects by itself whenever you open this screen.	คำขอบนโทรศัพท์อาจมาเป็นการแจ้งเตือน ให้แตะที่การแจ้งเตือน หลังจากนั้นคอมพิวเตอร์จะเชื่อมต่อเองทุกครั้งที่คุณเปิดหน้าจอนี้
-On the screen device open TouchBridge and tap “Connect a new touchpad”	บนอุปกรณ์หน้าจอ ให้เปิด TouchBridge แล้วแตะ “เชื่อมต่อทัชแพดใหม่”
+On the screen device open Too-Touch and tap “Connect a new touchpad”	บนอุปกรณ์หน้าจอ ให้เปิด Too-Touch แล้วแตะ “เชื่อมต่อทัชแพดใหม่”
 One purchase, forever, on all your devices with this Google account.	ซื้อครั้งเดียว ใช้ได้ตลอดไปในทุกอุปกรณ์ที่ใช้บัญชี Google นี้
 One-time purchase	ซื้อครั้งเดียว
 Only with the ⟳ button	ด้วยปุ่ม ⟳ เท่านั้น
-Open TouchBridge and allow control	เปิด TouchBridge และอนุญาตการควบคุม
-Open TouchBridge on the screen device	เปิด TouchBridge บนอุปกรณ์หน้าจอ
+Open Too-Touch and allow control	เปิด Too-Touch และอนุญาตการควบคุม
+Open Too-Touch on the screen device	เปิด Too-Touch บนอุปกรณ์หน้าจอ
 Open app info → ⋮ → “Allow restricted settings”	เปิดข้อมูลแอป → ⋮ → “อนุญาตการตั้งค่าที่จำกัด”
 Open my role on start	เปิดบทบาทของฉันเมื่อเริ่มแอป
 Open settings	เปิดการตั้งค่า
@@ -358,7 +358,7 @@ System	ระบบ
 TV	ทีวี
 TWO ZONES	2 โซน
 Tap a tile to remove or add it. Hold and drag to reorder. Up to 6 tiles per row.	แตะการ์ดเพื่อนำออกหรือเพิ่ม กดค้างแล้วลากเพื่อจัดเรียงใหม่ สูงสุดแถวละ 6 การ์ด
-Tap and allow TouchBridge autostart	แตะแล้วอนุญาตให้ TouchBridge เริ่มอัตโนมัติ
+Tap and allow Too-Touch autostart	แตะแล้วอนุญาตให้ Too-Touch เริ่มอัตโนมัติ
 Tap center	แตะกลางจอ
 Tap to click	แตะเพื่อคลิก
 Tap to customize	แตะเพื่อปรับแต่ง
@@ -370,11 +370,11 @@ Text	ข้อความ
 Text for the computer	ข้อความสำหรับคอมพิวเตอร์
 Text on the screen	ข้อความบนหน้าจอ
 The Feed tile opens	การ์ด “ฟีด” จะเปิด
-The accessibility service lets TouchBridge tap and scroll for you: move the cursor, click, scroll, type. Nothing goes to the internet — only to your touchpad.\n\nOpen Settings → Accessibility → Downloaded/Installed services → TouchBridge → On.\n\nIf the switch is greyed out (Android 13+): Settings → Apps → TouchBridge → ⋮ top right → “Allow restricted settings”, then enable the service again.	บริการการช่วยเหลือพิเศษช่วยให้ TouchBridge แตะและเลื่อนแทนคุณได้: ขยับเคอร์เซอร์ คลิก เลื่อน พิมพ์ ไม่มีข้อมูลใดส่งไปยังอินเทอร์เน็ต — ส่งไปที่ทัชแพดของคุณเท่านั้น\n\nเปิด การตั้งค่า → การช่วยเหลือพิเศษ → แอปที่ดาวน์โหลด/บริการที่ติดตั้ง → TouchBridge → เปิด\n\nหากสวิตช์เป็นสีเทา (Android 13 ขึ้นไป): การตั้งค่า → แอป → TouchBridge → ⋮ ที่มุมขวาบน → “อนุญาตการตั้งค่าที่จำกัด” แล้วเปิดบริการอีกครั้ง
+The accessibility service lets Too-Touch tap and scroll for you: move the cursor, click, scroll, type. Nothing goes to the internet — only to your touchpad.\n\nOpen Settings → Accessibility → Downloaded/Installed services → Too-Touch → On.\n\nIf the switch is greyed out (Android 13+): Settings → Apps → Too-Touch → ⋮ top right → “Allow restricted settings”, then enable the service again.	บริการการช่วยเหลือพิเศษช่วยให้ Too-Touch แตะและเลื่อนแทนคุณได้: ขยับเคอร์เซอร์ คลิก เลื่อน พิมพ์ ไม่มีข้อมูลใดส่งไปยังอินเทอร์เน็ต — ส่งไปที่ทัชแพดของคุณเท่านั้น\n\nเปิด การตั้งค่า → การช่วยเหลือพิเศษ → แอปที่ดาวน์โหลด/บริการที่ติดตั้ง → Too-Touch → เปิด\n\nหากสวิตช์เป็นสีเทา (Android 13 ขึ้นไป): การตั้งค่า → แอป → Too-Touch → ⋮ ที่มุมขวาบน → “อนุญาตการตั้งค่าที่จำกัด” แล้วเปิดบริการอีกครั้ง
 The address and port are shown on the Screen page (Wi‑Fi line).	ที่อยู่และพอร์ตแสดงอยู่ในหน้า “หน้าจอ” (บรรทัด Wi‑Fi)
 The computer connects by itself as soon as it is on and its Bluetooth works. It usually takes a few seconds.	คอมพิวเตอร์จะเชื่อมต่อเองทันทีที่เปิดเครื่องและ Bluetooth ทำงาน โดยปกติใช้เวลาไม่กี่วินาที
 The computer didn't accept the phone	คอมพิวเตอร์ไม่ยอมรับโทรศัพท์
-The device didn't answer. Open TouchBridge → “Screen” on it	อุปกรณ์ไม่ตอบสนอง เปิด TouchBridge → “หน้าจอ” บนเครื่องนั้น
+The device didn't answer. Open Too-Touch → “Screen” on it	อุปกรณ์ไม่ตอบสนอง เปิด Too-Touch → “หน้าจอ” บนเครื่องนั้น
 The field does not accept text	ช่องนี้ไม่รับข้อความ
 The field has no Enter action	ช่องนี้ไม่มีการทำงาน Enter
 The phone becomes its Bluetooth mouse and keyboard	โทรศัพท์จะเป็นเมาส์และคีย์บอร์ด Bluetooth ของเครื่องนั้น
@@ -389,7 +389,7 @@ This device as the screen	อุปกรณ์นี้ในฐานะหน
 This device becomes a touchpad and remote in your hand.	อุปกรณ์นี้จะเป็นทัชแพดและรีโมตในมือคุณ
 This device is not in Screen role	อุปกรณ์นี้ไม่ได้อยู่ในบทบาท “หน้าจอ”
 This device will be controlled. Place it where it's easy to watch.	อุปกรณ์นี้จะถูกควบคุม วางไว้ในจุดที่ดูได้สะดวก
-This isn't a TouchBridge screen, or it is closed right now	นี่ไม่ใช่หน้าจอ TouchBridge หรือแอปปิดอยู่ในขณะนี้
+This isn't a Too-Touch screen, or it is closed right now	นี่ไม่ใช่หน้าจอ Too-Touch หรือแอปปิดอยู่ในขณะนี้
 This phone does not support Bluetooth mouse mode ({0})	โทรศัพท์เครื่องนี้ไม่รองรับโหมดเมาส์ Bluetooth ({0})
 This phone's Back = Back on the screen	ปุ่มกลับของโทรศัพท์นี้ = กลับบนหน้าจอ
 This phone's name: {0}	ชื่อโทรศัพท์นี้: {0}
@@ -408,14 +408,14 @@ Tiles	การ์ด
 Tip	เคล็ดลับ
 Top bar	แถบด้านบน
 Top tile rows	แถวการ์ดด้านบน
-TouchBridge Pro — more gestures	TouchBridge Pro — ท่าทางสัมผัสเพิ่มเติม
-TouchBridge updated to 	อัปเดต TouchBridge เป็นเวอร์ชัน 
-TouchBridge uses the Accessibility Service to tap, swipe, scroll and type on this device — only on commands from your paired remote. It never acts on its own.	TouchBridge ใช้บริการการช่วยเหลือพิเศษเพื่อแตะ ปัด เลื่อน และพิมพ์บนอุปกรณ์นี้ — ตามคำสั่งจากรีโมตที่จับคู่ไว้เท่านั้น แอปจะไม่ดำเนินการใดๆ เอง
+Too-Touch Pro — more gestures	Too-Touch Pro — ท่าทางสัมผัสเพิ่มเติม
+Too-Touch updated to 	อัปเดต Too-Touch เป็นเวอร์ชัน 
+Too-Touch uses the Accessibility Service to tap, swipe, scroll and type on this device — only on commands from your paired remote. It never acts on its own.	Too-Touch ใช้บริการการช่วยเหลือพิเศษเพื่อแตะ ปัด เลื่อน และพิมพ์บนอุปกรณ์นี้ — ตามคำสั่งจากรีโมตที่จับคู่ไว้เท่านั้น แอปจะไม่ดำเนินการใดๆ เอง
 Touchpad	ทัชแพด
 Touchpad connected	เชื่อมต่อทัชแพดแล้ว
 Trackpad for a computer	แทร็กแพดสำหรับคอมพิวเตอร์
 Try again	ลองอีกครั้ง
-Try again and confirm the request on both screens.\n\nIf it fails again:\n1. On the computer, remove “{0}” and “TouchBridge” from Bluetooth devices, if listed.\n2. On the phone, unpair “{1}”, if paired.\n3. Add “TouchBridge” on the computer again.	ลองอีกครั้งและยืนยันคำขอบนทั้งสองหน้าจอ\n\nหากยังไม่สำเร็จ:\n1. บนคอมพิวเตอร์ ลบ “{0}” และ “TouchBridge” ออกจากอุปกรณ์ Bluetooth หากมี\n2. บนโทรศัพท์ เลิกจับคู่กับ “{1}” หากจับคู่อยู่\n3. เพิ่ม “TouchBridge” บนคอมพิวเตอร์อีกครั้ง
+Try again and confirm the request on both screens.\n\nIf it fails again:\n1. On the computer, remove “{0}” and “Too-Touch” from Bluetooth devices, if listed.\n2. On the phone, unpair “{1}”, if paired.\n3. Add “Too-Touch” on the computer again.	ลองอีกครั้งและยืนยันคำขอบนทั้งสองหน้าจอ\n\nหากยังไม่สำเร็จ:\n1. บนคอมพิวเตอร์ ลบ “{0}” และ “Too-Touch” ออกจากอุปกรณ์ Bluetooth หากมี\n2. บนโทรศัพท์ เลิกจับคู่กับ “{1}” หากจับคู่อยู่\n3. เพิ่ม “Too-Touch” บนคอมพิวเตอร์อีกครั้ง
 Try again or use the other connection method.	ลองอีกครั้งหรือใช้วิธีเชื่อมต่ออีกแบบ
 Turn it on below — it is required	เปิดด้านล่าง — จำเป็นต้องใช้
 Turn on	เปิด
@@ -463,7 +463,7 @@ Windows may show its own notification about a new device “{0}” — then just
 Wi‑Fi connections	การเชื่อมต่อ Wi‑Fi
 Wrong code, attempts left: {0}	รหัสไม่ถูกต้อง ลองได้อีก {0} ครั้ง
 Wrong code. A new code is on the screen	รหัสไม่ถูกต้อง มีรหัสใหม่แสดงบนหน้าจอ
-Xiaomi/Redmi/POCO may stop apps in the background. To keep the screen ready:\n• Security → Permissions → Autostart → TouchBridge — on;\n• Settings → Apps → TouchBridge → Battery saver → No restrictions;\n• In Recents, pull the TouchBridge card down and lock it.	Xiaomi/Redmi/POCO อาจหยุดแอปที่ทำงานอยู่เบื้องหลัง เพื่อให้หน้าจอพร้อมใช้งานอยู่เสมอ:\n• ความปลอดภัย → การอนุญาต → เริ่มอัตโนมัติ → TouchBridge — เปิด;\n• การตั้งค่า → แอป → TouchBridge → ตัวประหยัดแบตเตอรี่ → ไม่มีข้อจำกัด;\n• ในหน้าแอปล่าสุด ให้ดึงการ์ด TouchBridge ลงแล้วล็อกไว้
+Xiaomi/Redmi/POCO may stop apps in the background. To keep the screen ready:\n• Security → Permissions → Autostart → Too-Touch — on;\n• Settings → Apps → Too-Touch → Battery saver → No restrictions;\n• In Recents, pull the Too-Touch card down and lock it.	Xiaomi/Redmi/POCO อาจหยุดแอปที่ทำงานอยู่เบื้องหลัง เพื่อให้หน้าจอพร้อมใช้งานอยู่เสมอ:\n• ความปลอดภัย → การอนุญาต → เริ่มอัตโนมัติ → Too-Touch — เปิด;\n• การตั้งค่า → แอป → Too-Touch → ตัวประหยัดแบตเตอรี่ → ไม่มีข้อจำกัด;\n• ในหน้าแอปล่าสุด ให้ดึงการ์ด Too-Touch ลงแล้วล็อกไว้
 Xiaomi: autostart	Xiaomi: เริ่มอัตโนมัติ
 You have the latest version	คุณใช้เวอร์ชันล่าสุดแล้ว
 Your phone as a Bluetooth trackpad and keyboard	ใช้โทรศัพท์เป็นแทร็กแพดและแป้นพิมพ์ Bluetooth
@@ -477,7 +477,7 @@ flipped while the screen was off: {0}	เลื่อนไปขณะปิด
 link {0} ms	เชื่อมต่อ {0} มิลลิวินาที
 macOS, Windows, Linux and TV profiles — your own action for each gesture	โปรไฟล์ macOS, Windows, Linux และทีวี — กำหนดการทำงานของแต่ละท่าทางสัมผัสได้เอง
 ms	ms
-no TouchBridge screen	ไม่ใช่หน้าจอ TouchBridge
+no Too-Touch screen	ไม่ใช่หน้าจอ Too-Touch
 on-screen labels, to check that a swipe worked — this stays on this device.	ป้ายกำกับบนหน้าจอ เพื่อตรวจสอบว่าการปัดได้ผล — ข้อมูลนี้อยู่ในอุปกรณ์นี้เท่านั้น
 reports/s {0} · ack {1} ms · retries {2}	รายงาน/วินาที {0} · ตอบกลับ {1} มิลลิวินาที · ส่งซ้ำ {2}
 the list of installed apps, so you can open them from the remote;	รายการแอปที่ติดตั้ง เพื่อให้เปิดแอปจากรีโมตได้;

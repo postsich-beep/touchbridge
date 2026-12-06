@@ -5,15 +5,15 @@ import ua.touchbridge.core.tr
 /** Тексты справки. */
 object Help {
     val howItWorks: String get() = tr(
-        "1. Установите TouchBridge на оба устройства (телефон, планшет — любой Android).\n" +
+        "1. Установите Too-Touch на оба устройства (телефон, планшет — любой Android).\n" +
             "2. На том, которым хотите управлять, выберите «Экран» и включите службу управления.\n" +
             "3. На втором выберите «Тач-панель» — она найдёт экран по Bluetooth или Wi‑Fi.\n" +
             "4. Введите код, который покажет экран. Готово: дальше достаточно открыть приложение на обоих.",
-        "1. Встановіть TouchBridge на обидва пристрої (телефон, планшет — будь-який Android).\n" +
+        "1. Встановіть Too-Touch на обидва пристрої (телефон, планшет — будь-який Android).\n" +
             "2. На тому, яким хочете керувати, оберіть «Екран» і ввімкніть службу керування.\n" +
             "3. На другому оберіть «Тач-панель» — вона знайде екран через Bluetooth або Wi‑Fi.\n" +
             "4. Введіть код, який покаже екран. Готово: далі достатньо відкрити застосунок на обох.",
-        "1. Install TouchBridge on both devices (any Android phone or tablet).\n" +
+        "1. Install Too-Touch on both devices (any Android phone or tablet).\n" +
             "2. On the one you want to control, choose “Screen” and enable the control service.\n" +
             "3. On the other, choose “Touchpad” — it finds the screen over Bluetooth or Wi‑Fi.\n" +
             "4. Enter the code shown on the screen. Next time just open the app on both.",
@@ -64,32 +64,32 @@ object Help {
     )
 
     val accessibility: String get() = tr(
-        "Служба спецвозможностей нужна, чтобы TouchBridge мог нажимать и листать за вас: двигать курсор, нажимать, прокручивать, вводить текст. " +
+        "Служба спецвозможностей нужна, чтобы Too-Touch мог нажимать и листать за вас: двигать курсор, нажимать, прокручивать, вводить текст. " +
             "Данные не уходят в интернет — только на вашу тач-панель.\n\n" +
-            "Откройте: Настройки → Спецвозможности (на Xiaomi: Расширенные настройки → Спецвозможности) → Скачанные/Установленные службы → TouchBridge → Включить.\n\n" +
-            "Если переключатель серый (Android 13+): Настройки → Приложения → TouchBridge → ⋮ вверху справа → «Разрешить ограниченные настройки», затем включите службу снова.",
-        "Служба спеціальних можливостей потрібна, щоб TouchBridge міг натискати й гортати за вас: рухати курсор, натискати, прокручувати, вводити текст. " +
+            "Откройте: Настройки → Спецвозможности (на Xiaomi: Расширенные настройки → Спецвозможности) → Скачанные/Установленные службы → Too-Touch → Включить.\n\n" +
+            "Если переключатель серый (Android 13+): Настройки → Приложения → Too-Touch → ⋮ вверху справа → «Разрешить ограниченные настройки», затем включите службу снова.",
+        "Служба спеціальних можливостей потрібна, щоб Too-Touch міг натискати й гортати за вас: рухати курсор, натискати, прокручувати, вводити текст. " +
             "Дані не йдуть в інтернет — лише на вашу тач-панель.\n\n" +
-            "Відкрийте: Налаштування → Спеціальні можливості (на Xiaomi: Розширені налаштування → Спеціальні можливості) → Завантажені служби → TouchBridge → Увімкнути.\n\n" +
-            "Якщо перемикач сірий (Android 13+): Налаштування → Застосунки → TouchBridge → ⋮ угорі праворуч → «Дозволити обмежені налаштування», потім увімкніть службу знову.",
-        "The accessibility service lets TouchBridge tap and scroll for you: move the cursor, click, scroll, type. " +
+            "Відкрийте: Налаштування → Спеціальні можливості (на Xiaomi: Розширені налаштування → Спеціальні можливості) → Завантажені служби → Too-Touch → Увімкнути.\n\n" +
+            "Якщо перемикач сірий (Android 13+): Налаштування → Застосунки → Too-Touch → ⋮ угорі праворуч → «Дозволити обмежені налаштування», потім увімкніть службу знову.",
+        "The accessibility service lets Too-Touch tap and scroll for you: move the cursor, click, scroll, type. " +
             "Nothing goes to the internet — only to your touchpad.\n\n" +
-            "Open Settings → Accessibility → Downloaded/Installed services → TouchBridge → On.\n\n" +
-            "If the switch is greyed out (Android 13+): Settings → Apps → TouchBridge → ⋮ top right → “Allow restricted settings”, then enable the service again.",
+            "Open Settings → Accessibility → Downloaded/Installed services → Too-Touch → On.\n\n" +
+            "If the switch is greyed out (Android 13+): Settings → Apps → Too-Touch → ⋮ top right → “Allow restricted settings”, then enable the service again.",
     )
 
     val xiaomi: String get() = tr(
         "Xiaomi/Redmi/POCO могут останавливать приложения в фоне. Чтобы экран всегда ждал панель:\n" +
-            "• Безопасность → Разрешения → Автозапуск → TouchBridge — включить;\n" +
-            "• Настройки → Приложения → TouchBridge → Контроль активности → Нет ограничений;\n" +
-            "• В списке недавних приложений потяните карточку TouchBridge вниз и закрепите замком.",
+            "• Безопасность → Разрешения → Автозапуск → Too-Touch — включить;\n" +
+            "• Настройки → Приложения → Too-Touch → Контроль активности → Нет ограничений;\n" +
+            "• В списке недавних приложений потяните карточку Too-Touch вниз и закрепите замком.",
         "Xiaomi/Redmi/POCO можуть зупиняти застосунки у фоні. Щоб екран завжди чекав панель:\n" +
-            "• Безпека → Дозволи → Автозапуск → TouchBridge — увімкнути;\n" +
-            "• Налаштування → Застосунки → TouchBridge → Контроль активності → Без обмежень;\n" +
-            "• У списку недавніх застосунків потягніть картку TouchBridge униз і закріпіть замком.",
+            "• Безпека → Дозволи → Автозапуск → Too-Touch — увімкнути;\n" +
+            "• Налаштування → Застосунки → Too-Touch → Контроль активності → Без обмежень;\n" +
+            "• У списку недавніх застосунків потягніть картку Too-Touch униз і закріпіть замком.",
         "Xiaomi/Redmi/POCO may stop apps in the background. To keep the screen ready:\n" +
-            "• Security → Permissions → Autostart → TouchBridge — on;\n" +
-            "• Settings → Apps → TouchBridge → Battery saver → No restrictions;\n" +
-            "• In Recents, pull the TouchBridge card down and lock it.",
+            "• Security → Permissions → Autostart → Too-Touch — on;\n" +
+            "• Settings → Apps → Too-Touch → Battery saver → No restrictions;\n" +
+            "• In Recents, pull the Too-Touch card down and lock it.",
     )
 }

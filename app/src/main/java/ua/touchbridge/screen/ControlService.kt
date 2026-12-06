@@ -152,7 +152,7 @@ class ControlService : AccessibilityService(), SharedPreferences.OnSharedPrefere
         if (prefs.role == "screen" && !ua.touchbridge.ui.Consent.given(prefs)) {
             server?.stop()
             server = null
-            ScreenHub.set(ScreenHub.Snap(ScreenHub.St.WAITING, note = tr("Откройте TouchBridge и разрешите управление", "Відкрийте TouchBridge і дозвольте керування", "Open TouchBridge and allow control")))
+            ScreenHub.set(ScreenHub.Snap(ScreenHub.St.WAITING, note = tr("Откройте Too-Touch и разрешите управление", "Відкрийте Too-Touch і дозвольте керування", "Open Too-Touch and allow control")))
             return
         }
         if (prefs.role == "screen") {

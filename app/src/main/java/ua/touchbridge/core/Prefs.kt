@@ -233,7 +233,7 @@ class Prefs(ctx: Context) {
     var compLastHost: String get() = s("comp_last_host", ""); set(v) = put("comp_last_host", v)
     /** Подписки компьютеров на отчёты BLE-мыши (CccStore). */
     var leCcc: String get() = s("le_ccc", ""); set(v) = put("le_ccc", v)
-    /** Настоящее имя телефона в Bluetooth, пока он называется «TouchBridge» (BtName); "" — не меняли. */
+    /** Настоящее имя телефона в Bluetooth, пока он называется «Too-Touch» (BtName); "" — не меняли. */
     var btNameBackup: String get() = s("bt_name_backup", ""); set(v) = put("bt_name_backup", v)
 
     // ---- Pro и согласие

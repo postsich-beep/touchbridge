@@ -217,7 +217,7 @@ object Updater {
             val pi = PendingIntent.getActivity(ctx, 3, confirm.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK), flags)
             val b = if (Build.VERSION.SDK_INT >= 26) Notification.Builder(ctx, "update") else @Suppress("DEPRECATION") Notification.Builder(ctx)
             nm.notify(8, b.setSmallIcon(R.drawable.ic_stat)
-                .setContentTitle(tr("Обновление TouchBridge готово", "Оновлення TouchBridge готове", "TouchBridge update ready"))
+                .setContentTitle(tr("Обновление Too-Touch готово", "Оновлення Too-Touch готове", "Too-Touch update ready"))
                 .setContentText(tr("Нажмите, чтобы установить", "Натисніть, щоб встановити", "Tap to install"))
                 .setAutoCancel(true).setContentIntent(pi).build())
         } catch (_: Exception) {}

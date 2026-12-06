@@ -800,9 +800,9 @@ class PadActivity : Base() {
     private var connectingMsg: TextView? = null
 
     private fun showConnecting() {
-        val msg = Pad.message ?: tr("Откройте TouchBridge на экране", "Відкрийте TouchBridge на екрані", "Open TouchBridge on the screen device")
+        val msg = Pad.message ?: tr("Откройте Too-Touch на экране", "Відкрийте Too-Touch на екрані", "Open Too-Touch on the screen device")
         if (screenMode == "connecting") { connectingMsg?.text = msg; return }
-        val col = Ui.column(this, 24f).apply { gravity = Gravity.CENTER_HORIZONTAL }
+        val col = Ui.column(this).apply { gravity = Gravity.CENTER_HORIZONTAL }
         col.add(LogoView(this).apply { mode = LogoView.Mode.SEARCH }).layoutParams = LinearLayout.LayoutParams(dpi(140f), dpi(140f)).apply { topMargin = dpi(60f); gravity = Gravity.CENTER_HORIZONTAL }
         col.add(Ui.title(this, tr("Подключаюсь", "Підключаюся", "Connecting")).apply { gravity = Gravity.CENTER }, 12f)
         col.add(Ui.caption(this, Pad.screenName).apply { gravity = Gravity.CENTER; textSize = 16f })
@@ -828,7 +828,7 @@ class PadActivity : Base() {
     private fun showCode() {
         if (screenMode != "code") {
             codeDigits = ""
-            val col = Ui.column(this, 24f).apply { gravity = Gravity.CENTER_HORIZONTAL }
+            val col = Ui.column(this).apply { gravity = Gravity.CENTER_HORIZONTAL }
             col.add(Ui.title(this, tr("Код с экрана", "Код з екрана", "Code from the screen")).apply { gravity = Gravity.CENTER }, 24f)
             col.add(Ui.caption(this, trf("На экране «{0}» показан код. Введите его здесь.", "На екрані «{0}» показано код. Введіть його тут.", "The screen “{0}” shows a code. Enter it here.", Pad.screenName)).apply { gravity = Gravity.CENTER; textSize = 15f }, 8f)
             val cells = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER }
@@ -901,7 +901,7 @@ class PadActivity : Base() {
     }
 
     private fun showSearch(error: String? = null) {
-        val col = Ui.column(this, 20f)
+        val col = Ui.column(this)
         val head = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
         val logo = LogoView(this).apply { mode = LogoView.Mode.SEARCH }
         searchLogo = logo
@@ -951,9 +951,9 @@ class PadActivity : Base() {
         })
         col.add(sectionTitle(tr("Подсказка", "Підказка", "Tip")), 6f)
         col.add(Ui.text(this, tr(
-            "На втором устройстве откройте TouchBridge → «Экран». Он покажет своё имя для поиска и сделает себя видимым. Найденный экран попросит одноразовый код.",
-            "На другому пристрої відкрийте TouchBridge → «Екран». Він покаже своє ім'я для пошуку і зробить себе видимим. Знайдений екран попросить одноразовий код.",
-            "On the other device open TouchBridge → “Screen”. It shows its name and becomes visible. The screen will ask for a one-time code.",
+            "На втором устройстве откройте Too-Touch → «Экран». Он покажет своё имя для поиска и сделает себя видимым. Найденный экран попросит одноразовый код.",
+            "На другому пристрої відкрийте Too-Touch → «Екран». Він покаже своє ім'я для пошуку і зробить себе видимим. Знайдений екран попросить одноразовий код.",
+            "On the other device open Too-Touch → “Screen”. It shows its name and becomes visible. The screen will ask for a one-time code.",
         ), 14f, C.DIM))
         col.add(Ui.row(this, "screen_role", tr("Сменить роль", "Змінити роль", "Change role"),
             tr("Экран или тачпад для компьютера", "Екран або тачпад для комп'ютера", "Screen or trackpad for a computer")) {
@@ -1106,9 +1106,9 @@ class PadActivity : Base() {
         val items = found.values.sortedWith(compareByDescending<Found> { it.probe == 2 }.thenBy { it.probe == 3 && !it.pc }.thenBy { it.name.lowercase() })
         if (items.isEmpty()) {
             list.addView(Ui.caption(this, if (scanning) tr("Ищу экраны поблизости…", "Шукаю екрани поблизу…", "Looking for screens nearby…")
-            else tr("Ничего не найдено. На втором устройстве в TouchBridge нажмите «Сделать видимым», потом здесь — «Искать снова».",
-                "Нічого не знайдено. На другому пристрої в TouchBridge натисніть «Зробити видимим», потім тут — «Шукати знову».",
-                "Nothing found. On the other device tap “Make visible” in TouchBridge, then tap “Search again” here.")).apply { setPadding(dpi(4f), dpi(10f), dpi(4f), dpi(10f)) })
+            else tr("Ничего не найдено. На втором устройстве в Too-Touch нажмите «Сделать видимым», потом здесь — «Искать снова».",
+                "Нічого не знайдено. На другому пристрої в Too-Touch натисніть «Зробити видимим», потім тут — «Шукати знову».",
+                "Nothing found. On the other device tap “Make visible” in Too-Touch, then tap “Search again” here.")).apply { setPadding(dpi(4f), dpi(10f), dpi(4f), dpi(10f)) })
             return
         }
         for (f in items) {
@@ -1118,10 +1118,10 @@ class PadActivity : Base() {
                 continue
             }
             val sub = when {
-                f.kind == "lan" -> "Wi‑Fi · TouchBridge ✓"
-                f.probe == 2 -> "Bluetooth · TouchBridge ✓"
+                f.kind == "lan" -> "Wi‑Fi · Too-Touch ✓"
+                f.probe == 2 -> "Bluetooth · Too-Touch ✓"
                 f.probe == 1 -> "Bluetooth · " + tr("проверяю…", "перевіряю…", "checking…")
-                f.probe == 3 -> "Bluetooth · " + tr("экран TouchBridge не найден", "екран TouchBridge не знайдено", "no TouchBridge screen")
+                f.probe == 3 -> "Bluetooth · " + tr("экран Too-Touch не найден", "екран Too-Touch не знайдено", "no Too-Touch screen")
                 else -> "Bluetooth"
             }
             val row = Ui.row(this, if (f.kind == "lan") "wifi" else "bluetooth", f.name, sub, Ui.icon(this, "chevron", 20f, C.DIM)) {

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="service_label">TouchBridge – Fernsteuerung</string>
-    <string name="a11y_description">TouchBridge tippt, wischt, scrollt und gibt Text auf diesem Gerät ein – nur auf Befehl Ihrer gekoppelten Fernbedienung; von selbst tut die App nichts. Sie liest den Text des Felds, in das Sie tippen, die Liste der installierten Apps und Beschriftungen auf dem Bildschirm (um zu prüfen, ob ein Wischen geklappt hat). Nichts geht ins Internet oder an den Entwickler: Daten werden nur verschlüsselt zwischen Ihren Geräten übertragen. Funktioniert nur, solange dieses Gerät die Rolle „Bildschirm“ hat.</string>
+    <string name="service_label">Too-Touch – Fernsteuerung</string>
+    <string name="a11y_description">Too-Touch tippt, wischt, scrollt und gibt Text auf diesem Gerät ein – nur auf Befehl Ihrer gekoppelten Fernbedienung; von selbst tut die App nichts. Sie liest den Text des Felds, in das Sie tippen, die Liste der installierten Apps und Beschriftungen auf dem Bildschirm (um zu prüfen, ob ein Wischen geklappt hat). Nichts geht ins Internet oder an den Entwickler: Daten werden nur verschlüsselt zwischen Ihren Geräten übertragen. Funktioniert nur, solange dieses Gerät die Rolle „Bildschirm“ hat.</string>
 </resources>
