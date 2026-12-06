@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """
-Знак Too-Touch (эскиз 10, решение 06.12.2026) → значки приложения и картинки для магазина.
+Знак Too-Touch (эскиз TT-05 «T из квадратов», решение 06.12.2026) → значки приложения и картинки для магазина.
 
 Знак в квадрате 100×100: белая плитка (скругление 24), дуга из чёрных точек #111418 —
-кривая (30,50) (38,22) (62,22) (70,50), штрих 3.5, узор «0.5 штрих / 8 пусто», круглые концы;
-синий квадрат #2F6BFF (19,53, 22×22, скругление 4) — тачскрин, оранжевый #FF7A3D (59,53) — монитор.
-До 24 px — сплошная дуга (30,50) (38,24) (62,24) (70,50) толщиной 6 вместо точек.
+кривая (29.25,44) (37,18) (63,18) (71.25,44), штрих 3.5, узор «0.5 штрих / 8 пусто», круглые концы;
+две буквы T из квадратиков 8.5×8.5 (скругление 2, шаг 10): три сверху и две под средним, верх на y=50;
+синяя T #2F6BFF с левого края x=15 — тачскрин (Too), оранжевая #FF7A3D с x=57 — монитор (Touch).
+До 24 px — сплошная дуга (29.25,44) (37,20) (63,20) (71.25,44) толщиной 6 и цельные буквы вместо квадратиков.
 Та же геометрия — в LogoMark (LogoView.kt), там точки бегут по дуге.
 
   python3 tools/logo.py   — переписать значки в app/src/main/res и картинки в docs/
@@ -17,11 +18,25 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RES = os.path.join(ROOT, "app/src/main/res")
 
 INK, BLUE, ORANGE, TILE, EDGE = "#111418", "#2F6BFF", "#FF7A3D", "#FFFFFF", "#DCDFE4"
-ARC = ((30, 50), (38, 22), (62, 22), (70, 50))
-ARC_SOLID = ((30, 50), (38, 24), (62, 24), (70, 50))
+ARC = ((29.25, 44), (37, 18), (63, 18), (71.25, 44))
+ARC_SOLID = ((29.25, 44), (37, 20), (63, 20), (71.25, 44))
 DOT_W, DASH, STEP = 3.5, 0.5, 8.5
-SQUARES = ((19, 53, BLUE), (59, 53, ORANGE))
-SQ, SQ_R = 22, 4
+LETTERS = ((15, BLUE), (57, ORANGE))          # левый край буквы T и её цвет
+T_Y, CELL, CELL_R, PITCH = 50, 8.5, 2, 10
+CELLS = ((0, 0), (1, 0), (2, 0), (1, 1), (1, 2))  # клетки буквы T: (столбец, строка)
+
+
+def letter_rects(x, solid=False):
+    """Прямоугольники буквы T с левого края x: квадратики или (solid) цельные перекладина и ножка."""
+    if solid:
+        return [(x, T_Y, 2 * PITCH + CELL, CELL), (x + PITCH, T_Y, CELL, 2 * PITCH + CELL)]
+    return [(x + c * PITCH, T_Y + r * PITCH, CELL, CELL) for c, r in CELLS]
+
+
+def rr_path(x, y, w, h, r):
+    return (f"M{f(x + r)},{f(y)} H{f(x + w - r)} A{r},{r} 0 0 1 {f(x + w)},{f(y + r)} V{f(y + h - r)} "
+            f"A{r},{r} 0 0 1 {f(x + w - r)},{f(y + h)} H{f(x + r)} A{r},{r} 0 0 1 {f(x)},{f(y + h - r)} "
+            f"V{f(y + r)} A{r},{r} 0 0 1 {f(x + r)},{f(y)} Z")
 
 
 def bez(p, t):
@@ -86,14 +101,11 @@ def vector_mark(mono=False, solid=False):
         d = " ".join(f"M{f(a[0])},{f(a[1])} L{f(b[0])},{f(b[1])}" for a, b in dashes())
         arc = (f'<path android:pathData="{d}" android:strokeColor="{ink}" android:strokeWidth="{DOT_W}" '
                f'android:strokeLineCap="round" />')
-    sq = []
-    for x, y, c in SQUARES:
-        r = SQ_R
-        d = (f"M{x + r},{y} H{x + SQ - r} A{r},{r} 0 0 1 {x + SQ},{y + r} V{y + SQ - r} "
-             f"A{r},{r} 0 0 1 {x + SQ - r},{y + SQ} H{x + r} A{r},{r} 0 0 1 {x},{y + SQ - r} "
-             f"V{y + r} A{r},{r} 0 0 1 {x + r},{y} Z")
-        sq.append(f'<path android:pathData="{d}" android:fillColor="{"#FFFFFF" if mono else c}" />')
-    return [arc] + sq
+    letters = []
+    for x, c in LETTERS:
+        d = " ".join(rr_path(*rect, CELL_R) for rect in letter_rects(x, solid))
+        letters.append(f'<path android:pathData="{d}" android:fillColor="{"#FFFFFF" if mono else c}" />')
+    return [arc] + letters
 
 
 def vector(w, vp, tx, ty, s, paths, comment):
@@ -121,12 +133,14 @@ def android_vectors():
     # (знак целиком внутри безопасного круга диаметром 66)
     d = os.path.join(RES, "drawable")
     write(os.path.join(d, "ic_launcher_foreground.xml"), vector(108, 108, 18, 18, 0.72, vector_mark(),
-          "Значок Too-Touch: дуга из точек между синим (тачскрин) и оранжевым (монитор) квадратами, фон — белый."))
+          "Значок Too-Touch: дуга из точек между синей (тачскрин) и оранжевой (монитор) буквами T из квадратиков, фон — белый."))
     write(os.path.join(d, "ic_launcher_monochrome.xml"), vector(108, 108, 18, 18, 0.72, vector_mark(mono=True),
           "Тематический значок Android 13+: тот же знак одним цветом (цвет задаёт система)."))
-    # уведомление 24×24: сплошная дуга, знак по ширине 22 dp
-    s = 22 / 62
-    write(os.path.join(d, "ic_stat.xml"), vector(24, 24, 1 - 19 * s, (24 - 47.5 * s) / 2 - 27.5 * s, s,
+    # уведомление 24×24: сплошная дуга и цельные буквы, знак по ширине 22 dp
+    # (по ширине — от x=15 до 85.5; по высоте — от верха дуги с толщиной, y=23, до низа букв, y=78.5)
+    left, width, top, height = 15, 70.5, 23, 55.5
+    s = 22 / width
+    write(os.path.join(d, "ic_stat.xml"), vector(24, 24, 1 - left * s, (24 - height * s) / 2 - top * s, s,
           vector_mark(mono=True, solid=True), "Значок уведомления: знак Too-Touch одним цветом, дуга сплошная."))
     write(os.path.join(d, "ic_launcher_background.xml"), '''<?xml version="1.0" encoding="utf-8"?>
 <!-- Фон значка Too-Touch — белая плитка. -->
@@ -174,18 +188,20 @@ def raster(size, shape="tile", pad=0.0, edge=False, solid=None):
             g.line([(ax, ay), (bx, by)], fill=INK, width=int(DOT_W * u))
             for x, y in ((ax, ay), (bx, by)):
                 g.ellipse([x - r, y - r, x + r, y + r], fill=INK)
-    for x, y, c in SQUARES:
-        g.rounded_rectangle([P(x, y), P(x + SQ, y + SQ)], radius=SQ_R * u, fill=c)
+    for x, c in LETTERS:
+        for rx, ry, rw, rh in letter_rects(x, solid):
+            g.rounded_rectangle([P(rx, ry), P(rx + rw, ry + rh)], radius=CELL_R * u, fill=c)
     return img.resize((size, size), Image.LANCZOS)
 
 
 def svg_tile():
-    d = " ".join(f"M{f(a[0])},{f(a[1])} L{f(b[0])},{f(b[1])}" for a, b in dashes())
+    (x0, y0), (x1, y1), (x2, y2), (x3, y3) = ARC
+    cells = "\n".join(f' <rect x="{f(rx)}" y="{f(ry)}" width="{f(rw)}" height="{f(rh)}" rx="{CELL_R}" fill="{c}"/>'
+                      for x, c in LETTERS for rx, ry, rw, rh in letter_rects(x))
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
  <rect width="100" height="100" rx="24" fill="{TILE}"/>
- <path d="M30 50 C 38 22, 62 22, 70 50" fill="none" stroke="{INK}" stroke-width="{DOT_W}" stroke-linecap="round" stroke-dasharray="{DASH} {STEP - DASH}"/>
- <rect x="19" y="53" width="22" height="22" rx="4" fill="{BLUE}"/>
- <rect x="59" y="53" width="22" height="22" rx="4" fill="{ORANGE}"/>
+ <path d="M{f(x0)} {f(y0)} C {f(x1)} {f(y1)}, {f(x2)} {f(y2)}, {f(x3)} {f(y3)}" fill="none" stroke="{INK}" stroke-width="{DOT_W}" stroke-linecap="round" stroke-dasharray="{DASH} {STEP - DASH}"/>
+{cells}
 </svg>
 '''
 

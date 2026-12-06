@@ -19,11 +19,22 @@ class LogoMarkTest {
     @Test fun arcEndsAtSquares() {
         val a = pt(0f)
         val b = pt(LogoMark.length)
-        assertEquals(30f, a[0], 0.01f); assertEquals(50f, a[1], 0.01f)
-        assertEquals(70f, b[0], 0.01f); assertEquals(50f, b[1], 0.01f)
-        assertEquals(62.13f, LogoMark.length, 0.1f)
-        // верх дуги — посередине, на высоте ~29
-        assertEquals(29f, pt(LogoMark.length / 2)[1], 0.1f)
+        // концы дуги — над серединами букв T (середина синей x=15+4.25+10, оранжевой x=57+4.25+10)
+        assertEquals(LogoMark.PHONE_X + LogoMark.PITCH + LogoMark.CELL / 2, a[0], 0.01f); assertEquals(44f, a[1], 0.01f)
+        assertEquals(LogoMark.SCREEN_X + LogoMark.PITCH + LogoMark.CELL / 2, b[0], 0.01f); assertEquals(44f, b[1], 0.01f)
+        assertEquals(61.42f, LogoMark.length, 0.1f)
+        // верх дуги — посередине, на высоте ~24.5
+        assertEquals(24.5f, pt(LogoMark.length / 2)[1], 0.1f)
+    }
+
+    @Test fun lettersAreTwoTOfFiveCells() {
+        assertEquals(10, LogoMark.CELLS.size)
+        // буквы не налезают друг на друга и помещаются в безопасный круг значка (радиус 45.8 вокруг центра)
+        assertTrue(LogoMark.PHONE_X + 2 * LogoMark.PITCH + LogoMark.CELL < LogoMark.SCREEN_X)
+        val bottom = LogoMark.T_Y + 2 * LogoMark.PITCH + LogoMark.CELL
+        val right = LogoMark.SCREEN_X + 2 * LogoMark.PITCH + LogoMark.CELL
+        assertTrue(Math.hypot((50 - LogoMark.PHONE_X).toDouble(), (bottom - 50).toDouble()) < 45.8)
+        assertTrue(Math.hypot((right - 50).toDouble(), (bottom - 50).toDouble()) < 45.8)
     }
 
     @Test fun eightDotsAboveTheSquares() {
@@ -32,7 +43,7 @@ class LogoMarkTest {
         assertEquals(0f, d.first().first, 1e-4f)
         for ((a, b) in d) {
             assertTrue(b >= a && b - a <= LogoMark.DASH + 1e-4f)
-            for (s in floatArrayOf(a, b)) assertTrue("точка налезает на квадраты", pt(s)[1] + LogoMark.DOT / 2 < LogoMark.SQ_Y)
+            for (s in floatArrayOf(a, b)) assertTrue("точка налезает на буквы", pt(s)[1] + LogoMark.DOT / 2 < LogoMark.T_Y)
         }
     }
 

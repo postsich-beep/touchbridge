@@ -1,6 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
  <rect width="100" height="100" rx="24" fill="#FFFFFF"/>
- <path d="M30 50 C 38 22, 62 22, 70 50" fill="none" stroke="#111418" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="0.5 8.0"/>
- <rect x="19" y="53" width="22" height="22" rx="4" fill="#2F6BFF"/>
- <rect x="59" y="53" width="22" height="22" rx="4" fill="#FF7A3D"/>
+ <path d="M29.25 44 C 37 18, 63 18, 71.25 44" fill="none" stroke="#111418" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="0.5 8.0"/>
+ <rect x="15" y="50" width="8.5" height="8.5" rx="2" fill="#2F6BFF"/>
+ <rect x="25" y="50" width="8.5" height="8.5" rx="2" fill="#2F6BFF"/>
+ <rect x="35" y="50" width="8.5" height="8.5" rx="2" fill="#2F6BFF"/>
+ <rect x="25" y="60" width="8.5" height="8.5" rx="2" fill="#2F6BFF"/>
+ <rect x="25" y="70" width="8.5" height="8.5" rx="2" fill="#2F6BFF"/>
+ <rect x="57" y="50" width="8.5" height="8.5" rx="2" fill="#FF7A3D"/>
+ <rect x="67" y="50" width="8.5" height="8.5" rx="2" fill="#FF7A3D"/>
+ <rect x="77" y="50" width="8.5" height="8.5" rx="2" fill="#FF7A3D"/>
+ <rect x="67" y="60" width="8.5" height="8.5" rx="2" fill="#FF7A3D"/>
+ <rect x="67" y="70" width="8.5" height="8.5" rx="2" fill="#FF7A3D"/>
 </svg>

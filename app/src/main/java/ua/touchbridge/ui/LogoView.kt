@@ -12,8 +12,8 @@ import android.view.View
 import kotlin.math.hypot
 
 /**
- * Знак Too-Touch внутри приложения — без плитки, на тёмном фоне: синий квадрат — телефон (тачскрин),
- * оранжевый — монитор, между ними дуга из белых точек — связь. Тот же рисунок, что и значок приложения.
+ * Знак Too-Touch внутри приложения — без плитки, на тёмном фоне: синяя буква T из квадратиков — телефон
+ * (тачскрин), оранжевая — монитор, между ними дуга из белых точек — связь. Тот же рисунок, что и значок приложения.
  *  · SEARCH — ждём подключения: точки бегут по дуге 3 с к монитору и 3 с обратно, по кругу;
  *  · IDLE, LINKED — точки стоят;
  *  · OFFLINE — знак приглушён (Bluetooth выключен, ошибка).
@@ -59,19 +59,26 @@ class LogoView(ctx: Context) : View(ctx) {
             } else canvas.drawLine(a[0], a[1], b[0], b[1], dot)
         }
 
-        // квадраты: тачскрин и монитор
+        // буквы T из квадратиков: синяя — тачскрин (Too), оранжевая — монитор (Touch)
         val alpha = if (off) 90 else 255
-        square(canvas, LogoMark.PHONE_X, BLUE, alpha)
-        square(canvas, LogoMark.SCREEN_X, ORANGE, alpha)
+        letter(canvas, LogoMark.PHONE_X, BLUE, alpha)
+        letter(canvas, LogoMark.SCREEN_X, ORANGE, alpha)
         canvas.restore()
         if (run && isShown) postInvalidateOnAnimation()
     }
 
-    private fun square(canvas: Canvas, x: Float, color: Int, alpha: Int) {
+    private fun letter(canvas: Canvas, x: Float, color: Int, alpha: Int) {
         fill.color = color
         fill.alpha = alpha
-        box.set(x, LogoMark.SQ_Y, x + LogoMark.SQ, LogoMark.SQ_Y + LogoMark.SQ)
-        canvas.drawRoundRect(box, LogoMark.SQ_R, LogoMark.SQ_R, fill)
+        val c = LogoMark.CELLS
+        var i = 0
+        while (i < c.size) {
+            val l = x + c[i] * LogoMark.PITCH
+            val t = LogoMark.T_Y + c[i + 1] * LogoMark.PITCH
+            box.set(l, t, l + LogoMark.CELL, t + LogoMark.CELL)
+            canvas.drawRoundRect(box, LogoMark.CELL_R, LogoMark.CELL_R, fill)
+            i += 2
+        }
     }
 
     override fun onAttachedToWindow() {
@@ -99,8 +106,10 @@ class LogoView(ctx: Context) : View(ctx) {
 
 /**
  * Геометрия знака в квадрате 100×100 (как в макете и в tools/logo.py), без зависимостей от Android —
- * проверяется тестами. Дуга — кривая (30,50) (38,22) (62,22) (70,50); точки — узор «штрих 0.5, пусто 8»
- * толщиной 3.5 с круглыми концами. Анимация — сдвиг узора вдоль дуги на 34 (четыре шага) за 3 с и обратно.
+ * проверяется тестами. Дуга — кривая (29.25,44) (37,18) (63,18) (71.25,44) от середины синей T к середине
+ * оранжевой; точки — узор «штрих 0.5, пусто 8» толщиной 3.5 с круглыми концами. Буквы T — из квадратиков
+ * 8.5×8.5 с шагом 10: три сверху (верх на y=50) и две под средним. Анимация — сдвиг узора вдоль дуги
+ * на 34 (четыре шага) за 3 с и обратно.
  */
 object LogoMark {
     const val DOT = 3.5f
@@ -108,11 +117,23 @@ object LogoMark {
     const val STEP = 8.5f
     const val TRAVEL = 34f
     const val HALF_MS = 3000L
-    const val SQ = 22f
-    const val SQ_R = 4f
-    const val SQ_Y = 53f
-    const val PHONE_X = 19f
-    const val SCREEN_X = 59f
+    const val CELL = 8.5f
+    const val CELL_R = 2f
+    const val PITCH = 10f
+    const val T_Y = 50f
+    const val PHONE_X = 15f
+    const val SCREEN_X = 57f
+    /** Клетки буквы T парами (столбец, строка): три сверху и две под средней. */
+    val CELLS = intArrayOf(0, 0, 1, 0, 2, 0, 1, 1, 1, 2)
+
+    private const val X0 = 29.25f
+    private const val Y0 = 44f
+    private const val X1 = 37f
+    private const val Y1 = 18f
+    private const val X2 = 63f
+    private const val Y2 = 18f
+    private const val X3 = 71.25f
+    private const val Y3 = 44f
 
     private const val N = 128
     private val xs = FloatArray(N + 1)
@@ -123,8 +144,8 @@ object LogoMark {
         for (i in 0..N) {
             val t = i.toFloat() / N
             val u = 1 - t
-            xs[i] = u * u * u * 30f + 3 * u * u * t * 38f + 3 * u * t * t * 62f + t * t * t * 70f
-            ys[i] = u * u * u * 50f + 3 * u * u * t * 22f + 3 * u * t * t * 22f + t * t * t * 50f
+            xs[i] = u * u * u * X0 + 3 * u * u * t * X1 + 3 * u * t * t * X2 + t * t * t * X3
+            ys[i] = u * u * u * Y0 + 3 * u * u * t * Y1 + 3 * u * t * t * Y2 + t * t * t * Y3
             if (i > 0) acc[i] = acc[i - 1] + hypot(xs[i] - xs[i - 1], ys[i] - ys[i - 1])
         }
     }
