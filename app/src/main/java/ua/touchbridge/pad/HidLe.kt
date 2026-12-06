@@ -128,8 +128,10 @@ class HidLe(ctx: Context, private val prefs: Prefs, private val out: Handler, pr
 
         override fun onStartFailure(errorCode: Int) {
             advertising = false
+            // Android оставляет неудавшийся запуск «занятым»: без этой остановки повтор вернул бы «уже запущено»,
+            // и экран показал бы «компьютер видит телефон», хотя в эфире ничего нет
+            try { Bt.adapter(app)?.bluetoothLeAdvertiser?.stopAdvertising(this) } catch (_: Exception) {}
             when (errorCode) {
-                ADVERTISE_FAILED_ALREADY_STARTED -> { advertising = true; visible = true; ev.state() }
                 // имя не влезло в ответ на запрос (длинное настоящее имя, если сменить его не дали) — без имени:
                 // компьютер прочитает его после подключения
                 ADVERTISE_FAILED_DATA_TOO_LARGE -> if (withName) { withName = false; advertise() } else ev.error("adv $errorCode")
@@ -300,7 +302,14 @@ class HidLe(ctx: Context, private val prefs: Prefs, private val out: Handler, pr
         pump()
     }
 
-    override fun idle(): Boolean = host != null && q.idle(SystemClock.uptimeMillis())
+    override fun idle(): Boolean {
+        if (host == null) return false
+        if (q.idle(SystemClock.uptimeMillis())) return true
+        // в очереди что-то есть (в том числе отчёт, возвращённый сторожем) — протолкнуть, иначе курсор встал бы
+        // до следующего нажатия
+        pump()
+        return false
+    }
 
     /** Отдать Android следующее уведомление из очереди, если канал свободен. */
     private fun pump() {

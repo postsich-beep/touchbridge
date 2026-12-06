@@ -164,6 +164,8 @@ class HidActivity : Base(), Hid.Listener, HidTrack.Ui {
             recreate()
             return
         }
+        // чужой «припаркованный» канал (другой экземпляр экрана) — остановить: два сразу мешают друг другу
+        if (parked != null && parked !== h) release()
         if (parked != null && parked === h) {
             // вернулись из настроек компьютера — профиль Bluetooth так и работал
             parked = null
@@ -173,6 +175,7 @@ class HidActivity : Base(), Hid.Listener, HidTrack.Ui {
         if (Build.VERSION.SDK_INT < 28) {
             title.text = tr("Нужен Android 9 или новее", "Потрібен Android 9 або новіший", "Needs Android 9 or newer")
             surface.message = title.text.toString()
+            keysRow.visibility = View.GONE
             return
         }
         if (!Bt.hasPermissions(this, forScan = SCAN, forAdvertise = true)) {

@@ -104,7 +104,9 @@ class HidClassic(private val ctx: Context, private val prefs: Prefs, private val
                 ev.state()
             }
         }, BluetoothProfile.HID_DEVICE)
-        if (!ok) ev.error("proxy")
+        if (!ok) { ev.error("proxy"); return }
+        // прошивка без профиля «HID-устройство»: ответа не будет вовсе — не висеть на «Запускаю…»
+        main.postDelayed({ if (!stopped && hid == null) ev.error("proxy") }, 5_000)
     }
 
     override fun stop() {

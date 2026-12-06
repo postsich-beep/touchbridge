@@ -22,6 +22,8 @@ class App : Application() {
         val prev = Thread.getDefaultUncaughtExceptionHandler()
         Thread.setDefaultUncaughtExceptionHandler { t, e ->
             try { Prefs(this).saveCrashNow(ua.touchbridge.core.CrashText.of(e, BuildConfig.VERSION_NAME)) } catch (_: Throwable) {}
+            // упали на экране компьютера — телефон не должен остаться в Bluetooth под именем «TouchBridge»
+            try { ua.touchbridge.core.BtName.leave(this, Prefs(this)) } catch (_: Throwable) {}
             if (prev != null) prev.uncaughtException(t, e) else { android.os.Process.killProcess(android.os.Process.myPid()); System.exit(10) }
         }
         // каталоги языков (кроме ru/uk/en, которые прямо в коде) — из assets/i18n

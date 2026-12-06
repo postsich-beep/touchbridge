@@ -17,7 +17,7 @@ class MainActivity : Base() {
         super.onCreate(savedInstanceState)
         val choose = intent.getBooleanExtra(EXTRA_CHOOSE, false)
         // в прошлый раз приложение упало — роль сразу не открываем: если падает её экран, иначе из этого не выйти
-        crashed = savedInstanceState == null && prefs.crashNew
+        crashed = prefs.crashNew
         if (crashed) prefs.crashNew = false
         if (!choose && !crashed && savedInstanceState == null && prefs.openRoleOnStart && prefs.role.isNotEmpty()) {
             openRole(prefs.role)
@@ -94,6 +94,8 @@ class MainActivity : Base() {
     private fun choose(role: String) {
         // ушли из роли «Компьютер» — телефон больше не мышь (и возвращает себе имя в Bluetooth)
         if (role != "computer") HidActivity.release()
+        // и наоборот: ушли из «Тач-панели» — связь с экраном не держим
+        if (role != "pad") ua.touchbridge.pad.Pad.disconnect()
         prefs.role = role
         openRole(role)
     }
