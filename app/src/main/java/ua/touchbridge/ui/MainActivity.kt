@@ -30,7 +30,7 @@ class MainActivity : Base() {
     private var crashed = false
 
     private fun build() {
-        val col = Ui.column(this, 22f)
+        val col = Ui.column(this)
         col.add(LogoView(this).apply { mode = LogoView.Mode.IDLE }, 8f).layoutParams =
             LinearLayout.LayoutParams(dpi(150f), dpi(150f)).apply { gravity = Gravity.CENTER_HORIZONTAL; topMargin = dpi(8f) }
         col.add(Ui.title(this, "TouchBridge").apply { gravity = Gravity.CENTER; textSize = 30f })

@@ -331,7 +331,7 @@ class KeyboardPanel(private val act: Activity, private val onClose: (View) -> Un
 
 /** Приложения на экране: список со значками и поиском, нажатие — открыть на экране. */
 class AppsPanel(private val act: Activity, private val onClose: (View) -> Unit) {
-    val view: FrameLayout = FrameLayout(act).apply { setBackgroundColor(0xF5000000.toInt()); isClickable = true }
+    val view: FrameLayout = FrameLayout(act).apply { setBackgroundColor(0xF50B0D10.toInt()); isClickable = true } // фон приложения C.BG, почти непрозрачный
     private val grid = LinearLayout(act).apply { orientation = LinearLayout.VERTICAL }
     private val search: EditText
     private val status: TextView

@@ -141,7 +141,7 @@ class TileEditorActivity : Base() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         prefs.migrateTiles()
-        val col = Ui.column(this, 18f)
+        val col = Ui.column(this)
         col.add(Ui.title(this, tr("Плитки", "Плитки", "Tiles")))
         col.add(Ui.caption(this, tr(
             "Нажмите плитку, чтобы убрать или добавить. Удерживайте и тяните, чтобы поменять порядок. В ряду до 6 плиток.",

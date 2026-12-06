@@ -566,8 +566,9 @@ class HidActivity : Base(), Hid.Listener, HidTrack.Ui {
         try { startActivity(Intent(android.provider.Settings.ACTION_BLUETOOTH_SETTINGS)) } catch (_: Exception) {}
     }
 
+    /** Кнопка-«таблетка»: главная — белая с тёмным текстом, как Ui.button и переключатели на других экранах. */
     private fun chipButton(label: String, primary: Boolean = false, f: () -> Unit) = Ui.text(this, label, 14f, if (primary) C.BG else C.TEXT, Ui.bold).apply {
-        background = Ui.pressable(if (primary) Ui.rounded(C.ACCENT, 18f, this@HidActivity) else Ui.rounded(C.CARD, 18f, this@HidActivity, C.LINE, 1f))
+        background = Ui.pressable(if (primary) Ui.rounded(C.TEXT, 18f, this@HidActivity) else Ui.rounded(C.CARD, 18f, this@HidActivity, C.LINE, 1f))
         setPadding(dpi(14f), dpi(9f), dpi(14f), dpi(9f))
         layoutParams = LinearLayout.LayoutParams(-2, -2).apply { rightMargin = dpi(8f) }
         setOnClickListener { f() }
