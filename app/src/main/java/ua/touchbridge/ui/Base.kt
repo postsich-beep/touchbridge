@@ -49,7 +49,7 @@ abstract class Base : Activity() {
         val box = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             visibility = View.GONE
-            background = Ui.rounded(C.CARD, 16f, this@Base, C.ACCENT, 1f)
+            background = Ui.rounded(C.CARD2, 24f, this@Base)
             setPadding(dpi(16f), dpi(12f), dpi(16f), dpi(12f))
         }
         fun show(info: Updater.Info) {
@@ -103,7 +103,8 @@ abstract class Base : Activity() {
 
     fun info(title: String, body: String) {
         AlertDialog.Builder(this, ua.touchbridge.R.style.Theme_TB_Dialog)
-            .setTitle(title).setMessage(body).setPositiveButton("OK", null).show()
+            // эмодзи в подсказках (☀ 👁 ⟳ …) — линейными значками приложения
+            .setTitle(title).setMessage(Ui.iconize(this, body, C.TEXT, dp(16f))).setPositiveButton("OK", null).show()
     }
 
     /** Подпись внизу экранов: версия и ссылка на исходники. */
@@ -113,9 +114,8 @@ abstract class Base : Activity() {
         setOnClickListener { openUrl(repoUrl()) }
     }
 
-    fun sectionTitle(s: String): TextView = Ui.text(this, L.upper(s), 12f, C.DIM, Ui.bold).apply {
-        // разрядка — только для алфавитов; иероглифам и деванагари она вредит
-        letterSpacing = if (L.lang in setOf("ja", "ko", "zh", "zh-TW", "hi", "th")) 0f else 0.12f
-        setPadding(dpi(4f), dpi(22f), 0, dpi(6f))
+    /** Заголовок раздела: обычным регистром, без разрядки (система стиля 1.5 — без КАПСА, один голос). */
+    fun sectionTitle(s: String): TextView = Ui.text(this, s, 13f, C.DIM, Ui.bold).apply {
+        setPadding(dpi(4f), dpi(24f), 0, dpi(8f))
     }
 }

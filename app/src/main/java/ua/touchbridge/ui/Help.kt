@@ -7,15 +7,15 @@ object Help {
     val howItWorks: String get() = tr(
         "1. Установите Too-Touch на оба устройства (телефон, планшет — любой Android).\n" +
             "2. На том, которым хотите управлять, выберите «Экран» и включите службу управления.\n" +
-            "3. На втором выберите «Тач-панель» — она найдёт экран по Bluetooth или Wi‑Fi.\n" +
+            "3. На втором выберите «Пульт» — он найдёт экран по Bluetooth или Wi‑Fi.\n" +
             "4. Введите код, который покажет экран. Готово: дальше достаточно открыть приложение на обоих.",
         "1. Встановіть Too-Touch на обидва пристрої (телефон, планшет — будь-який Android).\n" +
             "2. На тому, яким хочете керувати, оберіть «Екран» і ввімкніть службу керування.\n" +
-            "3. На другому оберіть «Тач-панель» — вона знайде екран через Bluetooth або Wi‑Fi.\n" +
+            "3. На другому оберіть «Пульт» — він знайде екран через Bluetooth або Wi‑Fi.\n" +
             "4. Введіть код, який покаже екран. Готово: далі достатньо відкрити застосунок на обох.",
         "1. Install Too-Touch on both devices (any Android phone or tablet).\n" +
             "2. On the one you want to control, choose “Screen” and enable the control service.\n" +
-            "3. On the other, choose “Touchpad” — it finds the screen over Bluetooth or Wi‑Fi.\n" +
+            "3. On the other, choose “Remote” — it finds the screen over Bluetooth or Wi‑Fi.\n" +
             "4. Enter the code shown on the screen. Next time just open the app on both.",
     )
 
@@ -65,15 +65,15 @@ object Help {
 
     val accessibility: String get() = tr(
         "Служба спецвозможностей нужна, чтобы Too-Touch мог нажимать и листать за вас: двигать курсор, нажимать, прокручивать, вводить текст. " +
-            "Данные не уходят в интернет — только на вашу тач-панель.\n\n" +
+            "Данные не уходят в интернет — только на ваш пульт.\n\n" +
             "Откройте: Настройки → Спецвозможности (на Xiaomi: Расширенные настройки → Спецвозможности) → Скачанные/Установленные службы → Too-Touch → Включить.\n\n" +
             "Если переключатель серый (Android 13+): Настройки → Приложения → Too-Touch → ⋮ вверху справа → «Разрешить ограниченные настройки», затем включите службу снова.",
         "Служба спеціальних можливостей потрібна, щоб Too-Touch міг натискати й гортати за вас: рухати курсор, натискати, прокручувати, вводити текст. " +
-            "Дані не йдуть в інтернет — лише на вашу тач-панель.\n\n" +
+            "Дані не йдуть в інтернет — лише на ваш пульт.\n\n" +
             "Відкрийте: Налаштування → Спеціальні можливості (на Xiaomi: Розширені налаштування → Спеціальні можливості) → Завантажені служби → Too-Touch → Увімкнути.\n\n" +
             "Якщо перемикач сірий (Android 13+): Налаштування → Застосунки → Too-Touch → ⋮ угорі праворуч → «Дозволити обмежені налаштування», потім увімкніть службу знову.",
         "The accessibility service lets Too-Touch tap and scroll for you: move the cursor, click, scroll, type. " +
-            "Nothing goes to the internet — only to your touchpad.\n\n" +
+            "Nothing goes to the internet — only to your remote.\n\n" +
             "Open Settings → Accessibility → Downloaded/Installed services → Too-Touch → On.\n\n" +
             "If the switch is greyed out (Android 13+): Settings → Apps → Too-Touch → ⋮ top right → “Allow restricted settings”, then enable the service again.",
     )

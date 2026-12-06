@@ -8,6 +8,7 @@ import android.graphics.RectF
 import android.os.Bundle
 import android.text.TextPaint
 import android.text.TextUtils
+import android.view.Gravity
 import android.view.MotionEvent
 import android.view.View
 import android.widget.LinearLayout
@@ -27,7 +28,7 @@ class TileGridView(ctx: Context, private val active: Boolean) : View(ctx) {
     var onReorder: () -> Unit = {}
 
     private val d = resources.displayMetrics.density
-    private val label = TextPaint(Paint.ANTI_ALIAS_FLAG).apply { color = C.TEXT; textSize = 11f * d; textAlign = Paint.Align.CENTER }
+    private val label = TextPaint(Paint.ANTI_ALIAS_FLAG).apply { color = C.TEXT; textSize = 11f * d; textAlign = Paint.Align.CENTER; typeface = Ui.bold }
     private val bg = Paint(Paint.ANTI_ALIAS_FLAG)
     private val icons = HashMap<String, IconDrawable>()
     private val r = RectF()
@@ -182,7 +183,9 @@ class TileEditorActivity : Base() {
         target.removeAllViews()
         fun chip(label: String, on: Boolean, f: () -> Unit) = target.addView(
             Ui.text(this, label, 14f, if (on) C.BG else C.TEXT, Ui.bold).apply {
-                background = Ui.pressable(if (on) Ui.rounded(C.TEXT, 18f, this@TileEditorActivity) else Ui.rounded(C.CARD, 18f, this@TileEditorActivity, C.LINE, 1f))
+                background = Ui.buttonBg(this@TileEditorActivity, on)
+                gravity = Gravity.CENTER
+                minHeight = dpi(48f)
                 setPadding(dpi(16f), dpi(8f), dpi(16f), dpi(8f))
                 setOnClickListener { f() }
             }, LinearLayout.LayoutParams(-2, -2).apply { rightMargin = dpi(8f) })

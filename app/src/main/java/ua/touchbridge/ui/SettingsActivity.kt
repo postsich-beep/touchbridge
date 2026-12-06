@@ -36,7 +36,7 @@ class SettingsActivity : Base() {
         col = Ui.column(this)
         col.add(Ui.title(this, tr("Настройки", "Налаштування", "Settings")))
 
-        col.add(sectionTitle(tr("Тач-панель", "Тач-панель", "Touchpad")))
+        col.add(sectionTitle(tr("Пульт", "Пульт", "Remote")))
         col.add(slider(tr("Скорость курсора", "Швидкість курсора", "Cursor speed"), 0.5f, 4f, prefs.speed) { prefs.speed = it })
         col.add(slider(tr("Ускорение", "Прискорення", "Acceleration"), 0f, 2f, prefs.accel) { prefs.accel = it })
         col.add(slider(tr("Скорость прокрутки", "Швидкість прокрутки", "Scroll speed"), 0.4f, 3f, prefs.scrollSpeed) { prefs.scrollSpeed = it })
@@ -166,7 +166,7 @@ class SettingsActivity : Base() {
             if (!it) ua.touchbridge.pad.GestureLog.clear()
         })
         col.add(Ui.row(this, "touch", tr("Отправить запись жестов", "Надіслати запис жестів", "Send gesture recording"), null) { shareGestures() })
-        col.add(Ui.row(this, "laptop", tr("Тачпад для компьютера", "Тачпад для комп'ютера", "Trackpad for a computer"),
+        col.add(Ui.row(this, "laptop", tr("Тачпад для компьютера", "Тачпад для комп'ютера", "Computer trackpad"),
             tr("Телефон — тачпад и клавиатура для компьютера, Mac или ТВ по Bluetooth", "Телефон — тачпад і клавіатура для комп'ютера, Mac або ТВ через Bluetooth", "Your phone as a Bluetooth trackpad and keyboard for a computer, Mac or TV"), Ui.icon(this, "chevron", 20f, C.DIM)) {
             startActivity(Intent(this, ComputerSettingsActivity::class.java))
         })

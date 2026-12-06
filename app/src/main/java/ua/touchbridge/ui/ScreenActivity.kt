@@ -70,14 +70,14 @@ class ScreenActivity : Base() {
         checks = Ui.card(this)
         col.add(checks)
 
-        col.add(sectionTitle(tr("Тач-панели с доступом", "Тач-панелі з доступом", "Allowed touchpads")), 8f)
+        col.add(sectionTitle(tr("Пульты с доступом", "Пульти з доступом", "Allowed remotes")), 8f)
         padsBox = Ui.card(this)
         col.add(padsBox)
 
         col.add(sectionTitle(tr("Ещё", "Ще", "More")), 8f)
         col.add(Ui.row(this, "settings", tr("Настройки", "Налаштування", "Settings")) { startActivity(Intent(this, SettingsActivity::class.java)) })
         col.add(Ui.row(this, "pad", tr("Сменить роль", "Змінити роль", "Change role"),
-            tr("Сделать это устройство тач-панелью", "Зробити цей пристрій тач-панеллю", "Make this device the touchpad")) {
+            tr("Сделать это устройство пультом", "Зробити цей пристрій пультом", "Make this device the remote")) {
             startActivity(Intent(this, MainActivity::class.java).putExtra(MainActivity.EXTRA_CHOOSE, true))
         })
         col.add(Ui.row(this, "help", tr("Как пользоваться", "Як користуватися", "How to use")) { info("Too-Touch", Help.howItWorks) })
@@ -152,11 +152,11 @@ class ScreenActivity : Base() {
                 statusSub.text = s.padName + " · " + via
             }
             s.state == ScreenHub.St.PAIRING -> {
-                statusTitle.text = tr("Введите код на тач-панели", "Введіть код на тач-панелі", "Enter the code on the touchpad")
+                statusTitle.text = tr("Введите код на пульте", "Введіть код на пульті", "Enter the code on the remote")
                 statusSub.text = s.padName
             }
             else -> {
-                statusTitle.text = tr("Жду тач-панель", "Чекаю тач-панель", "Waiting for the touchpad")
+                statusTitle.text = tr("Жду пульт", "Чекаю пульт", "Waiting for the remote")
                 statusSub.text = tr("Имя для поиска: ", "Ім'я для пошуку: ", "Name in search: ") + Bt.myName(this)
             }
         }
@@ -165,12 +165,12 @@ class ScreenActivity : Base() {
 
         actions.removeAllViews()
         if (on && s.state == ScreenHub.St.CONNECTED) {
-            actions.add(Ui.button(this, tr("Отключить панель", "Відключити панель", "Disconnect the touchpad"), "close") { ScreenHub.service?.disconnect() })
+            actions.add(Ui.button(this, tr("Отключить пульт", "Відключити пульт", "Disconnect the remote"), "close") { ScreenHub.service?.disconnect() })
         } else if (on) {
             val open = ScreenHub.pairingOpen
             actions.add(Ui.button(this,
                 if (open) tr("Сделать видимым (5 мин)", "Зробити видимим (5 хв)", "Make visible (5 min)")
-                else tr("Подключить новую тач-панель", "Підключити нову тач-панель", "Connect a new touchpad"),
+                else tr("Подключить новый пульт", "Підключити новий пульт", "Connect a new remote"),
                 "add", primary = !open) {
                 ScreenHub.openPairing()
                 makeDiscoverable()
@@ -277,14 +277,14 @@ class ScreenActivity : Base() {
         padsBox.removeAllViews()
         val pads = prefs.pads.sortedByDescending { it.lastUsed }
         if (pads.isEmpty()) {
-            padsBox.addView(Ui.caption(this, tr("Пока нет. Первая тач-панель подключится по коду.", "Поки немає. Перша тач-панель підключиться за кодом.", "None yet. The first touchpad connects with a code.")))
+            padsBox.addView(Ui.caption(this, tr("Пока нет. Первый пульт подключится по коду.", "Поки немає. Перший пульт підключиться за кодом.", "None yet. The first remote connects with a code.")))
             return
         }
         for (p in pads) {
             padsBox.addView(Ui.row(this, "pad", p.name, tr("Нажмите, чтобы забыть", "Натисніть, щоб забути", "Tap to forget")) {
                 android.app.AlertDialog.Builder(this, ua.touchbridge.R.style.Theme_TB_Dialog)
                     .setTitle(p.name)
-                    .setMessage(tr("Забыть эту тач-панель? Для нового подключения понадобится код.", "Забути цю тач-панель? Для нового підключення знадобиться код.", "Forget this touchpad? It will need a code to connect again."))
+                    .setMessage(tr("Забыть этот пульт? Для нового подключения понадобится код.", "Забути цей пульт? Для нового підключення знадобиться код.", "Forget this remote? It will need a code to connect again."))
                     .setPositiveButton(tr("Забыть", "Забути", "Forget")) { _, _ -> prefs.forgetPad(p.id); render() }
                     .setNegativeButton(tr("Отмена", "Скасувати", "Cancel"), null).show()
             })

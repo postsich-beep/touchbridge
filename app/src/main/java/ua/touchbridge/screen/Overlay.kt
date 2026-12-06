@@ -226,7 +226,7 @@ class Overlay(private val svc: AccessibilityService) {
                 setPadding(ctx.dpi(28f), ctx.dpi(22f), ctx.dpi(28f), ctx.dpi(24f))
             }
             box.addView(LogoView(ctx).apply { mode = LogoView.Mode.SEARCH }, LinearLayout.LayoutParams(ctx.dpi(84f), ctx.dpi(84f)))
-            box.addView(Ui.text(ctx, tr("Код для тач-панели", "Код для тач-панелі", "Code for the touchpad"), 16f, C.DIM).apply { gravity = Gravity.CENTER })
+            box.addView(Ui.text(ctx, tr("Код для пульта", "Код для пульта", "Code for the remote"), 16f, C.DIM).apply { gravity = Gravity.CENTER })
             box.addView(TextView(ctx).apply {
                 text = Crypto.pretty(code)
                 setTextColor(Color.WHITE)

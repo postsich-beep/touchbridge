@@ -1,6 +1,7 @@
-# Too-Touch: английский текст TAB перевод (vi)
+# TouchBridge: английский текст TAB перевод (vi)
 \n\nPro: 3 fingers ↑ ↓ ← → — windows and desktops · 4 fingers — your own actions · pinch — zoom · three-finger tap — middle click	\n\nPro: 3 ngón ↑ ↓ ← → — cửa sổ và màn hình nền · 4 ngón — thao tác của riêng bạn · chụm — thu phóng · nhấn ba ngón — nhấp chuột giữa
 1 finger — pointer · tap — click\nTwo-finger tap — right click\nTwo fingers — scroll\nTap twice and slide — drag	1 ngón — con trỏ · nhấn — nhấp\nNhấn hai ngón — nhấp chuột phải\nHai ngón — cuộn\nNhấn hai lần rồi trượt — kéo
+1. Install Too-Touch on both devices (any Android phone or tablet).\n2. On the one you want to control, choose “Screen” and enable the control service.\n3. On the other, choose “Remote” — it finds the screen over Bluetooth or Wi‑Fi.\n4. Enter the code shown on the screen. Next time just open the app on both.	1. Cài Too-Touch trên cả hai thiết bị (điện thoại hoặc máy tính bảng Android bất kỳ).\n2. Trên thiết bị bạn muốn điều khiển, chọn “Màn hình” và bật dịch vụ điều khiển.\n3. Trên thiết bị còn lại, chọn “Điều khiển” — thiết bị sẽ tìm màn hình qua Bluetooth hoặc Wi‑Fi.\n4. Nhập mã hiển thị trên màn hình. Lần sau chỉ cần mở ứng dụng trên cả hai thiết bị.
 1. Install Too-Touch on both devices (any Android phone or tablet).\n2. On the one you want to control, choose “Screen” and enable the control service.\n3. On the other, choose “Touchpad” — it finds the screen over Bluetooth or Wi‑Fi.\n4. Enter the code shown on the screen. Next time just open the app on both.	1. Cài Too-Touch trên cả hai thiết bị (điện thoại hoặc máy tính bảng Android bất kỳ).\n2. Trên thiết bị bạn muốn điều khiển, chọn “Màn hình” và bật dịch vụ điều khiển.\n3. Trên thiết bị còn lại, chọn “Bàn di chuột” — thiết bị sẽ tìm màn hình qua Bluetooth hoặc Wi‑Fi.\n4. Nhập mã hiển thị trên màn hình. Lần sau chỉ cần mở ứng dụng trên cả hai thiết bị.
 2 fingers: short flick ↑↓ — one step, slide — content follows\nflick → — back · ← — forward · pinch — zoom	2 ngón: vuốt nhanh ngắn ↑↓ — một bước, kéo — nội dung chạy theo\nvuốt nhanh → — quay lại · ← — tiến · chụm — thu phóng
 2 zones	2 vùng
@@ -18,6 +19,7 @@ Allow	Cho phép
 Allow Too-Touch to control this device	Cho phép Too-Touch điều khiển thiết bị này
 Allow access to nearby devices — without it the phone can't act as a Bluetooth mouse.	Cho phép truy cập thiết bị ở gần — nếu không, điện thoại không thể làm chuột Bluetooth.
 Allow finding devices	Cho phép tìm thiết bị
+Allowed remotes	Bộ điều khiển được phép
 Allowed touchpads	Bàn di chuột được phép
 Also accept the pad on the same Wi‑Fi	Cũng chấp nhận bàn di chuột trên cùng mạng Wi‑Fi
 Another computer	Máy tính khác
@@ -55,6 +57,7 @@ Click	Nhấp
 Clicks	Nhấp chuột
 Close	Đóng
 Close tab	Đóng thẻ
+Code for the remote	Mã cho bộ điều khiển
 Code for the touchpad	Mã cho bàn di chuột
 Code from the screen	Mã từ màn hình
 Command	Lệnh
@@ -62,6 +65,8 @@ Command not recognized	Không nhận ra lệnh
 Commands work in English, Russian and Ukrainian: “back”, “louder”, “next video”, “open camera”	Lệnh được hiểu bằng tiếng Anh, tiếng Nga và tiếng Ukraina: “back”, “louder”, “next video”, “open camera”
 Computer	Máy tính
 Computer settings	Cài đặt máy tính
+Computer trackpad	Bàn di chuột cho máy tính
+Computer · opens “Computer trackpad”	Máy tính · mở “Bàn di chuột cho máy tính”
 Computer · opens “Trackpad for a computer”	Máy tính · mở “Bàn di chuột cho máy tính”
 Computer, Mac or TV	Máy tính, Mac hoặc TV
 Computers see this phone as “{0}”	Máy tính thấy điện thoại này với tên “{0}”
@@ -69,6 +74,7 @@ Confirm pairing on the phone and the computer	Xác nhận ghép nối trên đi�
 Confirm the installation in the system dialog	Xác nhận cài đặt trong hộp thoại hệ thống
 Confirm the request on the computer and on the phone (on the phone it may be in notifications)	Xác nhận yêu cầu trên máy tính và trên điện thoại (trên điện thoại có thể nằm trong thông báo)
 Connect	Kết nối
+Connect a new remote	Kết nối bộ điều khiển mới
 Connect a new touchpad	Kết nối bàn di chuột mới
 Connect by IP	Kết nối bằng IP
 Connected	Đã kết nối
@@ -85,6 +91,7 @@ Content follows your fingers, like a Mac	Nội dung di chuyển theo ngón tay, 
 Control a phone or tablet from a distance. The second device becomes a touchpad and remote.	Điều khiển điện thoại hoặc máy tính bảng từ xa. Thiết bị thứ hai trở thành bàn di chuột và điều khiển.
 Control screen	Điều khiển màn hình
 Control service	Dịch vụ điều khiển
+Controls another phone	Điều khiển điện thoại khác
 Copy	Sao chép
 Could not open	Không mở được
 Couldn't connect. Please try again	Không kết nối được. Vui lòng thử lại
@@ -103,6 +110,7 @@ Didn't work	Không thành công
 Different Too-Touch versions. Update the app on both devices	Phiên bản Too-Touch khác nhau. Hãy cập nhật ứng dụng trên cả hai thiết bị
 Dim screen	Làm tối màn hình
 Disconnect	Ngắt kết nối
+Disconnect the remote	Ngắt kết nối bộ điều khiển
 Disconnect the remote from “{0}”?	Ngắt kết nối điều khiển khỏi “{0}”?
 Disconnect the touchpad	Ngắt kết nối bàn di chuột
 Done	Xong
@@ -114,6 +122,7 @@ E.g. “back”, “louder”, “next video”, “open camera”	Ví dụ (ti�
 Empty: repeat the gesture on the remote and come back	Trống: hãy lặp lại cử chỉ trên điều khiển rồi quay lại
 Enabled	Đã bật
 Enter needs Android 11+	Enter cần Android 11 trở lên
+Enter the code on the remote	Nhập mã trên bộ điều khiển
 Enter the code on the touchpad	Nhập mã trên bàn di chuột
 Error	Lỗi
 Everything is hidden, the remote still works. Tap 👁 in the corner to show it	Mọi thứ đã được ẩn, điều khiển vẫn hoạt động. Nhấn 👁 ở góc để hiện lại
@@ -132,6 +141,7 @@ Flick and let go — the page keeps gliding; a touch stops it	Vuốt nhanh rồi
 Flip the page to the left	Lật trang sang trái
 Flip the page to the right	Lật trang sang phải
 Forget	Quên
+Forget this remote? It will need a code to connect again.	Quên bộ điều khiển này? Để kết nối lại sẽ cần mã.
 Forget this screen? A code will be needed to connect again.	Quên màn hình này? Sẽ cần mã để kết nối lại.
 Forget this touchpad? It will need a code to connect again.	Quên bàn di chuột này? Sẽ cần mã để kết nối lại.
 Forward	Tiến
@@ -182,6 +192,7 @@ Long press — right click	Nhấn giữ — nhấp chuột phải
 Looking for screens nearby…	Đang tìm màn hình ở gần…
 MOUSE	CHUỘT
 Make the phone's screen as dim as possible (gestures still work); again — brightness as before	Làm màn hình điện thoại tối nhất có thể (cử chỉ vẫn hoạt động); nhấn lại — độ sáng như cũ
+Make this device the remote	Biến thiết bị này thành bộ điều khiển
 Make this device the screen	Đặt thiết bị này làm màn hình
 Make this device the touchpad	Đặt thiết bị này làm bàn di chuột
 Make visible (2 min)	Cho phép tìm thấy (2 phút)
@@ -221,6 +232,7 @@ No computer connected	Chưa kết nối máy tính
 No internet for recognition. Download the offline language in Google settings	Không có Internet để nhận dạng. Hãy tải ngôn ngữ ngoại tuyến trong cài đặt Google
 No microphone permission	Chưa có quyền dùng micrô
 No speech recognition service. Install or enable the Google app	Không có dịch vụ nhận dạng giọng nói. Hãy cài đặt hoặc bật ứng dụng Google
+None yet. The first remote connects with a code.	Chưa có. Bộ điều khiển đầu tiên kết nối bằng mã.
 None yet. The first touchpad connects with a code.	Chưa có. Bàn di chuột đầu tiên kết nối bằng mã.
 Normal	Bình thường
 Not a phone?	Không phải điện thoại?
@@ -248,6 +260,7 @@ On the computer: Settings → Bluetooth & devices (Windows 10: Devices) → “A
 On the computer: Settings → Devices → “Add Bluetooth or other device” → Bluetooth (Windows 11: Bluetooth & devices → “Add device”)	Trên máy tính: Cài đặt → Thiết bị → “Thêm Bluetooth hoặc thiết bị khác” → Bluetooth (Windows 11: Bluetooth & thiết bị → “Thêm thiết bị”)
 On the other device open Too-Touch → “Screen”. It shows its name and becomes visible. The screen will ask for a one-time code.	Trên thiết bị kia, mở Too-Touch → “Màn hình”. Thiết bị sẽ hiển thị tên và có thể được tìm thấy. Màn hình sẽ yêu cầu mã dùng một lần.
 On the phone the request may come as a notification — tap it. After that the computer connects by itself whenever you open this screen.	Yêu cầu trên điện thoại có thể đến dưới dạng thông báo — hãy chạm vào đó. Sau đó máy tính tự kết nối mỗi khi bạn mở màn hình này.
+On the screen device open Too-Touch and tap “Connect a new remote”	Trên thiết bị màn hình, mở Too-Touch và chạm “Kết nối bộ điều khiển mới”
 On the screen device open Too-Touch and tap “Connect a new touchpad”	Trên thiết bị màn hình, mở Too-Touch và nhấn “Kết nối bàn di chuột mới”
 One purchase, forever, on all your devices with this Google account.	Mua một lần, dùng mãi mãi trên mọi thiết bị của bạn có tài khoản Google này.
 One-time purchase	Mua một lần
@@ -290,6 +303,7 @@ Redo	Làm lại
 Refresh	Tải lại
 Remote	Điều khiển
 Remote Back key	Nút Quay lại của điều khiển
+Remote connected	Đã kết nối bộ điều khiển
 Remote connected · {0}	Đã kết nối điều khiển · {0}
 Remote rotation	Xoay điều khiển
 Remote screen off — volume keys flip the feed	Tắt màn hình điều khiển — nút âm lượng lướt bảng tin
@@ -312,6 +326,7 @@ Screen not answering, retrying…	Màn hình không phản hồi, đang thử l�
 Screen off	Tắt màn hình
 Screen or trackpad for a computer	Màn hình hoặc bàn di chuột cho máy tính
 Screen picture on the pad (Android 11+)	Hình ảnh màn hình trên bàn di chuột (Android 11+)
+Screen picture on the remote (Android 11+)	Hình màn hình trên bộ điều khiển (Android 11+)
 Screen — this zone is the screen\na touch lands where you touch\nswipe — scroll · tap — click\nhold — the finger stays on the screen	Màn hình — vùng này chính là màn hình\nchạm ở đâu thì chạm đúng chỗ đó\nvuốt — cuộn · nhấn — nhấp\ngiữ — ngón tay giữ nguyên trên màn hình
 Screenshot	Chụp màn hình
 Screenshot (Android 9+)	Chụp màn hình (Android 9+)
@@ -370,6 +385,7 @@ Text	Văn bản
 Text for the computer	Văn bản cho máy tính
 Text on the screen	Văn bản trên màn hình
 The Feed tile opens	Ô “Bảng tin” mở
+The accessibility service lets Too-Touch tap and scroll for you: move the cursor, click, scroll, type. Nothing goes to the internet — only to your remote.\n\nOpen Settings → Accessibility → Downloaded/Installed services → Too-Touch → On.\n\nIf the switch is greyed out (Android 13+): Settings → Apps → Too-Touch → ⋮ top right → “Allow restricted settings”, then enable the service again.	Dịch vụ hỗ trợ tiếp cận cho phép Too-Touch nhấn và cuộn thay bạn: di chuyển con trỏ, nhấp, cuộn, nhập văn bản. Không có gì được gửi lên Internet — chỉ đến bộ điều khiển của bạn.\n\nMở Cài đặt → Hỗ trợ tiếp cận → Ứng dụng đã tải xuống/Dịch vụ đã cài đặt → Too-Touch → Bật.\n\nNếu nút chuyển bị mờ (Android 13+): Cài đặt → Ứng dụng → Too-Touch → ⋮ ở góc trên bên phải → “Cho phép các chế độ cài đặt bị hạn chế”, sau đó bật lại dịch vụ.
 The accessibility service lets Too-Touch tap and scroll for you: move the cursor, click, scroll, type. Nothing goes to the internet — only to your touchpad.\n\nOpen Settings → Accessibility → Downloaded/Installed services → Too-Touch → On.\n\nIf the switch is greyed out (Android 13+): Settings → Apps → Too-Touch → ⋮ top right → “Allow restricted settings”, then enable the service again.	Dịch vụ hỗ trợ tiếp cận cho phép Too-Touch nhấn và cuộn thay bạn: di chuyển con trỏ, nhấp, cuộn, nhập văn bản. Không có gì được gửi lên Internet — chỉ đến bàn di chuột của bạn.\n\nMở Cài đặt → Hỗ trợ tiếp cận → Ứng dụng đã tải xuống/Dịch vụ đã cài đặt → Too-Touch → Bật.\n\nNếu nút chuyển bị mờ (Android 13+): Cài đặt → Ứng dụng → Too-Touch → ⋮ ở góc trên bên phải → “Cho phép các chế độ cài đặt bị hạn chế”, sau đó bật lại dịch vụ.
 The address and port are shown on the Screen page (Wi‑Fi line).	Địa chỉ và cổng hiển thị trên trang “Màn hình” (dòng Wi‑Fi).
 The computer connects by itself as soon as it is on and its Bluetooth works. It usually takes a few seconds.	Máy tính tự kết nối ngay khi nó bật và Bluetooth của nó hoạt động. Thường mất vài giây.
@@ -391,6 +407,7 @@ This device is not in Screen role	Thiết bị này không ở vai trò Màn hì
 This device will be controlled. Place it where it's easy to watch.	Thiết bị này sẽ được điều khiển. Hãy đặt ở nơi dễ xem.
 This isn't a Too-Touch screen, or it is closed right now	Đây không phải màn hình Too-Touch, hoặc ứng dụng đang đóng
 This phone does not support Bluetooth mouse mode ({0})	Điện thoại này không hỗ trợ chế độ chuột Bluetooth ({0})
+This phone will be controlled	Điện thoại này sẽ được điều khiển
 This phone's Back = Back on the screen	Quay lại trên điện thoại này = Quay lại trên màn hình
 This phone's name: {0}	Tên điện thoại này: {0}
 This phone's volume keys change the screen's volume	Nút âm lượng của điện thoại này thay đổi âm lượng màn hình
@@ -406,13 +423,14 @@ Tile labels	Nhãn ô
 Tile set and order	Bộ ô và thứ tự
 Tiles	Các ô
 Tip	Mẹo
-Top bar	Thanh trên
-Top tile rows	Số hàng ô phía trên
 Too-Touch Pro — more gestures	Too-Touch Pro — thêm cử chỉ
 Too-Touch updated to 	Too-Touch đã cập nhật lên phiên bản 
 Too-Touch uses the Accessibility Service to tap, swipe, scroll and type on this device — only on commands from your paired remote. It never acts on its own.	Too-Touch dùng dịch vụ hỗ trợ tiếp cận để nhấn, vuốt, cuộn và nhập văn bản trên thiết bị này — chỉ theo lệnh từ điều khiển đã ghép nối của bạn. Ứng dụng không bao giờ tự hành động.
+Top bar	Thanh trên
+Top tile rows	Số hàng ô phía trên
 Touchpad	Bàn di chuột
 Touchpad connected	Đã kết nối bàn di chuột
+Trackpad and keyboard for Windows, Mac or TV. Nothing to install on the computer.	Bàn di chuột và bàn phím cho Windows, Mac hoặc TV. Không cần cài gì trên máy tính.
 Trackpad for a computer	Bàn di chuột cho máy tính
 Try again	Thử lại
 Try again and confirm the request on both screens.\n\nIf it fails again:\n1. On the computer, remove “{0}” and “Too-Touch” from Bluetooth devices, if listed.\n2. On the phone, unpair “{1}”, if paired.\n3. Add “Too-Touch” on the computer again.	Hãy thử lại và xác nhận yêu cầu trên cả hai màn hình.\n\nNếu vẫn không được:\n1. Trên máy tính, xóa “{0}” và “Too-Touch” khỏi các thiết bị Bluetooth, nếu có.\n2. Trên điện thoại, hủy ghép nối với “{1}”, nếu đã ghép nối.\n3. Thêm lại “Too-Touch” trên máy tính.
@@ -426,6 +444,7 @@ Turn on “Record gestures” first	Hãy bật “Ghi cử chỉ” trước
 Turn the screen off or on	Tắt hoặc bật màn hình
 Turn the screen off — the volume keys will flip the feed	Tắt màn hình — nút âm lượng sẽ lướt bảng tin
 Two buttons in the top right corner, always visible:\n☀ — the phone's screen as dim as possible (gestures work); again — brightness as before\n👁 — hide everything on the remote: it stays on, gestures, volume and the link work, only ☀ and 👁 remain; tap 👁 to bring it all back\na dot by 👁: amber — reconnecting, red — no link\nlink lost — two long buzzes, back — one short	Hai nút ở góc trên bên phải, luôn hiển thị:\n☀ — màn hình điện thoại tối nhất có thể (cử chỉ vẫn hoạt động); nhấn lại — độ sáng như cũ\n👁 — ẩn mọi thứ trên điều khiển: màn hình vẫn sáng, cử chỉ, âm lượng và kết nối vẫn hoạt động, chỉ còn ☀ và 👁; nhấn 👁 để hiện lại tất cả\nchấm cạnh 👁: vàng cam — đang kết nối lại, đỏ — mất kết nối\nmất kết nối — rung dài hai lần, kết nối lại — rung ngắn một lần
+Two phones	Hai điện thoại
 Two-finger flick left ←	Vuốt nhanh hai ngón sang trái ←
 Two-finger flick right →	Vuốt nhanh hai ngón sang phải →
 Two-finger tap	Nhấn bằng hai ngón
@@ -453,10 +472,12 @@ Volume keys flip the feed in ③	Nút âm lượng lướt bảng tin ở ③
 Volume up	Tăng âm lượng
 Volume up — next video	Tăng âm lượng — video tiếp theo
 Volume {0} — next video	Nút {0} âm lượng — video tiếp theo
+Waiting for the remote	Đang chờ bộ điều khiển
 Waiting for the touchpad	Đang chờ bàn di chuột
 Waiting for “{0}”…	Đang chờ “{0}”…
 What is this device?	Thiết bị này sẽ đóng vai trò gì?
 What it reads	Những gì được đọc
+What will this phone do?	Điện thoại này sẽ làm gì?
 Where to scroll	Vị trí cuộn
 Window overview	Tổng quan cửa sổ
 Windows may show its own notification about a new device “{0}” — then just click “Connect” in it.	Windows có thể tự hiện thông báo về thiết bị mới “{0}” — khi đó chỉ cần bấm “Kết nối” trong thông báo.

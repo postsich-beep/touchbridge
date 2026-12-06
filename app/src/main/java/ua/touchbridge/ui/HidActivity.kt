@@ -87,7 +87,7 @@ class HidActivity : Base(), Hid.Listener, HidTrack.Ui {
             contentDescription = "Too-Touch Pro"
             setOnClickListener { proSheet() }
         }
-        bar.addView(proPill, LinearLayout.LayoutParams(-2, -2).apply { rightMargin = dpi(4f) })
+        // значок PRO на рабочем экране не показываем (система стиля 1.5): Pro — в настройках
         bar.addView(iconButton("help", tr("Жесты", "Жести", "Gestures")) { surface.hint = hintText() })
         bar.addView(iconButton("settings", tr("Настройки компьютера", "Налаштування комп'ютера", "Computer settings")) {
             // в свои настройки — связь с компьютером не рвём
@@ -108,13 +108,13 @@ class HidActivity : Base(), Hid.Listener, HidTrack.Ui {
         val keys = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER; setPadding(dpi(6f), dpi(2f), dpi(6f), dpi(8f)) }
         fun key(icon: String, label: String, f: () -> Unit) = keys.addView(Ui.icon(this, icon, 24f).apply {
             setPadding(dpi(10f), dpi(10f), dpi(10f), dpi(10f))
-            background = Ui.pressable(Ui.rounded(C.CARD, 14f, this@HidActivity, C.LINE, 1f))
+            background = Ui.pressable(Ui.rounded(C.CARD2, 14f, this@HidActivity))
             contentDescription = label
             setOnClickListener { f() }
         }, LinearLayout.LayoutParams(0, dpi(48f), 1f).apply { setMargins(dpi(3f), 0, dpi(3f), 0) })
         key("keyboard", tr("Напечатать текст", "Надрукувати текст", "Type text")) { typeDialog() }
         key("mic", tr("Диктовать", "Диктувати", "Dictate")) { dictate() }
-        key("dots", tr("Клавиши", "Клавіші", "Keys")) { keysSheet() }
+        key("keys", tr("Клавиши", "Клавіші", "Keys")) { keysSheet() }
         key("play", tr("Пауза / воспроизведение", "Пауза / відтворення", "Play / pause")) { track?.perform(Computer.A.PLAY_PAUSE) }
         key("vol_down", tr("Тише", "Тихіше", "Volume down")) { track?.perform(Computer.A.VOL_DOWN) }
         key("vol_up", tr("Громче", "Гучніше", "Volume up")) { track?.perform(Computer.A.VOL_UP) }
@@ -302,7 +302,7 @@ class HidActivity : Base(), Hid.Listener, HidTrack.Ui {
         val os = currentOs()
         if (host != null) {
             title.text = Bt.deviceName(host)
-            sub.text = osName(os) + (if (prefs.compOs == "auto") " · " + tr("авто", "авто", "auto") else "") + (if (pro) " · Pro" else "") +
+            sub.text = osName(os) + (if (prefs.compOs == "auto") " · " + tr("авто", "авто", "auto") else "") +
                 (if (h.le && h.linkMs > 0f) " · " + trf("связь {0} мс", "зв'язок {0} мс", "link {0} ms", Math.round(h.linkMs).toString()) else "") +
                 // диагностика по нажатию на имя компьютера: по ней видно, где теряется плавность
                 (if (diag) "\n" + trf("отчётов/с {0} · ответ {1} мс · повторов {2}", "звітів/с {0} · відповідь {1} мс · повторів {2}", "reports/s {0} · ack {1} ms · retries {2}",
@@ -528,11 +528,12 @@ class HidActivity : Base(), Hid.Listener, HidTrack.Ui {
     /** Шаг инструкции: номер в кружке и текст. */
     private fun step(n: Int, text: String): View {
         val r = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
-        r.addView(Ui.text(this, n.toString(), 12f, C.BG, Ui.bold).apply {
+        // номер — в тонком кружке: синий в системе стиля только для главного действия
+        r.addView(Ui.text(this, n.toString(), 13f, C.TEXT, Ui.bold).apply {
             gravity = Gravity.CENTER
-            background = Ui.rounded(C.ACCENT, 11f, this@HidActivity)
-        }, LinearLayout.LayoutParams(dpi(22f), dpi(22f)).apply { rightMargin = dpi(10f) })
-        r.addView(Ui.text(this, text, 14f, C.TEXT), Ui.lp(0, -2, 1f))
+            background = Ui.rounded(0, 12f, this@HidActivity, C.DIM, 1f)
+        }, LinearLayout.LayoutParams(dpi(24f), dpi(24f)).apply { rightMargin = dpi(12f) })
+        r.addView(Ui.text(this, text, 16f, C.TEXT), Ui.lp(0, -2, 1f))
         return r
     }
 
@@ -574,10 +575,12 @@ class HidActivity : Base(), Hid.Listener, HidTrack.Ui {
         try { startActivity(Intent(android.provider.Settings.ACTION_BLUETOOTH_SETTINGS)) } catch (_: Exception) {}
     }
 
-    /** Кнопка-«таблетка»: главная — белая с тёмным текстом, как Ui.button и переключатели на других экранах. */
-    private fun chipButton(label: String, primary: Boolean = false, f: () -> Unit) = Ui.text(this, label, 14f, if (primary) C.BG else C.TEXT, Ui.bold).apply {
-        background = Ui.pressable(if (primary) Ui.rounded(C.TEXT, 18f, this@HidActivity) else Ui.rounded(C.CARD, 18f, this@HidActivity, C.LINE, 1f))
-        setPadding(dpi(14f), dpi(9f), dpi(14f), dpi(9f))
+    /** Кнопка: главная — синяя с тёмным текстом, остальные — поверхность; высота не меньше 48, без рамок. */
+    private fun chipButton(label: String, primary: Boolean = false, f: () -> Unit) = Ui.text(this, label, 16f, if (primary) C.BG else C.TEXT, Ui.bold).apply {
+        background = Ui.buttonBg(this@HidActivity, primary)
+        gravity = Gravity.CENTER
+        minHeight = dpi(48f)
+        setPadding(dpi(16f), dpi(10f), dpi(16f), dpi(10f))
         layoutParams = LinearLayout.LayoutParams(-2, -2).apply { rightMargin = dpi(8f) }
         setOnClickListener { f() }
     }
@@ -633,7 +636,7 @@ class HidActivity : Base(), Hid.Listener, HidTrack.Ui {
             row!!.addView(Ui.text(this, label, 14f, if (!free && !pro) C.DIM else C.TEXT, Ui.bold).apply {
                 gravity = Gravity.CENTER
                 maxLines = 2
-                background = Ui.pressable(Ui.rounded(C.CARD, 12f, this@HidActivity, C.LINE, 1f))
+                background = Ui.pressable(Ui.rounded(C.CARD2, 14f, this@HidActivity))
                 setPadding(dpi(4f), dpi(12f), dpi(4f), dpi(12f))
                 setOnClickListener {
                     if (!free && !pro) { dialog?.dismiss(); proSheet(); return@setOnClickListener }

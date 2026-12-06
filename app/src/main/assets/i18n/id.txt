@@ -1,6 +1,7 @@
-# Too-Touch: английский текст TAB перевод (id)
+# TouchBridge: английский текст TAB перевод (id)
 \n\nPro: 3 fingers ↑ ↓ ← → — windows and desktops · 4 fingers — your own actions · pinch — zoom · three-finger tap — middle click	\n\nPro: 3 jari ↑ ↓ ← → — jendela dan desktop · 4 jari — tindakan Anda sendiri · cubit — zoom · ketuk tiga jari — klik tengah
 1 finger — pointer · tap — click\nTwo-finger tap — right click\nTwo fingers — scroll\nTap twice and slide — drag	1 jari — kursor · ketuk — klik\nKetuk dua jari — klik kanan\nDua jari — gulir\nKetuk dua kali lalu geser — seret
+1. Install Too-Touch on both devices (any Android phone or tablet).\n2. On the one you want to control, choose “Screen” and enable the control service.\n3. On the other, choose “Remote” — it finds the screen over Bluetooth or Wi‑Fi.\n4. Enter the code shown on the screen. Next time just open the app on both.	1. Instal Too-Touch di kedua perangkat (ponsel atau tablet Android apa pun).\n2. Di perangkat yang ingin dikendalikan, pilih “Layar” dan aktifkan layanan kontrol.\n3. Di perangkat lainnya, pilih “Remote” — remote akan menemukan layar melalui Bluetooth atau Wi‑Fi.\n4. Masukkan kode yang ditampilkan di layar. Selanjutnya cukup buka aplikasi di kedua perangkat.
 1. Install Too-Touch on both devices (any Android phone or tablet).\n2. On the one you want to control, choose “Screen” and enable the control service.\n3. On the other, choose “Touchpad” — it finds the screen over Bluetooth or Wi‑Fi.\n4. Enter the code shown on the screen. Next time just open the app on both.	1. Instal Too-Touch di kedua perangkat (ponsel atau tablet Android apa pun).\n2. Di perangkat yang ingin dikendalikan, pilih “Layar” dan aktifkan layanan kontrol.\n3. Di perangkat lainnya, pilih “Touchpad” — touchpad akan menemukan layar melalui Bluetooth atau Wi‑Fi.\n4. Masukkan kode yang ditampilkan di layar. Selanjutnya cukup buka aplikasi di kedua perangkat.
 2 fingers: short flick ↑↓ — one step, slide — content follows\nflick → — back · ← — forward · pinch — zoom	2 jari: geser cepat singkat ↑↓ — satu langkah, geser perlahan — konten mengikuti\ngeser cepat → — kembali · ← — maju · cubit — zoom
 2 zones	2 zona
@@ -18,6 +19,7 @@ Allow	Izinkan
 Allow Too-Touch to control this device	Izinkan Too-Touch mengendalikan perangkat ini
 Allow access to nearby devices — without it the phone can't act as a Bluetooth mouse.	Izinkan akses ke perangkat di sekitar — tanpanya ponsel tidak bisa menjadi mouse Bluetooth.
 Allow finding devices	Izinkan mencari perangkat
+Allowed remotes	Remote yang diizinkan
 Allowed touchpads	Touchpad yang diizinkan
 Also accept the pad on the same Wi‑Fi	Juga terima touchpad di Wi‑Fi yang sama
 Another computer	Komputer lain
@@ -55,6 +57,7 @@ Click	Klik
 Clicks	Klik
 Close	Tutup
 Close tab	Tutup tab
+Code for the remote	Kode untuk remote
 Code for the touchpad	Kode untuk touchpad
 Code from the screen	Kode dari layar
 Command	Perintah
@@ -62,6 +65,8 @@ Command not recognized	Perintah tidak dikenali
 Commands work in English, Russian and Ukrainian: “back”, “louder”, “next video”, “open camera”	Perintah dipahami dalam bahasa Inggris, Rusia, dan Ukraina: “back”, “louder”, “next video”, “open camera”
 Computer	Komputer
 Computer settings	Setelan komputer
+Computer trackpad	Trackpad untuk komputer
+Computer · opens “Computer trackpad”	Komputer · membuka “Trackpad untuk komputer”
 Computer · opens “Trackpad for a computer”	Komputer · membuka “Trackpad untuk komputer”
 Computer, Mac or TV	Komputer, Mac, atau TV
 Computers see this phone as “{0}”	Komputer melihat ponsel ini sebagai “{0}”
@@ -69,6 +74,7 @@ Confirm pairing on the phone and the computer	Konfirmasi penyambungan di ponsel 
 Confirm the installation in the system dialog	Konfirmasi penginstalan di dialog sistem
 Confirm the request on the computer and on the phone (on the phone it may be in notifications)	Konfirmasi permintaan di komputer dan di ponsel (di ponsel mungkin ada di notifikasi)
 Connect	Hubungkan
+Connect a new remote	Hubungkan remote baru
 Connect a new touchpad	Hubungkan touchpad baru
 Connect by IP	Hubungkan via IP
 Connected	Terhubung
@@ -85,6 +91,7 @@ Content follows your fingers, like a Mac	Konten mengikuti jari Anda, seperti di 
 Control a phone or tablet from a distance. The second device becomes a touchpad and remote.	Kendalikan ponsel atau tablet dari jauh. Perangkat kedua menjadi touchpad dan remote.
 Control screen	Kendalikan layar
 Control service	Layanan kontrol
+Controls another phone	Mengendalikan ponsel lain
 Copy	Salin
 Could not open	Tidak dapat membuka
 Couldn't connect. Please try again	Tidak dapat terhubung. Coba lagi
@@ -103,6 +110,7 @@ Didn't work	Tidak berhasil
 Different Too-Touch versions. Update the app on both devices	Versi Too-Touch berbeda. Update aplikasi di kedua perangkat
 Dim screen	Redupkan layar
 Disconnect	Putuskan
+Disconnect the remote	Putuskan remote
 Disconnect the remote from “{0}”?	Putuskan remote dari “{0}”?
 Disconnect the touchpad	Putuskan touchpad
 Done	Selesai
@@ -114,6 +122,7 @@ E.g. “back”, “louder”, “next video”, “open camera”	Contoh (bahas
 Empty: repeat the gesture on the remote and come back	Kosong: ulangi gestur di remote, lalu kembali ke sini
 Enabled	Aktif
 Enter needs Android 11+	Enter memerlukan Android 11+
+Enter the code on the remote	Masukkan kode di remote
 Enter the code on the touchpad	Masukkan kode di touchpad
 Error	Error
 Everything is hidden, the remote still works. Tap 👁 in the corner to show it	Semua disembunyikan, remote tetap berfungsi. Ketuk 👁 di pojok untuk menampilkannya
@@ -132,6 +141,7 @@ Flick and let go — the page keeps gliding; a touch stops it	Geser cepat lalu l
 Flip the page to the left	Balik halaman ke kiri
 Flip the page to the right	Balik halaman ke kanan
 Forget	Lupakan
+Forget this remote? It will need a code to connect again.	Lupakan remote ini? Untuk terhubung lagi diperlukan kode.
 Forget this screen? A code will be needed to connect again.	Lupakan layar ini? Kode akan diperlukan untuk terhubung lagi.
 Forget this touchpad? It will need a code to connect again.	Lupakan touchpad ini? Kode akan diperlukan untuk terhubung lagi.
 Forward	Maju
@@ -182,6 +192,7 @@ Long press — right click	Tekan lama — klik kanan
 Looking for screens nearby…	Mencari layar di sekitar…
 MOUSE	MOUSE
 Make the phone's screen as dim as possible (gestures still work); again — brightness as before	Buat layar ponsel seredup mungkin (gestur tetap berfungsi); sekali lagi — kecerahan seperti semula
+Make this device the remote	Jadikan perangkat ini remote
 Make this device the screen	Jadikan perangkat ini layar
 Make this device the touchpad	Jadikan perangkat ini touchpad
 Make visible (2 min)	Jadikan terlihat (2 mnt)
@@ -221,6 +232,7 @@ No computer connected	Tidak ada komputer yang terhubung
 No internet for recognition. Download the offline language in Google settings	Tidak ada internet untuk pengenalan. Download bahasa offline di setelan Google
 No microphone permission	Tidak ada izin mikrofon
 No speech recognition service. Install or enable the Google app	Tidak ada layanan pengenalan ucapan. Instal atau aktifkan aplikasi Google
+None yet. The first remote connects with a code.	Belum ada. Remote pertama terhubung dengan kode.
 None yet. The first touchpad connects with a code.	Belum ada. Touchpad pertama terhubung dengan kode.
 Normal	Normal
 Not a phone?	Bukan ponsel?
@@ -248,6 +260,7 @@ On the computer: Settings → Bluetooth & devices (Windows 10: Devices) → “A
 On the computer: Settings → Devices → “Add Bluetooth or other device” → Bluetooth (Windows 11: Bluetooth & devices → “Add device”)	Di komputer: Pengaturan → Perangkat → “Tambahkan Bluetooth atau perangkat lain” → Bluetooth (Windows 11: Bluetooth & perangkat → “Tambahkan perangkat”)
 On the other device open Too-Touch → “Screen”. It shows its name and becomes visible. The screen will ask for a one-time code.	Di perangkat lain, buka Too-Touch → “Layar”. Perangkat itu akan menampilkan namanya dan menjadi terlihat. Layar akan meminta kode sekali pakai.
 On the phone the request may come as a notification — tap it. After that the computer connects by itself whenever you open this screen.	Permintaan di ponsel bisa datang sebagai notifikasi — ketuk notifikasinya. Setelah itu komputer terhubung sendiri setiap kali Anda membuka layar ini.
+On the screen device open Too-Touch and tap “Connect a new remote”	Di perangkat layar, buka Too-Touch lalu ketuk “Hubungkan remote baru”
 On the screen device open Too-Touch and tap “Connect a new touchpad”	Di perangkat layar, buka Too-Touch dan ketuk “Hubungkan touchpad baru”
 One purchase, forever, on all your devices with this Google account.	Sekali beli, untuk selamanya, di semua perangkat Anda dengan akun Google ini.
 One-time purchase	Pembelian satu kali
@@ -290,6 +303,7 @@ Redo	Ulangi
 Refresh	Muat ulang
 Remote	Remote
 Remote Back key	Tombol Kembali remote
+Remote connected	Remote terhubung
 Remote connected · {0}	Remote terhubung · {0}
 Remote rotation	Rotasi remote
 Remote screen off — volume keys flip the feed	Layar remote mati — tombol volume menggeser feed
@@ -312,6 +326,7 @@ Screen not answering, retrying…	Layar tidak merespons, mencoba lagi…
 Screen off	Matikan layar
 Screen or trackpad for a computer	Layar atau trackpad untuk komputer
 Screen picture on the pad (Android 11+)	Gambar layar di touchpad (Android 11+)
+Screen picture on the remote (Android 11+)	Gambar layar di remote (Android 11+)
 Screen — this zone is the screen\na touch lands where you touch\nswipe — scroll · tap — click\nhold — the finger stays on the screen	Layar — zona ini adalah layar\nsentuhan terjadi di tempat Anda menyentuh\ngeser — gulir · ketuk — klik\ntahan — jari tetap menempel di layar
 Screenshot	Screenshot
 Screenshot (Android 9+)	Screenshot (Android 9+)
@@ -370,6 +385,7 @@ Text	Teks
 Text for the computer	Teks untuk komputer
 Text on the screen	Teks di layar
 The Feed tile opens	Kartu “Feed” membuka
+The accessibility service lets Too-Touch tap and scroll for you: move the cursor, click, scroll, type. Nothing goes to the internet — only to your remote.\n\nOpen Settings → Accessibility → Downloaded/Installed services → Too-Touch → On.\n\nIf the switch is greyed out (Android 13+): Settings → Apps → Too-Touch → ⋮ top right → “Allow restricted settings”, then enable the service again.	Layanan aksesibilitas memungkinkan Too-Touch mengetuk dan menggulir untuk Anda: menggerakkan kursor, mengklik, menggulir, mengetik. Tidak ada yang dikirim ke internet — hanya ke remote Anda.\n\nBuka Setelan → Aksesibilitas → Aplikasi yang didownload/Layanan terinstal → Too-Touch → Aktif.\n\nJika tombol berwarna abu-abu (Android 13+): Setelan → Aplikasi → Too-Touch → ⋮ di kanan atas → “Izinkan setelan terbatas”, lalu aktifkan layanan lagi.
 The accessibility service lets Too-Touch tap and scroll for you: move the cursor, click, scroll, type. Nothing goes to the internet — only to your touchpad.\n\nOpen Settings → Accessibility → Downloaded/Installed services → Too-Touch → On.\n\nIf the switch is greyed out (Android 13+): Settings → Apps → Too-Touch → ⋮ top right → “Allow restricted settings”, then enable the service again.	Layanan aksesibilitas memungkinkan Too-Touch mengetuk dan menggulir untuk Anda: menggerakkan kursor, mengklik, menggulir, mengetik. Tidak ada yang dikirim ke internet — hanya ke touchpad Anda.\n\nBuka Setelan → Aksesibilitas → Aplikasi yang didownload/Layanan terinstal → Too-Touch → Aktif.\n\nJika tombol berwarna abu-abu (Android 13+): Setelan → Aplikasi → Too-Touch → ⋮ di kanan atas → “Izinkan setelan terbatas”, lalu aktifkan layanan lagi.
 The address and port are shown on the Screen page (Wi‑Fi line).	Alamat dan port ditampilkan di halaman “Layar” (baris Wi‑Fi).
 The computer connects by itself as soon as it is on and its Bluetooth works. It usually takes a few seconds.	Komputer terhubung sendiri begitu menyala dan Bluetooth-nya aktif. Biasanya butuh beberapa detik.
@@ -391,6 +407,7 @@ This device is not in Screen role	Perangkat ini tidak dalam peran Layar
 This device will be controlled. Place it where it's easy to watch.	Perangkat ini akan dikendalikan. Letakkan di tempat yang nyaman untuk ditonton.
 This isn't a Too-Touch screen, or it is closed right now	Ini bukan layar Too-Touch, atau layar sedang ditutup
 This phone does not support Bluetooth mouse mode ({0})	Ponsel ini tidak mendukung mode mouse Bluetooth ({0})
+This phone will be controlled	Ponsel ini akan dikendalikan
 This phone's Back = Back on the screen	Kembali di ponsel ini = Kembali di layar
 This phone's name: {0}	Nama ponsel ini: {0}
 This phone's volume keys change the screen's volume	Tombol volume ponsel ini mengubah volume layar
@@ -406,13 +423,14 @@ Tile labels	Label kartu
 Tile set and order	Pilihan dan urutan kartu
 Tiles	Kartu
 Tip	Tips
-Top bar	Panel atas
-Top tile rows	Baris kartu atas
 Too-Touch Pro — more gestures	Too-Touch Pro — lebih banyak gestur
 Too-Touch updated to 	Too-Touch diupdate ke versi 
 Too-Touch uses the Accessibility Service to tap, swipe, scroll and type on this device — only on commands from your paired remote. It never acts on its own.	Too-Touch menggunakan layanan aksesibilitas untuk mengetuk, menggeser, menggulir, dan mengetik di perangkat ini — hanya atas perintah dari remote Anda yang telah disambungkan. Too-Touch tidak pernah bertindak sendiri.
+Top bar	Panel atas
+Top tile rows	Baris kartu atas
 Touchpad	Touchpad
 Touchpad connected	Touchpad terhubung
+Trackpad and keyboard for Windows, Mac or TV. Nothing to install on the computer.	Trackpad dan keyboard untuk Windows, Mac, atau TV. Tidak perlu memasang apa pun di komputer.
 Trackpad for a computer	Trackpad untuk komputer
 Try again	Coba lagi
 Try again and confirm the request on both screens.\n\nIf it fails again:\n1. On the computer, remove “{0}” and “Too-Touch” from Bluetooth devices, if listed.\n2. On the phone, unpair “{1}”, if paired.\n3. Add “Too-Touch” on the computer again.	Coba lagi dan konfirmasi permintaan di kedua layar.\n\nJika gagal lagi:\n1. Di komputer, hapus “{0}” dan “Too-Touch” dari perangkat Bluetooth, jika ada.\n2. Di ponsel, batalkan penyambungan dengan “{1}”, jika ada.\n3. Tambahkan “Too-Touch” di komputer lagi.
@@ -426,6 +444,7 @@ Turn on “Record gestures” first	Aktifkan “Rekam gestur” terlebih dahulu
 Turn the screen off or on	Matikan atau nyalakan layar
 Turn the screen off — the volume keys will flip the feed	Matikan layar — tombol volume akan menggeser feed
 Two buttons in the top right corner, always visible:\n☀ — the phone's screen as dim as possible (gestures work); again — brightness as before\n👁 — hide everything on the remote: it stays on, gestures, volume and the link work, only ☀ and 👁 remain; tap 👁 to bring it all back\na dot by 👁: amber — reconnecting, red — no link\nlink lost — two long buzzes, back — one short	Dua tombol di pojok kanan atas, selalu terlihat:\n☀ — layar ponsel seredup mungkin (gestur tetap berfungsi); sekali lagi — kecerahan seperti semula\n👁 — sembunyikan semua di remote: remote tetap menyala, gestur, volume, dan koneksi berfungsi, hanya ☀ dan 👁 yang tersisa; ketuk 👁 untuk menampilkan semuanya lagi\ntitik di samping 👁: oranye — menghubungkan ulang, merah — tidak ada koneksi\nkoneksi terputus — dua getaran panjang, tersambung lagi — satu pendek
+Two phones	Dua ponsel
 Two-finger flick left ←	Geser cepat dua jari ke kiri ←
 Two-finger flick right →	Geser cepat dua jari ke kanan →
 Two-finger tap	Ketuk dua jari
@@ -453,10 +472,12 @@ Volume keys flip the feed in ③	Tombol volume menggeser feed di ③
 Volume up	Volume naik
 Volume up — next video	Volume naik — video berikutnya
 Volume {0} — next video	Tombol volume {0} — video berikutnya
+Waiting for the remote	Menunggu remote
 Waiting for the touchpad	Menunggu touchpad
 Waiting for “{0}”…	Menunggu “{0}”…
 What is this device?	Apa peran perangkat ini?
 What it reads	Yang dibaca
+What will this phone do?	Ponsel ini akan dipakai untuk apa?
 Where to scroll	Area gulir
 Window overview	Ikhtisar jendela
 Windows may show its own notification about a new device “{0}” — then just click “Connect” in it.	Windows bisa menampilkan sendiri notifikasi tentang perangkat baru “{0}” — cukup klik “Hubungkan” di notifikasi itu.

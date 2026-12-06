@@ -120,7 +120,7 @@ enum class Act(val id: String, val icon: String, val where: Where, val toggle: B
             SWIPE_UP -> tr("Свайп вверх: следующее видео", "Свайп угору: наступне відео", "Swipe up: next video")
             SWIPE_DOWN -> tr("Свайп вниз: предыдущее видео", "Свайп униз: попереднє відео", "Swipe down: previous video")
             LIKE -> tr("Двойной тап по центру экрана", "Подвійний тап по центру", "Double tap the center")
-            PREVIEW -> tr("Картинка экрана на тач-панели (Android 11+ на экране)", "Зображення екрана на панелі (Android 11+)", "Screen picture on the pad (Android 11+)")
+            PREVIEW -> tr("Картинка экрана на пульте (Android 11+ на экране)", "Зображення екрана на пульті (Android 11+)", "Screen picture on the remote (Android 11+)")
             NIGHT -> tr("Тёмная панель, минимальная яркость", "Темна панель, мінімальна яскравість", "Dark pad, minimum brightness")
             SCREENSHOT -> tr("Снимок экрана (Android 9+)", "Знімок екрана (Android 9+)", "Screenshot (Android 9+)")
             else -> ""

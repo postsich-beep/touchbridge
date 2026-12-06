@@ -1,6 +1,7 @@
-# Too-Touch: английский текст TAB перевод (th)
+# TouchBridge: английский текст TAB перевод (th)
 \n\nPro: 3 fingers ↑ ↓ ← → — windows and desktops · 4 fingers — your own actions · pinch — zoom · three-finger tap — middle click	\n\nPro: 3 นิ้ว ↑ ↓ ← → — หน้าต่างและเดสก์ท็อป · 4 นิ้ว — การทำงานที่คุณกำหนดเอง · บีบนิ้ว — ซูม · แตะด้วยสามนิ้ว — คลิกกลาง
 1 finger — pointer · tap — click\nTwo-finger tap — right click\nTwo fingers — scroll\nTap twice and slide — drag	1 นิ้ว — ตัวชี้ · แตะ — คลิก\nแตะด้วยสองนิ้ว — คลิกขวา\nสองนิ้ว — เลื่อน\nแตะสองครั้งแล้วเลื่อนนิ้ว — ลาก
+1. Install Too-Touch on both devices (any Android phone or tablet).\n2. On the one you want to control, choose “Screen” and enable the control service.\n3. On the other, choose “Remote” — it finds the screen over Bluetooth or Wi‑Fi.\n4. Enter the code shown on the screen. Next time just open the app on both.	1. ติดตั้ง Too-Touch บนอุปกรณ์ทั้งสองเครื่อง (โทรศัพท์หรือแท็บเล็ต Android เครื่องใดก็ได้)\n2. บนเครื่องที่ต้องการควบคุม ให้เลือก “หน้าจอ” และเปิดบริการควบคุม\n3. บนอีกเครื่อง ให้เลือก “รีโมต” — แอปจะหาหน้าจอผ่าน Bluetooth หรือ Wi‑Fi\n4. ป้อนรหัสที่แสดงบนหน้าจอ ครั้งต่อไปเพียงเปิดแอปบนทั้งสองเครื่อง
 1. Install Too-Touch on both devices (any Android phone or tablet).\n2. On the one you want to control, choose “Screen” and enable the control service.\n3. On the other, choose “Touchpad” — it finds the screen over Bluetooth or Wi‑Fi.\n4. Enter the code shown on the screen. Next time just open the app on both.	1. ติดตั้ง Too-Touch บนอุปกรณ์ทั้งสองเครื่อง (โทรศัพท์หรือแท็บเล็ต Android เครื่องใดก็ได้)\n2. บนเครื่องที่ต้องการควบคุม ให้เลือก “หน้าจอ” และเปิดบริการควบคุม\n3. บนอีกเครื่อง ให้เลือก “ทัชแพด” — แอปจะหาหน้าจอผ่าน Bluetooth หรือ Wi‑Fi\n4. ป้อนรหัสที่แสดงบนหน้าจอ ครั้งต่อไปเพียงเปิดแอปบนทั้งสองเครื่อง
 2 fingers: short flick ↑↓ — one step, slide — content follows\nflick → — back · ← — forward · pinch — zoom	2 นิ้ว: ปัดสั้นๆ ↑↓ — ทีละขั้น, ลากช้าๆ — เนื้อหาเลื่อนตาม\nปัด → — กลับ · ← — ไปข้างหน้า · บีบนิ้ว — ซูม
 2 zones	2 โซน
@@ -18,6 +19,7 @@ Allow	อนุญาต
 Allow Too-Touch to control this device	อนุญาตให้ Too-Touch ควบคุมอุปกรณ์นี้
 Allow access to nearby devices — without it the phone can't act as a Bluetooth mouse.	อนุญาตให้เข้าถึงอุปกรณ์ใกล้เคียง หากไม่อนุญาต โทรศัพท์จะใช้เป็นเมาส์ Bluetooth ไม่ได้
 Allow finding devices	อนุญาตให้ค้นหาอุปกรณ์
+Allowed remotes	รีโมตที่อนุญาต
 Allowed touchpads	ทัชแพดที่อนุญาต
 Also accept the pad on the same Wi‑Fi	รับทัชแพดที่อยู่ใน Wi‑Fi เดียวกันด้วย
 Another computer	คอมพิวเตอร์เครื่องอื่น
@@ -55,6 +57,7 @@ Click	คลิก
 Clicks	การคลิก
 Close	ปิด
 Close tab	ปิดแท็บ
+Code for the remote	รหัสสำหรับรีโมต
 Code for the touchpad	รหัสสำหรับทัชแพด
 Code from the screen	รหัสจากหน้าจอ
 Command	คำสั่ง
@@ -62,6 +65,8 @@ Command not recognized	ไม่รู้จักคำสั่ง
 Commands work in English, Russian and Ukrainian: “back”, “louder”, “next video”, “open camera”	คำสั่งเสียงใช้ได้ในภาษาอังกฤษ รัสเซีย และยูเครน: “back”, “louder”, “next video”, “open camera”
 Computer	คอมพิวเตอร์
 Computer settings	การตั้งค่าคอมพิวเตอร์
+Computer trackpad	แทร็กแพดสำหรับคอมพิวเตอร์
+Computer · opens “Computer trackpad”	คอมพิวเตอร์ · เปิด “แทร็กแพดสำหรับคอมพิวเตอร์”
 Computer · opens “Trackpad for a computer”	คอมพิวเตอร์ · เปิด “แทร็กแพดสำหรับคอมพิวเตอร์”
 Computer, Mac or TV	คอมพิวเตอร์ Mac หรือทีวี
 Computers see this phone as “{0}”	คอมพิวเตอร์เห็นโทรศัพท์นี้ในชื่อ “{0}”
@@ -69,6 +74,7 @@ Confirm pairing on the phone and the computer	ยืนยันการจั�
 Confirm the installation in the system dialog	ยืนยันการติดตั้งในกล่องโต้ตอบของระบบ
 Confirm the request on the computer and on the phone (on the phone it may be in notifications)	ยืนยันคำขอบนคอมพิวเตอร์และบนโทรศัพท์ (บนโทรศัพท์อาจอยู่ในการแจ้งเตือน)
 Connect	เชื่อมต่อ
+Connect a new remote	เชื่อมต่อรีโมตใหม่
 Connect a new touchpad	เชื่อมต่อทัชแพดใหม่
 Connect by IP	เชื่อมต่อด้วย IP
 Connected	เชื่อมต่อแล้ว
@@ -85,6 +91,7 @@ Content follows your fingers, like a Mac	เนื้อหาเลื่อน
 Control a phone or tablet from a distance. The second device becomes a touchpad and remote.	ควบคุมโทรศัพท์หรือแท็บเล็ตจากระยะไกล อุปกรณ์เครื่องที่สองจะกลายเป็นทัชแพดและรีโมต
 Control screen	ควบคุมหน้าจอ
 Control service	บริการควบคุม
+Controls another phone	ควบคุมโทรศัพท์อีกเครื่อง
 Copy	คัดลอก
 Could not open	เปิดไม่ได้
 Couldn't connect. Please try again	เชื่อมต่อไม่ได้ โปรดลองอีกครั้ง
@@ -103,6 +110,7 @@ Didn't work	ไม่สำเร็จ
 Different Too-Touch versions. Update the app on both devices	Too-Touch คนละเวอร์ชัน อัปเดตแอปบนทั้งสองเครื่อง
 Dim screen	หรี่หน้าจอ
 Disconnect	ยกเลิกการเชื่อมต่อ
+Disconnect the remote	ตัดการเชื่อมต่อรีโมต
 Disconnect the remote from “{0}”?	ยกเลิกการเชื่อมต่อรีโมตจาก “{0}” ใช่ไหม
 Disconnect the touchpad	ยกเลิกการเชื่อมต่อทัชแพด
 Done	เสร็จสิ้น
@@ -114,6 +122,7 @@ E.g. “back”, “louder”, “next video”, “open camera”	เช่น 
 Empty: repeat the gesture on the remote and come back	ว่างเปล่า: ทำท่าทางสัมผัสซ้ำบนรีโมตแล้วกลับมาใหม่
 Enabled	เปิดใช้อยู่
 Enter needs Android 11+	Enter ต้องใช้ Android 11 ขึ้นไป
+Enter the code on the remote	ป้อนรหัสบนรีโมต
 Enter the code on the touchpad	ป้อนรหัสบนทัชแพด
 Error	ข้อผิดพลาด
 Everything is hidden, the remote still works. Tap 👁 in the corner to show it	ซ่อนทุกอย่างแล้ว รีโมตยังทำงานอยู่ แตะ 👁 ที่มุมเพื่อแสดง
@@ -132,6 +141,7 @@ Flick and let go — the page keeps gliding; a touch stops it	ปัดแล้
 Flip the page to the left	พลิกหน้าไปทางซ้าย
 Flip the page to the right	พลิกหน้าไปทางขวา
 Forget	ไม่จำ
+Forget this remote? It will need a code to connect again.	ลืมรีโมตนี้ไหม? การเชื่อมต่อใหม่ต้องใช้รหัส
 Forget this screen? A code will be needed to connect again.	ไม่จำหน้าจอนี้ใช่ไหม ต้องใช้รหัสเพื่อเชื่อมต่ออีกครั้ง
 Forget this touchpad? It will need a code to connect again.	ไม่จำทัชแพดนี้ใช่ไหม ต้องใช้รหัสเพื่อเชื่อมต่ออีกครั้ง
 Forward	ไปข้างหน้า
@@ -182,6 +192,7 @@ Long press — right click	กดค้าง — คลิกขวา
 Looking for screens nearby…	กำลังหาหน้าจอที่อยู่ใกล้เคียง…
 MOUSE	เมาส์
 Make the phone's screen as dim as possible (gestures still work); again — brightness as before	หรี่จอโทรศัพท์ให้มืดที่สุด (ท่าทางสัมผัสยังใช้ได้) กดอีกครั้ง — ความสว่างกลับเป็นเหมือนเดิม
+Make this device the remote	ทำให้อุปกรณ์นี้เป็นรีโมต
 Make this device the screen	ใช้อุปกรณ์นี้เป็นหน้าจอ
 Make this device the touchpad	ใช้อุปกรณ์นี้เป็นทัชแพด
 Make visible (2 min)	เปิดให้มองเห็น (2 นาที)
@@ -221,6 +232,7 @@ No computer connected	ไม่ได้เชื่อมต่อคอมพ�
 No internet for recognition. Download the offline language in Google settings	ไม่มีอินเทอร์เน็ตสำหรับการจดจำเสียง ดาวน์โหลดภาษาแบบออฟไลน์ในการตั้งค่า Google
 No microphone permission	ไม่มีสิทธิ์เข้าถึงไมโครโฟน
 No speech recognition service. Install or enable the Google app	ไม่มีบริการจดจำเสียงพูด ติดตั้งหรือเปิดใช้แอป Google
+None yet. The first remote connects with a code.	ยังไม่มี รีโมตเครื่องแรกจะเชื่อมต่อด้วยรหัส
 None yet. The first touchpad connects with a code.	ยังไม่มี ทัชแพดเครื่องแรกจะเชื่อมต่อด้วยรหัส
 Normal	ปกติ
 Not a phone?	ไม่ใช่โทรศัพท์?
@@ -248,6 +260,7 @@ On the computer: Settings → Bluetooth & devices (Windows 10: Devices) → “A
 On the computer: Settings → Devices → “Add Bluetooth or other device” → Bluetooth (Windows 11: Bluetooth & devices → “Add device”)	บนคอมพิวเตอร์: การตั้งค่า → อุปกรณ์ → “เพิ่ม Bluetooth หรืออุปกรณ์อื่น” → Bluetooth (Windows 11: Bluetooth และอุปกรณ์ → “เพิ่มอุปกรณ์”)
 On the other device open Too-Touch → “Screen”. It shows its name and becomes visible. The screen will ask for a one-time code.	บนอุปกรณ์อีกเครื่อง ให้เปิด Too-Touch → “หน้าจอ” อุปกรณ์จะแสดงชื่อและเปิดให้มองเห็น หน้าจอจะขอรหัสแบบใช้ครั้งเดียว
 On the phone the request may come as a notification — tap it. After that the computer connects by itself whenever you open this screen.	คำขอบนโทรศัพท์อาจมาเป็นการแจ้งเตือน ให้แตะที่การแจ้งเตือน หลังจากนั้นคอมพิวเตอร์จะเชื่อมต่อเองทุกครั้งที่คุณเปิดหน้าจอนี้
+On the screen device open Too-Touch and tap “Connect a new remote”	บนอุปกรณ์หน้าจอ ให้เปิด Too-Touch แล้วแตะ “เชื่อมต่อรีโมตใหม่”
 On the screen device open Too-Touch and tap “Connect a new touchpad”	บนอุปกรณ์หน้าจอ ให้เปิด Too-Touch แล้วแตะ “เชื่อมต่อทัชแพดใหม่”
 One purchase, forever, on all your devices with this Google account.	ซื้อครั้งเดียว ใช้ได้ตลอดไปในทุกอุปกรณ์ที่ใช้บัญชี Google นี้
 One-time purchase	ซื้อครั้งเดียว
@@ -290,6 +303,7 @@ Redo	ทำซ้ำ
 Refresh	รีเฟรช
 Remote	รีโมต
 Remote Back key	ปุ่มกลับของรีโมต
+Remote connected	เชื่อมต่อรีโมตแล้ว
 Remote connected · {0}	เชื่อมต่อรีโมตแล้ว · {0}
 Remote rotation	การหมุนรีโมต
 Remote screen off — volume keys flip the feed	ปิดจอรีโมต — ปุ่มปรับเสียงเลื่อนฟีด
@@ -312,6 +326,7 @@ Screen not answering, retrying…	หน้าจอไม่ตอบสนอ�
 Screen off	ปิดจอ
 Screen or trackpad for a computer	หน้าจอ หรือแทร็กแพดสำหรับคอมพิวเตอร์
 Screen picture on the pad (Android 11+)	แสดงภาพจากหน้าจอบนแพด (Android 11+)
+Screen picture on the remote (Android 11+)	ภาพหน้าจอบนรีโมต (Android 11+)
 Screen — this zone is the screen\na touch lands where you touch\nswipe — scroll · tap — click\nhold — the finger stays on the screen	หน้าจอ — โซนนี้คือหน้าจอ\nแตะตรงไหน ก็แตะตรงนั้นบนหน้าจอ\nปัด — เลื่อน · แตะ — คลิก\nค้างนิ้วไว้ — นิ้วค้างอยู่บนหน้าจอ
 Screenshot	ภาพหน้าจอ
 Screenshot (Android 9+)	ภาพหน้าจอ (Android 9+)
@@ -370,6 +385,7 @@ Text	ข้อความ
 Text for the computer	ข้อความสำหรับคอมพิวเตอร์
 Text on the screen	ข้อความบนหน้าจอ
 The Feed tile opens	การ์ด “ฟีด” จะเปิด
+The accessibility service lets Too-Touch tap and scroll for you: move the cursor, click, scroll, type. Nothing goes to the internet — only to your remote.\n\nOpen Settings → Accessibility → Downloaded/Installed services → Too-Touch → On.\n\nIf the switch is greyed out (Android 13+): Settings → Apps → Too-Touch → ⋮ top right → “Allow restricted settings”, then enable the service again.	บริการการช่วยเหลือพิเศษช่วยให้ Too-Touch แตะและเลื่อนแทนคุณได้: ขยับเคอร์เซอร์ คลิก เลื่อน พิมพ์ ไม่มีข้อมูลใดส่งไปยังอินเทอร์เน็ต — ส่งไปที่รีโมตของคุณเท่านั้น\n\nเปิด การตั้งค่า → การช่วยเหลือพิเศษ → แอปที่ดาวน์โหลด/บริการที่ติดตั้ง → Too-Touch → เปิด\n\nหากสวิตช์เป็นสีเทา (Android 13 ขึ้นไป): การตั้งค่า → แอป → Too-Touch → ⋮ ที่มุมขวาบน → “อนุญาตการตั้งค่าที่จำกัด” แล้วเปิดบริการอีกครั้ง
 The accessibility service lets Too-Touch tap and scroll for you: move the cursor, click, scroll, type. Nothing goes to the internet — only to your touchpad.\n\nOpen Settings → Accessibility → Downloaded/Installed services → Too-Touch → On.\n\nIf the switch is greyed out (Android 13+): Settings → Apps → Too-Touch → ⋮ top right → “Allow restricted settings”, then enable the service again.	บริการการช่วยเหลือพิเศษช่วยให้ Too-Touch แตะและเลื่อนแทนคุณได้: ขยับเคอร์เซอร์ คลิก เลื่อน พิมพ์ ไม่มีข้อมูลใดส่งไปยังอินเทอร์เน็ต — ส่งไปที่ทัชแพดของคุณเท่านั้น\n\nเปิด การตั้งค่า → การช่วยเหลือพิเศษ → แอปที่ดาวน์โหลด/บริการที่ติดตั้ง → Too-Touch → เปิด\n\nหากสวิตช์เป็นสีเทา (Android 13 ขึ้นไป): การตั้งค่า → แอป → Too-Touch → ⋮ ที่มุมขวาบน → “อนุญาตการตั้งค่าที่จำกัด” แล้วเปิดบริการอีกครั้ง
 The address and port are shown on the Screen page (Wi‑Fi line).	ที่อยู่และพอร์ตแสดงอยู่ในหน้า “หน้าจอ” (บรรทัด Wi‑Fi)
 The computer connects by itself as soon as it is on and its Bluetooth works. It usually takes a few seconds.	คอมพิวเตอร์จะเชื่อมต่อเองทันทีที่เปิดเครื่องและ Bluetooth ทำงาน โดยปกติใช้เวลาไม่กี่วินาที
@@ -391,6 +407,7 @@ This device is not in Screen role	อุปกรณ์นี้ไม่ได�
 This device will be controlled. Place it where it's easy to watch.	อุปกรณ์นี้จะถูกควบคุม วางไว้ในจุดที่ดูได้สะดวก
 This isn't a Too-Touch screen, or it is closed right now	นี่ไม่ใช่หน้าจอ Too-Touch หรือแอปปิดอยู่ในขณะนี้
 This phone does not support Bluetooth mouse mode ({0})	โทรศัพท์เครื่องนี้ไม่รองรับโหมดเมาส์ Bluetooth ({0})
+This phone will be controlled	โทรศัพท์เครื่องนี้จะถูกควบคุม
 This phone's Back = Back on the screen	ปุ่มกลับของโทรศัพท์นี้ = กลับบนหน้าจอ
 This phone's name: {0}	ชื่อโทรศัพท์นี้: {0}
 This phone's volume keys change the screen's volume	ปุ่มปรับเสียงของโทรศัพท์นี้จะปรับเสียงของหน้าจอ
@@ -406,13 +423,14 @@ Tile labels	ป้ายกำกับการ์ด
 Tile set and order	ชุดการ์ดและลำดับ
 Tiles	การ์ด
 Tip	เคล็ดลับ
-Top bar	แถบด้านบน
-Top tile rows	แถวการ์ดด้านบน
 Too-Touch Pro — more gestures	Too-Touch Pro — ท่าทางสัมผัสเพิ่มเติม
 Too-Touch updated to 	อัปเดต Too-Touch เป็นเวอร์ชัน 
 Too-Touch uses the Accessibility Service to tap, swipe, scroll and type on this device — only on commands from your paired remote. It never acts on its own.	Too-Touch ใช้บริการการช่วยเหลือพิเศษเพื่อแตะ ปัด เลื่อน และพิมพ์บนอุปกรณ์นี้ — ตามคำสั่งจากรีโมตที่จับคู่ไว้เท่านั้น แอปจะไม่ดำเนินการใดๆ เอง
+Top bar	แถบด้านบน
+Top tile rows	แถวการ์ดด้านบน
 Touchpad	ทัชแพด
 Touchpad connected	เชื่อมต่อทัชแพดแล้ว
+Trackpad and keyboard for Windows, Mac or TV. Nothing to install on the computer.	แทร็กแพดและคีย์บอร์ดสำหรับ Windows, Mac หรือทีวี ไม่ต้องติดตั้งอะไรบนคอมพิวเตอร์
 Trackpad for a computer	แทร็กแพดสำหรับคอมพิวเตอร์
 Try again	ลองอีกครั้ง
 Try again and confirm the request on both screens.\n\nIf it fails again:\n1. On the computer, remove “{0}” and “Too-Touch” from Bluetooth devices, if listed.\n2. On the phone, unpair “{1}”, if paired.\n3. Add “Too-Touch” on the computer again.	ลองอีกครั้งและยืนยันคำขอบนทั้งสองหน้าจอ\n\nหากยังไม่สำเร็จ:\n1. บนคอมพิวเตอร์ ลบ “{0}” และ “Too-Touch” ออกจากอุปกรณ์ Bluetooth หากมี\n2. บนโทรศัพท์ เลิกจับคู่กับ “{1}” หากจับคู่อยู่\n3. เพิ่ม “Too-Touch” บนคอมพิวเตอร์อีกครั้ง
@@ -426,6 +444,7 @@ Turn on “Record gestures” first	เปิด “บันทึกท่า�
 Turn the screen off or on	ปิดหรือเปิดหน้าจอ
 Turn the screen off — the volume keys will flip the feed	ปิดหน้าจอ — ปุ่มปรับเสียงจะเลื่อนฟีด
 Two buttons in the top right corner, always visible:\n☀ — the phone's screen as dim as possible (gestures work); again — brightness as before\n👁 — hide everything on the remote: it stays on, gestures, volume and the link work, only ☀ and 👁 remain; tap 👁 to bring it all back\na dot by 👁: amber — reconnecting, red — no link\nlink lost — two long buzzes, back — one short	ปุ่มสองปุ่มที่มุมขวาบน แสดงอยู่เสมอ:\n☀ — หรี่จอโทรศัพท์ให้มืดที่สุด (ท่าทางสัมผัสยังใช้ได้) แตะอีกครั้ง — ความสว่างกลับเป็นเหมือนเดิม\n👁 — ซ่อนทุกอย่างบนรีโมต: จอยังเปิดอยู่ ท่าทางสัมผัส ปุ่มปรับเสียง และการเชื่อมต่อยังทำงาน เหลือเพียง ☀ และ 👁 แตะ 👁 เพื่อแสดงทุกอย่างกลับมา\nจุดข้าง 👁: สีเหลืองอำพัน — กำลังเชื่อมต่อใหม่, สีแดง — ไม่มีการเชื่อมต่อ\nการเชื่อมต่อขาด — สั่นยาวสองครั้ง, กลับมาเชื่อมต่อ — สั่นสั้นหนึ่งครั้ง
+Two phones	โทรศัพท์สองเครื่อง
 Two-finger flick left ←	สองนิ้วปัดซ้าย ←
 Two-finger flick right →	สองนิ้วปัดขวา →
 Two-finger tap	แตะด้วยสองนิ้ว
@@ -453,10 +472,12 @@ Volume keys flip the feed in ③	ปุ่มปรับเสียงเล�
 Volume up	เพิ่มเสียง
 Volume up — next video	เพิ่มเสียง — วิดีโอถัดไป
 Volume {0} — next video	ปุ่ม{0} — วิดีโอถัดไป
+Waiting for the remote	กำลังรอรีโมต
 Waiting for the touchpad	กำลังรอทัชแพด
 Waiting for “{0}”…	กำลังรอ “{0}”…
 What is this device?	อุปกรณ์นี้จะใช้เป็นอะไร
 What it reads	ข้อมูลที่แอปอ่าน
+What will this phone do?	โทรศัพท์เครื่องนี้จะทำอะไร?
 Where to scroll	ตำแหน่งที่เลื่อน
 Window overview	ภาพรวมหน้าต่าง
 Windows may show its own notification about a new device “{0}” — then just click “Connect” in it.	Windows อาจแสดงการแจ้งเตือนเกี่ยวกับอุปกรณ์ใหม่ “{0}” เอง เมื่อเห็นให้คลิก “เชื่อมต่อ” ในการแจ้งเตือนนั้น

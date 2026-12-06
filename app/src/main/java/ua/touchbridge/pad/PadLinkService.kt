@@ -272,7 +272,7 @@ class PadLinkService : Service() {
     private fun build(): Notification {
         val nm = getSystemService(NOTIFICATION_SERVICE) as NotificationManager
         if (Build.VERSION.SDK_INT >= 26) {
-            nm.createNotificationChannel(NotificationChannel(CHANNEL, tr("Тач-панель подключена", "Тач-панель підключена", "Touchpad connected"), NotificationManager.IMPORTANCE_LOW))
+            nm.createNotificationChannel(NotificationChannel(CHANNEL, tr("Пульт подключён", "Пульт підключено", "Remote connected"), NotificationManager.IMPORTANCE_LOW))
         }
         val flags = PendingIntent.FLAG_UPDATE_CURRENT or (if (Build.VERSION.SDK_INT >= 23) PendingIntent.FLAG_IMMUTABLE else 0)
         val open = PendingIntent.getActivity(this, 3, Intent(this, ua.touchbridge.ui.PadActivity::class.java), flags)

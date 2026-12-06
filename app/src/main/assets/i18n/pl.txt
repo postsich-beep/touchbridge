@@ -1,6 +1,7 @@
-# Too-Touch: английский текст TAB перевод (pl)
+# TouchBridge: английский текст TAB перевод (pl)
 \n\nPro: 3 fingers ↑ ↓ ← → — windows and desktops · 4 fingers — your own actions · pinch — zoom · three-finger tap — middle click	\n\nPro: 3 palce ↑ ↓ ← → — okna i pulpity · 4 palce — własne akcje · szczypanie — powiększenie · dotknięcie trzema palcami — środkowy klik
 1 finger — pointer · tap — click\nTwo-finger tap — right click\nTwo fingers — scroll\nTap twice and slide — drag	1 palec — wskaźnik · dotknięcie — kliknięcie\nDotknięcie dwoma palcami — prawy klik\nDwa palce — przewijanie\nDotknij dwa razy i przesuń — przeciąganie
+1. Install Too-Touch on both devices (any Android phone or tablet).\n2. On the one you want to control, choose “Screen” and enable the control service.\n3. On the other, choose “Remote” — it finds the screen over Bluetooth or Wi‑Fi.\n4. Enter the code shown on the screen. Next time just open the app on both.	1. Zainstaluj Too-Touch na obu urządzeniach (dowolny telefon lub tablet z Androidem).\n2. Na tym, którym chcesz sterować, wybierz „Ekran” i włącz usługę sterowania.\n3. Na drugim wybierz „Pilot” — znajdzie ekran przez Bluetooth lub Wi‑Fi.\n4. Wpisz kod pokazany na ekranie. Następnym razem wystarczy otworzyć aplikację na obu.
 1. Install Too-Touch on both devices (any Android phone or tablet).\n2. On the one you want to control, choose “Screen” and enable the control service.\n3. On the other, choose “Touchpad” — it finds the screen over Bluetooth or Wi‑Fi.\n4. Enter the code shown on the screen. Next time just open the app on both.	1. Zainstaluj Too-Touch na obu urządzeniach (dowolny telefon lub tablet z Androidem).\n2. Na tym, którym chcesz sterować, wybierz „Ekran” i włącz usługę sterowania.\n3. Na drugim wybierz „Touchpad” — znajdzie ekran przez Bluetooth lub Wi‑Fi.\n4. Wpisz kod pokazany na ekranie. Następnym razem wystarczy otworzyć aplikację na obu.
 2 fingers: short flick ↑↓ — one step, slide — content follows\nflick → — back · ← — forward · pinch — zoom	2 palce: krótkie machnięcie ↑↓ — jeden krok, przesuwanie — treść podąża za palcami\nmachnięcie → — wstecz · ← — dalej · szczypanie — powiększenie
 2 zones	2 strefy
@@ -18,6 +19,7 @@ Allow	Zezwól
 Allow Too-Touch to control this device	Zezwól Too-Touch na sterowanie tym urządzeniem
 Allow access to nearby devices — without it the phone can't act as a Bluetooth mouse.	Zezwól na dostęp do urządzeń w pobliżu — bez tego telefon nie może działać jako mysz Bluetooth.
 Allow finding devices	Zezwól na wyszukiwanie urządzeń
+Allowed remotes	Dozwolone piloty
 Allowed touchpads	Dozwolone touchpady
 Also accept the pad on the same Wi‑Fi	Akceptuj touchpad także w tej samej sieci Wi‑Fi
 Another computer	Inny komputer
@@ -55,6 +57,7 @@ Click	Kliknięcie
 Clicks	Kliknięcia
 Close	Zamknij
 Close tab	Zamknij kartę
+Code for the remote	Kod dla pilota
 Code for the touchpad	Kod dla touchpada
 Code from the screen	Kod z ekranu
 Command	Polecenie
@@ -62,6 +65,8 @@ Command not recognized	Nie rozpoznano polecenia
 Commands work in English, Russian and Ukrainian: “back”, “louder”, “next video”, “open camera”	Polecenia działają po angielsku, rosyjsku i ukraińsku: „back”, „louder”, „next video”, „open camera”
 Computer	Komputer
 Computer settings	Ustawienia komputera
+Computer trackpad	Gładzik do komputera
+Computer · opens “Computer trackpad”	Komputer · otworzy „Gładzik do komputera”
 Computer · opens “Trackpad for a computer”	Komputer · otwiera „Gładzik do komputera”
 Computer, Mac or TV	Komputer, Mac lub TV
 Computers see this phone as “{0}”	Komputery widzą ten telefon jako „{0}”
@@ -69,6 +74,7 @@ Confirm pairing on the phone and the computer	Potwierdź parowanie na telefonie 
 Confirm the installation in the system dialog	Potwierdź instalację w oknie systemowym
 Confirm the request on the computer and on the phone (on the phone it may be in notifications)	Potwierdź prośbę na komputerze i na telefonie (na telefonie może być w powiadomieniach)
 Connect	Połącz
+Connect a new remote	Połącz nowego pilota
 Connect a new touchpad	Połącz nowy touchpad
 Connect by IP	Połącz przez IP
 Connected	Połączono
@@ -85,6 +91,7 @@ Content follows your fingers, like a Mac	Treść podąża za palcami, jak na Mac
 Control a phone or tablet from a distance. The second device becomes a touchpad and remote.	Steruj telefonem lub tabletem na odległość. Drugie urządzenie staje się touchpadem i pilotem.
 Control screen	Steruj ekranem
 Control service	Usługa sterowania
+Controls another phone	Steruje innym telefonem
 Copy	Kopiuj
 Could not open	Nie udało się otworzyć
 Couldn't connect. Please try again	Nie udało się połączyć. Spróbuj ponownie
@@ -103,6 +110,7 @@ Didn't work	Nie udało się
 Different Too-Touch versions. Update the app on both devices	Różne wersje Too-Touch. Zaktualizuj aplikację na obu urządzeniach
 Dim screen	Przyciemnij
 Disconnect	Odłącz
+Disconnect the remote	Odłącz pilota
 Disconnect the remote from “{0}”?	Odłączyć pilota od „{0}”?
 Disconnect the touchpad	Odłącz touchpad
 Done	Gotowe
@@ -114,6 +122,7 @@ E.g. “back”, “louder”, “next video”, “open camera”	Np. „back�
 Empty: repeat the gesture on the remote and come back	Pusto: powtórz gest na pilocie i wróć tutaj
 Enabled	Włączona
 Enter needs Android 11+	Enter wymaga Androida 11+
+Enter the code on the remote	Wpisz kod na pilocie
 Enter the code on the touchpad	Wpisz kod na touchpadzie
 Error	Błąd
 Everything is hidden, the remote still works. Tap 👁 in the corner to show it	Wszystko ukryte, pilot nadal działa. Dotknij 👁 w rogu, aby to pokazać
@@ -132,6 +141,7 @@ Flick and let go — the page keeps gliding; a touch stops it	Machnij i puść �
 Flip the page to the left	Przewróć stronę w lewo
 Flip the page to the right	Przewróć stronę w prawo
 Forget	Zapomnij
+Forget this remote? It will need a code to connect again.	Zapomnieć tego pilota? Do ponownego połączenia potrzebny będzie kod.
 Forget this screen? A code will be needed to connect again.	Zapomnieć ten ekran? Ponowne połączenie będzie wymagać kodu.
 Forget this touchpad? It will need a code to connect again.	Zapomnieć ten touchpad? Ponowne połączenie będzie wymagać kodu.
 Forward	Dalej
@@ -182,6 +192,7 @@ Long press — right click	Długie naciśnięcie — prawy klik
 Looking for screens nearby…	Szukam ekranów w pobliżu…
 MOUSE	MYSZ
 Make the phone's screen as dim as possible (gestures still work); again — brightness as before	Maksymalnie przyciemnij ekran telefonu (gesty nadal działają); ponownie — jasność jak wcześniej
+Make this device the remote	Zrób z tego urządzenia pilota
 Make this device the screen	Ustaw to urządzenie jako ekran
 Make this device the touchpad	Ustaw to urządzenie jako touchpad
 Make visible (2 min)	Włącz widoczność (2 min)
@@ -221,6 +232,7 @@ No computer connected	Brak połączonego komputera
 No internet for recognition. Download the offline language in Google settings	Brak internetu do rozpoznawania. Pobierz język offline w ustawieniach Google
 No microphone permission	Brak uprawnienia do mikrofonu
 No speech recognition service. Install or enable the Google app	Brak usługi rozpoznawania mowy. Zainstaluj lub włącz aplikację Google
+None yet. The first remote connects with a code.	Jeszcze żadnego. Pierwszy pilot połączy się kodem.
 None yet. The first touchpad connects with a code.	Jeszcze żadnych. Pierwszy touchpad łączy się za pomocą kodu.
 Normal	Normalnie
 Not a phone?	To nie telefon?
@@ -248,6 +260,7 @@ On the computer: Settings → Bluetooth & devices (Windows 10: Devices) → “A
 On the computer: Settings → Devices → “Add Bluetooth or other device” → Bluetooth (Windows 11: Bluetooth & devices → “Add device”)	Na komputerze: Ustawienia → Urządzenia → „Dodaj urządzenie Bluetooth lub inne” → Bluetooth (Windows 11: Bluetooth i urządzenia → „Dodaj urządzenie”)
 On the other device open Too-Touch → “Screen”. It shows its name and becomes visible. The screen will ask for a one-time code.	Na drugim urządzeniu otwórz Too-Touch → „Ekran”. Pokaże swoją nazwę i stanie się widoczne. Ekran poprosi o jednorazowy kod.
 On the phone the request may come as a notification — tap it. After that the computer connects by itself whenever you open this screen.	Prośba na telefonie może przyjść jako powiadomienie — stuknij je. Potem komputer łączy się sam, gdy tylko otworzysz ten ekran.
+On the screen device open Too-Touch and tap “Connect a new remote”	Na urządzeniu-ekranie otwórz Too-Touch i stuknij „Połącz nowego pilota”
 On the screen device open Too-Touch and tap “Connect a new touchpad”	Na urządzeniu-ekranie otwórz Too-Touch i dotknij „Połącz nowy touchpad”
 One purchase, forever, on all your devices with this Google account.	Jeden zakup, na zawsze, na wszystkich twoich urządzeniach z tym kontem Google.
 One-time purchase	Jednorazowy zakup
@@ -290,6 +303,7 @@ Redo	Ponów
 Refresh	Odśwież
 Remote	Pilot
 Remote Back key	Przycisk Wstecz pilota
+Remote connected	Pilot połączony
 Remote connected · {0}	Pilot połączony · {0}
 Remote rotation	Obracanie pilota
 Remote screen off — volume keys flip the feed	Ekran pilota wyłączony — przyciski głośności przewijają feed
@@ -312,6 +326,7 @@ Screen not answering, retrying…	Ekran nie odpowiada, ponawiam…
 Screen off	Wygaś ekran
 Screen or trackpad for a computer	Ekran lub gładzik do komputera
 Screen picture on the pad (Android 11+)	Obraz ekranu na touchpadzie (Android 11+)
+Screen picture on the remote (Android 11+)	Obraz ekranu na pilocie (Android 11+)
 Screen — this zone is the screen\na touch lands where you touch\nswipe — scroll · tap — click\nhold — the finger stays on the screen	Ekran — ta strefa jest ekranem\ndotyk trafia tam, gdzie dotykasz\nprzesunięcie — przewijanie · dotknięcie — kliknięcie\nprzytrzymanie — palec zostaje na ekranie
 Screenshot	Zrzut ekranu
 Screenshot (Android 9+)	Zrzut ekranu (Android 9+)
@@ -370,6 +385,7 @@ Text	Tekst
 Text for the computer	Tekst dla komputera
 Text on the screen	Tekst na ekranie
 The Feed tile opens	Kafelek Feed otwiera
+The accessibility service lets Too-Touch tap and scroll for you: move the cursor, click, scroll, type. Nothing goes to the internet — only to your remote.\n\nOpen Settings → Accessibility → Downloaded/Installed services → Too-Touch → On.\n\nIf the switch is greyed out (Android 13+): Settings → Apps → Too-Touch → ⋮ top right → “Allow restricted settings”, then enable the service again.	Usługa ułatwień dostępu pozwala Too-Touch dotykać i przewijać za ciebie: przesuwać kursor, klikać, przewijać, pisać. Nic nie trafia do internetu — tylko do twojego pilota.\n\nOtwórz Ustawienia → Ułatwienia dostępu → Pobrane aplikacje/Zainstalowane usługi → Too-Touch → Wł.\n\nJeśli przełącznik jest wyszarzony (Android 13+): Ustawienia → Aplikacje → Too-Touch → ⋮ w prawym górnym rogu → „Zezwól na ustawienia z ograniczonym dostępem”, a potem ponownie włącz usługę.
 The accessibility service lets Too-Touch tap and scroll for you: move the cursor, click, scroll, type. Nothing goes to the internet — only to your touchpad.\n\nOpen Settings → Accessibility → Downloaded/Installed services → Too-Touch → On.\n\nIf the switch is greyed out (Android 13+): Settings → Apps → Too-Touch → ⋮ top right → “Allow restricted settings”, then enable the service again.	Usługa ułatwień dostępu pozwala Too-Touch dotykać i przewijać za ciebie: przesuwać kursor, klikać, przewijać, pisać. Nic nie trafia do internetu — tylko do twojego touchpada.\n\nOtwórz Ustawienia → Ułatwienia dostępu → Pobrane aplikacje/Zainstalowane usługi → Too-Touch → Wł.\n\nJeśli przełącznik jest wyszarzony (Android 13+): Ustawienia → Aplikacje → Too-Touch → ⋮ w prawym górnym rogu → „Zezwól na ustawienia z ograniczonym dostępem”, a potem ponownie włącz usługę.
 The address and port are shown on the Screen page (Wi‑Fi line).	Adres i port są widoczne na stronie Ekran (wiersz Wi‑Fi).
 The computer connects by itself as soon as it is on and its Bluetooth works. It usually takes a few seconds.	Komputer połączy się sam, gdy tylko będzie włączony i jego Bluetooth będzie działał. Zwykle trwa to kilka sekund.
@@ -391,6 +407,7 @@ This device is not in Screen role	To urządzenie nie ma roli „Ekran”
 This device will be controlled. Place it where it's easy to watch.	To urządzenie będzie sterowane. Postaw je tam, gdzie dobrze je widać.
 This isn't a Too-Touch screen, or it is closed right now	To nie jest ekran Too-Touch albo jest teraz zamknięty
 This phone does not support Bluetooth mouse mode ({0})	Ten telefon nie obsługuje trybu myszy Bluetooth ({0})
+This phone will be controlled	Tym telefonem będzie się sterować
 This phone's Back = Back on the screen	Wstecz na tym telefonie = Wstecz na ekranie
 This phone's name: {0}	Nazwa tego telefonu: {0}
 This phone's volume keys change the screen's volume	Przyciski głośności tego telefonu zmieniają głośność ekranu
@@ -406,13 +423,14 @@ Tile labels	Podpisy kafelków
 Tile set and order	Zestaw i kolejność kafelków
 Tiles	Kafelki
 Tip	Wskazówka
-Top bar	Górny pasek
-Top tile rows	Rzędy kafelków u góry
 Too-Touch Pro — more gestures	Too-Touch Pro — więcej gestów
 Too-Touch updated to 	Too-Touch zaktualizowano do wersji 
 Too-Touch uses the Accessibility Service to tap, swipe, scroll and type on this device — only on commands from your paired remote. It never acts on its own.	Too-Touch używa usługi ułatwień dostępu, aby dotykać, przesuwać, przewijać i pisać na tym urządzeniu — tylko na polecenie sparowanego pilota. Nigdy nie działa samodzielnie.
+Top bar	Górny pasek
+Top tile rows	Rzędy kafelków u góry
 Touchpad	Touchpad
 Touchpad connected	Touchpad połączony
+Trackpad and keyboard for Windows, Mac or TV. Nothing to install on the computer.	Gładzik i klawiatura do Windows, Maca lub TV. Na komputerze nic nie trzeba instalować.
 Trackpad for a computer	Gładzik do komputera
 Try again	Spróbuj ponownie
 Try again and confirm the request on both screens.\n\nIf it fails again:\n1. On the computer, remove “{0}” and “Too-Touch” from Bluetooth devices, if listed.\n2. On the phone, unpair “{1}”, if paired.\n3. Add “Too-Touch” on the computer again.	Spróbuj ponownie i potwierdź prośbę na obu ekranach.\n\nJeśli znów się nie uda:\n1. Na komputerze usuń „{0}” i „Too-Touch” z urządzeń Bluetooth, jeśli tam są.\n2. Na telefonie rozłącz parę z „{1}”, jeśli jest sparowany.\n3. Dodaj „Too-Touch” na komputerze od nowa.
@@ -426,6 +444,7 @@ Turn on “Record gestures” first	Najpierw włącz „Nagrywaj gesty”
 Turn the screen off or on	Wyłącz lub włącz ekran
 Turn the screen off — the volume keys will flip the feed	Wyłącz ekran — przyciski głośności będą przewijać feed
 Two buttons in the top right corner, always visible:\n☀ — the phone's screen as dim as possible (gestures work); again — brightness as before\n👁 — hide everything on the remote: it stays on, gestures, volume and the link work, only ☀ and 👁 remain; tap 👁 to bring it all back\na dot by 👁: amber — reconnecting, red — no link\nlink lost — two long buzzes, back — one short	Dwa przyciski w prawym górnym rogu, zawsze widoczne:\n☀ — ekran telefonu maksymalnie przyciemniony (gesty działają); ponownie — jasność jak wcześniej\n👁 — ukryj wszystko na pilocie: pilot nie gaśnie, gesty, głośność i połączenie działają, zostają tylko ☀ i 👁; dotknij 👁, aby wszystko przywrócić\nkropka przy 👁: bursztynowa — ponowne łączenie, czerwona — brak połączenia\nutrata połączenia — dwie długie wibracje, powrót — jedna krótka
+Two phones	Dwa telefony
 Two-finger flick left ←	Machnięcie dwoma palcami w lewo ←
 Two-finger flick right →	Machnięcie dwoma palcami w prawo →
 Two-finger tap	Dotknięcie dwoma palcami
@@ -453,10 +472,12 @@ Volume keys flip the feed in ③	W ③ przyciski głośności przewijają feed
 Volume up	Głośniej
 Volume up — next video	Głośniej — następny film
 Volume {0} — next video	Głośność {0} — następny film
+Waiting for the remote	Czekam na pilota
 Waiting for the touchpad	Czekam na touchpad
 Waiting for “{0}”…	Czekam na „{0}”…
 What is this device?	Jaką rolę pełni to urządzenie?
 What it reads	Co odczytuje
+What will this phone do?	Co będzie robić ten telefon?
 Where to scroll	Gdzie przewijać
 Window overview	Przegląd okien
 Windows may show its own notification about a new device “{0}” — then just click “Connect” in it.	Windows może sam pokazać powiadomienie o nowym urządzeniu „{0}” — wtedy po prostu kliknij w nim „Połącz”.

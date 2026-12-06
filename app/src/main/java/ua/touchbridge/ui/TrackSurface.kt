@@ -31,8 +31,8 @@ class TrackSurface(ctx: Context) : View(ctx) {
     private val d = resources.displayMetrics.density
     private val frame = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE; strokeWidth = 1f * d; color = C.LINE }
     private val dot = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = C.TEXT }
-    private val hintPaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply { color = C.DIM; textSize = 14f * d }
-    private val msgPaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply { color = C.TEXT; textSize = 17f * d; typeface = Ui.bold }
+    private val hintPaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply { color = C.DIM; textSize = 13f * d; typeface = Ui.regular }
+    private val msgPaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply { color = C.TEXT; textSize = 16f * d; typeface = Ui.bold }
     private val flashPaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply { color = C.TEXT; textSize = 20f * d; typeface = Ui.bold; textAlign = Paint.Align.CENTER }
     private val flashBg = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = C.CARD2 }
     private val rect = RectF()
