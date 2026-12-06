@@ -479,6 +479,7 @@ macOS, Windows, Linux and TV profiles — your own action for each gesture	Profi
 ms	ms
 no TouchBridge screen	bukan layar TouchBridge
 on-screen labels, to check that a swipe worked — this stays on this device.	label di layar, untuk memeriksa apakah geseran berhasil — data ini tetap di perangkat ini.
+reports/s {0} · ack {1} ms · retries {2}	laporan/dtk {0} · respons {1} md · ulang {2}
 the list of installed apps, so you can open them from the remote;	daftar aplikasi terinstal, agar Anda bisa membukanya dari remote;
 the text in the field you are typing in, so you can type from the remote (never passwords);	teks di kolom tempat Anda mengetik, agar Anda bisa mengetik dari remote (tidak pernah sandi);
 up	naik

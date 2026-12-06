@@ -479,6 +479,7 @@ macOS, Windows, Linux and TV profiles — your own action for each gesture	โ�
 ms	ms
 no TouchBridge screen	ไม่ใช่หน้าจอ TouchBridge
 on-screen labels, to check that a swipe worked — this stays on this device.	ป้ายกำกับบนหน้าจอ เพื่อตรวจสอบว่าการปัดได้ผล — ข้อมูลนี้อยู่ในอุปกรณ์นี้เท่านั้น
+reports/s {0} · ack {1} ms · retries {2}	รายงาน/วินาที {0} · ตอบกลับ {1} มิลลิวินาที · ส่งซ้ำ {2}
 the list of installed apps, so you can open them from the remote;	รายการแอปที่ติดตั้ง เพื่อให้เปิดแอปจากรีโมตได้;
 the text in the field you are typing in, so you can type from the remote (never passwords);	ข้อความในช่องที่คุณกำลังพิมพ์ เพื่อให้พิมพ์จากรีโมตได้ (ไม่อ่านรหัสผ่าน);
 up	เพิ่มเสียง

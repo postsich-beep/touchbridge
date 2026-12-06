@@ -479,6 +479,7 @@ macOS, Windows, Linux and TV profiles — your own action for each gesture	macOS
 ms	ms
 no TouchBridge screen	TouchBridge ekranı değil
 on-screen labels, to check that a swipe worked — this stays on this device.	ekrandaki yazılar — kaydırmanın işe yaradığını kontrol etmek için; bunlar bu cihazda kalır.
+reports/s {0} · ack {1} ms · retries {2}	rapor/sn {0} · yanıt {1} ms · yineleme {2}
 the list of installed apps, so you can open them from the remote;	yüklü uygulamaların listesi — onları kumandadan açabilmeniz için;
 the text in the field you are typing in, so you can type from the remote (never passwords);	yazı yazdığınız alandaki metin — kumandadan yazabilmeniz için (şifreler asla okunmaz);
 up	açma

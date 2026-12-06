@@ -479,6 +479,7 @@ macOS, Windows, Linux and TV profiles — your own action for each gesture	Hồ 
 ms	ms
 no TouchBridge screen	không phải màn hình TouchBridge
 on-screen labels, to check that a swipe worked — this stays on this device.	nhãn trên màn hình, để kiểm tra thao tác vuốt đã có tác dụng — dữ liệu này chỉ ở trên thiết bị này.
+reports/s {0} · ack {1} ms · retries {2}	báo cáo/giây {0} · phản hồi {1} ms · lặp lại {2}
 the list of installed apps, so you can open them from the remote;	danh sách ứng dụng đã cài đặt, để bạn mở chúng từ điều khiển;
 the text in the field you are typing in, so you can type from the remote (never passwords);	văn bản trong trường bạn đang nhập, để bạn nhập từ điều khiển (không bao giờ đọc mật khẩu);
 up	tăng

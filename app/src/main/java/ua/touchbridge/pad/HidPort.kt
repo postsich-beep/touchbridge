@@ -47,6 +47,9 @@ interface HidPort {
     val intervalMs: Float get() = 0f
     /** Просили ли у компьютера быструю связь и ещё не знаем ответа (LE). */
     val fastAsked: Boolean get() = false
+    /** Диагностика (LE): среднее время от отправки отчёта до ответа Android, мс (−1 — нет данных), и число повторов. */
+    val ackMs: Int get() = -1
+    val retries: Int get() = 0
     /** Сопряжение с устройством сменилось (BluetoothDevice.BOND_*), из главного потока. */
     fun bond(d: BluetoothDevice, state: Int, prev: Int) {}
 }

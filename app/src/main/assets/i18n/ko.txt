@@ -479,6 +479,7 @@ macOS, Windows, Linux and TV profiles — your own action for each gesture	macOS
 ms	ms
 no TouchBridge screen	TouchBridge 화면 아님
 on-screen labels, to check that a swipe worked — this stays on this device.	화면의 레이블 — 스와이프가 제대로 되었는지 확인하는 용도이며, 이 정보는 이 기기에만 남습니다.
+reports/s {0} · ack {1} ms · retries {2}	보고/초 {0} · 응답 {1}ms · 재시도 {2}
 the list of installed apps, so you can open them from the remote;	설치된 앱 목록 — 리모컨으로 앱을 열 수 있도록
 the text in the field you are typing in, so you can type from the remote (never passwords);	입력 중인 입력란의 텍스트 — 리모컨으로 입력할 수 있도록(비밀번호는 읽지 않음)
 up	업

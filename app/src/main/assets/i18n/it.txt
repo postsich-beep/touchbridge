@@ -479,6 +479,7 @@ macOS, Windows, Linux and TV profiles — your own action for each gesture	Profi
 ms	ms
 no TouchBridge screen	nessuno schermo TouchBridge
 on-screen labels, to check that a swipe worked — this stays on this device.	le etichette sullo schermo, per verificare che uno swipe sia riuscito — restano su questo dispositivo.
+reports/s {0} · ack {1} ms · retries {2}	report/s {0} · risposta {1} ms · ripetizioni {2}
 the list of installed apps, so you can open them from the remote;	l'elenco delle app installate, così puoi aprirle dal telecomando;
 the text in the field you are typing in, so you can type from the remote (never passwords);	il testo nel campo in cui stai scrivendo, così puoi scrivere dal telecomando (mai le password);
 up	su

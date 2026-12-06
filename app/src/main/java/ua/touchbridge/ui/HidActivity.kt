@@ -75,7 +75,8 @@ class HidActivity : Base(), Hid.Listener, HidTrack.Ui {
         bar.addView(dot, LinearLayout.LayoutParams(dpi(10f), dpi(10f)).apply { rightMargin = dpi(12f) })
         val texts = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
         title = Ui.text(this, "", 16f, C.TEXT, Ui.bold).apply { maxLines = 1; ellipsize = android.text.TextUtils.TruncateAt.END }
-        sub = Ui.text(this, "", 12f, C.DIM).apply { maxLines = 2; ellipsize = android.text.TextUtils.TruncateAt.END }
+        sub = Ui.text(this, "", 12f, C.DIM).apply { maxLines = 3; ellipsize = android.text.TextUtils.TruncateAt.END }
+        title.setOnClickListener { if (hid?.host != null) { diag = !diag; render() } }
         texts.addView(title); texts.addView(sub)
         bar.addView(texts, Ui.lp(0, -2, 1f))
         proPill = Ui.text(this, "PRO", 12f, C.BG, Ui.bold).apply {
@@ -299,7 +300,11 @@ class HidActivity : Base(), Hid.Listener, HidTrack.Ui {
         if (host != null) {
             title.text = Bt.deviceName(host)
             sub.text = osName(os) + (if (prefs.compOs == "auto") " · " + tr("авто", "авто", "auto") else "") + (if (pro) " · Pro" else "") +
-                (if (h.le && h.linkMs > 0f) " · " + trf("связь {0} мс", "зв'язок {0} мс", "link {0} ms", Math.round(h.linkMs).toString()) else "")
+                (if (h.le && h.linkMs > 0f) " · " + trf("связь {0} мс", "зв'язок {0} мс", "link {0} ms", Math.round(h.linkMs).toString()) else "") +
+                // диагностика по нажатию на имя компьютера: по ней видно, где теряется плавность
+                (if (diag) "\n" + trf("отчётов/с {0} · ответ {1} мс · повторов {2}", "звітів/с {0} · відповідь {1} мс · повторів {2}", "reports/s {0} · ack {1} ms · retries {2}",
+                    h.rate.toString(), if (h.ackMs >= 0) h.ackMs.toString() else "–", h.retries.toString()) else "")
+            if (diag) { title.removeCallbacks(diagTick); title.postDelayed(diagTick, 1_000) }
             surface.message = null
             connectScroll.visibility = View.GONE
             surface.visibility = View.VISIBLE
@@ -484,6 +489,10 @@ class HidActivity : Base(), Hid.Listener, HidTrack.Ui {
     private var showSteps = false
     /** Старое сопряжение «как с телефоном» показывали: его имя для шага «удалите на компьютере». */
     private var staleName: String? = null
+
+    /** Диагностика связи во второй строке (включается нажатием на имя компьютера), обновляется раз в секунду. */
+    private var diag = false
+    private val diagTick = Runnable { if (diag && !isFinishing && hid?.host != null) render() }
 
     /** «Это другой компьютер» — подсказку про старое сопряжение больше не показывать (до закрытия экрана). */
     private var skipStale = false

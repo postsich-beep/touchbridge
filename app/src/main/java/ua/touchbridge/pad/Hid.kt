@@ -62,6 +62,19 @@ class Hid(private val ctx: Context, private val cb: Listener, val le: Boolean) {
     val visible: Boolean get() = port.visible
     /** Интервал связи LE с компьютером, мс (0 — неизвестен): для строки состояния и подсказок. */
     val linkMs: Float get() = port.intervalMs
+    /** Диагностика: отчётов движения за последнюю секунду движения, время ответа и повторы канала. */
+    @Volatile var rate = 0
+        private set
+    val ackMs: Int get() = port.ackMs
+    val retries: Int get() = port.retries
+    private var rateCount = 0
+    private var rateSince = 0L
+
+    /** Счёт отчётов движения по секундам (поток отправки). */
+    private fun countReport(now: Long) {
+        if (now - rateSince >= 1_000L) { if (rateSince != 0L && now - rateSince < 2_000L) rate = rateCount; rateCount = 0; rateSince = now }
+        rateCount++
+    }
     /** Компьютер подключается (сопряжение, настройка). */
     val connectingTo: BluetoothDevice? get() = port.connecting
 
@@ -162,7 +175,7 @@ class Hid(private val ctx: Context, private val cb: Listener, val le: Boolean) {
         // канал занят (LE: прошлое уведомление ещё не ушло) — движение копится и уйдёт следующим отчётом
         if (port.host != null && !port.idle()) { out.postAtTime(tick, now + BUSY_RETRY_MS); return }
         var m = synchronized(pace) { pace.take(now) }
-        if (m != null) sendNow(ID_MOUSE, motionReport(m))
+        if (m != null) { sendNow(ID_MOUSE, motionReport(m)); countReport(now) }
         // быстрый взмах при редких отчётах: в один отчёт (±127) не влезло — остаток сразу, а не через шаг
         var extra = 0
         while (m != null && extra++ < 3 && synchronized(pace) { pace.saturated }) {

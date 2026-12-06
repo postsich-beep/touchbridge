@@ -479,6 +479,7 @@ macOS, Windows, Linux and TV profiles — your own action for each gesture	macOS
 ms	毫秒
 no TouchBridge screen	不是 TouchBridge 螢幕
 on-screen labels, to check that a swipe worked — this stays on this device.	螢幕上的標籤，用來確認滑動是否成功 — 這些資料只會留在這台裝置上。
+reports/s {0} · ack {1} ms · retries {2}	報告/秒 {0} · 回應 {1} 毫秒 · 重送 {2}
 the list of installed apps, so you can open them from the remote;	已安裝的應用程式清單，讓您能從遙控器開啟應用程式；
 the text in the field you are typing in, so you can type from the remote (never passwords);	您正在輸入的欄位中的文字，讓您能從遙控器輸入（絕不讀取密碼）；
 up	上

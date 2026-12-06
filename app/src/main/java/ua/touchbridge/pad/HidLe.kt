@@ -61,6 +61,12 @@ class HidLe(ctx: Context, private val prefs: Prefs, private val out: Handler, pr
     override val fastAsked: Boolean get() = host != null && fastAsks > 0
     /** Сколько раз просили у компьютера быструю связь (главный поток). */
     @Volatile private var fastAsks = 0
+    // диагностика для экрана: когда ушёл последний отчёт, среднее время ответа Android и число повторов
+    @Volatile private var sentAt = 0L
+    @Volatile private var ackAvg = -1f
+    @Volatile private var retryCount = 0
+    override val ackMs: Int get() = if (host != null && ackAvg >= 0f) Math.round(ackAvg) else -1
+    override val retries: Int get() = retryCount
     @Volatile override var visible = false
         private set
     @Volatile override var connecting: BluetoothDevice? = null
@@ -235,6 +241,9 @@ class HidLe(ctx: Context, private val prefs: Prefs, private val out: Handler, pr
     /** onNotificationSent: GATT_SUCCESS или «канал перегружен, но отправлено» — ушло; иначе отчёт снова первым. */
     internal fun onSent(status: Int) {
         val ok = status == BluetoothGatt.GATT_SUCCESS || status == BluetoothGatt.GATT_CONNECTION_CONGESTED
+        val dt = (SystemClock.uptimeMillis() - sentAt).coerceIn(0L, 1_000L).toFloat()
+        ackAvg = if (ackAvg < 0f) dt else ackAvg * 0.9f + dt * 0.1f
+        if (!ok) retryCount++
         out.post {
             if (q.done(ok)) giveUp()
             if (ok) releasing = false
@@ -255,6 +264,7 @@ class HidLe(ctx: Context, private val prefs: Prefs, private val out: Handler, pr
         connecting = null
         prefs.compLastHost = PREFIX + d.address
         out.post { q.clear(); releasing = false }
+        ackAvg = -1f; retryCount = 0
         // держим связь и сами: тогда, закрыв экран, мы действительно её отпустим (открыл её компьютер, и без
         // своего «удержания» Android её не разорвёт)
         Gatt.hold(d)
@@ -367,7 +377,8 @@ class HidLe(ctx: Context, private val prefs: Prefs, private val out: Handler, pr
                 s.notifyCharacteristicChanged(h, c, false)
             }
         } catch (_: Exception) { false }
-        if (ok) { q.sent(item, now); return }
+        if (ok) { q.sent(item, now); sentAt = now; return }
+        retryCount++
         // Android сразу не принял — повторить чуть позже тот же отчёт (порядок важен: нажатие перед отпусканием)
         if (q.failed()) giveUp() else q.pushFront(item)
         if (!retryPosted) { retryPosted = true; out.postDelayed({ retryPosted = false; pump() }, RETRY_MS) }
@@ -560,8 +571,8 @@ internal object Gatt {
          * какой-то версии Android его не вызовут, интервал останется неизвестным, остальное работает.
          */
         @Suppress("unused")
-        fun onConnectionUpdated(gatt: BluetoothGatt, interval: Int, latency: Int, timeout: Int, status: Int) {
-            if (synchronized(lock) { client === gatt }) linkUpdated(interval, status)
+        fun onConnectionUpdated(gatt: BluetoothGatt?, interval: Int, latency: Int, timeout: Int, status: Int) {
+            if (gatt != null && synchronized(lock) { client === gatt }) linkUpdated(interval, status)
         }
     }
 
@@ -707,8 +718,8 @@ internal object Gatt {
 
         /** Интервал связи со стороны сервера — тот же скрытый в SDK вызов, что у клиента (см. clientCb). */
         @Suppress("unused")
-        fun onConnectionUpdated(device: BluetoothDevice, interval: Int, latency: Int, timeout: Int, status: Int) {
-            if (synchronized(lock) { clientAddr } == device.address) linkUpdated(interval, status)
+        fun onConnectionUpdated(device: BluetoothDevice?, interval: Int, latency: Int, timeout: Int, status: Int) {
+            if (device != null && synchronized(lock) { clientAddr } == device.address) linkUpdated(interval, status)
         }
     }
 
