@@ -15,6 +15,7 @@ Accessibility → Too-Touch → On	접근성 → Too-Touch → 사용
 Add and remove like quick-settings tiles	빠른 설정 타일처럼 추가 및 제거
 Add to bottom	하단에 추가
 Add to top	상단에 추가
+Add “Too-Touch” on the computer again and confirm the request on both screens.\n\nFailed again? On the computer, remove “Too-Touch” and “{0}” from Bluetooth devices, if listed, and add “Too-Touch” again.	컴퓨터에서 “Too-Touch”를 다시 추가하고 두 화면에서 요청을 확인하세요.\n\n또 실패하면 컴퓨터의 블루투스 장치에서 “Too-Touch”와 “{0}”을(를) 제거한 뒤(있는 경우) “Too-Touch”를 다시 추가하세요.
 Allow	허용
 Allow Too-Touch to control this device	Too-Touch가 이 기기를 제어하도록 허용
 Allow access to nearby devices — without it the phone can't act as a Bluetooth mouse.	주변 기기 접근을 허용하세요. 허용하지 않으면 휴대전화를 Bluetooth 마우스로 쓸 수 없습니다.
@@ -170,7 +171,6 @@ Insert as text	텍스트로 입력
 Insert right away	바로 입력
 Inserted	입력됨
 Inserted into the field on the screen	화면 기기의 입력란에 입력했습니다
-It's a different computer	다른 컴퓨터입니다
 Keep screen on while connected	연결 중 화면 켜짐 유지
 Keep the remote awake	리모컨 화면 켜짐 유지
 Keeps a finger on the screen edge — short-video feeds play at 2×. The finger returns by itself after every swipe (Android 8+ on the screen)	화면 가장자리를 손가락으로 계속 누르고 있어 숏폼 피드가 2× 속도로 재생됩니다. 스와이프할 때마다 손가락이 자동으로 돌아옵니다(화면 기기 Android 8 이상)
@@ -261,7 +261,6 @@ On the Mac open System Settings → Bluetooth	Mac에서 시스템 설정 → Blu
 On the TV: Settings → Remotes & Accessories → pair an accessory	TV에서: 설정 → 리모컨 및 액세서리 → 액세서리 페어링
 On the computer open Bluetooth settings	컴퓨터에서 Bluetooth 설정을 여세요
 On the computer, Mac or TV open Bluetooth settings → “Add device” and pick “{0}”. Or tap the computer below if it was connected before.	컴퓨터, Mac 또는 TV에서 Bluetooth 설정 → “기기 추가”를 열고 “{0}”을(를) 선택하세요. 이전에 연결한 적이 있는 컴퓨터라면 아래에서 탭해도 됩니다.
-On the computer, remove “{0}” from Bluetooth devices if you haven't yet	아직 하지 않았다면 컴퓨터의 Bluetooth 장치에서 “{0}”을(를) 제거하세요
 On the computer: Settings → Bluetooth & devices (Windows 10: Devices) → “Add device” → Bluetooth	컴퓨터에서: 설정 → Bluetooth 및 장치(Windows 10: 장치) → “장치 추가” → Bluetooth
 On the computer: Settings → Devices → “Add Bluetooth or other device” → Bluetooth (Windows 11: Bluetooth & devices → “Add device”)	컴퓨터에서: 설정 → 장치 → “Bluetooth 또는 기타 장치 추가” → Bluetooth (Windows 11: Bluetooth 및 장치 → “장치 추가”)
 On the other device open Too-Touch → “Screen”. It shows its name and becomes visible. The screen will ask for a one-time code.	다른 기기에서 Too-Touch → “화면”을 여세요. 기기 이름이 표시되고 검색할 수 있게 됩니다. 화면에서 일회용 코드를 요청합니다.
@@ -285,7 +284,6 @@ Pairing didn't go through. This happens when the request wasn't confirmed in tim
 Paste	붙여넣기
 Payment is still in progress — Pro turns on once Play confirms it.	결제가 아직 진행 중입니다 — Play에서 확인되면 Pro가 켜집니다.
 Permission needed	권한 필요
-Phone Bluetooth settings	휴대전화 Bluetooth 설정
 Pick a role again. Tap to see the error	역할을 다시 선택하세요. 탭하면 오류를 볼 수 있습니다
 Pick “{0}” in the list	목록에서 “{0}”을(를) 선택하세요
 Pinch to zoom is in Pro	핀치로 확대/축소는 Pro 기능입니다
@@ -315,7 +313,6 @@ Remote rotation	리모컨 회전
 Remote screen off — volume keys flip the feed	리모컨 화면 꺼짐 — 볼륨 키로 피드 넘기기
 Remote screen off: the volume keys flip the feed	리모컨 화면 꺼짐: 볼륨 키로 피드 넘기기
 Remote volume keys	리모컨 볼륨 키
-Remove the old pairing first	먼저 이전 페어링을 제거하세요
 Reopen tab	탭 다시 열기
 Reset to default	기본값으로 재설정
 Restore	구매 복원
@@ -440,7 +437,6 @@ Touchpad connected	터치패드 연결됨
 Trackpad and keyboard for Windows, Mac or TV. Nothing to install on the computer.	Windows, Mac 또는 TV용 트랙패드와 키보드. 컴퓨터에 아무것도 설치할 필요가 없습니다.
 Trackpad for a computer	컴퓨터용 트랙패드
 Try again	다시 시도
-Try again and confirm the request on both screens.\n\nIf it fails again:\n1. On the computer, remove “{0}” and “Too-Touch” from Bluetooth devices, if listed.\n2. On the phone, unpair “{1}”, if paired.\n3. Add “Too-Touch” on the computer again.	다시 시도하고 두 화면에서 요청을 확인하세요.\n\n또 실패하면:\n1. 컴퓨터의 Bluetooth 장치에 “{0}”와(과) “Too-Touch”가 있으면 제거하세요.\n2. 휴대전화에서 “{1}”와(과) 페어링되어 있으면 해제하세요.\n3. 컴퓨터에서 “Too-Touch”를 다시 추가하세요.
 Try again or use the other connection method.	다시 시도하거나 다른 연결 방식을 사용해 보세요.
 Turn it on below — it is required	아래에서 켜 주세요 — 반드시 필요합니다
 Turn on	켜기
@@ -516,7 +512,6 @@ word	단어
 {0} fingers {1}	손가락 {0}개 {1}
 {0} min	{0}분
 {0} s	{0}초
-“{0}” knows this phone as “{1}”, not as a mouse.\n1. On the computer: Settings → Devices → click “{1}” → “Remove device”. Same for “Bluetooth LE Device…”, if listed.\n2. On the phone: button below → icon next to “{0}” → “Unpair” (or “Forget”).\n3. Come back here.	“{0}”은(는) 이 휴대전화를 마우스가 아니라 “{1}”(으)로 알고 있습니다.\n1. 컴퓨터에서: 설정 → 장치 → “{1}” 클릭 → “장치 제거”. “Bluetooth LE Device…”가 있으면 똑같이 제거하세요.\n2. 휴대전화에서: 아래 버튼 → “{0}” 옆 아이콘 → “페어링 해제”(또는 “삭제”).\n3. 여기로 돌아오세요.
 • Turn on Bluetooth on the computer and keep the phone nearby.\n• In Windows 11, select “Show all devices” in the add window if it's there.\n• Does the computer already know this phone (under its old name or as a phone)? Remove it from the computer's Bluetooth list and add it again as “{0}”.\n• Still nothing — try the other connection method. Now: {1}.	• 컴퓨터의 Bluetooth를 켜고 휴대전화를 가까이 두세요.\n• Windows 11에서는 추가 창에 “모든 장치 표시”가 있으면 선택하세요.\n• 컴퓨터가 이미 이 휴대전화를 알고 있나요(이전 이름 또는 휴대전화로)? 컴퓨터의 Bluetooth 목록에서 제거한 뒤 “{0}”(으)로 다시 추가하세요.\n• 그래도 안 되면 다른 연결 방식을 사용해 보세요. 현재: {1}.
 ← Desktop	← 데스크톱
 ① Screen — the pad is the screen\na touch lands where you touch\nswipe — scroll · tap — click · double tap — like\nhold — the finger stays down · hold and slide — drag\n	① 화면 — 패드가 곧 화면\n터치한 곳이 그대로 터치됨\n스와이프 — 스크롤 · 탭 — 클릭 · 두 번 탭 — 좋아요\n누르고 있기 — 손가락이 계속 닿아 있음 · 누른 채 밀기 — 드래그\n

@@ -15,6 +15,7 @@ Accessibility → Too-Touch → On	无障碍 → Too-Touch → 开启
 Add and remove like quick-settings tiles	像快捷设置图块一样添加和移除
 Add to bottom	添加到底部
 Add to top	添加到顶部
+Add “Too-Touch” on the computer again and confirm the request on both screens.\n\nFailed again? On the computer, remove “Too-Touch” and “{0}” from Bluetooth devices, if listed, and add “Too-Touch” again.	在电脑上重新添加“Too-Touch”，并在两个屏幕上确认请求。\n\n还是不行？在电脑的蓝牙设备中移除“Too-Touch”和“{0}”（如有），再重新添加“Too-Touch”。
 Allow	允许
 Allow Too-Touch to control this device	允许 Too-Touch 控制此设备
 Allow access to nearby devices — without it the phone can't act as a Bluetooth mouse.	请允许访问附近的设备，否则手机无法用作 Bluetooth 鼠标。
@@ -170,7 +171,6 @@ Insert as text	作为文字插入
 Insert right away	立即输入
 Inserted	已插入
 Inserted into the field on the screen	已输入到屏幕设备的输入框
-It's a different computer	这是另一台电脑
 Keep screen on while connected	连接时保持屏幕常亮
 Keep the remote awake	保持遥控器屏幕常亮
 Keeps a finger on the screen edge — short-video feeds play at 2×. The finger returns by itself after every swipe (Android 8+ on the screen)	让一根手指按住屏幕边缘 — 短视频以 2× 速度播放。每次滑动后手指会自动回到原位（屏幕设备需 Android 8 及以上）
@@ -261,7 +261,6 @@ On the Mac open System Settings → Bluetooth	在 Mac 上打开系统设置 → 
 On the TV: Settings → Remotes & Accessories → pair an accessory	在电视上：设置 → 遥控器和配件 → 配对配件
 On the computer open Bluetooth settings	在电脑上打开蓝牙设置
 On the computer, Mac or TV open Bluetooth settings → “Add device” and pick “{0}”. Or tap the computer below if it was connected before.	在电脑、Mac 或电视上打开 Bluetooth 设置 → “添加设备”，然后选择“{0}”。如果之前连接过，也可以点按下方的电脑。
-On the computer, remove “{0}” from Bluetooth devices if you haven't yet	如果还没有删除，请在电脑的蓝牙设备中删除“{0}”
 On the computer: Settings → Bluetooth & devices (Windows 10: Devices) → “Add device” → Bluetooth	在电脑上：设置 → 蓝牙和设备（Windows 10：设备）→“添加设备”→ 蓝牙
 On the computer: Settings → Devices → “Add Bluetooth or other device” → Bluetooth (Windows 11: Bluetooth & devices → “Add device”)	在电脑上：设置 → 设备 →“添加蓝牙或其他设备”→ 蓝牙（Windows 11：蓝牙和设备 →“添加设备”）
 On the other device open Too-Touch → “Screen”. It shows its name and becomes visible. The screen will ask for a one-time code.	在另一台设备上打开 Too-Touch → “屏幕”。它会显示自己的名称并变为可见。屏幕会要求输入一次性配对码。
@@ -285,7 +284,6 @@ Pairing didn't go through. This happens when the request wasn't confirmed in tim
 Paste	粘贴
 Payment is still in progress — Pro turns on once Play confirms it.	付款仍在处理中 — Play 确认后 Pro 会自动开启。
 Permission needed	需要权限
-Phone Bluetooth settings	手机的 Bluetooth 设置
 Pick a role again. Tap to see the error	请重新选择角色。点按可查看错误
 Pick “{0}” in the list	在列表中选择“{0}”
 Pinch to zoom is in Pro	双指张合缩放为 Pro 功能
@@ -315,7 +313,6 @@ Remote rotation	遥控器旋转
 Remote screen off — volume keys flip the feed	遥控器息屏 — 音量键切换视频
 Remote screen off: the volume keys flip the feed	遥控器已息屏：音量键可切换视频
 Remote volume keys	遥控器音量键
-Remove the old pairing first	请先删除旧的配对
 Reopen tab	重新打开标签页
 Reset to default	恢复默认
 Restore	恢复购买
@@ -440,7 +437,6 @@ Touchpad connected	触控板已连接
 Trackpad and keyboard for Windows, Mac or TV. Nothing to install on the computer.	用于 Windows、Mac 或电视的触控板和键盘。电脑上无需安装任何东西。
 Trackpad for a computer	电脑触控板
 Try again	重试
-Try again and confirm the request on both screens.\n\nIf it fails again:\n1. On the computer, remove “{0}” and “Too-Touch” from Bluetooth devices, if listed.\n2. On the phone, unpair “{1}”, if paired.\n3. Add “Too-Touch” on the computer again.	请重试，并在两个屏幕上确认请求。\n\n如果仍然失败：\n1. 在电脑的蓝牙设备中删除“{0}”和“Too-Touch”（如果有）。\n2. 在手机上取消与“{1}”的配对（如果已配对）。\n3. 在电脑上重新添加“Too-Touch”。
 Try again or use the other connection method.	请重试，或改用另一种连接方式。
 Turn it on below — it is required	请在下方开启 — 这是必需的
 Turn on	开启
@@ -516,7 +512,6 @@ word	词
 {0} fingers {1}	{0} 指 {1}
 {0} min	{0} 分钟
 {0} s	{0} 秒
-“{0}” knows this phone as “{1}”, not as a mouse.\n1. On the computer: Settings → Devices → click “{1}” → “Remove device”. Same for “Bluetooth LE Device…”, if listed.\n2. On the phone: button below → icon next to “{0}” → “Unpair” (or “Forget”).\n3. Come back here.	“{0}”把这部手机识别为“{1}”，而不是鼠标。\n1. 在电脑上：设置 → 设备 → 点击“{1}”→“删除设备”。如有“Bluetooth LE Device…”，也同样删除。\n2. 在手机上：点下方按钮 →“{0}”旁边的图标 →“取消配对”（或“忘记”）。\n3. 回到这里。
 • Turn on Bluetooth on the computer and keep the phone nearby.\n• In Windows 11, select “Show all devices” in the add window if it's there.\n• Does the computer already know this phone (under its old name or as a phone)? Remove it from the computer's Bluetooth list and add it again as “{0}”.\n• Still nothing — try the other connection method. Now: {1}.	• 打开电脑的蓝牙，并把手机放在附近。\n• 在 Windows 11 的添加窗口中，如有“显示所有设备”，请选择它。\n• 电脑已经认识这部手机（用旧名称或作为手机）？请在电脑的蓝牙列表中删除它，再以“{0}”重新添加。\n• 仍然不行，请试试另一种连接方式。当前：{1}。
 ← Desktop	← 桌面
 ① Screen — the pad is the screen\na touch lands where you touch\nswipe — scroll · tap — click · double tap — like\nhold — the finger stays down · hold and slide — drag\n	① 屏幕 — 触控板就是屏幕\n触摸哪里就点到哪里\n滑动 — 滚动 · 点按 — 点击 · 点按两次 — 点赞\n按住 — 手指保持按下 · 按住并滑动 — 拖拽\n

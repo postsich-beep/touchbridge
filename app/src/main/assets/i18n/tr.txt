@@ -15,6 +15,7 @@ Accessibility → Too-Touch → On	Erişilebilirlik → Too-Touch → Açık
 Add and remove like quick-settings tiles	Hızlı Ayarlar kutuları gibi ekleyin ve kaldırın
 Add to bottom	Alta ekle
 Add to top	Üste ekle
+Add “Too-Touch” on the computer again and confirm the request on both screens.\n\nFailed again? On the computer, remove “Too-Touch” and “{0}” from Bluetooth devices, if listed, and add “Too-Touch” again.	Bilgisayarda “Too-Touch”u yeniden ekleyin ve isteği iki ekranda da onaylayın.\n\nYine olmadı mı? Bilgisayarda Bluetooth cihazlarından “Too-Touch” ve “{0}” varsa kaldırın, sonra “Too-Touch”u yeniden ekleyin.
 Allow	İzin ver
 Allow Too-Touch to control this device	Too-Touch'ın bu cihazı kontrol etmesine izin verin
 Allow access to nearby devices — without it the phone can't act as a Bluetooth mouse.	Yakındaki cihazlara erişime izin verin — bu olmadan telefon Bluetooth fare olarak çalışamaz.
@@ -170,7 +171,6 @@ Insert as text	Metin olarak ekle
 Insert right away	Hemen ekle
 Inserted	Eklendi
 Inserted into the field on the screen	Ekrandaki alana eklendi
-It's a different computer	Bu başka bir bilgisayar
 Keep screen on while connected	Bağlıyken ekranı açık tut
 Keep the remote awake	Kumanda ekranını açık tut
 Keeps a finger on the screen edge — short-video feeds play at 2×. The finger returns by itself after every swipe (Android 8+ on the screen)	Parmağı ekranın kenarında tutar — kısa video akışları 2× hızda oynar. Her kaydırmadan sonra parmak kendiliğinden geri döner (ekran cihazında Android 8+)
@@ -261,7 +261,6 @@ On the Mac open System Settings → Bluetooth	Mac'te Sistem Ayarları → Blueto
 On the TV: Settings → Remotes & Accessories → pair an accessory	TV'de: Ayarlar → Uzaktan kumandalar ve aksesuarlar → aksesuar eşleştir
 On the computer open Bluetooth settings	Bilgisayarda Bluetooth ayarlarını açın
 On the computer, Mac or TV open Bluetooth settings → “Add device” and pick “{0}”. Or tap the computer below if it was connected before.	Bilgisayarda, Mac'te veya TV'de Bluetooth ayarlarını açın → “Cihaz ekle” seçeneğine dokunup “{0}” öğesini seçin. Daha önce bağlandıysa aşağıdaki bilgisayara da dokunabilirsiniz.
-On the computer, remove “{0}” from Bluetooth devices if you haven't yet	Henüz yapmadıysanız bilgisayarda “{0}” cihazını Bluetooth cihazlarından kaldırın
 On the computer: Settings → Bluetooth & devices (Windows 10: Devices) → “Add device” → Bluetooth	Bilgisayarda: Ayarlar → Bluetooth ve cihazlar (Windows 10: Cihazlar) → “Cihaz ekle” → Bluetooth
 On the computer: Settings → Devices → “Add Bluetooth or other device” → Bluetooth (Windows 11: Bluetooth & devices → “Add device”)	Bilgisayarda: Ayarlar → Cihazlar → “Bluetooth veya başka cihaz ekle” → Bluetooth (Windows 11: Bluetooth ve cihazlar → “Cihaz ekle”)
 On the other device open Too-Touch → “Screen”. It shows its name and becomes visible. The screen will ask for a one-time code.	Diğer cihazda Too-Touch → “Ekran” bölümünü açın. Cihaz adını gösterir ve görünür olur. Ekran tek seferlik bir kod isteyecek.
@@ -285,7 +284,6 @@ Pairing didn't go through. This happens when the request wasn't confirmed in tim
 Paste	Yapıştır
 Payment is still in progress — Pro turns on once Play confirms it.	Ödeme hâlâ işleniyor — Play onayladığında Pro açılacak.
 Permission needed	İzin gerekli
-Phone Bluetooth settings	Telefonun Bluetooth ayarları
 Pick a role again. Tap to see the error	Rolü yeniden seçin. Hatayı görmek için dokunun
 Pick “{0}” in the list	Listeden “{0}” öğesini seçin
 Pinch to zoom is in Pro	Sıkıştırarak yakınlaştırma Pro'da
@@ -315,7 +313,6 @@ Remote rotation	Kumanda yönü
 Remote screen off — volume keys flip the feed	Kumanda ekranı kapalı — ses tuşları akışı kaydırır
 Remote screen off: the volume keys flip the feed	Kumanda ekranı kapalı: ses tuşları akışı kaydırır
 Remote volume keys	Kumandanın ses tuşları
-Remove the old pairing first	Önce eski eşleştirmeyi kaldırın
 Reopen tab	Sekmeyi geri aç
 Reset to default	Varsayılana sıfırla
 Restore	Geri yükle
@@ -440,7 +437,6 @@ Touchpad connected	Dokunmatik yüzey bağlandı
 Trackpad and keyboard for Windows, Mac or TV. Nothing to install on the computer.	Windows, Mac veya TV için izleme paneli ve klavye. Bilgisayara hiçbir şey kurmanız gerekmez.
 Trackpad for a computer	Bilgisayar için dokunmatik yüzey
 Try again	Tekrar dene
-Try again and confirm the request on both screens.\n\nIf it fails again:\n1. On the computer, remove “{0}” and “Too-Touch” from Bluetooth devices, if listed.\n2. On the phone, unpair “{1}”, if paired.\n3. Add “Too-Touch” on the computer again.	Yeniden deneyin ve isteği iki ekranda da onaylayın.\n\nYine olmazsa:\n1. Bilgisayarda “{0}” ve “Too-Touch” cihazlarını, varsa, Bluetooth cihazlarından kaldırın.\n2. Telefonda “{1}” ile eşleştirme varsa kaldırın.\n3. “Too-Touch” cihazını bilgisayara yeniden ekleyin.
 Try again or use the other connection method.	Yeniden deneyin ya da diğer bağlantı yöntemini kullanın.
 Turn it on below — it is required	Aşağıdan açın — bu gereklidir
 Turn on	Aç
@@ -516,7 +512,6 @@ word	kelime
 {0} fingers {1}	{0} parmak {1}
 {0} min	{0} dk
 {0} s	{0} sn
-“{0}” knows this phone as “{1}”, not as a mouse.\n1. On the computer: Settings → Devices → click “{1}” → “Remove device”. Same for “Bluetooth LE Device…”, if listed.\n2. On the phone: button below → icon next to “{0}” → “Unpair” (or “Forget”).\n3. Come back here.	“{0}” bu telefonu fare olarak değil, “{1}” olarak tanıyor.\n1. Bilgisayarda: Ayarlar → Cihazlar → “{1}” öğesine tıklayın → “Cihazı kaldır”. Varsa “Bluetooth LE Device…” için de aynısını yapın.\n2. Telefonda: aşağıdaki düğme → “{0}” yanındaki simge → “Eşleştirmeyi kaldır” (veya “Unut”).\n3. Buraya dönün.
 • Turn on Bluetooth on the computer and keep the phone nearby.\n• In Windows 11, select “Show all devices” in the add window if it's there.\n• Does the computer already know this phone (under its old name or as a phone)? Remove it from the computer's Bluetooth list and add it again as “{0}”.\n• Still nothing — try the other connection method. Now: {1}.	• Bilgisayarda Bluetooth'u açın ve telefonu yakında tutun.\n• Windows 11'de ekleme penceresinde varsa “Tüm cihazları göster”i seçin.\n• Bilgisayar bu telefonu zaten tanıyor mu (eski adıyla ya da telefon olarak)? Bilgisayarın Bluetooth listesinden kaldırıp “{0}” olarak yeniden ekleyin.\n• Yine olmadıysa diğer bağlantı yöntemini deneyin. Şu an: {1}.
 ← Desktop	← Masaüstü
 ① Screen — the pad is the screen\na touch lands where you touch\nswipe — scroll · tap — click · double tap — like\nhold — the finger stays down · hold and slide — drag\n	① Ekran — yüzey, ekranın kendisidir\nnereye dokunursanız dokunma oraya gider\nkaydırma — sayfayı kaydırır · dokunma — tıklama · çift dokunma — beğeni\nbasılı tutma — parmak basılı kalır · tutup kaydırma — sürükleyip bırakma\n

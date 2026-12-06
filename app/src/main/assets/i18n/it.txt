@@ -15,6 +15,7 @@ Accessibility → Too-Touch → On	Accessibilità → Too-Touch → Attiva
 Add and remove like quick-settings tiles	Aggiungi e rimuovi come i riquadri delle Impostazioni rapide
 Add to bottom	Aggiungi in basso
 Add to top	Aggiungi in alto
+Add “Too-Touch” on the computer again and confirm the request on both screens.\n\nFailed again? On the computer, remove “Too-Touch” and “{0}” from Bluetooth devices, if listed, and add “Too-Touch” again.	Aggiungi di nuovo «Too-Touch» sul computer e conferma la richiesta su entrambi gli schermi.\n\nDi nuovo niente? Sul computer rimuovi «Too-Touch» e «{0}» dai dispositivi Bluetooth, se presenti, e aggiungi di nuovo «Too-Touch».
 Allow	Consenti
 Allow Too-Touch to control this device	Consenti a Too-Touch di controllare questo dispositivo
 Allow access to nearby devices — without it the phone can't act as a Bluetooth mouse.	Consenti l'accesso ai dispositivi nelle vicinanze: senza, il telefono non può fare da mouse Bluetooth.
@@ -170,7 +171,6 @@ Insert as text	Inserisci come testo
 Insert right away	Inserisci subito
 Inserted	Inserito
 Inserted into the field on the screen	Inserito nel campo sullo schermo
-It's a different computer	È un altro computer
 Keep screen on while connected	Schermo acceso durante la connessione
 Keep the remote awake	Mantieni acceso il telecomando
 Keeps a finger on the screen edge — short-video feeds play at 2×. The finger returns by itself after every swipe (Android 8+ on the screen)	Tiene un dito sul bordo dello schermo — i feed di video brevi vanno a 2×. Il dito torna da solo dopo ogni scorrimento (Android 8+ sullo schermo)
@@ -261,7 +261,6 @@ On the Mac open System Settings → Bluetooth	Sul Mac apri Impostazioni di Siste
 On the TV: Settings → Remotes & Accessories → pair an accessory	Sulla TV: Impostazioni → Telecomandi e accessori → associa un accessorio
 On the computer open Bluetooth settings	Sul computer apri le impostazioni Bluetooth
 On the computer, Mac or TV open Bluetooth settings → “Add device” and pick “{0}”. Or tap the computer below if it was connected before.	Sul computer, Mac o TV apri le impostazioni Bluetooth → «Aggiungi dispositivo» e scegli «{0}». Oppure tocca qui sotto il computer, se era già stato connesso.
-On the computer, remove “{0}” from Bluetooth devices if you haven't yet	Sul computer rimuovi «{0}» dai dispositivi Bluetooth, se non l'hai già fatto
 On the computer: Settings → Bluetooth & devices (Windows 10: Devices) → “Add device” → Bluetooth	Sul computer: Impostazioni → Bluetooth e dispositivi (Windows 10: Dispositivi) → «Aggiungi dispositivo» → Bluetooth
 On the computer: Settings → Devices → “Add Bluetooth or other device” → Bluetooth (Windows 11: Bluetooth & devices → “Add device”)	Sul computer: Impostazioni → Dispositivi → «Aggiungi dispositivo Bluetooth o di altro tipo» → Bluetooth (Windows 11: Bluetooth e dispositivi → «Aggiungi dispositivo»)
 On the other device open Too-Touch → “Screen”. It shows its name and becomes visible. The screen will ask for a one-time code.	Sull'altro dispositivo apri Too-Touch → «Schermo». Mostrerà il suo nome e diventerà visibile. Lo schermo chiederà un codice monouso.
@@ -285,7 +284,6 @@ Pairing didn't go through. This happens when the request wasn't confirmed in tim
 Paste	Incolla
 Payment is still in progress — Pro turns on once Play confirms it.	Il pagamento è ancora in corso — Pro si attiverà appena Play lo conferma.
 Permission needed	Serve un'autorizzazione
-Phone Bluetooth settings	Impostazioni Bluetooth del telefono
 Pick a role again. Tap to see the error	Scegli di nuovo il ruolo. Tocca per vedere l'errore
 Pick “{0}” in the list	Scegli «{0}» nell'elenco
 Pinch to zoom is in Pro	Lo zoom con due dita è in Pro
@@ -315,7 +313,6 @@ Remote rotation	Rotazione del telecomando
 Remote screen off — volume keys flip the feed	Schermo del telecomando spento — i tasti volume scorrono il feed
 Remote screen off: the volume keys flip the feed	Schermo del telecomando spento: i tasti volume scorrono il feed
 Remote volume keys	Tasti volume del telecomando
-Remove the old pairing first	Prima rimuovi la vecchia associazione
 Reopen tab	Riapri scheda
 Reset to default	Ripristina predefiniti
 Restore	Ripristina
@@ -440,7 +437,6 @@ Touchpad connected	Touchpad connesso
 Trackpad and keyboard for Windows, Mac or TV. Nothing to install on the computer.	Trackpad e tastiera per Windows, Mac o TV. Non serve installare nulla sul computer.
 Trackpad for a computer	Trackpad per computer
 Try again	Riprova
-Try again and confirm the request on both screens.\n\nIf it fails again:\n1. On the computer, remove “{0}” and “Too-Touch” from Bluetooth devices, if listed.\n2. On the phone, unpair “{1}”, if paired.\n3. Add “Too-Touch” on the computer again.	Riprova e conferma la richiesta su entrambi gli schermi.\n\nSe non riesce di nuovo:\n1. Sul computer rimuovi «{0}» e «Too-Touch» dai dispositivi Bluetooth, se ci sono.\n2. Sul telefono annulla l'associazione con «{1}», se presente.\n3. Aggiungi di nuovo «Too-Touch» sul computer.
 Try again or use the other connection method.	Riprova o usa l'altra modalità di connessione.
 Turn it on below — it is required	Attivalo qui sotto: è necessario
 Turn on	Attiva
@@ -516,7 +512,6 @@ word	parola
 {0} fingers {1}	{0} dita {1}
 {0} min	{0} min
 {0} s	{0} s
-“{0}” knows this phone as “{1}”, not as a mouse.\n1. On the computer: Settings → Devices → click “{1}” → “Remove device”. Same for “Bluetooth LE Device…”, if listed.\n2. On the phone: button below → icon next to “{0}” → “Unpair” (or “Forget”).\n3. Come back here.	«{0}» conosce questo telefono come «{1}», non come mouse.\n1. Sul computer: Impostazioni → Dispositivi → clic su «{1}» → «Rimuovi dispositivo». Lo stesso per «Bluetooth LE Device…», se c'è.\n2. Sul telefono: pulsante qui sotto → icona accanto a «{0}» → «Annulla associazione» (o «Dimentica»).\n3. Torna qui.
 • Turn on Bluetooth on the computer and keep the phone nearby.\n• In Windows 11, select “Show all devices” in the add window if it's there.\n• Does the computer already know this phone (under its old name or as a phone)? Remove it from the computer's Bluetooth list and add it again as “{0}”.\n• Still nothing — try the other connection method. Now: {1}.	• Attiva il Bluetooth del computer e tieni il telefono vicino.\n• In Windows 11 scegli «Mostra tutti i dispositivi» nella finestra di aggiunta, se c'è.\n• Il computer conosce già questo telefono (con il vecchio nome o come telefono)? Rimuovilo dall'elenco Bluetooth del computer e aggiungilo di nuovo come «{0}».\n• Ancora niente? Prova l'altra modalità di connessione. Ora: {1}.
 ← Desktop	← Desktop
 ① Screen — the pad is the screen\na touch lands where you touch\nswipe — scroll · tap — click · double tap — like\nhold — the finger stays down · hold and slide — drag\n	① Schermo — il touchpad è lo schermo\nil tocco arriva dove tocchi\nscorri — scorrimento · tocco — clic · doppio tocco — mi piace\ntieni premuto — il dito resta giù · tieni premuto e trascina — trascinamento\n

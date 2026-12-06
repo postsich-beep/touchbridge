@@ -125,6 +125,8 @@ class HidLe(ctx: Context, private val prefs: Prefs, private val out: Handler, pr
         ev.state()
         // компьютер мог остаться подключённым с прошлого раза — он уже подписан, сразу мышь
         for (d in Gatt.links()) if (Gatt.reallyLinked(d) && isBonded(d) && Gatt.ccc.enabled(d.address, Hid.ID_MOUSE)) { becomeHost(d); break }
+        // на связи сопряжённый компьютер без подписки — принять через 3 с, если сам не подпишется
+        if (host == null) for (d in Gatt.links()) if (Gatt.reallyLinked(d) && isBonded(d)) adoptLater(d)
         advertise()
     }
 
@@ -232,14 +234,10 @@ class HidLe(ctx: Context, private val prefs: Prefs, private val out: Handler, pr
                 // для свежего подключения на наше объявление и только с адреса последнего компьютера — иначе
                 // часы или наушники, уже подключённые к телефону, «забрали» бы подписку компьютера
                 if (visible && !looksLikeGadget(d) && Gatt.adoptOrphan(d.address, prefs.compLastHost.removePrefix(PREFIX))) { becomeHost(d); return }
-                // подписка потерялась (стёрли данные приложения), а это последний компьютер: через 3 с считаем,
-                // что он подписан, — сам он подписываться заново не станет
-                if (isLastHost(d)) main.postDelayed({
-                    if (!stopped && host == null && Gatt.isLinked(d) && !Gatt.ccc.any(d.address)) {
-                        if (Gatt.ccc.setAll(d.address, HidGatt.reportIds(Hid.DESCRIPTOR) + HidGatt.BATTERY_ID)) Gatt.saveCcc()
-                        becomeHost(d)
-                    }
-                }, 3_000)
+                // сопряжённый компьютер подключился, а на мышь не подписан (стёрли данные приложения; или Windows
+                // сопрягся и ждёт, считая подписку сохранённой): через 3 с принимаем его сами — 1.6: не только
+                // последний компьютер, а любой сопряжённый, кроме часов и наушников
+                adoptLater(d)
             } else nudgePairingDialog()
             // «подключается» не показываем: так сообщают и о часах, и о наушниках — см. joining
         } else {
@@ -274,6 +272,7 @@ class HidLe(ctx: Context, private val prefs: Prefs, private val out: Handler, pr
 
     /** Устройство взялось за мышь (сопряжение, чтение службы HID) — показать «подключается». */
     internal fun joining(d: BluetoothDevice?) {
+        if (d != null) hidReaders.add(d.address.uppercase())
         if (stopped || d == null || host != null || connecting?.address == d.address) return
         connecting = d
         ev.state()
@@ -342,6 +341,10 @@ class HidLe(ctx: Context, private val prefs: Prefs, private val out: Handler, pr
 
     override fun bond(d: BluetoothDevice, state: Int, prev: Int) {
         if (state == BluetoothDevice.BOND_BONDING && !stopped && Gatt.isLinked(d)) { joining(d); return }
+        // сопряжение прошло (Windows: «Устройство готово к использованию») — компьютер подпишется на мышь сам;
+        // не подписался за 3 с — принимаем его (раньше телефон так и показывал «Компьютер не подключён»)
+        // (адрес из сообщения о сопряжении — постоянный; связь могла прийти под временным, поэтому спрашиваем и систему)
+        if (state == BluetoothDevice.BOND_BONDED && !stopped && (Gatt.isLinked(d) || Gatt.reallyLinked(d))) { adoptLater(d, paired = true); return }
         if (state != BluetoothDevice.BOND_NONE) return
         // компьютер забыт — забыть и его подписки (при новом сопряжении он подпишется заново)
         if (Gatt.ccc.forget(d.address)) Gatt.saveCcc()
@@ -349,6 +352,30 @@ class HidLe(ctx: Context, private val prefs: Prefs, private val out: Handler, pr
     }
 
     private fun isBonded(d: BluetoothDevice) = try { d.bondState == BluetoothDevice.BOND_BONDED } catch (_: Exception) { false }
+    private fun isLastHost(d: BluetoothDevice) = prefs.compLastHost.equals(PREFIX + d.address, ignoreCase = true)
+    /** Кто читал службу мыши (HID) — значит, это компьютер, который берёт телефон как мышь (адреса заглавными). */
+    private val hidReaders: MutableSet<String> = java.util.Collections.synchronizedSet(HashSet())
+
+    /**
+     * Сопряжённый компьютер на связи, но на мышь не подписался: через [ADOPT_MS] считаем его подписанным на все
+     * отчёты и делаем мышью этого компьютера. Подписался сам раньше — onSubscribed уже сделал его хозяином, здесь
+     * ничего не происходит. Часы, наушники и телефоны не принимаем.
+     */
+    private fun adoptLater(d: BluetoothDevice, paired: Boolean = false) {
+        if (looksLikeGadget(d)) return
+        main.postDelayed({
+            // только то, что похоже на компьютер: сопряглось прямо сейчас, пока экран открыт ([paired]); читало
+            // службу мыши; компьютер по классу; или последний компьютер. Иначе браслет, подключённый к телефону
+            // (у LE-браслетов класс часто пустой), стал бы «компьютером»
+            val pcLike = paired || hidReaders.contains(d.address.uppercase()) || Bt.isPc(d) || isLastHost(d)
+            if (pcLike && !stopped && host == null && (Gatt.isLinked(d) || Gatt.reallyLinked(d)) && isBonded(d)) {
+                val had = Gatt.ccc.enabled(d.address, Hid.ID_MOUSE)
+                if (!had && Gatt.ccc.setAll(d.address, HidGatt.reportIds(Hid.DESCRIPTOR) + HidGatt.BATTERY_ID)) Gatt.saveCcc()
+                ua.touchbridge.core.Events.log("hid", "auto host", "device" to Bt.deviceName(d), "addr" to ua.touchbridge.core.EventLog.mac(d.address), "was_subscribed" to had)
+                becomeHost(d)
+            }
+        }, ADOPT_MS)
+    }
 
     /** Часы, телефоны, наушники, медицинские приборы — точно не компьютер. */
     private fun looksLikeGadget(d: BluetoothDevice): Boolean {
@@ -356,7 +383,6 @@ class HidLe(ctx: Context, private val prefs: Prefs, private val out: Handler, pr
         return c == android.bluetooth.BluetoothClass.Device.Major.WEARABLE || c == android.bluetooth.BluetoothClass.Device.Major.PHONE ||
             c == android.bluetooth.BluetoothClass.Device.Major.HEALTH || c == android.bluetooth.BluetoothClass.Device.Major.AUDIO_VIDEO
     }
-    private fun isLastHost(d: BluetoothDevice) = prefs.compLastHost.equals(PREFIX + d.address, ignoreCase = true)
 
     // ------------------------------------------------------------------ отчёты (поток отправки)
 
@@ -425,6 +451,8 @@ class HidLe(ctx: Context, private val prefs: Prefs, private val out: Handler, pr
         private const val RETRY_MS = 4L
         /** Сколько раз подряд просим быструю связь после подключения. */
         private const val FAST_TRIES = 4
+        /** Сколько ждём, что сопряжённый компьютер подпишется на мышь сам. */
+        private const val ADOPT_MS = 3_000L
     }
 }
 

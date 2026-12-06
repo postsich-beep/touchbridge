@@ -55,7 +55,11 @@ class Prefs(ctx: Context) {
     // ---- общее
     /** "", "screen" или "pad". */
     var role: String get() = s("role", ""); set(v) = put("role", v)
-    var openRoleOnStart: Boolean get() = sp.getBoolean("open_role", true); set(v) = put("open_role", v)
+    /**
+     * Открывать сохранённую роль сразу при запуске. 1.6 (решение Алексея 06.12.2026): по умолчанию — нет,
+     * первым всегда выбор роли. Новый ключ: прежнее «да по умолчанию» у тех, кто его не трогал, не тянется.
+     */
+    var openRoleOnStart: Boolean get() = sp.getBoolean("open_role_v161", false); set(v) = put("open_role_v161", v)
     var uiLang: String get() = s("ui_lang", "auto"); set(v) = put("ui_lang", v)
     var onboarded: Boolean get() = sp.getBoolean("onboarded", false); set(v) = put("onboarded", v)
 

@@ -15,6 +15,7 @@ Accessibility → Too-Touch → On	การช่วยเหลือพิเ
 Add and remove like quick-settings tiles	เพิ่มและนำออกได้เหมือนการ์ดในการตั้งค่าด่วน
 Add to bottom	เพิ่มในแถบล่าง
 Add to top	เพิ่มในแถบบน
+Add “Too-Touch” on the computer again and confirm the request on both screens.\n\nFailed again? On the computer, remove “Too-Touch” and “{0}” from Bluetooth devices, if listed, and add “Too-Touch” again.	เพิ่ม “Too-Touch” ในคอมพิวเตอร์อีกครั้ง แล้วยืนยันคำขอบนทั้งสองหน้าจอ\n\nยังไม่สำเร็จอีก? ที่คอมพิวเตอร์ ลบ “Too-Touch” และ “{0}” ออกจากอุปกรณ์ Bluetooth (ถ้ามี) แล้วเพิ่ม “Too-Touch” ใหม่
 Allow	อนุญาต
 Allow Too-Touch to control this device	อนุญาตให้ Too-Touch ควบคุมอุปกรณ์นี้
 Allow access to nearby devices — without it the phone can't act as a Bluetooth mouse.	อนุญาตให้เข้าถึงอุปกรณ์ใกล้เคียง หากไม่อนุญาต โทรศัพท์จะใช้เป็นเมาส์ Bluetooth ไม่ได้
@@ -170,7 +171,6 @@ Insert as text	แทรกเป็นข้อความ
 Insert right away	แทรกทันที
 Inserted	แทรกแล้ว
 Inserted into the field on the screen	แทรกลงในช่องบนหน้าจอแล้ว
-It's a different computer	นี่เป็นคอมพิวเตอร์อีกเครื่อง
 Keep screen on while connected	เปิดหน้าจอค้างไว้ขณะเชื่อมต่อ
 Keep the remote awake	เปิดจอรีโมตค้างไว้
 Keeps a finger on the screen edge — short-video feeds play at 2×. The finger returns by itself after every swipe (Android 8+ on the screen)	ค้างนิ้วไว้ที่ขอบจอ — ฟีดวิดีโอสั้นจะเล่นที่ความเร็ว 2× นิ้วจะกลับมาเองหลังการปัดทุกครั้ง (Android 8+ บนหน้าจอ)
@@ -261,7 +261,6 @@ On the Mac open System Settings → Bluetooth	บน Mac เปิดการ�
 On the TV: Settings → Remotes & Accessories → pair an accessory	บนทีวี: การตั้งค่า → รีโมตและอุปกรณ์เสริม → จับคู่อุปกรณ์เสริม
 On the computer open Bluetooth settings	บนคอมพิวเตอร์ เปิดการตั้งค่า Bluetooth
 On the computer, Mac or TV open Bluetooth settings → “Add device” and pick “{0}”. Or tap the computer below if it was connected before.	บนคอมพิวเตอร์ Mac หรือทีวี ให้เปิดการตั้งค่า Bluetooth → “เพิ่มอุปกรณ์” แล้วเลือก “{0}” หรือแตะคอมพิวเตอร์ด้านล่างหากเคยเชื่อมต่อไว้แล้ว
-On the computer, remove “{0}” from Bluetooth devices if you haven't yet	บนคอมพิวเตอร์ ลบ “{0}” ออกจากอุปกรณ์ Bluetooth หากยังไม่ได้ลบ
 On the computer: Settings → Bluetooth & devices (Windows 10: Devices) → “Add device” → Bluetooth	บนคอมพิวเตอร์: การตั้งค่า → Bluetooth และอุปกรณ์ (Windows 10: อุปกรณ์) → “เพิ่มอุปกรณ์” → Bluetooth
 On the computer: Settings → Devices → “Add Bluetooth or other device” → Bluetooth (Windows 11: Bluetooth & devices → “Add device”)	บนคอมพิวเตอร์: การตั้งค่า → อุปกรณ์ → “เพิ่ม Bluetooth หรืออุปกรณ์อื่น” → Bluetooth (Windows 11: Bluetooth และอุปกรณ์ → “เพิ่มอุปกรณ์”)
 On the other device open Too-Touch → “Screen”. It shows its name and becomes visible. The screen will ask for a one-time code.	บนอุปกรณ์อีกเครื่อง ให้เปิด Too-Touch → “หน้าจอ” อุปกรณ์จะแสดงชื่อและเปิดให้มองเห็น หน้าจอจะขอรหัสแบบใช้ครั้งเดียว
@@ -285,7 +284,6 @@ Pairing didn't go through. This happens when the request wasn't confirmed in tim
 Paste	วาง
 Payment is still in progress — Pro turns on once Play confirms it.	การชำระเงินยังดำเนินการอยู่ — Pro จะเปิดใช้เมื่อ Play ยืนยันแล้ว
 Permission needed	ต้องได้รับอนุญาต
-Phone Bluetooth settings	การตั้งค่า Bluetooth ของโทรศัพท์
 Pick a role again. Tap to see the error	เลือกบทบาทอีกครั้ง แตะเพื่อดูข้อผิดพลาด
 Pick “{0}” in the list	เลือก “{0}” ในรายการ
 Pinch to zoom is in Pro	บีบนิ้วเพื่อซูมมีใน Pro
@@ -315,7 +313,6 @@ Remote rotation	การหมุนรีโมต
 Remote screen off — volume keys flip the feed	ปิดจอรีโมต — ปุ่มปรับเสียงเลื่อนฟีด
 Remote screen off: the volume keys flip the feed	ปิดจอรีโมตแล้ว: ปุ่มปรับเสียงเลื่อนฟีด
 Remote volume keys	ปุ่มปรับเสียงของรีโมต
-Remove the old pairing first	ลบการจับคู่เดิมก่อน
 Reopen tab	เปิดแท็บอีกครั้ง
 Reset to default	รีเซ็ตเป็นค่าเริ่มต้น
 Restore	กู้คืนการซื้อ
@@ -440,7 +437,6 @@ Touchpad connected	เชื่อมต่อทัชแพดแล้ว
 Trackpad and keyboard for Windows, Mac or TV. Nothing to install on the computer.	แทร็กแพดและคีย์บอร์ดสำหรับ Windows, Mac หรือทีวี ไม่ต้องติดตั้งอะไรบนคอมพิวเตอร์
 Trackpad for a computer	แทร็กแพดสำหรับคอมพิวเตอร์
 Try again	ลองอีกครั้ง
-Try again and confirm the request on both screens.\n\nIf it fails again:\n1. On the computer, remove “{0}” and “Too-Touch” from Bluetooth devices, if listed.\n2. On the phone, unpair “{1}”, if paired.\n3. Add “Too-Touch” on the computer again.	ลองอีกครั้งและยืนยันคำขอบนทั้งสองหน้าจอ\n\nหากยังไม่สำเร็จ:\n1. บนคอมพิวเตอร์ ลบ “{0}” และ “Too-Touch” ออกจากอุปกรณ์ Bluetooth หากมี\n2. บนโทรศัพท์ เลิกจับคู่กับ “{1}” หากจับคู่อยู่\n3. เพิ่ม “Too-Touch” บนคอมพิวเตอร์อีกครั้ง
 Try again or use the other connection method.	ลองอีกครั้งหรือใช้วิธีเชื่อมต่ออีกแบบ
 Turn it on below — it is required	เปิดด้านล่าง — จำเป็นต้องใช้
 Turn on	เปิด
@@ -516,7 +512,6 @@ word	คำ
 {0} fingers {1}	{0} นิ้ว {1}
 {0} min	{0} นาที
 {0} s	{0} วินาที
-“{0}” knows this phone as “{1}”, not as a mouse.\n1. On the computer: Settings → Devices → click “{1}” → “Remove device”. Same for “Bluetooth LE Device…”, if listed.\n2. On the phone: button below → icon next to “{0}” → “Unpair” (or “Forget”).\n3. Come back here.	“{0}” รู้จักโทรศัพท์นี้ในชื่อ “{1}” ไม่ใช่ในฐานะเมาส์\n1. บนคอมพิวเตอร์: การตั้งค่า → อุปกรณ์ → คลิก “{1}” → “เอาอุปกรณ์ออก” ทำแบบเดียวกันกับ “Bluetooth LE Device…” หากมี\n2. บนโทรศัพท์: ปุ่มด้านล่าง → ไอคอนข้าง “{0}” → “เลิกจับคู่” (หรือ “ไม่จำ”)\n3. กลับมาที่นี่
 • Turn on Bluetooth on the computer and keep the phone nearby.\n• In Windows 11, select “Show all devices” in the add window if it's there.\n• Does the computer already know this phone (under its old name or as a phone)? Remove it from the computer's Bluetooth list and add it again as “{0}”.\n• Still nothing — try the other connection method. Now: {1}.	• เปิด Bluetooth บนคอมพิวเตอร์ และวางโทรศัพท์ไว้ใกล้ ๆ\n• ใน Windows 11 ให้เลือก “แสดงอุปกรณ์ทั้งหมด” ในหน้าต่างเพิ่มอุปกรณ์ หากมี\n• คอมพิวเตอร์รู้จักโทรศัพท์นี้อยู่แล้ว (ด้วยชื่อเดิมหรือในฐานะโทรศัพท์) หรือไม่ ให้ลบออกจากรายการ Bluetooth ของคอมพิวเตอร์ แล้วเพิ่มใหม่ในชื่อ “{0}”\n• ยังไม่ได้ ลองใช้วิธีเชื่อมต่ออีกแบบ ตอนนี้: {1}
 ← Desktop	← เดสก์ท็อป
 ① Screen — the pad is the screen\na touch lands where you touch\nswipe — scroll · tap — click · double tap — like\nhold — the finger stays down · hold and slide — drag\n	① หน้าจอ — แพดคือหน้าจอ\nแตะตรงไหน ก็แตะตรงนั้นบนหน้าจอ\nปัด — เลื่อน · แตะ — คลิก · แตะสองครั้ง — ถูกใจ\nค้างนิ้วไว้ — นิ้วค้างอยู่บนหน้าจอ · ค้างแล้วเลื่อน — ลาก\n
