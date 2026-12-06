@@ -2,55 +2,56 @@
 Too-Touch: Touchpad & Mouse
 
 ### SHORT (≤80)
-Your phone as a touchpad, mouse and keyboard for a computer, Mac or TV
+Your phone as a Bluetooth mouse and trackpad for a PC or TV. No PC app needed
 
 ### FULL (≤4000)
-Too-Touch turns your phone into a touchpad, mouse and keyboard for your computer, Mac or TV. It connects over Bluetooth and there is nothing to install on the computer: it finds your phone like any wireless mouse.
+Too-Touch turns your phone into a wireless touchpad and mouse for a computer, laptop or TV. It connects over Bluetooth, and there is nothing to install on the computer: it sees your phone as an ordinary Bluetooth mouse. Works with Windows, macOS, Linux, ChromeOS and Android TV.
 
-TRACKPAD FOR YOUR COMPUTER, MAC OR TV
-• Open "Trackpad for a computer", add the Bluetooth device "Too-Touch" on the computer and confirm pairing. After that the computer connects by itself.
-• One finger moves the pointer, tap to click, two-finger tap for right click, two fingers to scroll.
-• Tap twice and slide to drag.
-• Type on your phone's keyboard or dictate: the text appears on the computer. Keyboard layouts: English, German, French, Russian, Ukrainian.
-• Volume, play and pause with the buttons below the touchpad.
-• Works with Windows, macOS, Linux, Chromebook and Android TV.
+CONNECT ONCE
+• Open "Computer trackpad" in the app.
+• On the computer, add a Bluetooth device and pick "Too-Touch". Confirm the pairing on both screens.
+• Next time just open the app: the computer connects by itself.
 
-GESTURES LIKE A MAC TRACKPAD
-• Three- and four-finger gestures for window overview, desktops and app switching, the way they work on your system.
-• Momentum scrolling and pinch to zoom.
-• Three-finger drag.
-• Profiles for macOS, Windows, Linux and TV, with your own action for every gesture.
-• Shortcuts: copy, paste, undo, tabs, screenshot, lock.
+INCLUDED
+• A smooth pointer, exactly the same as in Pro.
+• Tap to click, two-finger tap for right click.
+• Two-finger scrolling.
+• One computer.
+• The remote for a second phone (see below).
+
+TOO-TOUCH PRO: ONE-TIME PURCHASE
+You buy Pro once and keep it. No subscription. One purchase works on all your devices with the same Google account.
+• Three- and four-finger gestures: window overview, desktops, switching apps, the way they work on your system. Pinch to zoom, three-finger drag.
+• Smooth momentum scrolling.
+• Keyboard and voice typing: type or dictate on the phone and the text appears on the computer. Layouts: English, German, French, Russian, Ukrainian. Shortcuts: copy, paste, undo, tabs, screenshot, lock.
+• Several computers: keep a PC, a laptop and a TV paired and switch between them.
+• Fine settings: pointer speed and scrolling, gesture profiles for macOS, Windows, Linux and TV, your own action for every gesture.
+Try everything first: when you open Too-Touch for the first time, all Pro features are on for 10 days. There is nothing to cancel. After that the included features stay, and you can buy Pro whenever you like.
 
 REMOTE FOR A SECOND PHONE OR TABLET
-Put a phone or tablet on a stand and control it from the sofa with your phone. An old phone from a drawer makes a great remote.
-• Install Too-Touch on both devices: choose "Screen" on one and "Touchpad" on the other. Enter the 6-digit code shown on the Screen, and next time the devices reconnect by themselves.
-• Three ways to control. Screen: the touchpad is a map of the screen, touch exactly where you want. Mouse: a pointer like on a laptop. Feed: one swipe up or down moves one short video.
-• Back, Home, Recent apps, notifications, volume, play/pause, screen lock; tiles for favourite actions, an app list, voice commands, text input.
+Put a phone or tablet on a stand and control it from the sofa with another phone. An old phone from a drawer makes a good remote.
+• Install Too-Touch on both devices: choose "Screen" on the one you control and "Remote" on the other. Enter the 6-digit code shown on the Screen; next time they reconnect by themselves.
+• Three ways to control. Screen: the pad is a map of the screen, touch exactly where you want. Mouse: a pointer like on a laptop. Feed: one swipe moves exactly one short video.
+• Back, Home, recent apps, notifications, volume, play/pause, screen lock; tiles for favourite actions, an app list, voice commands, text input.
 • The remote's volume keys flip the feed even with the remote's screen off.
 
 PRIVACY
 • No accounts, no servers, no ads, no analytics.
-• Your devices talk directly over Bluetooth or your own Wi-Fi network. The link between phones is encrypted and pairing needs a code.
-• Nothing is sent to the internet or to the developer.
+• Your devices talk directly over Bluetooth or your own Wi-Fi network. The link between phones is encrypted, and pairing needs a code.
+• What you type and do is never sent to the internet or to the developer. Purchases are handled by Google Play.
 
 ABOUT THE ACCESSIBILITY SERVICE
-Too-Touch uses the Android Accessibility Service API only on the controlled device (Screen role) to perform the taps, swipes, scrolling, text input and system actions that you send from your remote. It also reads the text field you are typing in (never passwords), the list of installed apps when you open it on the remote, and visible text for a moment to confirm that a video was flipped. This data goes only to your own paired remote, encrypted, and is not stored or sent anywhere else. The service never acts on its own. The app explains this in full and asks for your consent before the service is turned on. The trackpad for a computer does not use the Accessibility Service.
+Too-Touch uses the Android Accessibility Service API only on the controlled device (Screen role) to perform the taps, swipes, scrolling, text input and system actions that you send from your remote. It also reads the text field you are typing in (never passwords), the list of installed apps when you open it on the remote, and visible text for a moment to confirm that a video was flipped. This data goes only to your own paired remote, encrypted, and is not stored or sent anywhere else. The service never acts on its own. The app explains this in full and asks for your consent before the service is turned on. The computer trackpad does not use the Accessibility Service.
 
 REQUIREMENTS
-• Trackpad for a computer: a phone with Android 9 or newer that can act as a Bluetooth mouse (not every phone can), and a computer, Mac or TV with Bluetooth.
-• Remote: two Android devices. The controlled device needs Android 7.0 or newer; some features need Android 9 or 11.
+• Computer trackpad: a phone with Android 9 or newer that can work as a Bluetooth mouse (not every phone can), and a computer or TV with Bluetooth.
+• Remote: two Android devices. The controlled one needs Android 7.0 or newer; some features need Android 9 or 11.
 
 Too-Touch works with any app and is not affiliated with any of them.
 
-### FULL_PRO
-Variant in case the Play version keeps Too-Touch Pro (Alexey decides). Then replace the heading "GESTURES LIKE A MAC TRACKPAD" in FULL with the line below and add the last line after the gesture list.
-TOO-TOUCH PRO: ONE-TIME IN-APP PURCHASE
-One purchase works on all your devices signed in with the same Google account.
-
 ### WHATS_NEW (≤500)
-Too-Touch on Google Play:
-• Touchpad, mouse and keyboard for a computer, Mac or TV over Bluetooth
-• Mac-style trackpad gestures
+Too-Touch is now on Google Play:
+• Bluetooth touchpad and mouse for a computer or TV, nothing to install on the computer
+• Too-Touch Pro, a one-time purchase: multi-finger gestures, keyboard and voice typing, several computers. All Pro features are on for the first 10 days
 • Remote for a second phone or tablet
 • 18 languages

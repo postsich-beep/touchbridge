@@ -1,65 +1,56 @@
 ### TITLE (≤30)
-TouchBridge: Panel táctil
+Too-Touch: touchpad y mouse
 
 ### SHORT (≤80)
-Tu teléfono como panel táctil: control de otro teléfono, trackpad de computadora
+Tu teléfono como mouse y touchpad Bluetooth para PC y TV. Sin programas en la PC
 
 ### FULL (≤4000)
-Convierte tu teléfono en un panel táctil. Controla otro teléfono o tablet desde la mano, o úsalo como trackpad estilo Mac y teclado para tu computadora o TV.
+Too-Touch convierte tu teléfono en un touchpad y un mouse (ratón) inalámbricos para la computadora, la laptop o el televisor. Se conecta por Bluetooth y no hay que instalar nada en la computadora: ve el teléfono como un mouse Bluetooth normal. Funciona con Windows, macOS, Linux, ChromeOS y Android TV.
 
-Pon un dispositivo en un soporte o junto a la TV y contrólalo desde el sofá, sin tocar su pantalla. Un teléfono viejo es el control remoto perfecto.
+CONECTA UNA SOLA VEZ
+• Abre «Trackpad para el ordenador» en la app.
+• En la computadora, agrega un dispositivo Bluetooth y elige «Too-Touch». Confirma la vinculación en las dos pantallas.
+• La próxima vez solo abre la app: la computadora se conecta sola.
 
-CONTROL REMOTO PARA OTRO TELÉFONO O TABLET
-• Instala TouchBridge en ambos dispositivos.
-• En el que quieres controlar, elige «Pantalla» y permite el servicio de control.
-• En el otro, elige «Panel táctil»: encuentra la Pantalla por Bluetooth o en la misma red Wi‑Fi.
-• Escribe el código de 6 dígitos que muestra la Pantalla. La próxima vez se reconectan solos.
+INCLUIDO
+• Un cursor fluido, exactamente igual que en Pro.
+• Toca para hacer clic; toca con dos dedos para el clic derecho.
+• Desplazamiento con dos dedos.
+• Una computadora.
+• El control remoto para un segundo teléfono (ver abajo).
 
-CUATRO FORMAS DE CONTROLAR
-1 Modo Pantalla: el panel es un mapa de la pantalla. Toca, desliza y mantén presionado donde quieras.
-2 Modo Mouse: un cursor como en una computadora. Doble toque para clic, mantén presionado, arrastra o desplázate con dos dedos.
-3 Modo Feed: para feeds verticales de videos cortos. Cualquier deslizamiento hacia arriba: siguiente video; hacia abajo: anterior; doble toque para me gusta; un dedo apoyado da velocidad 2×.
-Dos zonas: pantalla de un lado y mouse del otro, con el teléfono en horizontal.
+TOO-TOUCH PRO: COMPRA ÚNICA
+Pro se compra una vez y es tuyo. Sin suscripción. Una compra sirve en todos tus dispositivos con la misma cuenta de Google.
+• Gestos con tres y cuatro dedos: vista de ventanas, escritorios, cambio de apps, tal como funcionan en tu sistema. Pellizcar para hacer zoom, arrastrar con tres dedos.
+• Desplazamiento suave con inercia.
+• Teclado y dictado: escribe o dicta en el teléfono y el texto aparece en la computadora. Distribuciones: inglés, alemán, francés, ruso, ucraniano. Atajos: copiar, pegar, deshacer, pestañas, captura de pantalla, bloquear.
+• Varias computadoras: la PC, la laptop y el TV quedan vinculados y cambias entre ellos.
+• Ajustes finos: velocidad del cursor y del desplazamiento, perfiles de gestos para macOS, Windows, Linux y TV, tu propia acción para cada gesto.
+Pruébalo primero: la primera vez que abres Too-Touch, todas las funciones Pro están activas durante 10 días. No hay nada que cancelar. Después se queda todo lo incluido y puedes comprar Pro cuando quieras.
 
-UN CONTROL QUE FUNCIONA EN TU BOLSILLO
-• Las teclas de volumen del panel pasan el feed, incluso con su pantalla apagada.
-• Atenúa la pantalla controlada con un botón u oculta todo en el panel.
-• Atrás, Inicio, Recientes, notificaciones, configuración rápida, volumen, reproducir/pausar, bloquear y activar la pantalla.
-• Botones con tus acciones favoritas, lanzador de apps y comandos de voz.
-• Escribe con el teclado del panel o dicta: el texto llega al campo de la Pantalla.
+CONTROL REMOTO PARA UN SEGUNDO TELÉFONO O TABLET
+Pon un teléfono o una tablet en un soporte y contrólalo desde el sofá con otro teléfono.
+• Instala Too-Touch en los dos: en el que controlas elige «Pantalla» y en el otro «Control remoto». Ingresa el código de 6 dígitos de la Pantalla; la próxima vez se conectan solos.
+• Tres modos: Pantalla (el touchpad es un mapa de la pantalla), Mouse (cursor como en una laptop) y Feed (un deslizamiento = un video corto).
+• Atrás, Inicio, recientes, volumen, pausa, bloqueo; mosaicos, lista de apps, comandos de voz, texto.
 
-TRACKPAD PARA TU COMPUTADORA, MAC O TV
-Tu teléfono se conecta por Bluetooth como mouse y teclado, sin instalar nada en la computadora.
-• Un dedo mueve el puntero; toque para clic, toque con dos dedos para clic derecho, dos dedos para desplazar.
-• Toca dos veces y desliza para arrastrar. Escribe y dicta con teclado inglés, alemán, francés, ruso o ucraniano.
-• Funciona con Windows, macOS, Linux, Chromebooks y Android TV (no todos los teléfonos admiten el modo mouse Bluetooth).
-
-TOUCHBRIDGE PRO (PAGO ÚNICO)
-• Gestos con 3 y 4 dedos para ventanas, escritorios y apps, como en tu sistema.
-• Desplazamiento con inercia y zoom con pellizco.
-• Arrastrar con tres dedos, como en Mac.
-• Perfiles para macOS, Windows, Linux y TV, con una acción propia para cada gesto.
-• Atajos: copiar, pegar, deshacer, pestañas, captura de pantalla, bloqueo.
-Una compra sirve en todos tus dispositivos con la misma cuenta de Google.
-
-PRIVACIDAD POR DISEÑO
+PRIVACIDAD
 • Sin cuentas, sin servidores, sin anuncios, sin analíticas.
-• Tus dispositivos se comunican directamente por Bluetooth o tu Wi‑Fi local, con cifrado de extremo a extremo; la vinculación requiere un código.
-• Nada se envía a internet ni al desarrollador.
+• Tus dispositivos se comunican directamente por Bluetooth o por tu propia red Wi-Fi. La conexión entre teléfonos está cifrada y la vinculación requiere un código.
+• Lo que escribes y haces nunca se envía a internet ni al desarrollador. Las compras las gestiona Google Play.
 
 SOBRE EL SERVICIO DE ACCESIBILIDAD
-TouchBridge usa la API del servicio de accesibilidad de Android en el dispositivo controlado (Pantalla) para realizar los toques, deslizamientos, desplazamientos, la escritura de texto y las acciones del sistema que envías desde tu panel. También lee el campo de texto en el que escribes (nunca contraseñas), la lista de apps instaladas cuando abres el lanzador de apps y, por un momento, el texto visible para confirmar que el feed avanzó. Estos datos solo van a tu propio panel vinculado, cifrados, y no se guardan ni se envían a ningún otro lugar. El servicio nunca actúa por su cuenta. La app lo explica en detalle y pide tu consentimiento antes de activarlo. El trackpad para computadora no usa el servicio de accesibilidad.
+Too-Touch usa la API del servicio de accesibilidad de Android solo en el dispositivo controlado (rol «Pantalla») para realizar los toques, deslizamientos, desplazamientos, escritura de texto y acciones del sistema que envías desde tu control remoto. También lee el campo de texto en el que escribes (nunca contraseñas), la lista de apps instaladas cuando la abres en el control y, por un momento, el texto visible para confirmar que el video cambió. Estos datos van solo a tu propio control vinculado, cifrados, y no se guardan ni se envían a ningún otro lugar. El servicio nunca actúa por su cuenta. La app lo explica en detalle y pide tu consentimiento antes de activar el servicio. El trackpad para el ordenador no usa el servicio de accesibilidad.
 
 REQUISITOS
-• Modo control remoto: dos dispositivos Android (teléfonos o tablets). El controlado necesita Android 7.0+; algunas funciones, Android 9 u 11.
-• Modo computadora: un teléfono con Android 9+ compatible con el modo mouse Bluetooth y una computadora, Mac o TV con Bluetooth.
+• Trackpad para el ordenador: un teléfono con Android 9 o posterior que pueda funcionar como mouse Bluetooth (no todos pueden) y una computadora o TV con Bluetooth.
+• Control remoto: dos dispositivos Android. El controlado necesita Android 7.0 o posterior; algunas funciones, Android 9 u 11.
 
-TouchBridge funciona con cualquier app y no está afiliado a ninguna.
+Too-Touch funciona con cualquier app y no está afiliado a ninguna de ellas.
 
 ### WHATS_NEW (≤500)
-Novedades de la versión 1.2:
-• Trackpad para tu computadora, Mac o TV — con gestos estilo Mac en TouchBridge Pro
-• Código de vinculación de 6 dígitos
-• 15 idiomas nuevos
-• Actualizado para Android 16
-• Una explicación clara de a qué puede acceder el servicio de control, antes de activarlo
+Too-Touch ya está en Google Play:
+• Touchpad y mouse Bluetooth para la computadora o el TV, sin instalar nada en la computadora
+• Too-Touch Pro, una compra única: gestos con varios dedos, teclado y dictado, varias computadoras. Los primeros 10 días todas las funciones Pro están activas
+• Control remoto para un segundo teléfono o tablet
+• 18 idiomas
