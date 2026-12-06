@@ -15,8 +15,9 @@ import com.android.billingclient.api.QueryPurchasesParams
 
 /**
  * Сборка для Google Play: Pro — разовая покупка «touchbridge_pro» (Play Console → Монетизация →
- * Товары → Разовые продукты). Покупку подтверждаем (acknowledge), иначе Play вернёт деньги через 3 дня.
- * Проверка — на телефоне через Play: сервера у приложения нет, данные покупки никуда не уходят.
+ * Товары → Разовые продукты; вариант покупки «Buy», не аренда). Покупку подтверждаем (acknowledge), иначе Play
+ * вернёт деньги через 3 дня. Проверка — на телефоне через Play: сервера у приложения нет, данные покупки никуда
+ * не уходят. Купленный Pro после переустановки возвращает queryPurchasesAsync (тот же аккаунт Google).
  */
 object Store {
     const val FREE = false
@@ -24,6 +25,8 @@ object Store {
 
     private var client: BillingClient? = null
     private var details: ProductDetails? = null
+    /** Предложение, которое покупаем: вариант «Buy» (без аренды и предзаказа), из доступных — самое дешёвое. */
+    private var offer: ProductDetails.OneTimePurchaseOfferDetails? = null
     private var app: Context? = null
 
     val ready: Boolean get() = client?.isReady == true && details != null
@@ -49,9 +52,13 @@ object Store {
         } catch (_: Exception) {}
     }
 
+    /** Слои пробного периода, кроме файла: Block Store в Google Play services (BlockStoreTrial). */
+    fun trialClouds(ctx: Context): List<TrialCloud> = listOf(BlockStoreTrial(ctx))
+
     fun refresh(ctx: Context) {
         val c = client ?: run { start(ctx); return }
         if (!c.isReady) return
+        if (details == null) loadDetails()
         try {
             c.queryPurchasesAsync(QueryPurchasesParams.newBuilder().setProductType(BillingClient.ProductType.INAPP).build()) { r, list ->
                 if (r.responseCode != BillingClient.BillingResponseCode.OK) return@queryPurchasesAsync
@@ -72,20 +79,35 @@ object Store {
         try {
             c.queryProductDetailsAsync(params) { r, res ->
                 if (r.responseCode != BillingClient.BillingResponseCode.OK) return@queryProductDetailsAsync
-                val d = res.productDetailsList.firstOrNull { it.productId == PRODUCT }
+                val d = res.productDetailsList.firstOrNull { it.productId == PRODUCT } ?: return@queryProductDetailsAsync
+                val o = pickOffer(d)
                 details = d
-                Pro.price = d?.oneTimePurchaseOfferDetails?.formattedPrice
+                offer = o
+                Pro.price = o?.formattedPrice
                 Pro.changed()
             }
         } catch (_: Exception) {}
     }
 
+    /**
+     * Разовые товары с Billing 8 — «варианты покупки» (Buy / Rent) и предложения (скидка, предзаказ). Полный список
+     * доступных человеку — getOneTimePurchaseOfferDetailsList(); старый getOneTimePurchaseOfferDetails() отдаёт только
+     * вариант, помеченный «совместимым со старыми версиями». Берём «Buy» навсегда: без аренды и предзаказа; если Play
+     * предлагает скидку — она дешевле и выберется сама.
+     */
+    private fun pickOffer(d: ProductDetails): ProductDetails.OneTimePurchaseOfferDetails? =
+        d.oneTimePurchaseOfferDetailsList.orEmpty()
+            .filter { it.rentalDetails == null && it.preorderDetails == null }
+            .minByOrNull { it.priceAmountMicros }
+            ?: d.oneTimePurchaseOfferDetails
+
     fun buy(a: Activity): Boolean {
         val c = client ?: return false
         val d = details ?: run { loadDetails(); return false }
-        val p = BillingFlowParams.newBuilder().setProductDetailsParamsList(listOf(
-            BillingFlowParams.ProductDetailsParams.newBuilder().setProductDetails(d).build(),
-        )).build()
+        val pp = BillingFlowParams.ProductDetailsParams.newBuilder().setProductDetails(d)
+        // токен выбранного предложения обязателен при нескольких вариантах покупки
+        offer?.offerToken?.takeIf { it.isNotEmpty() }?.let { pp.setOfferToken(it) }
+        val p = BillingFlowParams.newBuilder().setProductDetailsParamsList(listOf(pp.build())).build()
         return try { c.launchBillingFlow(a, p).responseCode == BillingClient.BillingResponseCode.OK } catch (_: Exception) { false }
     }
 
