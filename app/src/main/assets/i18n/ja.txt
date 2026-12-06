@@ -15,6 +15,7 @@ Accessibility → Too-Touch → On	ユーザー補助 → Too-Touch → オン
 Add and remove like quick-settings tiles	クイック設定のタイルのように追加・削除できます
 Add to bottom	下部に追加
 Add to top	上部に追加
+Add “Too-Touch” on the computer again and confirm the request on both screens.\n\nFailed again? On the computer, remove “Too-Touch” and “{0}” from Bluetooth devices, if listed, and add “Too-Touch” again.	パソコンで「Too-Touch」をもう一度追加し、両方の画面で要求を確認してください。\n\nまた失敗した場合は、パソコンの Bluetooth デバイスから「Too-Touch」と「{0}」を削除し（あれば）、「Too-Touch」を追加し直してください。
 Allow	許可
 Allow Too-Touch to control this device	Too-Touch にこの端末の操作を許可する
 Allow access to nearby devices — without it the phone can't act as a Bluetooth mouse.	付近のデバイスへのアクセスを許可してください。許可がないとスマートフォンを Bluetooth マウスとして使えません。
@@ -170,7 +171,6 @@ Insert as text	テキストとして挿入
 Insert right away	すぐに入力
 Inserted	挿入しました
 Inserted into the field on the screen	画面の入力欄に入力しました
-It's a different computer	別のパソコンです
 Keep screen on while connected	接続中は画面をオンのままにする
 Keep the remote awake	リモコンの画面をオンのままにする
 Keeps a finger on the screen edge — short-video feeds play at 2×. The finger returns by itself after every swipe (Android 8+ on the screen)	画面の端に指を置いたままにし、ショート動画のフィードを 2× 速で再生します。スワイプのたびに指は自動で戻ります（画面側は Android 8 以降）
@@ -261,7 +261,6 @@ On the Mac open System Settings → Bluetooth	Mac でシステム設定 → Blue
 On the TV: Settings → Remotes & Accessories → pair an accessory	テレビで：設定 → リモコンとアクセサリ → アクセサリをペア設定
 On the computer open Bluetooth settings	パソコンで Bluetooth 設定を開く
 On the computer, Mac or TV open Bluetooth settings → “Add device” and pick “{0}”. Or tap the computer below if it was connected before.	パソコン、Mac、テレビで Bluetooth 設定 →「デバイスを追加」を開き、「{0}」を選んでください。以前に接続したことがあるパソコンなら、下に表示されたものをタップしても接続できます。
-On the computer, remove “{0}” from Bluetooth devices if you haven't yet	まだの場合は、パソコンの Bluetooth デバイスから「{0}」を削除してください
 On the computer: Settings → Bluetooth & devices (Windows 10: Devices) → “Add device” → Bluetooth	パソコンで：設定 → Bluetooth とデバイス（Windows 10 では「デバイス」）→「デバイスの追加」→ Bluetooth
 On the computer: Settings → Devices → “Add Bluetooth or other device” → Bluetooth (Windows 11: Bluetooth & devices → “Add device”)	パソコンで：設定 → デバイス →「Bluetooth またはその他のデバイスを追加する」→ Bluetooth（Windows 11：Bluetooth とデバイス →「デバイスの追加」）
 On the other device open Too-Touch → “Screen”. It shows its name and becomes visible. The screen will ask for a one-time code.	もう1台の端末で Too-Touch →「画面」を開いてください。端末名が表示され、検出可能になります。画面でワンタイムコードを求められます。
@@ -285,7 +284,6 @@ Pairing didn't go through. This happens when the request wasn't confirmed in tim
 Paste	貼り付け
 Payment is still in progress — Pro turns on once Play confirms it.	お支払いの処理中です。Play で確認されると Pro が自動的に有効になります。
 Permission needed	許可が必要です
-Phone Bluetooth settings	スマートフォンの Bluetooth 設定
 Pick a role again. Tap to see the error	役割を選び直してください。タップするとエラーを表示します
 Pick “{0}” in the list	一覧から「{0}」を選ぶ
 Pinch to zoom is in Pro	ピンチでのズームは Pro の機能です
@@ -315,7 +313,6 @@ Remote rotation	リモコンの向き
 Remote screen off — volume keys flip the feed	リモコンの画面オフ中も音量ボタンでフィードを送る
 Remote screen off: the volume keys flip the feed	リモコン画面オフ：音量ボタンでフィードを送れます
 Remote volume keys	リモコンの音量ボタン
-Remove the old pairing first	先に古いペアリングを削除してください
 Reopen tab	タブを再度開く
 Reset to default	デフォルトに戻す
 Restore	購入を復元
@@ -440,7 +437,6 @@ Touchpad connected	タッチパッド接続中
 Trackpad and keyboard for Windows, Mac or TV. Nothing to install on the computer.	Windows、Mac、テレビ用のトラックパッドとキーボード。パソコンには何もインストール不要です。
 Trackpad for a computer	パソコン用トラックパッド
 Try again	再試行
-Try again and confirm the request on both screens.\n\nIf it fails again:\n1. On the computer, remove “{0}” and “Too-Touch” from Bluetooth devices, if listed.\n2. On the phone, unpair “{1}”, if paired.\n3. Add “Too-Touch” on the computer again.	もう一度試し、両方の画面で要求を承認してください。\n\nそれでも失敗する場合：\n1. パソコンの Bluetooth デバイスに「{0}」や「Too-Touch」があれば削除します。\n2. スマートフォンで「{1}」とペアリングされていれば解除します。\n3. パソコンで「Too-Touch」を追加し直します。
 Try again or use the other connection method.	もう一度試すか、もう一方の接続方法をお使いください。
 Turn it on below — it is required	下でオンにしてください（必須）
 Turn on	オンにする
@@ -516,7 +512,6 @@ word	単語
 {0} fingers {1}	{0}本指 {1}
 {0} min	{0}分
 {0} s	{0}秒
-“{0}” knows this phone as “{1}”, not as a mouse.\n1. On the computer: Settings → Devices → click “{1}” → “Remove device”. Same for “Bluetooth LE Device…”, if listed.\n2. On the phone: button below → icon next to “{0}” → “Unpair” (or “Forget”).\n3. Come back here.	「{0}」はこのスマートフォンをマウスではなく「{1}」として登録しています。\n1. パソコンで：設定 → デバイス →「{1}」をクリック →「デバイスの削除」。「Bluetooth LE Device…」があれば同じく削除します。\n2. スマートフォンで：下のボタン →「{0}」の横のアイコン →「ペアリングを解除」（または「削除」）。\n3. ここに戻ります。
 • Turn on Bluetooth on the computer and keep the phone nearby.\n• In Windows 11, select “Show all devices” in the add window if it's there.\n• Does the computer already know this phone (under its old name or as a phone)? Remove it from the computer's Bluetooth list and add it again as “{0}”.\n• Still nothing — try the other connection method. Now: {1}.	• パソコンの Bluetooth をオンにし、スマートフォンを近くに置いてください。\n• Windows 11 では、追加ウィンドウに「すべてのデバイスを表示」があれば選んでください。\n• パソコンがこのスマートフォンを既に知っている場合（以前の名前やスマートフォンとして）は、パソコンの Bluetooth 一覧から削除し、「{0}」として追加し直してください。\n• それでも駄目なら、もう一方の接続方法をお試しください。現在：{1}。
 ← Desktop	← デスクトップ
 ① Screen — the pad is the screen\na touch lands where you touch\nswipe — scroll · tap — click · double tap — like\nhold — the finger stays down · hold and slide — drag\n	① 画面 — パッドがそのまま画面になる\n触れた位置がそのままタッチされる\nスワイプ — スクロール · タップ — クリック · ダブルタップ — いいね\nタッチしたまま — 指が押されたまま · 押したままスライド — ドラッグ\n

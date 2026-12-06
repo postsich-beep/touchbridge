@@ -15,6 +15,7 @@ Accessibility → Too-Touch → On	Hỗ trợ tiếp cận → Too-Touch → B�
 Add and remove like quick-settings tiles	Thêm và xóa giống như các ô Cài đặt nhanh
 Add to bottom	Thêm vào dưới
 Add to top	Thêm vào trên
+Add “Too-Touch” on the computer again and confirm the request on both screens.\n\nFailed again? On the computer, remove “Too-Touch” and “{0}” from Bluetooth devices, if listed, and add “Too-Touch” again.	Thêm lại “Too-Touch” trên máy tính và xác nhận yêu cầu trên cả hai màn hình.\n\nVẫn không được? Trên máy tính, xóa “Too-Touch” và “{0}” khỏi thiết bị Bluetooth nếu có, rồi thêm lại “Too-Touch”.
 Allow	Cho phép
 Allow Too-Touch to control this device	Cho phép Too-Touch điều khiển thiết bị này
 Allow access to nearby devices — without it the phone can't act as a Bluetooth mouse.	Cho phép truy cập thiết bị ở gần — nếu không, điện thoại không thể làm chuột Bluetooth.
@@ -170,7 +171,6 @@ Insert as text	Chèn dưới dạng văn bản
 Insert right away	Chèn ngay
 Inserted	Đã chèn
 Inserted into the field on the screen	Đã chèn vào trường trên màn hình
-It's a different computer	Đây là máy tính khác
 Keep screen on while connected	Giữ màn hình sáng khi đã kết nối
 Keep the remote awake	Giữ màn hình điều khiển luôn sáng
 Keeps a finger on the screen edge — short-video feeds play at 2×. The finger returns by itself after every swipe (Android 8+ on the screen)	Giữ một ngón tay ở cạnh màn hình — bảng tin video ngắn phát ở tốc độ 2×. Ngón tay tự trở lại sau mỗi lần vuốt (Android 8+ trên thiết bị màn hình)
@@ -261,7 +261,6 @@ On the Mac open System Settings → Bluetooth	Trên Mac, mở Cài đặt hệ t
 On the TV: Settings → Remotes & Accessories → pair an accessory	Trên TV: Cài đặt → Điều khiển từ xa và phụ kiện → ghép nối phụ kiện
 On the computer open Bluetooth settings	Trên máy tính, mở cài đặt Bluetooth
 On the computer, Mac or TV open Bluetooth settings → “Add device” and pick “{0}”. Or tap the computer below if it was connected before.	Trên máy tính, Mac hoặc TV, mở cài đặt Bluetooth → “Thêm thiết bị” rồi chọn “{0}”. Hoặc nhấn vào máy tính bên dưới nếu trước đây đã kết nối.
-On the computer, remove “{0}” from Bluetooth devices if you haven't yet	Trên máy tính, xóa “{0}” khỏi các thiết bị Bluetooth nếu bạn chưa xóa
 On the computer: Settings → Bluetooth & devices (Windows 10: Devices) → “Add device” → Bluetooth	Trên máy tính: Cài đặt → Bluetooth & thiết bị (Windows 10: Thiết bị) → “Thêm thiết bị” → Bluetooth
 On the computer: Settings → Devices → “Add Bluetooth or other device” → Bluetooth (Windows 11: Bluetooth & devices → “Add device”)	Trên máy tính: Cài đặt → Thiết bị → “Thêm Bluetooth hoặc thiết bị khác” → Bluetooth (Windows 11: Bluetooth & thiết bị → “Thêm thiết bị”)
 On the other device open Too-Touch → “Screen”. It shows its name and becomes visible. The screen will ask for a one-time code.	Trên thiết bị kia, mở Too-Touch → “Màn hình”. Thiết bị sẽ hiển thị tên và có thể được tìm thấy. Màn hình sẽ yêu cầu mã dùng một lần.
@@ -285,7 +284,6 @@ Pairing didn't go through. This happens when the request wasn't confirmed in tim
 Paste	Dán
 Payment is still in progress — Pro turns on once Play confirms it.	Thanh toán vẫn đang được xử lý — Pro sẽ bật khi Play xác nhận.
 Permission needed	Cần cấp quyền
-Phone Bluetooth settings	Cài đặt Bluetooth của điện thoại
 Pick a role again. Tap to see the error	Hãy chọn lại vai trò. Chạm để xem lỗi
 Pick “{0}” in the list	Chọn “{0}” trong danh sách
 Pinch to zoom is in Pro	Chụm để thu phóng có trong Pro
@@ -315,7 +313,6 @@ Remote rotation	Xoay điều khiển
 Remote screen off — volume keys flip the feed	Tắt màn hình điều khiển — nút âm lượng lướt bảng tin
 Remote screen off: the volume keys flip the feed	Màn hình điều khiển đã tắt: nút âm lượng lướt bảng tin
 Remote volume keys	Nút âm lượng trên điều khiển
-Remove the old pairing first	Trước tiên hãy xóa ghép nối cũ
 Reopen tab	Mở lại thẻ
 Reset to default	Đặt lại về mặc định
 Restore	Khôi phục
@@ -440,7 +437,6 @@ Touchpad connected	Đã kết nối bàn di chuột
 Trackpad and keyboard for Windows, Mac or TV. Nothing to install on the computer.	Bàn di chuột và bàn phím cho Windows, Mac hoặc TV. Không cần cài gì trên máy tính.
 Trackpad for a computer	Bàn di chuột cho máy tính
 Try again	Thử lại
-Try again and confirm the request on both screens.\n\nIf it fails again:\n1. On the computer, remove “{0}” and “Too-Touch” from Bluetooth devices, if listed.\n2. On the phone, unpair “{1}”, if paired.\n3. Add “Too-Touch” on the computer again.	Hãy thử lại và xác nhận yêu cầu trên cả hai màn hình.\n\nNếu vẫn không được:\n1. Trên máy tính, xóa “{0}” và “Too-Touch” khỏi các thiết bị Bluetooth, nếu có.\n2. Trên điện thoại, hủy ghép nối với “{1}”, nếu đã ghép nối.\n3. Thêm lại “Too-Touch” trên máy tính.
 Try again or use the other connection method.	Hãy thử lại hoặc dùng cách kết nối còn lại.
 Turn it on below — it is required	Bật ở bên dưới — bắt buộc
 Turn on	Bật
@@ -516,7 +512,6 @@ word	từ
 {0} fingers {1}	{0} ngón {1}
 {0} min	{0} phút
 {0} s	{0} giây
-“{0}” knows this phone as “{1}”, not as a mouse.\n1. On the computer: Settings → Devices → click “{1}” → “Remove device”. Same for “Bluetooth LE Device…”, if listed.\n2. On the phone: button below → icon next to “{0}” → “Unpair” (or “Forget”).\n3. Come back here.	“{0}” biết điện thoại này với tên “{1}”, không phải là chuột.\n1. Trên máy tính: Cài đặt → Thiết bị → bấm “{1}” → “Xóa thiết bị”. Làm tương tự với “Bluetooth LE Device…”, nếu có.\n2. Trên điện thoại: nút bên dưới → biểu tượng cạnh “{0}” → “Hủy ghép nối” (hoặc “Quên”).\n3. Quay lại đây.
 • Turn on Bluetooth on the computer and keep the phone nearby.\n• In Windows 11, select “Show all devices” in the add window if it's there.\n• Does the computer already know this phone (under its old name or as a phone)? Remove it from the computer's Bluetooth list and add it again as “{0}”.\n• Still nothing — try the other connection method. Now: {1}.	• Bật Bluetooth trên máy tính và để điện thoại ở gần.\n• Trên Windows 11, chọn “Hiển thị tất cả thiết bị” trong cửa sổ thêm nếu có.\n• Máy tính đã biết điện thoại này (với tên cũ hoặc là điện thoại)? Xóa nó khỏi danh sách Bluetooth trên máy tính rồi thêm lại với tên “{0}”.\n• Vẫn không được — hãy thử cách kết nối còn lại. Hiện tại: {1}.
 ← Desktop	← Màn hình nền
 ① Screen — the pad is the screen\na touch lands where you touch\nswipe — scroll · tap — click · double tap — like\nhold — the finger stays down · hold and slide — drag\n	① Màn hình — bàn di chuột chính là màn hình\nchạm ở đâu thì chạm đúng chỗ đó\nvuốt — cuộn · nhấn — nhấp · nhấn đúp — thích\ngiữ — ngón tay giữ nguyên · giữ và kéo — kéo thả\n

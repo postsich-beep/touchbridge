@@ -15,6 +15,7 @@ Accessibility → Too-Touch → On	सुलभता → Too-Touch → चा�
 Add and remove like quick-settings tiles	फटाफट सेटिंग की टाइलों की तरह जोड़ें और हटाएं
 Add to bottom	नीचे जोड़ें
 Add to top	ऊपर जोड़ें
+Add “Too-Touch” on the computer again and confirm the request on both screens.\n\nFailed again? On the computer, remove “Too-Touch” and “{0}” from Bluetooth devices, if listed, and add “Too-Touch” again.	कंप्यूटर पर “Too-Touch” फिर से जोड़ें और दोनों स्क्रीन पर अनुरोध की पुष्टि करें।\n\nफिर से नहीं हुआ? कंप्यूटर पर Bluetooth डिवाइस से “Too-Touch” और “{0}” हटाएँ (अगर हों) और “Too-Touch” फिर से जोड़ें।
 Allow	अनुमति दें
 Allow Too-Touch to control this device	Too-Touch को इस डिवाइस को कंट्रोल करने की अनुमति दें
 Allow access to nearby devices — without it the phone can't act as a Bluetooth mouse.	आस-पास के डिवाइस का ऐक्सेस दें — इसके बिना फ़ोन Bluetooth माउस नहीं बन सकता।
@@ -170,7 +171,6 @@ Insert as text	टेक्स्ट के रूप में डालें
 Insert right away	तुरंत डालें
 Inserted	डाल दिया गया
 Inserted into the field on the screen	स्क्रीन के फ़ील्ड में डाल दिया गया
-It's a different computer	यह दूसरा कंप्यूटर है
 Keep screen on while connected	कनेक्ट रहने पर स्क्रीन चालू रखें
 Keep the remote awake	रिमोट की स्क्रीन चालू रखें
 Keeps a finger on the screen edge — short-video feeds play at 2×. The finger returns by itself after every swipe (Android 8+ on the screen)	स्क्रीन के किनारे पर उंगली टिकाए रखता है — छोटे वीडियो की फ़ीड 2× स्पीड पर चलती है। हर स्वाइप के बाद उंगली अपने आप लौट आती है (स्क्रीन पर Android 8+)
@@ -261,7 +261,6 @@ On the Mac open System Settings → Bluetooth	Mac पर सिस्टम स�
 On the TV: Settings → Remotes & Accessories → pair an accessory	TV पर: सेटिंग → रिमोट और ऐक्सेसरी → ऐक्सेसरी पेयर करें
 On the computer open Bluetooth settings	कंप्यूटर पर Bluetooth सेटिंग खोलें
 On the computer, Mac or TV open Bluetooth settings → “Add device” and pick “{0}”. Or tap the computer below if it was connected before.	कंप्यूटर, Mac या TV पर Bluetooth सेटिंग → “डिवाइस जोड़ें” खोलें और “{0}” चुनें। या अगर कंप्यूटर पहले कनेक्ट हो चुका है, तो नीचे उस पर टैप करें।
-On the computer, remove “{0}” from Bluetooth devices if you haven't yet	अगर अभी तक नहीं हटाया है, तो कंप्यूटर पर Bluetooth डिवाइस से “{0}” हटाएं
 On the computer: Settings → Bluetooth & devices (Windows 10: Devices) → “Add device” → Bluetooth	कंप्यूटर पर: सेटिंग्स → Bluetooth और डिवाइस (Windows 10: डिवाइस) → “डिवाइस जोड़ें” → Bluetooth
 On the computer: Settings → Devices → “Add Bluetooth or other device” → Bluetooth (Windows 11: Bluetooth & devices → “Add device”)	कंप्यूटर पर: सेटिंग्स → डिवाइस → “Bluetooth या अन्य डिवाइस जोड़ें” → Bluetooth (Windows 11: Bluetooth और डिवाइस → “डिवाइस जोड़ें”)
 On the other device open Too-Touch → “Screen”. It shows its name and becomes visible. The screen will ask for a one-time code.	दूसरे डिवाइस पर Too-Touch → “स्क्रीन” खोलें। वह अपना नाम दिखाएगा और दिखने योग्य हो जाएगा। स्क्रीन एक बार इस्तेमाल होने वाला कोड मांगेगी।
@@ -285,7 +284,6 @@ Pairing didn't go through. This happens when the request wasn't confirmed in tim
 Paste	पेस्ट
 Payment is still in progress — Pro turns on once Play confirms it.	भुगतान अभी प्रोसेस हो रहा है — Play से पुष्टि होते ही Pro चालू हो जाएगा।
 Permission needed	अनुमति चाहिए
-Phone Bluetooth settings	फ़ोन की Bluetooth सेटिंग
 Pick a role again. Tap to see the error	भूमिका फिर से चुनें। गड़बड़ी देखने के लिए टैप करें
 Pick “{0}” in the list	सूची में “{0}” चुनें
 Pinch to zoom is in Pro	पिंच करके ज़ूम Pro में है
@@ -315,7 +313,6 @@ Remote rotation	रिमोट का रोटेशन
 Remote screen off — volume keys flip the feed	रिमोट की स्क्रीन बंद — वॉल्यूम बटन से फ़ीड बदलें
 Remote screen off: the volume keys flip the feed	रिमोट की स्क्रीन बंद: वॉल्यूम बटन से फ़ीड बदलें
 Remote volume keys	रिमोट के वॉल्यूम बटन
-Remove the old pairing first	पहले पुरानी पेयरिंग हटाएं
 Reopen tab	टैब फिर से खोलें
 Reset to default	डिफ़ॉल्ट पर रीसेट करें
 Restore	रीस्टोर करें
@@ -440,7 +437,6 @@ Touchpad connected	टचपैड कनेक्ट है
 Trackpad and keyboard for Windows, Mac or TV. Nothing to install on the computer.	Windows, Mac या TV के लिए ट्रैकपैड और कीबोर्ड। कंप्यूटर पर कुछ भी इंस्टॉल नहीं करना है।
 Trackpad for a computer	कंप्यूटर के लिए ट्रैकपैड
 Try again	फिर से कोशिश करें
-Try again and confirm the request on both screens.\n\nIf it fails again:\n1. On the computer, remove “{0}” and “Too-Touch” from Bluetooth devices, if listed.\n2. On the phone, unpair “{1}”, if paired.\n3. Add “Too-Touch” on the computer again.	फिर से कोशिश करें और दोनों स्क्रीन पर अनुरोध की पुष्टि करें।\n\nअगर फिर भी न हो:\n1. कंप्यूटर पर Bluetooth डिवाइस से “{0}” और “Too-Touch” हटाएं, अगर वे वहां हों।\n2. फ़ोन पर “{1}” से पेयरिंग हटाएं, अगर हो।\n3. कंप्यूटर पर “Too-Touch” को फिर से जोड़ें।
 Try again or use the other connection method.	फिर से कोशिश करें या कनेक्ट करने का दूसरा तरीका आज़माएं।
 Turn it on below — it is required	इसे नीचे चालू करें — यह ज़रूरी है
 Turn on	चालू करें
@@ -516,7 +512,6 @@ word	शब्द
 {0} fingers {1}	{0} उंगलियां {1}
 {0} min	{0} मिनट
 {0} s	{0} सेकंड
-“{0}” knows this phone as “{1}”, not as a mouse.\n1. On the computer: Settings → Devices → click “{1}” → “Remove device”. Same for “Bluetooth LE Device…”, if listed.\n2. On the phone: button below → icon next to “{0}” → “Unpair” (or “Forget”).\n3. Come back here.	“{0}” इस फ़ोन को माउस के रूप में नहीं, “{1}” के नाम से जानता है।\n1. कंप्यूटर पर: सेटिंग्स → डिवाइस → “{1}” पर क्लिक करें → “डिवाइस निकालें”। अगर “Bluetooth LE Device…” हो, तो उसके साथ भी यही करें।\n2. फ़ोन पर: नीचे का बटन → “{0}” के पास का आइकॉन → “अनपेयर करें” (या “भूल जाएं”)।\n3. यहां वापस आएं।
 • Turn on Bluetooth on the computer and keep the phone nearby.\n• In Windows 11, select “Show all devices” in the add window if it's there.\n• Does the computer already know this phone (under its old name or as a phone)? Remove it from the computer's Bluetooth list and add it again as “{0}”.\n• Still nothing — try the other connection method. Now: {1}.	• कंप्यूटर पर Bluetooth चालू करें और फ़ोन पास रखें।\n• Windows 11 में जोड़ने वाली विंडो में “सभी डिवाइस दिखाएं” चुनें, अगर वह हो।\n• क्या कंप्यूटर इस फ़ोन को पहले से जानता है (पुराने नाम से या फ़ोन के रूप में)? उसे कंप्यूटर की Bluetooth सूची से हटाएं और “{0}” के रूप में फिर से जोड़ें।\n• फिर भी नहीं — कनेक्ट करने का दूसरा तरीका आज़माएं। अभी: {1}।
 ← Desktop	← डेस्कटॉप
 ① Screen — the pad is the screen\na touch lands where you touch\nswipe — scroll · tap — click · double tap — like\nhold — the finger stays down · hold and slide — drag\n	① स्क्रीन — पैड ही स्क्रीन है\nजहां छुएंगे, वहीं टच होगा\nस्वाइप — स्क्रॉल · टैप — क्लिक · डबल टैप — लाइक\nदबाकर रखें — उंगली टिकी रहती है · दबाकर खिसकाएं — ड्रैग\n

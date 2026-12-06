@@ -15,6 +15,7 @@ Accessibility → Too-Touch → On	Acessibilidade → Too-Touch → Ativar
 Add and remove like quick-settings tiles	Adicione e remova como nas Configurações rápidas
 Add to bottom	Adicionar embaixo
 Add to top	Adicionar em cima
+Add “Too-Touch” on the computer again and confirm the request on both screens.\n\nFailed again? On the computer, remove “Too-Touch” and “{0}” from Bluetooth devices, if listed, and add “Too-Touch” again.	Adicione “Too-Touch” no computador de novo e confirme a solicitação nas duas telas.\n\nFalhou de novo? No computador, remova “Too-Touch” e “{0}” dos dispositivos Bluetooth, se aparecerem, e adicione “Too-Touch” novamente.
 Allow	Permitir
 Allow Too-Touch to control this device	Permita que o Too-Touch controle este dispositivo
 Allow access to nearby devices — without it the phone can't act as a Bluetooth mouse.	Permita o acesso a dispositivos por perto — sem isso o celular não funciona como mouse Bluetooth.
@@ -170,7 +171,6 @@ Insert as text	Inserir como texto
 Insert right away	Inserir na hora
 Inserted	Inserido
 Inserted into the field on the screen	Inserido no campo da tela
-It's a different computer	É outro computador
 Keep screen on while connected	Manter a tela ligada enquanto conectado
 Keep the remote awake	Manter a tela do controle ligada
 Keeps a finger on the screen edge — short-video feeds play at 2×. The finger returns by itself after every swipe (Android 8+ on the screen)	Mantém um dedo na borda da tela — feeds de vídeos curtos rodam em 2×. O dedo volta sozinho após cada deslize (Android 8+ na tela)
@@ -261,7 +261,6 @@ On the Mac open System Settings → Bluetooth	No Mac, abra Ajustes do Sistema �
 On the TV: Settings → Remotes & Accessories → pair an accessory	Na TV: Configurações → Controles remotos e acessórios → parear um acessório
 On the computer open Bluetooth settings	No computador, abra as configurações de Bluetooth
 On the computer, Mac or TV open Bluetooth settings → “Add device” and pick “{0}”. Or tap the computer below if it was connected before.	No computador, Mac ou TV, abra as configurações de Bluetooth → “Adicionar dispositivo” e escolha “{0}”. Ou toque no computador abaixo se ele já foi conectado antes.
-On the computer, remove “{0}” from Bluetooth devices if you haven't yet	No computador, remova “{0}” dos dispositivos Bluetooth, se ainda não removeu
 On the computer: Settings → Bluetooth & devices (Windows 10: Devices) → “Add device” → Bluetooth	No computador: Configurações → Bluetooth e dispositivos (Windows 10: Dispositivos) → “Adicionar dispositivo” → Bluetooth
 On the computer: Settings → Devices → “Add Bluetooth or other device” → Bluetooth (Windows 11: Bluetooth & devices → “Add device”)	No computador: Configurações → Dispositivos → “Adicionar Bluetooth ou outro dispositivo” → Bluetooth (Windows 11: Bluetooth e dispositivos → “Adicionar dispositivo”)
 On the other device open Too-Touch → “Screen”. It shows its name and becomes visible. The screen will ask for a one-time code.	No outro dispositivo, abra o Too-Touch → “Tela”. Ele mostra o nome e fica visível. A tela vai pedir um código de uso único.
@@ -285,7 +284,6 @@ Pairing didn't go through. This happens when the request wasn't confirmed in tim
 Paste	Colar
 Payment is still in progress — Pro turns on once Play confirms it.	O pagamento ainda está em andamento — o Pro será ativado quando o Google Play confirmar.
 Permission needed	Permissão necessária
-Phone Bluetooth settings	Configurações de Bluetooth do celular
 Pick a role again. Tap to see the error	Escolha a função de novo. Toque para ver o erro
 Pick “{0}” in the list	Escolha “{0}” na lista
 Pinch to zoom is in Pro	Zoom com pinça é um recurso do Pro
@@ -315,7 +313,6 @@ Remote rotation	Rotação do controle
 Remote screen off — volume keys flip the feed	Tela do controle desligada — os botões de volume passam o feed
 Remote screen off: the volume keys flip the feed	Tela do controle desligada: os botões de volume passam o feed
 Remote volume keys	Botões de volume do controle
-Remove the old pairing first	Primeiro remova o pareamento antigo
 Reopen tab	Reabrir aba
 Reset to default	Restaurar padrão
 Restore	Restaurar
@@ -440,7 +437,6 @@ Touchpad connected	Touchpad conectado
 Trackpad and keyboard for Windows, Mac or TV. Nothing to install on the computer.	Trackpad e teclado para Windows, Mac ou TV. Não é preciso instalar nada no computador.
 Trackpad for a computer	Trackpad para computador
 Try again	Tentar de novo
-Try again and confirm the request on both screens.\n\nIf it fails again:\n1. On the computer, remove “{0}” and “Too-Touch” from Bluetooth devices, if listed.\n2. On the phone, unpair “{1}”, if paired.\n3. Add “Too-Touch” on the computer again.	Tente de novo e confirme a solicitação nas duas telas.\n\nSe falhar outra vez:\n1. No computador, remova “{0}” e “Too-Touch” dos dispositivos Bluetooth, se estiverem lá.\n2. No celular, desfaça o pareamento com “{1}”, se houver.\n3. Adicione “Too-Touch” no computador de novo.
 Try again or use the other connection method.	Tente de novo ou use o outro modo de conexão.
 Turn it on below — it is required	Ative abaixo — é obrigatório
 Turn on	Ativar
@@ -516,7 +512,6 @@ word	palavra
 {0} fingers {1}	{0} dedos {1}
 {0} min	{0} min
 {0} s	{0} s
-“{0}” knows this phone as “{1}”, not as a mouse.\n1. On the computer: Settings → Devices → click “{1}” → “Remove device”. Same for “Bluetooth LE Device…”, if listed.\n2. On the phone: button below → icon next to “{0}” → “Unpair” (or “Forget”).\n3. Come back here.	“{0}” conhece este celular como “{1}”, não como um mouse.\n1. No computador: Configurações → Dispositivos → clique em “{1}” → “Remover dispositivo”. Faça o mesmo com “Bluetooth LE Device…”, se houver.\n2. No celular: botão abaixo → ícone ao lado de “{0}” → “Desparear” (ou “Esquecer”).\n3. Volte para cá.
 • Turn on Bluetooth on the computer and keep the phone nearby.\n• In Windows 11, select “Show all devices” in the add window if it's there.\n• Does the computer already know this phone (under its old name or as a phone)? Remove it from the computer's Bluetooth list and add it again as “{0}”.\n• Still nothing — try the other connection method. Now: {1}.	• Ligue o Bluetooth do computador e deixe o celular por perto.\n• No Windows 11, selecione “Mostrar todos os dispositivos” na janela de adicionar, se houver.\n• O computador já conhece este celular (com o nome antigo ou como celular)? Remova-o da lista de Bluetooth do computador e adicione de novo como “{0}”.\n• Ainda nada? Tente o outro modo de conexão. Agora: {1}.
 ← Desktop	← Área de trabalho
 ① Screen — the pad is the screen\na touch lands where you touch\nswipe — scroll · tap — click · double tap — like\nhold — the finger stays down · hold and slide — drag\n	① Tela — o touchpad é a tela\no toque acontece onde você toca\ndeslizar — rolar · toque — clique · toque duplo — curtir\nsegurar — o dedo continua pressionado · segurar e deslizar — arrastar\n

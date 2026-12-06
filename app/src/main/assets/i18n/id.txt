@@ -15,6 +15,7 @@ Accessibility → Too-Touch → On	Aksesibilitas → Too-Touch → Aktif
 Add and remove like quick-settings tiles	Tambahkan dan hapus seperti kartu Setelan Cepat
 Add to bottom	Tambahkan ke bawah
 Add to top	Tambahkan ke atas
+Add “Too-Touch” on the computer again and confirm the request on both screens.\n\nFailed again? On the computer, remove “Too-Touch” and “{0}” from Bluetooth devices, if listed, and add “Too-Touch” again.	Tambahkan “Too-Touch” lagi di komputer dan konfirmasi permintaan di kedua layar.\n\nGagal lagi? Di komputer, hapus “Too-Touch” dan “{0}” dari perangkat Bluetooth jika ada, lalu tambahkan “Too-Touch” lagi.
 Allow	Izinkan
 Allow Too-Touch to control this device	Izinkan Too-Touch mengendalikan perangkat ini
 Allow access to nearby devices — without it the phone can't act as a Bluetooth mouse.	Izinkan akses ke perangkat di sekitar — tanpanya ponsel tidak bisa menjadi mouse Bluetooth.
@@ -170,7 +171,6 @@ Insert as text	Sisipkan sebagai teks
 Insert right away	Langsung sisipkan
 Inserted	Disisipkan
 Inserted into the field on the screen	Disisipkan ke kolom di layar
-It's a different computer	Ini komputer lain
 Keep screen on while connected	Layar tetap menyala saat terhubung
 Keep the remote awake	Biarkan layar remote tetap menyala
 Keeps a finger on the screen edge — short-video feeds play at 2×. The finger returns by itself after every swipe (Android 8+ on the screen)	Menahan jari di tepi layar — feed video pendek diputar 2×. Jari kembali sendiri setelah setiap geseran (Android 8+ di perangkat layar)
@@ -261,7 +261,6 @@ On the Mac open System Settings → Bluetooth	Di Mac, buka Pengaturan Sistem →
 On the TV: Settings → Remotes & Accessories → pair an accessory	Di TV: Setelan → Remote & Aksesori → sambungkan aksesori
 On the computer open Bluetooth settings	Di komputer, buka setelan Bluetooth
 On the computer, Mac or TV open Bluetooth settings → “Add device” and pick “{0}”. Or tap the computer below if it was connected before.	Di komputer, Mac, atau TV, buka setelan Bluetooth → “Tambahkan perangkat” lalu pilih “{0}”. Atau ketuk komputer di bawah jika sebelumnya pernah terhubung.
-On the computer, remove “{0}” from Bluetooth devices if you haven't yet	Di komputer, hapus “{0}” dari perangkat Bluetooth jika belum
 On the computer: Settings → Bluetooth & devices (Windows 10: Devices) → “Add device” → Bluetooth	Di komputer: Pengaturan → Bluetooth & perangkat (Windows 10: Perangkat) → “Tambahkan perangkat” → Bluetooth
 On the computer: Settings → Devices → “Add Bluetooth or other device” → Bluetooth (Windows 11: Bluetooth & devices → “Add device”)	Di komputer: Pengaturan → Perangkat → “Tambahkan Bluetooth atau perangkat lain” → Bluetooth (Windows 11: Bluetooth & perangkat → “Tambahkan perangkat”)
 On the other device open Too-Touch → “Screen”. It shows its name and becomes visible. The screen will ask for a one-time code.	Di perangkat lain, buka Too-Touch → “Layar”. Perangkat itu akan menampilkan namanya dan menjadi terlihat. Layar akan meminta kode sekali pakai.
@@ -285,7 +284,6 @@ Pairing didn't go through. This happens when the request wasn't confirmed in tim
 Paste	Tempel
 Payment is still in progress — Pro turns on once Play confirms it.	Pembayaran masih diproses — Pro akan aktif setelah Play mengonfirmasinya.
 Permission needed	Perlu izin
-Phone Bluetooth settings	Setelan Bluetooth ponsel
 Pick a role again. Tap to see the error	Pilih peran lagi. Ketuk untuk melihat error
 Pick “{0}” in the list	Pilih “{0}” di daftar
 Pinch to zoom is in Pro	Cubit untuk zoom tersedia di Pro
@@ -315,7 +313,6 @@ Remote rotation	Rotasi remote
 Remote screen off — volume keys flip the feed	Layar remote mati — tombol volume menggeser feed
 Remote screen off: the volume keys flip the feed	Layar remote mati: tombol volume menggeser feed
 Remote volume keys	Tombol volume remote
-Remove the old pairing first	Hapus penyambungan lama dulu
 Reopen tab	Buka lagi tab
 Reset to default	Reset ke default
 Restore	Pulihkan
@@ -440,7 +437,6 @@ Touchpad connected	Touchpad terhubung
 Trackpad and keyboard for Windows, Mac or TV. Nothing to install on the computer.	Trackpad dan keyboard untuk Windows, Mac, atau TV. Tidak perlu memasang apa pun di komputer.
 Trackpad for a computer	Trackpad untuk komputer
 Try again	Coba lagi
-Try again and confirm the request on both screens.\n\nIf it fails again:\n1. On the computer, remove “{0}” and “Too-Touch” from Bluetooth devices, if listed.\n2. On the phone, unpair “{1}”, if paired.\n3. Add “Too-Touch” on the computer again.	Coba lagi dan konfirmasi permintaan di kedua layar.\n\nJika gagal lagi:\n1. Di komputer, hapus “{0}” dan “Too-Touch” dari perangkat Bluetooth, jika ada.\n2. Di ponsel, batalkan penyambungan dengan “{1}”, jika ada.\n3. Tambahkan “Too-Touch” di komputer lagi.
 Try again or use the other connection method.	Coba lagi atau gunakan cara koneksi yang lain.
 Turn it on below — it is required	Aktifkan di bawah — ini wajib
 Turn on	Aktifkan
@@ -516,7 +512,6 @@ word	kata
 {0} fingers {1}	{0} jari {1}
 {0} min	{0} mnt
 {0} s	{0} dtk
-“{0}” knows this phone as “{1}”, not as a mouse.\n1. On the computer: Settings → Devices → click “{1}” → “Remove device”. Same for “Bluetooth LE Device…”, if listed.\n2. On the phone: button below → icon next to “{0}” → “Unpair” (or “Forget”).\n3. Come back here.	“{0}” mengenal ponsel ini sebagai “{1}”, bukan sebagai mouse.\n1. Di komputer: Pengaturan → Perangkat → klik “{1}” → “Hapus perangkat”. Lakukan hal yang sama untuk “Bluetooth LE Device…”, jika ada.\n2. Di ponsel: tombol di bawah → ikon di samping “{0}” → “Batalkan penyambungan” (atau “Lupakan”).\n3. Kembali ke sini.
 • Turn on Bluetooth on the computer and keep the phone nearby.\n• In Windows 11, select “Show all devices” in the add window if it's there.\n• Does the computer already know this phone (under its old name or as a phone)? Remove it from the computer's Bluetooth list and add it again as “{0}”.\n• Still nothing — try the other connection method. Now: {1}.	• Aktifkan Bluetooth di komputer dan dekatkan ponsel.\n• Di Windows 11, pilih “Tampilkan semua perangkat” di jendela penambahan jika ada.\n• Komputer sudah mengenal ponsel ini (dengan nama lama atau sebagai ponsel)? Hapus dari daftar Bluetooth komputer lalu tambahkan lagi sebagai “{0}”.\n• Masih belum — coba cara koneksi yang lain. Sekarang: {1}.
 ← Desktop	← Desktop
 ① Screen — the pad is the screen\na touch lands where you touch\nswipe — scroll · tap — click · double tap — like\nhold — the finger stays down · hold and slide — drag\n	① Layar — touchpad adalah layar\nsentuhan terjadi di tempat Anda menyentuh\ngeser — gulir · ketuk — klik · ketuk dua kali — suka\ntahan — jari tetap menempel · tahan lalu geser — seret\n
