@@ -1,7 +1,7 @@
-# TouchBridge: английский текст TAB перевод (tr)
+# Too-Touch: английский текст TAB перевод (tr)
 \n\nPro: 3 fingers ↑ ↓ ← → — windows and desktops · 4 fingers — your own actions · pinch — zoom · three-finger tap — middle click	\n\nPro: 3 parmak ↑ ↓ ← → — pencereler ve masaüstleri · 4 parmak — kendi eylemleriniz · sıkıştırma — yakınlaştırma · üç parmakla dokunma — orta tık
 1 finger — pointer · tap — click\nTwo-finger tap — right click\nTwo fingers — scroll\nTap twice and slide — drag	1 parmak — imleç · dokunma — tıklama\nİki parmakla dokunma — sağ tık\nİki parmak — kaydırma\nİki kez dokunup kaydırma — sürükleme
-1. Install TouchBridge on both devices (any Android phone or tablet).\n2. On the one you want to control, choose “Screen” and enable the control service.\n3. On the other, choose “Touchpad” — it finds the screen over Bluetooth or Wi‑Fi.\n4. Enter the code shown on the screen. Next time just open the app on both.	1. TouchBridge uygulamasını iki cihaza da yükleyin (herhangi bir Android telefon veya tablet).\n2. Kontrol etmek istediğiniz cihazda “Ekran” rolünü seçin ve kontrol hizmetini açın.\n3. Diğerinde “Dokunmatik yüzey” rolünü seçin — ekranı Bluetooth veya Wi‑Fi üzerinden bulur.\n4. Ekranda görünen kodu girin. Sonraki seferlerde uygulamayı iki cihazda da açmanız yeterli.
+1. Install Too-Touch on both devices (any Android phone or tablet).\n2. On the one you want to control, choose “Screen” and enable the control service.\n3. On the other, choose “Touchpad” — it finds the screen over Bluetooth or Wi‑Fi.\n4. Enter the code shown on the screen. Next time just open the app on both.	1. Too-Touch uygulamasını iki cihaza da yükleyin (herhangi bir Android telefon veya tablet).\n2. Kontrol etmek istediğiniz cihazda “Ekran” rolünü seçin ve kontrol hizmetini açın.\n3. Diğerinde “Dokunmatik yüzey” rolünü seçin — ekranı Bluetooth veya Wi‑Fi üzerinden bulur.\n4. Ekranda görünen kodu girin. Sonraki seferlerde uygulamayı iki cihazda da açmanız yeterli.
 2 fingers: short flick ↑↓ — one step, slide — content follows\nflick → — back · ← — forward · pinch — zoom	2 parmak: kısa hızlı kaydırma ↑↓ — bir adım, sürükleme — içerik parmakları izler\nhızlı kaydırma → — geri · ← — ileri · sıkıştırma — yakınlaştırma
 2 zones	2 bölge
 3- and 4-finger gestures are in Pro	3 ve 4 parmak hareketleri Pro'da
@@ -10,12 +10,12 @@
 A new version is available	Yeni sürüm mevcut
 A ring where you tap	Dokunduğunuz yerde bir halka
 Acceleration	İvme
-Accessibility → TouchBridge → On	Erişilebilirlik → TouchBridge → Açık
+Accessibility → Too-Touch → On	Erişilebilirlik → Too-Touch → Açık
 Add and remove like quick-settings tiles	Hızlı Ayarlar kutuları gibi ekleyin ve kaldırın
 Add to bottom	Alta ekle
 Add to top	Üste ekle
 Allow	İzin ver
-Allow TouchBridge to control this device	TouchBridge'in bu cihazı kontrol etmesine izin verin
+Allow Too-Touch to control this device	Too-Touch'ın bu cihazı kontrol etmesine izin verin
 Allow access to nearby devices — without it the phone can't act as a Bluetooth mouse.	Yakındaki cihazlara erişime izin verin — bu olmadan telefon Bluetooth fare olarak çalışamaz.
 Allow finding devices	Cihaz aramaya izin ver
 Allowed touchpads	İzin verilen dokunmatik yüzeyler
@@ -100,7 +100,7 @@ Detect from its name	Adından algıla
 Dictate	Dikte et
 Didn't catch that, try again	Anlaşılamadı, tekrar deneyin
 Didn't work	Başarısız oldu
-Different TouchBridge versions. Update the app on both devices	TouchBridge sürümleri farklı. Uygulamayı iki cihazda da güncelleyin
+Different Too-Touch versions. Update the app on both devices	Too-Touch sürümleri farklı. Uygulamayı iki cihazda da güncelleyin
 Dim screen	Ekranı karart
 Disconnect	Bağlantıyı kes
 Disconnect the remote from “{0}”?	Kumandanın “{0}” ile bağlantısı kesilsin mi?
@@ -123,8 +123,8 @@ Faster	Daha hızlı
 Feed	Akış
 Feedback for clicks and gestures	Tıklamalar ve hareketler için geri bildirim
 Find	Bul
-Find TouchBridge → On → Allow, then press Back	TouchBridge'i bulun → Açık → İzin ver, ardından Geri tuşuna basın
-Find TouchBridge → “Unrestricted”	TouchBridge'i bulun → “Kısıtlanmamış”
+Find Too-Touch → On → Allow, then press Back	Too-Touch'ı bulun → Açık → İzin ver, ardından Geri tuşuna basın
+Find Too-Touch → “Unrestricted”	Too-Touch'ı bulun → “Kısıtlanmamış”
 Find a screen to control	Kontrol edilecek ekranı bulun
 Find another…	Başkasını bul…
 First tap a text field on the screen	Önce ekrandaki bir metin alanına dokunun
@@ -229,7 +229,7 @@ Not now	Şimdi değil
 Not showing up?	Görünmüyor mu?
 Nothing	Hiçbiri
 Nothing (mode ③ only)	Hiçbiri (yalnızca ③ modu)
-Nothing found. On the other device tap “Make visible” in TouchBridge, then tap “Search again” here.	Hiçbir şey bulunamadı. Diğer cihazda TouchBridge'de “Görünür yap” düğmesine, ardından burada “Tekrar ara” düğmesine dokunun.
+Nothing found. On the other device tap “Make visible” in Too-Touch, then tap “Search again” here.	Hiçbir şey bulunamadı. Diğer cihazda Too-Touch'ta “Görünür yap” düğmesine, ardından burada “Tekrar ara” düğmesine dokunun.
 Nothing goes to the internet or to the developer. Data travels only between your devices, encrypted. You can turn it off at any time in Settings → Accessibility.	İnternete veya geliştiriciye hiçbir şey gönderilmez. Veriler yalnızca cihazlarınız arasında, şifrelenmiş olarak aktarılır. Hizmeti istediğiniz zaman Ayarlar → Erişilebilirlik bölümünden kapatabilirsiniz.
 Notifs	Bildirimler
 Off	Kapalı
@@ -246,14 +246,14 @@ On the computer, Mac or TV open Bluetooth settings → “Add device” and pick
 On the computer, remove “{0}” from Bluetooth devices if you haven't yet	Henüz yapmadıysanız bilgisayarda “{0}” cihazını Bluetooth cihazlarından kaldırın
 On the computer: Settings → Bluetooth & devices (Windows 10: Devices) → “Add device” → Bluetooth	Bilgisayarda: Ayarlar → Bluetooth ve cihazlar (Windows 10: Cihazlar) → “Cihaz ekle” → Bluetooth
 On the computer: Settings → Devices → “Add Bluetooth or other device” → Bluetooth (Windows 11: Bluetooth & devices → “Add device”)	Bilgisayarda: Ayarlar → Cihazlar → “Bluetooth veya başka cihaz ekle” → Bluetooth (Windows 11: Bluetooth ve cihazlar → “Cihaz ekle”)
-On the other device open TouchBridge → “Screen”. It shows its name and becomes visible. The screen will ask for a one-time code.	Diğer cihazda TouchBridge → “Ekran” bölümünü açın. Cihaz adını gösterir ve görünür olur. Ekran tek seferlik bir kod isteyecek.
+On the other device open Too-Touch → “Screen”. It shows its name and becomes visible. The screen will ask for a one-time code.	Diğer cihazda Too-Touch → “Ekran” bölümünü açın. Cihaz adını gösterir ve görünür olur. Ekran tek seferlik bir kod isteyecek.
 On the phone the request may come as a notification — tap it. After that the computer connects by itself whenever you open this screen.	Telefondaki istek bildirim olarak gelebilir — ona dokunun. Bundan sonra bu ekranı her açtığınızda bilgisayar kendiliğinden bağlanır.
-On the screen device open TouchBridge and tap “Connect a new touchpad”	Ekran cihazında TouchBridge uygulamasını açıp “Yeni dokunmatik yüzey bağla” düğmesine dokunun
+On the screen device open Too-Touch and tap “Connect a new touchpad”	Ekran cihazında Too-Touch uygulamasını açıp “Yeni dokunmatik yüzey bağla” düğmesine dokunun
 One purchase, forever, on all your devices with this Google account.	Tek satın alma, süresiz; bu Google hesabını kullanan tüm cihazlarınızda geçerli.
 One-time purchase	Tek seferlik satın alma
 Only with the ⟳ button	Yalnızca ⟳ düğmesiyle
-Open TouchBridge and allow control	TouchBridge'i açın ve kontrole izin verin
-Open TouchBridge on the screen device	TouchBridge uygulamasını ekran cihazında açın
+Open Too-Touch and allow control	Too-Touch'ı açın ve kontrole izin verin
+Open Too-Touch on the screen device	Too-Touch uygulamasını ekran cihazında açın
 Open app info → ⋮ → “Allow restricted settings”	Uygulama bilgilerini açın → ⋮ → “Kısıtlanmış ayarlara izin verme”
 Open my role on start	Açılışta rolümü aç
 Open settings	Ayarları aç
@@ -358,7 +358,7 @@ System	Sistem
 TV	TV
 TWO ZONES	İKİ BÖLGE
 Tap a tile to remove or add it. Hold and drag to reorder. Up to 6 tiles per row.	Kaldırmak veya eklemek için bir kutuya dokunun. Sıralamak için basılı tutup sürükleyin. Her satırda en fazla 6 kutu.
-Tap and allow TouchBridge autostart	Dokunun ve TouchBridge için otomatik başlatmaya izin verin
+Tap and allow Too-Touch autostart	Dokunun ve Too-Touch için otomatik başlatmaya izin verin
 Tap center	Ortaya dokun
 Tap to click	Dokunarak tıklama
 Tap to customize	Özelleştirmek için dokunun
@@ -370,11 +370,11 @@ Text	Metin
 Text for the computer	Bilgisayar için metin
 Text on the screen	Ekrandaki metin
 The Feed tile opens	“Akış” kutusunun açacağı uygulama
-The accessibility service lets TouchBridge tap and scroll for you: move the cursor, click, scroll, type. Nothing goes to the internet — only to your touchpad.\n\nOpen Settings → Accessibility → Downloaded/Installed services → TouchBridge → On.\n\nIf the switch is greyed out (Android 13+): Settings → Apps → TouchBridge → ⋮ top right → “Allow restricted settings”, then enable the service again.	Erişilebilirlik hizmeti, TouchBridge'in sizin yerinize dokunmasını ve kaydırmasını sağlar: imleci hareket ettirme, tıklama, kaydırma, yazma. Hiçbir veri internete gitmez — yalnızca dokunmatik yüzeyinize gider.\n\nAyarlar → Erişilebilirlik → İndirilen uygulamalar/Yüklü hizmetler → TouchBridge → Açık yolunu izleyin.\n\nAnahtar griyse (Android 13+): Ayarlar → Uygulamalar → TouchBridge → sağ üstteki ⋮ → “Kısıtlanmış ayarlara izin verme”, ardından hizmeti tekrar açın.
+The accessibility service lets Too-Touch tap and scroll for you: move the cursor, click, scroll, type. Nothing goes to the internet — only to your touchpad.\n\nOpen Settings → Accessibility → Downloaded/Installed services → Too-Touch → On.\n\nIf the switch is greyed out (Android 13+): Settings → Apps → Too-Touch → ⋮ top right → “Allow restricted settings”, then enable the service again.	Erişilebilirlik hizmeti, Too-Touch'ın sizin yerinize dokunmasını ve kaydırmasını sağlar: imleci hareket ettirme, tıklama, kaydırma, yazma. Hiçbir veri internete gitmez — yalnızca dokunmatik yüzeyinize gider.\n\nAyarlar → Erişilebilirlik → İndirilen uygulamalar/Yüklü hizmetler → Too-Touch → Açık yolunu izleyin.\n\nAnahtar griyse (Android 13+): Ayarlar → Uygulamalar → Too-Touch → sağ üstteki ⋮ → “Kısıtlanmış ayarlara izin verme”, ardından hizmeti tekrar açın.
 The address and port are shown on the Screen page (Wi‑Fi line).	Adres ve bağlantı noktası “Ekran” sayfasında (Wi‑Fi satırı) gösterilir.
 The computer connects by itself as soon as it is on and its Bluetooth works. It usually takes a few seconds.	Bilgisayar açık olduğunda ve Bluetooth'u çalıştığında kendiliğinden bağlanır. Genellikle birkaç saniye sürer.
 The computer didn't accept the phone	Bilgisayar telefonu kabul etmedi
-The device didn't answer. Open TouchBridge → “Screen” on it	Cihaz yanıt vermedi. Cihazda TouchBridge → “Ekran” bölümünü açın
+The device didn't answer. Open Too-Touch → “Screen” on it	Cihaz yanıt vermedi. Cihazda Too-Touch → “Ekran” bölümünü açın
 The field does not accept text	Alan metin kabul etmiyor
 The field has no Enter action	Alanın Enter işlemi yok
 The phone becomes its Bluetooth mouse and keyboard	Telefon onun Bluetooth faresi ve klavyesi olur
@@ -389,7 +389,7 @@ This device as the screen	Bu cihaz ekran olarak
 This device becomes a touchpad and remote in your hand.	Bu cihaz elinizde dokunmatik yüzey ve kumanda olur.
 This device is not in Screen role	Bu cihaz “Ekran” rolünde değil
 This device will be controlled. Place it where it's easy to watch.	Bu cihaz kontrol edilecek. Rahatça izleyebileceğiniz bir yere koyun.
-This isn't a TouchBridge screen, or it is closed right now	Bu bir TouchBridge ekranı değil veya şu anda kapalı
+This isn't a Too-Touch screen, or it is closed right now	Bu bir Too-Touch ekranı değil veya şu anda kapalı
 This phone does not support Bluetooth mouse mode ({0})	Bu telefon Bluetooth fare modunu desteklemiyor ({0})
 This phone's Back = Back on the screen	Bu telefonun Geri tuşu = ekrandaki Geri
 This phone's name: {0}	Bu telefonun adı: {0}
@@ -408,14 +408,14 @@ Tiles	Kutular
 Tip	İpucu
 Top bar	Üst çubuk
 Top tile rows	Üstteki kutu satırları
-TouchBridge Pro — more gestures	TouchBridge Pro — daha fazla hareket
-TouchBridge updated to 	TouchBridge güncellendi: sürüm 
-TouchBridge uses the Accessibility Service to tap, swipe, scroll and type on this device — only on commands from your paired remote. It never acts on its own.	TouchBridge, bu cihazda dokunmak, kaydırma hareketi yapmak, sayfayı kaydırmak ve yazı yazmak için erişilebilirlik hizmetini kullanır — yalnızca eşlenmiş kumandanızdan gelen komutlarla. Hiçbir zaman kendi başına işlem yapmaz.
+Too-Touch Pro — more gestures	Too-Touch Pro — daha fazla hareket
+Too-Touch updated to 	Too-Touch güncellendi: sürüm 
+Too-Touch uses the Accessibility Service to tap, swipe, scroll and type on this device — only on commands from your paired remote. It never acts on its own.	Too-Touch, bu cihazda dokunmak, kaydırma hareketi yapmak, sayfayı kaydırmak ve yazı yazmak için erişilebilirlik hizmetini kullanır — yalnızca eşlenmiş kumandanızdan gelen komutlarla. Hiçbir zaman kendi başına işlem yapmaz.
 Touchpad	Dokunmatik yüzey
 Touchpad connected	Dokunmatik yüzey bağlandı
 Trackpad for a computer	Bilgisayar için dokunmatik yüzey
 Try again	Tekrar dene
-Try again and confirm the request on both screens.\n\nIf it fails again:\n1. On the computer, remove “{0}” and “TouchBridge” from Bluetooth devices, if listed.\n2. On the phone, unpair “{1}”, if paired.\n3. Add “TouchBridge” on the computer again.	Yeniden deneyin ve isteği iki ekranda da onaylayın.\n\nYine olmazsa:\n1. Bilgisayarda “{0}” ve “TouchBridge” cihazlarını, varsa, Bluetooth cihazlarından kaldırın.\n2. Telefonda “{1}” ile eşleştirme varsa kaldırın.\n3. “TouchBridge” cihazını bilgisayara yeniden ekleyin.
+Try again and confirm the request on both screens.\n\nIf it fails again:\n1. On the computer, remove “{0}” and “Too-Touch” from Bluetooth devices, if listed.\n2. On the phone, unpair “{1}”, if paired.\n3. Add “Too-Touch” on the computer again.	Yeniden deneyin ve isteği iki ekranda da onaylayın.\n\nYine olmazsa:\n1. Bilgisayarda “{0}” ve “Too-Touch” cihazlarını, varsa, Bluetooth cihazlarından kaldırın.\n2. Telefonda “{1}” ile eşleştirme varsa kaldırın.\n3. “Too-Touch” cihazını bilgisayara yeniden ekleyin.
 Try again or use the other connection method.	Yeniden deneyin ya da diğer bağlantı yöntemini kullanın.
 Turn it on below — it is required	Aşağıdan açın — bu gereklidir
 Turn on	Aç
@@ -463,7 +463,7 @@ Windows may show its own notification about a new device “{0}” — then just
 Wi‑Fi connections	Wi‑Fi bağlantıları
 Wrong code, attempts left: {0}	Yanlış kod, kalan deneme: {0}
 Wrong code. A new code is on the screen	Yanlış kod. Ekranda yeni bir kod var
-Xiaomi/Redmi/POCO may stop apps in the background. To keep the screen ready:\n• Security → Permissions → Autostart → TouchBridge — on;\n• Settings → Apps → TouchBridge → Battery saver → No restrictions;\n• In Recents, pull the TouchBridge card down and lock it.	Xiaomi/Redmi/POCO arka plandaki uygulamaları durdurabilir. Ekranın hazır kalması için:\n• Güvenlik → İzinler → Otomatik başlatma → TouchBridge — açık;\n• Ayarlar → Uygulamalar → TouchBridge → Pil tasarrufu → Kısıtlama yok;\n• Son uygulamalarda TouchBridge kartını aşağı çekip kilitleyin.
+Xiaomi/Redmi/POCO may stop apps in the background. To keep the screen ready:\n• Security → Permissions → Autostart → Too-Touch — on;\n• Settings → Apps → Too-Touch → Battery saver → No restrictions;\n• In Recents, pull the Too-Touch card down and lock it.	Xiaomi/Redmi/POCO arka plandaki uygulamaları durdurabilir. Ekranın hazır kalması için:\n• Güvenlik → İzinler → Otomatik başlatma → Too-Touch — açık;\n• Ayarlar → Uygulamalar → Too-Touch → Pil tasarrufu → Kısıtlama yok;\n• Son uygulamalarda Too-Touch kartını aşağı çekip kilitleyin.
 Xiaomi: autostart	Xiaomi: otomatik başlatma
 You have the latest version	En son sürümü kullanıyorsunuz
 Your phone as a Bluetooth trackpad and keyboard	Telefonunuz Bluetooth üzerinden dokunmatik yüzey ve klavye olur
@@ -477,7 +477,7 @@ flipped while the screen was off: {0}	ekran kapalıyken geçilen video: {0}
 link {0} ms	bağlantı {0} ms
 macOS, Windows, Linux and TV profiles — your own action for each gesture	macOS, Windows, Linux ve TV profilleri — her hareket için kendi eyleminiz
 ms	ms
-no TouchBridge screen	TouchBridge ekranı değil
+no Too-Touch screen	Too-Touch ekranı değil
 on-screen labels, to check that a swipe worked — this stays on this device.	ekrandaki yazılar — kaydırmanın işe yaradığını kontrol etmek için; bunlar bu cihazda kalır.
 reports/s {0} · ack {1} ms · retries {2}	rapor/sn {0} · yanıt {1} ms · yineleme {2}
 the list of installed apps, so you can open them from the remote;	yüklü uygulamaların listesi — onları kumandadan açabilmeniz için;

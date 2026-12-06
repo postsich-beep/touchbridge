@@ -20,7 +20,7 @@ object ProSheet {
             tr("Быстрые клавиши: копировать, вставить, вкладки, снимок экрана", "Швидкі клавіші: копіювати, вставити, вкладки, знімок екрана", "Shortcuts: copy, paste, tabs, screenshot"),
         )
         for (s in items) col.add(Ui.text(a, "•  $s", 15f), 8f)
-        val b = AlertDialog.Builder(a, ua.touchbridge.R.style.Theme_TB_Dialog).setTitle("TouchBridge Pro").setView(col)
+        val b = AlertDialog.Builder(a, ua.touchbridge.R.style.Theme_TB_Dialog).setTitle("Too-Touch Pro").setView(col)
         when {
             Pro.unlocked -> {
                 col.add(Ui.text(a, tr("Pro включён. Спасибо!", "Pro увімкнено. Дякуємо!", "Pro is on. Thank you!"), 15f, C.OK), 16f)

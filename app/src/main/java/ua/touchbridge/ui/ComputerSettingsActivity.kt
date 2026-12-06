@@ -93,7 +93,7 @@ class ComputerSettingsActivity : Base() {
     }
 
     private fun proRow(pro: Boolean): View = Ui.row(this, "sparkle",
-        if (pro) "TouchBridge Pro" else tr("TouchBridge Pro — больше жестов", "TouchBridge Pro — більше жестів", "TouchBridge Pro — more gestures"),
+        if (pro) "Too-Touch Pro" else tr("Too-Touch Pro — больше жестов", "Too-Touch Pro — більше жестів", "Too-Touch Pro — more gestures"),
         if (pro) tr("Включено", "Увімкнено", "On") else (Pro.price ?: tr("Разовая покупка", "Разова покупка", "One-time purchase")),
         Ui.icon(this, "chevron", 20f, C.DIM)) { ProSheet.show(this) }
 

@@ -1,7 +1,7 @@
-# TouchBridge: английский текст TAB перевод (zh-TW)
+# Too-Touch: английский текст TAB перевод (zh-TW)
 \n\nPro: 3 fingers ↑ ↓ ← → — windows and desktops · 4 fingers — your own actions · pinch — zoom · three-finger tap — middle click	\n\nPro：三指 ↑ ↓ ← → — 視窗和桌面 · 四指 — 自訂動作 · 雙指開合 — 縮放 · 三指輕觸 — 中鍵點擊
 1 finger — pointer · tap — click\nTwo-finger tap — right click\nTwo fingers — scroll\nTap twice and slide — drag	單指 — 移動指標 · 輕觸 — 點擊\n雙指輕觸 — 右鍵點擊\n雙指 — 捲動\n輕觸兩下並滑動 — 拖移
-1. Install TouchBridge on both devices (any Android phone or tablet).\n2. On the one you want to control, choose “Screen” and enable the control service.\n3. On the other, choose “Touchpad” — it finds the screen over Bluetooth or Wi‑Fi.\n4. Enter the code shown on the screen. Next time just open the app on both.	1. 在兩台裝置上安裝 TouchBridge（任何 Android 手機或平板電腦皆可）。\n2. 在要控制的裝置上選擇「螢幕」，並開啟控制服務。\n3. 在另一台裝置上選擇「觸控板」— 它會透過 Bluetooth 或 Wi‑Fi 找到螢幕端。\n4. 輸入螢幕上顯示的配對碼。下次只要在兩台裝置上開啟應用程式即可。
+1. Install Too-Touch on both devices (any Android phone or tablet).\n2. On the one you want to control, choose “Screen” and enable the control service.\n3. On the other, choose “Touchpad” — it finds the screen over Bluetooth or Wi‑Fi.\n4. Enter the code shown on the screen. Next time just open the app on both.	1. 在兩台裝置上安裝 Too-Touch（任何 Android 手機或平板電腦皆可）。\n2. 在要控制的裝置上選擇「螢幕」，並開啟控制服務。\n3. 在另一台裝置上選擇「觸控板」— 它會透過 Bluetooth 或 Wi‑Fi 找到螢幕端。\n4. 輸入螢幕上顯示的配對碼。下次只要在兩台裝置上開啟應用程式即可。
 2 fingers: short flick ↑↓ — one step, slide — content follows\nflick → — back · ← — forward · pinch — zoom	雙指：快速短滑 ↑↓ — 捲動一步，慢慢滑動 — 內容跟著移動\n快滑 → — 返回 · ← — 前進 · 雙指開合 — 縮放
 2 zones	雙區
 3- and 4-finger gestures are in Pro	三指和四指手勢是 Pro 功能
@@ -10,12 +10,12 @@
 A new version is available	有新版本可用
 A ring where you tap	在輕觸的位置顯示圓圈
 Acceleration	加速
-Accessibility → TouchBridge → On	無障礙設定 → TouchBridge → 開啟
+Accessibility → Too-Touch → On	無障礙設定 → Too-Touch → 開啟
 Add and remove like quick-settings tiles	像快速設定圖塊一樣新增和移除
 Add to bottom	新增至底部
 Add to top	新增至頂端
 Allow	允許
-Allow TouchBridge to control this device	允許 TouchBridge 控制這台裝置
+Allow Too-Touch to control this device	允許 Too-Touch 控制這台裝置
 Allow access to nearby devices — without it the phone can't act as a Bluetooth mouse.	請允許存取鄰近裝置，否則手機無法當作 Bluetooth 滑鼠使用。
 Allow finding devices	允許搜尋裝置
 Allowed touchpads	已允許的觸控板
@@ -100,7 +100,7 @@ Detect from its name	依名稱自動偵測
 Dictate	語音輸入
 Didn't catch that, try again	沒聽清楚，請再試一次
 Didn't work	無法使用
-Different TouchBridge versions. Update the app on both devices	TouchBridge 版本不一致。請在兩台裝置上更新應用程式
+Different Too-Touch versions. Update the app on both devices	Too-Touch 版本不一致。請在兩台裝置上更新應用程式
 Dim screen	調暗螢幕
 Disconnect	中斷連線
 Disconnect the remote from “{0}”?	要中斷遙控器與「{0}」的連線嗎？
@@ -123,8 +123,8 @@ Faster	稍快
 Feed	短影音
 Feedback for clicks and gestures	點擊和手勢的震動回饋
 Find	尋找
-Find TouchBridge → On → Allow, then press Back	找到 TouchBridge → 開啟 → 允許，然後按「返回」
-Find TouchBridge → “Unrestricted”	找到 TouchBridge → 「不受限制」
+Find Too-Touch → On → Allow, then press Back	找到 Too-Touch → 開啟 → 允許，然後按「返回」
+Find Too-Touch → “Unrestricted”	找到 Too-Touch → 「不受限制」
 Find a screen to control	尋找要控制的螢幕
 Find another…	尋找其他螢幕…
 First tap a text field on the screen	請先輕觸螢幕端的文字欄位
@@ -229,7 +229,7 @@ Not now	暫時不要
 Not showing up?	沒有出現？
 Nothing	無
 Nothing (mode ③ only)	無（僅切換至模式 ③）
-Nothing found. On the other device tap “Make visible” in TouchBridge, then tap “Search again” here.	找不到任何裝置。請在另一台裝置的 TouchBridge 中輕觸「設為可偵測」，然後在這裡輕觸「重新搜尋」。
+Nothing found. On the other device tap “Make visible” in Too-Touch, then tap “Search again” here.	找不到任何裝置。請在另一台裝置的 Too-Touch 中輕觸「設為可偵測」，然後在這裡輕觸「重新搜尋」。
 Nothing goes to the internet or to the developer. Data travels only between your devices, encrypted. You can turn it off at any time in Settings → Accessibility.	不會將任何資料傳送到網際網路或開發人員。資料只會以加密方式在您的裝置之間傳輸。您隨時可以在「設定 → 無障礙設定」中關閉這項服務。
 Notifs	通知
 Off	已關閉
@@ -246,14 +246,14 @@ On the computer, Mac or TV open Bluetooth settings → “Add device” and pick
 On the computer, remove “{0}” from Bluetooth devices if you haven't yet	如果還沒移除，請在電腦的藍牙裝置中移除「{0}」
 On the computer: Settings → Bluetooth & devices (Windows 10: Devices) → “Add device” → Bluetooth	在電腦上：設定 → 藍牙與裝置（Windows 10：裝置）→「新增裝置」→ 藍牙
 On the computer: Settings → Devices → “Add Bluetooth or other device” → Bluetooth (Windows 11: Bluetooth & devices → “Add device”)	在電腦上：設定 → 裝置 →「新增藍牙或其他裝置」→ 藍牙（Windows 11：藍牙與裝置 →「新增裝置」）
-On the other device open TouchBridge → “Screen”. It shows its name and becomes visible. The screen will ask for a one-time code.	在另一台裝置上開啟 TouchBridge → 「螢幕」。它會顯示名稱並設為可偵測。螢幕端會要求輸入一次性配對碼。
+On the other device open Too-Touch → “Screen”. It shows its name and becomes visible. The screen will ask for a one-time code.	在另一台裝置上開啟 Too-Touch → 「螢幕」。它會顯示名稱並設為可偵測。螢幕端會要求輸入一次性配對碼。
 On the phone the request may come as a notification — tap it. After that the computer connects by itself whenever you open this screen.	手機上的要求可能以通知顯示，請點按通知。之後每次開啟這個畫面，電腦都會自動連線。
-On the screen device open TouchBridge and tap “Connect a new touchpad”	請在螢幕端裝置上開啟 TouchBridge，然後輕觸「連線新的觸控板」
+On the screen device open Too-Touch and tap “Connect a new touchpad”	請在螢幕端裝置上開啟 Too-Touch，然後輕觸「連線新的觸控板」
 One purchase, forever, on all your devices with this Google account.	一次購買，永久有效，適用於您登入這個 Google 帳戶的所有裝置。
 One-time purchase	一次性購買
 Only with the ⟳ button	僅透過 ⟳ 按鈕
-Open TouchBridge and allow control	請開啟 TouchBridge 並允許控制
-Open TouchBridge on the screen device	請在螢幕端裝置上開啟 TouchBridge
+Open Too-Touch and allow control	請開啟 Too-Touch 並允許控制
+Open Too-Touch on the screen device	請在螢幕端裝置上開啟 Too-Touch
 Open app info → ⋮ → “Allow restricted settings”	開啟應用程式資訊 → ⋮ → 「允許受限制的設定」
 Open my role on start	啟動時直接開啟我的角色
 Open settings	開啟設定
@@ -358,7 +358,7 @@ System	系統
 TV	電視
 TWO ZONES	雙區
 Tap a tile to remove or add it. Hold and drag to reorder. Up to 6 tiles per row.	輕觸圖塊即可移除或新增。按住並拖曳可調整順序。每列最多 6 個圖塊。
-Tap and allow TouchBridge autostart	輕觸並允許 TouchBridge 自動啟動
+Tap and allow Too-Touch autostart	輕觸並允許 Too-Touch 自動啟動
 Tap center	輕觸中央
 Tap to click	輕觸點擊
 Tap to customize	輕觸即可自訂
@@ -370,11 +370,11 @@ Text	文字
 Text for the computer	要傳送到電腦的文字
 Text on the screen	在螢幕端輸入文字
 The Feed tile opens	「短影音」圖塊要開啟的應用程式
-The accessibility service lets TouchBridge tap and scroll for you: move the cursor, click, scroll, type. Nothing goes to the internet — only to your touchpad.\n\nOpen Settings → Accessibility → Downloaded/Installed services → TouchBridge → On.\n\nIf the switch is greyed out (Android 13+): Settings → Apps → TouchBridge → ⋮ top right → “Allow restricted settings”, then enable the service again.	無障礙服務讓 TouchBridge 能替您輕觸和捲動：移動游標、點擊、捲動、輸入文字。資料不會傳送到網際網路，只會傳送到您的觸控板。\n\n請依序開啟：設定 → 無障礙設定 → 已下載的應用程式／已安裝的服務 → TouchBridge → 開啟。\n\n如果開關呈現灰色（Android 13 以上版本）：設定 → 應用程式 → TouchBridge → 右上角的 ⋮ → 「允許受限制的設定」，然後再次開啟這項服務。
+The accessibility service lets Too-Touch tap and scroll for you: move the cursor, click, scroll, type. Nothing goes to the internet — only to your touchpad.\n\nOpen Settings → Accessibility → Downloaded/Installed services → Too-Touch → On.\n\nIf the switch is greyed out (Android 13+): Settings → Apps → Too-Touch → ⋮ top right → “Allow restricted settings”, then enable the service again.	無障礙服務讓 Too-Touch 能替您輕觸和捲動：移動游標、點擊、捲動、輸入文字。資料不會傳送到網際網路，只會傳送到您的觸控板。\n\n請依序開啟：設定 → 無障礙設定 → 已下載的應用程式／已安裝的服務 → Too-Touch → 開啟。\n\n如果開關呈現灰色（Android 13 以上版本）：設定 → 應用程式 → Too-Touch → 右上角的 ⋮ → 「允許受限制的設定」，然後再次開啟這項服務。
 The address and port are shown on the Screen page (Wi‑Fi line).	位址和連接埠會顯示在「螢幕」頁面上（Wi‑Fi 那一行）。
 The computer connects by itself as soon as it is on and its Bluetooth works. It usually takes a few seconds.	只要電腦已開機且藍牙正常，它就會自動連線，通常只需幾秒。
 The computer didn't accept the phone	電腦沒有接受這支手機
-The device didn't answer. Open TouchBridge → “Screen” on it	裝置沒有回應。請在該裝置上開啟 TouchBridge → 「螢幕」
+The device didn't answer. Open Too-Touch → “Screen” on it	裝置沒有回應。請在該裝置上開啟 Too-Touch → 「螢幕」
 The field does not accept text	此欄位不接受文字
 The field has no Enter action	此欄位沒有 Enter 動作
 The phone becomes its Bluetooth mouse and keyboard	手機會成為它的 Bluetooth 滑鼠和鍵盤
@@ -389,7 +389,7 @@ This device as the screen	這台裝置作為螢幕時
 This device becomes a touchpad and remote in your hand.	這台裝置會成為您手中的觸控板和遙控器。
 This device is not in Screen role	這台裝置目前不是「螢幕」角色
 This device will be controlled. Place it where it's easy to watch.	這台裝置將受到控制。請放在方便觀看的位置。
-This isn't a TouchBridge screen, or it is closed right now	這不是 TouchBridge 螢幕，或目前已關閉
+This isn't a Too-Touch screen, or it is closed right now	這不是 Too-Touch 螢幕，或目前已關閉
 This phone does not support Bluetooth mouse mode ({0})	這支手機不支援 Bluetooth 滑鼠模式（{0}）
 This phone's Back = Back on the screen	這支手機的「返回」= 螢幕端的「返回」
 This phone's name: {0}	這支手機的名稱：{0}
@@ -408,14 +408,14 @@ Tiles	圖塊
 Tip	提示
 Top bar	頂端列
 Top tile rows	頂端圖塊列數
-TouchBridge Pro — more gestures	TouchBridge Pro — 更多手勢
-TouchBridge updated to 	TouchBridge 已更新至 
-TouchBridge uses the Accessibility Service to tap, swipe, scroll and type on this device — only on commands from your paired remote. It never acts on its own.	TouchBridge 會透過無障礙服務在這台裝置上輕觸、滑動、捲動及輸入文字 — 只會依照已配對遙控器的指令執行，絕不會自行操作。
+Too-Touch Pro — more gestures	Too-Touch Pro — 更多手勢
+Too-Touch updated to 	Too-Touch 已更新至 
+Too-Touch uses the Accessibility Service to tap, swipe, scroll and type on this device — only on commands from your paired remote. It never acts on its own.	Too-Touch 會透過無障礙服務在這台裝置上輕觸、滑動、捲動及輸入文字 — 只會依照已配對遙控器的指令執行，絕不會自行操作。
 Touchpad	觸控板
 Touchpad connected	觸控板已連線
 Trackpad for a computer	電腦觸控板
 Try again	再試一次
-Try again and confirm the request on both screens.\n\nIf it fails again:\n1. On the computer, remove “{0}” and “TouchBridge” from Bluetooth devices, if listed.\n2. On the phone, unpair “{1}”, if paired.\n3. Add “TouchBridge” on the computer again.	請重試，並在兩個螢幕上確認要求。\n\n如果仍然失敗：\n1. 在電腦的藍牙裝置中移除「{0}」和「TouchBridge」（如果有）。\n2. 在手機上取消與「{1}」的配對（如果已配對）。\n3. 在電腦上重新新增「TouchBridge」。
+Try again and confirm the request on both screens.\n\nIf it fails again:\n1. On the computer, remove “{0}” and “Too-Touch” from Bluetooth devices, if listed.\n2. On the phone, unpair “{1}”, if paired.\n3. Add “Too-Touch” on the computer again.	請重試，並在兩個螢幕上確認要求。\n\n如果仍然失敗：\n1. 在電腦的藍牙裝置中移除「{0}」和「Too-Touch」（如果有）。\n2. 在手機上取消與「{1}」的配對（如果已配對）。\n3. 在電腦上重新新增「Too-Touch」。
 Try again or use the other connection method.	請重試，或改用另一種連線方式。
 Turn it on below — it is required	請在下方開啟 — 這是必要步驟
 Turn on	開啟
@@ -463,7 +463,7 @@ Windows may show its own notification about a new device “{0}” — then just
 Wi‑Fi connections	Wi‑Fi 連線
 Wrong code, attempts left: {0}	配對碼錯誤，剩餘嘗試次數：{0}
 Wrong code. A new code is on the screen	配對碼錯誤。螢幕上已顯示新的配對碼
-Xiaomi/Redmi/POCO may stop apps in the background. To keep the screen ready:\n• Security → Permissions → Autostart → TouchBridge — on;\n• Settings → Apps → TouchBridge → Battery saver → No restrictions;\n• In Recents, pull the TouchBridge card down and lock it.	Xiaomi/Redmi/POCO 可能會停止在背景執行的應用程式。為了讓螢幕端隨時就緒：\n• 安全 → 權限 → 自動啟動 → TouchBridge — 開啟；\n• 設定 → 應用程式 → TouchBridge → 省電策略 → 無限制；\n• 在最近使用的應用程式畫面中，將 TouchBridge 卡片往下拉並鎖定。
+Xiaomi/Redmi/POCO may stop apps in the background. To keep the screen ready:\n• Security → Permissions → Autostart → Too-Touch — on;\n• Settings → Apps → Too-Touch → Battery saver → No restrictions;\n• In Recents, pull the Too-Touch card down and lock it.	Xiaomi/Redmi/POCO 可能會停止在背景執行的應用程式。為了讓螢幕端隨時就緒：\n• 安全 → 權限 → 自動啟動 → Too-Touch — 開啟；\n• 設定 → 應用程式 → Too-Touch → 省電策略 → 無限制；\n• 在最近使用的應用程式畫面中，將 Too-Touch 卡片往下拉並鎖定。
 Xiaomi: autostart	Xiaomi：自動啟動
 You have the latest version	已是最新版本
 Your phone as a Bluetooth trackpad and keyboard	將手機當作 Bluetooth 觸控板和鍵盤
@@ -477,7 +477,7 @@ flipped while the screen was off: {0}	關閉螢幕期間已切換：{0}
 link {0} ms	連線間隔 {0} 毫秒
 macOS, Windows, Linux and TV profiles — your own action for each gesture	macOS、Windows、Linux 和電視設定檔 — 每個手勢都能自訂動作
 ms	毫秒
-no TouchBridge screen	不是 TouchBridge 螢幕
+no Too-Touch screen	不是 Too-Touch 螢幕
 on-screen labels, to check that a swipe worked — this stays on this device.	螢幕上的標籤，用來確認滑動是否成功 — 這些資料只會留在這台裝置上。
 reports/s {0} · ack {1} ms · retries {2}	報告/秒 {0} · 回應 {1} 毫秒 · 重送 {2}
 the list of installed apps, so you can open them from the remote;	已安裝的應用程式清單，讓您能從遙控器開啟應用程式；

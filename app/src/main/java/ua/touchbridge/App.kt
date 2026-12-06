@@ -22,7 +22,7 @@ class App : Application() {
         val prev = Thread.getDefaultUncaughtExceptionHandler()
         Thread.setDefaultUncaughtExceptionHandler { t, e ->
             try { Prefs(this).saveCrashNow(ua.touchbridge.core.CrashText.of(e, BuildConfig.VERSION_NAME)) } catch (_: Throwable) {}
-            // упали на экране компьютера — телефон не должен остаться в Bluetooth под именем «TouchBridge»
+            // упали на экране компьютера — телефон не должен остаться в Bluetooth под именем «Too-Touch»
             try { ua.touchbridge.core.BtName.leave(this, Prefs(this)) } catch (_: Throwable) {}
             if (prev != null) prev.uncaughtException(t, e) else { android.os.Process.killProcess(android.os.Process.myPid()); System.exit(10) }
         }
@@ -40,7 +40,7 @@ class App : Application() {
         ua.touchbridge.store.Pro.init(this)
         // процесс убили, пока экран пульта был погашен и громкость музыки стояла «посередине» — вернуть свою
         PadLinkService.restoreMusic(this)
-        // процесс убили, пока телефон назывался в Bluetooth «TouchBridge» (экран компьютера) — вернуть настоящее имя;
+        // процесс убили, пока телефон назывался в Bluetooth «Too-Touch» (экран компьютера) — вернуть настоящее имя;
         // если сейчас откроется экран компьютера, он снова сменит имя
         if (prefs.btNameBackup.isNotEmpty()) ua.touchbridge.core.BtName.restore(this, prefs)
         // Bluetooth выключили, пока был открыт экран компьютера, — имя тогда не вернуть; вернём, как только включат

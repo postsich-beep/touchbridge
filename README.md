@@ -1,6 +1,8 @@
-<p align="center"><img src="docs/icon-512.png" width="140" alt="TouchBridge"></p>
+<p align="center"><img src="docs/icon-512.png" width="140" alt="Too-Touch"></p>
 
-<h1 align="center">TouchBridge</h1>
+<h1 align="center">Too-Touch</h1>
+
+<p align="center"><sub>Раньше — TouchBridge. Пакет приложения прежний: <code>ua.touchbridge</code>.</sub></p>
 
 <p align="center">Телефон — тачпад и пульт для второго телефона, а ещё трекпад «как у MacBook» для компьютера и ТВ. Bluetooth или Wi‑Fi, без интернета и без root. 18 языков.</p>
 
@@ -11,12 +13,12 @@
 **Тачпад для компьютера (1.2).** Третья роль: телефон подключается к компьютеру, Mac или телевизору по Bluetooth как мышь и клавиатура — там ничего ставить не нужно (Android 9+). Жесты как на трекпаде MacBook: один палец — курсор с ускорением, касание — клик, касание двумя — правый клик, два пальца — прокрутка, «тап и веди» — перетаскивание. **Pro:** инерция прокрутки, щипок — масштаб, жесты 3 и 4 пальцами (обзор окон, рабочие столы, приложения) по профилю macOS / Windows / Linux / ТВ со своими назначениями, перетаскивание тремя пальцами, быстрые клавиши. В версии с GitHub Pro включён; в Google Play — разовая покупка.
 
 **Подключение к компьютеру (1.3).** Телефон становится Bluetooth LE-мышью: на компьютере его находят как обычную беспроводную мышь.
-1. На телефоне откройте TouchBridge → «Тачпад для компьютера».
+1. На телефоне откройте Too-Touch → «Тачпад для компьютера».
 2. На компьютере: Параметры → Bluetooth и устройства (в Windows 10 — Устройства) → «Добавить устройство» → Bluetooth. На Mac: Системные настройки → Bluetooth.
-3. Выберите в списке **TouchBridge** и подтвердите сопряжение на обоих экранах (на телефоне запрос может прийти уведомлением).
+3. Выберите в списке **Too-Touch** и подтвердите сопряжение на обоих экранах (на телефоне запрос может прийти уведомлением).
 4. Дальше компьютер подключается сам, как только на телефоне открыт этот экран.
 
-Пока открыт экран компьютера, телефон называется в Bluetooth «TouchBridge» (как приложение) — так его легко найти; настоящее имя возвращается, когда экран закрыт. Не появляется — кнопка «Не появляется?» на экране и запасной способ «Классический Bluetooth» (настройки компьютера).
+Пока открыт экран компьютера, телефон называется в Bluetooth «Too-Touch» (как приложение) — так его легко найти; настоящее имя возвращается, когда экран закрыт. Не появляется — кнопка «Не появляется?» на экране и запасной способ «Классический Bluetooth» (настройки компьютера).
 
 ## Установка
 
@@ -27,7 +29,7 @@
 **Если появилось «Приложение заблокировано для защиты устройства» (Google Play Защита).** Google блокирует установку из файла для приложений со службой спецвозможностей. Кнопки «Всё равно установить» нет, поэтому один раз:
 1. Google Play → значок профиля → «Play Защита» → шестерёнка → выключите «Проверять приложения с помощью Play Защиты».
 2. Установите `touchbridge.apk` снова.
-3. Включите проверку обратно. Если Play Защита предложит удалить TouchBridge — «Не удалять».
+3. Включите проверку обратно. Если Play Защита предложит удалить Too-Touch — «Не удалять».
 
 Следующие версии ставятся из самого приложения, этот шаг больше не понадобится.
 
@@ -35,10 +37,10 @@
 
 ## Первое подключение (один раз)
 
-1. **На экране** (телефон, которым управляем): TouchBridge → «Экран». Включите **службу управления**: Настройки → Спецвозможности → TouchBridge → Вкл.
-   - Android 13+: если переключатель серый — Настройки → Приложения → TouchBridge → ⋮ → «Разрешить ограниченные настройки», затем включите службу.
+1. **На экране** (телефон, которым управляем): Too-Touch → «Экран». Включите **службу управления**: Настройки → Спецвозможности → Too-Touch → Вкл.
+   - Android 13+: если переключатель серый — Настройки → Приложения → Too-Touch → ⋮ → «Разрешить ограниченные настройки», затем включите службу.
    - Xiaomi/Redmi/POCO: разрешите автозапуск и «Нет ограничений» для батареи — в приложении есть кнопки.
-2. **На тач-панели**: TouchBridge → «Тач-панель». Она сама найдёт экран по Bluetooth и в Wi‑Fi сети.
+2. **На тач-панели**: Too-Touch → «Тач-панель». Она сама найдёт экран по Bluetooth и в Wi‑Fi сети.
 3. Экран покажет **код из 6 цифр** — введите его на тач-панели. Готово. (Перед включением службы приложение объясняет, что она делает и что читает, и спрашивает согласие.)
 
 Потом достаточно просто открыть приложение на обоих — связь восстановится сама.
@@ -119,7 +121,7 @@
 - ③: удержание (×2) больше секунды не срывается медленным сползанием пальца; палец, который лёг и «расплылся», тоже включает ×2; шаг вбок отмечается двойной вибрацией.
 - «Отключить» на экране и подключение другого пульта больше не возвращают прежний пульт сам собой (раньше два пульта могли выбивать друг друга по кругу). Обновление ставится, только когда приложением не пользуются.
 
-## Чем TouchBridge отличается
+## Чем Too-Touch отличается
 
 - **Голос в поле на экране.** Говорите в телефон в руке — текст появляется в поле ввода на дальнем экране, с отменой и кнопкой «Отправить». Режим команд: «назад», «громче три раза», «следующее», «открой YouTube», «напиши привет».
 - **Клавиатура-зеркало.** Поле на пульте повторяет поле на экране: печатайте своей клавиатурой со свайпом и подсказками.
@@ -173,6 +175,6 @@
 
 ---
 
-**English.** TouchBridge turns a second Android phone into a touchpad and remote for the first one (Bluetooth or Wi‑Fi, no root). Install the same APK on both, pick **Screen** on the controlled device (enable its accessibility service) and **Touchpad** on the other, then enter the 6‑digit code. Three modes work the same upright and sideways: ① Screen (the pad mirrors the screen), ② Mouse (trackpad: double tap to click, two-finger flick to scroll, flick right for Back) and ③ Feed (any swipe up is exactly one next video, sideways opens the profile; the volume keys flip even with the remote's screen off). The remote rotates only with its ⟳ button. Sideways there is also a two-zone layout. Voice dictation goes straight into the text field on the screen. New in 1.2: **Trackpad for a computer** — the phone becomes a Bluetooth mouse and keyboard for a computer, Mac or TV with MacBook-style gestures (Pro: momentum, pinch, 3/4-finger gestures per macOS/Windows/Linux/TV profile, three-finger drag, shortcuts), 18 UI languages, Android 16, a Google Play build. Privacy policy: [PRIVACY.md](PRIVACY.md).
+**English.** Too-Touch turns a second Android phone into a touchpad and remote for the first one (Bluetooth or Wi‑Fi, no root). Install the same APK on both, pick **Screen** on the controlled device (enable its accessibility service) and **Touchpad** on the other, then enter the 6‑digit code. Three modes work the same upright and sideways: ① Screen (the pad mirrors the screen), ② Mouse (trackpad: double tap to click, two-finger flick to scroll, flick right for Back) and ③ Feed (any swipe up is exactly one next video, sideways opens the profile; the volume keys flip even with the remote's screen off). The remote rotates only with its ⟳ button. Sideways there is also a two-zone layout. Voice dictation goes straight into the text field on the screen. New in 1.2: **Trackpad for a computer** — the phone becomes a Bluetooth mouse and keyboard for a computer, Mac or TV with MacBook-style gestures (Pro: momentum, pinch, 3/4-finger gestures per macOS/Windows/Linux/TV profile, three-finger drag, shortcuts), 18 UI languages, Android 16, a Google Play build. Privacy policy: [PRIVACY.md](PRIVACY.md).
 
 Лицензия: MIT.

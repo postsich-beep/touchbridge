@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="service_label">TouchBridge — 원격 제어</string>
-    <string name="a11y_description">TouchBridge는 페어링된 리모컨의 명령이 있을 때만 이 기기에서 탭, 스와이프, 스크롤, 입력을 하며, 스스로 동작하지 않습니다. 입력 중인 입력란의 텍스트, 설치된 앱 목록, 화면의 레이블(스와이프가 제대로 되었는지 확인하는 용도)을 읽습니다. 인터넷이나 개발자에게는 아무것도 전송되지 않으며, 데이터는 암호화되어 내 기기 간에만 전송됩니다. 이 기기가 화면 역할일 때만 작동합니다.</string>
+    <string name="service_label">Too-Touch — 원격 제어</string>
+    <string name="a11y_description">Too-Touch는 페어링된 리모컨의 명령이 있을 때만 이 기기에서 탭, 스와이프, 스크롤, 입력을 하며, 스스로 동작하지 않습니다. 입력 중인 입력란의 텍스트, 설치된 앱 목록, 화면의 레이블(스와이프가 제대로 되었는지 확인하는 용도)을 읽습니다. 인터넷이나 개발자에게는 아무것도 전송되지 않으며, 데이터는 암호화되어 내 기기 간에만 전송됩니다. 이 기기가 화면 역할일 때만 작동합니다.</string>
 </resources>

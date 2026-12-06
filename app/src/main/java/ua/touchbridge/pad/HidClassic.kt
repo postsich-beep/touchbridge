@@ -85,7 +85,7 @@ class HidClassic(private val ctx: Context, private val prefs: Prefs, private val
                 if (stopped) { try { a.closeProfileProxy(BluetoothProfile.HID_DEVICE, proxy) } catch (_: Exception) {}; return }
                 val h = proxy as BluetoothHidDevice
                 hid = h
-                val sdp = BluetoothHidDeviceAppSdpSettings(BtNamePlan.NAME, "TouchBridge touchpad", "TouchBridge",
+                val sdp = BluetoothHidDeviceAppSdpSettings(BtNamePlan.NAME, "Too-Touch touchpad", "Too-Touch",
                     BluetoothHidDevice.SUBCLASS1_COMBO, Hid.DESCRIPTOR)
                 // QoS как у образцовой Bluetooth-мыши Google (WearMouse): задержка 11,25 мс — компьютер реже
                 // усыпляет канал и отчёты идут ровнее; не приняли — регистрируемся без пожеланий

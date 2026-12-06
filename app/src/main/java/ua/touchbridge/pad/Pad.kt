@@ -177,9 +177,9 @@ object Pad {
                 return
             } catch (e: VersionException) {
                 lastError = tr(
-                    "Разные версии TouchBridge. Обновите приложение на обоих устройствах",
-                    "Різні версії TouchBridge. Оновіть застосунок на обох пристроях",
-                    "Different TouchBridge versions. Update the app on both devices",
+                    "Разные версии Too-Touch. Обновите приложение на обоих устройствах",
+                    "Різні версії Too-Touch. Оновіть застосунок на обох пристроях",
+                    "Different Too-Touch versions. Update the app on both devices",
                 )
                 wanted = false
             } catch (e: Exception) {
@@ -253,8 +253,8 @@ object Pad {
         val m = (e.message ?: "").lowercase(java.util.Locale.ROOT)
         return when {
             e is VersionException -> tr("Версии приложения не совпадают — обновите оба устройства", "Версії застосунку не збігаються — оновіть обидва пристрої", "App versions differ — update both devices")
-            "timeout" in m || "timed out" in m -> tr("Устройство не ответило. Откройте на нём TouchBridge → «Экран»", "Пристрій не відповів. Відкрийте на ньому TouchBridge → «Екран»", "The device didn't answer. Open TouchBridge → “Screen” on it")
-            "refused" in m || "socket" in m || "read failed" in m || "connect" in m -> tr("Это не экран TouchBridge или он сейчас закрыт", "Це не екран TouchBridge або він зараз закритий", "This isn't a TouchBridge screen, or it is closed right now")
+            "timeout" in m || "timed out" in m -> tr("Устройство не ответило. Откройте на нём Too-Touch → «Экран»", "Пристрій не відповів. Відкрийте на ньому Too-Touch → «Екран»", "The device didn't answer. Open Too-Touch → “Screen” on it")
+            "refused" in m || "socket" in m || "read failed" in m || "connect" in m -> tr("Это не экран Too-Touch или он сейчас закрыт", "Це не екран Too-Touch або він зараз закритий", "This isn't a Too-Touch screen, or it is closed right now")
             else -> tr("Не удалось подключиться. Попробуйте ещё раз", "Не вдалося підключитися. Спробуйте ще раз", "Couldn't connect. Please try again")
         }
     }
@@ -392,9 +392,9 @@ object Pad {
                     1 -> setState(St.NEED_CODE, if (r.has()) trf("Неверный код, осталось попыток: {0}", "Невірний код, залишилось спроб: {0}", "Wrong code, attempts left: {0}", r.u8()) else msg)
                     2 -> setState(St.NEED_CODE, tr("Неверный код. На экране новый код", "Невірний код. На екрані новий код", "Wrong code. A new code is on the screen"))
                     3 -> { wanted = false; setState(St.FAILED, tr(
-                        "На экране откройте TouchBridge и нажмите «Подключить новую панель»",
-                        "На екрані відкрийте TouchBridge і натисніть «Підключити нову панель»",
-                        "On the screen device open TouchBridge and tap “Connect a new touchpad”",
+                        "На экране откройте Too-Touch и нажмите «Подключить новую панель»",
+                        "На екрані відкрийте Too-Touch і натисніть «Підключити нову панель»",
+                        "On the screen device open Too-Touch and tap “Connect a new touchpad”",
                     )); l.close("closed") }
                     else -> { wanted = false; setState(St.FAILED, msg); l.close("closed") }
                 }

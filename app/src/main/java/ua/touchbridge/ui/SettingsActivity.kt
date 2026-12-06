@@ -95,7 +95,7 @@ class SettingsActivity : Base() {
                         val i = Intent(android.provider.Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, android.net.Uri.parse("package:$packageName"))
                         startActivity(i)
                     } catch (_: Exception) {
-                        if (BuildConfig.STORE == "play") Ui.toast(this, tr("Найдите TouchBridge → «Без ограничений»", "Знайдіть TouchBridge → «Без обмежень»", "Find TouchBridge → “Unrestricted”"))
+                        if (BuildConfig.STORE == "play") Ui.toast(this, tr("Найдите Too-Touch → «Без ограничений»", "Знайдіть Too-Touch → «Без обмежень»", "Find Too-Touch → “Unrestricted”"))
                         try { startActivity(Intent(android.provider.Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS)) } catch (_: Exception) {}
                     }
                 })
@@ -197,7 +197,7 @@ class SettingsActivity : Base() {
             })
         }
         col.add(Ui.row(this, "check", tr("Политика конфиденциальности", "Політика конфіденційності", "Privacy policy"), null) { openUrl(ConsentActivity.PRIVACY_URL) })
-        col.add(Ui.row(this, "help", tr("Как пользоваться", "Як користуватися", "How to use"), null) { info("TouchBridge", Help.howItWorks + "\n\n" + Help.touchGestures + "\n\n" + Help.gestures + "\n\n" + Help.feedGestures + "\n\n" + Help.hidden) })
+        col.add(Ui.row(this, "help", tr("Как пользоваться", "Як користуватися", "How to use"), null) { info("Too-Touch", Help.howItWorks + "\n\n" + Help.touchGestures + "\n\n" + Help.gestures + "\n\n" + Help.feedGestures + "\n\n" + Help.hidden) })
         col.add(Ui.row(this, "lab", tr("Исходный код и вопросы", "Вихідний код і питання", "Source code and issues"), "GitHub") { openUrl(repoUrl()) })
         col.add(footer())
         setContentView(Ui.scroll(this, col))
@@ -214,7 +214,7 @@ class SettingsActivity : Base() {
         val d = resources.displayMetrics
         val text = log.dump("${BuildConfig.VERSION_NAME} ${Build.MODEL} sdk=${Build.VERSION.SDK_INT} ${(d.widthPixels / d.density).toInt()}x${(d.heightPixels / d.density).toInt()}dp")
         val send = Intent(Intent.ACTION_SEND).setType("text/plain")
-            .putExtra(Intent.EXTRA_SUBJECT, "TouchBridge gestures")
+            .putExtra(Intent.EXTRA_SUBJECT, "Too-Touch gestures")
             .putExtra(Intent.EXTRA_TEXT, if (text.length > 400_000) text.takeLast(400_000) else text)
         try { startActivity(Intent.createChooser(send, tr("Отправить запись", "Надіслати запис", "Send recording"))) } catch (_: Exception) {}
     }

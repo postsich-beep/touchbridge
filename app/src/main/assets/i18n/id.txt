@@ -1,7 +1,7 @@
-# TouchBridge: английский текст TAB перевод (id)
+# Too-Touch: английский текст TAB перевод (id)
 \n\nPro: 3 fingers ↑ ↓ ← → — windows and desktops · 4 fingers — your own actions · pinch — zoom · three-finger tap — middle click	\n\nPro: 3 jari ↑ ↓ ← → — jendela dan desktop · 4 jari — tindakan Anda sendiri · cubit — zoom · ketuk tiga jari — klik tengah
 1 finger — pointer · tap — click\nTwo-finger tap — right click\nTwo fingers — scroll\nTap twice and slide — drag	1 jari — kursor · ketuk — klik\nKetuk dua jari — klik kanan\nDua jari — gulir\nKetuk dua kali lalu geser — seret
-1. Install TouchBridge on both devices (any Android phone or tablet).\n2. On the one you want to control, choose “Screen” and enable the control service.\n3. On the other, choose “Touchpad” — it finds the screen over Bluetooth or Wi‑Fi.\n4. Enter the code shown on the screen. Next time just open the app on both.	1. Instal TouchBridge di kedua perangkat (ponsel atau tablet Android apa pun).\n2. Di perangkat yang ingin dikendalikan, pilih “Layar” dan aktifkan layanan kontrol.\n3. Di perangkat lainnya, pilih “Touchpad” — touchpad akan menemukan layar melalui Bluetooth atau Wi‑Fi.\n4. Masukkan kode yang ditampilkan di layar. Selanjutnya cukup buka aplikasi di kedua perangkat.
+1. Install Too-Touch on both devices (any Android phone or tablet).\n2. On the one you want to control, choose “Screen” and enable the control service.\n3. On the other, choose “Touchpad” — it finds the screen over Bluetooth or Wi‑Fi.\n4. Enter the code shown on the screen. Next time just open the app on both.	1. Instal Too-Touch di kedua perangkat (ponsel atau tablet Android apa pun).\n2. Di perangkat yang ingin dikendalikan, pilih “Layar” dan aktifkan layanan kontrol.\n3. Di perangkat lainnya, pilih “Touchpad” — touchpad akan menemukan layar melalui Bluetooth atau Wi‑Fi.\n4. Masukkan kode yang ditampilkan di layar. Selanjutnya cukup buka aplikasi di kedua perangkat.
 2 fingers: short flick ↑↓ — one step, slide — content follows\nflick → — back · ← — forward · pinch — zoom	2 jari: geser cepat singkat ↑↓ — satu langkah, geser perlahan — konten mengikuti\ngeser cepat → — kembali · ← — maju · cubit — zoom
 2 zones	2 zona
 3- and 4-finger gestures are in Pro	Gestur 3 dan 4 jari tersedia di Pro
@@ -10,12 +10,12 @@
 A new version is available	Versi baru tersedia
 A ring where you tap	Lingkaran di tempat Anda mengetuk
 Acceleration	Akselerasi
-Accessibility → TouchBridge → On	Aksesibilitas → TouchBridge → Aktif
+Accessibility → Too-Touch → On	Aksesibilitas → Too-Touch → Aktif
 Add and remove like quick-settings tiles	Tambahkan dan hapus seperti kartu Setelan Cepat
 Add to bottom	Tambahkan ke bawah
 Add to top	Tambahkan ke atas
 Allow	Izinkan
-Allow TouchBridge to control this device	Izinkan TouchBridge mengendalikan perangkat ini
+Allow Too-Touch to control this device	Izinkan Too-Touch mengendalikan perangkat ini
 Allow access to nearby devices — without it the phone can't act as a Bluetooth mouse.	Izinkan akses ke perangkat di sekitar — tanpanya ponsel tidak bisa menjadi mouse Bluetooth.
 Allow finding devices	Izinkan mencari perangkat
 Allowed touchpads	Touchpad yang diizinkan
@@ -100,7 +100,7 @@ Detect from its name	Deteksi dari namanya
 Dictate	Dikte
 Didn't catch that, try again	Tidak terdengar jelas, coba lagi
 Didn't work	Tidak berhasil
-Different TouchBridge versions. Update the app on both devices	Versi TouchBridge berbeda. Update aplikasi di kedua perangkat
+Different Too-Touch versions. Update the app on both devices	Versi Too-Touch berbeda. Update aplikasi di kedua perangkat
 Dim screen	Redupkan layar
 Disconnect	Putuskan
 Disconnect the remote from “{0}”?	Putuskan remote dari “{0}”?
@@ -123,8 +123,8 @@ Faster	Lebih cepat
 Feed	Feed
 Feedback for clicks and gestures	Respons untuk klik dan gestur
 Find	Temukan
-Find TouchBridge → On → Allow, then press Back	Cari TouchBridge → Aktif → Izinkan, lalu tekan Kembali
-Find TouchBridge → “Unrestricted”	Cari TouchBridge → “Tidak dibatasi”
+Find Too-Touch → On → Allow, then press Back	Cari Too-Touch → Aktif → Izinkan, lalu tekan Kembali
+Find Too-Touch → “Unrestricted”	Cari Too-Touch → “Tidak dibatasi”
 Find a screen to control	Temukan layar untuk dikendalikan
 Find another…	Cari yang lain…
 First tap a text field on the screen	Ketuk kolom teks di layar terlebih dahulu
@@ -229,7 +229,7 @@ Not now	Lain kali
 Not showing up?	Tidak muncul?
 Nothing	Tidak ada
 Nothing (mode ③ only)	Tidak ada (hanya mode ③)
-Nothing found. On the other device tap “Make visible” in TouchBridge, then tap “Search again” here.	Tidak ditemukan apa pun. Di perangkat lain, ketuk “Jadikan terlihat” di TouchBridge, lalu ketuk “Cari lagi” di sini.
+Nothing found. On the other device tap “Make visible” in Too-Touch, then tap “Search again” here.	Tidak ditemukan apa pun. Di perangkat lain, ketuk “Jadikan terlihat” di Too-Touch, lalu ketuk “Cari lagi” di sini.
 Nothing goes to the internet or to the developer. Data travels only between your devices, encrypted. You can turn it off at any time in Settings → Accessibility.	Tidak ada yang dikirim ke internet atau ke developer. Data hanya berpindah antar-perangkat Anda, dalam bentuk terenkripsi. Anda dapat menonaktifkannya kapan saja di Setelan → Aksesibilitas.
 Notifs	Notifikasi
 Off	Nonaktif
@@ -246,14 +246,14 @@ On the computer, Mac or TV open Bluetooth settings → “Add device” and pick
 On the computer, remove “{0}” from Bluetooth devices if you haven't yet	Di komputer, hapus “{0}” dari perangkat Bluetooth jika belum
 On the computer: Settings → Bluetooth & devices (Windows 10: Devices) → “Add device” → Bluetooth	Di komputer: Pengaturan → Bluetooth & perangkat (Windows 10: Perangkat) → “Tambahkan perangkat” → Bluetooth
 On the computer: Settings → Devices → “Add Bluetooth or other device” → Bluetooth (Windows 11: Bluetooth & devices → “Add device”)	Di komputer: Pengaturan → Perangkat → “Tambahkan Bluetooth atau perangkat lain” → Bluetooth (Windows 11: Bluetooth & perangkat → “Tambahkan perangkat”)
-On the other device open TouchBridge → “Screen”. It shows its name and becomes visible. The screen will ask for a one-time code.	Di perangkat lain, buka TouchBridge → “Layar”. Perangkat itu akan menampilkan namanya dan menjadi terlihat. Layar akan meminta kode sekali pakai.
+On the other device open Too-Touch → “Screen”. It shows its name and becomes visible. The screen will ask for a one-time code.	Di perangkat lain, buka Too-Touch → “Layar”. Perangkat itu akan menampilkan namanya dan menjadi terlihat. Layar akan meminta kode sekali pakai.
 On the phone the request may come as a notification — tap it. After that the computer connects by itself whenever you open this screen.	Permintaan di ponsel bisa datang sebagai notifikasi — ketuk notifikasinya. Setelah itu komputer terhubung sendiri setiap kali Anda membuka layar ini.
-On the screen device open TouchBridge and tap “Connect a new touchpad”	Di perangkat layar, buka TouchBridge dan ketuk “Hubungkan touchpad baru”
+On the screen device open Too-Touch and tap “Connect a new touchpad”	Di perangkat layar, buka Too-Touch dan ketuk “Hubungkan touchpad baru”
 One purchase, forever, on all your devices with this Google account.	Sekali beli, untuk selamanya, di semua perangkat Anda dengan akun Google ini.
 One-time purchase	Pembelian satu kali
 Only with the ⟳ button	Hanya dengan tombol ⟳
-Open TouchBridge and allow control	Buka TouchBridge dan izinkan kontrol
-Open TouchBridge on the screen device	Buka TouchBridge di perangkat layar
+Open Too-Touch and allow control	Buka Too-Touch dan izinkan kontrol
+Open Too-Touch on the screen device	Buka Too-Touch di perangkat layar
 Open app info → ⋮ → “Allow restricted settings”	Buka Info aplikasi → ⋮ → “Izinkan setelan terbatas”
 Open my role on start	Buka peran saya saat dimulai
 Open settings	Buka setelan
@@ -358,7 +358,7 @@ System	Sistem
 TV	TV
 TWO ZONES	DUA ZONA
 Tap a tile to remove or add it. Hold and drag to reorder. Up to 6 tiles per row.	Ketuk kartu untuk menghapus atau menambahkannya. Tahan dan tarik untuk mengubah urutan. Maksimal 6 kartu per baris.
-Tap and allow TouchBridge autostart	Ketuk dan izinkan mulai otomatis untuk TouchBridge
+Tap and allow Too-Touch autostart	Ketuk dan izinkan mulai otomatis untuk Too-Touch
 Tap center	Ketuk tengah
 Tap to click	Ketuk untuk klik
 Tap to customize	Ketuk untuk menyesuaikan
@@ -370,11 +370,11 @@ Text	Teks
 Text for the computer	Teks untuk komputer
 Text on the screen	Teks di layar
 The Feed tile opens	Kartu “Feed” membuka
-The accessibility service lets TouchBridge tap and scroll for you: move the cursor, click, scroll, type. Nothing goes to the internet — only to your touchpad.\n\nOpen Settings → Accessibility → Downloaded/Installed services → TouchBridge → On.\n\nIf the switch is greyed out (Android 13+): Settings → Apps → TouchBridge → ⋮ top right → “Allow restricted settings”, then enable the service again.	Layanan aksesibilitas memungkinkan TouchBridge mengetuk dan menggulir untuk Anda: menggerakkan kursor, mengklik, menggulir, mengetik. Tidak ada yang dikirim ke internet — hanya ke touchpad Anda.\n\nBuka Setelan → Aksesibilitas → Aplikasi yang didownload/Layanan terinstal → TouchBridge → Aktif.\n\nJika tombol berwarna abu-abu (Android 13+): Setelan → Aplikasi → TouchBridge → ⋮ di kanan atas → “Izinkan setelan terbatas”, lalu aktifkan layanan lagi.
+The accessibility service lets Too-Touch tap and scroll for you: move the cursor, click, scroll, type. Nothing goes to the internet — only to your touchpad.\n\nOpen Settings → Accessibility → Downloaded/Installed services → Too-Touch → On.\n\nIf the switch is greyed out (Android 13+): Settings → Apps → Too-Touch → ⋮ top right → “Allow restricted settings”, then enable the service again.	Layanan aksesibilitas memungkinkan Too-Touch mengetuk dan menggulir untuk Anda: menggerakkan kursor, mengklik, menggulir, mengetik. Tidak ada yang dikirim ke internet — hanya ke touchpad Anda.\n\nBuka Setelan → Aksesibilitas → Aplikasi yang didownload/Layanan terinstal → Too-Touch → Aktif.\n\nJika tombol berwarna abu-abu (Android 13+): Setelan → Aplikasi → Too-Touch → ⋮ di kanan atas → “Izinkan setelan terbatas”, lalu aktifkan layanan lagi.
 The address and port are shown on the Screen page (Wi‑Fi line).	Alamat dan port ditampilkan di halaman “Layar” (baris Wi‑Fi).
 The computer connects by itself as soon as it is on and its Bluetooth works. It usually takes a few seconds.	Komputer terhubung sendiri begitu menyala dan Bluetooth-nya aktif. Biasanya butuh beberapa detik.
 The computer didn't accept the phone	Komputer tidak menerima ponsel
-The device didn't answer. Open TouchBridge → “Screen” on it	Perangkat tidak merespons. Buka TouchBridge → “Layar” di perangkat tersebut
+The device didn't answer. Open Too-Touch → “Screen” on it	Perangkat tidak merespons. Buka Too-Touch → “Layar” di perangkat tersebut
 The field does not accept text	Kolom tidak menerima teks
 The field has no Enter action	Kolom tidak memiliki tindakan Enter
 The phone becomes its Bluetooth mouse and keyboard	Ponsel menjadi mouse dan keyboard Bluetooth-nya
@@ -389,7 +389,7 @@ This device as the screen	Perangkat ini sebagai layar
 This device becomes a touchpad and remote in your hand.	Perangkat ini menjadi touchpad dan remote di tangan Anda.
 This device is not in Screen role	Perangkat ini tidak dalam peran Layar
 This device will be controlled. Place it where it's easy to watch.	Perangkat ini akan dikendalikan. Letakkan di tempat yang nyaman untuk ditonton.
-This isn't a TouchBridge screen, or it is closed right now	Ini bukan layar TouchBridge, atau layar sedang ditutup
+This isn't a Too-Touch screen, or it is closed right now	Ini bukan layar Too-Touch, atau layar sedang ditutup
 This phone does not support Bluetooth mouse mode ({0})	Ponsel ini tidak mendukung mode mouse Bluetooth ({0})
 This phone's Back = Back on the screen	Kembali di ponsel ini = Kembali di layar
 This phone's name: {0}	Nama ponsel ini: {0}
@@ -408,14 +408,14 @@ Tiles	Kartu
 Tip	Tips
 Top bar	Panel atas
 Top tile rows	Baris kartu atas
-TouchBridge Pro — more gestures	TouchBridge Pro — lebih banyak gestur
-TouchBridge updated to 	TouchBridge diupdate ke versi 
-TouchBridge uses the Accessibility Service to tap, swipe, scroll and type on this device — only on commands from your paired remote. It never acts on its own.	TouchBridge menggunakan layanan aksesibilitas untuk mengetuk, menggeser, menggulir, dan mengetik di perangkat ini — hanya atas perintah dari remote Anda yang telah disambungkan. TouchBridge tidak pernah bertindak sendiri.
+Too-Touch Pro — more gestures	Too-Touch Pro — lebih banyak gestur
+Too-Touch updated to 	Too-Touch diupdate ke versi 
+Too-Touch uses the Accessibility Service to tap, swipe, scroll and type on this device — only on commands from your paired remote. It never acts on its own.	Too-Touch menggunakan layanan aksesibilitas untuk mengetuk, menggeser, menggulir, dan mengetik di perangkat ini — hanya atas perintah dari remote Anda yang telah disambungkan. Too-Touch tidak pernah bertindak sendiri.
 Touchpad	Touchpad
 Touchpad connected	Touchpad terhubung
 Trackpad for a computer	Trackpad untuk komputer
 Try again	Coba lagi
-Try again and confirm the request on both screens.\n\nIf it fails again:\n1. On the computer, remove “{0}” and “TouchBridge” from Bluetooth devices, if listed.\n2. On the phone, unpair “{1}”, if paired.\n3. Add “TouchBridge” on the computer again.	Coba lagi dan konfirmasi permintaan di kedua layar.\n\nJika gagal lagi:\n1. Di komputer, hapus “{0}” dan “TouchBridge” dari perangkat Bluetooth, jika ada.\n2. Di ponsel, batalkan penyambungan dengan “{1}”, jika ada.\n3. Tambahkan “TouchBridge” di komputer lagi.
+Try again and confirm the request on both screens.\n\nIf it fails again:\n1. On the computer, remove “{0}” and “Too-Touch” from Bluetooth devices, if listed.\n2. On the phone, unpair “{1}”, if paired.\n3. Add “Too-Touch” on the computer again.	Coba lagi dan konfirmasi permintaan di kedua layar.\n\nJika gagal lagi:\n1. Di komputer, hapus “{0}” dan “Too-Touch” dari perangkat Bluetooth, jika ada.\n2. Di ponsel, batalkan penyambungan dengan “{1}”, jika ada.\n3. Tambahkan “Too-Touch” di komputer lagi.
 Try again or use the other connection method.	Coba lagi atau gunakan cara koneksi yang lain.
 Turn it on below — it is required	Aktifkan di bawah — ini wajib
 Turn on	Aktifkan
@@ -463,7 +463,7 @@ Windows may show its own notification about a new device “{0}” — then just
 Wi‑Fi connections	Koneksi Wi‑Fi
 Wrong code, attempts left: {0}	Kode salah, sisa percobaan: {0}
 Wrong code. A new code is on the screen	Kode salah. Kode baru ada di layar
-Xiaomi/Redmi/POCO may stop apps in the background. To keep the screen ready:\n• Security → Permissions → Autostart → TouchBridge — on;\n• Settings → Apps → TouchBridge → Battery saver → No restrictions;\n• In Recents, pull the TouchBridge card down and lock it.	Xiaomi/Redmi/POCO dapat menghentikan aplikasi di latar belakang. Agar layar selalu siap:\n• Keamanan → Izin → Mulai otomatis → TouchBridge — aktif;\n• Setelan → Aplikasi → TouchBridge → Penghemat baterai → Tidak ada batasan;\n• Di Terbaru, tarik kartu TouchBridge ke bawah lalu kunci.
+Xiaomi/Redmi/POCO may stop apps in the background. To keep the screen ready:\n• Security → Permissions → Autostart → Too-Touch — on;\n• Settings → Apps → Too-Touch → Battery saver → No restrictions;\n• In Recents, pull the Too-Touch card down and lock it.	Xiaomi/Redmi/POCO dapat menghentikan aplikasi di latar belakang. Agar layar selalu siap:\n• Keamanan → Izin → Mulai otomatis → Too-Touch — aktif;\n• Setelan → Aplikasi → Too-Touch → Penghemat baterai → Tidak ada batasan;\n• Di Terbaru, tarik kartu Too-Touch ke bawah lalu kunci.
 Xiaomi: autostart	Xiaomi: mulai otomatis
 You have the latest version	Anda menggunakan versi terbaru
 Your phone as a Bluetooth trackpad and keyboard	Ponsel Anda sebagai trackpad dan keyboard Bluetooth
@@ -477,7 +477,7 @@ flipped while the screen was off: {0}	video yang dilewati saat layar mati: {0}
 link {0} ms	koneksi {0} md
 macOS, Windows, Linux and TV profiles — your own action for each gesture	Profil macOS, Windows, Linux, dan TV — tindakan Anda sendiri untuk setiap gestur
 ms	ms
-no TouchBridge screen	bukan layar TouchBridge
+no Too-Touch screen	bukan layar Too-Touch
 on-screen labels, to check that a swipe worked — this stays on this device.	label di layar, untuk memeriksa apakah geseran berhasil — data ini tetap di perangkat ini.
 reports/s {0} · ack {1} ms · retries {2}	laporan/dtk {0} · respons {1} md · ulang {2}
 the list of installed apps, so you can open them from the remote;	daftar aplikasi terinstal, agar Anda bisa membukanya dari remote;

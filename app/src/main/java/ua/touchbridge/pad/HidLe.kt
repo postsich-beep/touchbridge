@@ -34,7 +34,7 @@ import java.util.IdentityHashMap
 /**
  * Телефон — Bluetooth LE-мышь и клавиатура (HID over GATT, 1.3), основной способ режима «Компьютер».
  *
- * Как подключается: телефон объявляет себя устройством со службой HID под именем «TouchBridge». На компьютере
+ * Как подключается: телефон объявляет себя устройством со службой HID под именем «Too-Touch». На компьютере
  * «Добавить устройство → Bluetooth» показывает его в списке; компьютер подключается, просит сопряжение
  * (подтвердить на обоих экранах), читает описание отчётов и подписывается на них — с этого момента это мышь.
  * Дальше Windows, macOS и Android TV сами переподключают сопряжённую BLE-мышь, как только она снова
@@ -156,7 +156,7 @@ class HidLe(ctx: Context, private val prefs: Prefs, private val out: Handler, pr
     private fun advertise() {
         if (stopped || !Gatt.ready || host != null || advertising) return
         val a = Bt.adapter(app) ?: return
-        // имя «TouchBridge» Android ставит не мгновенно: объявление берёт текущее имя, подождём до 2 с
+        // имя «Too-Touch» Android ставит не мгновенно: объявление берёт текущее имя, подождём до 2 с
         if (withName && a.name != BtNamePlan.NAME && nameWait < 10) {
             nameWait++
             main.postDelayed({ advertise() }, 200)
@@ -170,7 +170,7 @@ class HidLe(ctx: Context, private val prefs: Prefs, private val out: Handler, pr
             .setTimeout(0)
             .build()
         // первое сопряжение (ни один компьютер ещё не подписывался) — с маяком Swift Pair: Windows сам предложит
-        // подключить «TouchBridge». Имя — в том же пакете, если помещается (Windows читает его только оттуда),
+        // подключить «Too-Touch». Имя — в том же пакете, если помещается (Windows читает его только оттуда),
         // иначе — в ответе на активный поиск (его делает окно «Добавить устройство»).
         val swift = Gatt.ccc.isEmpty()
         val nameInData = withName && HidGatt.nameFitsAdv(a.name ?: "", swift)

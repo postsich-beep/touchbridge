@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="service_label">TouchBridge — kontrol jarak jauh</string>
-    <string name="a11y_description">TouchBridge mengetuk, menggeser, menggulir, dan mengetik di perangkat ini — hanya atas perintah dari remote Anda yang telah disambungkan; TouchBridge tidak pernah bertindak sendiri. TouchBridge membaca teks di kolom tempat Anda mengetik, daftar aplikasi terinstal, dan label di layar (untuk memeriksa apakah geseran berhasil). Tidak ada yang dikirim ke internet atau ke developer: data hanya berpindah antar-perangkat Anda, dalam bentuk terenkripsi. Hanya berfungsi saat perangkat ini dalam peran Layar.</string>
+    <string name="service_label">Too-Touch — kontrol jarak jauh</string>
+    <string name="a11y_description">Too-Touch mengetuk, menggeser, menggulir, dan mengetik di perangkat ini — hanya atas perintah dari remote Anda yang telah disambungkan; Too-Touch tidak pernah bertindak sendiri. Too-Touch membaca teks di kolom tempat Anda mengetik, daftar aplikasi terinstal, dan label di layar (untuk memeriksa apakah geseran berhasil). Tidak ada yang dikirim ke internet atau ke developer: data hanya berpindah antar-perangkat Anda, dalam bentuk terenkripsi. Hanya berfungsi saat perangkat ini dalam peran Layar.</string>
 </resources>
