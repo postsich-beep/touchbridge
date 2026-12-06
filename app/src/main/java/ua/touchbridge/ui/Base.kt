@@ -31,7 +31,7 @@ abstract class Base : Activity() {
         val last = prefs.lastRunVersion
         if (last != BuildConfig.VERSION_CODE) {
             if (last != 0 && last < BuildConfig.VERSION_CODE) {
-                Ui.toast(this, tr("TouchBridge обновлён до версии ", "TouchBridge оновлено до версії ", "TouchBridge updated to ") + BuildConfig.VERSION_NAME)
+                Ui.toast(this, tr("Too-Touch обновлён до версии ", "Too-Touch оновлено до версії ", "Too-Touch updated to ") + BuildConfig.VERSION_NAME)
             }
             prefs.lastRunVersion = BuildConfig.VERSION_CODE
         }
@@ -107,7 +107,7 @@ abstract class Base : Activity() {
     }
 
     /** Подпись внизу экранов: версия и ссылка на исходники. */
-    fun footer(): TextView = Ui.text(this, "TouchBridge " + BuildConfig.VERSION_NAME + " · GitHub", 12f, C.FAINT).apply {
+    fun footer(): TextView = Ui.text(this, "Too-Touch " + BuildConfig.VERSION_NAME + " · GitHub", 12f, C.FAINT).apply {
         gravity = Gravity.CENTER
         setPadding(0, dpi(20f), 0, dpi(8f))
         setOnClickListener { openUrl(repoUrl()) }

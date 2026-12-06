@@ -184,7 +184,7 @@ class HidGattTest {
     }
 
     @Test fun phoneNameDuringComputerMode() {
-        // вход: запомнить настоящее имя и назваться TouchBridge
+        // вход: запомнить настоящее имя и назваться Too-Touch
         assertEquals("Redmi Note 12" to BtNamePlan.NAME, BtNamePlan.enter("Redmi Note 12", ""))
         // второй вход (имя уже сменено) не затирает сохранённое
         assertEquals("Redmi Note 12" to null, BtNamePlan.enter(BtNamePlan.NAME, "Redmi Note 12"))
@@ -202,12 +202,21 @@ class HidGattTest {
 
     /** Android меняет имя с задержкой: быстрый выход сразу после входа и вход сразу после выхода. */
     @Test fun phoneNameRacesWithSlowRename() {
-        // вышли, пока смена на TouchBridge ещё не применилась: поставить настоящее имя ещё раз
+        // вышли, пока смена на Too-Touch ещё не применилась: поставить настоящее имя ещё раз
         assertEquals("" to "Redmi Note 12", BtNamePlan.leave("Redmi Note 12", "Redmi Note 12"))
-        // вошли снова, пока возврат имени ещё не применился: Android отдаёт «TouchBridge», сохранённого нет
+        // вошли снова, пока возврат имени ещё не применился: Android отдаёт «Too-Touch», сохранённого нет
         assertEquals("Redmi Note 12" to BtNamePlan.NAME, BtNamePlan.enter(BtNamePlan.NAME, "", recent = "Redmi Note 12"))
-        // без недавнего возврата «TouchBridge» — это и есть имя телефона
+        // без недавнего возврата «Too-Touch» — это и есть имя телефона
         assertEquals("" to null, BtNamePlan.enter(BtNamePlan.NAME, ""))
+    }
+
+    /** Переименование приложения: телефон, оставшийся под старым именем «TouchBridge», получает имя назад. */
+    @Test fun phoneNameFromTheOldAppName() {
+        assertEquals("Too-Touch", BtNamePlan.NAME)
+        // старую версию закрыли посреди экрана компьютера: телефон называется «TouchBridge», настоящее имя сохранено
+        assertEquals("" to "Redmi Note 12", BtNamePlan.leave("TouchBridge", "Redmi Note 12"))
+        // а если сразу открыли экран компьютера — сменить на новое имя, сохранённое не терять
+        assertEquals("Redmi Note 12" to BtNamePlan.NAME, BtNamePlan.enter("TouchBridge", "Redmi Note 12"))
     }
 
     /** Шаг отчётов движения равен интервалу связи LE: в каждый обмен с компьютером — ровно один отчёт. */
@@ -243,7 +252,7 @@ class HidGattTest {
         assertEquals(400, sum)
     }
 
-    /** Swift Pair: имя должно быть в том же пакете объявления, что и маяк, — проверяем, что «TouchBridge» влезает. */
+    /** Swift Pair: имя должно быть в том же пакете объявления, что и маяк, — проверяем, что «Too-Touch» влезает. */
     @Test fun swiftPairBeaconLeavesRoomForTheName() {
         assertEquals(0x0006, HidGatt.MS_COMPANY)
         assertArrayEquals(byteArrayOf(0x03, 0x00, 0x80.toByte()), HidGatt.SWIFT_PAIR)

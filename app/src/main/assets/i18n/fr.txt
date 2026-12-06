@@ -1,7 +1,7 @@
-# TouchBridge: английский текст TAB перевод (fr)
+# Too-Touch: английский текст TAB перевод (fr)
 \n\nPro: 3 fingers ↑ ↓ ← → — windows and desktops · 4 fingers — your own actions · pinch — zoom · three-finger tap — middle click	\n\nPro : 3 doigts ↑ ↓ ← → — fenêtres et bureaux · 4 doigts — vos propres actions · pincer — zoom · appui à trois doigts — clic central
 1 finger — pointer · tap — click\nTwo-finger tap — right click\nTwo fingers — scroll\nTap twice and slide — drag	1 doigt — pointeur · appui — clic\nAppui à deux doigts — clic droit\nDeux doigts — défiler\nAppuyez deux fois et glissez — glisser-déposer
-1. Install TouchBridge on both devices (any Android phone or tablet).\n2. On the one you want to control, choose “Screen” and enable the control service.\n3. On the other, choose “Touchpad” — it finds the screen over Bluetooth or Wi‑Fi.\n4. Enter the code shown on the screen. Next time just open the app on both.	1. Installez TouchBridge sur les deux appareils (n'importe quel téléphone ou tablette Android).\n2. Sur celui à contrôler, choisissez « Écran » et activez le service de contrôle.\n3. Sur l'autre, choisissez « Pavé tactile » — il trouve l'écran via Bluetooth ou Wi‑Fi.\n4. Saisissez le code affiché sur l'écran. La prochaine fois, ouvrez simplement l'appli sur les deux.
+1. Install Too-Touch on both devices (any Android phone or tablet).\n2. On the one you want to control, choose “Screen” and enable the control service.\n3. On the other, choose “Touchpad” — it finds the screen over Bluetooth or Wi‑Fi.\n4. Enter the code shown on the screen. Next time just open the app on both.	1. Installez Too-Touch sur les deux appareils (n'importe quel téléphone ou tablette Android).\n2. Sur celui à contrôler, choisissez « Écran » et activez le service de contrôle.\n3. Sur l'autre, choisissez « Pavé tactile » — il trouve l'écran via Bluetooth ou Wi‑Fi.\n4. Saisissez le code affiché sur l'écran. La prochaine fois, ouvrez simplement l'appli sur les deux.
 2 fingers: short flick ↑↓ — one step, slide — content follows\nflick → — back · ← — forward · pinch — zoom	2 doigts : petit glissement ↑↓ — un cran, glisser — le contenu suit\nglissement → — retour · ← — avancer · pincer — zoom
 2 zones	2 zones
 3- and 4-finger gestures are in Pro	Les gestes à 3 et 4 doigts font partie de Pro
@@ -10,12 +10,12 @@
 A new version is available	Une nouvelle version est disponible
 A ring where you tap	Un cercle à l'endroit de l'appui
 Acceleration	Accélération
-Accessibility → TouchBridge → On	Accessibilité → TouchBridge → Activer
+Accessibility → Too-Touch → On	Accessibilité → Too-Touch → Activer
 Add and remove like quick-settings tiles	Ajoutez et retirez comme dans les Réglages rapides
 Add to bottom	Ajouter en bas
 Add to top	Ajouter en haut
 Allow	Autoriser
-Allow TouchBridge to control this device	Autorisez TouchBridge à contrôler cet appareil
+Allow Too-Touch to control this device	Autorisez Too-Touch à contrôler cet appareil
 Allow access to nearby devices — without it the phone can't act as a Bluetooth mouse.	Autorisez l'accès aux appareils à proximité : sans cela, le téléphone ne peut pas servir de souris Bluetooth.
 Allow finding devices	Autoriser la recherche d'appareils
 Allowed touchpads	Pavés tactiles autorisés
@@ -100,7 +100,7 @@ Detect from its name	Détecter d'après le nom
 Dictate	Dicter
 Didn't catch that, try again	Je n'ai pas compris, réessayez
 Didn't work	Échec
-Different TouchBridge versions. Update the app on both devices	Versions de TouchBridge différentes. Mettez à jour l'appli sur les deux appareils
+Different Too-Touch versions. Update the app on both devices	Versions de Too-Touch différentes. Mettez à jour l'appli sur les deux appareils
 Dim screen	Assombrir l'écran
 Disconnect	Déconnecter
 Disconnect the remote from “{0}”?	Déconnecter la télécommande de « {0} » ?
@@ -123,8 +123,8 @@ Faster	Plus rapide
 Feed	Fil
 Feedback for clicks and gestures	Retour haptique des clics et des gestes
 Find	Rechercher
-Find TouchBridge → On → Allow, then press Back	Trouvez TouchBridge → Activer → Autoriser, puis appuyez sur Retour
-Find TouchBridge → “Unrestricted”	Trouvez TouchBridge → « Sans restriction »
+Find Too-Touch → On → Allow, then press Back	Trouvez Too-Touch → Activer → Autoriser, puis appuyez sur Retour
+Find Too-Touch → “Unrestricted”	Trouvez Too-Touch → « Sans restriction »
 Find a screen to control	Trouvez un écran à contrôler
 Find another…	En trouver un autre…
 First tap a text field on the screen	Appuyez d'abord sur un champ de texte à l'écran
@@ -229,7 +229,7 @@ Not now	Pas maintenant
 Not showing up?	Il n'apparaît pas ?
 Nothing	Rien
 Nothing (mode ③ only)	Rien (mode ③ uniquement)
-Nothing found. On the other device tap “Make visible” in TouchBridge, then tap “Search again” here.	Aucun résultat. Sur l'autre appareil, appuyez sur « Rendre visible » dans TouchBridge, puis ici sur « Rechercher à nouveau ».
+Nothing found. On the other device tap “Make visible” in Too-Touch, then tap “Search again” here.	Aucun résultat. Sur l'autre appareil, appuyez sur « Rendre visible » dans Too-Touch, puis ici sur « Rechercher à nouveau ».
 Nothing goes to the internet or to the developer. Data travels only between your devices, encrypted. You can turn it off at any time in Settings → Accessibility.	Rien n'est envoyé sur Internet ni au développeur. Les données circulent uniquement entre vos appareils, chiffrées. Vous pouvez désactiver le service à tout moment dans Paramètres → Accessibilité.
 Notifs	Notifs
 Off	Désactivé
@@ -246,14 +246,14 @@ On the computer, Mac or TV open Bluetooth settings → “Add device” and pick
 On the computer, remove “{0}” from Bluetooth devices if you haven't yet	Sur l'ordinateur, supprimez « {0} » des appareils Bluetooth si ce n'est pas déjà fait
 On the computer: Settings → Bluetooth & devices (Windows 10: Devices) → “Add device” → Bluetooth	Sur l'ordinateur : Paramètres → Bluetooth et appareils (Windows 10 : Périphériques) → « Ajouter un appareil » → Bluetooth
 On the computer: Settings → Devices → “Add Bluetooth or other device” → Bluetooth (Windows 11: Bluetooth & devices → “Add device”)	Sur l'ordinateur : Paramètres → Périphériques → « Ajouter un appareil Bluetooth ou un autre appareil » → Bluetooth (Windows 11 : Bluetooth et appareils → « Ajouter un appareil »)
-On the other device open TouchBridge → “Screen”. It shows its name and becomes visible. The screen will ask for a one-time code.	Sur l'autre appareil, ouvrez TouchBridge → « Écran ». Il affiche son nom et devient visible. L'écran demandera un code à usage unique.
+On the other device open Too-Touch → “Screen”. It shows its name and becomes visible. The screen will ask for a one-time code.	Sur l'autre appareil, ouvrez Too-Touch → « Écran ». Il affiche son nom et devient visible. L'écran demandera un code à usage unique.
 On the phone the request may come as a notification — tap it. After that the computer connects by itself whenever you open this screen.	Sur le téléphone, la demande peut arriver sous forme de notification : touchez-la. Ensuite, l'ordinateur se connecte tout seul dès que vous ouvrez cet écran.
-On the screen device open TouchBridge and tap “Connect a new touchpad”	Sur l'appareil écran, ouvrez TouchBridge et appuyez sur « Connecter un nouveau pavé tactile »
+On the screen device open Too-Touch and tap “Connect a new touchpad”	Sur l'appareil écran, ouvrez Too-Touch et appuyez sur « Connecter un nouveau pavé tactile »
 One purchase, forever, on all your devices with this Google account.	Un seul achat, pour toujours, sur tous vos appareils associés à ce compte Google.
 One-time purchase	Achat unique
 Only with the ⟳ button	Uniquement avec le bouton ⟳
-Open TouchBridge and allow control	Ouvrez TouchBridge et autorisez le contrôle
-Open TouchBridge on the screen device	Ouvrez TouchBridge sur l'appareil écran
+Open Too-Touch and allow control	Ouvrez Too-Touch et autorisez le contrôle
+Open Too-Touch on the screen device	Ouvrez Too-Touch sur l'appareil écran
 Open app info → ⋮ → “Allow restricted settings”	Ouvrez Infos sur l'appli → ⋮ → « Autoriser les paramètres restreints »
 Open my role on start	Ouvrir mon rôle au démarrage
 Open settings	Ouvrir les paramètres
@@ -358,7 +358,7 @@ System	Système
 TV	TV
 TWO ZONES	DEUX ZONES
 Tap a tile to remove or add it. Hold and drag to reorder. Up to 6 tiles per row.	Appuyez sur un bouton pour le retirer ou l'ajouter. Maintenez-le et faites-le glisser pour changer l'ordre. Jusqu'à 6 boutons par ligne.
-Tap and allow TouchBridge autostart	Appuyez et autorisez le démarrage automatique de TouchBridge
+Tap and allow Too-Touch autostart	Appuyez et autorisez le démarrage automatique de Too-Touch
 Tap center	Appui centre
 Tap to click	Appuyer pour cliquer
 Tap to customize	Appuyez pour personnaliser
@@ -370,11 +370,11 @@ Text	Texte
 Text for the computer	Texte pour l'ordinateur
 Text on the screen	Texte à l'écran
 The Feed tile opens	Le bouton Fil ouvre
-The accessibility service lets TouchBridge tap and scroll for you: move the cursor, click, scroll, type. Nothing goes to the internet — only to your touchpad.\n\nOpen Settings → Accessibility → Downloaded/Installed services → TouchBridge → On.\n\nIf the switch is greyed out (Android 13+): Settings → Apps → TouchBridge → ⋮ top right → “Allow restricted settings”, then enable the service again.	Le service d'accessibilité permet à TouchBridge d'appuyer et de faire défiler à votre place : déplacer le curseur, cliquer, faire défiler, saisir du texte. Rien n'est envoyé sur Internet — uniquement vers votre pavé tactile.\n\nOuvrez Paramètres → Accessibilité → Services téléchargés/installés → TouchBridge → Activer.\n\nSi le bouton est grisé (Android 13+) : Paramètres → Applications → TouchBridge → ⋮ en haut à droite → « Autoriser les paramètres restreints », puis réactivez le service.
+The accessibility service lets Too-Touch tap and scroll for you: move the cursor, click, scroll, type. Nothing goes to the internet — only to your touchpad.\n\nOpen Settings → Accessibility → Downloaded/Installed services → Too-Touch → On.\n\nIf the switch is greyed out (Android 13+): Settings → Apps → Too-Touch → ⋮ top right → “Allow restricted settings”, then enable the service again.	Le service d'accessibilité permet à Too-Touch d'appuyer et de faire défiler à votre place : déplacer le curseur, cliquer, faire défiler, saisir du texte. Rien n'est envoyé sur Internet — uniquement vers votre pavé tactile.\n\nOuvrez Paramètres → Accessibilité → Services téléchargés/installés → Too-Touch → Activer.\n\nSi le bouton est grisé (Android 13+) : Paramètres → Applications → Too-Touch → ⋮ en haut à droite → « Autoriser les paramètres restreints », puis réactivez le service.
 The address and port are shown on the Screen page (Wi‑Fi line).	L'adresse et le port s'affichent sur la page Écran (ligne Wi‑Fi).
 The computer connects by itself as soon as it is on and its Bluetooth works. It usually takes a few seconds.	L'ordinateur se connecte tout seul dès qu'il est allumé et que son Bluetooth fonctionne. Cela prend en général quelques secondes.
 The computer didn't accept the phone	L'ordinateur n'a pas accepté le téléphone
-The device didn't answer. Open TouchBridge → “Screen” on it	L'appareil n'a pas répondu. Ouvrez TouchBridge → « Écran » sur celui-ci
+The device didn't answer. Open Too-Touch → “Screen” on it	L'appareil n'a pas répondu. Ouvrez Too-Touch → « Écran » sur celui-ci
 The field does not accept text	Le champ n’accepte pas de texte
 The field has no Enter action	Le champ n’a pas d’action Entrée
 The phone becomes its Bluetooth mouse and keyboard	Le téléphone devient sa souris et son clavier Bluetooth
@@ -389,7 +389,7 @@ This device as the screen	Cet appareil comme écran
 This device becomes a touchpad and remote in your hand.	Cet appareil devient un pavé tactile et une télécommande dans votre main.
 This device is not in Screen role	Cet appareil n'a pas le rôle Écran
 This device will be controlled. Place it where it's easy to watch.	Cet appareil sera contrôlé. Placez-le là où il est facile à regarder.
-This isn't a TouchBridge screen, or it is closed right now	Ce n'est pas un écran TouchBridge, ou il est fermé pour le moment
+This isn't a Too-Touch screen, or it is closed right now	Ce n'est pas un écran Too-Touch, ou il est fermé pour le moment
 This phone does not support Bluetooth mouse mode ({0})	Ce téléphone ne prend pas en charge le mode souris Bluetooth ({0})
 This phone's Back = Back on the screen	Retour sur ce téléphone = Retour sur l'écran
 This phone's name: {0}	Nom de ce téléphone : {0}
@@ -408,14 +408,14 @@ Tiles	Boutons
 Tip	Astuce
 Top bar	Barre du haut
 Top tile rows	Rangées de boutons en haut
-TouchBridge Pro — more gestures	TouchBridge Pro — plus de gestes
-TouchBridge updated to 	TouchBridge mis à jour vers la version 
-TouchBridge uses the Accessibility Service to tap, swipe, scroll and type on this device — only on commands from your paired remote. It never acts on its own.	TouchBridge utilise le service d'accessibilité pour appuyer, balayer, faire défiler et saisir du texte sur cet appareil — uniquement sur commande de votre télécommande associée. Il n'agit jamais de lui-même.
+Too-Touch Pro — more gestures	Too-Touch Pro — plus de gestes
+Too-Touch updated to 	Too-Touch mis à jour vers la version 
+Too-Touch uses the Accessibility Service to tap, swipe, scroll and type on this device — only on commands from your paired remote. It never acts on its own.	Too-Touch utilise le service d'accessibilité pour appuyer, balayer, faire défiler et saisir du texte sur cet appareil — uniquement sur commande de votre télécommande associée. Il n'agit jamais de lui-même.
 Touchpad	Pavé tactile
 Touchpad connected	Pavé tactile connecté
 Trackpad for a computer	Trackpad pour ordinateur
 Try again	Réessayer
-Try again and confirm the request on both screens.\n\nIf it fails again:\n1. On the computer, remove “{0}” and “TouchBridge” from Bluetooth devices, if listed.\n2. On the phone, unpair “{1}”, if paired.\n3. Add “TouchBridge” on the computer again.	Réessayez et confirmez la demande sur les deux écrans.\n\nSi cela échoue encore :\n1. Sur l'ordinateur, supprimez « {0} » et « TouchBridge » des appareils Bluetooth, s'ils y figurent.\n2. Sur le téléphone, dissociez « {1} », s'il est associé.\n3. Ajoutez de nouveau « TouchBridge » sur l'ordinateur.
+Try again and confirm the request on both screens.\n\nIf it fails again:\n1. On the computer, remove “{0}” and “Too-Touch” from Bluetooth devices, if listed.\n2. On the phone, unpair “{1}”, if paired.\n3. Add “Too-Touch” on the computer again.	Réessayez et confirmez la demande sur les deux écrans.\n\nSi cela échoue encore :\n1. Sur l'ordinateur, supprimez « {0} » et « Too-Touch » des appareils Bluetooth, s'ils y figurent.\n2. Sur le téléphone, dissociez « {1} », s'il est associé.\n3. Ajoutez de nouveau « Too-Touch » sur l'ordinateur.
 Try again or use the other connection method.	Réessayez ou utilisez l'autre mode de connexion.
 Turn it on below — it is required	Activez-le ci-dessous — il est indispensable
 Turn on	Activer
@@ -463,7 +463,7 @@ Windows may show its own notification about a new device “{0}” — then just
 Wi‑Fi connections	Connexions Wi‑Fi
 Wrong code, attempts left: {0}	Code incorrect, essais restants : {0}
 Wrong code. A new code is on the screen	Code incorrect. Un nouveau code est affiché sur l'écran
-Xiaomi/Redmi/POCO may stop apps in the background. To keep the screen ready:\n• Security → Permissions → Autostart → TouchBridge — on;\n• Settings → Apps → TouchBridge → Battery saver → No restrictions;\n• In Recents, pull the TouchBridge card down and lock it.	Xiaomi/Redmi/POCO peuvent arrêter les applis en arrière-plan. Pour que l'écran reste prêt :\n• Sécurité → Autorisations → Démarrage automatique → TouchBridge — activé ;\n• Paramètres → Applications → TouchBridge → Économiseur de batterie → Aucune restriction ;\n• Dans les Récents, tirez la carte TouchBridge vers le bas pour la verrouiller.
+Xiaomi/Redmi/POCO may stop apps in the background. To keep the screen ready:\n• Security → Permissions → Autostart → Too-Touch — on;\n• Settings → Apps → Too-Touch → Battery saver → No restrictions;\n• In Recents, pull the Too-Touch card down and lock it.	Xiaomi/Redmi/POCO peuvent arrêter les applis en arrière-plan. Pour que l'écran reste prêt :\n• Sécurité → Autorisations → Démarrage automatique → Too-Touch — activé ;\n• Paramètres → Applications → Too-Touch → Économiseur de batterie → Aucune restriction ;\n• Dans les Récents, tirez la carte Too-Touch vers le bas pour la verrouiller.
 Xiaomi: autostart	Xiaomi : démarrage automatique
 You have the latest version	Vous avez la dernière version
 Your phone as a Bluetooth trackpad and keyboard	Votre téléphone comme trackpad et clavier Bluetooth
@@ -477,7 +477,7 @@ flipped while the screen was off: {0}	vidéos passées écran éteint : {0}
 link {0} ms	liaison {0} ms
 macOS, Windows, Linux and TV profiles — your own action for each gesture	Profils macOS, Windows, Linux et TV — votre propre action pour chaque geste
 ms	ms
-no TouchBridge screen	pas un écran TouchBridge
+no Too-Touch screen	pas un écran Too-Touch
 on-screen labels, to check that a swipe worked — this stays on this device.	les libellés à l'écran, pour vérifier qu'un balayage a fonctionné — ils restent sur cet appareil.
 reports/s {0} · ack {1} ms · retries {2}	rapports/s {0} · réponse {1} ms · reprises {2}
 the list of installed apps, so you can open them from the remote;	la liste des applis installées, pour les ouvrir depuis la télécommande ;

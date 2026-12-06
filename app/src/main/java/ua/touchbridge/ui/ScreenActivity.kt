@@ -80,7 +80,7 @@ class ScreenActivity : Base() {
             tr("Сделать это устройство тач-панелью", "Зробити цей пристрій тач-панеллю", "Make this device the touchpad")) {
             startActivity(Intent(this, MainActivity::class.java).putExtra(MainActivity.EXTRA_CHOOSE, true))
         })
-        col.add(Ui.row(this, "help", tr("Как пользоваться", "Як користуватися", "How to use")) { info("TouchBridge", Help.howItWorks) })
+        col.add(Ui.row(this, "help", tr("Как пользоваться", "Як користуватися", "How to use")) { info("Too-Touch", Help.howItWorks) })
         col.add(footer())
         setContentView(Ui.scroll(this, col))
     }
@@ -199,7 +199,7 @@ class ScreenActivity : Base() {
     private fun renderChecks(on: Boolean) {
         checks.removeAllViews()
         checks.addView(checkRow(on, tr("Служба управления", "Служба керування", "Control service"),
-            if (on) tr("Включена", "Увімкнена", "Enabled") else tr("Спецвозможности → TouchBridge → Вкл.", "Спец. можливості → TouchBridge → Увімк.", "Accessibility → TouchBridge → On"),
+            if (on) tr("Включена", "Увімкнена", "Enabled") else tr("Спецвозможности → Too-Touch → Вкл.", "Спец. можливості → Too-Touch → Увімк.", "Accessibility → Too-Touch → On"),
             tr("Включить", "Увімкнути", "Turn on")) {
             Consent.ask(this)
         })
@@ -242,7 +242,7 @@ class ScreenActivity : Base() {
                     val i = Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, Uri.parse("package:$packageName"))
                     startActivity(i)
                 } catch (_: Exception) {
-                    if (play) Ui.toast(this, tr("Найдите TouchBridge → «Без ограничений»", "Знайдіть TouchBridge → «Без обмежень»", "Find TouchBridge → “Unrestricted”"))
+                    if (play) Ui.toast(this, tr("Найдите Too-Touch → «Без ограничений»", "Знайдіть Too-Touch → «Без обмежень»", "Find Too-Touch → “Unrestricted”"))
                     try { startActivity(Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS)) } catch (_: Exception) {}
                 }
             })
@@ -250,7 +250,7 @@ class ScreenActivity : Base() {
         val brand = (Build.MANUFACTURER + " " + Build.BRAND).lowercase()
         if (brand.contains("xiaomi") || brand.contains("redmi") || brand.contains("poco")) {
             checks.addView(Ui.row(this, "lab", tr("Xiaomi: автозапуск", "Xiaomi: автозапуск", "Xiaomi: autostart"),
-                tr("Нажмите и разрешите автозапуск TouchBridge", "Натисніть і дозвольте автозапуск TouchBridge", "Tap and allow TouchBridge autostart")) {
+                tr("Нажмите и разрешите автозапуск Too-Touch", "Натисніть і дозвольте автозапуск Too-Touch", "Tap and allow Too-Touch autostart")) {
                 info("Xiaomi", Help.xiaomi)
                 openMiuiAutostart()
             })

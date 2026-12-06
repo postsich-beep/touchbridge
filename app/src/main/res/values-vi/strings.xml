@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="service_label">TouchBridge — điều khiển từ xa</string>
-    <string name="a11y_description">TouchBridge nhấn, vuốt, cuộn và nhập văn bản trên thiết bị này — chỉ theo lệnh từ điều khiển đã ghép nối của bạn; ứng dụng không bao giờ tự hành động. Ứng dụng đọc văn bản trong trường bạn đang nhập, danh sách ứng dụng đã cài đặt và nhãn trên màn hình (để kiểm tra thao tác vuốt đã có tác dụng). Không có gì được gửi lên Internet hoặc cho nhà phát triển: dữ liệu chỉ truyền giữa các thiết bị của bạn và được mã hóa. Chỉ hoạt động khi thiết bị này ở vai trò Màn hình.</string>
+    <string name="service_label">Too-Touch — điều khiển từ xa</string>
+    <string name="a11y_description">Too-Touch nhấn, vuốt, cuộn và nhập văn bản trên thiết bị này — chỉ theo lệnh từ điều khiển đã ghép nối của bạn; ứng dụng không bao giờ tự hành động. Ứng dụng đọc văn bản trong trường bạn đang nhập, danh sách ứng dụng đã cài đặt và nhãn trên màn hình (để kiểm tra thao tác vuốt đã có tác dụng). Không có gì được gửi lên Internet hoặc cho nhà phát triển: dữ liệu chỉ truyền giữa các thiết bị của bạn và được mã hóa. Chỉ hoạt động khi thiết bị này ở vai trò Màn hình.</string>
 </resources>

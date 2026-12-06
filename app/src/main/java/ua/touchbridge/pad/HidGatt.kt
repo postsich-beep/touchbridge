@@ -219,21 +219,29 @@ class CccStore(text: String = "") {
 }
 
 /**
- * Имя телефона в Bluetooth на время режима «Компьютер» (1.3): компьютер видит его как «TouchBridge», как
+ * Имя телефона в Bluetooth на время режима «Компьютер» (1.3): компьютер видит его как «Too-Touch», как
  * приложение. Настоящее имя сохраняется и возвращается, когда экран компьютера закрыт.
  */
 object BtNamePlan {
-    const val NAME = "TouchBridge"
+    const val NAME = "Too-Touch"
+
+    /**
+     * Прежние имена приложения (до переименования — «TouchBridge»). Если старую версию закрыли посреди экрана
+     * компьютера, телефон так и остался с этим именем, а настоящее — в сохранённом: такое имя тоже наше,
+     * его меняют на новое и возвращают настоящее так же, как [NAME].
+     */
+    val OLD = setOf("TouchBridge")
 
     /**
      * Что сделать при входе: (новое сохранённое имя, какое имя поставить или null). [recent] — имя, которое
-     * мы только что вернули: Android меняет имя не мгновенно, и сразу после возврата ещё отдаёт «TouchBridge».
+     * мы только что вернули: Android меняет имя не мгновенно, и сразу после возврата ещё отдаёт «Too-Touch».
      */
     fun enter(current: String?, backup: String, recent: String? = null): Pair<String, String?> = when {
         current.isNullOrBlank() -> backup to null                                    // Bluetooth выключен — имени не узнать
         current == NAME && backup.isEmpty() && !recent.isNullOrBlank() && recent != NAME ->
             recent to NAME                                                           // вернули только что — снова сменить
-        current == NAME -> backup to null                                            // уже так (или настоящее имя и есть TouchBridge)
+        current == NAME -> backup to null                                            // уже так (или настоящее имя и есть Too-Touch)
+        current in OLD && backup.isNotEmpty() -> backup to NAME                      // осталось старое имя приложения — сменить на новое
         else -> current to NAME                                                      // запомнить настоящее имя и сменить
     }
 
@@ -241,8 +249,8 @@ object BtNamePlan {
     fun leave(current: String?, backup: String): Pair<String, String?> = when {
         backup.isEmpty() -> "" to null                         // ничего не меняли
         current.isNullOrBlank() -> backup to null              // Bluetooth выключен — вернём в другой раз
-        current == NAME -> "" to backup                        // вернуть настоящее имя
-        // смену на TouchBridge Android ещё не применил — поставить настоящее имя ещё раз, чтобы она не «доехала»
+        current == NAME || current in OLD -> "" to backup      // вернуть настоящее имя
+        // смену на Too-Touch Android ещё не применил — поставить настоящее имя ещё раз, чтобы она не «доехала»
         current == backup -> "" to backup
         else -> "" to null                                     // имя уже сменили вручную — не трогаем
     }

@@ -33,7 +33,7 @@ class MainActivity : Base() {
         val col = Ui.column(this, 22f)
         col.add(LogoView(this).apply { mode = LogoView.Mode.IDLE }, 8f).layoutParams =
             LinearLayout.LayoutParams(dpi(150f), dpi(150f)).apply { gravity = Gravity.CENTER_HORIZONTAL; topMargin = dpi(8f) }
-        col.add(Ui.title(this, "TouchBridge").apply { gravity = Gravity.CENTER; textSize = 30f })
+        col.add(Wordmark.view(this, 32f).apply { gravity = Gravity.CENTER })
         col.add(Ui.caption(this, tr(
             "Управляйте телефоном или планшетом на расстоянии. Второе устройство — тачпад и пульт.",
             "Керуйте телефоном або планшетом на відстані. Другий пристрій — тачпад і пульт.",

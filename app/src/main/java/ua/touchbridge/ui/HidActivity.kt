@@ -82,7 +82,7 @@ class HidActivity : Base(), Hid.Listener, HidTrack.Ui {
         proPill = Ui.text(this, "PRO", 12f, C.BG, Ui.bold).apply {
             background = Ui.pressable(Ui.rounded(C.ACCENT, 12f, this@HidActivity))
             setPadding(dpi(12f), dpi(5f), dpi(12f), dpi(5f))
-            contentDescription = "TouchBridge Pro"
+            contentDescription = "Too-Touch Pro"
             setOnClickListener { proSheet() }
         }
         bar.addView(proPill, LinearLayout.LayoutParams(-2, -2).apply { rightMargin = dpi(4f) })
@@ -272,9 +272,9 @@ class HidActivity : Base(), Hid.Listener, HidTrack.Ui {
         AlertDialog.Builder(this, ua.touchbridge.R.style.Theme_TB_Dialog)
             .setTitle(tr("Компьютер не принял телефон", "Комп'ютер не прийняв телефон", "The computer didn't accept the phone"))
             .setMessage(trf(
-                "Попробуйте ещё раз и подтвердите запрос на обоих экранах.\n\nЕсли снова не выйдет:\n1. На компьютере удалите «{0}» и «TouchBridge» из устройств Bluetooth, если они там есть.\n2. На телефоне отмените сопряжение с «{1}», если оно есть.\n3. Добавьте «TouchBridge» на компьютере заново.",
-                "Спробуйте ще раз і підтвердьте запит на обох екранах.\n\nЯкщо знову не вийде:\n1. На комп'ютері видаліть «{0}» і «TouchBridge» з пристроїв Bluetooth, якщо вони там є.\n2. На телефоні скасуйте сполучення з «{1}», якщо воно є.\n3. Додайте «TouchBridge» на комп'ютері заново.",
-                "Try again and confirm the request on both screens.\n\nIf it fails again:\n1. On the computer, remove “{0}” and “TouchBridge” from Bluetooth devices, if listed.\n2. On the phone, unpair “{1}”, if paired.\n3. Add “TouchBridge” on the computer again.",
+                "Попробуйте ещё раз и подтвердите запрос на обоих экранах.\n\nЕсли снова не выйдет:\n1. На компьютере удалите «{0}» и «Too-Touch» из устройств Bluetooth, если они там есть.\n2. На телефоне отмените сопряжение с «{1}», если оно есть.\n3. Добавьте «Too-Touch» на компьютере заново.",
+                "Спробуйте ще раз і підтвердьте запит на обох екранах.\n\nЯкщо знову не вийде:\n1. На комп'ютері видаліть «{0}» і «Too-Touch» з пристроїв Bluetooth, якщо вони там є.\n2. На телефоні скасуйте сполучення з «{1}», якщо воно є.\n3. Додайте «Too-Touch» на комп'ютері заново.",
+                "Try again and confirm the request on both screens.\n\nIf it fails again:\n1. On the computer, remove “{0}” and “Too-Touch” from Bluetooth devices, if listed.\n2. On the phone, unpair “{1}”, if paired.\n3. Add “Too-Touch” on the computer again.",
                 realName(), Bt.deviceName(device)))
             .setNegativeButton(tr("Настройки Bluetooth телефона", "Налаштування Bluetooth телефона", "Phone Bluetooth settings")) { _, _ -> openBtSettings() }
             .setPositiveButton(tr("Готово", "Готово", "Done"), null)

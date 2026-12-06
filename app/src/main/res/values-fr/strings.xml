@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="service_label">TouchBridge — contrôle à distance</string>
-    <string name="a11y_description">TouchBridge appuie, balaie, fait défiler et saisit du texte sur cet appareil — uniquement sur commande de votre télécommande associée ; il n\'agit jamais de lui-même. Il lit le texte du champ dans lequel vous écrivez, la liste des applis installées et les libellés à l\'écran (pour vérifier qu\'un balayage a fonctionné). Rien n\'est envoyé sur Internet ni au développeur : les données circulent uniquement entre vos appareils, chiffrées. Fonctionne uniquement quand cet appareil a le rôle Écran.</string>
+    <string name="service_label">Too-Touch — contrôle à distance</string>
+    <string name="a11y_description">Too-Touch appuie, balaie, fait défiler et saisit du texte sur cet appareil — uniquement sur commande de votre télécommande associée ; il n\'agit jamais de lui-même. Il lit le texte du champ dans lequel vous écrivez, la liste des applis installées et les libellés à l\'écran (pour vérifier qu\'un balayage a fonctionné). Rien n\'est envoyé sur Internet ni au développeur : les données circulent uniquement entre vos appareils, chiffrées. Fonctionne uniquement quand cet appareil a le rôle Écran.</string>
 </resources>

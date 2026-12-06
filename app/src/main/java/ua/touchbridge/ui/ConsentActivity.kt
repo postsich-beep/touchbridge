@@ -23,11 +23,11 @@ class ConsentActivity : Base() {
         super.onCreate(savedInstanceState)
         val col = Ui.column(this, 24f)
         col.add(Ui.icon(this, "screen_role", 48f, C.ACCENT).apply { (layoutParams as LinearLayout.LayoutParams).gravity = Gravity.START }, 8f)
-        col.add(Ui.title(this, tr("Разрешите TouchBridge управлять этим устройством", "Дозвольте TouchBridge керувати цим пристроєм", "Allow TouchBridge to control this device")), 16f)
+        col.add(Ui.title(this, tr("Разрешите Too-Touch управлять этим устройством", "Дозвольте Too-Touch керувати цим пристроєм", "Allow Too-Touch to control this device")), 16f)
         col.add(Ui.text(this, tr(
-            "TouchBridge использует службу спецвозможностей, чтобы нажимать, листать, прокручивать и печатать на этом устройстве — только по командам с вашего сопряжённого пульта. Сам по себе он ничего не делает.",
-            "TouchBridge використовує службу спеціальних можливостей, щоб натискати, гортати, прокручувати й друкувати на цьому пристрої — лише за командами з вашого спареного пульта. Сам по собі він нічого не робить.",
-            "TouchBridge uses the Accessibility Service to tap, swipe, scroll and type on this device — only on commands from your paired remote. It never acts on its own.",
+            "Too-Touch использует службу спецвозможностей, чтобы нажимать, листать, прокручивать и печатать на этом устройстве — только по командам с вашего сопряжённого пульта. Сам по себе он ничего не делает.",
+            "Too-Touch використовує службу спеціальних можливостей, щоб натискати, гортати, прокручувати й друкувати на цьому пристрої — лише за командами з вашого спареного пульта. Сам по собі він нічого не робить.",
+            "Too-Touch uses the Accessibility Service to tap, swipe, scroll and type on this device — only on commands from your paired remote. It never acts on its own.",
         ), 15f), 12f)
         col.add(sectionTitle(tr("Что служба читает", "Що служба читає", "What it reads")))
         val items = arrayListOf(
@@ -46,7 +46,7 @@ class ConsentActivity : Base() {
         col.add(Ui.button(this, tr("Согласен", "Згоден", "I agree"), "check", primary = true) {
             Consent.give(prefs)
             Consent.openSettings(this)
-            Ui.toast(this, tr("Найдите TouchBridge → Вкл. → Разрешить, затем «Назад»", "Знайдіть TouchBridge → Увімк. → Дозволити, потім «Назад»", "Find TouchBridge → On → Allow, then press Back"))
+            Ui.toast(this, tr("Найдите Too-Touch → Вкл. → Разрешить, затем «Назад»", "Знайдіть Too-Touch → Увімк. → Дозволити, потім «Назад»", "Find Too-Touch → On → Allow, then press Back"))
             finish()
         }, 18f)
         col.add(Ui.button(this, tr("Не сейчас", "Не зараз", "Not now")) { finish() }, 10f)
