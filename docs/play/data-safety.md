@@ -1,5 +1,7 @@
 # Анкета Data safety для TouchBridge 1.2: ответы по пунктам
 
+> **06.12.2026:** приложение теперь называется **Too-Touch** и выходит платным ($0.99). Краткие ответы для форм консоли под новые решения — `console-forms.md`; ниже — подробное обоснование версии 1.2 (по смыслу верно, имя старое).
+
 Play Console → Policy → App content → **Data safety**. Определения Google (проверены 01.12.2026, answer/10787469):
 
 - **Collect** — «transmitting data from your app off a user's device».
