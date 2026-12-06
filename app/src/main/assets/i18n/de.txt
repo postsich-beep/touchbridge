@@ -6,6 +6,7 @@
 1. On this phone choose “Computer trackpad”.\n2. On the computer, Mac or TV open Bluetooth settings and add the device “Too-Touch”.\n3. If the computer asks you to confirm, confirm. After that it connects by itself. Nothing to install on the computer.	1. Wähle auf diesem Smartphone „Trackpad für den Computer“.\n2. Öffne am Computer, Mac oder TV die Bluetooth-Einstellungen und füge das Gerät „Too-Touch“ hinzu.\n3. Wenn der Computer um Bestätigung bittet, bestätige. Danach verbindet er sich von selbst. Auf dem Computer muss nichts installiert werden.
 2 fingers: short flick ↑↓ — one step, slide — content follows\nflick → — back · ← — forward · pinch — zoom	2 Finger: kurz wischen ↑↓ – ein Schritt, ziehen – Inhalt folgt\nwischen → – zurück · ← – vorwärts · zusammenziehen – Zoom
 2 zones	2 Zonen
+3- and 4-finger gestures and pinch to zoom	Gesten mit 3 und 4 Fingern und Zoomen durch Zusammenziehen
 3- and 4-finger gestures are in Pro	Gesten mit 3 und 4 Fingern gibt es in Pro
 3- and 4-finger gestures · {0}	Gesten mit 3 und 4 Fingern · {0}
 3- and 4-finger gestures — windows, desktops, apps	Gesten mit 3 und 4 Fingern – Fenster, Desktops, Apps
@@ -103,6 +104,7 @@ Couldn't start Bluetooth mouse mode ({0}).	Bluetooth-Mausmodus konnte nicht gest
 Cursor size	Cursorgröße
 Cursor smoothing	Cursorglättung
 Cursor speed	Cursorgeschwindigkeit
+Custom tiles are part of Pro	Eigene Kacheln gibt es in Pro
 Cut	Ausschneiden
 Dark pad, minimum brightness	Dunkles Touchpad, minimale Helligkeit
 Default	Standard
@@ -130,6 +132,7 @@ Enter the code on the remote	Code auf der Fernbedienung eingeben
 Enter the code on the touchpad	Code auf dem Touchpad eingeben
 Entries: {0}. Nothing personal: no text, codes or addresses	Einträge: {0}. Nichts Persönliches: kein Text, keine Codes, keine Adressen
 Error	Fehler
+Everything already works. If you like it, buy Pro to keep it forever.	Alles funktioniert schon. Wenn es Ihnen gefällt, kaufen Sie Pro und behalten Sie es für immer.
 Everything is hidden, the remote still works. Tap 👁 in the corner to show it	Alles ist ausgeblendet, die Fernbedienung funktioniert weiter. Tippen Sie auf 👁 in der Ecke, um es wieder anzuzeigen
 Everything is hidden, the remote still works. To show it, tap the eye icon in the top right corner	Alles ist ausgeblendet, die Fernbedienung funktioniert weiter. Zum Anzeigen tippe oben rechts auf das Augensymbol
 FEED	FEED
@@ -142,6 +145,7 @@ Find Too-Touch → On → Allow, then press Back	Too-Touch suchen → An → Zul
 Find Too-Touch → “Unrestricted”	Too-Touch suchen → „Uneingeschränkt“
 Find a screen to control	Bildschirm zum Steuern finden
 Find another…	Anderen suchen…
+Fine-tuning: acceleration, gestures, three-finger drag	Feineinstellungen: Beschleunigung, Gesten, mit drei Fingern ziehen
 First tap a text field on the screen	Tippen Sie zuerst auf ein Textfeld auf dem Bildschirm
 Flick and let go — the page keeps gliding; a touch stops it	Wischen und loslassen – die Seite gleitet weiter; eine Berührung stoppt sie
 Flip the page to the left	Seite nach links blättern
@@ -151,6 +155,8 @@ Forget this remote? It will need a code to connect again.	Diese Fernbedienung ve
 Forget this screen? A code will be needed to connect again.	Diesen Bildschirm entfernen? Für eine erneute Verbindung ist dann ein Code nötig.
 Forget this touchpad? It will need a code to connect again.	Dieses Touchpad entfernen? Für eine erneute Verbindung ist dann ein Code nötig.
 Forward	Vorwärts
+Free forever: pointer, click and right click, scrolling, one computer and the remote's main buttons.	Für immer kostenlos: Zeiger, Klick und Rechtsklick, Scrollen, ein Computer und die wichtigsten Tasten der Fernbedienung.
+Free version	Kostenlose Version
 Gentle	Leicht
 Gesture hints	Gestenhinweise
 Gestures	Gesten
@@ -180,6 +186,7 @@ Keyboard	Tastatur
 Keyboard layout	Tastaturlayout
 Keyboard layout on the computer	Tastaturlayout am Computer
 Keyboard layout on the computer: {0} (tap to change)	Tastaturlayout am Computer: {0} (zum Ändern tippen)
+Keyboard, shortcuts and voice typing	Tastatur, Tastenkürzel und Spracheingabe
 Keys	Tasten
 Lab	Labor
 Language	Sprache
@@ -299,6 +306,8 @@ Prev track	Vorh. Titel
 Previous track	Vorheriger Titel
 Privacy policy	Datenschutzerklärung
 Pro is on. Thank you!	Pro ist aktiv. Vielen Dank!
+Pro trial: last day	Pro-Testphase: letzter Tag
+Pro trial: {0} days left	Pro-Testphase: noch {0} Tage
 Quick set.	Schnelleinst.
 Ready	Bereit
 Recents	Letzte Apps
@@ -316,6 +325,7 @@ Remote rotation	Drehung der Fernbedienung
 Remote screen off — volume keys flip the feed	Display der Fernbedienung aus – Lautstärketasten blättern im Feed
 Remote screen off: the volume keys flip the feed	Display der Fernbedienung aus: Lautstärketasten blättern im Feed
 Remote volume keys	Lautstärketasten der Fernbedienung
+Remote: voice, text input and your own tiles	Fernbedienung: Sprache, Texteingabe und eigene Kacheln
 Reopen tab	Tab wieder öffnen
 Reset to default	Standard wiederherstellen
 Restore	Wiederherstellen
@@ -349,6 +359,7 @@ Service is off	Dienst ist aus
 Service stopped	Dienst beendet
 Settings	Einstellungen
 Setup	Einrichtung
+Several computers	Mehrere Computer
 Shortcuts: copy, paste, tabs, screenshot	Tastenkürzel: Kopieren, Einfügen, Tabs, Screenshot
 Show desktop	Desktop anzeigen
 Show taps	Fingertipps anzeigen
@@ -357,6 +368,7 @@ Skipped characters: {0} — not on the computer's layout	Übersprungene Zeichen:
 Slow	Langsam
 Small	Klein
 Smooth	Sanft
+Smooth momentum scrolling	Sanftes Scrollen mit Schwung
 So the link doesn't fall asleep with the screen off (Xiaomi: also Autostart and No restrictions)	Damit die Verbindung bei ausgeschaltetem Display nicht einschläft (Xiaomi: auch „Autostart“ und „Keine Einschränkungen“)
 So the system does not put the link to sleep	Damit das System die Verbindung nicht in den Ruhezustand versetzt
 Sound	Ton
@@ -498,6 +510,7 @@ You have the latest version	Sie haben die neueste Version
 Your phone as a Bluetooth trackpad and keyboard	Ihr Smartphone als Bluetooth-Trackpad und -Tastatur
 Your phone as a Bluetooth trackpad and keyboard for a computer, Mac or TV	Ihr Smartphone als Bluetooth-Trackpad und -Tastatur für Computer, Mac oder TV
 Your phone becomes a trackpad and keyboard for a computer, Mac or TV. Nothing to install there.	Ihr Smartphone wird zu Trackpad und Tastatur für Computer, Mac oder TV. Dort muss nichts installiert werden.
+Your trial has ended — the basics stay free.	Die Testphase ist vorbei – die Grundfunktionen bleiben kostenlos.
 a picture of the screen, only while Mini screen is on;	ein Bild des Bildschirms, nur solange der Mini-Bildschirm aktiv ist;
 auto	auto
 battery {0}%	Akku {0} %

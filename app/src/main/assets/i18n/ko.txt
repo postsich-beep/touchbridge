@@ -6,6 +6,7 @@
 1. On this phone choose “Computer trackpad”.\n2. On the computer, Mac or TV open Bluetooth settings and add the device “Too-Touch”.\n3. If the computer asks you to confirm, confirm. After that it connects by itself. Nothing to install on the computer.	1. 이 휴대전화에서 “컴퓨터용 트랙패드”를 선택하세요.\n2. 컴퓨터, Mac 또는 TV에서 Bluetooth 설정을 열고 “Too-Touch” 기기를 추가하세요.\n3. 컴퓨터가 확인을 요청하면 확인하세요. 그다음부터는 자동으로 연결됩니다. 컴퓨터에 아무것도 설치할 필요가 없습니다.
 2 fingers: short flick ↑↓ — one step, slide — content follows\nflick → — back · ← — forward · pinch — zoom	두 손가락: 짧게 튕기기 ↑↓ — 한 칸, 밀기 — 콘텐츠가 따라옴\n튕기기 → — 뒤로 · ← — 앞으로 · 핀치 — 확대/축소
 2 zones	2분할
+3- and 4-finger gestures and pinch to zoom	3·4 손가락 제스처와 핀치로 확대/축소
 3- and 4-finger gestures are in Pro	세 손가락과 네 손가락 제스처는 Pro 기능입니다
 3- and 4-finger gestures · {0}	세 손가락과 네 손가락 제스처 · {0}
 3- and 4-finger gestures — windows, desktops, apps	세 손가락과 네 손가락 제스처 — 창, 데스크톱, 앱
@@ -103,6 +104,7 @@ Couldn't start Bluetooth mouse mode ({0}).	Bluetooth 마우스 모드를 시작�
 Cursor size	커서 크기
 Cursor smoothing	커서 부드럽게 이동
 Cursor speed	커서 속도
+Custom tiles are part of Pro	타일 사용자 지정은 Pro 기능입니다
 Cut	잘라내기
 Dark pad, minimum brightness	어두운 패드, 최소 밝기
 Default	기본값
@@ -130,6 +132,7 @@ Enter the code on the remote	리모컨에서 코드를 입력하세요
 Enter the code on the touchpad	터치패드에 코드를 입력하세요
 Entries: {0}. Nothing personal: no text, codes or addresses	항목: {0}개. 개인 정보 없음: 텍스트, 코드, 주소 없음
 Error	오류
+Everything already works. If you like it, buy Pro to keep it forever.	모든 기능이 이미 작동합니다. 마음에 들면 Pro를 구매해 계속 사용하세요.
 Everything is hidden, the remote still works. Tap 👁 in the corner to show it	모두 숨겨졌지만 리모컨은 계속 작동합니다. 다시 표시하려면 모서리의 👁을 탭하세요
 Everything is hidden, the remote still works. To show it, tap the eye icon in the top right corner	모두 숨겨졌지만 리모컨은 계속 작동합니다. 다시 표시하려면 오른쪽 위의 눈 아이콘을 탭하세요
 FEED	피드
@@ -142,6 +145,7 @@ Find Too-Touch → On → Allow, then press Back	Too-Touch 찾기 → 사용 →
 Find Too-Touch → “Unrestricted”	Too-Touch 찾기 → “제한 없음”
 Find a screen to control	제어할 화면 찾기
 Find another…	다른 화면 찾기…
+Fine-tuning: acceleration, gestures, three-finger drag	세부 설정: 가속, 제스처, 세 손가락으로 드래그
 First tap a text field on the screen	먼저 화면 기기의 입력란을 탭하세요
 Flick and let go — the page keeps gliding; a touch stops it	튕기고 손을 떼면 페이지가 계속 미끄러지듯 움직이고, 터치하면 멈춥니다
 Flip the page to the left	왼쪽으로 페이지 넘기기
@@ -151,6 +155,8 @@ Forget this remote? It will need a code to connect again.	이 리모컨을 삭�
 Forget this screen? A code will be needed to connect again.	이 화면을 삭제할까요? 다시 연결하려면 코드가 필요합니다.
 Forget this touchpad? It will need a code to connect again.	이 터치패드를 삭제할까요? 다시 연결하려면 코드가 필요합니다.
 Forward	앞으로
+Free forever: pointer, click and right click, scrolling, one computer and the remote's main buttons.	영원히 무료: 포인터, 클릭과 오른쪽 클릭, 스크롤, 컴퓨터 1대, 리모컨 기본 버튼
+Free version	무료 버전
 Gentle	약하게
 Gesture hints	제스처 힌트
 Gestures	제스처
@@ -180,6 +186,7 @@ Keyboard	키보드
 Keyboard layout	키보드 레이아웃
 Keyboard layout on the computer	컴퓨터 키보드 레이아웃
 Keyboard layout on the computer: {0} (tap to change)	컴퓨터 키보드 레이아웃: {0}(탭하여 변경)
+Keyboard, shortcuts and voice typing	키보드, 단축키, 음성 입력
 Keys	키
 Lab	실험 기능
 Language	언어
@@ -299,6 +306,8 @@ Prev track	이전 곡
 Previous track	이전 곡
 Privacy policy	개인정보처리방침
 Pro is on. Thank you!	Pro가 켜졌습니다. 감사합니다!
+Pro trial: last day	Pro 체험: 마지막 날
+Pro trial: {0} days left	Pro 체험: {0}일 남음
 Quick set.	빠른 설정
 Ready	준비됨
 Recents	최근 앱
@@ -316,6 +325,7 @@ Remote rotation	리모컨 회전
 Remote screen off — volume keys flip the feed	리모컨 화면 꺼짐 — 볼륨 키로 피드 넘기기
 Remote screen off: the volume keys flip the feed	리모컨 화면 꺼짐: 볼륨 키로 피드 넘기기
 Remote volume keys	리모컨 볼륨 키
+Remote: voice, text input and your own tiles	리모컨: 음성, 텍스트 입력, 나만의 타일
 Reopen tab	탭 다시 열기
 Reset to default	기본값으로 재설정
 Restore	구매 복원
@@ -349,6 +359,7 @@ Service is off	서비스가 꺼져 있음
 Service stopped	서비스가 중지되었습니다
 Settings	설정
 Setup	사전 준비
+Several computers	여러 대의 컴퓨터
 Shortcuts: copy, paste, tabs, screenshot	단축키: 복사, 붙여넣기, 탭, 스크린샷
 Show desktop	바탕 화면 보기
 Show taps	탭 표시
@@ -357,6 +368,7 @@ Skipped characters: {0} — not on the computer's layout	건너뛴 문자: {0}�
 Slow	느리게
 Small	작게
 Smooth	부드럽게
+Smooth momentum scrolling	관성이 있는 부드러운 스크롤
 So the link doesn't fall asleep with the screen off (Xiaomi: also Autostart and No restrictions)	화면이 꺼져도 연결이 절전되지 않도록(Xiaomi: 자동 시작 및 제한 없음도 설정)
 So the system does not put the link to sleep	시스템이 연결을 절전 상태로 전환하지 않도록
 Sound	음소거
@@ -498,6 +510,7 @@ You have the latest version	최신 버전입니다
 Your phone as a Bluetooth trackpad and keyboard	휴대전화를 Bluetooth 트랙패드 겸 키보드로 사용
 Your phone as a Bluetooth trackpad and keyboard for a computer, Mac or TV	휴대전화를 컴퓨터, Mac 또는 TV용 Bluetooth 트랙패드 겸 키보드로 사용
 Your phone becomes a trackpad and keyboard for a computer, Mac or TV. Nothing to install there.	휴대전화가 컴퓨터, Mac 또는 TV용 트랙패드 겸 키보드가 됩니다. 상대 기기에는 아무것도 설치할 필요가 없습니다.
+Your trial has ended — the basics stay free.	체험이 끝났습니다. 기본 기능은 계속 무료입니다.
 a picture of the screen, only while Mini screen is on;	화면 이미지 — “미니 화면”이 켜져 있을 때만
 auto	자동
 battery {0}%	배터리 {0}%

@@ -6,6 +6,7 @@
 1. On this phone choose “Computer trackpad”.\n2. On the computer, Mac or TV open Bluetooth settings and add the device “Too-Touch”.\n3. If the computer asks you to confirm, confirm. After that it connects by itself. Nothing to install on the computer.	1. Bu telefonda “Bilgisayar için izleme paneli”ni seçin.\n2. Bilgisayarda, Mac'te veya TV'de Bluetooth ayarlarını açın ve “Too-Touch” cihazını ekleyin.\n3. Bilgisayar onay isterse onaylayın. Sonrasında kendiliğinden bağlanır. Bilgisayara hiçbir şey kurmanız gerekmez.
 2 fingers: short flick ↑↓ — one step, slide — content follows\nflick → — back · ← — forward · pinch — zoom	2 parmak: kısa hızlı kaydırma ↑↓ — bir adım, sürükleme — içerik parmakları izler\nhızlı kaydırma → — geri · ← — ileri · sıkıştırma — yakınlaştırma
 2 zones	2 bölge
+3- and 4-finger gestures and pinch to zoom	3 ve 4 parmak hareketleri ve sıkıştırarak yakınlaştırma
 3- and 4-finger gestures are in Pro	3 ve 4 parmak hareketleri Pro'da
 3- and 4-finger gestures · {0}	3 ve 4 parmak hareketleri · {0}
 3- and 4-finger gestures — windows, desktops, apps	3 ve 4 parmak hareketleri — pencereler, masaüstleri, uygulamalar
@@ -103,6 +104,7 @@ Couldn't start Bluetooth mouse mode ({0}).	Bluetooth fare modu başlatılamadı 
 Cursor size	İmleç boyutu
 Cursor smoothing	İmleç yumuşatma
 Cursor speed	İmleç hızı
+Custom tiles are part of Pro	Özel kutular Pro'da
 Cut	Kes
 Dark pad, minimum brightness	Karanlık yüzey, en düşük parlaklık
 Default	Varsayılan
@@ -130,6 +132,7 @@ Enter the code on the remote	Kodu kumandada girin
 Enter the code on the touchpad	Kodu dokunmatik yüzeye girin
 Entries: {0}. Nothing personal: no text, codes or addresses	Kayıt: {0}. Kişisel bir şey yok: metin, kod ve adres yok
 Error	Hata
+Everything already works. If you like it, buy Pro to keep it forever.	Her şey zaten çalışıyor. Beğenirseniz Pro'yu satın alın, sonsuza kadar sizin olsun.
 Everything is hidden, the remote still works. Tap 👁 in the corner to show it	Her şey gizlendi, kumanda çalışmaya devam ediyor. Göstermek için köşedeki 👁 simgesine dokunun
 Everything is hidden, the remote still works. To show it, tap the eye icon in the top right corner	Her şey gizlendi, kumanda çalışmaya devam ediyor. Göstermek için sağ üst köşedeki göz simgesine dokunun
 FEED	AKIŞ
@@ -142,6 +145,7 @@ Find Too-Touch → On → Allow, then press Back	Too-Touch'ı bulun → Açık �
 Find Too-Touch → “Unrestricted”	Too-Touch'ı bulun → “Kısıtlanmamış”
 Find a screen to control	Kontrol edilecek ekranı bulun
 Find another…	Başkasını bul…
+Fine-tuning: acceleration, gestures, three-finger drag	İnce ayarlar: ivme, hareketler, üç parmakla sürükleme
 First tap a text field on the screen	Önce ekrandaki bir metin alanına dokunun
 Flick and let go — the page keeps gliding; a touch stops it	Hızlıca kaydırıp bırakın — sayfa kaymaya devam eder; dokunmak onu durdurur
 Flip the page to the left	Sayfayı sola çevir
@@ -151,6 +155,8 @@ Forget this remote? It will need a code to connect again.	Bu kumanda unutulsun m
 Forget this screen? A code will be needed to connect again.	Bu ekran unutulsun mu? Yeniden bağlanmak için kod gerekecek.
 Forget this touchpad? It will need a code to connect again.	Bu dokunmatik yüzey unutulsun mu? Yeniden bağlanmak için kod gerekecek.
 Forward	İleri
+Free forever: pointer, click and right click, scrolling, one computer and the remote's main buttons.	Sonsuza kadar ücretsiz: imleç, tıklama ve sağ tıklama, kaydırma, bir bilgisayar ve kumandanın ana düğmeleri.
+Free version	Ücretsiz sürüm
 Gentle	Hafif
 Gesture hints	Hareket ipuçları
 Gestures	Hareketler
@@ -180,6 +186,7 @@ Keyboard	Klavye
 Keyboard layout	Klavye düzeni
 Keyboard layout on the computer	Bilgisayardaki klavye düzeni
 Keyboard layout on the computer: {0} (tap to change)	Bilgisayardaki klavye düzeni: {0} (değiştirmek için dokunun)
+Keyboard, shortcuts and voice typing	Klavye, kısayollar ve sesle yazma
 Keys	Tuşlar
 Lab	Deneysel
 Language	Dil
@@ -299,6 +306,8 @@ Prev track	Önceki parça
 Previous track	Önceki parça
 Privacy policy	Gizlilik politikası
 Pro is on. Thank you!	Pro açık. Teşekkürler!
+Pro trial: last day	Pro denemesi: son gün
+Pro trial: {0} days left	Pro denemesi: {0} gün kaldı
 Quick set.	Hızlı Ayarlar
 Ready	Hazır
 Recents	Son uygulamalar
@@ -316,6 +325,7 @@ Remote rotation	Kumanda yönü
 Remote screen off — volume keys flip the feed	Kumanda ekranı kapalı — ses tuşları akışı kaydırır
 Remote screen off: the volume keys flip the feed	Kumanda ekranı kapalı: ses tuşları akışı kaydırır
 Remote volume keys	Kumandanın ses tuşları
+Remote: voice, text input and your own tiles	Kumanda: ses, metin girişi ve özel kutular
 Reopen tab	Sekmeyi geri aç
 Reset to default	Varsayılana sıfırla
 Restore	Geri yükle
@@ -349,6 +359,7 @@ Service is off	Hizmet kapalı
 Service stopped	Hizmet durduruldu
 Settings	Ayarlar
 Setup	Kurulum
+Several computers	Birden fazla bilgisayar
 Shortcuts: copy, paste, tabs, screenshot	Kısayollar: kopyala, yapıştır, sekmeler, ekran görüntüsü
 Show desktop	Masaüstünü göster
 Show taps	Dokunmaları göster
@@ -357,6 +368,7 @@ Skipped characters: {0} — not on the computer's layout	Atlanan karakter: {0} �
 Slow	Yavaş
 Small	Küçük
 Smooth	Yumuşak
+Smooth momentum scrolling	Eylemsizlikli akıcı kaydırma
 So the link doesn't fall asleep with the screen off (Xiaomi: also Autostart and No restrictions)	Ekran kapalıyken bağlantı uykuya geçmesin diye (Xiaomi: ayrıca “Otomatik başlatma” ve “Kısıtlama yok”)
 So the system does not put the link to sleep	Sistem bağlantıyı uyku moduna almasın diye
 Sound	Ses
@@ -498,6 +510,7 @@ You have the latest version	En son sürümü kullanıyorsunuz
 Your phone as a Bluetooth trackpad and keyboard	Telefonunuz Bluetooth üzerinden dokunmatik yüzey ve klavye olur
 Your phone as a Bluetooth trackpad and keyboard for a computer, Mac or TV	Telefonunuz bilgisayar, Mac veya TV için Bluetooth dokunmatik yüzey ve klavye olur
 Your phone becomes a trackpad and keyboard for a computer, Mac or TV. Nothing to install there.	Telefonunuz bilgisayar, Mac veya TV için dokunmatik yüzey ve klavye olur. O cihaza hiçbir şey yüklemeniz gerekmez.
+Your trial has ended — the basics stay free.	Deneme süresi bitti — temel özellikler ücretsiz kalıyor.
 a picture of the screen, only while Mini screen is on;	ekranın görüntüsü — yalnızca Mini ekran açıkken;
 auto	otomatik
 battery {0}%	pil %{0}

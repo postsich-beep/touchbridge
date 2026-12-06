@@ -6,6 +6,7 @@
 1. On this phone choose “Computer trackpad”.\n2. On the computer, Mac or TV open Bluetooth settings and add the device “Too-Touch”.\n3. If the computer asks you to confirm, confirm. After that it connects by itself. Nothing to install on the computer.	1. Trên điện thoại này, chọn “Bàn di chuột cho máy tính”.\n2. Trên máy tính, Mac hoặc TV, mở cài đặt Bluetooth và thêm thiết bị “Too-Touch”.\n3. Nếu máy tính yêu cầu xác nhận, hãy xác nhận. Sau đó máy tính sẽ tự kết nối. Không cần cài gì trên máy tính.
 2 fingers: short flick ↑↓ — one step, slide — content follows\nflick → — back · ← — forward · pinch — zoom	2 ngón: vuốt nhanh ngắn ↑↓ — một bước, kéo — nội dung chạy theo\nvuốt nhanh → — quay lại · ← — tiến · chụm — thu phóng
 2 zones	2 vùng
+3- and 4-finger gestures and pinch to zoom	Cử chỉ 3 và 4 ngón và chụm để thu phóng
 3- and 4-finger gestures are in Pro	Cử chỉ 3 và 4 ngón có trong Pro
 3- and 4-finger gestures · {0}	Cử chỉ 3 và 4 ngón · {0}
 3- and 4-finger gestures — windows, desktops, apps	Cử chỉ 3 và 4 ngón — cửa sổ, màn hình nền, ứng dụng
@@ -103,6 +104,7 @@ Couldn't start Bluetooth mouse mode ({0}).	Không bật được chế độ chu
 Cursor size	Kích thước con trỏ
 Cursor smoothing	Làm mượt con trỏ
 Cursor speed	Tốc độ con trỏ
+Custom tiles are part of Pro	Ô tùy chỉnh có trong Pro
 Cut	Cắt
 Dark pad, minimum brightness	Bàn di chuột tối, độ sáng tối thiểu
 Default	Mặc định
@@ -130,6 +132,7 @@ Enter the code on the remote	Nhập mã trên bộ điều khiển
 Enter the code on the touchpad	Nhập mã trên bàn di chuột
 Entries: {0}. Nothing personal: no text, codes or addresses	Mục: {0}. Không có gì riêng tư: không văn bản, mã hay địa chỉ
 Error	Lỗi
+Everything already works. If you like it, buy Pro to keep it forever.	Mọi thứ đã hoạt động. Nếu thích, hãy mua Pro để dùng mãi mãi.
 Everything is hidden, the remote still works. Tap 👁 in the corner to show it	Mọi thứ đã được ẩn, điều khiển vẫn hoạt động. Nhấn 👁 ở góc để hiện lại
 Everything is hidden, the remote still works. To show it, tap the eye icon in the top right corner	Mọi thứ đã được ẩn, điều khiển vẫn hoạt động. Nhấn biểu tượng con mắt ở góc trên bên phải để hiện lại
 FEED	BẢNG TIN
@@ -142,6 +145,7 @@ Find Too-Touch → On → Allow, then press Back	Tìm Too-Touch → Bật → Ch
 Find Too-Touch → “Unrestricted”	Tìm Too-Touch → “Không hạn chế”
 Find a screen to control	Tìm màn hình để điều khiển
 Find another…	Tìm thiết bị khác…
+Fine-tuning: acceleration, gestures, three-finger drag	Tinh chỉnh: gia tốc, cử chỉ, kéo bằng ba ngón
 First tap a text field on the screen	Trước tiên, hãy nhấn vào một trường văn bản trên màn hình
 Flick and let go — the page keeps gliding; a touch stops it	Vuốt nhanh rồi thả — trang tiếp tục trượt; chạm để dừng
 Flip the page to the left	Lật trang sang trái
@@ -151,6 +155,8 @@ Forget this remote? It will need a code to connect again.	Quên bộ điều khi
 Forget this screen? A code will be needed to connect again.	Quên màn hình này? Sẽ cần mã để kết nối lại.
 Forget this touchpad? It will need a code to connect again.	Quên bàn di chuột này? Sẽ cần mã để kết nối lại.
 Forward	Tiến
+Free forever: pointer, click and right click, scrolling, one computer and the remote's main buttons.	Miễn phí mãi mãi: con trỏ, nhấp và nhấp chuột phải, cuộn, một máy tính và các nút chính của điều khiển.
+Free version	Phiên bản miễn phí
 Gentle	Nhẹ
 Gesture hints	Gợi ý cử chỉ
 Gestures	Cử chỉ
@@ -180,6 +186,7 @@ Keyboard	Bàn phím
 Keyboard layout	Bố cục bàn phím
 Keyboard layout on the computer	Bố cục bàn phím trên máy tính
 Keyboard layout on the computer: {0} (tap to change)	Bố cục bàn phím trên máy tính: {0} (nhấn để đổi)
+Keyboard, shortcuts and voice typing	Bàn phím, phím tắt và nhập bằng giọng nói
 Keys	Phím
 Lab	Thử nghiệm
 Language	Ngôn ngữ
@@ -299,6 +306,8 @@ Prev track	Bài trước
 Previous track	Bài trước
 Privacy policy	Chính sách quyền riêng tư
 Pro is on. Thank you!	Đã bật Pro. Cảm ơn bạn!
+Pro trial: last day	Dùng thử Pro: ngày cuối
+Pro trial: {0} days left	Dùng thử Pro: còn {0} ngày
 Quick set.	Cài đặt nhanh
 Ready	Sẵn sàng
 Recents	Gần đây
@@ -316,6 +325,7 @@ Remote rotation	Xoay điều khiển
 Remote screen off — volume keys flip the feed	Tắt màn hình điều khiển — nút âm lượng lướt bảng tin
 Remote screen off: the volume keys flip the feed	Màn hình điều khiển đã tắt: nút âm lượng lướt bảng tin
 Remote volume keys	Nút âm lượng trên điều khiển
+Remote: voice, text input and your own tiles	Điều khiển: giọng nói, nhập văn bản và ô tùy chỉnh
 Reopen tab	Mở lại thẻ
 Reset to default	Đặt lại về mặc định
 Restore	Khôi phục
@@ -349,6 +359,7 @@ Service is off	Dịch vụ đang tắt
 Service stopped	Dịch vụ đã dừng
 Settings	Cài đặt
 Setup	Chuẩn bị
+Several computers	Nhiều máy tính
 Shortcuts: copy, paste, tabs, screenshot	Phím tắt: sao chép, dán, thẻ, chụp màn hình
 Show desktop	Hiện màn hình nền
 Show taps	Hiển thị điểm chạm
@@ -357,6 +368,7 @@ Skipped characters: {0} — not on the computer's layout	Đã bỏ qua {0} ký t
 Slow	Chậm
 Small	Nhỏ
 Smooth	Mượt
+Smooth momentum scrolling	Cuộn mượt theo quán tính
 So the link doesn't fall asleep with the screen off (Xiaomi: also Autostart and No restrictions)	Để kết nối không ngủ khi tắt màn hình (Xiaomi: thêm “Tự khởi động” và “Không hạn chế”)
 So the system does not put the link to sleep	Để hệ thống không cho kết nối ngủ
 Sound	Âm thanh
@@ -498,6 +510,7 @@ You have the latest version	Bạn đang dùng phiên bản mới nhất
 Your phone as a Bluetooth trackpad and keyboard	Điện thoại làm bàn di chuột và bàn phím Bluetooth
 Your phone as a Bluetooth trackpad and keyboard for a computer, Mac or TV	Điện thoại làm bàn di chuột và bàn phím Bluetooth cho máy tính, Mac hoặc TV
 Your phone becomes a trackpad and keyboard for a computer, Mac or TV. Nothing to install there.	Điện thoại trở thành bàn di chuột và bàn phím cho máy tính, Mac hoặc TV. Không cần cài gì trên thiết bị đó.
+Your trial has ended — the basics stay free.	Thời gian dùng thử đã kết thúc — các tính năng cơ bản vẫn miễn phí.
 a picture of the screen, only while Mini screen is on;	hình ảnh màn hình, chỉ khi Màn hình mini đang bật;
 auto	tự động
 battery {0}%	pin {0}%

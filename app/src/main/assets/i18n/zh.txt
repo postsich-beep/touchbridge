@@ -6,6 +6,7 @@
 1. On this phone choose “Computer trackpad”.\n2. On the computer, Mac or TV open Bluetooth settings and add the device “Too-Touch”.\n3. If the computer asks you to confirm, confirm. After that it connects by itself. Nothing to install on the computer.	1. 在这部手机上选择“电脑触控板”。\n2. 在电脑、Mac 或电视上打开蓝牙设置，添加设备“Too-Touch”。\n3. 如果电脑要求确认，请确认。之后它会自动连接。电脑上无需安装任何东西。
 2 fingers: short flick ↑↓ — one step, slide — content follows\nflick → — back · ← — forward · pinch — zoom	双指：短促轻扫 ↑↓ — 翻动一步，滑动 — 内容跟随手指\n轻扫 → — 返回 · ← — 前进 · 双指张合 — 缩放
 2 zones	双区
+3- and 4-finger gestures and pinch to zoom	三指和四指手势以及双指张合缩放
 3- and 4-finger gestures are in Pro	三指和四指手势为 Pro 功能
 3- and 4-finger gestures · {0}	三指和四指手势 · {0}
 3- and 4-finger gestures — windows, desktops, apps	三指和四指手势 — 窗口、桌面、应用
@@ -103,6 +104,7 @@ Couldn't start Bluetooth mouse mode ({0}).	无法启动 Bluetooth 鼠标模式�
 Cursor size	光标大小
 Cursor smoothing	光标平滑
 Cursor speed	光标速度
+Custom tiles are part of Pro	自定义图块是 Pro 功能
 Cut	剪切
 Dark pad, minimum brightness	触控板变暗，最低亮度
 Default	默认
@@ -130,6 +132,7 @@ Enter the code on the remote	请在遥控器上输入代码
 Enter the code on the touchpad	请在触控板上输入配对码
 Entries: {0}. Nothing personal: no text, codes or addresses	记录：{0} 条。不含个人信息：没有文字、代码或地址
 Error	错误
+Everything already works. If you like it, buy Pro to keep it forever.	所有功能现在都能用。喜欢的话，购买 Pro 即可永久使用。
 Everything is hidden, the remote still works. Tap 👁 in the corner to show it	所有内容已隐藏，遥控器仍可使用。点按角落的 👁 即可显示
 Everything is hidden, the remote still works. To show it, tap the eye icon in the top right corner	所有内容已隐藏，遥控器仍可使用。点按右上角的眼睛图标即可显示
 FEED	短视频
@@ -142,6 +145,7 @@ Find Too-Touch → On → Allow, then press Back	找到 Too-Touch → 开启 →
 Find Too-Touch → “Unrestricted”	找到 Too-Touch → “不受限制”
 Find a screen to control	查找要控制的屏幕
 Find another…	查找其他…
+Fine-tuning: acceleration, gestures, three-finger drag	细节设置：加速、手势、三指拖拽
 First tap a text field on the screen	请先点按屏幕设备上的输入框
 Flick and let go — the page keeps gliding; a touch stops it	轻扫后松开手指 — 页面会继续滑动；触摸即可停止
 Flip the page to the left	向左翻页
@@ -151,6 +155,8 @@ Forget this remote? It will need a code to connect again.	要忘记这个遥控�
 Forget this screen? A code will be needed to connect again.	要移除此屏幕吗？之后需要输入配对码才能重新连接。
 Forget this touchpad? It will need a code to connect again.	要移除此触控板吗？之后需要输入配对码才能重新连接。
 Forward	前进
+Free forever: pointer, click and right click, scrolling, one computer and the remote's main buttons.	永久免费：指针、点击和右键点击、滚动、一台电脑以及遥控器的主要按钮。
+Free version	免费版
 Gentle	轻微
 Gesture hints	手势提示
 Gestures	手势
@@ -180,6 +186,7 @@ Keyboard	键盘
 Keyboard layout	键盘布局
 Keyboard layout on the computer	电脑键盘布局
 Keyboard layout on the computer: {0} (tap to change)	电脑键盘布局：{0}（点按即可更改）
+Keyboard, shortcuts and voice typing	键盘、快捷键和语音输入
 Keys	按键
 Lab	实验功能
 Language	语言
@@ -299,6 +306,8 @@ Prev track	上一曲
 Previous track	上一曲
 Privacy policy	隐私权政策
 Pro is on. Thank you!	Pro 已开启。谢谢！
+Pro trial: last day	Pro 试用：最后一天
+Pro trial: {0} days left	Pro 试用：还剩 {0} 天
 Quick set.	快捷设置
 Ready	就绪
 Recents	最近任务
@@ -316,6 +325,7 @@ Remote rotation	遥控器旋转
 Remote screen off — volume keys flip the feed	遥控器息屏 — 音量键切换视频
 Remote screen off: the volume keys flip the feed	遥控器已息屏：音量键可切换视频
 Remote volume keys	遥控器音量键
+Remote: voice, text input and your own tiles	遥控器：语音、文字输入和自定义图块
 Reopen tab	重新打开标签页
 Reset to default	恢复默认
 Restore	恢复购买
@@ -349,6 +359,7 @@ Service is off	服务已关闭
 Service stopped	服务已停止
 Settings	设置
 Setup	准备工作
+Several computers	多台电脑
 Shortcuts: copy, paste, tabs, screenshot	快捷键：复制、粘贴、标签页、截屏
 Show desktop	显示桌面
 Show taps	显示点按操作
@@ -357,6 +368,7 @@ Skipped characters: {0} — not on the computer's layout	已跳过 {0} 个字符
 Slow	慢
 Small	小
 Smooth	平滑
+Smooth momentum scrolling	带惯性的流畅滚动
 So the link doesn't fall asleep with the screen off (Xiaomi: also Autostart and No restrictions)	防止息屏时连接休眠（Xiaomi：还需开启自启动并设为“无限制”）
 So the system does not put the link to sleep	防止系统让连接进入休眠
 Sound	静音
@@ -498,6 +510,7 @@ You have the latest version	已是最新版本
 Your phone as a Bluetooth trackpad and keyboard	将手机用作 Bluetooth 触控板和键盘
 Your phone as a Bluetooth trackpad and keyboard for a computer, Mac or TV	将手机用作电脑、Mac 或电视的 Bluetooth 触控板和键盘
 Your phone becomes a trackpad and keyboard for a computer, Mac or TV. Nothing to install there.	手机将变成电脑、Mac 或电视的触控板和键盘，对方设备无需安装任何软件。
+Your trial has ended — the basics stay free.	试用已结束——基础功能仍然免费。
 a picture of the screen, only while Mini screen is on;	屏幕画面，仅在“迷你屏幕”开启时读取；
 auto	自动
 battery {0}%	电量 {0}%

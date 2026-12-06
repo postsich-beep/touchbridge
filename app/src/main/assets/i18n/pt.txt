@@ -6,6 +6,7 @@
 1. On this phone choose “Computer trackpad”.\n2. On the computer, Mac or TV open Bluetooth settings and add the device “Too-Touch”.\n3. If the computer asks you to confirm, confirm. After that it connects by itself. Nothing to install on the computer.	1. Neste celular, escolha “Trackpad para o computador”.\n2. No computador, Mac ou TV, abra as configurações de Bluetooth e adicione o dispositivo “Too-Touch”.\n3. Se o computador pedir confirmação, confirme. Depois ele se conecta sozinho. Não é preciso instalar nada no computador.
 2 fingers: short flick ↑↓ — one step, slide — content follows\nflick → — back · ← — forward · pinch — zoom	2 dedos: deslize curto ↑↓ — um passo, arrastar — o conteúdo acompanha\ndeslize → — voltar · ← — avançar · pinça — zoom
 2 zones	2 zonas
+3- and 4-finger gestures and pinch to zoom	Gestos com 3 e 4 dedos e zoom com pinça
 3- and 4-finger gestures are in Pro	Gestos com 3 e 4 dedos são recursos do Pro
 3- and 4-finger gestures · {0}	Gestos com 3 e 4 dedos · {0}
 3- and 4-finger gestures — windows, desktops, apps	Gestos com 3 e 4 dedos — janelas, áreas de trabalho, apps
@@ -103,6 +104,7 @@ Couldn't start Bluetooth mouse mode ({0}).	Não foi possível ativar o modo de m
 Cursor size	Tamanho do cursor
 Cursor smoothing	Suavização do cursor
 Cursor speed	Velocidade do cursor
+Custom tiles are part of Pro	Botões personalizados fazem parte do Pro
 Cut	Recortar
 Dark pad, minimum brightness	Touchpad escuro, brilho mínimo
 Default	Padrão
@@ -130,6 +132,7 @@ Enter the code on the remote	Digite o código no controle
 Enter the code on the touchpad	Digite o código no touchpad
 Entries: {0}. Nothing personal: no text, codes or addresses	Entradas: {0}. Nada pessoal: sem texto, códigos ou endereços
 Error	Erro
+Everything already works. If you like it, buy Pro to keep it forever.	Tudo já funciona. Se gostar, compre o Pro e fique com ele para sempre.
 Everything is hidden, the remote still works. Tap 👁 in the corner to show it	Tudo está oculto, o controle continua funcionando. Toque em 👁 no canto para mostrar
 Everything is hidden, the remote still works. To show it, tap the eye icon in the top right corner	Tudo está oculto, o controle continua funcionando. Para mostrar, toque no ícone de olho no canto superior direito
 FEED	FEED
@@ -142,6 +145,7 @@ Find Too-Touch → On → Allow, then press Back	Encontre o Too-Touch → Ativar
 Find Too-Touch → “Unrestricted”	Encontre o Too-Touch → “Sem restrições”
 Find a screen to control	Encontre uma tela para controlar
 Find another…	Encontrar outra…
+Fine-tuning: acceleration, gestures, three-finger drag	Ajustes finos: aceleração, gestos, arrastar com três dedos
 First tap a text field on the screen	Primeiro toque em um campo de texto na tela
 Flick and let go — the page keeps gliding; a touch stops it	Deslize e solte — a página continua deslizando; um toque a para
 Flip the page to the left	Virar a página para a esquerda
@@ -151,6 +155,8 @@ Forget this remote? It will need a code to connect again.	Esquecer este controle
 Forget this screen? A code will be needed to connect again.	Esquecer esta tela? Será preciso um código para conectar de novo.
 Forget this touchpad? It will need a code to connect again.	Esquecer este touchpad? Será preciso um código para conectá-lo de novo.
 Forward	Avançar
+Free forever: pointer, click and right click, scrolling, one computer and the remote's main buttons.	Grátis para sempre: ponteiro, clique e clique direito, rolagem, um computador e os botões principais do controle remoto.
+Free version	Versão gratuita
 Gentle	Suave
 Gesture hints	Dicas de gestos
 Gestures	Gestos
@@ -180,6 +186,7 @@ Keyboard	Teclado
 Keyboard layout	Layout do teclado
 Keyboard layout on the computer	Layout do teclado no computador
 Keyboard layout on the computer: {0} (tap to change)	Layout do teclado no computador: {0} (toque para mudar)
+Keyboard, shortcuts and voice typing	Teclado, atalhos e digitação por voz
 Keys	Teclas
 Lab	Experimental
 Language	Idioma
@@ -299,6 +306,8 @@ Prev track	Faixa ant.
 Previous track	Faixa anterior
 Privacy policy	Política de Privacidade
 Pro is on. Thank you!	O Pro está ativado. Obrigado!
+Pro trial: last day	Teste do Pro: último dia
+Pro trial: {0} days left	Teste do Pro: faltam {0} dias
 Quick set.	Config. rápidas
 Ready	Pronto
 Recents	Recentes
@@ -316,6 +325,7 @@ Remote rotation	Rotação do controle
 Remote screen off — volume keys flip the feed	Tela do controle desligada — os botões de volume passam o feed
 Remote screen off: the volume keys flip the feed	Tela do controle desligada: os botões de volume passam o feed
 Remote volume keys	Botões de volume do controle
+Remote: voice, text input and your own tiles	Controle remoto: voz, digitação de texto e botões personalizados
 Reopen tab	Reabrir aba
 Reset to default	Restaurar padrão
 Restore	Restaurar
@@ -349,6 +359,7 @@ Service is off	O serviço está desativado
 Service stopped	Serviço parado
 Settings	Configurações
 Setup	Preparação
+Several computers	Vários computadores
 Shortcuts: copy, paste, tabs, screenshot	Atalhos: copiar, colar, abas, captura de tela
 Show desktop	Mostrar área de trabalho
 Show taps	Mostrar toques
@@ -357,6 +368,7 @@ Skipped characters: {0} — not on the computer's layout	Caracteres ignorados: {
 Slow	Lenta
 Small	Pequeno
 Smooth	Suave
+Smooth momentum scrolling	Rolagem suave com inércia
 So the link doesn't fall asleep with the screen off (Xiaomi: also Autostart and No restrictions)	Para a conexão não dormir com a tela desligada (Xiaomi: também Inicialização automática e Sem restrições)
 So the system does not put the link to sleep	Para o sistema não suspender a conexão
 Sound	Som
@@ -498,6 +510,7 @@ You have the latest version	Você tem a versão mais recente
 Your phone as a Bluetooth trackpad and keyboard	Seu celular como trackpad e teclado Bluetooth
 Your phone as a Bluetooth trackpad and keyboard for a computer, Mac or TV	Seu celular como trackpad e teclado Bluetooth para computador, Mac ou TV
 Your phone becomes a trackpad and keyboard for a computer, Mac or TV. Nothing to install there.	Seu celular vira trackpad e teclado para um computador, Mac ou TV. Não é preciso instalar nada neles.
+Your trial has ended — the basics stay free.	O teste terminou — as funções básicas continuam gratuitas.
 a picture of the screen, only while Mini screen is on;	uma imagem da tela, só enquanto a Minitela estiver ativada;
 auto	auto
 battery {0}%	bateria {0}%

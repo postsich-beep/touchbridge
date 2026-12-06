@@ -6,6 +6,7 @@
 1. On this phone choose “Computer trackpad”.\n2. On the computer, Mac or TV open Bluetooth settings and add the device “Too-Touch”.\n3. If the computer asks you to confirm, confirm. After that it connects by itself. Nothing to install on the computer.	1. บนโทรศัพท์เครื่องนี้ เลือก “แทร็กแพดสำหรับคอมพิวเตอร์”\n2. บนคอมพิวเตอร์ Mac หรือทีวี เปิดการตั้งค่า Bluetooth แล้วเพิ่มอุปกรณ์ “Too-Touch”\n3. หากคอมพิวเตอร์ขอให้ยืนยัน ให้กดยืนยัน หลังจากนั้นจะเชื่อมต่อเอง ไม่ต้องติดตั้งอะไรบนคอมพิวเตอร์
 2 fingers: short flick ↑↓ — one step, slide — content follows\nflick → — back · ← — forward · pinch — zoom	2 นิ้ว: ปัดสั้นๆ ↑↓ — ทีละขั้น, ลากช้าๆ — เนื้อหาเลื่อนตาม\nปัด → — กลับ · ← — ไปข้างหน้า · บีบนิ้ว — ซูม
 2 zones	2 โซน
+3- and 4-finger gestures and pinch to zoom	ท่าทางสัมผัสด้วย 3 และ 4 นิ้ว และบีบนิ้วเพื่อซูม
 3- and 4-finger gestures are in Pro	ท่าทางสัมผัส 3 และ 4 นิ้วมีใน Pro
 3- and 4-finger gestures · {0}	ท่าทางสัมผัส 3 และ 4 นิ้ว · {0}
 3- and 4-finger gestures — windows, desktops, apps	ท่าทางสัมผัส 3 และ 4 นิ้ว — หน้าต่าง เดสก์ท็อป แอป
@@ -103,6 +104,7 @@ Couldn't start Bluetooth mouse mode ({0}).	เริ่มโหมดเมา�
 Cursor size	ขนาดเคอร์เซอร์
 Cursor smoothing	ความลื่นไหลของเคอร์เซอร์
 Cursor speed	ความเร็วเคอร์เซอร์
+Custom tiles are part of Pro	การ์ดที่กำหนดเองมีใน Pro
 Cut	ตัด
 Dark pad, minimum brightness	แพดมืด ความสว่างต่ำสุด
 Default	ค่าเริ่มต้น
@@ -130,6 +132,7 @@ Enter the code on the remote	ป้อนรหัสบนรีโมต
 Enter the code on the touchpad	ป้อนรหัสบนทัชแพด
 Entries: {0}. Nothing personal: no text, codes or addresses	รายการ: {0} ไม่มีข้อมูลส่วนตัว: ไม่มีข้อความ รหัส หรือที่อยู่
 Error	ข้อผิดพลาด
+Everything already works. If you like it, buy Pro to keep it forever.	ทุกอย่างใช้งานได้แล้ว ถ้าชอบ ซื้อ Pro แล้วใช้ได้ตลอดไป
 Everything is hidden, the remote still works. Tap 👁 in the corner to show it	ซ่อนทุกอย่างแล้ว รีโมตยังทำงานอยู่ แตะ 👁 ที่มุมเพื่อแสดง
 Everything is hidden, the remote still works. To show it, tap the eye icon in the top right corner	ซ่อนทุกอย่างแล้ว รีโมตยังทำงานอยู่ แตะไอคอนรูปตาที่มุมขวาบนเพื่อแสดง
 FEED	ฟีด
@@ -142,6 +145,7 @@ Find Too-Touch → On → Allow, then press Back	หา Too-Touch → เปิ�
 Find Too-Touch → “Unrestricted”	หา Too-Touch → “ไม่จำกัด”
 Find a screen to control	หาหน้าจอที่จะควบคุม
 Find another…	หาเครื่องอื่น…
+Fine-tuning: acceleration, gestures, three-finger drag	การตั้งค่าแบบละเอียด: ความเร่ง ท่าทางสัมผัส ลากด้วยสามนิ้ว
 First tap a text field on the screen	แตะช่องข้อความบนหน้าจอก่อน
 Flick and let go — the page keeps gliding; a touch stops it	ปัดแล้วปล่อย — หน้าจะเลื่อนต่อไปเอง แตะเพื่อหยุด
 Flip the page to the left	พลิกหน้าไปทางซ้าย
@@ -151,6 +155,8 @@ Forget this remote? It will need a code to connect again.	ลืมรีโม�
 Forget this screen? A code will be needed to connect again.	ไม่จำหน้าจอนี้ใช่ไหม ต้องใช้รหัสเพื่อเชื่อมต่ออีกครั้ง
 Forget this touchpad? It will need a code to connect again.	ไม่จำทัชแพดนี้ใช่ไหม ต้องใช้รหัสเพื่อเชื่อมต่ออีกครั้ง
 Forward	ไปข้างหน้า
+Free forever: pointer, click and right click, scrolling, one computer and the remote's main buttons.	ฟรีตลอดไป: ตัวชี้ คลิกและคลิกขวา การเลื่อน คอมพิวเตอร์หนึ่งเครื่อง และปุ่มหลักของรีโมต
+Free version	เวอร์ชันฟรี
 Gentle	เบา
 Gesture hints	คำแนะนำท่าทางสัมผัส
 Gestures	ท่าทางสัมผัส
@@ -180,6 +186,7 @@ Keyboard	แป้นพิมพ์
 Keyboard layout	รูปแบบแป้นพิมพ์
 Keyboard layout on the computer	รูปแบบแป้นพิมพ์ในคอมพิวเตอร์
 Keyboard layout on the computer: {0} (tap to change)	รูปแบบแป้นพิมพ์ในคอมพิวเตอร์: {0} (แตะเพื่อเปลี่ยน)
+Keyboard, shortcuts and voice typing	แป้นพิมพ์ ทางลัด และการพิมพ์ด้วยเสียง
 Keys	แป้นลัด
 Lab	ทดลอง
 Language	ภาษา
@@ -299,6 +306,8 @@ Prev track	เพลงก่อนหน้า
 Previous track	เพลงก่อนหน้า
 Privacy policy	นโยบายความเป็นส่วนตัว
 Pro is on. Thank you!	เปิดใช้ Pro แล้ว ขอบคุณ!
+Pro trial: last day	ทดลองใช้ Pro: วันสุดท้าย
+Pro trial: {0} days left	ทดลองใช้ Pro: เหลืออีก {0} วัน
 Quick set.	ตั้งค่าด่วน
 Ready	พร้อม
 Recents	แอปล่าสุด
@@ -316,6 +325,7 @@ Remote rotation	การหมุนรีโมต
 Remote screen off — volume keys flip the feed	ปิดจอรีโมต — ปุ่มปรับเสียงเลื่อนฟีด
 Remote screen off: the volume keys flip the feed	ปิดจอรีโมตแล้ว: ปุ่มปรับเสียงเลื่อนฟีด
 Remote volume keys	ปุ่มปรับเสียงของรีโมต
+Remote: voice, text input and your own tiles	รีโมต: เสียงพูด การป้อนข้อความ และการ์ดที่กำหนดเอง
 Reopen tab	เปิดแท็บอีกครั้ง
 Reset to default	รีเซ็ตเป็นค่าเริ่มต้น
 Restore	กู้คืนการซื้อ
@@ -349,6 +359,7 @@ Service is off	บริการปิดอยู่
 Service stopped	บริการหยุดทำงานแล้ว
 Settings	การตั้งค่า
 Setup	เตรียมพร้อม
+Several computers	คอมพิวเตอร์หลายเครื่อง
 Shortcuts: copy, paste, tabs, screenshot	ทางลัด: คัดลอก วาง แท็บ ภาพหน้าจอ
 Show desktop	แสดงเดสก์ท็อป
 Show taps	แสดงการแตะ
@@ -357,6 +368,7 @@ Skipped characters: {0} — not on the computer's layout	ข้ามอัก�
 Slow	ช้า
 Small	เล็ก
 Smooth	ลื่นไหล
+Smooth momentum scrolling	การเลื่อนที่ลื่นไหลแบบมีแรงเฉื่อย
 So the link doesn't fall asleep with the screen off (Xiaomi: also Autostart and No restrictions)	เพื่อไม่ให้การเชื่อมต่อหลับเมื่อปิดหน้าจอ (Xiaomi: เปิด “เริ่มอัตโนมัติ” และ “ไม่มีข้อจำกัด” ด้วย)
 So the system does not put the link to sleep	เพื่อไม่ให้ระบบพักการเชื่อมต่อ
 Sound	เสียง
@@ -498,6 +510,7 @@ You have the latest version	คุณใช้เวอร์ชันล่า�
 Your phone as a Bluetooth trackpad and keyboard	ใช้โทรศัพท์เป็นแทร็กแพดและแป้นพิมพ์ Bluetooth
 Your phone as a Bluetooth trackpad and keyboard for a computer, Mac or TV	ใช้โทรศัพท์เป็นแทร็กแพดและแป้นพิมพ์ Bluetooth สำหรับคอมพิวเตอร์ Mac หรือทีวี
 Your phone becomes a trackpad and keyboard for a computer, Mac or TV. Nothing to install there.	โทรศัพท์ของคุณจะเป็นแทร็กแพดและแป้นพิมพ์สำหรับคอมพิวเตอร์ Mac หรือทีวี ไม่ต้องติดตั้งอะไรบนเครื่องนั้น
+Your trial has ended — the basics stay free.	ช่วงทดลองใช้สิ้นสุดแล้ว ฟีเจอร์พื้นฐานยังคงฟรี
 a picture of the screen, only while Mini screen is on;	ภาพของหน้าจอ เฉพาะตอนที่เปิด “หน้าจอย่อ” อยู่;
 auto	อัตโนมัติ
 battery {0}%	แบตเตอรี่ {0}%

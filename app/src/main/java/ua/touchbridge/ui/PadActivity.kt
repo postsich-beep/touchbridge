@@ -111,6 +111,8 @@ class PadActivity : Base() {
     private var searchLogo: LogoView? = null
 
     private val padListener: (Pad.Ev) -> Unit = { onPadEvent(it) }
+    /** Pro купили (или закончился пробный) — метки «Pro» на плитках перерисовать. */
+    private val proListener: () -> Unit = { refreshTiles() }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -164,6 +166,9 @@ class PadActivity : Base() {
         if (off > 0) flashInfo(trf("пролистано, пока экран был погашен: {0}", "прогорнуто, поки екран був згашений: {0}", "flipped while the screen was off: {0}", off))
         try { if (tiltListener.canDetectOrientation()) tiltListener.enable() } catch (_: Exception) {}
         Pad.listen(padListener)
+        ua.touchbridge.store.Pro.listen(proListener)
+        // пробный закончился — сказать один раз при входе в роль (в скрытом режиме — не сейчас, в другой раз)
+        if (!prefs.padHidden) ProGate.noticeTrialEnd(this)
         applyOrientation()
         arrange()   // могли поменять зоны местами в настройках
         applyPrefs()
@@ -194,6 +199,7 @@ class PadActivity : Base() {
         PadLinkService.padVisible = false
         try { tiltListener.disable() } catch (_: Exception) {}
         Pad.unlisten(padListener)
+        ua.touchbridge.store.Pro.unlisten(proListener)
         stopScan()
         voice?.close()
         if (previewOn) setPreview(false)
@@ -252,7 +258,10 @@ class PadActivity : Base() {
         // горизонтально: одна плотная строка в строке состояния
         fun tileBar() = TileBarView(this).apply {
             onTap = { a -> controller.run(a) }
-            onLong = { openOwn(TileEditorActivity::class.java) }
+            // свои плитки — Pro: без него удержание открывает окно Pro
+            onLong = { if (ProGate.check(this@PadActivity, FreePro.F.PAD_TILE_SETUP)) openOwn(TileEditorActivity::class.java) }
+            // голос и ввод текста — Pro: плитки видны с меткой «Pro», нажатие открывает окно Pro (padAction)
+            isLocked = { a -> !ProGate.allowedAct(a) }
             isActive = { a ->
                 when (a) {
                     Act.MUTE -> Pad.status?.muted == true
@@ -691,6 +700,8 @@ class PadActivity : Base() {
     /** Действия самой панели (плитки и жесты). */
     private fun padAction(a: Act) {
         if (prefs.padHidden && (a == Act.VOICE || a == Act.KEYBOARD || a == Act.APPS)) { buzz(2, 25); return }
+        // голос и ввод текста — Pro (плитка, жест или голосовая команда — всё сюда)
+        if (!ProGate.checkAct(this, a)) return
         when (a) {
             Act.VOICE -> openVoice(prefs.voiceMode)
             Act.KEYBOARD -> openKeyboard()

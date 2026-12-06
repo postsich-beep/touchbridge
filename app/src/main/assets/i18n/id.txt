@@ -6,6 +6,7 @@
 1. On this phone choose “Computer trackpad”.\n2. On the computer, Mac or TV open Bluetooth settings and add the device “Too-Touch”.\n3. If the computer asks you to confirm, confirm. After that it connects by itself. Nothing to install on the computer.	1. Di ponsel ini, pilih “Trackpad untuk komputer”.\n2. Di komputer, Mac, atau TV, buka setelan Bluetooth dan tambahkan perangkat “Too-Touch”.\n3. Jika komputer meminta konfirmasi, konfirmasikan. Setelah itu komputer terhubung sendiri. Tidak perlu memasang apa pun di komputer.
 2 fingers: short flick ↑↓ — one step, slide — content follows\nflick → — back · ← — forward · pinch — zoom	2 jari: geser cepat singkat ↑↓ — satu langkah, geser perlahan — konten mengikuti\ngeser cepat → — kembali · ← — maju · cubit — zoom
 2 zones	2 zona
+3- and 4-finger gestures and pinch to zoom	Gestur 3 dan 4 jari serta cubit untuk zoom
 3- and 4-finger gestures are in Pro	Gestur 3 dan 4 jari tersedia di Pro
 3- and 4-finger gestures · {0}	Gestur 3 dan 4 jari · {0}
 3- and 4-finger gestures — windows, desktops, apps	Gestur 3 dan 4 jari — jendela, desktop, aplikasi
@@ -103,6 +104,7 @@ Couldn't start Bluetooth mouse mode ({0}).	Tidak dapat memulai mode mouse Blueto
 Cursor size	Ukuran kursor
 Cursor smoothing	Kehalusan kursor
 Cursor speed	Kecepatan kursor
+Custom tiles are part of Pro	Kartu sendiri ada di Pro
 Cut	Potong
 Dark pad, minimum brightness	Touchpad gelap, kecerahan minimum
 Default	Default
@@ -130,6 +132,7 @@ Enter the code on the remote	Masukkan kode di remote
 Enter the code on the touchpad	Masukkan kode di touchpad
 Entries: {0}. Nothing personal: no text, codes or addresses	Entri: {0}. Tidak ada yang pribadi: tanpa teks, kode, atau alamat
 Error	Error
+Everything already works. If you like it, buy Pro to keep it forever.	Semua sudah berfungsi. Jika suka, beli Pro agar tetap aktif selamanya.
 Everything is hidden, the remote still works. Tap 👁 in the corner to show it	Semua disembunyikan, remote tetap berfungsi. Ketuk 👁 di pojok untuk menampilkannya
 Everything is hidden, the remote still works. To show it, tap the eye icon in the top right corner	Semua disembunyikan, remote tetap berfungsi. Untuk menampilkannya, ketuk ikon mata di pojok kanan atas
 FEED	FEED
@@ -142,6 +145,7 @@ Find Too-Touch → On → Allow, then press Back	Cari Too-Touch → Aktif → Iz
 Find Too-Touch → “Unrestricted”	Cari Too-Touch → “Tidak dibatasi”
 Find a screen to control	Temukan layar untuk dikendalikan
 Find another…	Cari yang lain…
+Fine-tuning: acceleration, gestures, three-finger drag	Pengaturan detail: akselerasi, gestur, seret tiga jari
 First tap a text field on the screen	Ketuk kolom teks di layar terlebih dahulu
 Flick and let go — the page keeps gliding; a touch stops it	Geser cepat lalu lepaskan — halaman terus meluncur; sentuhan menghentikannya
 Flip the page to the left	Balik halaman ke kiri
@@ -151,6 +155,8 @@ Forget this remote? It will need a code to connect again.	Lupakan remote ini? Un
 Forget this screen? A code will be needed to connect again.	Lupakan layar ini? Kode akan diperlukan untuk terhubung lagi.
 Forget this touchpad? It will need a code to connect again.	Lupakan touchpad ini? Kode akan diperlukan untuk terhubung lagi.
 Forward	Maju
+Free forever: pointer, click and right click, scrolling, one computer and the remote's main buttons.	Gratis selamanya: kursor, klik dan klik kanan, gulir, satu komputer, dan tombol utama remote.
+Free version	Versi gratis
 Gentle	Lembut
 Gesture hints	Petunjuk gestur
 Gestures	Gestur
@@ -180,6 +186,7 @@ Keyboard	Keyboard
 Keyboard layout	Tata letak keyboard
 Keyboard layout on the computer	Tata letak keyboard di komputer
 Keyboard layout on the computer: {0} (tap to change)	Tata letak keyboard di komputer: {0} (ketuk untuk mengubah)
+Keyboard, shortcuts and voice typing	Keyboard, pintasan, dan input suara
 Keys	Tombol
 Lab	Eksperimental
 Language	Bahasa
@@ -299,6 +306,8 @@ Prev track	Lagu sebelumnya
 Previous track	Lagu sebelumnya
 Privacy policy	Kebijakan privasi
 Pro is on. Thank you!	Pro aktif. Terima kasih!
+Pro trial: last day	Uji coba Pro: hari terakhir
+Pro trial: {0} days left	Uji coba Pro: sisa {0} hari
 Quick set.	Setelan Cepat
 Ready	Siap
 Recents	Terbaru
@@ -316,6 +325,7 @@ Remote rotation	Rotasi remote
 Remote screen off — volume keys flip the feed	Layar remote mati — tombol volume menggeser feed
 Remote screen off: the volume keys flip the feed	Layar remote mati: tombol volume menggeser feed
 Remote volume keys	Tombol volume remote
+Remote: voice, text input and your own tiles	Remote: suara, input teks, dan kartu sendiri
 Reopen tab	Buka lagi tab
 Reset to default	Reset ke default
 Restore	Pulihkan
@@ -349,6 +359,7 @@ Service is off	Layanan nonaktif
 Service stopped	Layanan dihentikan
 Settings	Setelan
 Setup	Persiapan
+Several computers	Beberapa komputer
 Shortcuts: copy, paste, tabs, screenshot	Pintasan: salin, tempel, tab, screenshot
 Show desktop	Tampilkan desktop
 Show taps	Tampilkan ketukan
@@ -357,6 +368,7 @@ Skipped characters: {0} — not on the computer's layout	Karakter dilewati: {0} 
 Slow	Lambat
 Small	Kecil
 Smooth	Halus
+Smooth momentum scrolling	Gulir halus dengan momentum
 So the link doesn't fall asleep with the screen off (Xiaomi: also Autostart and No restrictions)	Agar koneksi tidak tertidur saat layar mati (Xiaomi: juga “Mulai otomatis” dan “Tidak ada batasan”)
 So the system does not put the link to sleep	Agar sistem tidak menidurkan koneksi
 Sound	Suara
@@ -498,6 +510,7 @@ You have the latest version	Anda menggunakan versi terbaru
 Your phone as a Bluetooth trackpad and keyboard	Ponsel Anda sebagai trackpad dan keyboard Bluetooth
 Your phone as a Bluetooth trackpad and keyboard for a computer, Mac or TV	Ponsel Anda sebagai trackpad dan keyboard Bluetooth untuk komputer, Mac, atau TV
 Your phone becomes a trackpad and keyboard for a computer, Mac or TV. Nothing to install there.	Ponsel Anda menjadi trackpad dan keyboard untuk komputer, Mac, atau TV. Tidak perlu menginstal apa pun di sana.
+Your trial has ended — the basics stay free.	Uji coba sudah berakhir — fitur dasar tetap gratis.
 a picture of the screen, only while Mini screen is on;	gambar layar, hanya saat Layar mini aktif;
 auto	otomatis
 battery {0}%	baterai {0}%

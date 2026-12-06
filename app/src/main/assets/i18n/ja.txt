@@ -6,6 +6,7 @@
 1. On this phone choose “Computer trackpad”.\n2. On the computer, Mac or TV open Bluetooth settings and add the device “Too-Touch”.\n3. If the computer asks you to confirm, confirm. After that it connects by itself. Nothing to install on the computer.	1. このスマートフォンで「パソコン用トラックパッド」を選びます。\n2. パソコン、Mac、またはテレビで Bluetooth 設定を開き、デバイス「Too-Touch」を追加します。\n3. パソコンで確認を求められたら承認します。その後は自動で接続します。パソコンには何もインストール不要です。
 2 fingers: short flick ↑↓ — one step, slide — content follows\nflick → — back · ← — forward · pinch — zoom	2本指：短くフリック ↑↓ — 1ステップ、スライド — 内容が指についてくる\nフリック → — 戻る · ← — 進む · ピンチ — ズーム
 2 zones	2ゾーン
+3- and 4-finger gestures and pinch to zoom	3本指・4本指のジェスチャーとピンチでのズーム
 3- and 4-finger gestures are in Pro	3本指・4本指ジェスチャーは Pro の機能です
 3- and 4-finger gestures · {0}	3本指・4本指ジェスチャー · {0}
 3- and 4-finger gestures — windows, desktops, apps	3本指・4本指ジェスチャー — ウインドウ、デスクトップ、アプリ
@@ -103,6 +104,7 @@ Couldn't start Bluetooth mouse mode ({0}).	Bluetooth マウスモードを開始
 Cursor size	カーソルのサイズ
 Cursor smoothing	カーソルのなめらかさ
 Cursor speed	カーソルの速度
+Custom tiles are part of Pro	タイルのカスタマイズは Pro の機能です
 Cut	切り取り
 Dark pad, minimum brightness	パッドを暗くし、明るさを最小に
 Default	デフォルト
@@ -130,6 +132,7 @@ Enter the code on the remote	リモコンでコードを入力してください
 Enter the code on the touchpad	タッチパッドでコードを入力してください
 Entries: {0}. Nothing personal: no text, codes or addresses	記録: {0} 件。個人的な情報はありません（文字・コード・アドレスなし）
 Error	エラー
+Everything already works. If you like it, buy Pro to keep it forever.	すべての機能をすでに使えます。気に入ったら Pro を購入すると、ずっと使えます。
 Everything is hidden, the remote still works. Tap 👁 in the corner to show it	すべて非表示になりましたが、リモコンは動作しています。表示するには隅の 👁 をタップしてください
 Everything is hidden, the remote still works. To show it, tap the eye icon in the top right corner	すべて非表示になりましたが、リモコンは動作しています。表示するには右上の目のアイコンをタップしてください
 FEED	フィード
@@ -142,6 +145,7 @@ Find Too-Touch → On → Allow, then press Back	Too-Touch を選択 → オン 
 Find Too-Touch → “Unrestricted”	Too-Touch を選択 →「制限なし」
 Find a screen to control	操作する画面を探す
 Find another…	別の画面を探す…
+Fine-tuning: acceleration, gestures, three-finger drag	細かな設定：加速、ジェスチャー、3本指のドラッグ
 First tap a text field on the screen	先に画面上の入力欄をタップしてください
 Flick and let go — the page keeps gliding; a touch stops it	フリックして指を離すとページが滑り続け、タッチすると止まります
 Flip the page to the left	ページを左へめくる
@@ -151,6 +155,8 @@ Forget this remote? It will need a code to connect again.	このリモコンを�
 Forget this screen? A code will be needed to connect again.	この画面を削除しますか？再接続にはコードが必要になります。
 Forget this touchpad? It will need a code to connect again.	このタッチパッドを削除しますか？再接続にはコードが必要になります。
 Forward	進む
+Free forever: pointer, click and right click, scrolling, one computer and the remote's main buttons.	ずっと無料：ポインタ、クリックと右クリック、スクロール、パソコン1台、リモコンの基本ボタン
+Free version	無料版
 Gentle	弱
 Gesture hints	ジェスチャーのヒント
 Gestures	ジェスチャー
@@ -180,6 +186,7 @@ Keyboard	キーボード
 Keyboard layout	キーボード配列
 Keyboard layout on the computer	パソコンのキーボード配列
 Keyboard layout on the computer: {0} (tap to change)	パソコンのキーボード配列：{0}（タップして変更）
+Keyboard, shortcuts and voice typing	キーボード、ショートカット、音声入力
 Keys	キー
 Lab	ラボ
 Language	言語
@@ -299,6 +306,8 @@ Prev track	前の曲
 Previous track	前の曲
 Privacy policy	プライバシー ポリシー
 Pro is on. Thank you!	Pro が有効になりました。ありがとうございます！
+Pro trial: last day	Pro お試し：最終日
+Pro trial: {0} days left	Pro お試し：残り {0} 日
 Quick set.	クイック設定
 Ready	準備完了
 Recents	履歴
@@ -316,6 +325,7 @@ Remote rotation	リモコンの向き
 Remote screen off — volume keys flip the feed	リモコンの画面オフ中も音量ボタンでフィードを送る
 Remote screen off: the volume keys flip the feed	リモコン画面オフ：音量ボタンでフィードを送れます
 Remote volume keys	リモコンの音量ボタン
+Remote: voice, text input and your own tiles	リモコン：音声、テキスト入力、タイルのカスタマイズ
 Reopen tab	タブを再度開く
 Reset to default	デフォルトに戻す
 Restore	購入を復元
@@ -349,6 +359,7 @@ Service is off	サービスがオフです
 Service stopped	サービスが停止しました
 Settings	設定
 Setup	セットアップ
+Several computers	複数のパソコン
 Shortcuts: copy, paste, tabs, screenshot	ショートカット：コピー、貼り付け、タブ、スクリーンショット
 Show desktop	デスクトップを表示
 Show taps	タップを表示
@@ -357,6 +368,7 @@ Skipped characters: {0} — not on the computer's layout	パソコンの配列�
 Slow	遅い
 Small	小
 Smooth	なめらか
+Smooth momentum scrolling	慣性付きのなめらかなスクロール
 So the link doesn't fall asleep with the screen off (Xiaomi: also Autostart and No restrictions)	画面オフ時に接続がスリープしないようにします（Xiaomi：「自動起動」と「制限なし」も設定）
 So the system does not put the link to sleep	システムが接続をスリープさせないようにします
 Sound	ミュート
@@ -498,6 +510,7 @@ You have the latest version	最新バージョンです
 Your phone as a Bluetooth trackpad and keyboard	スマートフォンを Bluetooth トラックパッド兼キーボードとして使用
 Your phone as a Bluetooth trackpad and keyboard for a computer, Mac or TV	スマートフォンを Bluetooth トラックパッド兼キーボードとしてパソコン、Mac、テレビで使用
 Your phone becomes a trackpad and keyboard for a computer, Mac or TV. Nothing to install there.	スマートフォンがパソコン、Mac、テレビ用のトラックパッド兼キーボードになります。相手側には何もインストールする必要はありません。
+Your trial has ended — the basics stay free.	お試し期間が終了しました。基本機能は引き続き無料です。
 a picture of the screen, only while Mini screen is on;	画面の映像（「ミニ画面」がオンのときのみ）
 auto	自動
 battery {0}%	バッテリー {0}%

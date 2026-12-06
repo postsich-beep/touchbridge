@@ -17,7 +17,8 @@ import ua.touchbridge.ui.Ui.add
 
 /**
  * Настройки режима «Компьютер» (1.2). Главное — сверху и коротко (ОС, скорость, прокрутка); назначения
- * жестов — свёрнутым разделом ниже. Пункты Pro видны всем, но без Pro открывают окно покупки.
+ * жестов — свёрнутым разделом ниже. Пункты Pro (таблица FreePro) видны всем: без Pro — с меткой «Pro»,
+ * нажатие открывает окно Pro (ProGate). Сверху — строка состояния: Pro / пробный N дн. / бесплатная версия.
  */
 class ComputerSettingsActivity : Base() {
     private lateinit var col: LinearLayout
@@ -41,19 +42,19 @@ class ComputerSettingsActivity : Base() {
     }
 
     private fun build() {
-        val pro = Pro.unlocked
         col = Ui.column(this)
         col.add(Ui.title(this, tr("Тачпад для компьютера", "Тачпад для комп'ютера", "Computer trackpad")))
         col.add(Ui.caption(this, tr("Телефон — тачпад и клавиатура по Bluetooth", "Телефон — тачпад і клавіатура через Bluetooth", "Your phone as a Bluetooth trackpad and keyboard")), 4f)
 
-        col.add(proRow(pro), 12f)
+        col.add(ProGate.statusRow(this), 12f)
 
         col.add(choice(tr("Компьютер", "Комп'ютер", "Computer"), (listOf("auto") + Computer.OSES).map { it to osName(it) }, prefs.compOs) { prefs.compOs = it }, 8f)
         // способ подключения (1.3): сменили — экран компьютера перезапустит связь новым способом, когда вернёмся
         val link = if (HidLink.useLe(this, prefs)) HidLink.LE else HidLink.CLASSIC
         col.add(choice(tr("Способ подключения", "Спосіб підключення", "Connection method"),
             listOf(HidLink.LE to HidActivity.linkName(true), HidLink.CLASSIC to HidActivity.linkName(false)), link) { prefs.compLink = it })
-        col.add(choice(tr("Раскладка клавиатуры", "Розкладка клавіатури", "Keyboard layout"), HidKeymap.LAYOUTS.entries.map { it.key to it.value }, prefs.hidLayout) { prefs.hidLayout = it })
+        // раскладка нужна только для ввода текста — он в Pro
+        col.add(choice(tr("Раскладка клавиатуры", "Розкладка клавіатури", "Keyboard layout"), HidKeymap.LAYOUTS.entries.map { it.key to it.value }, prefs.hidLayout, FreePro.F.TYPE_TEXT) { prefs.hidLayout = it })
 
         // из роли «Компьютер» раньше не было пути ни к общим настройкам (язык, обновления), ни к смене роли
         col.add(updateBanner(), 8f)
@@ -67,37 +68,32 @@ class ComputerSettingsActivity : Base() {
 
         col.add(sectionTitle(tr("Курсор", "Курсор", "Pointer")))
         col.add(choice(tr("Скорость", "Швидкість", "Speed"), SPEEDS.map { it.first.toString() to it.second() }, nearest(SPEEDS.map { it.first }, prefs.compSpeed).toString()) { prefs.compSpeed = it.toFloat() })
-        col.add(proGate(pro, choice(tr("Ускорение", "Прискорення", "Acceleration"), ACCELS.map { it.first.toString() to it.second() }, nearest(ACCELS.map { it.first }, prefs.compAccel).toString()) { prefs.compAccel = it.toFloat() }))
+        col.add(choice(tr("Ускорение", "Прискорення", "Acceleration"), ACCELS.map { it.first.toString() to it.second() }, nearest(ACCELS.map { it.first }, prefs.compAccel).toString(), FreePro.F.POINTER_ACCEL) { prefs.compAccel = it.toFloat() })
 
         col.add(sectionTitle(tr("Прокрутка", "Прокрутка", "Scrolling")))
         col.add(switch(tr("Естественная", "Природна", "Natural"), tr("Страница идёт за пальцами, как на Mac", "Сторінка йде за пальцями, як на Mac", "Content follows your fingers, like a Mac"), prefs.compNatural) { prefs.compNatural = it })
         col.add(choice(tr("Скорость прокрутки", "Швидкість прокрутки", "Scroll speed"), SCROLLS.map { it.first.toString() to it.second() }, nearest(SCROLLS.map { it.first }, prefs.compScroll).toString()) { prefs.compScroll = it.toFloat() })
-        col.add(proGate(pro, switch(tr("Инерция", "Інерція", "Momentum"), tr("Отпустили на ходу — страница докатывается; касание останавливает", "Відпустили на ходу — сторінка докочується; дотик зупиняє", "Flick and let go — the page keeps gliding; a touch stops it"), prefs.compMomentum) { prefs.compMomentum = it }))
+        col.add(switch(tr("Инерция", "Інерція", "Momentum"), tr("Отпустили на ходу — страница докатывается; касание останавливает", "Відпустили на ходу — сторінка докочується; дотик зупиняє", "Flick and let go — the page keeps gliding; a touch stops it"), prefs.compMomentum, FreePro.F.MOMENTUM) { prefs.compMomentum = it })
 
         col.add(sectionTitle(tr("Нажатия", "Натискання", "Clicks")))
         col.add(switch(tr("Долгое касание — правый клик", "Довгий дотик — правий клік", "Long press — right click"), tr("Правый клик есть всегда: касание двумя пальцами", "Правий клік є завжди: дотик двома пальцями", "Right click is always a two-finger tap too"), prefs.compLongRight) { prefs.compLongRight = it })
-        col.add(proGate(pro, switch(tr("Перетаскивание тремя пальцами", "Перетягування трьома пальцями", "Three-finger drag"), tr("Как в macOS. Жесты окон тогда — четырьмя пальцами", "Як у macOS. Жести вікон тоді — чотирма пальцями", "Like macOS. Window gestures then use four fingers"), prefs.compThreeDrag) { prefs.compThreeDrag = it }))
+        col.add(switch(tr("Перетаскивание тремя пальцами", "Перетягування трьома пальцями", "Three-finger drag"), tr("Как в macOS. Жесты окон тогда — четырьмя пальцами", "Як у macOS. Жести вікон тоді — чотирма пальцями", "Like macOS. Window gestures then use four fingers"), prefs.compThreeDrag, FreePro.F.THREE_DRAG) { prefs.compThreeDrag = it })
 
         col.add(sectionTitle(tr("Жесты", "Жести", "Gestures")))
         val os = Computer.effective(prefs.compOs, null)
-        col.add(Ui.row(this, null, trf("Жесты 3 и 4 пальцами · {0}", "Жести 3 і 4 пальцями · {0}", "3- and 4-finger gestures · {0}", osName(os)),
-            if (pro) tr("Нажмите, чтобы настроить", "Натисніть, щоб налаштувати", "Tap to customize") else "🔒 Pro",
+        val gestures = ProGate.allowed(FreePro.F.GESTURE_SETUP)
+        col.add(ProGate.row(this, FreePro.F.GESTURE_SETUP, null, trf("Жесты 3 и 4 пальцами · {0}", "Жести 3 і 4 пальцями · {0}", "3- and 4-finger gestures · {0}", osName(os)),
+            if (gestures) tr("Нажмите, чтобы настроить", "Натисніть, щоб налаштувати", "Tap to customize") else null,
             Ui.icon(this, if (gesturesOpen) "close" else "chevron", 20f, C.DIM)) {
-            if (!pro) { ProSheet.show(this); return@row }
             gesturesOpen = !gesturesOpen; build()
         })
-        if (pro && gesturesOpen) gestureRows(os)
+        if (gestures && gesturesOpen) gestureRows(os)
 
         col.add(sectionTitle(tr("Если не работает", "Якщо не працює", "If it doesn't work")))
         col.add(logRow())
         col.add(footer())
         setContentView(Ui.scroll(this, col))
     }
-
-    private fun proRow(pro: Boolean): View = Ui.row(this, "sparkle",
-        if (pro) "Too-Touch Pro" else tr("Too-Touch Pro — больше жестов", "Too-Touch Pro — більше жестів", "Too-Touch Pro — more gestures"),
-        if (pro) tr("Включено", "Увімкнено", "On") else (Pro.price ?: tr("Разовая покупка", "Разова покупка", "One-time purchase")),
-        Ui.icon(this, "chevron", 20f, C.DIM)) { ProSheet.show(this) }
 
     private fun gestureRows(os: String) {
         val custom = Computer.parse(prefs.compGestures(os)).toMutableMap()
@@ -129,23 +125,16 @@ class ComputerSettingsActivity : Base() {
         }, 10f)
     }
 
-    /** Пункт Pro без Pro: виден, но нажатие открывает окно Pro. */
-    private fun proGate(pro: Boolean, v: View): View {
-        if (pro) return v
-        v.alpha = 0.45f
-        val wrap = android.widget.FrameLayout(this)
-        wrap.addView(v)
-        wrap.addView(View(this).apply { setOnClickListener { ProSheet.show(this@ComputerSettingsActivity) } }, android.widget.FrameLayout.LayoutParams(-1, -1))
-        return wrap
-    }
-
-    private fun switch(title: String, sub: String?, value: Boolean, set: (Boolean) -> Unit): View {
+    /** Переключатель; pro — пункт из Pro: без Pro виден с меткой «Pro», нажатие открывает окно Pro. */
+    private fun switch(title: String, sub: String?, value: Boolean, pro: FreePro.F? = null, set: (Boolean) -> Unit): View {
+        if (pro != null && !ProGate.allowed(pro)) return ProGate.row(this, pro, null, title, sub, null) {}
         val sw = Switch(this).apply { isChecked = value; setOnCheckedChangeListener { _, b -> set(b) } }
         return Ui.row(this, null, title, sub, sw) { sw.toggle() }
     }
 
-    private fun choice(title: String, options: List<Pair<String, String>>, current: String, set: (String) -> Unit): View {
+    private fun choice(title: String, options: List<Pair<String, String>>, current: String, pro: FreePro.F? = null, set: (String) -> Unit): View {
         val name = options.firstOrNull { it.first == current }?.second ?: options.first().second
+        if (pro != null && !ProGate.allowed(pro)) return ProGate.row(this, pro, null, title, name, null) {}
         return Ui.row(this, null, title, name, Ui.icon(this, "chevron", 20f, C.DIM)) {
             AlertDialog.Builder(this, ua.touchbridge.R.style.Theme_TB_Dialog)
                 .setTitle(title)
