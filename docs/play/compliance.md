@@ -1,6 +1,6 @@
-# TouchBridge 1.2 → Google Play: соответствие требованиям
+# Too-Touch (бывший TouchBridge) → Google Play: соответствие требованиям
 
-> **06.12.2026:** приложение теперь называется **Too-Touch** и выходит платным ($0.99). Краткие ответы для форм консоли под новые решения — `console-forms.md`; ниже — подробное обоснование версии 1.2 (по смыслу верно, имя старое).
+> **Обновлено 06.12.2026 (решения Алексея, 22:20):** имя — **Too-Touch**; приложение **бесплатное**, **Too-Touch Pro** — разовая покупка в приложении (товар `touchbridge_pro`, $0.99), 10 дней полного Pro при первом запуске; роли с 1.6 — «Тачпад для компьютера», «Пульт» (Remote), «Экран» (Screen); версию с GitHub убирают при выходе в Play. Ниже — разбор кода версии 1.2 (номера строк того времени); тексты для вставки в консоль (§3.2, §4, §5, §7, §8) уже с новым именем и названиями ролей. Короткие ответы для форм — `console-forms.md`, шаги владельца — `STEPS.md`.
 
 Снимок кода: `scratchpad/cons2` (версия 1.1.13). Пути ниже — от `app/src/main/`. Правила Google Play проверены 01.12.2026, ссылки в конце.
 
@@ -33,7 +33,7 @@
 | `VIBRATE`, `WAKE_LOCK` (:24-25) | вибро; `PadLinkService.kt:153-156` (до 21 мин при погашенном экране) | **Оставить**, см. риск 9.1 |
 | `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_CONNECTED_DEVICE` (:27-28) | `pad/PadLinkService.kt:297` | **Оставить** и заполнить декларацию (раздел 5) |
 | `POST_NOTIFICATIONS` (:29) | уведомления службы и экрана | **Оставить** |
-| `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS` (:30) | прямой системный запрос «без ограничений» `ui/ScreenActivity.kt:232`, `ui/SettingsActivity.kt:82` | **Удалить в play.** Вместо запроса открывать список `Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS` (он уже есть запасным путём в `:234` и `:84`; разрешения не требует) и одной строкой подсказать: «найдите TouchBridge → Не оптимизировать». Почему: Google разрешает прямой запрос только если без него ломается основная функция и только для перечисленных случаев (мессенджеры без FCM, приложения безопасности, автоматизация по расписанию, компаньон периферии, *дающий ей доступ в интернет*). Наш случай туда не попадает |
+| `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS` (:30) | прямой системный запрос «без ограничений» `ui/ScreenActivity.kt:232`, `ui/SettingsActivity.kt:82` | **Удалить в play.** Вместо запроса открывать список `Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS` (он уже есть запасным путём в `:234` и `:84`; разрешения не требует) и одной строкой подсказать: «найдите Too-Touch → Не оптимизировать». Почему: Google разрешает прямой запрос только если без него ломается основная функция и только для перечисленных случаев (мессенджеры без FCM, приложения безопасности, автоматизация по расписанию, компаньон периферии, *дающий ей доступ в интернет*). Наш случай туда не попадает |
 | `REQUEST_INSTALL_PACKAGES` (:32) | `update/Updater.kt:153-168` | **Удалить в play.** Правило Device and Network Abuse: приложение из Play «may not modify, replace, or update itself using any method other than Google Play's update mechanism». Правило о разрешении: «may not be used to perform self updates» |
 | `<receiver .update.InstallReceiver>` (:116) | — | **Удалить в play** |
 | `<queries>` MAIN/LAUNCHER + RecognitionService (:39-49) | `screen/AppCatalog.kt:14-24` | **Оставить.** Это узкая видимость пакетов, `QUERY_ALL_PACKAGES` не нужен и не используется |
@@ -89,32 +89,32 @@
 - Отдельный экран (Activity или полноэкранный диалог без закрытия по тапу мимо). Показывается **в обычном пути**: при выборе роли «Экран» (`MainActivity.choose("screen")`) и всегда перед переходом в системные настройки спецвозможностей. Сейчас такие переходы есть в `ScreenActivity.kt:101` (askService), `:196-199` (строка «Включить») и `:300`.
 - Две кнопки: **«I agree» / «No, thanks»**. Согласием считается только нажатие «I agree». «Назад», тап мимо и сворачивание согласием не считаются, автоисчезновения нет.
 - Согласие хранить в `Prefs` (например, `a11y_consent_v = 1`). Если текст раскрытия меняется (например, вернули мини-экран), поднять версию и показать экран снова.
-- При отказе системные настройки не открываются. В «Подготовке» строка «Control service — needs your consent → Review» открывает раскрытие заново. Роль «Тач-панель» и HID работают без согласия.
+- При отказе системные настройки не открываются. В «Подготовке» строка «Control service — needs your consent → Review» открывает раскрытие заново. Роли «Пульт» и «Тачпад для компьютера» работают без согласия.
 - Экран раскрытия **не объединять** с запросом Bluetooth или уведомлений. На нём ссылка «Privacy policy».
 - Если служба уже включена, а согласия нет (пользователь обновился с GitHub-версии), при старте ScreenActivity показать раскрытие. До согласия ScreenServer не запускать: в `ControlService.applyRole()` (`:149`) проверять `prefs.a11yConsent`.
 
 ### 3.2 Текст раскрытия (EN, перевести на все языки интерфейса)
 
-> **Allow TouchBridge to control this device?**
+> **Allow Too-Touch to control this device?**
 >
-> TouchBridge uses the Android **Accessibility Service API** on this device (the "Screen") so that your other device (the "Touchpad") can control it. Please read what the service does before you turn it on.
+> Too-Touch uses the Android **Accessibility Service API** on this device (the "Screen") so that your other device (the "Remote") can control it. Please read what the service does before you turn it on.
 >
-> **What the TouchBridge service does — only when you send a command from your paired Touchpad:**
+> **What the Too-Touch service does — only when you send a command from your paired Remote:**
 > • Performs taps, swipes, scrolling, long presses and pinch gestures.
 > • Performs system actions: Back, Home, Recent apps, notifications, quick settings, volume, media keys, lock and wake the screen. It can swipe up on the lock screen if you turn this on, but it cannot enter a PIN, pattern, password or fingerprint.
 > • Dims the screen with an overlay when you press ☀.
 > • In Feed mode, if a "next/previous" step did not move the page, it repeats the same step once.
 >
 > **What data the service reads, and why:**
-> • **The text field you are typing in** (its text and hint), to show and edit it on your Touchpad and to insert typed or dictated text. Password fields are not read. If a field does not accept text directly, the text you send may be placed on the clipboard to paste it.
-> • **The list of installed apps** (names and icons), when you open the app list on the Touchpad, so you can launch an app.
+> • **The text field you are typing in** (its text and hint), to show and edit it on your Remote and to insert typed or dictated text. Password fields are not read. If a field does not accept text directly, the text you send may be placed on the clipboard to paste it.
+> • **The list of installed apps** (names and icons), when you open the app list on the Remote, so you can launch an app.
 > • **Text that is visible on the screen**, for a moment after a Feed step, to check whether the page moved. This text stays in memory on this device and is never sent anywhere.
-> • Battery level, screen on/off and volume, to show them on the Touchpad.
+> • Battery level, screen on/off and volume, to show them on the Remote.
 > • [Only if Mini screen is kept:] **Images of the screen**, only while you have Mini screen turned on (Android 11+): about one small, low-resolution picture per second. Images are not saved.
 >
-> **Where the data goes:** only to your own paired Touchpad, directly over Bluetooth or your local Wi-Fi network, end-to-end encrypted. TouchBridge has no servers, no accounts, no ads and no analytics. Nothing is sent to the developer or to anyone else, and nothing is kept after the connection ends.
+> **Where the data goes:** only to your own paired Remote, directly over Bluetooth or your local Wi-Fi network, end-to-end encrypted. Too-Touch has no servers, no accounts, no ads and no analytics. Nothing is sent to the developer or to anyone else, and nothing is kept after the connection ends.
 >
-> The service never acts on its own. You can turn it off at any time in Settings › Accessibility › TouchBridge.
+> The service never acts on its own. You can turn it off at any time in Settings › Accessibility › Too-Touch.
 >
 > [Privacy policy]                                   **[No, thanks]**  **[I agree]**
 
@@ -126,11 +126,11 @@
 
 *Why does your app use the AccessibilityService API? / Core functionality:*
 
-> TouchBridge turns one Android device (the "Touchpad", held by the user) into a remote control for a second Android device owned by the same user (the "Screen"), for example a phone on a stand or next to a TV. The AccessibilityService runs only on the Screen device and only while the user has chosen the Screen role and given consent in our in-app disclosure. It executes commands that the user sends in real time from the paired Touchpad: taps, swipes, scrolling, long presses, pinch, drag (dispatchGesture); global actions (Back, Home, Recents, notifications, quick settings, power dialog, lock screen, screenshot); and text input into the focused field (ACTION_SET_TEXT / ACTION_SET_SELECTION / ACTION_IME_ENTER). It draws a cursor and an optional dimming layer as an accessibility overlay. To make typing work, it reads the focused editable field (text, selection, hint; password fields are excluded) and sends it to the Touchpad. To launch apps, it lists launcher apps (names and icons). In Feed mode it reads visible on-screen text in memory, only to confirm that a "next/previous" step happened, and if not, repeats the same step once (a fixed rule, not autonomous decision-making). [If kept: With the optional Mini screen feature (Android 11+), it takes a low-resolution screenshot about once per second, only while the user has turned it on, and sends it to the Touchpad.] The service never initiates actions on its own: every action is a direct, deterministic response to a user command.
+> Too-Touch turns one Android device (the "Remote", held by the user) into a remote control for a second Android device owned by the same user (the "Screen"), for example a phone on a stand or next to a TV. The AccessibilityService runs only on the Screen device and only while the user has chosen the Screen role and given consent in our in-app disclosure. It executes commands that the user sends in real time from the paired Remote: taps, swipes, scrolling, long presses, pinch, drag (dispatchGesture); global actions (Back, Home, Recents, notifications, quick settings, power dialog, lock screen, screenshot); and text input into the focused field (ACTION_SET_TEXT / ACTION_SET_SELECTION / ACTION_IME_ENTER). It draws a cursor and an optional dimming layer as an accessibility overlay. To make typing work, it reads the focused editable field (text, selection, hint; password fields are excluded) and sends it to the Remote. To launch apps, it lists launcher apps (names and icons). In Feed mode it reads visible on-screen text in memory, only to confirm that a "next/previous" step happened, and if not, repeats the same step once (a fixed rule, not autonomous decision-making). [If kept: With the optional Mini screen feature (Android 11+), it takes a low-resolution screenshot about once per second, only while the user has turned it on, and sends it to the Remote.] The service never initiates actions on its own: every action is a direct, deterministic response to a user command.
 
 *Does your app collect or share personal and sensitive user data via the Accessibility API? — пояснение:*
 
-> Data accessed through the API (the focused text field, the list of installed apps, [screen images]) is sent only to the user's own paired Touchpad device, directly over Bluetooth RFCOMM or a local Wi-Fi TCP connection. It is end-to-end encrypted (ECDH P-256 + AES-256-GCM, keys exist only on the two paired devices; first pairing requires a 6-digit code shown on the Screen). The developer has no servers and never receives this data; it is not stored, not used for analytics or ads, and not shared with any third party. Visible on-screen text used for the Feed-step check never leaves the device.
+> Data accessed through the API (the focused text field, the list of installed apps, [screen images]) is sent only to the user's own paired Remote device, directly over Bluetooth RFCOMM or a local Wi-Fi TCP connection. It is end-to-end encrypted (ECDH P-256 + AES-256-GCM, keys exist only on the two paired devices; first pairing requires a 6-digit code shown on the Screen). The developer has no servers and never receives this data; it is not stored, not used for analytics or ads, and not shared with any third party. Visible on-screen text used for the Feed-step check never leaves the device.
 
 Если в форме вопрос Да/Нет о «collect/share», отвечать так же, как в Data safety (data-safety.md, «нет»): сбором по правилам Google считается передача с устройства, а данные, зашифрованные E2E и недоступные разработчику, от раскрытия освобождены. В тексте выше всё описано полностью, чтобы проверяющий не увидел расхождения.
 
@@ -146,11 +146,11 @@
 
 *Description:*
 
-> When the user connects the TouchBridge Touchpad to their other device (the Screen) inside the app, the app starts a foreground service of type connectedDevice (PadLinkService). It keeps the end-to-end encrypted Bluetooth RFCOMM or local Wi-Fi TCP connection to the external Screen device open and transfers the user's input to it in real time. This allows the user to turn off the Touchpad's display and keep controlling the Screen device with the Touchpad's volume keys: each press sends one "next/previous" command, confirmed by a short vibration. The service shows an ongoing notification with a Disconnect button. It stops when the user taps Disconnect, disconnects in the app, unlocks the phone and switches to another app, swipes the app away from Recents, or after 20 minutes without any key press. It never starts on boot and never runs while no device is connected.
+> When the user connects the Too-Touch Remote to their other device (the Screen) inside the app, the app starts a foreground service of type connectedDevice (PadLinkService). It keeps the end-to-end encrypted Bluetooth RFCOMM or local Wi-Fi TCP connection to the external Screen device open and transfers the user's input to it in real time. This allows the user to turn off the Remote's display and keep controlling the Screen device with the Remote's volume keys: each press sends one "next/previous" command, confirmed by a short vibration. The service shows an ongoing notification with a Disconnect button. It stops when the user taps Disconnect, disconnects in the app, unlocks the phone and switches to another app, swipes the app away from Recents, or after 20 minutes without any key press. It never starts on boot and never runs while no device is connected.
 
 *Impact if deferred:*
 
-> The feature is real-time remote input and cannot be deferred: if the service were deferred, the connection to the Screen device would drop as soon as the Touchpad's screen turns off, volume-key presses would not reach the Screen, and the user would have to unlock the phone, reopen the app and reconnect.
+> The feature is real-time remote input and cannot be deferred: if the service were deferred, the connection to the Screen device would drop as soon as the Remote's screen turns off, volume-key presses would not reach the Screen, and the user would have to unlock the phone, reopen the app and reconnect.
 
 *Impact if interrupted:*
 
@@ -171,7 +171,7 @@
 | 6.3 | «3 цифры» → «6 цифр» | `Help.kt:11,15,19`, `Crypto.kt:28` (`code3`) | План 1.2. Заодно усиливает заявление E2E при первом сопряжении (1/10⁶ вместо 1/1000) |
 | 6.4 | «Отправьте запись разработчику» → «Share the recording» | `SettingsActivity.kt:144-147` | Отправка идёт через системное «Поделиться» по действию пользователя, а не самим приложением. Формулировка не должна обещать передачу разработчику |
 | 6.5 | Подсказку «Разрешить ограниченные настройки» показывать только в варианте `github` | `ScreenActivity.kt:200-207`, `Help.kt:70,74,78` | У установок из Play этого ограничения нет |
-| 6.6 | Ссылку на GitHub оставить как «Source code», без «скачать APK» | `SettingsActivity.kt:181`, `Base.kt:87` | Правилами не запрещено, но не стоит прямо вести из платной версии к бесплатному APK |
+| 6.6 | Ссылку на GitHub оставить как «Source code», без «скачать APK» | `SettingsActivity.kt:181`, `Base.kt:87` | Правилами не запрещено; версию с GitHub при выходе в Play всё равно убирают, поэтому ссылки на APK быть не должно |
 | 6.7 | (Опционально) имя устройства и id отправлять уже внутри шифрованного канала | `Handshake.kt:21`, `Proto.kt:144` (HELLO открытым текстом), TXT-запись NSD с `n` (`Lan.kt`) | Тогда «всё E2E» буквально верно. Сейчас имя видно в сети, как имя любого Bluetooth-устройства. Сделать, если протокол всё равно меняется под 6 цифр |
 | 6.8 | Пароли не читать | `TextOps.kt:30` (см. 2.1) | Сильнее раскрытие и декларация |
 
@@ -182,9 +182,9 @@
 | Форма | Ответ |
 |---|---|
 | Privacy policy | URL с `privacy-policy.md`, опубликованный как HTML (например, GitHub Pages репозитория). Не PDF, без геоблокировки, неизменяемая страница |
-| App access | «All functionality is available without special access» **плюс** инструкция: *"TouchBridge needs two Android devices. Install the app on both. Device A: choose Screen → agree to the disclosure → enable TouchBridge in Accessibility settings. Device B: choose Touchpad → select device A → enter the 6-digit code shown on A. A demo video: <link>."* |
+| App access | «All functionality is available without special access» **плюс** инструкция для проверяющих — текст в `console-forms.md` §4 (оба сценария: тачпад для компьютера с одним телефоном и пульт для второго телефона) |
 | Ads | No |
-| Content rating (IARC) | Категория «All Other App Types» (утилита). Насилие, секс, лексика, наркотики, азартные игры — No. «Users can interact or exchange content?» — **No** (связь только между своими устройствами). «Shares user's location?» — No. «Digital purchases?» — No (платное приложение покупкой внутри приложения не считается). «Unrestricted internet access / web browser?» — No. Ожидаемый результат: IARC 3+ / PEGI 3 / ESRB Everyone / USK 0 |
+| Content rating (IARC) | Категория «All Other App Types» (утилита). Насилие, секс, лексика, наркотики, азартные игры — No. «Users can interact or exchange content?» — **No** (связь только между своими устройствами). «Shares user's location?» — No. «Digital purchases?» — **Yes** (Too-Touch Pro — покупка внутри приложения). «Unrestricted internet access / web browser?» — No. Ожидаемый результат: IARC 3+ / PEGI 3 / ESRB Everyone / USK 0 |
 | Target audience | **18+** (можно добавить 13–17). Возраст до 13 **не** выбирать, иначе включится программа Families со своими требованиями |
 | Data safety | см. `data-safety.md` |
 | Advertising ID | No |
@@ -197,24 +197,24 @@
 
 ## 8. Сценарии видео (YouTube, «По ссылке», без музыки, английские подписи)
 
-Общее: два телефона (A = Screen, B = Touchpad), **чистая установка релизной сборки из тестового трека Play**. Каждое устройство записывать встроенной записью экрана и сводить рядом (side-by-side). Для 8.2 нужна внешняя камера: при погашенном экране B запись экрана нажатий не покажет. На экране только нейтральный контент: своя галерея, своё демо-видео, браузер с Википедией. **Никаких логотипов и лент чужих сервисов.** Длительность 1–3 мин. Листать медленно, чтобы весь текст раскрытия был читаем (требование Google).
+Общее: два телефона (A = Screen, B = Remote), **чистая установка релизной сборки из тестового трека Play**. Каждое устройство записывать встроенной записью экрана и сводить рядом (side-by-side). Для 8.2 нужна внешняя камера: при погашенном экране B запись экрана нажатий не покажет. На экране только нейтральный контент: своя галерея, своё демо-видео, браузер с Википедией. **Никаких логотипов и лент чужих сервисов.** Длительность 1–3 мин. Листать медленно, чтобы весь текст раскрытия был читаем (требование Google).
 
 ### 8.1 Accessibility (раскрытие → отказ → повторный показ → согласие → функция)
 
-1. *(caption: "TouchBridge — in-app disclosure and consent for the Accessibility Service")* A: открыть TouchBridge с иконки → «What is this device?» → **Screen**.
-2. Сам открывается экран **«Allow TouchBridge to control this device?»**. Медленно прокрутить весь текст, по 3–4 с на абзац.
+1. *(caption: "Too-Touch — in-app disclosure and consent for the Accessibility Service")* A: открыть Too-Touch с иконки → «What will this phone do?» → **Screen**.
+2. Сам открывается экран **«Allow Too-Touch to control this device?»**. Медленно прокрутить весь текст, по 3–4 с на абзац.
 3. Нажать **No, thanks**. Показать: системные настройки не открылись, в «Setup» строка «Control service — needs your consent». *(caption: "Declined — the service cannot be enabled")*
 4. Нажать эту строку → **Review** → тот же экран раскрытия открывается снова, быстро прокрутить.
-5. Нажать **I agree** → приложение открывает Settings › Accessibility › TouchBridge → включить → системный диалог «Allow full control?» → Allow → вернуться в приложение: «Control service: Enabled».
-6. B: открыть TouchBridge → **Touchpad** → в списке A → ввести 6 цифр, показанных на A → «Connected» на обоих.
+5. Нажать **I agree** → приложение открывает Settings › Accessibility › Too-Touch → включить → системный диалог «Allow full control?» → Allow → вернуться в приложение: «Control service: Enabled».
+6. B: открыть Too-Touch → **Remote** → в списке A → ввести 6 цифр, показанных на A → «Connected» на обоих.
 7. Основная функция, видно оба экрана: режим **Mouse** (курсор, двойной тап открывает приложение) → режим **Feed** (свайп на B листает вертикальную ленту своего демо-контента на A) → **клавиатура** (набор на B, текст появляется в заметке на A) → **список приложений** (открыть «Камеру» на A с B) → ☀ затемнение.
 8. *(если мини-экран оставлен)* Lab → Mini screen → миниатюра на B.
-9. Финальная подпись: *"Data goes only to the paired Touchpad, end-to-end encrypted. No servers."*
+9. Финальная подпись: *"Data goes only to the paired Remote, end-to-end encrypted. No servers."*
 
 ### 8.2 Foreground service connectedDevice
 
-1. *(caption: "TouchBridge — connectedDevice foreground service: remote with the screen off")* A в роли Screen, служба включена.
-2. B: открыть TouchBridge → Touchpad → подключиться к A **в приложении**. Опустить шторку на B: уведомление «Remote connected · <A> — Turn the screen off — the volume keys will flip the feed». *(caption: "Foreground service starts when the user connects")*
+1. *(caption: "Too-Touch — connectedDevice foreground service: remote with the screen off")* A в роли Screen, служба включена.
+2. B: открыть Too-Touch → Remote → подключиться к A **в приложении**. Опустить шторку на B: уведомление «Remote connected · <A> — Turn the screen off — the volume keys will flip the feed». *(caption: "Foreground service starts when the user connects")*
 3. B: Settings в приложении → показать включённый переключатель «Screen off: volume keys flip the feed».
 4. Внешняя камера: на B нажать кнопку питания (экран гаснет) → нажать громкость вниз 3 раза → на A лента листается на 3 шага, на B короткая вибрация. *(caption: "Each key press is sent to the Screen device over the open connection")*
 5. Включить экран B, открыть шторку: уведомление «Remote screen off: the volume keys flip the feed».
@@ -225,7 +225,7 @@
 ## 9. Риски, которые не блокируют публикацию, но о которых нужно знать
 
 1. **Частичная блокировка от сна (Android vitals, с 01.03.2026).** Порог: в среднем ≥ 2 ч неосвобождённой блокировки при погашенном экране больше чем в 5 % сессий за 28 дней. За превышение — предупреждение в карточке и исключение из рекомендаций. Пульт держит блокировку до `IDLE_MS + 60 с` ≈ 21 мин и продлевает её на каждый шаг (`PadLinkService.kt:153-156, 230, 336`). Реальный риск невысокий, но после запуска нужно следить за Android vitals → Excessive partial wake locks. Если начнёт расти, отпускать блокировку, пока по пути 2 играет тишина (`:241-267`): тогда сон держит звуковая подсистема, а такие блокировки Google считает исключением.
-2. **Товарный знак «TOUCH BRIDGE».** В USPTO зарегистрирован знак «TOUCH BRIDGE» (рег. № 6599562 от 28.12.2021, владелец — Tacyt/Tacyx Limited, международная регистрация по Мадридской системе). Класс 9 включает «downloadable mobile software applications» для удалённой тактильной связи. Совпадение не полное (у нас TouchBridge слитно, другая функция), но классы пересекаются. **Владельцу (юристу) проверить в WIPO Madrid Monitor, в каких странах действует регистрация (ЕС, UA, JP, KR…), и оценить риск жалобы в Play.** Запасной ход: оставить TouchBridge и добавить в название описательную часть (см. listing-en.md).
+2. **Товарный знак «TOUCH BRIDGE».** В USPTO зарегистрирован знак «TOUCH BRIDGE» (рег. № 6599562 от 28.12.2021, владелец — Tacyt/Tacyx Limited, международная регистрация по Мадридской системе). Класс 9 включает «downloadable mobile software applications» для удалённой тактильной связи. Совпадение не полное (у нас TouchBridge слитно, другая функция), но классы пересекаются. **Владельцу (юристу) проверить в WIPO Madrid Monitor, в каких странах действует регистрация (ЕС, UA, JP, KR…), и оценить риск жалобы в Play.** С 06.12.2026 приложение называется **Too-Touch**, слово TouchBridge в карточке и интерфейсе не используется — риск жалобы по этому знаку заметно ниже. Остаётся только имя пакета `ua.touchbridge` (видно в адресе карточки).
 3. **Target 37 в 2027 году:** для TCP и mDNS в локальной сети понадобится runtime-разрешение `ACCESS_LOCAL_NETWORK` (группа «Устройства поблизости», та же, что у Bluetooth, поэтому повторного запроса не будет). При target 36 оно не нужно.
 4. **Верификация разработчиков для APK вне Play** (с 30.09.2026 в Бразилии, Индонезии, Сингапуре и Таиланде, в 2027 году по всему миру): см. countries.md, §8.
 5. **Тишина в медиапотоке и MediaSession** (`PadLinkService.kt:160-196, 241-267`) правилам не противоречат. В карточке и декларации этот приём не описывать, только итог: «volume keys work with the screen off».
