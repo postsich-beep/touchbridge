@@ -74,7 +74,7 @@ class SetupActivity : Base() {
         col.add(list, 20f)
         extra = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
         col.add(extra, 8f)
-        col.add(View(this), Ui.lp(-1, 0, 1f))
+        col.addView(View(this), Ui.lp(-1, 0, 1f))
         main = Ui.button(this, tr("Разрешить всё", "Дозволити все", "Allow all"), primary = true) { onMain() }
         mainLabel = ((main as LinearLayout).getChildAt(0) as TextView)
         col.add(main, 20f)
