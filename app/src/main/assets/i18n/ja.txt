@@ -20,9 +20,11 @@ Allow access to nearby devices — without it the phone can't act as a Bluetooth
 Allow finding devices	デバイスの検出を許可
 Allowed touchpads	許可済みのタッチパッド
 Also accept the pad on the same Wi‑Fi	同じ Wi‑Fi 上のパッドからの接続も受け付ける
+Another computer	別のパソコン
 Another remote connected to the screen	別のリモコンが画面に接続しました
 App	アプリ
 App name on the screen device	画面側の端末のアプリ名
+App settings will open: Permissions → “Nearby devices” → “Allow”.	アプリの設定が開きます：権限 →「付近のデバイス」→「許可」。
 App versions differ — update both devices	アプリのバージョンが異なります — 両方の端末を更新してください
 App windows	アプリのウインドウ
 App “{0}” not found	アプリ「{0}」が見つかりません
@@ -65,6 +67,7 @@ Computer, Mac or TV	パソコン、Mac、テレビ
 Computers see this phone as “{0}”	パソコンからはこのスマートフォンが「{0}」として見えます
 Confirm pairing on the phone and the computer	スマートフォンとパソコンの両方でペアリングを確認してください
 Confirm the installation in the system dialog	システムのダイアログでインストールを承認してください
+Confirm the request on the computer and on the phone (on the phone it may be in notifications)	パソコンとスマートフォンで要求を承認してください（スマートフォンでは通知に届くことがあります）
 Connect	接続
 Connect a new touchpad	新しいタッチパッドを接続
 Connect by IP	IP で接続
@@ -77,6 +80,7 @@ Connection lost, reconnecting…	接続が切れました。再接続中…
 Connection method	接続方法
 Connection method: {0}	接続方法：{0}
 Connection notification	接続の通知
+Connects by itself	自動で接続します
 Content follows your fingers, like a Mac	Mac のように、内容が指の動きについてきます
 Control a phone or tablet from a distance. The second device becomes a touchpad and remote.	スマートフォンやタブレットを離れた場所から操作できます。もう1台の端末がタッチパッド兼リモコンになります。
 Control screen	操作する画面
@@ -206,6 +210,7 @@ Needs Android 9 or newer	Android 9 以降が必要です
 Needs the “Nearby devices” permission	「付近のデバイス」の権限が必要です
 New tab	新しいタブ
 Next item	次へ
+Next time the computer connects by itself — just open the app.	次回からはパソコンが自動で接続します。アプリを開くだけです。
 Next track	次の曲
 Night	夜間
 No action	操作なし
@@ -219,6 +224,7 @@ No speech recognition service. Install or enable the Google app	音声認識サ�
 None yet. The first touchpad connects with a code.	まだありません。最初のタッチパッドはコードで接続します。
 Normal	標準
 Not a phone?	スマートフォンではない場合
+Not connecting?	接続されない場合
 Not now	後で
 Not showing up?	表示されない場合
 Nothing	なし
@@ -237,7 +243,9 @@ On the Mac open System Settings → Bluetooth	Mac でシステム設定 → Blue
 On the TV: Settings → Remotes & Accessories → pair an accessory	テレビで：設定 → リモコンとアクセサリ → アクセサリをペア設定
 On the computer open Bluetooth settings	パソコンで Bluetooth 設定を開く
 On the computer, Mac or TV open Bluetooth settings → “Add device” and pick “{0}”. Or tap the computer below if it was connected before.	パソコン、Mac、テレビで Bluetooth 設定 →「デバイスを追加」を開き、「{0}」を選んでください。以前に接続したことがあるパソコンなら、下に表示されたものをタップしても接続できます。
+On the computer, remove “{0}” from Bluetooth devices if you haven't yet	まだの場合は、パソコンの Bluetooth デバイスから「{0}」を削除してください
 On the computer: Settings → Bluetooth & devices (Windows 10: Devices) → “Add device” → Bluetooth	パソコンで：設定 → Bluetooth とデバイス（Windows 10 では「デバイス」）→「デバイスの追加」→ Bluetooth
+On the computer: Settings → Devices → “Add Bluetooth or other device” → Bluetooth (Windows 11: Bluetooth & devices → “Add device”)	パソコンで：設定 → デバイス →「Bluetooth またはその他のデバイスを追加する」→ Bluetooth（Windows 11：Bluetooth とデバイス →「デバイスの追加」）
 On the other device open TouchBridge → “Screen”. It shows its name and becomes visible. The screen will ask for a one-time code.	もう1台の端末で TouchBridge →「画面」を開いてください。端末名が表示され、検出可能になります。画面でワンタイムコードを求められます。
 On the phone the request may come as a notification — tap it. After that the computer connects by itself whenever you open this screen.	スマートフォンでは要求が通知で届くことがあります。通知をタップしてください。以後は、この画面を開くたびにパソコンが自動で接続します。
 On the screen device open TouchBridge and tap “Connect a new touchpad”	画面側の端末で TouchBridge を開き、「新しいタッチパッドを接続」をタップしてください
@@ -364,6 +372,7 @@ Text on the screen	画面のテキスト
 The Feed tile opens	「フィード」タイルで開くアプリ
 The accessibility service lets TouchBridge tap and scroll for you: move the cursor, click, scroll, type. Nothing goes to the internet — only to your touchpad.\n\nOpen Settings → Accessibility → Downloaded/Installed services → TouchBridge → On.\n\nIf the switch is greyed out (Android 13+): Settings → Apps → TouchBridge → ⋮ top right → “Allow restricted settings”, then enable the service again.	ユーザー補助サービスを使うと、TouchBridge があなたの代わりにタップやスクロールを行えます（カーソル移動、クリック、スクロール、文字入力）。データがインターネットに送られることはなく、やり取りするのはお使いのタッチパッドだけです。\n\n設定 → ユーザー補助 → ダウンロードしたアプリ/インストール済みサービス → TouchBridge → オン の順に開いてください。\n\nスイッチがグレー表示の場合（Android 13 以降）：設定 → アプリ → TouchBridge → 右上の ⋮ →「制限付き設定を許可」を選び、もう一度サービスをオンにしてください。
 The address and port are shown on the Screen page (Wi‑Fi line).	アドレスとポートは「画面」ページ（Wi‑Fi の行）に表示されます。
+The computer connects by itself as soon as it is on and its Bluetooth works. It usually takes a few seconds.	パソコンの電源が入り Bluetooth が動いていれば、自動で接続します。通常は数秒です。
 The computer didn't accept the phone	パソコンがスマートフォンを受け付けませんでした
 The device didn't answer. Open TouchBridge → “Screen” on it	端末が応答しませんでした。その端末で TouchBridge →「画面」を開いてください
 The field does not accept text	この入力欄はテキストを受け付けません
@@ -406,6 +415,7 @@ Touchpad	タッチパッド
 Touchpad connected	タッチパッド接続中
 Trackpad for a computer	パソコン用トラックパッド
 Try again	再試行
+Try again and confirm the request on both screens.\n\nIf it fails again:\n1. On the computer, remove “{0}” and “TouchBridge” from Bluetooth devices, if listed.\n2. On the phone, unpair “{1}”, if paired.\n3. Add “TouchBridge” on the computer again.	もう一度試し、両方の画面で要求を承認してください。\n\nそれでも失敗する場合：\n1. パソコンの Bluetooth デバイスに「{0}」や「TouchBridge」があれば削除します。\n2. スマートフォンで「{1}」とペアリングされていれば解除します。\n3. パソコンで「TouchBridge」を追加し直します。
 Try again or use the other connection method.	もう一度試すか、もう一方の接続方法をお使いください。
 Turn it on below — it is required	下でオンにしてください（必須）
 Turn on	オンにする
@@ -444,10 +454,12 @@ Volume up	音量を上げる
 Volume up — next video	音量アップで次の動画
 Volume {0} — next video	音量{0}で次の動画
 Waiting for the touchpad	タッチパッドを待っています
+Waiting for “{0}”…	「{0}」を待っています…
 What is this device?	この端末の役割は？
 What it reads	読み取る情報
 Where to scroll	スクロールする位置
 Window overview	ウインドウ一覧
+Windows may show its own notification about a new device “{0}” — then just click “Connect” in it.	Windows が新しいデバイス「{0}」の通知を自動で表示することがあります。その場合は通知の「接続」をクリックするだけです。
 Wi‑Fi connections	Wi‑Fi 接続
 Wrong code, attempts left: {0}	コードが違います。残り回数：{0}
 Wrong code. A new code is on the screen	コードが違います。画面に新しいコードが表示されています
@@ -474,6 +486,7 @@ word	単語
 {0} fingers {1}	{0}本指 {1}
 {0} min	{0}分
 {0} s	{0}秒
+“{0}” knows this phone as “{1}”, not as a mouse.\n1. On the computer: Settings → Devices → click “{1}” → “Remove device”. Same for “Bluetooth LE Device…”, if listed.\n2. On the phone: button below → icon next to “{0}” → “Unpair” (or “Forget”).\n3. Come back here.	「{0}」はこのスマートフォンをマウスではなく「{1}」として登録しています。\n1. パソコンで：設定 → デバイス →「{1}」をクリック →「デバイスの削除」。「Bluetooth LE Device…」があれば同じく削除します。\n2. スマートフォンで：下のボタン →「{0}」の横のアイコン →「ペアリングを解除」（または「削除」）。\n3. ここに戻ります。
 • Turn on Bluetooth on the computer and keep the phone nearby.\n• In Windows 11, select “Show all devices” in the add window if it's there.\n• Does the computer already know this phone (under its old name or as a phone)? Remove it from the computer's Bluetooth list and add it again as “{0}”.\n• Still nothing — try the other connection method. Now: {1}.	• パソコンの Bluetooth をオンにし、スマートフォンを近くに置いてください。\n• Windows 11 では、追加ウィンドウに「すべてのデバイスを表示」があれば選んでください。\n• パソコンがこのスマートフォンを既に知っている場合（以前の名前やスマートフォンとして）は、パソコンの Bluetooth 一覧から削除し、「{0}」として追加し直してください。\n• それでも駄目なら、もう一方の接続方法をお試しください。現在：{1}。
 ← Desktop	← デスクトップ
 ① Screen — the pad is the screen\na touch lands where you touch\nswipe — scroll · tap — click · double tap — like\nhold — the finger stays down · hold and slide — drag\n	① 画面 — パッドがそのまま画面になる\n触れた位置がそのままタッチされる\nスワイプ — スクロール · タップ — クリック · ダブルタップ — いいね\nタッチしたまま — 指が押されたまま · 押したままスライド — ドラッグ\n

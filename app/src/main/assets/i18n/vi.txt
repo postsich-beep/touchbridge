@@ -20,9 +20,11 @@ Allow access to nearby devices — without it the phone can't act as a Bluetooth
 Allow finding devices	Cho phép tìm thiết bị
 Allowed touchpads	Bàn di chuột được phép
 Also accept the pad on the same Wi‑Fi	Cũng chấp nhận bàn di chuột trên cùng mạng Wi‑Fi
+Another computer	Máy tính khác
 Another remote connected to the screen	Một điều khiển khác đã kết nối với màn hình
 App	Ứng dụng
 App name on the screen device	Tên ứng dụng trên thiết bị màn hình
+App settings will open: Permissions → “Nearby devices” → “Allow”.	Cài đặt ứng dụng sẽ mở: Quyền → “Thiết bị ở gần” → “Cho phép”.
 App versions differ — update both devices	Phiên bản ứng dụng khác nhau — hãy cập nhật cả hai thiết bị
 App windows	Cửa sổ ứng dụng
 App “{0}” not found	Không tìm thấy ứng dụng “{0}”
@@ -65,6 +67,7 @@ Computer, Mac or TV	Máy tính, Mac hoặc TV
 Computers see this phone as “{0}”	Máy tính thấy điện thoại này với tên “{0}”
 Confirm pairing on the phone and the computer	Xác nhận ghép nối trên điện thoại và máy tính
 Confirm the installation in the system dialog	Xác nhận cài đặt trong hộp thoại hệ thống
+Confirm the request on the computer and on the phone (on the phone it may be in notifications)	Xác nhận yêu cầu trên máy tính và trên điện thoại (trên điện thoại có thể nằm trong thông báo)
 Connect	Kết nối
 Connect a new touchpad	Kết nối bàn di chuột mới
 Connect by IP	Kết nối bằng IP
@@ -77,6 +80,7 @@ Connection lost, reconnecting…	Mất kết nối, đang kết nối lại…
 Connection method	Cách kết nối
 Connection method: {0}	Cách kết nối: {0}
 Connection notification	Thông báo kết nối
+Connects by itself	Tự kết nối
 Content follows your fingers, like a Mac	Nội dung di chuyển theo ngón tay, như trên Mac
 Control a phone or tablet from a distance. The second device becomes a touchpad and remote.	Điều khiển điện thoại hoặc máy tính bảng từ xa. Thiết bị thứ hai trở thành bàn di chuột và điều khiển.
 Control screen	Điều khiển màn hình
@@ -206,6 +210,7 @@ Needs Android 9 or newer	Cần Android 9 trở lên
 Needs the “Nearby devices” permission	Cần quyền “Thiết bị ở gần”
 New tab	Thẻ mới
 Next item	Mục tiếp theo
+Next time the computer connects by itself — just open the app.	Lần sau máy tính sẽ tự kết nối — chỉ cần mở ứng dụng.
 Next track	Bài tiếp theo
 Night	Ban đêm
 No action	Không làm gì
@@ -219,6 +224,7 @@ No speech recognition service. Install or enable the Google app	Không có dịc
 None yet. The first touchpad connects with a code.	Chưa có. Bàn di chuột đầu tiên kết nối bằng mã.
 Normal	Bình thường
 Not a phone?	Không phải điện thoại?
+Not connecting?	Không kết nối?
 Not now	Để sau
 Not showing up?	Không thấy xuất hiện?
 Nothing	Không có
@@ -237,7 +243,9 @@ On the Mac open System Settings → Bluetooth	Trên Mac, mở Cài đặt hệ t
 On the TV: Settings → Remotes & Accessories → pair an accessory	Trên TV: Cài đặt → Điều khiển từ xa và phụ kiện → ghép nối phụ kiện
 On the computer open Bluetooth settings	Trên máy tính, mở cài đặt Bluetooth
 On the computer, Mac or TV open Bluetooth settings → “Add device” and pick “{0}”. Or tap the computer below if it was connected before.	Trên máy tính, Mac hoặc TV, mở cài đặt Bluetooth → “Thêm thiết bị” rồi chọn “{0}”. Hoặc nhấn vào máy tính bên dưới nếu trước đây đã kết nối.
+On the computer, remove “{0}” from Bluetooth devices if you haven't yet	Trên máy tính, xóa “{0}” khỏi các thiết bị Bluetooth nếu bạn chưa xóa
 On the computer: Settings → Bluetooth & devices (Windows 10: Devices) → “Add device” → Bluetooth	Trên máy tính: Cài đặt → Bluetooth & thiết bị (Windows 10: Thiết bị) → “Thêm thiết bị” → Bluetooth
+On the computer: Settings → Devices → “Add Bluetooth or other device” → Bluetooth (Windows 11: Bluetooth & devices → “Add device”)	Trên máy tính: Cài đặt → Thiết bị → “Thêm Bluetooth hoặc thiết bị khác” → Bluetooth (Windows 11: Bluetooth & thiết bị → “Thêm thiết bị”)
 On the other device open TouchBridge → “Screen”. It shows its name and becomes visible. The screen will ask for a one-time code.	Trên thiết bị kia, mở TouchBridge → “Màn hình”. Thiết bị sẽ hiển thị tên và có thể được tìm thấy. Màn hình sẽ yêu cầu mã dùng một lần.
 On the phone the request may come as a notification — tap it. After that the computer connects by itself whenever you open this screen.	Yêu cầu trên điện thoại có thể đến dưới dạng thông báo — hãy chạm vào đó. Sau đó máy tính tự kết nối mỗi khi bạn mở màn hình này.
 On the screen device open TouchBridge and tap “Connect a new touchpad”	Trên thiết bị màn hình, mở TouchBridge và nhấn “Kết nối bàn di chuột mới”
@@ -364,6 +372,7 @@ Text on the screen	Văn bản trên màn hình
 The Feed tile opens	Ô “Bảng tin” mở
 The accessibility service lets TouchBridge tap and scroll for you: move the cursor, click, scroll, type. Nothing goes to the internet — only to your touchpad.\n\nOpen Settings → Accessibility → Downloaded/Installed services → TouchBridge → On.\n\nIf the switch is greyed out (Android 13+): Settings → Apps → TouchBridge → ⋮ top right → “Allow restricted settings”, then enable the service again.	Dịch vụ hỗ trợ tiếp cận cho phép TouchBridge nhấn và cuộn thay bạn: di chuyển con trỏ, nhấp, cuộn, nhập văn bản. Không có gì được gửi lên Internet — chỉ đến bàn di chuột của bạn.\n\nMở Cài đặt → Hỗ trợ tiếp cận → Ứng dụng đã tải xuống/Dịch vụ đã cài đặt → TouchBridge → Bật.\n\nNếu nút chuyển bị mờ (Android 13+): Cài đặt → Ứng dụng → TouchBridge → ⋮ ở góc trên bên phải → “Cho phép các chế độ cài đặt bị hạn chế”, sau đó bật lại dịch vụ.
 The address and port are shown on the Screen page (Wi‑Fi line).	Địa chỉ và cổng hiển thị trên trang “Màn hình” (dòng Wi‑Fi).
+The computer connects by itself as soon as it is on and its Bluetooth works. It usually takes a few seconds.	Máy tính tự kết nối ngay khi nó bật và Bluetooth của nó hoạt động. Thường mất vài giây.
 The computer didn't accept the phone	Máy tính không chấp nhận điện thoại
 The device didn't answer. Open TouchBridge → “Screen” on it	Thiết bị không phản hồi. Hãy mở TouchBridge → “Màn hình” trên thiết bị đó
 The field does not accept text	Trường không nhận văn bản
@@ -406,6 +415,7 @@ Touchpad	Bàn di chuột
 Touchpad connected	Đã kết nối bàn di chuột
 Trackpad for a computer	Bàn di chuột cho máy tính
 Try again	Thử lại
+Try again and confirm the request on both screens.\n\nIf it fails again:\n1. On the computer, remove “{0}” and “TouchBridge” from Bluetooth devices, if listed.\n2. On the phone, unpair “{1}”, if paired.\n3. Add “TouchBridge” on the computer again.	Hãy thử lại và xác nhận yêu cầu trên cả hai màn hình.\n\nNếu vẫn không được:\n1. Trên máy tính, xóa “{0}” và “TouchBridge” khỏi các thiết bị Bluetooth, nếu có.\n2. Trên điện thoại, hủy ghép nối với “{1}”, nếu đã ghép nối.\n3. Thêm lại “TouchBridge” trên máy tính.
 Try again or use the other connection method.	Hãy thử lại hoặc dùng cách kết nối còn lại.
 Turn it on below — it is required	Bật ở bên dưới — bắt buộc
 Turn on	Bật
@@ -444,10 +454,12 @@ Volume up	Tăng âm lượng
 Volume up — next video	Tăng âm lượng — video tiếp theo
 Volume {0} — next video	Nút {0} âm lượng — video tiếp theo
 Waiting for the touchpad	Đang chờ bàn di chuột
+Waiting for “{0}”…	Đang chờ “{0}”…
 What is this device?	Thiết bị này sẽ đóng vai trò gì?
 What it reads	Những gì được đọc
 Where to scroll	Vị trí cuộn
 Window overview	Tổng quan cửa sổ
+Windows may show its own notification about a new device “{0}” — then just click “Connect” in it.	Windows có thể tự hiện thông báo về thiết bị mới “{0}” — khi đó chỉ cần bấm “Kết nối” trong thông báo.
 Wi‑Fi connections	Kết nối Wi‑Fi
 Wrong code, attempts left: {0}	Sai mã, còn {0} lần thử
 Wrong code. A new code is on the screen	Sai mã. Mã mới đã hiện trên màn hình
@@ -474,6 +486,7 @@ word	từ
 {0} fingers {1}	{0} ngón {1}
 {0} min	{0} phút
 {0} s	{0} giây
+“{0}” knows this phone as “{1}”, not as a mouse.\n1. On the computer: Settings → Devices → click “{1}” → “Remove device”. Same for “Bluetooth LE Device…”, if listed.\n2. On the phone: button below → icon next to “{0}” → “Unpair” (or “Forget”).\n3. Come back here.	“{0}” biết điện thoại này với tên “{1}”, không phải là chuột.\n1. Trên máy tính: Cài đặt → Thiết bị → bấm “{1}” → “Xóa thiết bị”. Làm tương tự với “Bluetooth LE Device…”, nếu có.\n2. Trên điện thoại: nút bên dưới → biểu tượng cạnh “{0}” → “Hủy ghép nối” (hoặc “Quên”).\n3. Quay lại đây.
 • Turn on Bluetooth on the computer and keep the phone nearby.\n• In Windows 11, select “Show all devices” in the add window if it's there.\n• Does the computer already know this phone (under its old name or as a phone)? Remove it from the computer's Bluetooth list and add it again as “{0}”.\n• Still nothing — try the other connection method. Now: {1}.	• Bật Bluetooth trên máy tính và để điện thoại ở gần.\n• Trên Windows 11, chọn “Hiển thị tất cả thiết bị” trong cửa sổ thêm nếu có.\n• Máy tính đã biết điện thoại này (với tên cũ hoặc là điện thoại)? Xóa nó khỏi danh sách Bluetooth trên máy tính rồi thêm lại với tên “{0}”.\n• Vẫn không được — hãy thử cách kết nối còn lại. Hiện tại: {1}.
 ← Desktop	← Màn hình nền
 ① Screen — the pad is the screen\na touch lands where you touch\nswipe — scroll · tap — click · double tap — like\nhold — the finger stays down · hold and slide — drag\n	① Màn hình — bàn di chuột chính là màn hình\nchạm ở đâu thì chạm đúng chỗ đó\nvuốt — cuộn · nhấn — nhấp · nhấn đúp — thích\ngiữ — ngón tay giữ nguyên · giữ và kéo — kéo thả\n

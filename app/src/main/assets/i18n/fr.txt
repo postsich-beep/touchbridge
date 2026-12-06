@@ -20,9 +20,11 @@ Allow access to nearby devices — without it the phone can't act as a Bluetooth
 Allow finding devices	Autoriser la recherche d'appareils
 Allowed touchpads	Pavés tactiles autorisés
 Also accept the pad on the same Wi‑Fi	Accepter aussi le pavé tactile sur le même réseau Wi‑Fi
+Another computer	Un autre ordinateur
 Another remote connected to the screen	Une autre télécommande s'est connectée à l'écran
 App	Appli
 App name on the screen device	Nom de l'appli sur l'appareil écran
+App settings will open: Permissions → “Nearby devices” → “Allow”.	Les paramètres de l'appli vont s'ouvrir : Autorisations → « Appareils à proximité » → « Autoriser ».
 App versions differ — update both devices	Les versions de l'appli diffèrent — mettez à jour les deux appareils
 App windows	Fenêtres de l'appli
 App “{0}” not found	Appli « {0} » introuvable
@@ -65,6 +67,7 @@ Computer, Mac or TV	Ordinateur, Mac ou TV
 Computers see this phone as “{0}”	Les ordinateurs voient ce téléphone sous le nom « {0} »
 Confirm pairing on the phone and the computer	Confirmez l'association sur le téléphone et l'ordinateur
 Confirm the installation in the system dialog	Confirmez l'installation dans la fenêtre du système
+Confirm the request on the computer and on the phone (on the phone it may be in notifications)	Confirmez la demande sur l'ordinateur et sur le téléphone (sur le téléphone, elle peut se trouver dans les notifications)
 Connect	Connecter
 Connect a new touchpad	Connecter un nouveau pavé tactile
 Connect by IP	Connexion par IP
@@ -77,6 +80,7 @@ Connection lost, reconnecting…	Connexion perdue, reconnexion…
 Connection method	Mode de connexion
 Connection method: {0}	Mode de connexion : {0}
 Connection notification	Notification de connexion
+Connects by itself	Se connecte tout seul
 Content follows your fingers, like a Mac	Le contenu suit vos doigts, comme sur Mac
 Control a phone or tablet from a distance. The second device becomes a touchpad and remote.	Contrôlez un téléphone ou une tablette à distance. Le second appareil devient pavé tactile et télécommande.
 Control screen	Contrôler l'écran
@@ -206,6 +210,7 @@ Needs Android 9 or newer	Nécessite Android 9 ou version ultérieure
 Needs the “Nearby devices” permission	Nécessite l'autorisation « Appareils à proximité »
 New tab	Nouvel onglet
 Next item	Suivant
+Next time the computer connects by itself — just open the app.	La prochaine fois, l'ordinateur se connectera tout seul : ouvrez simplement l'appli.
 Next track	Piste suiv.
 Night	Nuit
 No action	Aucune action
@@ -219,6 +224,7 @@ No speech recognition service. Install or enable the Google app	Aucun service de
 None yet. The first touchpad connects with a code.	Aucun pour l'instant. Le premier pavé tactile se connecte avec un code.
 Normal	Normale
 Not a phone?	Pas un téléphone ?
+Not connecting?	Pas de connexion ?
 Not now	Pas maintenant
 Not showing up?	Il n'apparaît pas ?
 Nothing	Rien
@@ -237,7 +243,9 @@ On the Mac open System Settings → Bluetooth	Sur le Mac, ouvrez Réglages Syst�
 On the TV: Settings → Remotes & Accessories → pair an accessory	Sur la TV : Paramètres → Télécommandes et accessoires → associer un accessoire
 On the computer open Bluetooth settings	Sur l'ordinateur, ouvrez les paramètres Bluetooth
 On the computer, Mac or TV open Bluetooth settings → “Add device” and pick “{0}”. Or tap the computer below if it was connected before.	Sur l'ordinateur, le Mac ou la TV, ouvrez les réglages Bluetooth → « Ajouter un appareil » et choisissez « {0} ». Ou appuyez sur l'ordinateur ci-dessous s'il a déjà été connecté.
+On the computer, remove “{0}” from Bluetooth devices if you haven't yet	Sur l'ordinateur, supprimez « {0} » des appareils Bluetooth si ce n'est pas déjà fait
 On the computer: Settings → Bluetooth & devices (Windows 10: Devices) → “Add device” → Bluetooth	Sur l'ordinateur : Paramètres → Bluetooth et appareils (Windows 10 : Périphériques) → « Ajouter un appareil » → Bluetooth
+On the computer: Settings → Devices → “Add Bluetooth or other device” → Bluetooth (Windows 11: Bluetooth & devices → “Add device”)	Sur l'ordinateur : Paramètres → Périphériques → « Ajouter un appareil Bluetooth ou un autre appareil » → Bluetooth (Windows 11 : Bluetooth et appareils → « Ajouter un appareil »)
 On the other device open TouchBridge → “Screen”. It shows its name and becomes visible. The screen will ask for a one-time code.	Sur l'autre appareil, ouvrez TouchBridge → « Écran ». Il affiche son nom et devient visible. L'écran demandera un code à usage unique.
 On the phone the request may come as a notification — tap it. After that the computer connects by itself whenever you open this screen.	Sur le téléphone, la demande peut arriver sous forme de notification : touchez-la. Ensuite, l'ordinateur se connecte tout seul dès que vous ouvrez cet écran.
 On the screen device open TouchBridge and tap “Connect a new touchpad”	Sur l'appareil écran, ouvrez TouchBridge et appuyez sur « Connecter un nouveau pavé tactile »
@@ -364,6 +372,7 @@ Text on the screen	Texte à l'écran
 The Feed tile opens	Le bouton Fil ouvre
 The accessibility service lets TouchBridge tap and scroll for you: move the cursor, click, scroll, type. Nothing goes to the internet — only to your touchpad.\n\nOpen Settings → Accessibility → Downloaded/Installed services → TouchBridge → On.\n\nIf the switch is greyed out (Android 13+): Settings → Apps → TouchBridge → ⋮ top right → “Allow restricted settings”, then enable the service again.	Le service d'accessibilité permet à TouchBridge d'appuyer et de faire défiler à votre place : déplacer le curseur, cliquer, faire défiler, saisir du texte. Rien n'est envoyé sur Internet — uniquement vers votre pavé tactile.\n\nOuvrez Paramètres → Accessibilité → Services téléchargés/installés → TouchBridge → Activer.\n\nSi le bouton est grisé (Android 13+) : Paramètres → Applications → TouchBridge → ⋮ en haut à droite → « Autoriser les paramètres restreints », puis réactivez le service.
 The address and port are shown on the Screen page (Wi‑Fi line).	L'adresse et le port s'affichent sur la page Écran (ligne Wi‑Fi).
+The computer connects by itself as soon as it is on and its Bluetooth works. It usually takes a few seconds.	L'ordinateur se connecte tout seul dès qu'il est allumé et que son Bluetooth fonctionne. Cela prend en général quelques secondes.
 The computer didn't accept the phone	L'ordinateur n'a pas accepté le téléphone
 The device didn't answer. Open TouchBridge → “Screen” on it	L'appareil n'a pas répondu. Ouvrez TouchBridge → « Écran » sur celui-ci
 The field does not accept text	Le champ n’accepte pas de texte
@@ -406,6 +415,7 @@ Touchpad	Pavé tactile
 Touchpad connected	Pavé tactile connecté
 Trackpad for a computer	Trackpad pour ordinateur
 Try again	Réessayer
+Try again and confirm the request on both screens.\n\nIf it fails again:\n1. On the computer, remove “{0}” and “TouchBridge” from Bluetooth devices, if listed.\n2. On the phone, unpair “{1}”, if paired.\n3. Add “TouchBridge” on the computer again.	Réessayez et confirmez la demande sur les deux écrans.\n\nSi cela échoue encore :\n1. Sur l'ordinateur, supprimez « {0} » et « TouchBridge » des appareils Bluetooth, s'ils y figurent.\n2. Sur le téléphone, dissociez « {1} », s'il est associé.\n3. Ajoutez de nouveau « TouchBridge » sur l'ordinateur.
 Try again or use the other connection method.	Réessayez ou utilisez l'autre mode de connexion.
 Turn it on below — it is required	Activez-le ci-dessous — il est indispensable
 Turn on	Activer
@@ -444,10 +454,12 @@ Volume up	Monter le volume
 Volume up — next video	Volume haut — vidéo suivante
 Volume {0} — next video	Volume {0} — vidéo suivante
 Waiting for the touchpad	En attente du pavé tactile
+Waiting for “{0}”…	En attente de « {0} »…
 What is this device?	Quel rôle pour cet appareil ?
 What it reads	Ce que le service lit
 Where to scroll	Où faire défiler
 Window overview	Aperçu des fenêtres
+Windows may show its own notification about a new device “{0}” — then just click “Connect” in it.	Windows peut afficher de lui-même une notification pour le nouvel appareil « {0} » : cliquez alors simplement sur « Connecter ».
 Wi‑Fi connections	Connexions Wi‑Fi
 Wrong code, attempts left: {0}	Code incorrect, essais restants : {0}
 Wrong code. A new code is on the screen	Code incorrect. Un nouveau code est affiché sur l'écran
@@ -474,6 +486,7 @@ word	mot
 {0} fingers {1}	{0} doigts {1}
 {0} min	{0} min
 {0} s	{0} s
+“{0}” knows this phone as “{1}”, not as a mouse.\n1. On the computer: Settings → Devices → click “{1}” → “Remove device”. Same for “Bluetooth LE Device…”, if listed.\n2. On the phone: button below → icon next to “{0}” → “Unpair” (or “Forget”).\n3. Come back here.	« {0} » connaît ce téléphone sous le nom « {1} », pas comme une souris.\n1. Sur l'ordinateur : Paramètres → Périphériques → cliquez sur « {1} » → « Supprimer le périphérique ». Faites de même pour « Bluetooth LE Device… », s'il existe.\n2. Sur le téléphone : bouton ci-dessous → icône à côté de « {0} » → « Dissocier » (ou « Oublier »).\n3. Revenez ici.
 • Turn on Bluetooth on the computer and keep the phone nearby.\n• In Windows 11, select “Show all devices” in the add window if it's there.\n• Does the computer already know this phone (under its old name or as a phone)? Remove it from the computer's Bluetooth list and add it again as “{0}”.\n• Still nothing — try the other connection method. Now: {1}.	• Activez le Bluetooth de l'ordinateur et gardez le téléphone à proximité.\n• Sous Windows 11, choisissez « Afficher tous les appareils » dans la fenêtre d'ajout, s'il est proposé.\n• L'ordinateur connaît déjà ce téléphone (sous son ancien nom ou comme téléphone) ? Supprimez-le de la liste Bluetooth de l'ordinateur et ajoutez-le de nouveau sous le nom « {0} ».\n• Toujours rien : essayez l'autre mode de connexion. Actuel : {1}.
 ← Desktop	← Bureau
 ① Screen — the pad is the screen\na touch lands where you touch\nswipe — scroll · tap — click · double tap — like\nhold — the finger stays down · hold and slide — drag\n	① Écran — le pavé est l'écran\nl'appui a lieu là où vous touchez\nbalayer — défiler · appui — clic · double appui — j'aime\nmaintenir — le doigt reste posé · maintenir et glisser — glisser-déposer\n

@@ -20,9 +20,11 @@ Allow access to nearby devices — without it the phone can't act as a Bluetooth
 Allow finding devices	Izinkan mencari perangkat
 Allowed touchpads	Touchpad yang diizinkan
 Also accept the pad on the same Wi‑Fi	Juga terima touchpad di Wi‑Fi yang sama
+Another computer	Komputer lain
 Another remote connected to the screen	Remote lain terhubung ke layar
 App	Aplikasi
 App name on the screen device	Nama aplikasi di perangkat layar
+App settings will open: Permissions → “Nearby devices” → “Allow”.	Setelan aplikasi akan terbuka: Izin → “Perangkat di sekitar” → “Izinkan”.
 App versions differ — update both devices	Versi aplikasi berbeda — update kedua perangkat
 App windows	Jendela aplikasi
 App “{0}” not found	Aplikasi “{0}” tidak ditemukan
@@ -65,6 +67,7 @@ Computer, Mac or TV	Komputer, Mac, atau TV
 Computers see this phone as “{0}”	Komputer melihat ponsel ini sebagai “{0}”
 Confirm pairing on the phone and the computer	Konfirmasi penyambungan di ponsel dan komputer
 Confirm the installation in the system dialog	Konfirmasi penginstalan di dialog sistem
+Confirm the request on the computer and on the phone (on the phone it may be in notifications)	Konfirmasi permintaan di komputer dan di ponsel (di ponsel mungkin ada di notifikasi)
 Connect	Hubungkan
 Connect a new touchpad	Hubungkan touchpad baru
 Connect by IP	Hubungkan via IP
@@ -77,6 +80,7 @@ Connection lost, reconnecting…	Koneksi terputus, menghubungkan ulang…
 Connection method	Cara koneksi
 Connection method: {0}	Cara koneksi: {0}
 Connection notification	Notifikasi koneksi
+Connects by itself	Terhubung sendiri
 Content follows your fingers, like a Mac	Konten mengikuti jari Anda, seperti di Mac
 Control a phone or tablet from a distance. The second device becomes a touchpad and remote.	Kendalikan ponsel atau tablet dari jauh. Perangkat kedua menjadi touchpad dan remote.
 Control screen	Kendalikan layar
@@ -206,6 +210,7 @@ Needs Android 9 or newer	Perlu Android 9 atau yang lebih baru
 Needs the “Nearby devices” permission	Perlu izin “Perangkat di sekitar”
 New tab	Tab baru
 Next item	Berikutnya
+Next time the computer connects by itself — just open the app.	Lain kali komputer terhubung sendiri — cukup buka aplikasi.
 Next track	Lagu berikutnya
 Night	Malam
 No action	Tidak ada tindakan
@@ -219,6 +224,7 @@ No speech recognition service. Install or enable the Google app	Tidak ada layana
 None yet. The first touchpad connects with a code.	Belum ada. Touchpad pertama terhubung dengan kode.
 Normal	Normal
 Not a phone?	Bukan ponsel?
+Not connecting?	Tidak terhubung?
 Not now	Lain kali
 Not showing up?	Tidak muncul?
 Nothing	Tidak ada
@@ -237,7 +243,9 @@ On the Mac open System Settings → Bluetooth	Di Mac, buka Pengaturan Sistem →
 On the TV: Settings → Remotes & Accessories → pair an accessory	Di TV: Setelan → Remote & Aksesori → sambungkan aksesori
 On the computer open Bluetooth settings	Di komputer, buka setelan Bluetooth
 On the computer, Mac or TV open Bluetooth settings → “Add device” and pick “{0}”. Or tap the computer below if it was connected before.	Di komputer, Mac, atau TV, buka setelan Bluetooth → “Tambahkan perangkat” lalu pilih “{0}”. Atau ketuk komputer di bawah jika sebelumnya pernah terhubung.
+On the computer, remove “{0}” from Bluetooth devices if you haven't yet	Di komputer, hapus “{0}” dari perangkat Bluetooth jika belum
 On the computer: Settings → Bluetooth & devices (Windows 10: Devices) → “Add device” → Bluetooth	Di komputer: Pengaturan → Bluetooth & perangkat (Windows 10: Perangkat) → “Tambahkan perangkat” → Bluetooth
+On the computer: Settings → Devices → “Add Bluetooth or other device” → Bluetooth (Windows 11: Bluetooth & devices → “Add device”)	Di komputer: Pengaturan → Perangkat → “Tambahkan Bluetooth atau perangkat lain” → Bluetooth (Windows 11: Bluetooth & perangkat → “Tambahkan perangkat”)
 On the other device open TouchBridge → “Screen”. It shows its name and becomes visible. The screen will ask for a one-time code.	Di perangkat lain, buka TouchBridge → “Layar”. Perangkat itu akan menampilkan namanya dan menjadi terlihat. Layar akan meminta kode sekali pakai.
 On the phone the request may come as a notification — tap it. After that the computer connects by itself whenever you open this screen.	Permintaan di ponsel bisa datang sebagai notifikasi — ketuk notifikasinya. Setelah itu komputer terhubung sendiri setiap kali Anda membuka layar ini.
 On the screen device open TouchBridge and tap “Connect a new touchpad”	Di perangkat layar, buka TouchBridge dan ketuk “Hubungkan touchpad baru”
@@ -364,6 +372,7 @@ Text on the screen	Teks di layar
 The Feed tile opens	Kartu “Feed” membuka
 The accessibility service lets TouchBridge tap and scroll for you: move the cursor, click, scroll, type. Nothing goes to the internet — only to your touchpad.\n\nOpen Settings → Accessibility → Downloaded/Installed services → TouchBridge → On.\n\nIf the switch is greyed out (Android 13+): Settings → Apps → TouchBridge → ⋮ top right → “Allow restricted settings”, then enable the service again.	Layanan aksesibilitas memungkinkan TouchBridge mengetuk dan menggulir untuk Anda: menggerakkan kursor, mengklik, menggulir, mengetik. Tidak ada yang dikirim ke internet — hanya ke touchpad Anda.\n\nBuka Setelan → Aksesibilitas → Aplikasi yang didownload/Layanan terinstal → TouchBridge → Aktif.\n\nJika tombol berwarna abu-abu (Android 13+): Setelan → Aplikasi → TouchBridge → ⋮ di kanan atas → “Izinkan setelan terbatas”, lalu aktifkan layanan lagi.
 The address and port are shown on the Screen page (Wi‑Fi line).	Alamat dan port ditampilkan di halaman “Layar” (baris Wi‑Fi).
+The computer connects by itself as soon as it is on and its Bluetooth works. It usually takes a few seconds.	Komputer terhubung sendiri begitu menyala dan Bluetooth-nya aktif. Biasanya butuh beberapa detik.
 The computer didn't accept the phone	Komputer tidak menerima ponsel
 The device didn't answer. Open TouchBridge → “Screen” on it	Perangkat tidak merespons. Buka TouchBridge → “Layar” di perangkat tersebut
 The field does not accept text	Kolom tidak menerima teks
@@ -406,6 +415,7 @@ Touchpad	Touchpad
 Touchpad connected	Touchpad terhubung
 Trackpad for a computer	Trackpad untuk komputer
 Try again	Coba lagi
+Try again and confirm the request on both screens.\n\nIf it fails again:\n1. On the computer, remove “{0}” and “TouchBridge” from Bluetooth devices, if listed.\n2. On the phone, unpair “{1}”, if paired.\n3. Add “TouchBridge” on the computer again.	Coba lagi dan konfirmasi permintaan di kedua layar.\n\nJika gagal lagi:\n1. Di komputer, hapus “{0}” dan “TouchBridge” dari perangkat Bluetooth, jika ada.\n2. Di ponsel, batalkan penyambungan dengan “{1}”, jika ada.\n3. Tambahkan “TouchBridge” di komputer lagi.
 Try again or use the other connection method.	Coba lagi atau gunakan cara koneksi yang lain.
 Turn it on below — it is required	Aktifkan di bawah — ini wajib
 Turn on	Aktifkan
@@ -444,10 +454,12 @@ Volume up	Volume naik
 Volume up — next video	Volume naik — video berikutnya
 Volume {0} — next video	Tombol volume {0} — video berikutnya
 Waiting for the touchpad	Menunggu touchpad
+Waiting for “{0}”…	Menunggu “{0}”…
 What is this device?	Apa peran perangkat ini?
 What it reads	Yang dibaca
 Where to scroll	Area gulir
 Window overview	Ikhtisar jendela
+Windows may show its own notification about a new device “{0}” — then just click “Connect” in it.	Windows bisa menampilkan sendiri notifikasi tentang perangkat baru “{0}” — cukup klik “Hubungkan” di notifikasi itu.
 Wi‑Fi connections	Koneksi Wi‑Fi
 Wrong code, attempts left: {0}	Kode salah, sisa percobaan: {0}
 Wrong code. A new code is on the screen	Kode salah. Kode baru ada di layar
@@ -474,6 +486,7 @@ word	kata
 {0} fingers {1}	{0} jari {1}
 {0} min	{0} mnt
 {0} s	{0} dtk
+“{0}” knows this phone as “{1}”, not as a mouse.\n1. On the computer: Settings → Devices → click “{1}” → “Remove device”. Same for “Bluetooth LE Device…”, if listed.\n2. On the phone: button below → icon next to “{0}” → “Unpair” (or “Forget”).\n3. Come back here.	“{0}” mengenal ponsel ini sebagai “{1}”, bukan sebagai mouse.\n1. Di komputer: Pengaturan → Perangkat → klik “{1}” → “Hapus perangkat”. Lakukan hal yang sama untuk “Bluetooth LE Device…”, jika ada.\n2. Di ponsel: tombol di bawah → ikon di samping “{0}” → “Batalkan penyambungan” (atau “Lupakan”).\n3. Kembali ke sini.
 • Turn on Bluetooth on the computer and keep the phone nearby.\n• In Windows 11, select “Show all devices” in the add window if it's there.\n• Does the computer already know this phone (under its old name or as a phone)? Remove it from the computer's Bluetooth list and add it again as “{0}”.\n• Still nothing — try the other connection method. Now: {1}.	• Aktifkan Bluetooth di komputer dan dekatkan ponsel.\n• Di Windows 11, pilih “Tampilkan semua perangkat” di jendela penambahan jika ada.\n• Komputer sudah mengenal ponsel ini (dengan nama lama atau sebagai ponsel)? Hapus dari daftar Bluetooth komputer lalu tambahkan lagi sebagai “{0}”.\n• Masih belum — coba cara koneksi yang lain. Sekarang: {1}.
 ← Desktop	← Desktop
 ① Screen — the pad is the screen\na touch lands where you touch\nswipe — scroll · tap — click · double tap — like\nhold — the finger stays down · hold and slide — drag\n	① Layar — touchpad adalah layar\nsentuhan terjadi di tempat Anda menyentuh\ngeser — gulir · ketuk — klik · ketuk dua kali — suka\ntahan — jari tetap menempel · tahan lalu geser — seret\n

@@ -20,9 +20,11 @@ Allow access to nearby devices — without it the phone can't act as a Bluetooth
 Allow finding devices	允許搜尋裝置
 Allowed touchpads	已允許的觸控板
 Also accept the pad on the same Wi‑Fi	也接受同一個 Wi‑Fi 網路中的觸控板
+Another computer	另一台電腦
 Another remote connected to the screen	另一個遙控器已連線到螢幕
 App	應用程式
 App name on the screen device	螢幕端裝置上的應用程式名稱
+App settings will open: Permissions → “Nearby devices” → “Allow”.	將開啟應用程式設定：權限 →「鄰近裝置」→「允許」。
 App versions differ — update both devices	應用程式版本不同 — 請更新兩台裝置
 App windows	應用程式視窗
 App “{0}” not found	找不到應用程式「{0}」
@@ -65,6 +67,7 @@ Computer, Mac or TV	電腦、Mac 或電視
 Computers see this phone as “{0}”	電腦看到的這支手機名稱為「{0}」
 Confirm pairing on the phone and the computer	在手機和電腦上確認配對
 Confirm the installation in the system dialog	請在系統對話方塊中確認安裝
+Confirm the request on the computer and on the phone (on the phone it may be in notifications)	在電腦和手機上確認要求（手機上的要求可能在通知裡）
 Connect	連線
 Connect a new touchpad	連線新的觸控板
 Connect by IP	透過 IP 連線
@@ -77,6 +80,7 @@ Connection lost, reconnecting…	連線中斷，正在重新連線…
 Connection method	連線方式
 Connection method: {0}	連線方式：{0}
 Connection notification	連線通知
+Connects by itself	會自動連線
 Content follows your fingers, like a Mac	內容跟著手指移動，就像 Mac
 Control a phone or tablet from a distance. The second device becomes a touchpad and remote.	從遠處控制手機或平板電腦。另一台裝置會變成觸控板和遙控器。
 Control screen	控制螢幕
@@ -206,6 +210,7 @@ Needs Android 9 or newer	需要 Android 9 以上版本
 Needs the “Nearby devices” permission	需要「鄰近裝置」權限
 New tab	新分頁
 Next item	下一個
+Next time the computer connects by itself — just open the app.	下次電腦會自動連線，只要開啟應用程式即可。
 Next track	下一首
 Night	夜間
 No action	無動作
@@ -219,6 +224,7 @@ No speech recognition service. Install or enable the Google app	沒有語音辨�
 None yet. The first touchpad connects with a code.	目前沒有。第一個觸控板需要使用配對碼連線。
 Normal	一般
 Not a phone?	不是手機？
+Not connecting?	無法連線？
 Not now	暫時不要
 Not showing up?	沒有出現？
 Nothing	無
@@ -237,7 +243,9 @@ On the Mac open System Settings → Bluetooth	在 Mac 上開啟系統設定 → 
 On the TV: Settings → Remotes & Accessories → pair an accessory	在電視上：設定 → 遙控器和配件 → 配對配件
 On the computer open Bluetooth settings	在電腦上開啟藍牙設定
 On the computer, Mac or TV open Bluetooth settings → “Add device” and pick “{0}”. Or tap the computer below if it was connected before.	在電腦、Mac 或電視上開啟 Bluetooth 設定 → 「新增裝置」，然後選擇「{0}」。如果之前連線過，也可以直接輕觸下方的電腦。
+On the computer, remove “{0}” from Bluetooth devices if you haven't yet	如果還沒移除，請在電腦的藍牙裝置中移除「{0}」
 On the computer: Settings → Bluetooth & devices (Windows 10: Devices) → “Add device” → Bluetooth	在電腦上：設定 → 藍牙與裝置（Windows 10：裝置）→「新增裝置」→ 藍牙
+On the computer: Settings → Devices → “Add Bluetooth or other device” → Bluetooth (Windows 11: Bluetooth & devices → “Add device”)	在電腦上：設定 → 裝置 →「新增藍牙或其他裝置」→ 藍牙（Windows 11：藍牙與裝置 →「新增裝置」）
 On the other device open TouchBridge → “Screen”. It shows its name and becomes visible. The screen will ask for a one-time code.	在另一台裝置上開啟 TouchBridge → 「螢幕」。它會顯示名稱並設為可偵測。螢幕端會要求輸入一次性配對碼。
 On the phone the request may come as a notification — tap it. After that the computer connects by itself whenever you open this screen.	手機上的要求可能以通知顯示，請點按通知。之後每次開啟這個畫面，電腦都會自動連線。
 On the screen device open TouchBridge and tap “Connect a new touchpad”	請在螢幕端裝置上開啟 TouchBridge，然後輕觸「連線新的觸控板」
@@ -364,6 +372,7 @@ Text on the screen	在螢幕端輸入文字
 The Feed tile opens	「短影音」圖塊要開啟的應用程式
 The accessibility service lets TouchBridge tap and scroll for you: move the cursor, click, scroll, type. Nothing goes to the internet — only to your touchpad.\n\nOpen Settings → Accessibility → Downloaded/Installed services → TouchBridge → On.\n\nIf the switch is greyed out (Android 13+): Settings → Apps → TouchBridge → ⋮ top right → “Allow restricted settings”, then enable the service again.	無障礙服務讓 TouchBridge 能替您輕觸和捲動：移動游標、點擊、捲動、輸入文字。資料不會傳送到網際網路，只會傳送到您的觸控板。\n\n請依序開啟：設定 → 無障礙設定 → 已下載的應用程式／已安裝的服務 → TouchBridge → 開啟。\n\n如果開關呈現灰色（Android 13 以上版本）：設定 → 應用程式 → TouchBridge → 右上角的 ⋮ → 「允許受限制的設定」，然後再次開啟這項服務。
 The address and port are shown on the Screen page (Wi‑Fi line).	位址和連接埠會顯示在「螢幕」頁面上（Wi‑Fi 那一行）。
+The computer connects by itself as soon as it is on and its Bluetooth works. It usually takes a few seconds.	只要電腦已開機且藍牙正常，它就會自動連線，通常只需幾秒。
 The computer didn't accept the phone	電腦沒有接受這支手機
 The device didn't answer. Open TouchBridge → “Screen” on it	裝置沒有回應。請在該裝置上開啟 TouchBridge → 「螢幕」
 The field does not accept text	此欄位不接受文字
@@ -406,6 +415,7 @@ Touchpad	觸控板
 Touchpad connected	觸控板已連線
 Trackpad for a computer	電腦觸控板
 Try again	再試一次
+Try again and confirm the request on both screens.\n\nIf it fails again:\n1. On the computer, remove “{0}” and “TouchBridge” from Bluetooth devices, if listed.\n2. On the phone, unpair “{1}”, if paired.\n3. Add “TouchBridge” on the computer again.	請重試，並在兩個螢幕上確認要求。\n\n如果仍然失敗：\n1. 在電腦的藍牙裝置中移除「{0}」和「TouchBridge」（如果有）。\n2. 在手機上取消與「{1}」的配對（如果已配對）。\n3. 在電腦上重新新增「TouchBridge」。
 Try again or use the other connection method.	請重試，或改用另一種連線方式。
 Turn it on below — it is required	請在下方開啟 — 這是必要步驟
 Turn on	開啟
@@ -444,10 +454,12 @@ Volume up	調高音量
 Volume up — next video	音量上鍵 — 下一部影片
 Volume {0} — next video	音量{0}鍵 — 下一部影片
 Waiting for the touchpad	正在等待觸控板
+Waiting for “{0}”…	正在等待「{0}」…
 What is this device?	要將這台裝置用作什麼？
 What it reads	讀取的內容
 Where to scroll	捲動位置
 Window overview	視窗總覽
+Windows may show its own notification about a new device “{0}” — then just click “Connect” in it.	Windows 可能會自動顯示新裝置「{0}」的通知，這時只要點選其中的「連線」。
 Wi‑Fi connections	Wi‑Fi 連線
 Wrong code, attempts left: {0}	配對碼錯誤，剩餘嘗試次數：{0}
 Wrong code. A new code is on the screen	配對碼錯誤。螢幕上已顯示新的配對碼
@@ -474,6 +486,7 @@ word	字詞
 {0} fingers {1}	{0} 指 {1}
 {0} min	{0} 分鐘
 {0} s	{0} 秒
+“{0}” knows this phone as “{1}”, not as a mouse.\n1. On the computer: Settings → Devices → click “{1}” → “Remove device”. Same for “Bluetooth LE Device…”, if listed.\n2. On the phone: button below → icon next to “{0}” → “Unpair” (or “Forget”).\n3. Come back here.	「{0}」把這支手機辨識為「{1}」，而不是滑鼠。\n1. 在電腦上：設定 → 裝置 → 點選「{1}」→「移除裝置」。如有「Bluetooth LE Device…」，也一併移除。\n2. 在手機上：點下方按鈕 →「{0}」旁的圖示 →「取消配對」（或「忘記」）。\n3. 回到這裡。
 • Turn on Bluetooth on the computer and keep the phone nearby.\n• In Windows 11, select “Show all devices” in the add window if it's there.\n• Does the computer already know this phone (under its old name or as a phone)? Remove it from the computer's Bluetooth list and add it again as “{0}”.\n• Still nothing — try the other connection method. Now: {1}.	• 開啟電腦的藍牙，並把手機放在附近。\n• 在 Windows 11 的新增視窗中，如有「顯示所有裝置」，請選擇它。\n• 電腦已經認得這支手機（舊名稱或手機身分）？請從電腦的藍牙清單中移除，再以「{0}」重新新增。\n• 還是不行，請試試另一種連線方式。目前：{1}。
 ← Desktop	← 桌面
 ① Screen — the pad is the screen\na touch lands where you touch\nswipe — scroll · tap — click · double tap — like\nhold — the finger stays down · hold and slide — drag\n	① 螢幕 — 觸控板就是螢幕\n觸碰哪裡就點到哪裡\n滑動 — 捲動 · 輕觸 — 點擊 · 輕觸兩下 — 按讚\n按住 — 手指保持按下 · 按住並滑動 — 拖移\n
