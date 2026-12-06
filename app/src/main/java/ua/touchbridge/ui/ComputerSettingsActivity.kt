@@ -41,7 +41,10 @@ class ComputerSettingsActivity : Base() {
         else -> tr("Определить по имени", "Визначити за ім'ям", "Detect from its name")
     }
 
+    private var scroll: android.widget.ScrollView? = null
+
     private fun build() {
+        val y = scroll?.scrollY ?: 0
         col = Ui.column(this)
         col.add(Ui.title(this, tr("Тачпад для компьютера", "Тачпад для комп'ютера", "Computer trackpad")))
         col.add(Ui.caption(this, tr("Телефон — тачпад и клавиатура по Bluetooth", "Телефон — тачпад і клавіатура через Bluetooth", "Your phone as a Bluetooth trackpad and keyboard")), 4f)
@@ -92,7 +95,7 @@ class ComputerSettingsActivity : Base() {
         col.add(sectionTitle(tr("Если не работает", "Якщо не працює", "If it doesn't work")))
         col.add(logRow())
         col.add(footer())
-        setContentView(Ui.scroll(this, col))
+        val sv = Ui.scroll(this, col); scroll = sv; setContentView(sv); if (y > 0) sv.post { sv.scrollTo(0, y) }
     }
 
     private fun gestureRows(os: String) {

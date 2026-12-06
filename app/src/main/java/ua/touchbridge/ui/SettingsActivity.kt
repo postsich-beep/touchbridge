@@ -42,6 +42,10 @@ class SettingsActivity : Base() {
         if (resumedOnce) build() else resumedOnce = true
     }
 
+    private val proListener: () -> Unit = { build() }
+    override fun onStart() { super.onStart(); ua.touchbridge.store.Pro.listen(proListener) }
+    override fun onStop() { super.onStop(); ua.touchbridge.store.Pro.unlisten(proListener) }
+
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
         outState.putInt(KEY_SCROLL, scroll?.scrollY ?: 0)
@@ -52,6 +56,7 @@ class SettingsActivity : Base() {
         restoreY = 0
         col = Ui.column(this)
         col.add(Ui.title(this, tr("Настройки", "Налаштування", "Settings")))
+        col.add(ProGate.statusRow(this), 12f)
 
         // сначала — то, чем этот телефон занят сейчас
         val blocks: List<() -> Unit> = when (prefs.role) {
@@ -82,7 +87,8 @@ class SettingsActivity : Base() {
     private fun padBlock() {
         col.add(sectionTitle(tr("Пульт", "Пульт", "Remote")))
         col.add(slider(tr("Скорость курсора", "Швидкість курсора", "Cursor speed"), 0.5f, 4f, prefs.speed) { prefs.speed = it })
-        col.add(slider(tr("Ускорение", "Прискорення", "Acceleration"), 0f, 2f, prefs.accel) { prefs.accel = it })
+        if (ProGate.allowed(FreePro.F.PAD_ACCEL)) col.add(slider(tr("Ускорение", "Прискорення", "Acceleration"), 0f, 2f, prefs.accel) { prefs.accel = it })
+        else col.add(ProGate.row(this, FreePro.F.PAD_ACCEL, null, tr("Ускорение", "Прискорення", "Acceleration"), null, null) {})
         col.add(slider(tr("Скорость прокрутки", "Швидкість прокрутки", "Scroll speed"), 0.4f, 3f, prefs.scrollSpeed) { prefs.scrollSpeed = it })
         col.add(switch(tr("Обратная прокрутка", "Зворотна прокрутка", "Reverse scrolling"),
             tr("Выключено: страница едет вслед за пальцами, как на Mac", "Вимкнено: сторінка їде за пальцями, як на Mac", "Off: content follows the fingers, like a Mac"), prefs.invertScroll) { prefs.invertScroll = it })
@@ -147,12 +153,17 @@ class SettingsActivity : Base() {
             prefs.volSwap) { prefs.volSwap = it })
 
         col.add(sectionTitle(tr("Плитки", "Плитки", "Tiles")))
-        col.add(Ui.row(this, "edit", tr("Набор и порядок плиток", "Набір і порядок плиток", "Tile set and order"),
+        col.add(ProGate.row(this, FreePro.F.PAD_TILE_SETUP, "edit", tr("Набор и порядок плиток", "Набір і порядок плиток", "Tile set and order"),
             tr("Добавляйте и убирайте, как плитки в шторке", "Додавайте й прибирайте, як плитки в шторці", "Add and remove like quick-settings tiles"), Ui.icon(this, "chevron", 20f, C.DIM)) {
             startActivity(Intent(this, TileEditorActivity::class.java))
         })
-        col.add(choice(tr("Рядов плиток сверху", "Рядів плиток згори", "Top tile rows"), listOf("1" to "1", "2" to "2", "3" to "3"), prefs.tileRows.toString()) { prefs.tileRows = it.toInt() })
-        col.add(switch(tr("Подписи под плитками", "Підписи під плитками", "Tile labels"), null, prefs.tileLabels) { prefs.tileLabels = it })
+        if (ProGate.allowed(FreePro.F.PAD_TILE_SETUP)) {
+            col.add(choice(tr("Рядов плиток сверху", "Рядів плиток згори", "Top tile rows"), listOf("1" to "1", "2" to "2", "3" to "3"), prefs.tileRows.toString()) { prefs.tileRows = it.toInt() })
+            col.add(switch(tr("Подписи под плитками", "Підписи під плитками", "Tile labels"), null, prefs.tileLabels) { prefs.tileLabels = it })
+        } else {
+            col.add(ProGate.row(this, FreePro.F.PAD_TILE_SETUP, null, tr("Рядов плиток сверху", "Рядів плиток згори", "Top tile rows"), prefs.tileRows.toString(), null) {})
+            col.add(ProGate.row(this, FreePro.F.PAD_TILE_SETUP, null, tr("Подписи под плитками", "Підписи під плитками", "Tile labels"), null, null) {})
+        }
         // 1.2: без готового списка чужих брендов — человек сам пишет, какое приложение открывать
         col.add(Ui.row(this, null, tr("Плитка «Лента» открывает", "Плитка «Стрічка» відкриває", "The Feed tile opens"),
             prefs.feedApp.ifEmpty { tr("Ничего (только режим ③)", "Нічого (лише режим ③)", "Nothing (mode ③ only)") }, Ui.icon(this, "chevron", 20f, C.DIM)) {
@@ -168,16 +179,23 @@ class SettingsActivity : Base() {
         })
 
         col.add(sectionTitle(tr("Жесты", "Жести", "Gestures")))
+        val ownGestures = ProGate.allowed(FreePro.F.PAD_GESTURE_SETUP)
         for (g in Gest.values()) {
-            col.add(Ui.row(this, null, g.title, prefs.gesture(g).title, Ui.icon(this, "chevron", 20f, C.DIM)) { pickGesture(g) })
+            col.add(ProGate.row(this, FreePro.F.PAD_GESTURE_SETUP, null, g.title, (if (ownGestures) prefs.gesture(g) else g.default).title,
+                Ui.icon(this, "chevron", 20f, C.DIM)) { pickGesture(g) })
         }
 
         col.add(sectionTitle(tr("Голос", "Голос", "Voice")))
-        col.add(choice(tr("Язык распознавания", "Мова розпізнавання", "Recognition language"),
-            listOf("auto" to tr("Как в приложении", "Як у застосунку", "Same as app"), "ru-RU" to "Русский", "uk-UA" to "Українська", "en-US" to "English"),
-            prefs.voiceLang) { prefs.voiceLang = it })
-        col.add(switch(tr("Вставлять сразу", "Вставляти одразу", "Insert right away"),
-            tr("Сказанное сразу появляется на экране (можно отменить)", "Сказане одразу з'являється на екрані (можна скасувати)", "Speech goes straight to the screen (undo available)"), prefs.voiceAutoInsert) { prefs.voiceAutoInsert = it })
+        if (ProGate.allowed(FreePro.F.PAD_VOICE)) {
+            col.add(choice(tr("Язык распознавания", "Мова розпізнавання", "Recognition language"),
+                listOf("auto" to tr("Как в приложении", "Як у застосунку", "Same as app"), "ru-RU" to "Русский", "uk-UA" to "Українська", "en-US" to "English"),
+                prefs.voiceLang) { prefs.voiceLang = it })
+            col.add(switch(tr("Вставлять сразу", "Вставляти одразу", "Insert right away"),
+                tr("Сказанное сразу появляется на экране (можно отменить)", "Сказане одразу з'являється на екрані (можна скасувати)", "Speech goes straight to the screen (undo available)"), prefs.voiceAutoInsert) { prefs.voiceAutoInsert = it })
+        } else {
+            col.add(ProGate.row(this, FreePro.F.PAD_VOICE, null, tr("Язык распознавания", "Мова розпізнавання", "Recognition language"), null, null) {})
+            col.add(ProGate.row(this, FreePro.F.PAD_VOICE, null, tr("Вставлять сразу", "Вставляти одразу", "Insert right away"), null, null) {})
+        }
     }
 
     /** Этот телефон как экран: курсор и поведение на управляемом телефоне. */
