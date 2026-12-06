@@ -53,6 +53,7 @@ Checking purchases…	Verificando compras…
 Checking…	Verificando…
 Classic Bluetooth — for older computers and TVs	Bluetooth clássico — para computadores e TVs mais antigos
 Clear	Limpar
+Clear log	Limpar registro
 Click	Clique
 Clicks	Cliques
 Close	Fechar
@@ -95,6 +96,7 @@ Controls another phone	Controla outro celular
 Copy	Copiar
 Could not open	Não foi possível abrir
 Couldn't connect. Please try again	Não foi possível conectar. Tente de novo
+Couldn't prepare the log	Não foi possível preparar o registro
 Couldn't start Bluetooth mouse mode ({0}).	Não foi possível ativar o modo de mouse Bluetooth ({0}).
 Cursor size	Tamanho do cursor
 Cursor smoothing	Suavização do cursor
@@ -124,6 +126,7 @@ Enabled	Ativado
 Enter needs Android 11+	Enter requer Android 11+
 Enter the code on the remote	Digite o código no controle
 Enter the code on the touchpad	Digite o código no touchpad
+Entries: {0}. Nothing personal: no text, codes or addresses	Entradas: {0}. Nada pessoal: sem texto, códigos ou endereços
 Error	Erro
 Everything is hidden, the remote still works. Tap 👁 in the corner to show it	Tudo está oculto, o controle continua funcionando. Toque em 👁 no canto para mostrar
 FEED	FEED
@@ -157,6 +160,8 @@ How it works	Como funciona
 How to connect	Como conectar
 How to use	Como usar
 I agree	Concordo
+If it doesn't work	Se não funcionar
+If something doesn't work, send this file to the developer	Se algo não funcionar, envie este arquivo ao desenvolvedor
 In any mode: turn the screen off with the power key — the link stays, each press is one video with a buzz. Disconnects after 20 min without presses	Em qualquer modo: desligue a tela com o botão liga/desliga — a conexão continua, cada toque no botão passa um vídeo, com vibração. Desconecta após 20 min sem uso
 In ① and ② — the screen's volume	Em ① e ② — volume da tela
 In ② click with a double tap. For single taps turn on “Tap to click” in Settings	No ② o clique é com toque duplo. Para clicar com um toque, ative “Tocar para clicar” nas Configurações
@@ -186,6 +191,7 @@ Like macOS. Window gestures then use four fingers	Como no macOS. Os gestos de ja
 Listen again	De novo
 Loading…	Carregando…
 Lock	Bloquear
+Log cleared	Registro limpo
 Long press	Toque longo
 Long press to forget	Mantenha pressionado para esquecer
 Long press — right click	Toque longo — clique direito
@@ -337,6 +343,7 @@ Search again	Buscar de novo
 Select all	Selecionar tudo
 Send	Enviar
 Send gesture recording	Enviar gravação de gestos
+Send log	Enviar registro
 Send recording	Enviar gravação
 Service is off	O serviço está desativado
 Service stopped	Serviço parado

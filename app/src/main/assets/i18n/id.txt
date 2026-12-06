@@ -53,6 +53,7 @@ Checking purchases…	Memeriksa pembelian…
 Checking…	Memeriksa…
 Classic Bluetooth — for older computers and TVs	Bluetooth klasik — untuk komputer dan TV lama
 Clear	Bersihkan
+Clear log	Hapus log
 Click	Klik
 Clicks	Klik
 Close	Tutup
@@ -95,6 +96,7 @@ Controls another phone	Mengendalikan ponsel lain
 Copy	Salin
 Could not open	Tidak dapat membuka
 Couldn't connect. Please try again	Tidak dapat terhubung. Coba lagi
+Couldn't prepare the log	Gagal menyiapkan log
 Couldn't start Bluetooth mouse mode ({0}).	Tidak dapat memulai mode mouse Bluetooth ({0}).
 Cursor size	Ukuran kursor
 Cursor smoothing	Kehalusan kursor
@@ -124,6 +126,7 @@ Enabled	Aktif
 Enter needs Android 11+	Enter memerlukan Android 11+
 Enter the code on the remote	Masukkan kode di remote
 Enter the code on the touchpad	Masukkan kode di touchpad
+Entries: {0}. Nothing personal: no text, codes or addresses	Entri: {0}. Tidak ada yang pribadi: tanpa teks, kode, atau alamat
 Error	Error
 Everything is hidden, the remote still works. Tap 👁 in the corner to show it	Semua disembunyikan, remote tetap berfungsi. Ketuk 👁 di pojok untuk menampilkannya
 FEED	FEED
@@ -157,6 +160,8 @@ How it works	Cara kerjanya
 How to connect	Cara menghubungkan
 How to use	Cara menggunakan
 I agree	Saya setuju
+If it doesn't work	Jika tidak berfungsi
+If something doesn't work, send this file to the developer	Jika ada yang tidak berfungsi, kirim file ini ke pengembang
 In any mode: turn the screen off with the power key — the link stays, each press is one video with a buzz. Disconnects after 20 min without presses	Di mode apa pun: matikan layar dengan tombol daya — koneksi tetap terjaga, setiap tekanan = satu video disertai getaran. Terputus setelah 20 menit tanpa tekanan
 In ① and ② — the screen's volume	Di ① dan ② — volume layar
 In ② click with a double tap. For single taps turn on “Tap to click” in Settings	Di ②, klik dengan ketuk dua kali. Untuk klik dengan sekali ketuk, aktifkan “Ketuk untuk klik” di Setelan
@@ -186,6 +191,7 @@ Like macOS. Window gestures then use four fingers	Seperti di macOS. Gestur jende
 Listen again	Dengarkan lagi
 Loading…	Memuat…
 Lock	Kunci
+Log cleared	Log dihapus
 Long press	Tekan lama
 Long press to forget	Tekan lama untuk melupakan
 Long press — right click	Tekan lama — klik kanan
@@ -337,6 +343,7 @@ Search again	Cari lagi
 Select all	Pilih semua
 Send	Kirim
 Send gesture recording	Kirim rekaman gestur
+Send log	Kirim log
 Send recording	Kirim rekaman
 Service is off	Layanan nonaktif
 Service stopped	Layanan dihentikan

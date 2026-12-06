@@ -196,6 +196,16 @@ class SettingsActivity : Base() {
                 }
             })
         }
+        // журнал событий (1.6): отправить файл или начать с чистого листа
+        col.add(logRow())
+        col.add(Ui.row(this, "log", tr("Очистить журнал", "Очистити журнал", "Clear log"),
+            trf("Записей: {0}. Ничего личного: без текста, кодов и адресов", "Записів: {0}. Нічого особистого: без тексту, кодів і адрес", "Entries: {0}. Nothing personal: no text, codes or addresses",
+                ua.touchbridge.core.Events.count.toString())) {
+            ua.touchbridge.core.Events.clear()
+            ua.touchbridge.core.Events.log("app", "log cleared")
+            Ui.toast(this, tr("Журнал очищен", "Журнал очищено", "Log cleared"))
+            recreate()
+        })
         col.add(Ui.row(this, "check", tr("Политика конфиденциальности", "Політика конфіденційності", "Privacy policy"), null) { openUrl(ConsentActivity.PRIVACY_URL) })
         col.add(Ui.row(this, "help", tr("Как пользоваться", "Як користуватися", "How to use"), null) { info("Too-Touch", Help.howItWorks + "\n\n" + Help.touchGestures + "\n\n" + Help.gestures + "\n\n" + Help.feedGestures + "\n\n" + Help.hidden) })
         col.add(Ui.row(this, "lab", tr("Исходный код и вопросы", "Вихідний код і питання", "Source code and issues"), "GitHub") { openUrl(repoUrl()) })

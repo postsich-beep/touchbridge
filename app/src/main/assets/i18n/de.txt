@@ -53,6 +53,7 @@ Checking purchases…	Käufe werden geprüft…
 Checking…	Wird geprüft…
 Classic Bluetooth — for older computers and TVs	Klassisches Bluetooth – für ältere Computer und Fernseher
 Clear	Leeren
+Clear log	Protokoll löschen
 Click	Klick
 Clicks	Klicks
 Close	Schließen
@@ -95,6 +96,7 @@ Controls another phone	Steuert ein anderes Telefon
 Copy	Kopieren
 Could not open	Öffnen fehlgeschlagen
 Couldn't connect. Please try again	Verbindung fehlgeschlagen. Bitte erneut versuchen
+Couldn't prepare the log	Protokoll konnte nicht erstellt werden
 Couldn't start Bluetooth mouse mode ({0}).	Bluetooth-Mausmodus konnte nicht gestartet werden ({0}).
 Cursor size	Cursorgröße
 Cursor smoothing	Cursorglättung
@@ -124,6 +126,7 @@ Enabled	Aktiviert
 Enter needs Android 11+	Enter erfordert Android 11+
 Enter the code on the remote	Code auf der Fernbedienung eingeben
 Enter the code on the touchpad	Code auf dem Touchpad eingeben
+Entries: {0}. Nothing personal: no text, codes or addresses	Einträge: {0}. Nichts Persönliches: kein Text, keine Codes, keine Adressen
 Error	Fehler
 Everything is hidden, the remote still works. Tap 👁 in the corner to show it	Alles ist ausgeblendet, die Fernbedienung funktioniert weiter. Tippen Sie auf 👁 in der Ecke, um es wieder anzuzeigen
 FEED	FEED
@@ -157,6 +160,8 @@ How it works	So funktioniert es
 How to connect	So verbindest du
 How to use	Anleitung
 I agree	Ich stimme zu
+If it doesn't work	Wenn es nicht funktioniert
+If something doesn't work, send this file to the developer	Wenn etwas nicht funktioniert, senden Sie diese Datei an den Entwickler
 In any mode: turn the screen off with the power key — the link stays, each press is one video with a buzz. Disconnects after 20 min without presses	In jedem Modus: Display mit der Ein/Aus-Taste ausschalten – die Verbindung bleibt, jeder Tastendruck = ein Video mit Vibration. Trennt sich nach 20 Min. ohne Tastendruck
 In ① and ② — the screen's volume	In ① und ② – Lautstärke des Bildschirms
 In ② click with a double tap. For single taps turn on “Tap to click” in Settings	In ② klicken Sie durch zweimaliges Tippen. Für einfaches Tippen aktivieren Sie „Tippen zum Klicken“ in den Einstellungen
@@ -186,6 +191,7 @@ Like macOS. Window gestures then use four fingers	Wie bei macOS. Fenstergesten d
 Listen again	Noch einmal
 Loading…	Wird geladen…
 Lock	Sperren
+Log cleared	Protokoll gelöscht
 Long press	Lange drücken
 Long press to forget	Zum Entfernen lange drücken
 Long press — right click	Lange drücken – Rechtsklick
@@ -337,6 +343,7 @@ Search again	Erneut suchen
 Select all	Alles auswählen
 Send	Senden
 Send gesture recording	Gestenaufzeichnung senden
+Send log	Protokoll senden
 Send recording	Aufzeichnung senden
 Service is off	Dienst ist aus
 Service stopped	Dienst beendet

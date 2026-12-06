@@ -53,6 +53,7 @@ Checking purchases…	正在檢查購買記錄…
 Checking…	正在檢查…
 Classic Bluetooth — for older computers and TVs	傳統 Bluetooth — 適用於較舊的電腦和電視
 Clear	清除
+Clear log	清除記錄
 Click	點擊
 Clicks	點擊
 Close	關閉
@@ -95,6 +96,7 @@ Controls another phone	控制另一支手機
 Copy	複製
 Could not open	無法開啟
 Couldn't connect. Please try again	無法連線，請再試一次
+Couldn't prepare the log	無法準備記錄
 Couldn't start Bluetooth mouse mode ({0}).	無法啟動 Bluetooth 滑鼠模式（{0}）。
 Cursor size	游標大小
 Cursor smoothing	游標平滑處理
@@ -124,6 +126,7 @@ Enabled	已開啟
 Enter needs Android 11+	Enter 需要 Android 11 以上版本
 Enter the code on the remote	請在遙控器上輸入代碼
 Enter the code on the touchpad	請在觸控板上輸入配對碼
+Entries: {0}. Nothing personal: no text, codes or addresses	記錄：{0} 筆。不含個人資料：沒有文字、代碼或位址
 Error	錯誤
 Everything is hidden, the remote still works. Tap 👁 in the corner to show it	所有內容都已隱藏，遙控器仍可正常使用。輕觸角落的 👁 即可重新顯示
 FEED	短影音
@@ -157,6 +160,8 @@ How it works	運作方式
 How to connect	如何連線
 How to use	使用方式
 I agree	我同意
+If it doesn't work	無法運作時
+If something doesn't work, send this file to the developer	如果有功能無法運作，請把這個檔案傳給開發者
 In any mode: turn the screen off with the power key — the link stays, each press is one video with a buzz. Disconnects after 20 min without presses	任何模式下：按電源鍵關閉螢幕 — 連線會保持，每按一次切換一部影片並震動一下。20 分鐘沒有按鍵就會中斷連線
 In ① and ② — the screen's volume	在 ① 和 ② 中 — 調整螢幕端的音量
 In ② click with a double tap. For single taps turn on “Tap to click” in Settings	在 ② 中輕觸兩下即可點擊。若要輕觸一下就點擊，請在設定中開啟「輕觸點擊」
@@ -186,6 +191,7 @@ Like macOS. Window gestures then use four fingers	與 macOS 相同。視窗手�
 Listen again	再聽一次
 Loading…	載入中…
 Lock	鎖定
+Log cleared	記錄已清除
 Long press	長按
 Long press to forget	長按即可移除
 Long press — right click	長按 — 右鍵點擊
@@ -337,6 +343,7 @@ Search again	重新搜尋
 Select all	全選
 Send	傳送
 Send gesture recording	傳送手勢記錄
+Send log	傳送記錄
 Send recording	傳送記錄
 Service is off	服務已關閉
 Service stopped	服務已停止

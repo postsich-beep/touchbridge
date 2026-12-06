@@ -17,8 +17,22 @@ import kotlin.math.roundToInt
  * и неровная доставка касаний сглаживаются, курсор идёт так, как двигался палец. Пустые отчёты
  * (меньше пикселя) не уходят, дробный остаток переходит в следующий. Без Android — проверяется тестами.
  */
-class HidPace(val tickMs: Long = 8L, val delayMs: Long = 20L) {
+class HidPace(val tickMs: Long = 8L, val delayMs: Long = 20L, val adaptive: Boolean = false, val minDelayMs: Long = MIN_DELAY_MS) {
     private class Seg(var t0: Long, val t1: Long, var dx: Float, var dy: Float)
+
+    /**
+     * Запаздывание буфера сейчас, мс (1.6). Без [adaptive] — всегда [delayMs]. С [adaptive] — по тому, насколько
+     * точки касания на самом деле опаздывают к нам ([add] с моментом прихода): 90-й процентиль опоздания + 2 мс,
+     * от [minDelayMs] до [delayMs]. Касания приходят сразу (без пачек раз в кадр) — буфер ~6–8 мс вместо 20,
+     * курсор отзывается быстрее; приходят пачками — буфер сам растёт, и рывков нет. Меняется не больше чем на
+     * 1 мс за отчёт: резкая смена выдала бы лишний кусок движения одним отчётом.
+     */
+    var delayNow = delayMs
+        private set
+    private var delayTarget = delayMs
+    private val lags = LongArray(LAG_WINDOW)
+    private var lagCount = 0
+    private var lagPos = 0
 
     private val q = ArrayList<Seg>()
     private var ax = 0f
@@ -46,6 +60,27 @@ class HidPace(val tickMs: Long = 8L, val delayMs: Long = 20L) {
         q.add(Seg(a, b, dx, dy))
     }
 
+    /**
+     * То же, и [arrived] — когда точка дошла до нас (часы те же, uptimeMillis): по опозданию [arrived] − [t1]
+     * подстраивается запаздывание буфера (только с [adaptive]).
+     */
+    fun add(t0: Long, t1: Long, dx: Float, dy: Float, arrived: Long) {
+        // опоздание считаем от начала отрезка: весь отрезок должен успеть в буфер до того, как его время «отдано».
+        // Отрезок длиннее 20 мс (палец постоял) — от его последних 20 мс, иначе одна пауза раздула бы буфер
+        if (adaptive) noteLag(arrived - maxOf(t0, maxOf(t0, t1) - 20L))
+        add(t0, t1, dx, dy)
+    }
+
+    private fun noteLag(lag: Long) {
+        lags[lagPos] = lag.coerceIn(0L, 60L)
+        lagPos = (lagPos + 1) % LAG_WINDOW
+        if (lagCount < LAG_WINDOW) lagCount++
+        if (lagCount < MIN_SAMPLES) return
+        val sorted = lags.copyOf(lagCount).also { it.sort() }
+        val p90 = sorted[((lagCount - 1) * 9) / 10]
+        delayTarget = (p90 + 2L).coerceIn(minDelayMs, delayMs)
+    }
+
     /** Сдвиг без привязки ко времени — уйдёт со следующим отчётом. */
     fun add(dx: Float, dy: Float) { ax += dx; ay += dy }
 
@@ -66,8 +101,9 @@ class HidPace(val tickMs: Long = 8L, val delayMs: Long = 20L) {
 
     /** Отчёт на момент [now]: сдвиг до ±127 по осям; null — отправлять нечего. */
     fun take(now: Long): IntArray? {
-        release(now - delayMs)
-        releasedUpTo = maxOf(releasedUpTo, now - delayMs)
+        if (delayNow < delayTarget) delayNow++ else if (delayNow > delayTarget) delayNow--
+        release(now - delayNow)
+        releasedUpTo = maxOf(releasedUpTo, now - delayNow)
         val ix = ax.roundToInt().coerceIn(-127, 127)
         val iy = ay.roundToInt().coerceIn(-127, 127)
         if (ix == 0 && iy == 0) return null
@@ -89,6 +125,13 @@ class HidPace(val tickMs: Long = 8L, val delayMs: Long = 20L) {
     }
 
     fun reset() { q.clear(); ax = 0f; ay = 0f; releasedUpTo = Long.MIN_VALUE / 4 }
+
+    companion object {
+        /** Ниже не опускаемся: точка касания всё равно доходит до приложения за 2–5 мс. */
+        const val MIN_DELAY_MS = 6L
+        private const val LAG_WINDOW = 48
+        private const val MIN_SAMPLES = 12
+    }
 }
 
 /**

@@ -53,6 +53,7 @@ Checking purchases…	Sprawdzanie zakupów…
 Checking…	Sprawdzanie…
 Classic Bluetooth — for older computers and TVs	Klasyczny Bluetooth — dla starszych komputerów i telewizorów
 Clear	Wyczyść
+Clear log	Wyczyść dziennik
 Click	Kliknięcie
 Clicks	Kliknięcia
 Close	Zamknij
@@ -95,6 +96,7 @@ Controls another phone	Steruje innym telefonem
 Copy	Kopiuj
 Could not open	Nie udało się otworzyć
 Couldn't connect. Please try again	Nie udało się połączyć. Spróbuj ponownie
+Couldn't prepare the log	Nie udało się przygotować dziennika
 Couldn't start Bluetooth mouse mode ({0}).	Nie udało się włączyć trybu myszy Bluetooth ({0}).
 Cursor size	Rozmiar kursora
 Cursor smoothing	Płynność kursora
@@ -124,6 +126,7 @@ Enabled	Włączona
 Enter needs Android 11+	Enter wymaga Androida 11+
 Enter the code on the remote	Wpisz kod na pilocie
 Enter the code on the touchpad	Wpisz kod na touchpadzie
+Entries: {0}. Nothing personal: no text, codes or addresses	Wpisy: {0}. Nic osobistego: bez tekstu, kodów i adresów
 Error	Błąd
 Everything is hidden, the remote still works. Tap 👁 in the corner to show it	Wszystko ukryte, pilot nadal działa. Dotknij 👁 w rogu, aby to pokazać
 FEED	FEED
@@ -157,6 +160,8 @@ How it works	Jak to działa
 How to connect	Jak połączyć
 How to use	Instrukcja
 I agree	Zgadzam się
+If it doesn't work	Jeśli nie działa
+If something doesn't work, send this file to the developer	Jeśli coś nie działa, wyślij ten plik deweloperowi
 In any mode: turn the screen off with the power key — the link stays, each press is one video with a buzz. Disconnects after 20 min without presses	W każdym trybie: wyłącz ekran przyciskiem zasilania — połączenie trwa, każde naciśnięcie to jeden film z wibracją. Rozłącza się po 20 min bez naciśnięć
 In ① and ② — the screen's volume	W ① i ② — głośność ekranu
 In ② click with a double tap. For single taps turn on “Tap to click” in Settings	W ② klikasz podwójnym dotknięciem. Aby klikać pojedynczym, włącz w Ustawieniach „Dotknięcie = kliknięcie”
@@ -186,6 +191,7 @@ Like macOS. Window gestures then use four fingers	Jak w macOS. Gesty okien używ
 Listen again	Jeszcze raz
 Loading…	Ładowanie…
 Lock	Zablokuj
+Log cleared	Dziennik wyczyszczony
 Long press	Długie naciśnięcie
 Long press to forget	Przytrzymaj, aby zapomnieć
 Long press — right click	Długie naciśnięcie — prawy klik
@@ -337,6 +343,7 @@ Search again	Szukaj ponownie
 Select all	Zaznacz wszystko
 Send	Wyślij
 Send gesture recording	Wyślij nagranie gestów
+Send log	Wyślij dziennik
 Send recording	Wyślij nagranie
 Service is off	Usługa wyłączona
 Service stopped	Usługa zatrzymana

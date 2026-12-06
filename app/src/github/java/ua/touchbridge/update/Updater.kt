@@ -79,8 +79,10 @@ object Updater {
                 val p = Prefs(app)
                 p.lastUpdateCheck = System.currentTimeMillis()
                 p.lastUpdateJson = txt
-                parse(txt)?.takeIf { it.code > BuildConfig.VERSION_CODE }
-            } catch (_: Exception) { null }
+                parse(txt)?.takeIf { it.code > BuildConfig.VERSION_CODE }.also {
+                    ua.touchbridge.core.Events.log("update", "check", "found" to (it?.name ?: "none"))
+                }
+            } catch (e: Exception) { ua.touchbridge.core.Events.log("update", "check failed", "error" to (e.message ?: e.javaClass.simpleName)); null }
             main.post { cb(res) }
         }.start()
     }
@@ -95,11 +97,13 @@ object Updater {
         busy = true
         val app = ctx.applicationContext
         Thread {
+            ua.touchbridge.core.Events.log("update", "download", "version" to info.name)
             val err = try {
                 val f = download(app, info) { p -> main.post { progress(p) } }
-                if (safe()) install(app, f) else ready = info
+                if (safe()) { ua.touchbridge.core.Events.log("update", "install", "version" to info.name); install(app, f) } else ready = info
                 null
             } catch (e: Exception) {
+                ua.touchbridge.core.Events.log("update", "failed", "error" to (e.message ?: e.javaClass.simpleName))
                 e.message ?: tr("Ошибка обновления", "Помилка оновлення", "Update failed")
             } finally { busy = false }
             main.post { done(err) }

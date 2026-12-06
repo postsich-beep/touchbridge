@@ -291,7 +291,20 @@ class HidActivity : Base(), Hid.Listener, HidTrack.Ui {
         else -> tr("Телевизор", "Телевізор", "TV")
     }
 
+    /** Журнал (1.6): что человек видит на экране компьютера — заголовок состояния и ошибка, только при смене. */
+    private var lastUi = ""
+
     private fun render() {
+        renderNow()
+        val t = title.text.toString()
+        val key = t + "|" + (lastError ?: "")
+        if (key != lastUi) {
+            lastUi = key
+            ua.touchbridge.core.Events.log("ui", "computer screen", "title" to t, "sub" to sub.text.toString().substringBefore('\n'), "error" to lastError)
+        }
+    }
+
+    private fun renderNow() {
         val h = hid ?: return
         val host = h.host
         val pro = Pro.unlocked
@@ -486,11 +499,19 @@ class HidActivity : Base(), Hid.Listener, HidTrack.Ui {
         return try { Bt.adapter(this)?.bondedDevices?.firstOrNull { it.address.equals(addr, ignoreCase = true) } } catch (_: Exception) { null }
     }
 
-    /** Выход из роли «Компьютер» — на виду, пока компьютер не подключён (потом — в настройках компьютера). */
-    private fun roleRow(): View = Ui.row(this, "pad", tr("Сменить роль", "Змінити роль", "Change role"), null, Ui.icon(this, "chevron", 20f, C.DIM)) {
-        // экран закрываем: в onStop телефон перестаёт быть мышью и возвращает себе имя в Bluetooth
-        startActivity(Intent(this, MainActivity::class.java).putExtra(MainActivity.EXTRA_CHOOSE, true))
-        finish()
+    /**
+     * Выход из роли «Компьютер» — на виду, пока компьютер не подключён (потом — в настройках компьютера).
+     * Под ним (1.6) — «Отправить журнал»: не подключается — файл разработчику вместо объяснений.
+     */
+    private fun roleRow(): View {
+        val box = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+        box.addView(Ui.row(this, "pad", tr("Сменить роль", "Змінити роль", "Change role"), null, Ui.icon(this, "chevron", 20f, C.DIM)) {
+            // экран закрываем: в onStop телефон перестаёт быть мышью и возвращает себе имя в Bluetooth
+            startActivity(Intent(this, MainActivity::class.java).putExtra(MainActivity.EXTRA_CHOOSE, true))
+            finish()
+        })
+        box.addView(logRow())
+        return box
     }
 
     /** «Другой компьютер» — показать шаги первого подключения, хотя знакомый компьютер есть. */

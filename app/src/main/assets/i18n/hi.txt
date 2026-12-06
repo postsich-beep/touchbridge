@@ -53,6 +53,7 @@ Checking purchases…	खरीदारी की जांच हो रही
 Checking…	जांच हो रही है…
 Classic Bluetooth — for older computers and TVs	क्लासिक Bluetooth — पुराने कंप्यूटर और TV के लिए
 Clear	मिटाएं
+Clear log	लॉग साफ़ करें
 Click	क्लिक
 Clicks	क्लिक
 Close	बंद करें
@@ -95,6 +96,7 @@ Controls another phone	दूसरे फ़ोन को चलाता ह�
 Copy	कॉपी
 Could not open	खोला नहीं जा सका
 Couldn't connect. Please try again	कनेक्ट नहीं हो सका। कृपया फिर से कोशिश करें
+Couldn't prepare the log	लॉग तैयार नहीं हो सका
 Couldn't start Bluetooth mouse mode ({0}).	Bluetooth माउस मोड शुरू नहीं हो सका ({0})।
 Cursor size	कर्सर का साइज़
 Cursor smoothing	कर्सर की स्मूदनेस
@@ -124,6 +126,7 @@ Enabled	चालू है
 Enter needs Android 11+	Enter के लिए Android 11+ चाहिए
 Enter the code on the remote	रिमोट पर कोड डालें
 Enter the code on the touchpad	टचपैड पर कोड डालें
+Entries: {0}. Nothing personal: no text, codes or addresses	प्रविष्टियाँ: {0}। कुछ भी निजी नहीं: न टेक्स्ट, न कोड, न पते
 Error	गड़बड़ी
 Everything is hidden, the remote still works. Tap 👁 in the corner to show it	सब कुछ छिप गया है, रिमोट काम करता रहेगा। दिखाने के लिए कोने में 👁 पर टैप करें
 FEED	फ़ीड
@@ -157,6 +160,8 @@ How it works	यह कैसे काम करता है
 How to connect	कैसे कनेक्ट करें
 How to use	इस्तेमाल कैसे करें
 I agree	मैं सहमत हूं
+If it doesn't work	अगर काम न करे
+If something doesn't work, send this file to the developer	अगर कुछ काम न करे, तो यह फ़ाइल डेवलपर को भेजें
 In any mode: turn the screen off with the power key — the link stays, each press is one video with a buzz. Disconnects after 20 min without presses	किसी भी मोड में: पावर बटन से स्क्रीन बंद करें — कनेक्शन बना रहता है, हर बार दबाने पर एक वीडियो और हल्का वाइब्रेशन। 20 मिनट तक कुछ न दबाने पर डिस्कनेक्ट हो जाता है
 In ① and ② — the screen's volume	① और ② में — स्क्रीन का वॉल्यूम
 In ② click with a double tap. For single taps turn on “Tap to click” in Settings	② में क्लिक डबल टैप से होता है। एक टैप से क्लिक के लिए सेटिंग में “टैप से क्लिक” चालू करें
@@ -186,6 +191,7 @@ Like macOS. Window gestures then use four fingers	macOS की तरह। त�
 Listen again	फिर से सुनें
 Loading…	लोड हो रहा है…
 Lock	लॉक
+Log cleared	लॉग साफ़ हो गया
 Long press	देर तक दबाएं
 Long press to forget	भूलने के लिए देर तक दबाएं
 Long press — right click	देर तक दबाना — राइट क्लिक
@@ -337,6 +343,7 @@ Search again	फिर से खोजें
 Select all	सभी चुनें
 Send	भेजें
 Send gesture recording	जेस्चर रिकॉर्डिंग भेजें
+Send log	लॉग भेजें
 Send recording	रिकॉर्डिंग भेजें
 Service is off	सेवा बंद है
 Service stopped	सेवा रुक गई

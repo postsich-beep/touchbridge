@@ -45,7 +45,11 @@ class MainActivity : Base() {
         if (crashed) col.add(Ui.row(this, "help",
             tr("В прошлый раз приложение закрылось с ошибкой", "Минулого разу застосунок закрився з помилкою", "Last time the app closed with an error"),
             tr("Выберите роль ещё раз. Нажмите, чтобы посмотреть ошибку", "Виберіть роль ще раз. Натисніть, щоб переглянути помилку", "Pick a role again. Tap to see the error")) {
-            info(tr("Ошибка", "Помилка", "Error"), prefs.crashText)
+            // ошибка и всё, что ей предшествовало, — одним файлом журнала (1.6)
+            android.app.AlertDialog.Builder(this, ua.touchbridge.R.style.Theme_TB_Dialog)
+                .setTitle(tr("Ошибка", "Помилка", "Error")).setMessage(prefs.crashText)
+                .setNeutralButton(tr("Отправить журнал", "Надіслати журнал", "Send log")) { _, _ -> ua.touchbridge.core.Events.share(this) }
+                .setPositiveButton("OK", null).show()
         }.apply { background = Ui.pressable(Ui.rounded(C.CARD, 24f, this@MainActivity)); setPadding(dpi(12f), dpi(8f), dpi(12f), dpi(8f)) }, 12f)
 
         col.add(Ui.title(this, tr("Что будет делать этот телефон?", "Що робитиме цей телефон?", "What will this phone do?")), 24f)
@@ -105,6 +109,7 @@ class MainActivity : Base() {
         // и наоборот: ушли из «Тач-панели» — связь с экраном не держим
         if (role != "pad") ua.touchbridge.pad.Pad.disconnect()
         prefs.role = role
+        ua.touchbridge.core.Events.log("ui", "role chosen", "role" to role)
         openRole(role)
     }
 

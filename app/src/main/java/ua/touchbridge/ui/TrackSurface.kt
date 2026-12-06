@@ -98,6 +98,9 @@ class TrackSurface(ctx: Context) : View(ctx) {
         when (e.actionMasked) {
             MotionEvent.ACTION_DOWN -> {
                 parent?.requestDisallowInterceptTouchEvent(true)
+                // 1.6: касания — сразу, как пришли от экрана, а не пачкой раз в кадр: курсор на компьютере
+                // отзывается на 4–16 мс раньше (до подъёма пальца; см. HidPace.delayNow)
+                requestUnbufferedDispatch(e)
                 if (hint != null) { hint = null; onFirstTouch?.invoke() }
                 fingers.clear()
                 fingers[e.getPointerId(0)] = floatArrayOf(e.x, e.y)

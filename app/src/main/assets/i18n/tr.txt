@@ -53,6 +53,7 @@ Checking purchases…	Satın alımlar denetleniyor…
 Checking…	Denetleniyor…
 Classic Bluetooth — for older computers and TVs	Klasik Bluetooth — eski bilgisayarlar ve TV'ler için
 Clear	Temizle
+Clear log	Günlüğü temizle
 Click	Tıkla
 Clicks	Tıklamalar
 Close	Kapat
@@ -95,6 +96,7 @@ Controls another phone	Başka bir telefonu kontrol eder
 Copy	Kopyala
 Could not open	Açılamadı
 Couldn't connect. Please try again	Bağlanılamadı. Lütfen tekrar deneyin
+Couldn't prepare the log	Günlük hazırlanamadı
 Couldn't start Bluetooth mouse mode ({0}).	Bluetooth fare modu başlatılamadı ({0}).
 Cursor size	İmleç boyutu
 Cursor smoothing	İmleç yumuşatma
@@ -124,6 +126,7 @@ Enabled	Açık
 Enter needs Android 11+	Enter için Android 11+ gerekir
 Enter the code on the remote	Kodu kumandada girin
 Enter the code on the touchpad	Kodu dokunmatik yüzeye girin
+Entries: {0}. Nothing personal: no text, codes or addresses	Kayıt: {0}. Kişisel bir şey yok: metin, kod ve adres yok
 Error	Hata
 Everything is hidden, the remote still works. Tap 👁 in the corner to show it	Her şey gizlendi, kumanda çalışmaya devam ediyor. Göstermek için köşedeki 👁 simgesine dokunun
 FEED	AKIŞ
@@ -157,6 +160,8 @@ How it works	Nasıl çalışır
 How to connect	Nasıl bağlanır
 How to use	Nasıl kullanılır
 I agree	Kabul ediyorum
+If it doesn't work	Çalışmazsa
+If something doesn't work, send this file to the developer	Bir şey çalışmıyorsa bu dosyayı geliştiriciye gönderin
 In any mode: turn the screen off with the power key — the link stays, each press is one video with a buzz. Disconnects after 20 min without presses	Her modda: ekranı güç tuşuyla kapatın — bağlantı sürer, her basış titreşimle bir video geçer. 20 dk basılmazsa bağlantı kesilir
 In ① and ② — the screen's volume	① ve ②'de — ekranın ses düzeyi
 In ② click with a double tap. For single taps turn on “Tap to click” in Settings	② modunda tıklama çift dokunmayla yapılır. Tek dokunuşla tıklamak için Ayarlar'da “Dokunarak tıklama” ayarını açın
@@ -186,6 +191,7 @@ Like macOS. Window gestures then use four fingers	macOS'teki gibi. Pencere harek
 Listen again	Tekrar dinle
 Loading…	Yükleniyor…
 Lock	Kilitle
+Log cleared	Günlük temizlendi
 Long press	Uzun bas
 Long press to forget	Unutmak için uzun basın
 Long press — right click	Uzun basma — sağ tık
@@ -337,6 +343,7 @@ Search again	Tekrar ara
 Select all	Tümünü seç
 Send	Gönder
 Send gesture recording	Hareket kaydını gönder
+Send log	Günlüğü gönder
 Send recording	Kaydı gönder
 Service is off	Hizmet kapalı
 Service stopped	Hizmet durduruldu

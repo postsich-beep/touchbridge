@@ -53,6 +53,7 @@ Checking purchases…	Vérification des achats…
 Checking…	Vérification…
 Classic Bluetooth — for older computers and TVs	Bluetooth classique — pour les ordinateurs et TV plus anciens
 Clear	Effacer
+Clear log	Effacer le journal
 Click	Clic
 Clicks	Clics
 Close	Fermer
@@ -95,6 +96,7 @@ Controls another phone	Commande un autre téléphone
 Copy	Copier
 Could not open	Impossible d'ouvrir
 Couldn't connect. Please try again	Connexion impossible. Veuillez réessayer
+Couldn't prepare the log	Impossible de préparer le journal
 Couldn't start Bluetooth mouse mode ({0}).	Impossible d'activer le mode souris Bluetooth ({0}).
 Cursor size	Taille du curseur
 Cursor smoothing	Lissage du curseur
@@ -124,6 +126,7 @@ Enabled	Activé
 Enter needs Android 11+	Entrée nécessite Android 11+
 Enter the code on the remote	Saisissez le code sur la télécommande
 Enter the code on the touchpad	Saisissez le code sur le pavé tactile
+Entries: {0}. Nothing personal: no text, codes or addresses	Entrées : {0}. Rien de personnel : ni texte, ni codes, ni adresses
 Error	Erreur
 Everything is hidden, the remote still works. Tap 👁 in the corner to show it	Tout est masqué, la télécommande fonctionne toujours. Appuyez sur 👁 dans le coin pour tout réafficher
 FEED	FIL
@@ -157,6 +160,8 @@ How it works	Comment ça marche
 How to connect	Comment connecter
 How to use	Mode d'emploi
 I agree	J'accepte
+If it doesn't work	Si ça ne marche pas
+If something doesn't work, send this file to the developer	Si quelque chose ne marche pas, envoyez ce fichier au développeur
 In any mode: turn the screen off with the power key — the link stays, each press is one video with a buzz. Disconnects after 20 min without presses	Dans tous les modes : éteignez l'écran avec le bouton Marche/Arrêt — la connexion reste active, chaque appui = une vidéo avec une vibration. Déconnexion après 20 min sans appui
 In ① and ② — the screen's volume	En ① et ② — volume de l'écran
 In ② click with a double tap. For single taps turn on “Tap to click” in Settings	En ②, cliquez par double appui. Pour cliquer d'un seul appui, activez « Appuyer pour cliquer » dans les Paramètres
@@ -186,6 +191,7 @@ Like macOS. Window gestures then use four fingers	Comme sur macOS. Les gestes de
 Listen again	Recommencer
 Loading…	Chargement…
 Lock	Verrouiller
+Log cleared	Journal effacé
 Long press	Appui long
 Long press to forget	Appui long pour oublier
 Long press — right click	Appui long — clic droit
@@ -337,6 +343,7 @@ Search again	Rechercher à nouveau
 Select all	Tout sélectionner
 Send	Envoyer
 Send gesture recording	Envoyer l'enregistrement des gestes
+Send log	Envoyer le journal
 Send recording	Envoyer l'enregistrement
 Service is off	Le service est désactivé
 Service stopped	Service arrêté

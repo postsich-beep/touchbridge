@@ -120,6 +120,13 @@
             android:exported="false"
             android:foregroundServiceType="connectedDevice" />
 
+        <!-- журнал событий: файл JSON для «Поделиться» (только чтение, только cache/share) -->
+        <provider
+            android:name=".core.ShareProvider"
+            android:authorities="${applicationId}.share"
+            android:exported="false"
+            android:grantUriPermissions="true" />
+
         <receiver android:name=".update.InstallReceiver" android:exported="false" />
         <receiver android:name=".screen.DisconnectReceiver" android:exported="false" />
     </application>

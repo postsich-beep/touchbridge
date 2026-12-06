@@ -53,6 +53,7 @@ Checking purchases…	購入状況を確認しています…
 Checking…	確認中…
 Classic Bluetooth — for older computers and TVs	クラシック Bluetooth — 古いパソコンやテレビ向け
 Clear	クリア
+Clear log	ログを消去
 Click	クリック
 Clicks	クリック
 Close	閉じる
@@ -95,6 +96,7 @@ Controls another phone	別のスマホを操作します
 Copy	コピー
 Could not open	開けませんでした
 Couldn't connect. Please try again	接続できませんでした。もう一度お試しください
+Couldn't prepare the log	ログを準備できませんでした
 Couldn't start Bluetooth mouse mode ({0}).	Bluetooth マウスモードを開始できませんでした（{0}）。
 Cursor size	カーソルのサイズ
 Cursor smoothing	カーソルのなめらかさ
@@ -124,6 +126,7 @@ Enabled	有効
 Enter needs Android 11+	Enter には Android 11 以降が必要です
 Enter the code on the remote	リモコンでコードを入力してください
 Enter the code on the touchpad	タッチパッドでコードを入力してください
+Entries: {0}. Nothing personal: no text, codes or addresses	記録: {0} 件。個人的な情報はありません（文字・コード・アドレスなし）
 Error	エラー
 Everything is hidden, the remote still works. Tap 👁 in the corner to show it	すべて非表示になりましたが、リモコンは動作しています。表示するには隅の 👁 をタップしてください
 FEED	フィード
@@ -157,6 +160,8 @@ How it works	仕組み
 How to connect	接続のしかた
 How to use	使い方
 I agree	同意する
+If it doesn't work	うまくいかない場合
+If something doesn't work, send this file to the developer	うまく動かないときは、このファイルを開発者に送ってください
 In any mode: turn the screen off with the power key — the link stays, each press is one video with a buzz. Disconnects after 20 min without presses	どのモードでも：電源ボタンで画面をオフにしても接続は維持され、1回押すごとに振動とともに動画が1本進みます。20分間押さないと切断されます
 In ① and ② — the screen's volume	①・② で画面の音量を操作
 In ② click with a double tap. For single taps turn on “Tap to click” in Settings	② ではダブルタップでクリックします。1回のタップでクリックするには、設定で「タップでクリック」をオンにしてください
@@ -186,6 +191,7 @@ Like macOS. Window gestures then use four fingers	macOS と同じです。ウイ
 Listen again	もう一度聞く
 Loading…	読み込み中…
 Lock	ロック
+Log cleared	ログを消去しました
 Long press	長押し
 Long press to forget	長押しで削除
 Long press — right click	長押しで右クリック
@@ -337,6 +343,7 @@ Search again	再検索
 Select all	すべて選択
 Send	送信
 Send gesture recording	ジェスチャーの記録を送信
+Send log	ログを送信
 Send recording	記録を送信
 Service is off	サービスがオフです
 Service stopped	サービスが停止しました
