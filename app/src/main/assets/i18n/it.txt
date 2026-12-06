@@ -60,6 +60,8 @@ Command not recognized	Comando non riconosciuto
 Commands work in English, Russian and Ukrainian: “back”, “louder”, “next video”, “open camera”	I comandi funzionano in inglese, russo e ucraino: «back», «louder», «next video», «open camera»
 Computer	Computer
 Computer settings	Impostazioni computer
+Computer · opens “Trackpad for a computer”	Computer · apre «Trackpad per computer»
+Computer, Mac or TV	Computer, Mac o TV
 Computers see this phone as “{0}”	I computer vedono questo telefono come «{0}»
 Confirm pairing on the phone and the computer	Conferma l'associazione sul telefono e sul computer
 Confirm the installation in the system dialog	Conferma l'installazione nella finestra di sistema
@@ -109,6 +111,7 @@ Empty: repeat the gesture on the remote and come back	Vuoto: ripeti il gesto sul
 Enabled	Attivo
 Enter needs Android 11+	Invio richiede Android 11+
 Enter the code on the touchpad	Inserisci il codice sul touchpad
+Error	Errore
 Everything is hidden, the remote still works. Tap 👁 in the corner to show it	Tutto è nascosto, il telecomando funziona comunque. Tocca 👁 nell'angolo per mostrarlo
 FEED	FEED
 Fast	Veloce
@@ -148,6 +151,7 @@ Insert as text	Inserisci come testo
 Insert right away	Inserisci subito
 Inserted	Inserito
 Inserted into the field on the screen	Inserito nel campo sullo schermo
+It's a different computer	È un altro computer
 Keep screen on while connected	Schermo acceso durante la connessione
 Keep the remote awake	Mantieni acceso il telecomando
 Keeps a finger on the screen edge — short-video feeds play at 2×. The finger returns by itself after every swipe (Android 8+ on the screen)	Tiene un dito sul bordo dello schermo — i feed di video brevi vanno a 2×. Il dito torna da solo dopo ogni scorrimento (Android 8+ sullo schermo)
@@ -159,6 +163,7 @@ Keys	Tasti
 Lab	Sperimentale
 Language	Lingua
 Large	Grande
+Last time the app closed with an error	L'ultima volta l'app si è chiusa per un errore
 Later	Più tardi
 Launch apps on the screen	Avvia app sullo schermo
 Like	Mi piace
@@ -213,6 +218,7 @@ No microphone permission	Nessuna autorizzazione per il microfono
 No speech recognition service. Install or enable the Google app	Nessun servizio di riconoscimento vocale. Installa o attiva l'app Google
 None yet. The first touchpad connects with a code.	Nessuno per ora. Il primo touchpad si collega con un codice.
 Normal	Normale
+Not a phone?	Non è un telefono?
 Not now	Non ora
 Not showing up?	Non compare?
 Nothing	Niente
@@ -253,6 +259,7 @@ Paste	Incolla
 Payment is still in progress — Pro turns on once Play confirms it.	Il pagamento è ancora in corso — Pro si attiverà appena Play lo conferma.
 Permission needed	Serve un'autorizzazione
 Phone Bluetooth settings	Impostazioni Bluetooth del telefono
+Pick a role again. Tap to see the error	Scegli di nuovo il ruolo. Tocca per vedere l'errore
 Pick “{0}” in the list	Scegli «{0}» nell'elenco
 Pinch to zoom is in Pro	Lo zoom con due dita è in Pro
 Play / pause	Riproduci / pausa
@@ -280,6 +287,7 @@ Remote rotation	Rotazione del telecomando
 Remote screen off — volume keys flip the feed	Schermo del telecomando spento — i tasti volume scorrono il feed
 Remote screen off: the volume keys flip the feed	Schermo del telecomando spento: i tasti volume scorrono il feed
 Remote volume keys	Tasti volume del telecomando
+Remove the old pairing first	Prima rimuovi la vecchia associazione
 Reopen tab	Riapri scheda
 Reset to default	Ripristina predefiniti
 Restore	Ripristina
@@ -294,6 +302,7 @@ Screen address	Indirizzo dello schermo
 Screen center	Centro dello schermo
 Screen not answering, retrying…	Lo schermo non risponde, nuovo tentativo…
 Screen off	Spegni
+Screen or trackpad for a computer	Schermo o trackpad per computer
 Screen picture on the pad (Android 11+)	Immagine dello schermo sul touchpad (Android 11+)
 Screen — this zone is the screen\na touch lands where you touch\nswipe — scroll · tap — click\nhold — the finger stays on the screen	Schermo — questa zona è lo schermo\nil tocco arriva dove tocchi\nscorri — scorrimento · tocco — clic\ntieni premuto — il dito resta sullo schermo
 Screenshot	Screenshot
@@ -359,6 +368,8 @@ The computer didn't accept the phone	Il computer non ha accettato il telefono
 The device didn't answer. Open TouchBridge → “Screen” on it	Il dispositivo non ha risposto. Apri TouchBridge → «Schermo» su quel dispositivo
 The field does not accept text	Il campo non accetta testo
 The field has no Enter action	Il campo non ha l’azione Invio
+The phone becomes its Bluetooth mouse and keyboard	Il telefono diventa il suo mouse e la sua tastiera Bluetooth
+The phone is already paired with “{0}” as a plain phone — the computer won't see a mouse this way.\n1. On the computer, remove this phone from the Bluetooth list: “{1}” and, if present, “Bluetooth LE Device…”.\n2. On the phone, forget “{0}” in Bluetooth settings and come back here.	Il telefono è già associato a «{0}» come un normale telefono: così il computer non vedrà un mouse.\n1. Sul computer rimuovi questo telefono dall'elenco Bluetooth: «{1}» e, se c'è, «Bluetooth LE Device…».\n2. Sul telefono dimentica «{0}» nelle impostazioni Bluetooth e torna qui.
 The remote keeps the last minute of touches — if a gesture misbehaves, send the recording	Il telecomando conserva i tocchi dell'ultimo minuto: se un gesto non funziona bene, invia la registrazione
 The remote now rotates only with the ⟳ button	Ora il telecomando ruota solo con il pulsante ⟳
 The screen device needs Android {0} or newer	Il dispositivo schermo richiede Android {0} o versioni successive

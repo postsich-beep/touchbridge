@@ -60,6 +60,8 @@ Command not recognized	Nie rozpoznano polecenia
 Commands work in English, Russian and Ukrainian: “back”, “louder”, “next video”, “open camera”	Polecenia działają po angielsku, rosyjsku i ukraińsku: „back”, „louder”, „next video”, „open camera”
 Computer	Komputer
 Computer settings	Ustawienia komputera
+Computer · opens “Trackpad for a computer”	Komputer · otwiera „Gładzik do komputera”
+Computer, Mac or TV	Komputer, Mac lub TV
 Computers see this phone as “{0}”	Komputery widzą ten telefon jako „{0}”
 Confirm pairing on the phone and the computer	Potwierdź parowanie na telefonie i komputerze
 Confirm the installation in the system dialog	Potwierdź instalację w oknie systemowym
@@ -109,6 +111,7 @@ Empty: repeat the gesture on the remote and come back	Pusto: powtórz gest na pi
 Enabled	Włączona
 Enter needs Android 11+	Enter wymaga Androida 11+
 Enter the code on the touchpad	Wpisz kod na touchpadzie
+Error	Błąd
 Everything is hidden, the remote still works. Tap 👁 in the corner to show it	Wszystko ukryte, pilot nadal działa. Dotknij 👁 w rogu, aby to pokazać
 FEED	FEED
 Fast	Szybko
@@ -148,6 +151,7 @@ Insert as text	Wstaw jako tekst
 Insert right away	Wstawiaj od razu
 Inserted	Wstawiono
 Inserted into the field on the screen	Wstawiono do pola na ekranie
+It's a different computer	To inny komputer
 Keep screen on while connected	Nie wygaszaj ekranu podczas połączenia
 Keep the remote awake	Nie wygaszaj ekranu pilota
 Keeps a finger on the screen edge — short-video feeds play at 2×. The finger returns by itself after every swipe (Android 8+ on the screen)	Trzyma palec przy krawędzi ekranu — feedy krótkich filmów lecą w tempie 2×. Palec wraca sam po każdym przesunięciu (Android 8+ na ekranie)
@@ -159,6 +163,7 @@ Keys	Klawisze
 Lab	Eksperymenty
 Language	Język
 Large	Duży
+Last time the app closed with an error	Ostatnio aplikacja zamknęła się z błędem
 Later	Później
 Launch apps on the screen	Uruchamiaj aplikacje na ekranie
 Like	Polub
@@ -213,6 +218,7 @@ No microphone permission	Brak uprawnienia do mikrofonu
 No speech recognition service. Install or enable the Google app	Brak usługi rozpoznawania mowy. Zainstaluj lub włącz aplikację Google
 None yet. The first touchpad connects with a code.	Jeszcze żadnych. Pierwszy touchpad łączy się za pomocą kodu.
 Normal	Normalnie
+Not a phone?	To nie telefon?
 Not now	Nie teraz
 Not showing up?	Nie pojawia się?
 Nothing	Nic
@@ -253,6 +259,7 @@ Paste	Wklej
 Payment is still in progress — Pro turns on once Play confirms it.	Płatność jest w toku — Pro włączy się, gdy Play ją potwierdzi.
 Permission needed	Potrzebne uprawnienie
 Phone Bluetooth settings	Ustawienia Bluetooth telefonu
+Pick a role again. Tap to see the error	Wybierz rolę jeszcze raz. Stuknij, aby zobaczyć błąd
 Pick “{0}” in the list	Wybierz „{0}” z listy
 Pinch to zoom is in Pro	Powiększanie szczypaniem jest w Pro
 Play / pause	Odtwórz / wstrzymaj
@@ -280,6 +287,7 @@ Remote rotation	Obracanie pilota
 Remote screen off — volume keys flip the feed	Ekran pilota wyłączony — przyciski głośności przewijają feed
 Remote screen off: the volume keys flip the feed	Ekran pilota wyłączony: przyciski głośności przewijają feed
 Remote volume keys	Przyciski głośności pilota
+Remove the old pairing first	Najpierw usuń stare parowanie
 Reopen tab	Przywróć kartę
 Reset to default	Przywróć domyślne
 Restore	Przywróć
@@ -294,6 +302,7 @@ Screen address	Adres ekranu
 Screen center	Środek ekranu
 Screen not answering, retrying…	Ekran nie odpowiada, ponawiam…
 Screen off	Wygaś ekran
+Screen or trackpad for a computer	Ekran lub gładzik do komputera
 Screen picture on the pad (Android 11+)	Obraz ekranu na touchpadzie (Android 11+)
 Screen — this zone is the screen\na touch lands where you touch\nswipe — scroll · tap — click\nhold — the finger stays on the screen	Ekran — ta strefa jest ekranem\ndotyk trafia tam, gdzie dotykasz\nprzesunięcie — przewijanie · dotknięcie — kliknięcie\nprzytrzymanie — palec zostaje na ekranie
 Screenshot	Zrzut ekranu
@@ -359,6 +368,8 @@ The computer didn't accept the phone	Komputer nie przyjął telefonu
 The device didn't answer. Open TouchBridge → “Screen” on it	Urządzenie nie odpowiedziało. Otwórz na nim TouchBridge → „Ekran”
 The field does not accept text	Pole nie przyjmuje tekstu
 The field has no Enter action	Pole nie obsługuje Enter
+The phone becomes its Bluetooth mouse and keyboard	Telefon stanie się jego myszą i klawiaturą Bluetooth
+The phone is already paired with “{0}” as a plain phone — the computer won't see a mouse this way.\n1. On the computer, remove this phone from the Bluetooth list: “{1}” and, if present, “Bluetooth LE Device…”.\n2. On the phone, forget “{0}” in Bluetooth settings and come back here.	Telefon jest już sparowany z „{0}” jako zwykły telefon — w ten sposób komputer nie zobaczy myszy.\n1. Na komputerze usuń ten telefon z listy Bluetooth: „{1}” i, jeśli jest, „Bluetooth LE Device…”.\n2. Na telefonie zapomnij „{0}” w ustawieniach Bluetooth i wróć tutaj.
 The remote keeps the last minute of touches — if a gesture misbehaves, send the recording	Pilot zapamiętuje dotknięcia z ostatniej minuty — jeśli gest działa źle, wyślij nagranie
 The remote now rotates only with the ⟳ button	Pilot obraca się teraz tylko przyciskiem ⟳
 The screen device needs Android {0} or newer	Urządzenie-ekran wymaga Androida {0} lub nowszego

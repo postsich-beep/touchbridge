@@ -60,6 +60,8 @@ Command not recognized	ไม่รู้จักคำสั่ง
 Commands work in English, Russian and Ukrainian: “back”, “louder”, “next video”, “open camera”	คำสั่งเสียงใช้ได้ในภาษาอังกฤษ รัสเซีย และยูเครน: “back”, “louder”, “next video”, “open camera”
 Computer	คอมพิวเตอร์
 Computer settings	การตั้งค่าคอมพิวเตอร์
+Computer · opens “Trackpad for a computer”	คอมพิวเตอร์ · เปิด “แทร็กแพดสำหรับคอมพิวเตอร์”
+Computer, Mac or TV	คอมพิวเตอร์ Mac หรือทีวี
 Computers see this phone as “{0}”	คอมพิวเตอร์เห็นโทรศัพท์นี้ในชื่อ “{0}”
 Confirm pairing on the phone and the computer	ยืนยันการจับคู่บนโทรศัพท์และคอมพิวเตอร์
 Confirm the installation in the system dialog	ยืนยันการติดตั้งในกล่องโต้ตอบของระบบ
@@ -109,6 +111,7 @@ Empty: repeat the gesture on the remote and come back	ว่างเปล่�
 Enabled	เปิดใช้อยู่
 Enter needs Android 11+	Enter ต้องใช้ Android 11 ขึ้นไป
 Enter the code on the touchpad	ป้อนรหัสบนทัชแพด
+Error	ข้อผิดพลาด
 Everything is hidden, the remote still works. Tap 👁 in the corner to show it	ซ่อนทุกอย่างแล้ว รีโมตยังทำงานอยู่ แตะ 👁 ที่มุมเพื่อแสดง
 FEED	ฟีด
 Fast	เร็ว
@@ -148,6 +151,7 @@ Insert as text	แทรกเป็นข้อความ
 Insert right away	แทรกทันที
 Inserted	แทรกแล้ว
 Inserted into the field on the screen	แทรกลงในช่องบนหน้าจอแล้ว
+It's a different computer	นี่เป็นคอมพิวเตอร์อีกเครื่อง
 Keep screen on while connected	เปิดหน้าจอค้างไว้ขณะเชื่อมต่อ
 Keep the remote awake	เปิดจอรีโมตค้างไว้
 Keeps a finger on the screen edge — short-video feeds play at 2×. The finger returns by itself after every swipe (Android 8+ on the screen)	ค้างนิ้วไว้ที่ขอบจอ — ฟีดวิดีโอสั้นจะเล่นที่ความเร็ว 2× นิ้วจะกลับมาเองหลังการปัดทุกครั้ง (Android 8+ บนหน้าจอ)
@@ -159,6 +163,7 @@ Keys	แป้นลัด
 Lab	ทดลอง
 Language	ภาษา
 Large	ใหญ่
+Last time the app closed with an error	ครั้งที่แล้วแอปปิดตัวเพราะเกิดข้อผิดพลาด
 Later	ภายหลัง
 Launch apps on the screen	เปิดแอปบนหน้าจอ
 Like	ถูกใจ
@@ -213,6 +218,7 @@ No microphone permission	ไม่มีสิทธิ์เข้าถึง�
 No speech recognition service. Install or enable the Google app	ไม่มีบริการจดจำเสียงพูด ติดตั้งหรือเปิดใช้แอป Google
 None yet. The first touchpad connects with a code.	ยังไม่มี ทัชแพดเครื่องแรกจะเชื่อมต่อด้วยรหัส
 Normal	ปกติ
+Not a phone?	ไม่ใช่โทรศัพท์?
 Not now	ไว้ทีหลัง
 Not showing up?	ไม่ปรากฏ?
 Nothing	ไม่มี
@@ -253,6 +259,7 @@ Paste	วาง
 Payment is still in progress — Pro turns on once Play confirms it.	การชำระเงินยังดำเนินการอยู่ — Pro จะเปิดใช้เมื่อ Play ยืนยันแล้ว
 Permission needed	ต้องได้รับอนุญาต
 Phone Bluetooth settings	การตั้งค่า Bluetooth ของโทรศัพท์
+Pick a role again. Tap to see the error	เลือกบทบาทอีกครั้ง แตะเพื่อดูข้อผิดพลาด
 Pick “{0}” in the list	เลือก “{0}” ในรายการ
 Pinch to zoom is in Pro	บีบนิ้วเพื่อซูมมีใน Pro
 Play / pause	เล่น / หยุด
@@ -280,6 +287,7 @@ Remote rotation	การหมุนรีโมต
 Remote screen off — volume keys flip the feed	ปิดจอรีโมต — ปุ่มปรับเสียงเลื่อนฟีด
 Remote screen off: the volume keys flip the feed	ปิดจอรีโมตแล้ว: ปุ่มปรับเสียงเลื่อนฟีด
 Remote volume keys	ปุ่มปรับเสียงของรีโมต
+Remove the old pairing first	ลบการจับคู่เดิมก่อน
 Reopen tab	เปิดแท็บอีกครั้ง
 Reset to default	รีเซ็ตเป็นค่าเริ่มต้น
 Restore	กู้คืนการซื้อ
@@ -294,6 +302,7 @@ Screen address	ที่อยู่ของหน้าจอ
 Screen center	กลางหน้าจอ
 Screen not answering, retrying…	หน้าจอไม่ตอบสนอง กำลังลองอีกครั้ง…
 Screen off	ปิดจอ
+Screen or trackpad for a computer	หน้าจอ หรือแทร็กแพดสำหรับคอมพิวเตอร์
 Screen picture on the pad (Android 11+)	แสดงภาพจากหน้าจอบนแพด (Android 11+)
 Screen — this zone is the screen\na touch lands where you touch\nswipe — scroll · tap — click\nhold — the finger stays on the screen	หน้าจอ — โซนนี้คือหน้าจอ\nแตะตรงไหน ก็แตะตรงนั้นบนหน้าจอ\nปัด — เลื่อน · แตะ — คลิก\nค้างนิ้วไว้ — นิ้วค้างอยู่บนหน้าจอ
 Screenshot	ภาพหน้าจอ
@@ -359,6 +368,8 @@ The computer didn't accept the phone	คอมพิวเตอร์ไม่�
 The device didn't answer. Open TouchBridge → “Screen” on it	อุปกรณ์ไม่ตอบสนอง เปิด TouchBridge → “หน้าจอ” บนเครื่องนั้น
 The field does not accept text	ช่องนี้ไม่รับข้อความ
 The field has no Enter action	ช่องนี้ไม่มีการทำงาน Enter
+The phone becomes its Bluetooth mouse and keyboard	โทรศัพท์จะเป็นเมาส์และคีย์บอร์ด Bluetooth ของเครื่องนั้น
+The phone is already paired with “{0}” as a plain phone — the computer won't see a mouse this way.\n1. On the computer, remove this phone from the Bluetooth list: “{1}” and, if present, “Bluetooth LE Device…”.\n2. On the phone, forget “{0}” in Bluetooth settings and come back here.	โทรศัพท์จับคู่กับ “{0}” ไว้แล้วในฐานะโทรศัพท์ธรรมดา แบบนี้คอมพิวเตอร์จะไม่เห็นเป็นเมาส์\n1. บนคอมพิวเตอร์ ลบโทรศัพท์เครื่องนี้ออกจากรายการ Bluetooth: “{1}” และ “Bluetooth LE Device…” หากมี\n2. บนโทรศัพท์ เลิกจับคู่ “{0}” ในการตั้งค่า Bluetooth แล้วกลับมาที่นี่
 The remote keeps the last minute of touches — if a gesture misbehaves, send the recording	รีโมตจะเก็บการสัมผัสในนาทีล่าสุดไว้ — หากท่าทางสัมผัสทำงานผิดพลาด ให้ส่งบันทึกนี้
 The remote now rotates only with the ⟳ button	ตอนนี้รีโมตจะหมุนด้วยปุ่ม ⟳ เท่านั้น
 The screen device needs Android {0} or newer	อุปกรณ์หน้าจอต้องใช้ Android {0} ขึ้นไป

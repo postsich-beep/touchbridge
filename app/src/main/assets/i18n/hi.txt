@@ -60,6 +60,8 @@ Command not recognized	कमांड समझ नहीं आई
 Commands work in English, Russian and Ukrainian: “back”, “louder”, “next video”, “open camera”	कमांड अंग्रेज़ी, रूसी और यूक्रेनी में काम करती हैं: “back”, “louder”, “next video”, “open camera”
 Computer	कंप्यूटर
 Computer settings	कंप्यूटर सेटिंग
+Computer · opens “Trackpad for a computer”	कंप्यूटर · “कंप्यूटर के लिए ट्रैकपैड” खुलेगा
+Computer, Mac or TV	कंप्यूटर, Mac या TV
 Computers see this phone as “{0}”	कंप्यूटर इस फ़ोन को “{0}” के नाम से देखते हैं
 Confirm pairing on the phone and the computer	फ़ोन और कंप्यूटर पर पेयरिंग की पुष्टि करें
 Confirm the installation in the system dialog	सिस्टम डायलॉग में इंस्टॉल करने की पुष्टि करें
@@ -109,6 +111,7 @@ Empty: repeat the gesture on the remote and come back	खाली है: र�
 Enabled	चालू है
 Enter needs Android 11+	Enter के लिए Android 11+ चाहिए
 Enter the code on the touchpad	टचपैड पर कोड डालें
+Error	गड़बड़ी
 Everything is hidden, the remote still works. Tap 👁 in the corner to show it	सब कुछ छिप गया है, रिमोट काम करता रहेगा। दिखाने के लिए कोने में 👁 पर टैप करें
 FEED	फ़ीड
 Fast	तेज़
@@ -148,6 +151,7 @@ Insert as text	टेक्स्ट के रूप में डालें
 Insert right away	तुरंत डालें
 Inserted	डाल दिया गया
 Inserted into the field on the screen	स्क्रीन के फ़ील्ड में डाल दिया गया
+It's a different computer	यह दूसरा कंप्यूटर है
 Keep screen on while connected	कनेक्ट रहने पर स्क्रीन चालू रखें
 Keep the remote awake	रिमोट की स्क्रीन चालू रखें
 Keeps a finger on the screen edge — short-video feeds play at 2×. The finger returns by itself after every swipe (Android 8+ on the screen)	स्क्रीन के किनारे पर उंगली टिकाए रखता है — छोटे वीडियो की फ़ीड 2× स्पीड पर चलती है। हर स्वाइप के बाद उंगली अपने आप लौट आती है (स्क्रीन पर Android 8+)
@@ -159,6 +163,7 @@ Keys	कीज़
 Lab	लैब
 Language	भाषा
 Large	बड़ा
+Last time the app closed with an error	पिछली बार ऐप गड़बड़ी के साथ बंद हो गया था
 Later	बाद में
 Launch apps on the screen	स्क्रीन पर ऐप्स खोलें
 Like	लाइक
@@ -213,6 +218,7 @@ No microphone permission	माइक्रोफ़ोन की अनुम�
 No speech recognition service. Install or enable the Google app	बोली पहचानने की कोई सेवा नहीं है। Google ऐप इंस्टॉल या चालू करें
 None yet. The first touchpad connects with a code.	अभी कोई नहीं। पहला टचपैड कोड से कनेक्ट होता है।
 Normal	सामान्य
+Not a phone?	फ़ोन नहीं है?
 Not now	अभी नहीं
 Not showing up?	दिखाई नहीं दे रहा?
 Nothing	कुछ नहीं
@@ -253,6 +259,7 @@ Paste	पेस्ट
 Payment is still in progress — Pro turns on once Play confirms it.	भुगतान अभी प्रोसेस हो रहा है — Play से पुष्टि होते ही Pro चालू हो जाएगा।
 Permission needed	अनुमति चाहिए
 Phone Bluetooth settings	फ़ोन की Bluetooth सेटिंग
+Pick a role again. Tap to see the error	भूमिका फिर से चुनें। गड़बड़ी देखने के लिए टैप करें
 Pick “{0}” in the list	सूची में “{0}” चुनें
 Pinch to zoom is in Pro	पिंच करके ज़ूम Pro में है
 Play / pause	चलाएं / रोकें
@@ -280,6 +287,7 @@ Remote rotation	रिमोट का रोटेशन
 Remote screen off — volume keys flip the feed	रिमोट की स्क्रीन बंद — वॉल्यूम बटन से फ़ीड बदलें
 Remote screen off: the volume keys flip the feed	रिमोट की स्क्रीन बंद: वॉल्यूम बटन से फ़ीड बदलें
 Remote volume keys	रिमोट के वॉल्यूम बटन
+Remove the old pairing first	पहले पुरानी पेयरिंग हटाएं
 Reopen tab	टैब फिर से खोलें
 Reset to default	डिफ़ॉल्ट पर रीसेट करें
 Restore	रीस्टोर करें
@@ -294,6 +302,7 @@ Screen address	स्क्रीन का पता
 Screen center	स्क्रीन के बीच में
 Screen not answering, retrying…	स्क्रीन जवाब नहीं दे रही, फिर से कोशिश हो रही है…
 Screen off	स्क्रीन बंद
+Screen or trackpad for a computer	स्क्रीन या कंप्यूटर के लिए ट्रैकपैड
 Screen picture on the pad (Android 11+)	पैड पर स्क्रीन की तस्वीर (Android 11+)
 Screen — this zone is the screen\na touch lands where you touch\nswipe — scroll · tap — click\nhold — the finger stays on the screen	स्क्रीन — यह ज़ोन ही स्क्रीन है\nजहां छुएंगे, वहीं टच होगा\nस्वाइप — स्क्रॉल · टैप — क्लिक\nदबाकर रखें — उंगली स्क्रीन पर टिकी रहती है
 Screenshot	स्क्रीनशॉट
@@ -359,6 +368,8 @@ The computer didn't accept the phone	कंप्यूटर ने फ़ो�
 The device didn't answer. Open TouchBridge → “Screen” on it	डिवाइस ने जवाब नहीं दिया। उस पर TouchBridge → “स्क्रीन” खोलें
 The field does not accept text	यह फ़ील्ड टेक्स्ट स्वीकार नहीं करता
 The field has no Enter action	इस फ़ील्ड में Enter कार्रवाई नहीं है
+The phone becomes its Bluetooth mouse and keyboard	फ़ोन उसका Bluetooth माउस और कीबोर्ड बन जाएगा
+The phone is already paired with “{0}” as a plain phone — the computer won't see a mouse this way.\n1. On the computer, remove this phone from the Bluetooth list: “{1}” and, if present, “Bluetooth LE Device…”.\n2. On the phone, forget “{0}” in Bluetooth settings and come back here.	फ़ोन पहले से “{0}” के साथ सामान्य फ़ोन के रूप में पेयर है — इस तरह कंप्यूटर को माउस नहीं दिखेगा।\n1. कंप्यूटर पर Bluetooth सूची से यह फ़ोन हटाएं: “{1}” और, अगर हो, “Bluetooth LE Device…”।\n2. फ़ोन पर Bluetooth सेटिंग में “{0}” को भूल जाएं और यहां लौट आएं।
 The remote keeps the last minute of touches — if a gesture misbehaves, send the recording	रिमोट पिछले एक मिनट के टच सहेजकर रखता है — अगर कोई जेस्चर ठीक से काम न करे, तो रिकॉर्डिंग भेजें
 The remote now rotates only with the ⟳ button	अब रिमोट सिर्फ़ ⟳ बटन से घूमेगा
 The screen device needs Android {0} or newer	स्क्रीन वाले डिवाइस पर Android {0} या उससे नया वर्शन चाहिए

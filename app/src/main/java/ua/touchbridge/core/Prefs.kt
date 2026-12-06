@@ -253,4 +253,10 @@ class Prefs(ctx: Context) {
     var lastUpdateCheck: Long get() = sp.getLong("upd_check", 0); set(v) = put("upd_check", v)
     var lastUpdateJson: String get() = s("upd_json", ""); set(v) = put("upd_json", v)
     var lastRunVersion: Int get() = sp.getInt("last_run_ver", 0); set(v) = put("last_run_ver", v)
+
+    /** Последний сбой (CrashText). crashNew — ещё не показан: при запуске открываем выбор роли, а не упавшую роль. */
+    val crashText: String get() = s("crash_text", "")
+    var crashNew: Boolean get() = sp.getBoolean("crash_new", false); set(v) = put("crash_new", v)
+    /** Пишется сразу на диск: процесс после этого умирает. */
+    fun saveCrashNow(text: String) { sp.edit().putString("crash_text", text).putBoolean("crash_new", true).commit() }
 }

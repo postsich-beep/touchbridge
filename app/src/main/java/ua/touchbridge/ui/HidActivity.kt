@@ -26,6 +26,7 @@ import ua.touchbridge.core.tr
 import ua.touchbridge.core.trf
 import ua.touchbridge.pad.Computer
 import ua.touchbridge.pad.Hid
+import ua.touchbridge.pad.CccStore
 import ua.touchbridge.pad.HidKeymap
 import ua.touchbridge.pad.HidLink
 import ua.touchbridge.pad.HidLe
@@ -174,6 +175,8 @@ class HidActivity : Base(), Hid.Listener, HidTrack.Ui {
         if (lastError == PERM) lastError = null
         hid?.start()
         render()
+        // в роли «Компьютер» обновление тоже скачивается заранее (ставится, когда приложение свернут)
+        ua.touchbridge.update.Updater.prefetch(this)
     }
 
     /** Разрешение «Устройства поблизости»: спросить ещё раз или, если Android больше не спрашивает, — в настройки приложения. */
@@ -329,6 +332,30 @@ class HidActivity : Base(), Hid.Listener, HidTrack.Ui {
             }
         }
 
+        // компьютер уже сопряжён с этим телефоном «как с телефоном» (например, его выбрали в «Тач-панели» или в
+        // настройках Bluetooth): пока это сопряжение не удалить с обеих сторон, компьютер не покажет TouchBridge
+        // в списке. Сначала — только это, шаги появятся сами, когда сопряжение удалят.
+        val stale = if (skipStale || joining != null) emptyList() else pairedAsPhone(h.le)
+        if (stale.isNotEmpty()) {
+            val names = stale.joinToString(", ") { Bt.deviceName(it) }
+            val box = LinearLayout(this).apply {
+                orientation = LinearLayout.VERTICAL
+                background = Ui.rounded(C.CARD, 14f, this@HidActivity, C.WARN, 1f)
+                setPadding(dpi(14f), dpi(10f), dpi(14f), dpi(12f))
+            }
+            box.addView(Ui.text(this, tr("Сначала удалите старое сопряжение", "Спочатку видаліть стару пару", "Remove the old pairing first"), 15f, C.TEXT, Ui.bold))
+            box.addView(Ui.text(this, trf(
+                "Телефон уже сопряжён с «{0}» как обычный телефон — мышь компьютер так не увидит.\n1. На компьютере удалите из списка Bluetooth этот телефон: «{1}» и, если есть, «Bluetooth LE Device…».\n2. На телефоне забудьте «{0}» в настройках Bluetooth и вернитесь сюда.",
+                "Телефон уже в парі з «{0}» як звичайний телефон — мишу комп'ютер так не побачить.\n1. На комп'ютері видаліть зі списку Bluetooth цей телефон: «{1}» і, якщо є, «Bluetooth LE Device…».\n2. На телефоні забудьте «{0}» у налаштуваннях Bluetooth і поверніться сюди.",
+                "The phone is already paired with “{0}” as a plain phone — the computer won't see a mouse this way.\n1. On the computer, remove this phone from the Bluetooth list: “{1}” and, if present, “Bluetooth LE Device…”.\n2. On the phone, forget “{0}” in Bluetooth settings and come back here.",
+                names, prefs.btNameBackup.ifEmpty { Bt.myName(this) }), 14f, C.DIM).apply { setPadding(0, dpi(4f), 0, 0) })
+            connectBox.add(box)
+            connectBox.add(chips(
+                chipButton(tr("Настройки Bluetooth телефона", "Налаштування Bluetooth телефона", "Phone Bluetooth settings"), primary = true) { openBtSettings() },
+                chipButton(tr("Это другой компьютер", "Це інший комп'ютер", "It's a different computer")) { skipStale = true; render() }), 10f)
+            return
+        }
+
         // как подключить — по шагам; кнопки ОС меняют шаг 1 (и профиль жестов — это та же настройка)
         connectBox.add(Ui.text(this, tr("Как подключить", "Як підключити", "How to connect"), 14f, C.TEXT, Ui.bold))
         val shown = Computer.effective(prefs.compOs, null)
@@ -359,6 +386,22 @@ class HidActivity : Base(), Hid.Listener, HidTrack.Ui {
             for (d in sorted) row.add(chipButton(Bt.deviceName(d)) { h.connect(d); Ui.toast(this, tr("Подключаюсь…", "Підключаюся…", "Connecting…")) })
         }
         connectBox.add(chips(*row.toTypedArray()), 10f)
+    }
+
+    /** «Это другой компьютер» — подсказку про старое сопряжение больше не показывать (до закрытия экрана). */
+    private var skipStale = false
+
+    /**
+     * Компьютеры, с которыми телефон сопряжён не как мышь: сопряжение есть, а на отчёты мыши компьютер ни разу не
+     * подписывался. Только для Bluetooth LE: классический способ как раз подключается по такому сопряжению.
+     */
+    private fun pairedAsPhone(le: Boolean): List<BluetoothDevice> {
+        if (!le) return emptyList()
+        val ccc = CccStore(prefs.leCcc)
+        val last = prefs.compLastHost
+        return try {
+            Bt.adapter(this)?.bondedDevices?.filter { Bt.isPc(it) && !ccc.any(it.address) && !last.equals(HidLe.PREFIX + it.address, ignoreCase = true) } ?: emptyList()
+        } catch (_: Exception) { emptyList() }
     }
 
     /** Как телефон может называться в списке компьютера: «TouchBridge» и настоящее имя, если оно сейчас подменено. */

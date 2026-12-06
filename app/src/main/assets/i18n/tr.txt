@@ -60,6 +60,8 @@ Command not recognized	Komut anlaşılamadı
 Commands work in English, Russian and Ukrainian: “back”, “louder”, “next video”, “open camera”	Komutlar İngilizce, Rusça ve Ukraynaca anlaşılır: “back”, “louder”, “next video”, “open camera”
 Computer	Bilgisayar
 Computer settings	Bilgisayar ayarları
+Computer · opens “Trackpad for a computer”	Bilgisayar · “Bilgisayar için dokunmatik yüzey” açılır
+Computer, Mac or TV	Bilgisayar, Mac veya TV
 Computers see this phone as “{0}”	Bilgisayarlar bu telefonu “{0}” olarak görür
 Confirm pairing on the phone and the computer	Eşleştirmeyi telefonda ve bilgisayarda onaylayın
 Confirm the installation in the system dialog	Sistem penceresinde yüklemeyi onaylayın
@@ -109,6 +111,7 @@ Empty: repeat the gesture on the remote and come back	Boş: hareketi kumandada t
 Enabled	Açık
 Enter needs Android 11+	Enter için Android 11+ gerekir
 Enter the code on the touchpad	Kodu dokunmatik yüzeye girin
+Error	Hata
 Everything is hidden, the remote still works. Tap 👁 in the corner to show it	Her şey gizlendi, kumanda çalışmaya devam ediyor. Göstermek için köşedeki 👁 simgesine dokunun
 FEED	AKIŞ
 Fast	Hızlı
@@ -148,6 +151,7 @@ Insert as text	Metin olarak ekle
 Insert right away	Hemen ekle
 Inserted	Eklendi
 Inserted into the field on the screen	Ekrandaki alana eklendi
+It's a different computer	Bu başka bir bilgisayar
 Keep screen on while connected	Bağlıyken ekranı açık tut
 Keep the remote awake	Kumanda ekranını açık tut
 Keeps a finger on the screen edge — short-video feeds play at 2×. The finger returns by itself after every swipe (Android 8+ on the screen)	Parmağı ekranın kenarında tutar — kısa video akışları 2× hızda oynar. Her kaydırmadan sonra parmak kendiliğinden geri döner (ekran cihazında Android 8+)
@@ -159,6 +163,7 @@ Keys	Tuşlar
 Lab	Deneysel
 Language	Dil
 Large	Büyük
+Last time the app closed with an error	Uygulama geçen sefer bir hatayla kapandı
 Later	Sonra
 Launch apps on the screen	Ekranda uygulama başlatın
 Like	Beğen
@@ -213,6 +218,7 @@ No microphone permission	Mikrofon izni yok
 No speech recognition service. Install or enable the Google app	Konuşma tanıma hizmeti yok. Google uygulamasını yükleyin veya etkinleştirin
 None yet. The first touchpad connects with a code.	Henüz yok. İlk dokunmatik yüzey kodla bağlanır.
 Normal	Normal
+Not a phone?	Telefon değil mi?
 Not now	Şimdi değil
 Not showing up?	Görünmüyor mu?
 Nothing	Hiçbiri
@@ -253,6 +259,7 @@ Paste	Yapıştır
 Payment is still in progress — Pro turns on once Play confirms it.	Ödeme hâlâ işleniyor — Play onayladığında Pro açılacak.
 Permission needed	İzin gerekli
 Phone Bluetooth settings	Telefonun Bluetooth ayarları
+Pick a role again. Tap to see the error	Rolü yeniden seçin. Hatayı görmek için dokunun
 Pick “{0}” in the list	Listeden “{0}” öğesini seçin
 Pinch to zoom is in Pro	Sıkıştırarak yakınlaştırma Pro'da
 Play / pause	Oynat / duraklat
@@ -280,6 +287,7 @@ Remote rotation	Kumanda yönü
 Remote screen off — volume keys flip the feed	Kumanda ekranı kapalı — ses tuşları akışı kaydırır
 Remote screen off: the volume keys flip the feed	Kumanda ekranı kapalı: ses tuşları akışı kaydırır
 Remote volume keys	Kumandanın ses tuşları
+Remove the old pairing first	Önce eski eşleştirmeyi kaldırın
 Reopen tab	Sekmeyi geri aç
 Reset to default	Varsayılana sıfırla
 Restore	Geri yükle
@@ -294,6 +302,7 @@ Screen address	Ekran adresi
 Screen center	Ekranın ortasında
 Screen not answering, retrying…	Ekran yanıt vermiyor, yeniden deneniyor…
 Screen off	Ekranı kapat
+Screen or trackpad for a computer	Ekran veya bilgisayar için dokunmatik yüzey
 Screen picture on the pad (Android 11+)	Dokunmatik yüzeyde ekranın görüntüsü (Android 11+)
 Screen — this zone is the screen\na touch lands where you touch\nswipe — scroll · tap — click\nhold — the finger stays on the screen	Ekran — bu bölge ekranın kendisidir\nnereye dokunursanız dokunma oraya gider\nkaydırma — sayfayı kaydırır · dokunma — tıklama\nbasılı tutma — parmak ekranda kalır
 Screenshot	Ekran görüntüsü
@@ -359,6 +368,8 @@ The computer didn't accept the phone	Bilgisayar telefonu kabul etmedi
 The device didn't answer. Open TouchBridge → “Screen” on it	Cihaz yanıt vermedi. Cihazda TouchBridge → “Ekran” bölümünü açın
 The field does not accept text	Alan metin kabul etmiyor
 The field has no Enter action	Alanın Enter işlemi yok
+The phone becomes its Bluetooth mouse and keyboard	Telefon onun Bluetooth faresi ve klavyesi olur
+The phone is already paired with “{0}” as a plain phone — the computer won't see a mouse this way.\n1. On the computer, remove this phone from the Bluetooth list: “{1}” and, if present, “Bluetooth LE Device…”.\n2. On the phone, forget “{0}” in Bluetooth settings and come back here.	Telefon “{0}” ile zaten sıradan bir telefon olarak eşleştirilmiş — bilgisayar bu şekilde fare görmez.\n1. Bilgisayarda bu telefonu Bluetooth listesinden kaldırın: “{1}” ve varsa “Bluetooth LE Device…”.\n2. Telefonda Bluetooth ayarlarından “{0}” cihazını unutun ve buraya dönün.
 The remote keeps the last minute of touches — if a gesture misbehaves, send the recording	Kumanda son bir dakikadaki dokunmaları saklar — bir hareket hatalı çalışırsa kaydı gönderin
 The remote now rotates only with the ⟳ button	Kumanda artık yalnızca ⟳ düğmesiyle döner
 The screen device needs Android {0} or newer	Ekran cihazında Android {0} veya üstü gerekir

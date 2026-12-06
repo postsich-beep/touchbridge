@@ -60,6 +60,8 @@ Command not recognized	Comando não reconhecido
 Commands work in English, Russian and Ukrainian: “back”, “louder”, “next video”, “open camera”	Os comandos funcionam em inglês, russo e ucraniano: “back”, “louder”, “next video”, “open camera”
 Computer	Computador
 Computer settings	Configurações do computador
+Computer · opens “Trackpad for a computer”	Computador · abre “Trackpad para computador”
+Computer, Mac or TV	Computador, Mac ou TV
 Computers see this phone as “{0}”	Os computadores veem este celular como “{0}”
 Confirm pairing on the phone and the computer	Confirme o pareamento no celular e no computador
 Confirm the installation in the system dialog	Confirme a instalação na janela do sistema
@@ -109,6 +111,7 @@ Empty: repeat the gesture on the remote and come back	Vazio: repita o gesto no c
 Enabled	Ativado
 Enter needs Android 11+	Enter requer Android 11+
 Enter the code on the touchpad	Digite o código no touchpad
+Error	Erro
 Everything is hidden, the remote still works. Tap 👁 in the corner to show it	Tudo está oculto, o controle continua funcionando. Toque em 👁 no canto para mostrar
 FEED	FEED
 Fast	Rápida
@@ -148,6 +151,7 @@ Insert as text	Inserir como texto
 Insert right away	Inserir na hora
 Inserted	Inserido
 Inserted into the field on the screen	Inserido no campo da tela
+It's a different computer	É outro computador
 Keep screen on while connected	Manter a tela ligada enquanto conectado
 Keep the remote awake	Manter a tela do controle ligada
 Keeps a finger on the screen edge — short-video feeds play at 2×. The finger returns by itself after every swipe (Android 8+ on the screen)	Mantém um dedo na borda da tela — feeds de vídeos curtos rodam em 2×. O dedo volta sozinho após cada deslize (Android 8+ na tela)
@@ -159,6 +163,7 @@ Keys	Teclas
 Lab	Experimental
 Language	Idioma
 Large	Grande
+Last time the app closed with an error	Da última vez o app fechou com um erro
 Later	Mais tarde
 Launch apps on the screen	Abrir apps na tela
 Like	Curtir
@@ -213,6 +218,7 @@ No microphone permission	Sem permissão do microfone
 No speech recognition service. Install or enable the Google app	Sem serviço de reconhecimento de voz. Instale ou ative o app Google
 None yet. The first touchpad connects with a code.	Nenhum ainda. O primeiro touchpad se conecta com um código.
 Normal	Normal
+Not a phone?	Não é um celular?
 Not now	Agora não
 Not showing up?	Não aparece?
 Nothing	Nada
@@ -253,6 +259,7 @@ Paste	Colar
 Payment is still in progress — Pro turns on once Play confirms it.	O pagamento ainda está em andamento — o Pro será ativado quando o Google Play confirmar.
 Permission needed	Permissão necessária
 Phone Bluetooth settings	Configurações de Bluetooth do celular
+Pick a role again. Tap to see the error	Escolha a função de novo. Toque para ver o erro
 Pick “{0}” in the list	Escolha “{0}” na lista
 Pinch to zoom is in Pro	Zoom com pinça é um recurso do Pro
 Play / pause	Reproduzir / pausar
@@ -280,6 +287,7 @@ Remote rotation	Rotação do controle
 Remote screen off — volume keys flip the feed	Tela do controle desligada — os botões de volume passam o feed
 Remote screen off: the volume keys flip the feed	Tela do controle desligada: os botões de volume passam o feed
 Remote volume keys	Botões de volume do controle
+Remove the old pairing first	Primeiro remova o pareamento antigo
 Reopen tab	Reabrir aba
 Reset to default	Restaurar padrão
 Restore	Restaurar
@@ -294,6 +302,7 @@ Screen address	Endereço da tela
 Screen center	Centro da tela
 Screen not answering, retrying…	A tela não responde, tentando de novo…
 Screen off	Desligar tela
+Screen or trackpad for a computer	Tela ou trackpad para computador
 Screen picture on the pad (Android 11+)	Imagem da tela no touchpad (Android 11+)
 Screen — this zone is the screen\na touch lands where you touch\nswipe — scroll · tap — click\nhold — the finger stays on the screen	Tela — esta zona é a tela\no toque acontece onde você toca\ndeslizar — rolar · toque — clique\nsegurar — o dedo continua na tela
 Screenshot	Captura
@@ -359,6 +368,8 @@ The computer didn't accept the phone	O computador não aceitou o celular
 The device didn't answer. Open TouchBridge → “Screen” on it	O dispositivo não respondeu. Abra o TouchBridge → “Tela” nele
 The field does not accept text	O campo não aceita texto
 The field has no Enter action	O campo não tem ação Enter
+The phone becomes its Bluetooth mouse and keyboard	O celular vira mouse e teclado Bluetooth dele
+The phone is already paired with “{0}” as a plain phone — the computer won't see a mouse this way.\n1. On the computer, remove this phone from the Bluetooth list: “{1}” and, if present, “Bluetooth LE Device…”.\n2. On the phone, forget “{0}” in Bluetooth settings and come back here.	O celular já está pareado com “{0}” como um celular comum — assim o computador não vai ver um mouse.\n1. No computador, remova este celular da lista de Bluetooth: “{1}” e, se houver, “Bluetooth LE Device…”.\n2. No celular, esqueça “{0}” nas configurações de Bluetooth e volte aqui.
 The remote keeps the last minute of touches — if a gesture misbehaves, send the recording	O controle guarda o último minuto de toques — se um gesto falhar, envie a gravação
 The remote now rotates only with the ⟳ button	Agora o controle só gira com o botão ⟳
 The screen device needs Android {0} or newer	O dispositivo de tela precisa do Android {0} ou mais recente

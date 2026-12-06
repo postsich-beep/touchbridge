@@ -209,6 +209,32 @@ class HidGattTest {
         assertEquals("" to null, BtNamePlan.enter(BtNamePlan.NAME, ""))
     }
 
+    /** В «Тач-панели» компьютер ведёт в роль «Тачпад для компьютера»; планшеты и телефоны остаются экранами. */
+    @Test fun desktopsAndLaptopsAreComputersTabletsAreNot() {
+        assertTrue("настольный", ua.touchbridge.pad.Computer.isPcClass(0x0104))
+        assertTrue("сервер", ua.touchbridge.pad.Computer.isPcClass(0x0108))
+        assertTrue("ноутбук", ua.touchbridge.pad.Computer.isPcClass(0x010C))
+        assertFalse("карманный компьютер / планшет Android", ua.touchbridge.pad.Computer.isPcClass(0x0110))
+        assertFalse("планшет", ua.touchbridge.pad.Computer.isPcClass(0x011C))
+        assertFalse("компьютер без уточнения", ua.touchbridge.pad.Computer.isPcClass(0x0100))
+        assertFalse("смартфон", ua.touchbridge.pad.Computer.isPcClass(0x020C))
+        assertFalse("наушники", ua.touchbridge.pad.Computer.isPcClass(0x0404))
+    }
+
+    /** Текст сбоя: версия, вся цепочка причин, свои строки стека; не длиннее предела. */
+    @Test fun crashTextNamesTheCauseAndStaysShort() {
+        val cause = IllegalStateException("The specified child already has a parent")
+        val t = ua.touchbridge.core.CrashText.of(RuntimeException("Unable to start activity", cause), "1.3.20")
+        assertTrue(t.startsWith("TouchBridge 1.3.20\n"))
+        assertTrue(t.contains("java.lang.RuntimeException: Unable to start activity"))
+        assertTrue(t.contains("← java.lang.IllegalStateException: The specified child already has a parent"))
+        assertTrue("строка этого теста в стеке", t.contains("HidGattTest.crashTextNamesTheCauseAndStaysShort"))
+        val loop = RuntimeException("a"); val b = RuntimeException("b", loop); loop.initCause(b)
+        assertTrue(ua.touchbridge.core.CrashText.of(loop, "x").length <= ua.touchbridge.core.CrashText.MAX)
+        val long = ua.touchbridge.core.CrashText.of(RuntimeException("x".repeat(5000)), "x")
+        assertEquals(ua.touchbridge.core.CrashText.MAX, long.length)
+    }
+
     @Test fun refusalOnlyForOurOwnFreshAttempt() {
         val w = ConnWatch(windowMs = 15_000)
         assertFalse("не подключались — не отказ", w.failed("AA", 0))

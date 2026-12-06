@@ -60,6 +60,8 @@ Command not recognized	Befehl nicht erkannt
 Commands work in English, Russian and Ukrainian: “back”, “louder”, “next video”, “open camera”	Befehle funktionieren auf Englisch, Russisch und Ukrainisch: „back“, „louder“, „next video“, „open camera“
 Computer	Computer
 Computer settings	Computer-Einstellungen
+Computer · opens “Trackpad for a computer”	Computer · öffnet „Trackpad für Computer“
+Computer, Mac or TV	Computer, Mac oder TV
 Computers see this phone as “{0}”	Computer sehen dieses Smartphone als „{0}“
 Confirm pairing on the phone and the computer	Kopplung am Smartphone und am Computer bestätigen
 Confirm the installation in the system dialog	Bestätigen Sie die Installation im Systemdialog
@@ -109,6 +111,7 @@ Empty: repeat the gesture on the remote and come back	Noch leer: Wiederholen Sie
 Enabled	Aktiviert
 Enter needs Android 11+	Enter erfordert Android 11+
 Enter the code on the touchpad	Code auf dem Touchpad eingeben
+Error	Fehler
 Everything is hidden, the remote still works. Tap 👁 in the corner to show it	Alles ist ausgeblendet, die Fernbedienung funktioniert weiter. Tippen Sie auf 👁 in der Ecke, um es wieder anzuzeigen
 FEED	FEED
 Fast	Schnell
@@ -148,6 +151,7 @@ Insert as text	Als Text einfügen
 Insert right away	Sofort einfügen
 Inserted	Eingefügt
 Inserted into the field on the screen	In das Feld auf dem Bildschirm eingefügt
+It's a different computer	Es ist ein anderer Computer
 Keep screen on while connected	Display bleibt an, solange verbunden
 Keep the remote awake	Display der Fernbedienung anlassen
 Keeps a finger on the screen edge — short-video feeds play at 2×. The finger returns by itself after every swipe (Android 8+ on the screen)	Hält einen Finger am Bildschirmrand – Kurzvideo-Feeds laufen mit 2×. Nach jedem Wischen kehrt der Finger von selbst zurück (Android 8+ auf dem Bildschirm)
@@ -159,6 +163,7 @@ Keys	Tasten
 Lab	Labor
 Language	Sprache
 Large	Groß
+Last time the app closed with an error	Beim letzten Mal wurde die App mit einem Fehler beendet
 Later	Später
 Launch apps on the screen	Apps auf dem Bildschirm starten
 Like	Like
@@ -213,6 +218,7 @@ No microphone permission	Keine Mikrofonberechtigung
 No speech recognition service. Install or enable the Google app	Kein Spracherkennungsdienst. Installieren oder aktivieren Sie die Google App
 None yet. The first touchpad connects with a code.	Noch keine. Das erste Touchpad verbindet sich mit einem Code.
 Normal	Normal
+Not a phone?	Kein Smartphone?
 Not now	Jetzt nicht
 Not showing up?	Erscheint nicht?
 Nothing	Nichts
@@ -253,6 +259,7 @@ Paste	Einfügen
 Payment is still in progress — Pro turns on once Play confirms it.	Die Zahlung wird noch bearbeitet – Pro wird aktiviert, sobald Play sie bestätigt.
 Permission needed	Berechtigung nötig
 Phone Bluetooth settings	Bluetooth-Einstellungen des Smartphones
+Pick a role again. Tap to see the error	Wähle die Rolle noch einmal. Tippen, um den Fehler zu sehen
 Pick “{0}” in the list	Wähle „{0}“ in der Liste
 Pinch to zoom is in Pro	Zoomen durch Zusammenziehen gibt es in Pro
 Play / pause	Wiedergabe / Pause
@@ -280,6 +287,7 @@ Remote rotation	Drehung der Fernbedienung
 Remote screen off — volume keys flip the feed	Display der Fernbedienung aus – Lautstärketasten blättern im Feed
 Remote screen off: the volume keys flip the feed	Display der Fernbedienung aus: Lautstärketasten blättern im Feed
 Remote volume keys	Lautstärketasten der Fernbedienung
+Remove the old pairing first	Entferne zuerst die alte Kopplung
 Reopen tab	Tab wieder öffnen
 Reset to default	Standard wiederherstellen
 Restore	Wiederherstellen
@@ -294,6 +302,7 @@ Screen address	Adresse des Bildschirms
 Screen center	Bildschirmmitte
 Screen not answering, retrying…	Bildschirm antwortet nicht, neuer Versuch…
 Screen off	Display aus
+Screen or trackpad for a computer	Bildschirm oder Trackpad für Computer
 Screen picture on the pad (Android 11+)	Bild des Bildschirms auf dem Touchpad (Android 11+)
 Screen — this zone is the screen\na touch lands where you touch\nswipe — scroll · tap — click\nhold — the finger stays on the screen	Bildschirm – diese Zone ist der Bildschirm\ndie Berührung landet dort, wo Sie tippen\nwischen – scrollen · tippen – Klick\nhalten – der Finger bleibt auf dem Bildschirm
 Screenshot	Screenshot
@@ -359,6 +368,8 @@ The computer didn't accept the phone	Der Computer hat das Smartphone nicht angen
 The device didn't answer. Open TouchBridge → “Screen” on it	Das Gerät hat nicht geantwortet. Öffnen Sie dort TouchBridge → „Bildschirm“
 The field does not accept text	Das Feld akzeptiert keinen Text
 The field has no Enter action	Das Feld hat keine Enter-Aktion
+The phone becomes its Bluetooth mouse and keyboard	Das Smartphone wird seine Bluetooth-Maus und -Tastatur
+The phone is already paired with “{0}” as a plain phone — the computer won't see a mouse this way.\n1. On the computer, remove this phone from the Bluetooth list: “{1}” and, if present, “Bluetooth LE Device…”.\n2. On the phone, forget “{0}” in Bluetooth settings and come back here.	Das Smartphone ist mit „{0}“ schon als normales Telefon gekoppelt – so sieht der Computer keine Maus.\n1. Entferne am Computer dieses Smartphone aus der Bluetooth-Liste: „{1}“ und, falls vorhanden, „Bluetooth LE Device…“.\n2. Entferne am Smartphone „{0}“ in den Bluetooth-Einstellungen und komm hierher zurück.
 The remote keeps the last minute of touches — if a gesture misbehaves, send the recording	Die Fernbedienung speichert die Berührungen der letzten Minute – wenn eine Geste falsch reagiert, senden Sie die Aufzeichnung
 The remote now rotates only with the ⟳ button	Die Fernbedienung dreht sich jetzt nur noch mit der Taste ⟳
 The screen device needs Android {0} or newer	Das Bildschirm-Gerät benötigt Android {0} oder höher

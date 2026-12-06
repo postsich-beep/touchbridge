@@ -60,6 +60,8 @@ Command not recognized	無法辨識指令
 Commands work in English, Russian and Ukrainian: “back”, “louder”, “next video”, “open camera”	指令支援英文、俄文和烏克蘭文：「back」、「louder」、「next video」、「open camera」
 Computer	電腦
 Computer settings	電腦設定
+Computer · opens “Trackpad for a computer”	電腦 · 將開啟「電腦觸控板」
+Computer, Mac or TV	電腦、Mac 或電視
 Computers see this phone as “{0}”	電腦看到的這支手機名稱為「{0}」
 Confirm pairing on the phone and the computer	在手機和電腦上確認配對
 Confirm the installation in the system dialog	請在系統對話方塊中確認安裝
@@ -109,6 +111,7 @@ Empty: repeat the gesture on the remote and come back	沒有記錄：請在遙�
 Enabled	已開啟
 Enter needs Android 11+	Enter 需要 Android 11 以上版本
 Enter the code on the touchpad	請在觸控板上輸入配對碼
+Error	錯誤
 Everything is hidden, the remote still works. Tap 👁 in the corner to show it	所有內容都已隱藏，遙控器仍可正常使用。輕觸角落的 👁 即可重新顯示
 FEED	短影音
 Fast	快
@@ -148,6 +151,7 @@ Insert as text	以文字插入
 Insert right away	立即輸入
 Inserted	已插入
 Inserted into the field on the screen	已輸入到螢幕端的欄位
+It's a different computer	這是另一台電腦
 Keep screen on while connected	連線時螢幕保持開啟
 Keep the remote awake	讓遙控器螢幕保持開啟
 Keeps a finger on the screen edge — short-video feeds play at 2×. The finger returns by itself after every swipe (Android 8+ on the screen)	讓一根手指按住螢幕邊緣 — 短影音以 2× 速度播放。每次滑動後手指會自動回到原位（螢幕端需 Android 8 以上版本）
@@ -159,6 +163,7 @@ Keys	按鍵
 Lab	實驗功能
 Language	語言
 Large	大
+Last time the app closed with an error	上次應用程式因錯誤而關閉
 Later	稍後
 Launch apps on the screen	在螢幕端啟動應用程式
 Like	按讚
@@ -213,6 +218,7 @@ No microphone permission	沒有麥克風權限
 No speech recognition service. Install or enable the Google app	沒有語音辨識服務。請安裝或啟用 Google 應用程式
 None yet. The first touchpad connects with a code.	目前沒有。第一個觸控板需要使用配對碼連線。
 Normal	一般
+Not a phone?	不是手機？
 Not now	暫時不要
 Not showing up?	沒有出現？
 Nothing	無
@@ -253,6 +259,7 @@ Paste	貼上
 Payment is still in progress — Pro turns on once Play confirms it.	付款仍在處理中 — Play 確認後，Pro 就會自動開啟。
 Permission needed	需要權限
 Phone Bluetooth settings	手機的 Bluetooth 設定
+Pick a role again. Tap to see the error	請重新選擇角色。點按即可查看錯誤
 Pick “{0}” in the list	在清單中選擇「{0}」
 Pinch to zoom is in Pro	雙指開合縮放是 Pro 功能
 Play / pause	播放 / 暫停
@@ -280,6 +287,7 @@ Remote rotation	遙控器旋轉
 Remote screen off — volume keys flip the feed	遙控器關閉螢幕 — 音量鍵切換影片
 Remote screen off: the volume keys flip the feed	遙控器螢幕已關閉：音量鍵可切換影片
 Remote volume keys	遙控器音量鍵
+Remove the old pairing first	請先移除舊的配對
 Reopen tab	重新開啟分頁
 Reset to default	還原預設值
 Restore	還原購買
@@ -294,6 +302,7 @@ Screen address	螢幕位址
 Screen center	螢幕中央
 Screen not answering, retrying…	螢幕沒有回應，正在重試…
 Screen off	關閉螢幕
+Screen or trackpad for a computer	螢幕或電腦觸控板
 Screen picture on the pad (Android 11+)	在觸控板上顯示螢幕畫面（Android 11 以上版本）
 Screen — this zone is the screen\na touch lands where you touch\nswipe — scroll · tap — click\nhold — the finger stays on the screen	螢幕 — 這個區域就是螢幕\n觸碰哪裡就點到哪裡\n滑動 — 捲動 · 輕觸 — 點擊\n按住 — 手指停留在螢幕上
 Screenshot	螢幕截圖
@@ -359,6 +368,8 @@ The computer didn't accept the phone	電腦沒有接受這支手機
 The device didn't answer. Open TouchBridge → “Screen” on it	裝置沒有回應。請在該裝置上開啟 TouchBridge → 「螢幕」
 The field does not accept text	此欄位不接受文字
 The field has no Enter action	此欄位沒有 Enter 動作
+The phone becomes its Bluetooth mouse and keyboard	手機會成為它的 Bluetooth 滑鼠和鍵盤
+The phone is already paired with “{0}” as a plain phone — the computer won't see a mouse this way.\n1. On the computer, remove this phone from the Bluetooth list: “{1}” and, if present, “Bluetooth LE Device…”.\n2. On the phone, forget “{0}” in Bluetooth settings and come back here.	這支手機已以一般手機的身分與「{0}」配對，這樣電腦不會把它辨識為滑鼠。\n1. 在電腦的藍牙清單中移除這支手機：「{1}」，如有「Bluetooth LE Device…」也一併移除。\n2. 在手機的 Bluetooth 設定中取消配對「{0}」，然後回到這裡。
 The remote keeps the last minute of touches — if a gesture misbehaves, send the recording	遙控器會保留最近一分鐘的觸控記錄 — 如果手勢運作異常，請傳送記錄
 The remote now rotates only with the ⟳ button	遙控器現在只能透過 ⟳ 按鈕旋轉
 The screen device needs Android {0} or newer	螢幕端裝置需要 Android {0} 以上版本

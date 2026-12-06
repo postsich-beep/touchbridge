@@ -60,6 +60,8 @@ Command not recognized	Không nhận ra lệnh
 Commands work in English, Russian and Ukrainian: “back”, “louder”, “next video”, “open camera”	Lệnh được hiểu bằng tiếng Anh, tiếng Nga và tiếng Ukraina: “back”, “louder”, “next video”, “open camera”
 Computer	Máy tính
 Computer settings	Cài đặt máy tính
+Computer · opens “Trackpad for a computer”	Máy tính · mở “Bàn di chuột cho máy tính”
+Computer, Mac or TV	Máy tính, Mac hoặc TV
 Computers see this phone as “{0}”	Máy tính thấy điện thoại này với tên “{0}”
 Confirm pairing on the phone and the computer	Xác nhận ghép nối trên điện thoại và máy tính
 Confirm the installation in the system dialog	Xác nhận cài đặt trong hộp thoại hệ thống
@@ -109,6 +111,7 @@ Empty: repeat the gesture on the remote and come back	Trống: hãy lặp lại 
 Enabled	Đã bật
 Enter needs Android 11+	Enter cần Android 11 trở lên
 Enter the code on the touchpad	Nhập mã trên bàn di chuột
+Error	Lỗi
 Everything is hidden, the remote still works. Tap 👁 in the corner to show it	Mọi thứ đã được ẩn, điều khiển vẫn hoạt động. Nhấn 👁 ở góc để hiện lại
 FEED	BẢNG TIN
 Fast	Nhanh
@@ -148,6 +151,7 @@ Insert as text	Chèn dưới dạng văn bản
 Insert right away	Chèn ngay
 Inserted	Đã chèn
 Inserted into the field on the screen	Đã chèn vào trường trên màn hình
+It's a different computer	Đây là máy tính khác
 Keep screen on while connected	Giữ màn hình sáng khi đã kết nối
 Keep the remote awake	Giữ màn hình điều khiển luôn sáng
 Keeps a finger on the screen edge — short-video feeds play at 2×. The finger returns by itself after every swipe (Android 8+ on the screen)	Giữ một ngón tay ở cạnh màn hình — bảng tin video ngắn phát ở tốc độ 2×. Ngón tay tự trở lại sau mỗi lần vuốt (Android 8+ trên thiết bị màn hình)
@@ -159,6 +163,7 @@ Keys	Phím
 Lab	Thử nghiệm
 Language	Ngôn ngữ
 Large	Lớn
+Last time the app closed with an error	Lần trước ứng dụng đã đóng do lỗi
 Later	Để sau
 Launch apps on the screen	Mở ứng dụng trên màn hình
 Like	Thích
@@ -213,6 +218,7 @@ No microphone permission	Chưa có quyền dùng micrô
 No speech recognition service. Install or enable the Google app	Không có dịch vụ nhận dạng giọng nói. Hãy cài đặt hoặc bật ứng dụng Google
 None yet. The first touchpad connects with a code.	Chưa có. Bàn di chuột đầu tiên kết nối bằng mã.
 Normal	Bình thường
+Not a phone?	Không phải điện thoại?
 Not now	Để sau
 Not showing up?	Không thấy xuất hiện?
 Nothing	Không có
@@ -253,6 +259,7 @@ Paste	Dán
 Payment is still in progress — Pro turns on once Play confirms it.	Thanh toán vẫn đang được xử lý — Pro sẽ bật khi Play xác nhận.
 Permission needed	Cần cấp quyền
 Phone Bluetooth settings	Cài đặt Bluetooth của điện thoại
+Pick a role again. Tap to see the error	Hãy chọn lại vai trò. Chạm để xem lỗi
 Pick “{0}” in the list	Chọn “{0}” trong danh sách
 Pinch to zoom is in Pro	Chụm để thu phóng có trong Pro
 Play / pause	Phát / tạm dừng
@@ -280,6 +287,7 @@ Remote rotation	Xoay điều khiển
 Remote screen off — volume keys flip the feed	Tắt màn hình điều khiển — nút âm lượng lướt bảng tin
 Remote screen off: the volume keys flip the feed	Màn hình điều khiển đã tắt: nút âm lượng lướt bảng tin
 Remote volume keys	Nút âm lượng trên điều khiển
+Remove the old pairing first	Trước tiên hãy xóa ghép nối cũ
 Reopen tab	Mở lại thẻ
 Reset to default	Đặt lại về mặc định
 Restore	Khôi phục
@@ -294,6 +302,7 @@ Screen address	Địa chỉ màn hình
 Screen center	Giữa màn hình
 Screen not answering, retrying…	Màn hình không phản hồi, đang thử lại…
 Screen off	Tắt màn hình
+Screen or trackpad for a computer	Màn hình hoặc bàn di chuột cho máy tính
 Screen picture on the pad (Android 11+)	Hình ảnh màn hình trên bàn di chuột (Android 11+)
 Screen — this zone is the screen\na touch lands where you touch\nswipe — scroll · tap — click\nhold — the finger stays on the screen	Màn hình — vùng này chính là màn hình\nchạm ở đâu thì chạm đúng chỗ đó\nvuốt — cuộn · nhấn — nhấp\ngiữ — ngón tay giữ nguyên trên màn hình
 Screenshot	Chụp màn hình
@@ -359,6 +368,8 @@ The computer didn't accept the phone	Máy tính không chấp nhận điện tho
 The device didn't answer. Open TouchBridge → “Screen” on it	Thiết bị không phản hồi. Hãy mở TouchBridge → “Màn hình” trên thiết bị đó
 The field does not accept text	Trường không nhận văn bản
 The field has no Enter action	Trường không có thao tác Enter
+The phone becomes its Bluetooth mouse and keyboard	Điện thoại sẽ thành chuột và bàn phím Bluetooth của nó
+The phone is already paired with “{0}” as a plain phone — the computer won't see a mouse this way.\n1. On the computer, remove this phone from the Bluetooth list: “{1}” and, if present, “Bluetooth LE Device…”.\n2. On the phone, forget “{0}” in Bluetooth settings and come back here.	Điện thoại đã ghép nối với “{0}” như một điện thoại thông thường — như vậy máy tính sẽ không thấy chuột.\n1. Trên máy tính, xóa điện thoại này khỏi danh sách Bluetooth: “{1}” và “Bluetooth LE Device…” nếu có.\n2. Trên điện thoại, quên “{0}” trong cài đặt Bluetooth rồi quay lại đây.
 The remote keeps the last minute of touches — if a gesture misbehaves, send the recording	Điều khiển lưu các lần chạm trong một phút gần nhất — nếu cử chỉ hoạt động sai, hãy gửi bản ghi
 The remote now rotates only with the ⟳ button	Giờ điều khiển chỉ xoay bằng nút ⟳
 The screen device needs Android {0} or newer	Thiết bị màn hình cần Android {0} trở lên

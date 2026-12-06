@@ -92,6 +92,12 @@ object Bt {
             c == BluetoothClass.Device.Major.UNCATEGORIZED || c == BluetoothClass.Device.Major.MISC
     }
 
+    /** Настольный компьютер или ноутбук (см. Computer.isPcClass). */
+    fun isPc(d: BluetoothDevice): Boolean {
+        val c = try { d.bluetoothClass?.deviceClass } catch (_: Exception) { null } ?: return false
+        return ua.touchbridge.pad.Computer.isPcClass(c)
+    }
+
     fun bonded(ctx: Context): List<BluetoothDevice> = try {
         adapter(ctx)?.bondedDevices?.filter { looksLikeScreen(it) } ?: emptyList()
     } catch (_: Exception) { emptyList() }

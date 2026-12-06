@@ -60,6 +60,8 @@ Command not recognized	Comando no reconocido
 Commands work in English, Russian and Ukrainian: “back”, “louder”, “next video”, “open camera”	Los comandos funcionan en inglés, ruso y ucraniano: «back», «louder», «next video», «open camera»
 Computer	Computadora
 Computer settings	Ajustes de la computadora
+Computer · opens “Trackpad for a computer”	Computadora · abre «Trackpad para computadora»
+Computer, Mac or TV	Computadora, Mac o TV
 Computers see this phone as “{0}”	Las computadoras ven este teléfono como «{0}»
 Confirm pairing on the phone and the computer	Confirma la vinculación en el teléfono y en la computadora
 Confirm the installation in the system dialog	Confirma la instalación en la ventana del sistema
@@ -109,6 +111,7 @@ Empty: repeat the gesture on the remote and come back	Vacío: repite el gesto en
 Enabled	Activado
 Enter needs Android 11+	Enter requiere Android 11+
 Enter the code on the touchpad	Escribe el código en el panel táctil
+Error	Error
 Everything is hidden, the remote still works. Tap 👁 in the corner to show it	Todo está oculto, el control sigue funcionando. Toca 👁 en la esquina para mostrarlo
 FEED	FEED
 Fast	Rápida
@@ -148,6 +151,7 @@ Insert as text	Insertar como texto
 Insert right away	Insertar de inmediato
 Inserted	Insertado
 Inserted into the field on the screen	Insertado en el campo de la pantalla
+It's a different computer	Es otra computadora
 Keep screen on while connected	Mantener la pantalla encendida durante la conexión
 Keep the remote awake	Mantener encendida la pantalla del control
 Keeps a finger on the screen edge — short-video feeds play at 2×. The finger returns by itself after every swipe (Android 8+ on the screen)	Mantiene un dedo en el borde de la pantalla — los feeds de videos cortos se reproducen a 2×. El dedo vuelve solo tras cada deslizamiento (Android 8+ en la pantalla)
@@ -159,6 +163,7 @@ Keys	Teclas
 Lab	Experimental
 Language	Idioma
 Large	Grande
+Last time the app closed with an error	La última vez la app se cerró por un error
 Later	Más tarde
 Launch apps on the screen	Abrir apps en la pantalla
 Like	Me gusta
@@ -213,6 +218,7 @@ No microphone permission	Sin permiso de micrófono
 No speech recognition service. Install or enable the Google app	No hay servicio de reconocimiento de voz. Instala o activa la app de Google
 None yet. The first touchpad connects with a code.	Todavía no hay ninguno. El primer panel táctil se conecta con un código.
 Normal	Normal
+Not a phone?	¿No es un teléfono?
 Not now	Ahora no
 Not showing up?	¿No aparece?
 Nothing	Nada
@@ -253,6 +259,7 @@ Paste	Pegar
 Payment is still in progress — Pro turns on once Play confirms it.	El pago aún está en proceso — Pro se activará cuando Google Play lo confirme.
 Permission needed	Se necesita un permiso
 Phone Bluetooth settings	Ajustes de Bluetooth del teléfono
+Pick a role again. Tap to see the error	Elige el rol otra vez. Toca para ver el error
 Pick “{0}” in the list	Elige «{0}» en la lista
 Pinch to zoom is in Pro	El zoom con pellizco es parte de Pro
 Play / pause	Reproducir / pausar
@@ -280,6 +287,7 @@ Remote rotation	Rotación del control
 Remote screen off — volume keys flip the feed	Pantalla del control apagada — las teclas de volumen pasan el feed
 Remote screen off: the volume keys flip the feed	Pantalla del control apagada: las teclas de volumen pasan el feed
 Remote volume keys	Teclas de volumen del control remoto
+Remove the old pairing first	Primero quita la vinculación anterior
 Reopen tab	Reabrir pestaña
 Reset to default	Restablecer
 Restore	Restaurar
@@ -294,6 +302,7 @@ Screen address	Dirección de la pantalla
 Screen center	Centro de la pantalla
 Screen not answering, retrying…	La pantalla no responde, reintentando…
 Screen off	Apagar
+Screen or trackpad for a computer	Pantalla o trackpad para computadora
 Screen picture on the pad (Android 11+)	Imagen de la pantalla en el panel (Android 11+)
 Screen — this zone is the screen\na touch lands where you touch\nswipe — scroll · tap — click\nhold — the finger stays on the screen	Pantalla — esta zona es la pantalla\nel toque llega justo donde tocas\ndeslizar — desplazar · toque — clic\ndejar el dedo — sigue apoyado en la pantalla
 Screenshot	Captura
@@ -359,6 +368,8 @@ The computer didn't accept the phone	La computadora no aceptó el teléfono
 The device didn't answer. Open TouchBridge → “Screen” on it	El dispositivo no respondió. Abre TouchBridge → «Pantalla» en él
 The field does not accept text	El campo no acepta texto
 The field has no Enter action	El campo no tiene acción Enter
+The phone becomes its Bluetooth mouse and keyboard	El teléfono será su ratón y teclado Bluetooth
+The phone is already paired with “{0}” as a plain phone — the computer won't see a mouse this way.\n1. On the computer, remove this phone from the Bluetooth list: “{1}” and, if present, “Bluetooth LE Device…”.\n2. On the phone, forget “{0}” in Bluetooth settings and come back here.	El teléfono ya está vinculado con «{0}» como un teléfono normal: así la computadora no verá un ratón.\n1. En la computadora, quita este teléfono de la lista de Bluetooth: «{1}» y, si aparece, «Bluetooth LE Device…».\n2. En el teléfono, olvida «{0}» en los ajustes de Bluetooth y vuelve aquí.
 The remote keeps the last minute of touches — if a gesture misbehaves, send the recording	El control guarda el último minuto de toques — si un gesto falla, envía la grabación
 The remote now rotates only with the ⟳ button	Ahora el control solo gira con el botón ⟳
 The screen device needs Android {0} or newer	El dispositivo de pantalla requiere Android {0} o posterior

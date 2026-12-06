@@ -60,6 +60,8 @@ Command not recognized	コマンドを認識できませんでした
 Commands work in English, Russian and Ukrainian: “back”, “louder”, “next video”, “open camera”	コマンドは英語、ロシア語、ウクライナ語で認識されます：「back」「louder」「next video」「open camera」
 Computer	パソコン
 Computer settings	パソコンの設定
+Computer · opens “Trackpad for a computer”	パソコン · 「パソコン用トラックパッド」を開きます
+Computer, Mac or TV	パソコン、Mac、テレビ
 Computers see this phone as “{0}”	パソコンからはこのスマートフォンが「{0}」として見えます
 Confirm pairing on the phone and the computer	スマートフォンとパソコンの両方でペアリングを確認してください
 Confirm the installation in the system dialog	システムのダイアログでインストールを承認してください
@@ -109,6 +111,7 @@ Empty: repeat the gesture on the remote and come back	記録がありません�
 Enabled	有効
 Enter needs Android 11+	Enter には Android 11 以降が必要です
 Enter the code on the touchpad	タッチパッドでコードを入力してください
+Error	エラー
 Everything is hidden, the remote still works. Tap 👁 in the corner to show it	すべて非表示になりましたが、リモコンは動作しています。表示するには隅の 👁 をタップしてください
 FEED	フィード
 Fast	速い
@@ -148,6 +151,7 @@ Insert as text	テキストとして挿入
 Insert right away	すぐに入力
 Inserted	挿入しました
 Inserted into the field on the screen	画面の入力欄に入力しました
+It's a different computer	別のパソコンです
 Keep screen on while connected	接続中は画面をオンのままにする
 Keep the remote awake	リモコンの画面をオンのままにする
 Keeps a finger on the screen edge — short-video feeds play at 2×. The finger returns by itself after every swipe (Android 8+ on the screen)	画面の端に指を置いたままにし、ショート動画のフィードを 2× 速で再生します。スワイプのたびに指は自動で戻ります（画面側は Android 8 以降）
@@ -159,6 +163,7 @@ Keys	キー
 Lab	ラボ
 Language	言語
 Large	大
+Last time the app closed with an error	前回、アプリはエラーで終了しました
 Later	後で
 Launch apps on the screen	画面側でアプリを起動
 Like	いいね
@@ -213,6 +218,7 @@ No microphone permission	マイクの権限がありません
 No speech recognition service. Install or enable the Google app	音声認識サービスがありません。Google アプリをインストールするか有効にしてください
 None yet. The first touchpad connects with a code.	まだありません。最初のタッチパッドはコードで接続します。
 Normal	標準
+Not a phone?	スマートフォンではない場合
 Not now	後で
 Not showing up?	表示されない場合
 Nothing	なし
@@ -253,6 +259,7 @@ Paste	貼り付け
 Payment is still in progress — Pro turns on once Play confirms it.	お支払いの処理中です。Play で確認されると Pro が自動的に有効になります。
 Permission needed	許可が必要です
 Phone Bluetooth settings	スマートフォンの Bluetooth 設定
+Pick a role again. Tap to see the error	役割を選び直してください。タップするとエラーを表示します
 Pick “{0}” in the list	一覧から「{0}」を選ぶ
 Pinch to zoom is in Pro	ピンチでのズームは Pro の機能です
 Play / pause	再生 / 一時停止
@@ -280,6 +287,7 @@ Remote rotation	リモコンの向き
 Remote screen off — volume keys flip the feed	リモコンの画面オフ中も音量ボタンでフィードを送る
 Remote screen off: the volume keys flip the feed	リモコン画面オフ：音量ボタンでフィードを送れます
 Remote volume keys	リモコンの音量ボタン
+Remove the old pairing first	先に古いペアリングを削除してください
 Reopen tab	タブを再度開く
 Reset to default	デフォルトに戻す
 Restore	購入を復元
@@ -294,6 +302,7 @@ Screen address	画面のアドレス
 Screen center	画面の中央
 Screen not answering, retrying…	画面が応答しません。再試行中…
 Screen off	画面オフ
+Screen or trackpad for a computer	画面、またはパソコン用トラックパッド
 Screen picture on the pad (Android 11+)	パッドに画面の映像を表示（Android 11 以降）
 Screen — this zone is the screen\na touch lands where you touch\nswipe — scroll · tap — click\nhold — the finger stays on the screen	画面 — このゾーンがそのまま画面になる\n触れた位置がそのままタッチされる\nスワイプ — スクロール · タップ — クリック\nタッチしたまま — 画面上で指が押されたまま
 Screenshot	スクリーンショット
@@ -359,6 +368,8 @@ The computer didn't accept the phone	パソコンがスマートフォンを受�
 The device didn't answer. Open TouchBridge → “Screen” on it	端末が応答しませんでした。その端末で TouchBridge →「画面」を開いてください
 The field does not accept text	この入力欄はテキストを受け付けません
 The field has no Enter action	この入力欄には Enter 操作がありません
+The phone becomes its Bluetooth mouse and keyboard	スマートフォンが Bluetooth マウスとキーボードになります
+The phone is already paired with “{0}” as a plain phone — the computer won't see a mouse this way.\n1. On the computer, remove this phone from the Bluetooth list: “{1}” and, if present, “Bluetooth LE Device…”.\n2. On the phone, forget “{0}” in Bluetooth settings and come back here.	このスマートフォンは「{0}」と通常のスマートフォンとして既にペアリングされています。このままではパソコンにマウスとして認識されません。\n1. パソコンの Bluetooth 一覧からこのスマートフォンを削除します：「{1}」と、あれば「Bluetooth LE Device…」。\n2. スマートフォンの Bluetooth 設定で「{0}」の登録を解除し、ここに戻ります。
 The remote keeps the last minute of touches — if a gesture misbehaves, send the recording	リモコンが直近1分間のタッチを記録します。ジェスチャーがうまく動かないときは記録を送信してください
 The remote now rotates only with the ⟳ button	リモコンの向きは ⟳ ボタンでのみ変わるようになりました
 The screen device needs Android {0} or newer	画面側の端末に Android {0} 以降が必要です

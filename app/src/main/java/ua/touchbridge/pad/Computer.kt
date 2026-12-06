@@ -80,6 +80,13 @@ object Computer {
     }
 
     /** ОС, которую используем: выбранная, иначе угаданная по имени, иначе Windows (самая частая). */
+    /**
+     * Класс устройства Bluetooth — настольный компьютер, ноутбук или сервер (Windows, Mac, Linux). Экраном
+     * TouchBridge такое устройство быть не может: для него роль «Тачпад для компьютера». Планшеты Android тоже
+     * бывают «компьютерами» по старшему классу, но другого вида (карманный, планшет) — их не трогаем.
+     */
+    fun isPcClass(deviceClass: Int): Boolean = deviceClass == 0x0104 || deviceClass == 0x0108 || deviceClass == 0x010C
+
     fun effective(setting: String, hostName: String?): String =
         if (setting in OSES) setting else guess(hostName) ?: WIN
 

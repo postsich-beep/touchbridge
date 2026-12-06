@@ -1,6 +1,7 @@
 package ua.touchbridge.ui
 
 import android.app.AlertDialog
+import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import android.widget.LinearLayout
@@ -76,6 +77,17 @@ class ComputerSettingsActivity : Base() {
             gesturesOpen = !gesturesOpen; build()
         })
         if (pro && gesturesOpen) gestureRows(os)
+
+        // из роли «Компьютер» раньше не было пути ни к общим настройкам (язык, обновления), ни к смене роли
+        col.add(sectionTitle(tr("Ещё", "Ще", "More")))
+        col.add(updateBanner())
+        col.add(Ui.row(this, "settings", tr("Настройки", "Налаштування", "Settings")) { startActivity(Intent(this, SettingsActivity::class.java)) })
+        col.add(Ui.row(this, "pad", tr("Сменить роль", "Змінити роль", "Change role")) {
+            // экран компьютера закрываем совсем: иначе телефон остался бы «мышью» и под именем TouchBridge в другой роли
+            HidActivity.release()
+            startActivity(Intent(this, MainActivity::class.java).putExtra(MainActivity.EXTRA_CHOOSE, true)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK))
+        })
 
         col.add(footer())
         setContentView(Ui.scroll(this, col))

@@ -60,6 +60,8 @@ Command not recognized	Commande non reconnue
 Commands work in English, Russian and Ukrainian: “back”, “louder”, “next video”, “open camera”	Les commandes fonctionnent en anglais, en russe et en ukrainien : « back », « louder », « next video », « open camera »
 Computer	Ordinateur
 Computer settings	Paramètres de l'ordinateur
+Computer · opens “Trackpad for a computer”	Ordinateur · ouvre « Trackpad pour ordinateur »
+Computer, Mac or TV	Ordinateur, Mac ou TV
 Computers see this phone as “{0}”	Les ordinateurs voient ce téléphone sous le nom « {0} »
 Confirm pairing on the phone and the computer	Confirmez l'association sur le téléphone et l'ordinateur
 Confirm the installation in the system dialog	Confirmez l'installation dans la fenêtre du système
@@ -109,6 +111,7 @@ Empty: repeat the gesture on the remote and come back	Vide : refaites le geste 
 Enabled	Activé
 Enter needs Android 11+	Entrée nécessite Android 11+
 Enter the code on the touchpad	Saisissez le code sur le pavé tactile
+Error	Erreur
 Everything is hidden, the remote still works. Tap 👁 in the corner to show it	Tout est masqué, la télécommande fonctionne toujours. Appuyez sur 👁 dans le coin pour tout réafficher
 FEED	FIL
 Fast	Rapide
@@ -148,6 +151,7 @@ Insert as text	Insérer comme texte
 Insert right away	Insérer directement
 Inserted	Inséré
 Inserted into the field on the screen	Inséré dans le champ à l'écran
+It's a different computer	C'est un autre ordinateur
 Keep screen on while connected	Garder l'écran allumé pendant la connexion
 Keep the remote awake	Garder l'écran de la télécommande allumé
 Keeps a finger on the screen edge — short-video feeds play at 2×. The finger returns by itself after every swipe (Android 8+ on the screen)	Garde un doigt sur le bord de l'écran — les fils de vidéos courtes passent en 2×. Le doigt revient tout seul après chaque balayage (Android 8+ sur l'écran)
@@ -159,6 +163,7 @@ Keys	Touches
 Lab	Expérimental
 Language	Langue
 Large	Grand
+Last time the app closed with an error	La dernière fois, l'appli s'est fermée sur une erreur
 Later	Plus tard
 Launch apps on the screen	Lancer des applis sur l'écran
 Like	J'aime
@@ -213,6 +218,7 @@ No microphone permission	Pas d'autorisation pour le micro
 No speech recognition service. Install or enable the Google app	Aucun service de reconnaissance vocale. Installez ou activez l'appli Google
 None yet. The first touchpad connects with a code.	Aucun pour l'instant. Le premier pavé tactile se connecte avec un code.
 Normal	Normale
+Not a phone?	Pas un téléphone ?
 Not now	Pas maintenant
 Not showing up?	Il n'apparaît pas ?
 Nothing	Rien
@@ -253,6 +259,7 @@ Paste	Coller
 Payment is still in progress — Pro turns on once Play confirms it.	Le paiement est en cours — Pro s'activera dès que Google Play l'aura confirmé.
 Permission needed	Autorisation nécessaire
 Phone Bluetooth settings	Paramètres Bluetooth du téléphone
+Pick a role again. Tap to see the error	Choisissez de nouveau le rôle. Touchez pour voir l'erreur
 Pick “{0}” in the list	Choisissez « {0} » dans la liste
 Pinch to zoom is in Pro	Le zoom par pincement fait partie de Pro
 Play / pause	Lecture / pause
@@ -280,6 +287,7 @@ Remote rotation	Rotation de la télécommande
 Remote screen off — volume keys flip the feed	Écran de la télécommande éteint — les touches de volume font défiler le fil
 Remote screen off: the volume keys flip the feed	Écran de la télécommande éteint : les touches de volume font défiler le fil
 Remote volume keys	Touches de volume de la télécommande
+Remove the old pairing first	Supprimez d'abord l'ancienne association
 Reopen tab	Rouvrir l'onglet
 Reset to default	Réinitialiser
 Restore	Restaurer
@@ -294,6 +302,7 @@ Screen address	Adresse de l'écran
 Screen center	Centre de l'écran
 Screen not answering, retrying…	L'écran ne répond pas, nouvelle tentative…
 Screen off	Éteindre
+Screen or trackpad for a computer	Écran ou trackpad pour ordinateur
 Screen picture on the pad (Android 11+)	Image de l'écran sur le pavé tactile (Android 11+)
 Screen — this zone is the screen\na touch lands where you touch\nswipe — scroll · tap — click\nhold — the finger stays on the screen	Écran — cette zone est l'écran\nl'appui a lieu là où vous touchez\nbalayer — défiler · appui — clic\nmaintenir — le doigt reste sur l'écran
 Screenshot	Capture
@@ -359,6 +368,8 @@ The computer didn't accept the phone	L'ordinateur n'a pas accepté le téléphon
 The device didn't answer. Open TouchBridge → “Screen” on it	L'appareil n'a pas répondu. Ouvrez TouchBridge → « Écran » sur celui-ci
 The field does not accept text	Le champ n’accepte pas de texte
 The field has no Enter action	Le champ n’a pas d’action Entrée
+The phone becomes its Bluetooth mouse and keyboard	Le téléphone devient sa souris et son clavier Bluetooth
+The phone is already paired with “{0}” as a plain phone — the computer won't see a mouse this way.\n1. On the computer, remove this phone from the Bluetooth list: “{1}” and, if present, “Bluetooth LE Device…”.\n2. On the phone, forget “{0}” in Bluetooth settings and come back here.	Le téléphone est déjà associé à « {0} » comme un simple téléphone : l'ordinateur ne verra pas de souris ainsi.\n1. Sur l'ordinateur, supprimez ce téléphone de la liste Bluetooth : « {1} » et, s'il existe, « Bluetooth LE Device… ».\n2. Sur le téléphone, oubliez « {0} » dans les paramètres Bluetooth et revenez ici.
 The remote keeps the last minute of touches — if a gesture misbehaves, send the recording	La télécommande garde la dernière minute d'appuis — si un geste fonctionne mal, envoyez l'enregistrement
 The remote now rotates only with the ⟳ button	La télécommande ne pivote plus qu'avec le bouton ⟳
 The screen device needs Android {0} or newer	L'appareil écran nécessite Android {0} ou version ultérieure
