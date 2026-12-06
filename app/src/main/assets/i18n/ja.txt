@@ -474,10 +474,12 @@ auto	自動
 checking…	確認中…
 down	ダウン
 flipped while the screen was off: {0}	画面オフ中に送った動画：{0}本
+link {0} ms	接続間隔 {0} ms
 macOS, Windows, Linux and TV profiles — your own action for each gesture	macOS、Windows、Linux、テレビ用のプロファイル — ジェスチャーごとに好きな操作を設定
 ms	ms
 no TouchBridge screen	TouchBridge の画面ではありません
 on-screen labels, to check that a swipe worked — this stays on this device.	画面上のラベル（スワイプが成功したか確認するため）。この情報はこの端末の外には出ません。
+reports/s {0} · ack {1} ms · retries {2}	レポート/秒 {0} · 応答 {1} ms · 再送 {2}
 the list of installed apps, so you can open them from the remote;	インストール済みアプリのリスト（リモコンからアプリを開くため）
 the text in the field you are typing in, so you can type from the remote (never passwords);	入力中の欄のテキスト（リモコンから文字を入力するため。パスワードは読み取りません）
 up	アップ

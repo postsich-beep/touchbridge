@@ -12,6 +12,7 @@ import ua.touchbridge.pad.ConnWatch
 import ua.touchbridge.pad.Hid
 import ua.touchbridge.pad.HidGatt
 import ua.touchbridge.pad.HidPace
+import ua.touchbridge.pad.LinkPace
 import ua.touchbridge.pad.LeQueue
 
 /** 1.3: Bluetooth LE-мышь (HID over GATT) и подключение к компьютеру — всё, что проверяется без телефона. */
@@ -207,6 +208,39 @@ class HidGattTest {
         assertEquals("Redmi Note 12" to BtNamePlan.NAME, BtNamePlan.enter(BtNamePlan.NAME, "", recent = "Redmi Note 12"))
         // без недавнего возврата «TouchBridge» — это и есть имя телефона
         assertEquals("" to null, BtNamePlan.enter(BtNamePlan.NAME, ""))
+    }
+
+    /** Шаг отчётов движения равен интервалу связи LE: в каждый обмен с компьютером — ровно один отчёт. */
+    @Test fun motionPaceFollowsTheLinkInterval() {
+        assertEquals(8.0, LinkPace.period(le = false, intervalMs = 0f), 0.0)
+        assertEquals("классического способа интервал LE не касается", 8.0, LinkPace.period(le = false, intervalMs = 45f), 0.0)
+        assertEquals("интервал неизвестен", 12.5, LinkPace.period(le = true, intervalMs = 0f), 0.0)
+        assertEquals(11.25, LinkPace.period(le = true, intervalMs = 11.25f), 0.0)
+        assertEquals(15.0, LinkPace.period(le = true, intervalMs = 15f), 0.0)
+        assertEquals("быстрее 125 раз в секунду не шлём", 8.0, LinkPace.period(le = true, intervalMs = 7.5f), 0.0)
+        assertEquals(50.0, LinkPace.period(le = true, intervalMs = 100f), 0.0)
+        // плановые моменты идут ровно через шаг и не уплывают, хотя поток опаздывает на 0–2 мс
+        var due = 1000.0
+        var now = 1000L
+        val times = ArrayList<Long>()
+        repeat(8) { due = LinkPace.next(due, now, 11.25); times.add(Math.round(due)); now = Math.round(due) + (it % 3) }
+        assertEquals(listOf(1011L, 1023L, 1034L, 1045L, 1056L, 1068L, 1079L, 1090L), times)
+        // отстали больше чем на шаг (телефон подвис) — не догоняем пачкой, начинаем от «сейчас»
+        assertEquals(2011.25, LinkPace.next(1090.0, 2000, 11.25), 0.0)
+    }
+
+    /** Редкие отчёты и быстрый взмах: что не влезло в ±127, уходит сразу следом, ничего не теряется. */
+    @Test fun fastSwipeAtSlowLinkIsNotLost() {
+        val p = HidPace(tickMs = 8, delayMs = 20)
+        p.add(0, 45, 400f, 0f)
+        val first = p.take(100)!!
+        assertEquals(127, first[0])
+        assertTrue(p.saturated)
+        var sum = first[0]
+        while (p.saturated) sum += p.take(100)!![0]
+        assertFalse(p.saturated)
+        p.drain(100).forEach { sum += it[0] }
+        assertEquals(400, sum)
     }
 
     /** Swift Pair: имя должно быть в том же пакете объявления, что и маяк, — проверяем, что «TouchBridge» влезает. */

@@ -474,10 +474,12 @@ auto	auto
 checking…	vérification…
 down	bas
 flipped while the screen was off: {0}	vidéos passées écran éteint : {0}
+link {0} ms	liaison {0} ms
 macOS, Windows, Linux and TV profiles — your own action for each gesture	Profils macOS, Windows, Linux et TV — votre propre action pour chaque geste
 ms	ms
 no TouchBridge screen	pas un écran TouchBridge
 on-screen labels, to check that a swipe worked — this stays on this device.	les libellés à l'écran, pour vérifier qu'un balayage a fonctionné — ils restent sur cet appareil.
+reports/s {0} · ack {1} ms · retries {2}	rapports/s {0} · réponse {1} ms · reprises {2}
 the list of installed apps, so you can open them from the remote;	la liste des applis installées, pour les ouvrir depuis la télécommande ;
 the text in the field you are typing in, so you can type from the remote (never passwords);	le texte du champ dans lequel vous écrivez, pour saisir depuis la télécommande (jamais les mots de passe) ;
 up	haut

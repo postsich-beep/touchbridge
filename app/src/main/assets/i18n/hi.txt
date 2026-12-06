@@ -474,10 +474,12 @@ auto	ऑटो
 checking…	जांच हो रही है…
 down	नीचे
 flipped while the screen was off: {0}	स्क्रीन बंद रहते बदले गए वीडियो: {0}
+link {0} ms	लिंक {0} मि.से.
 macOS, Windows, Linux and TV profiles — your own action for each gesture	macOS, Windows, Linux और TV प्रोफ़ाइल — हर जेस्चर के लिए अपनी कार्रवाई
 ms	ms
 no TouchBridge screen	TouchBridge स्क्रीन नहीं मिली
 on-screen labels, to check that a swipe worked — this stays on this device.	स्क्रीन पर दिखने वाले लेबल, यह जांचने के लिए कि स्वाइप हुआ या नहीं — यह जानकारी इसी डिवाइस पर रहती है।
+reports/s {0} · ack {1} ms · retries {2}	रिपोर्ट/से. {0} · जवाब {1} मि.से. · दोहराव {2}
 the list of installed apps, so you can open them from the remote;	इंस्टॉल किए गए ऐप्स की सूची, ताकि आप उन्हें रिमोट से खोल सकें;
 the text in the field you are typing in, so you can type from the remote (never passwords);	जिस फ़ील्ड में आप टाइप कर रहे हैं, उसका टेक्स्ट, ताकि आप रिमोट से टाइप कर सकें (पासवर्ड कभी नहीं);
 up	ऊपर

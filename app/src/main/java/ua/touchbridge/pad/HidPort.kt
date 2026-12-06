@@ -40,6 +40,16 @@ interface HidPort {
     fun send(id: Int, data: ByteArray)
     /** Можно слать движение: канал свободен и очередь пуста (поток отправки). */
     fun idle(): Boolean
+    /**
+     * Интервал связи Bluetooth LE с компьютером, мс (0 — неизвестен или способ классический). Чаще, чем раз в
+     * интервал, отчёты до компьютера не доходят — они приходят пачкой, и курсор идёт рывками.
+     */
+    val intervalMs: Float get() = 0f
+    /** Просили ли у компьютера быструю связь и ещё не знаем ответа (LE). */
+    val fastAsked: Boolean get() = false
+    /** Диагностика (LE): среднее время от отправки отчёта до ответа Android, мс (−1 — нет данных), и число повторов. */
+    val ackMs: Int get() = -1
+    val retries: Int get() = 0
     /** Сопряжение с устройством сменилось (BluetoothDevice.BOND_*), из главного потока. */
     fun bond(d: BluetoothDevice, state: Int, prev: Int) {}
 }

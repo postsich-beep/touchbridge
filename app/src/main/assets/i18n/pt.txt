@@ -474,10 +474,12 @@ auto	auto
 checking…	verificando…
 down	Diminuir
 flipped while the screen was off: {0}	vídeos passados com a tela desligada: {0}
+link {0} ms	conexão {0} ms
 macOS, Windows, Linux and TV profiles — your own action for each gesture	Perfis para macOS, Windows, Linux e TV — sua própria ação para cada gesto
 ms	ms
 no TouchBridge screen	não é uma tela TouchBridge
 on-screen labels, to check that a swipe worked — this stays on this device.	os textos na tela, para verificar se um deslize funcionou — isso fica neste dispositivo.
+reports/s {0} · ack {1} ms · retries {2}	relatórios/s {0} · resp. {1} ms · repetições {2}
 the list of installed apps, so you can open them from the remote;	a lista de apps instalados, para você abri-los pelo controle remoto;
 the text in the field you are typing in, so you can type from the remote (never passwords);	o texto do campo em que você está digitando, para você digitar pelo controle remoto (nunca senhas);
 up	Aumentar

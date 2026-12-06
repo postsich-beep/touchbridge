@@ -474,10 +474,12 @@ auto	auto
 checking…	sprawdzanie…
 down	w dół
 flipped while the screen was off: {0}	przewinięto przy wyłączonym ekranie: {0}
+link {0} ms	łącze {0} ms
 macOS, Windows, Linux and TV profiles — your own action for each gesture	Profile macOS, Windows, Linux i telewizora — własna akcja dla każdego gestu
 ms	ms
 no TouchBridge screen	brak ekranu TouchBridge
 on-screen labels, to check that a swipe worked — this stays on this device.	napisy na ekranie, aby sprawdzić, czy przesunięcie zadziałało — to zostaje na tym urządzeniu.
+reports/s {0} · ack {1} ms · retries {2}	raportów/s {0} · odpowiedź {1} ms · powtórzeń {2}
 the list of installed apps, so you can open them from the remote;	listę zainstalowanych aplikacji, aby można było otwierać je z pilota;
 the text in the field you are typing in, so you can type from the remote (never passwords);	tekst w polu, w którym piszesz, aby można było pisać z pilota (nigdy hasła);
 up	w górę
