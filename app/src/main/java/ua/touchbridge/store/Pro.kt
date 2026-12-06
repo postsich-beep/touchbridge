@@ -18,6 +18,14 @@ object Pro {
     /** Покупка оплачивается (например, наличными в терминале) — подтвердится позже. */
     @Volatile var pending = false
         private set
+    /** Pro куплен в Play (в сборке с GitHub — всегда true). Отдельно от пробного периода. */
+    @Volatile var owned = false
+        internal set
+    /** Сколько дней пробного Pro осталось (0 — пробного нет или он закончился). Заполняет пробный период. */
+    @Volatile var trialDaysLeft = 0
+        internal set
+    /** Pro включён только благодаря пробному периоду. */
+    val inTrial: Boolean get() = !owned && trialDaysLeft > 0
     /** Цена из Play в валюте покупателя («$2.99», «109 ₴»); null — ещё не знаем. */
     @Volatile var price: String? = null
         internal set
