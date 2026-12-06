@@ -2,7 +2,8 @@
 <!--
   Обложка Google Play 1024×500 для Too-Touch (исходник картинок feature-graphic-*.png).
   Язык — после #: feature-graphic.html#ru, #uk, #en. Снимок 1024×500 без прозрачности (JPEG или PNG 24 бита).
-  Знак — как в tools/logo.py: дуга (30,50) (38,22) (62,22) (70,50) из точек «0.5 / 8», толщина 3.5; квадраты 22×22.
+  Знак — как в tools/logo.py (эскиз TT-05): дуга (29.25,44) (37,18) (63,18) (71.25,44) из точек «0.5 / 8», толщина 3.5;
+  две буквы T из квадратиков 8.5×8.5 с шагом 10 (синяя с x=15, оранжевая с x=57, верх на y=50).
 -->
 <html lang="ru">
 <head>
@@ -16,19 +17,25 @@
     display: flex; align-items: center; justify-content: center; gap: 56px;
     font-family: Inter, system-ui, sans-serif; color: #FFFFFF;
   }
-  .mark { width: 300px; height: 249px; flex: none; }
-  .text { display: flex; flex-direction: column; gap: 18px; max-width: 520px; }
-  .name { margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 700; font-size: 104px; line-height: 1; letter-spacing: -0.02em; }
+  .mark { width: 300px; height: 240px; flex: none; }
+  .text { display: flex; flex-direction: column; gap: 18px; max-width: 560px; }
+  .name { margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 700; font-size: 96px; line-height: 1; letter-spacing: -0.02em; white-space: nowrap; }
   .name span { color: #6B717B; }
   .tag { margin: 0; font-size: 32px; line-height: 1.25; font-weight: 500; color: #A9AFB8; text-wrap: balance; }
 </style>
 </head>
 <body>
 <div class="card">
-  <svg class="mark" viewBox="15 22 70 58" aria-hidden="true">
-    <path d="M30 50 C 38 22, 62 22, 70 50" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="0.5 8"/>
-    <rect x="19" y="53" width="22" height="22" rx="4" fill="#2F6BFF"/>
-    <rect x="59" y="53" width="22" height="22" rx="4" fill="#FF7A3D"/>
+  <svg class="mark" viewBox="14 21.5 72.5 58" aria-hidden="true">
+    <path d="M29.25 44 C 37 18, 63 18, 71.25 44" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="0.5 8"/>
+    <g fill="#2F6BFF">
+      <rect x="15" y="50" width="8.5" height="8.5" rx="2"/><rect x="25" y="50" width="8.5" height="8.5" rx="2"/><rect x="35" y="50" width="8.5" height="8.5" rx="2"/>
+      <rect x="25" y="60" width="8.5" height="8.5" rx="2"/><rect x="25" y="70" width="8.5" height="8.5" rx="2"/>
+    </g>
+    <g fill="#FF7A3D">
+      <rect x="57" y="50" width="8.5" height="8.5" rx="2"/><rect x="67" y="50" width="8.5" height="8.5" rx="2"/><rect x="77" y="50" width="8.5" height="8.5" rx="2"/>
+      <rect x="67" y="60" width="8.5" height="8.5" rx="2"/><rect x="67" y="70" width="8.5" height="8.5" rx="2"/>
+    </g>
   </svg>
   <div class="text">
     <p class="name">Too<span>-</span>Touch</p>
