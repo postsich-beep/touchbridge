@@ -1,0 +1,49 @@
+<!doctype html>
+<!--
+  Обложка Google Play 1024×500 для Too-Touch (исходник картинок feature-graphic-*.png).
+  Язык — после #: feature-graphic.html#ru, #uk, #en. Снимок 1024×500 без прозрачности (JPEG или PNG 24 бита).
+  Знак — как в tools/logo.py: дуга (30,50) (38,22) (62,22) (70,50) из точек «0.5 / 8», толщина 3.5; квадраты 22×22.
+-->
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Too-Touch — обложка Google Play</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; background: #0B0D10; }
+  .card {
+    width: 1024px; height: 500px; box-sizing: border-box; background: #0B0D10;
+    display: flex; align-items: center; justify-content: center; gap: 56px;
+    font-family: Inter, system-ui, sans-serif; color: #FFFFFF;
+  }
+  .mark { width: 300px; height: 249px; flex: none; }
+  .text { display: flex; flex-direction: column; gap: 18px; max-width: 520px; }
+  .name { margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 700; font-size: 104px; line-height: 1; letter-spacing: -0.02em; }
+  .name span { color: #6B717B; }
+  .tag { margin: 0; font-size: 32px; line-height: 1.25; font-weight: 500; color: #A9AFB8; text-wrap: balance; }
+</style>
+</head>
+<body>
+<div class="card">
+  <svg class="mark" viewBox="15 22 70 58" aria-hidden="true">
+    <path d="M30 50 C 38 22, 62 22, 70 50" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="0.5 8"/>
+    <rect x="19" y="53" width="22" height="22" rx="4" fill="#2F6BFF"/>
+    <rect x="59" y="53" width="22" height="22" rx="4" fill="#FF7A3D"/>
+  </svg>
+  <div class="text">
+    <p class="name">Too<span>-</span>Touch</p>
+    <p class="tag" id="tag"></p>
+  </div>
+</div>
+<script>
+  var TAG = {
+    ru: 'Тачпад и мышь для компьютера, Mac и ТВ',
+    uk: 'Тачпад і миша для комп’ютера, Mac і ТВ',
+    en: 'Touchpad and mouse for your computer, Mac and TV'
+  };
+  var lang = (location.hash || '#ru').slice(1);
+  document.documentElement.lang = lang;
+  document.getElementById('tag').textContent = TAG[lang] || TAG.en;
+</script>
+</body>
+</html>
