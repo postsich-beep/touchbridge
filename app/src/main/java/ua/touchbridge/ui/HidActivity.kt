@@ -123,7 +123,8 @@ class HidActivity : Base(), Hid.Listener, HidTrack.Ui {
             setPadding(dpi(10f), dpi(10f), dpi(10f), dpi(10f))
             background = Ui.pressable(Ui.rounded(C.CARD2, 14f, this@HidActivity))
             contentDescription = label
-            setOnClickListener { f() }
+            // отклик полезен: человек смотрит на экран компьютера, а не на телефон
+            setOnClickListener { if (prefs.haptics) performHapticFeedback(android.view.HapticFeedbackConstants.VIRTUAL_KEY); f() }
         }, LinearLayout.LayoutParams(0, dpi(48f), 1f).apply { setMargins(dpi(3f), 0, dpi(3f), 0) })
         key("keyboard", tr("Напечатать текст", "Надрукувати текст", "Type text")) { typeDialog() }
         key("mic", tr("Диктовать", "Диктувати", "Dictate")) { dictate() }
@@ -276,6 +277,12 @@ class HidActivity : Base(), Hid.Listener, HidTrack.Ui {
 
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        if (requestCode == 2) {
+            // микрофон для диктовки: разрешили — сразу слушаем, чтобы не казалось, что кнопка не работает
+            if (grantResults.firstOrNull() == PackageManager.PERMISSION_GRANTED) dictate()
+            else Ui.toast(this, tr("Без микрофона голосовой ввод не работает", "Без мікрофона голосове введення не працює", "Voice input needs the microphone"))
+            return
+        }
         if (requestCode != 1) return
         if (grantResults.isNotEmpty() && grantResults.all { it == PackageManager.PERMISSION_GRANTED }) {
             if (lastError == PERM) lastError = null
@@ -413,6 +420,7 @@ class HidActivity : Base(), Hid.Listener, HidTrack.Ui {
             connectBox.add(chips(chipButton(tr("Включить Bluetooth", "Увімкнути Bluetooth", "Turn on Bluetooth"), primary = true) {
                 try { startActivity(Intent(BluetoothAdapter.ACTION_REQUEST_ENABLE)) } catch (_: Exception) { openBtSettings() }
             }))
+            connectBox.add(roleRow(), 14f)
             return
         }
         if (err != null) {
@@ -423,6 +431,7 @@ class HidActivity : Base(), Hid.Listener, HidTrack.Ui {
             connectBox.add(chips(
                 chipButton(tr("Повторить", "Повторити", "Try again"), primary = true) { lastError = null; hid?.stop(); hid?.start(); render() },
                 chipButton(tr("Другой способ", "Інший спосіб", "Other method")) { switchLink() }), 10f)
+            connectBox.add(roleRow(), 14f)
             return
         }
 
@@ -619,9 +628,9 @@ class HidActivity : Base(), Hid.Listener, HidTrack.Ui {
     private fun roleRow(): View {
         val box = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
         box.addView(Ui.row(this, "pad", tr("Сменить роль", "Змінити роль", "Change role"), null, Ui.icon(this, "chevron", 20f, C.DIM)) {
-            // экран закрываем: в onStop телефон перестаёт быть мышью и возвращает себе имя в Bluetooth
+            // 1.7: выбор роли сам собирает стопку после выбора (MainActivity), поэтому экран не закрываем —
+            // «Назад» из выбора вернёт сюда; уйдя с экрана, телефон отпустит компьютер, как обычно
             startActivity(Intent(this, MainActivity::class.java).putExtra(MainActivity.EXTRA_CHOOSE, true))
-            finish()
         })
         box.addView(logRow())
         return box

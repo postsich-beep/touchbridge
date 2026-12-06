@@ -98,7 +98,8 @@ class App : Application() {
         ua.touchbridge.ui.HidActivity.release()
         val prefs = Prefs(this)
         // роль «Компьютер»: связь уже отпущена выше — можно ставить скачанное обновление
-        if (prefs.role == "computer") { ua.touchbridge.update.Updater.installIfReady(this); return }
+        // 1.7: пока экран компьютера держит связь для быстрого возврата, обновление не ставим (оно перезапустит процесс)
+        if (prefs.role == "computer") { if (!ua.touchbridge.ui.HidActivity.holding) ua.touchbridge.update.Updater.installIfReady(this); return }
         if (prefs.role != "pad" || Pad.state == Pad.St.IDLE) return
         val pm = getSystemService(POWER_SERVICE) as PowerManager
         val linked = Pad.state == Pad.St.CONNECTED || Pad.state == Pad.St.CONNECTING

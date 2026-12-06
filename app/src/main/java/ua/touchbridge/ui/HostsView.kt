@@ -56,10 +56,9 @@ object HostsView {
         line.addView(texts, Ui.lp(0, -2, 1f))
         when {
             // только в Pro: отметка вместо «убрать»; нажатие — окно Pro
-            r.locked -> line.addView(Ui.text(ctx, "🔒 Pro", 13f, C.TEXT, Ui.bold).apply {
-                background = Ui.rounded(C.CARD2, 8f, ctx)
-                setPadding(ctx.dpi(10f), ctx.dpi(5f), ctx.dpi(10f), ctx.dpi(5f))
-            }, LinearLayout.LayoutParams(-2, -2).apply { rightMargin = ctx.dpi(8f) })
+            r.locked -> line.addView(ProGate.badge(ctx).apply {
+                (layoutParams as LinearLayout.LayoutParams).rightMargin = ctx.dpi(8f)
+            })
             r.removable -> line.addView(Ui.icon(ctx, "close", 20f, C.DIM).apply {
                 setPadding(ctx.dpi(14f), ctx.dpi(14f), ctx.dpi(14f), ctx.dpi(14f))
                 background = Ui.pressable(Ui.rounded(0, 24f, ctx))
