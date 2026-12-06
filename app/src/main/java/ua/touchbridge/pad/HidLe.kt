@@ -350,7 +350,9 @@ class HidLe(ctx: Context, private val prefs: Prefs, private val out: Handler, pr
                 if (pcLike(d)) linkStage(d)
                 adoptLater(d, if (isFresh) ADOPT_FRESH_MS else ADOPT_MS)
             }
-            HostPolicy.Act.STANDBY -> if (sub || hosts.get(a) != null || hosts.isHidden(a) || Bt.isPc(d)) standBy(d)
+            // «рядом» — только то, что уже было мышью этого телефона (подписка, список); чужой ноутбук, у которого с
+            // телефоном своя связь (например, «Связь с телефоном» Windows), не трогаем
+            HostPolicy.Act.STANDBY -> if (sub || hosts.get(a) != null || hosts.isHidden(a)) standBy(d)
         }
     }
 
@@ -525,8 +527,10 @@ class HidLe(ctx: Context, private val prefs: Prefs, private val out: Handler, pr
             val a = d.address.uppercase()
             // за это время мог подписаться сам — тогда решение уже принято в onSubscribed
             if (Gatt.ccc.enabled(a, Hid.ID_MOUSE)) { consider(d); return@postDelayed }
-            if (HostPolicy.decide(a, true, a in fresh, hosts, Pro.unlocked, target, HostsStore.bonded(app)) == HostPolicy.Act.STANDBY) standBy(d)
-            else adopt(d, "after ${delay}ms")
+            if (HostPolicy.decide(a, true, a in fresh, hosts, Pro.unlocked, target, HostsStore.bonded(app)) == HostPolicy.Act.STANDBY) {
+                // мышью не станем; «рядом» — только если он и правда брал телефон как мышь (читал службу мыши, в списке)
+                if (hidReaders.contains(a) || hosts.get(a) != null || hosts.isHidden(a)) standBy(d)
+            } else adopt(d, "after ${delay}ms")
         }, delay)
     }
 
