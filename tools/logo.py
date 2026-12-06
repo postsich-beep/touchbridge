@@ -197,9 +197,9 @@ def pictures():
         raster(px, "tile", pad=0.06, edge=True, solid=False).save(os.path.join(d, "ic_launcher.png"), optimize=True)
         raster(px, "round", pad=0.04, edge=True, solid=False).save(os.path.join(d, "ic_launcher_round.png"), optimize=True)
         print("   mipmap-%s/ic_launcher*.png (%d px)" % (dens, px))
-    # Google Play: квадрат 512×512 без скруглений (маску накладывает Play)
-    raster(512, "full", solid=False).convert("RGB").save(os.path.join(ROOT, "docs/play/graphics/store-icon-512.png"), optimize=True)
-    raster(512, "full", solid=False).convert("RGB").save(os.path.join(ROOT, "docs/icon-512.png"), optimize=True)
+    # Google Play: квадрат 512×512 без скруглений (маску накладывает Play), PNG 32 бита (RGBA), до 1 МБ
+    raster(512, "full", solid=False).save(os.path.join(ROOT, "docs/play/graphics/store-icon-512.png"), optimize=True)
+    raster(512, "full", solid=False).save(os.path.join(ROOT, "docs/icon-512.png"), optimize=True)
     write(os.path.join(ROOT, "docs/icon.svg"), svg_tile())
     print("   docs/play/graphics/store-icon-512.png, docs/icon-512.png")
 
