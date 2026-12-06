@@ -277,10 +277,10 @@ class HidLe(ctx: Context, private val prefs: Prefs, private val out: Handler, pr
             standby.remove(a)
             if (host?.address == d.address) {
                 host = null; fastAsks = 0; Gatt.slow(); out.post { q.clear() }
+                candidate = null
                 ev.stage(ConnectFlow.Ev.HOST_LOST, d)
-            }
+            } else if (candidate == a) { candidate = null; ev.stage(ConnectFlow.Ev.LINK_DOWN, d) }
             if (connecting?.address == d.address) connecting = null
-            if (candidate == a) { candidate = null; ev.stage(ConnectFlow.Ev.LINK_DOWN, d) }
             if (host == null) readvertise()
         }
         ev.state()
