@@ -211,7 +211,6 @@ Make the phone's screen as dim as possible (gestures still work); again — brig
 Make this device the remote	Bu cihazı kumanda yap
 Make this device the screen	Bu cihazı ekran yap
 Make this device the touchpad	Bu cihazı dokunmatik yüzey yap
-Make visible (2 min)	Görünür yap (2 dk)
 Make visible (5 min)	Görünür yap (5 dk)
 Medium	Orta
 Microphone error	Mikrofon hatası
@@ -400,7 +399,6 @@ Tap to customize	Özelleştirmek için dokunun
 Tap to forget	Unutmak için dokunun
 Tap to update. Settings are kept	Güncellemek için dokunun. Ayarlar korunur
 Tap — home, up — recents, down — notifications. Off: a stray touch won't throw you out of the app	Dokunma — ana ekran, yukarı — son uygulamalar, aşağı — bildirimler. Kapalı: yanlışlıkla dokunmak sizi uygulamadan çıkarmaz
-Tap “Make visible” below	Aşağıdaki “Görünür yap” düğmesine dokunun
 Text	Metin
 Text for the computer	Bilgisayar için metin
 Text on the screen	Ekrandaki metin

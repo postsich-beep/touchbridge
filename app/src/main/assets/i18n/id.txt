@@ -211,7 +211,6 @@ Make the phone's screen as dim as possible (gestures still work); again — brig
 Make this device the remote	Jadikan perangkat ini remote
 Make this device the screen	Jadikan perangkat ini layar
 Make this device the touchpad	Jadikan perangkat ini touchpad
-Make visible (2 min)	Jadikan terlihat (2 mnt)
 Make visible (5 min)	Jadikan terlihat (5 mnt)
 Medium	Sedang
 Microphone error	Error mikrofon
@@ -400,7 +399,6 @@ Tap to customize	Ketuk untuk menyesuaikan
 Tap to forget	Ketuk untuk melupakan
 Tap to update. Settings are kept	Ketuk untuk mengupdate. Setelan tetap tersimpan
 Tap — home, up — recents, down — notifications. Off: a stray touch won't throw you out of the app	Ketuk — layar utama, atas — aplikasi terbaru, bawah — notifikasi. Nonaktif: sentuhan tak sengaja tidak akan mengeluarkan Anda dari aplikasi
-Tap “Make visible” below	Ketuk “Jadikan terlihat” di bawah
 Text	Teks
 Text for the computer	Teks untuk komputer
 Text on the screen	Teks di layar

@@ -211,7 +211,6 @@ Make the phone's screen as dim as possible (gestures still work); again — brig
 Make this device the remote	Biến thiết bị này thành bộ điều khiển
 Make this device the screen	Đặt thiết bị này làm màn hình
 Make this device the touchpad	Đặt thiết bị này làm bàn di chuột
-Make visible (2 min)	Cho phép tìm thấy (2 phút)
 Make visible (5 min)	Cho phép tìm thấy (5 phút)
 Medium	Vừa
 Microphone error	Lỗi micrô
@@ -400,7 +399,6 @@ Tap to customize	Nhấn để tùy chỉnh
 Tap to forget	Nhấn để quên
 Tap to update. Settings are kept	Nhấn để cập nhật. Cài đặt được giữ nguyên
 Tap — home, up — recents, down — notifications. Off: a stray touch won't throw you out of the app	Nhấn — màn hình chính, lên — gần đây, xuống — thông báo. Tắt: chạm nhầm sẽ không đẩy bạn ra khỏi ứng dụng
-Tap “Make visible” below	Chạm “Cho phép tìm thấy” bên dưới
 Text	Văn bản
 Text for the computer	Văn bản cho máy tính
 Text on the screen	Văn bản trên màn hình

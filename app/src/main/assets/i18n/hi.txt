@@ -211,7 +211,6 @@ Make the phone's screen as dim as possible (gestures still work); again — brig
 Make this device the remote	इस डिवाइस को रिमोट बनाएं
 Make this device the screen	इस डिवाइस को स्क्रीन बनाएं
 Make this device the touchpad	इस डिवाइस को टचपैड बनाएं
-Make visible (2 min)	दिखने योग्य बनाएं (2 मिनट)
 Make visible (5 min)	दिखने योग्य बनाएं (5 मिनट)
 Medium	मध्यम
 Microphone error	माइक्रोफ़ोन में गड़बड़ी
@@ -400,7 +399,6 @@ Tap to customize	बदलने के लिए टैप करें
 Tap to forget	भूलने के लिए टैप करें
 Tap to update. Settings are kept	अपडेट करने के लिए टैप करें। सेटिंग बनी रहेंगी
 Tap — home, up — recents, down — notifications. Off: a stray touch won't throw you out of the app	टैप — होम, ऊपर — हाल के ऐप, नीचे — सूचनाएं। बंद: गलती से छू जाने पर आप ऐप से बाहर नहीं होंगे
-Tap “Make visible” below	नीचे “दिखने योग्य बनाएं” पर टैप करें
 Text	टेक्स्ट
 Text for the computer	कंप्यूटर के लिए टेक्स्ट
 Text on the screen	स्क्रीन पर टेक्स्ट

@@ -211,7 +211,6 @@ Make the phone's screen as dim as possible (gestures still work); again — brig
 Make this device the remote	Zrób z tego urządzenia pilota
 Make this device the screen	Ustaw to urządzenie jako ekran
 Make this device the touchpad	Ustaw to urządzenie jako touchpad
-Make visible (2 min)	Włącz widoczność (2 min)
 Make visible (5 min)	Włącz widoczność (5 min)
 Medium	Średni
 Microphone error	Błąd mikrofonu
@@ -400,7 +399,6 @@ Tap to customize	Dotknij, aby dostosować
 Tap to forget	Dotknij, aby zapomnieć
 Tap to update. Settings are kept	Dotknij, aby zaktualizować. Ustawienia zostaną zachowane
 Tap — home, up — recents, down — notifications. Off: a stray touch won't throw you out of the app	Dotknięcie — ekran główny, w górę — ostatnie, w dół — powiadomienia. Wył.: przypadkowy dotyk nie wyrzuci cię z aplikacji
-Tap “Make visible” below	Stuknij „Włącz widoczność” poniżej
 Text	Tekst
 Text for the computer	Tekst dla komputera
 Text on the screen	Tekst na ekranie

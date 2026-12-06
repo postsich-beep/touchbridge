@@ -211,7 +211,6 @@ Make the phone's screen as dim as possible (gestures still work); again — brig
 Make this device the remote	將此裝置設為遙控器
 Make this device the screen	將這台裝置設為螢幕
 Make this device the touchpad	將這台裝置設為觸控板
-Make visible (2 min)	設為可偵測（2 分鐘）
 Make visible (5 min)	設為可偵測（5 分鐘）
 Medium	中
 Microphone error	麥克風錯誤
@@ -400,7 +399,6 @@ Tap to customize	輕觸即可自訂
 Tap to forget	輕觸即可移除
 Tap to update. Settings are kept	輕觸即可更新，設定會保留
 Tap — home, up — recents, down — notifications. Off: a stray touch won't throw you out of the app	輕觸 — 主畫面，上滑 — 最近使用的應用程式，下滑 — 通知。關閉時：誤觸不會讓您離開應用程式
-Tap “Make visible” below	點按下方的「設為可偵測」
 Text	文字
 Text for the computer	要傳送到電腦的文字
 Text on the screen	在螢幕端輸入文字
