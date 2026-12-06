@@ -63,6 +63,8 @@ class HidActivity : Base(), Hid.Listener, HidTrack.Ui {
     private var lastError: String? = null
     private lateinit var surface: TrackSurface
     private var proHintAt = 0L
+    /** Кнопки внизу, которые требуют Pro (метка «Pro» без него — см. applySettings). */
+    private var proKeys: List<Pair<View, FreePro.F>> = emptyList()
     private val proListener: () -> Unit = { applySettings(); render() }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -119,6 +121,7 @@ class HidActivity : Base(), Hid.Listener, HidTrack.Ui {
         key("vol_up", tr("Громче", "Гучніше", "Volume up")) { track?.perform(Computer.A.VOL_UP) }
         root.addView(keys)
         keysRow = keys
+        proKeys = listOf(keys.getChildAt(0) to FreePro.F.TYPE_TEXT, keys.getChildAt(1) to FreePro.F.DICTATION)
         mark = LogoView(this).apply { mode = LogoView.Mode.SEARCH }
         setContentView(root)
 
@@ -157,6 +160,7 @@ class HidActivity : Base(), Hid.Listener, HidTrack.Ui {
     override fun onStart() {
         super.onStart()
         Pro.listen(proListener)
+        ProGate.noticeTrialEnd(this)
         applySettings()
         toSettings = false
         val h = hid
@@ -217,12 +221,14 @@ class HidActivity : Base(), Hid.Listener, HidTrack.Ui {
         val pro = Pro.unlocked
         engine.pro = pro
         engine.speed = prefs.compSpeed
-        engine.accel = if (pro) prefs.compAccel else 0.6f
+        // без Pro — то же ускорение, что по умолчанию в Pro: курсор такой же плавный (FreePro)
+        engine.accel = FreePro.compAccel(pro, prefs.compAccel)
         engine.natural = prefs.compNatural
         engine.scrollSpeed = 1f
-        engine.momentum = prefs.compMomentum
+        engine.momentum = FreePro.compMomentum(pro, prefs.compMomentum)
         engine.longPressRight = prefs.compLongRight
-        engine.threeDrag = pro && prefs.compThreeDrag
+        engine.threeDrag = FreePro.compThreeDrag(pro, prefs.compThreeDrag)
+        for ((v, f) in proKeys) ProGate.mark(v, !FreePro.allowed(f, pro))
         val t = track ?: return
         val os = currentOs()
         t.os = os
@@ -580,7 +586,8 @@ class HidActivity : Base(), Hid.Listener, HidTrack.Ui {
 
     override fun proOnly(what: Int) {
         val now = System.currentTimeMillis()
-        if (now - proHintAt < 20_000) return
+        // подсказка, а не напоминание: не чаще раза в 2 минуты
+        if (now - proHintAt < 120_000) return
         proHintAt = now
         surface.flash(if (what == TrackEngine.PRO_PINCH) tr("Масштаб щипком — в Pro", "Масштаб щипком — у Pro", "Pinch to zoom is in Pro")
         else tr("Жесты 3 и 4 пальцами — в Pro", "Жести 3 і 4 пальцями — у Pro", "3- and 4-finger gestures are in Pro"))
@@ -604,18 +611,22 @@ class HidActivity : Base(), Hid.Listener, HidTrack.Ui {
         val keys = Computer.keys(os)
         for ((i, k) in keys.withIndex()) {
             if (i % 3 == 0) { row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }; grid.addView(row) }
-            val free = k in FREE_KEYS
-            val label = keyName(k, os) + if (!free && !pro) " 🔒" else ""
-            row!!.addView(Ui.text(this, label, 14f, if (!free && !pro) C.DIM else C.TEXT, Ui.bold).apply {
+            // Esc, Enter, стрелки — бесплатно; быстрые клавиши — Pro: видны с меткой «Pro» над названием
+            val locked = !FreePro.allowed(FreePro.keyFeature(k), pro)
+            row!!.addView(Ui.text(this, keyName(k, os), 14f, if (locked) C.DIM else C.TEXT, Ui.bold).apply {
                 gravity = Gravity.CENTER
                 maxLines = 2
                 background = Ui.pressable(Ui.rounded(C.CARD2, 14f, this@HidActivity))
                 setPadding(dpi(4f), dpi(12f), dpi(4f), dpi(12f))
+                if (locked) {
+                    setCompoundDrawablesWithIntrinsicBounds(null, ProBadgeDrawable(this@HidActivity, C.BG, corner = false), null, null)
+                    compoundDrawablePadding = dpi(4f)
+                }
                 setOnClickListener {
-                    if (!free && !pro) { dialog?.dismiss(); proSheet(); return@setOnClickListener }
+                    if (locked) { dialog?.dismiss(); proSheet(); return@setOnClickListener }
                     track?.key(k)
                 }
-            }, LinearLayout.LayoutParams(0, -2, 1f).apply { setMargins(dpi(3f), dpi(3f), dpi(3f), dpi(3f)) })
+            }, LinearLayout.LayoutParams(0, -1, 1f).apply { setMargins(dpi(3f), dpi(3f), dpi(3f), dpi(3f)) })
         }
         dialog = AlertDialog.Builder(this, ua.touchbridge.R.style.Theme_TB_Dialog)
             .setTitle(tr("Клавиши", "Клавіші", "Keys") + " · " + osName(os))
@@ -656,6 +667,7 @@ class HidActivity : Base(), Hid.Listener, HidTrack.Ui {
     // ------------------------------------------------------------------ текст и голос
 
     private fun typeDialog() {
+        if (!ProGate.check(this, FreePro.F.TYPE_TEXT)) return
         val layout = prefs.hidLayout
         val box = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(dpi(20f), dpi(12f), dpi(20f), 0) }
         val input = EditText(this).apply { setTextColor(C.TEXT); hint = tr("Текст для компьютера", "Текст для комп'ютера", "Text for the computer") }
@@ -686,6 +698,7 @@ class HidActivity : Base(), Hid.Listener, HidTrack.Ui {
     private var speech: Speech? = null
 
     private fun dictate() {
+        if (!ProGate.check(this, FreePro.F.DICTATION)) return
         if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
             requestPermissions(arrayOf(Manifest.permission.RECORD_AUDIO), 2)
             return
@@ -730,10 +743,6 @@ class HidActivity : Base(), Hid.Listener, HidTrack.Ui {
         /** Название способа подключения для подсказок и настроек. */
         fun linkName(le: Boolean): String = if (le) tr("Bluetooth LE — компьютер сам находит телефон-мышь", "Bluetooth LE — комп'ютер сам знаходить телефон-мишу", "Bluetooth LE — the computer finds the phone as a mouse")
             else tr("Классический Bluetooth — для старых компьютеров и ТВ", "Класичний Bluetooth — для старих комп'ютерів і ТВ", "Classic Bluetooth — for older computers and TVs")
-
-        /** Клавиши без Pro: то, без чего не обойтись (Esc, Enter, стрелки). */
-        val FREE_KEYS = setOf(Computer.Key.ESC, Computer.Key.ENTER, Computer.Key.TAB, Computer.Key.BACKSPACE, Computer.Key.DELETE,
-            Computer.Key.UP, Computer.Key.DOWN, Computer.Key.LEFT, Computer.Key.RIGHT)
 
         /** Название действия жеста для подписей и списков. */
         fun actionName(a: Computer.A): String = when (a) {

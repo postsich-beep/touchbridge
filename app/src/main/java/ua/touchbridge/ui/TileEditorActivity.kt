@@ -19,13 +19,18 @@ import kotlin.math.abs
 
 /**
  * Сетка плиток для редактора. В верхней (на панели): нажатие — убрать, удержание и перетаскивание —
- * поменять порядок. В нижней (доступные): нажатие — добавить.
+ * поменять порядок. В нижней (доступные): нажатие — добавить. locked — без Pro: порядок не меняется,
+ * нажатие уходит в onTap (там — окно Pro).
  */
 class TileGridView(ctx: Context, private val active: Boolean) : View(ctx) {
     var items: MutableList<Act> = ArrayList()
         set(v) { field = v; requestLayout(); invalidate() }
     var onTap: (Act) -> Unit = {}
     var onReorder: () -> Unit = {}
+    var locked = false
+    /** Плитка из Pro (голос, ввод текста), а Pro нет — метка «Pro» в углу. */
+    var isLocked: (Act) -> Boolean = { false }
+    private val proBadge by lazy { ProBadge(context, C.CARD2) }
 
     private val d = resources.displayMetrics.density
     private val label = TextPaint(Paint.ANTI_ALIAS_FLAG).apply { color = C.TEXT; textSize = 11f * d; textAlign = Paint.Align.CENTER; typeface = Ui.bold }
@@ -69,7 +74,7 @@ class TileGridView(ctx: Context, private val active: Boolean) : View(ctx) {
             MotionEvent.ACTION_DOWN -> {
                 downX = e.x; downY = e.y
                 downIndex = indexAt(e.x, e.y).takeIf { it < items.size } ?: -1
-                if (active) postDelayed(longPress, 380)
+                if (active && !locked) postDelayed(longPress, 380)
             }
             MotionEvent.ACTION_MOVE -> {
                 if (dragIndex >= 0) {
@@ -127,21 +132,36 @@ class TileGridView(ctx: Context, private val active: Boolean) : View(ctx) {
             bg.style = Paint.Style.STROKE
             c.drawLine(r.right - 13.5f * d, r.top + 10 * d, r.right - 6.5f * d, r.top + 10 * d, bg)
             if (!active) c.drawLine(r.right - 10 * d, r.top + 6.5f * d, r.right - 10 * d, r.top + 13.5f * d, bg)
+            if (isLocked(a)) proBadge.draw(c, r.left + 6 * d + proBadge.width / 2, r.top + 6 * d + proBadge.height / 2)
         }
     }
 }
 
-/** Редактор плиток — как плитки в шторке телефона. Две панели: верхняя и нижняя (под большим пальцем). */
+/**
+ * Редактор плиток — как плитки в шторке телефона. Две панели: верхняя и нижняя (под большим пальцем).
+ * Свои плитки — Pro (FreePro.PAD_TILE_SETUP): без Pro редактор виден как есть, но нажатия открывают окно Pro;
+ * «Как было по умолчанию» работает и без Pro.
+ */
 class TileEditorActivity : Base() {
     private lateinit var top: TileGridView
     private lateinit var bottom: TileGridView
     private lateinit var free: TileGridView
     private lateinit var target: LinearLayout
     private var addToBottom = true
+    private var locked = false
+    /** Pro купили (или закончился пробный), пока редактор открыт, — собрать экран заново. */
+    private val proListener: () -> Unit = { if (locked != !ProGate.allowed(FreePro.F.PAD_TILE_SETUP)) recreate() }
+
+    override fun onStart() { super.onStart(); ua.touchbridge.store.Pro.listen(proListener) }
+    override fun onStop() { super.onStop(); ua.touchbridge.store.Pro.unlisten(proListener) }
+
+    /** Без Pro — открыть окно Pro и ничего не менять. */
+    private fun canEdit(): Boolean = !locked || ProGate.check(this, FreePro.F.PAD_TILE_SETUP)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         prefs.migrateTiles()
+        locked = !ProGate.allowed(FreePro.F.PAD_TILE_SETUP)
         val col = Ui.column(this)
         col.add(Ui.title(this, tr("Плитки", "Плитки", "Tiles")))
         col.add(Ui.caption(this, tr(
@@ -149,6 +169,8 @@ class TileEditorActivity : Base() {
             "Натисніть плитку, щоб прибрати або додати. Утримуйте й тягніть, щоб змінити порядок. У ряду до 6 плиток.",
             "Tap a tile to remove or add it. Hold and drag to reorder. Up to 6 tiles per row.",
         )), 6f)
+        if (locked) col.add(ProGate.row(this, FreePro.F.PAD_TILE_SETUP, "edit",
+            tr("Свои плитки — в Pro", "Свої плитки — у Pro", "Custom tiles are part of Pro"), null, null) {}, 8f)
         col.add(sectionTitle(tr("Верхняя панель", "Верхня панель", "Top bar")))
         top = TileGridView(this, true)
         col.add(top)
@@ -167,13 +189,16 @@ class TileEditorActivity : Base() {
         }, 18f)
         col.add(LinearLayout(this), 30f)
         setContentView(Ui.scroll(this, col))
-        top.onTap = { a -> prefs.tiles = prefs.tiles - a; load() }
+        for (g in listOf(top, bottom, free)) { g.locked = locked; g.isLocked = { a -> !ProGate.allowedAct(a) } }
+        top.onTap = { a -> if (canEdit()) { prefs.tiles = prefs.tiles - a; load() } }
         top.onReorder = { prefs.tiles = top.items.toList() }
-        bottom.onTap = { a -> prefs.bottomTiles = prefs.bottomTiles - a; load() }
+        bottom.onTap = { a -> if (canEdit()) { prefs.bottomTiles = prefs.bottomTiles - a; load() } }
         bottom.onReorder = { prefs.bottomTiles = bottom.items.toList() }
         free.onTap = { a ->
-            if (addToBottom) prefs.bottomTiles = prefs.bottomTiles + a else prefs.tiles = prefs.tiles + a
-            load()
+            if (canEdit()) {
+                if (addToBottom) prefs.bottomTiles = prefs.bottomTiles + a else prefs.tiles = prefs.tiles + a
+                load()
+            }
         }
         load()
     }
@@ -187,7 +212,7 @@ class TileEditorActivity : Base() {
                 gravity = Gravity.CENTER
                 minHeight = dpi(48f)
                 setPadding(dpi(16f), dpi(8f), dpi(16f), dpi(8f))
-                setOnClickListener { f() }
+                setOnClickListener { if (canEdit()) f() }
             }, LinearLayout.LayoutParams(-2, -2).apply { rightMargin = dpi(8f) })
         chip(tr("Добавлять вниз", "Додавати вниз", "Add to bottom"), addToBottom) { addToBottom = true; renderTarget() }
         chip(tr("Добавлять наверх", "Додавати нагору", "Add to top"), !addToBottom) { addToBottom = false; renderTarget() }

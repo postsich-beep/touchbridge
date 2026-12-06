@@ -5,6 +5,7 @@
 1. Install Too-Touch on both devices (any Android phone or tablet).\n2. On the one you want to control, choose “Screen” and enable the control service.\n3. On the other, choose “Touchpad” — it finds the screen over Bluetooth or Wi‑Fi.\n4. Enter the code shown on the screen. Next time just open the app on both.	1. Installa Too-Touch su entrambi i dispositivi (qualsiasi telefono o tablet Android).\n2. Su quello che vuoi controllare scegli «Schermo» e attiva il servizio di controllo.\n3. Sull'altro scegli «Touchpad»: troverà lo schermo tramite Bluetooth o Wi‑Fi.\n4. Inserisci il codice mostrato sullo schermo. Le volte successive basta aprire l'app su entrambi.
 2 fingers: short flick ↑↓ — one step, slide — content follows\nflick → — back · ← — forward · pinch — zoom	2 dita: scorrimento breve ↑↓ — un passo, trascina — il contenuto segue\nscorri → — indietro · ← — avanti · pizzica — zoom
 2 zones	2 zone
+3- and 4-finger gestures and pinch to zoom	Gesti con 3 e 4 dita e zoom con due dita
 3- and 4-finger gestures are in Pro	I gesti con 3 e 4 dita sono in Pro
 3- and 4-finger gestures · {0}	Gesti con 3 e 4 dita · {0}
 3- and 4-finger gestures — windows, desktops, apps	Gesti con 3 e 4 dita — finestre, desktop, app
@@ -102,6 +103,7 @@ Couldn't start Bluetooth mouse mode ({0}).	Impossibile attivare la modalità mou
 Cursor size	Dimensione cursore
 Cursor smoothing	Fluidità del cursore
 Cursor speed	Velocità cursore
+Custom tiles are part of Pro	I riquadri personalizzati sono in Pro
 Cut	Taglia
 Dark pad, minimum brightness	Touchpad scuro, luminosità minima
 Default	Predefinito
@@ -129,6 +131,7 @@ Enter the code on the remote	Inserisci il codice sul telecomando
 Enter the code on the touchpad	Inserisci il codice sul touchpad
 Entries: {0}. Nothing personal: no text, codes or addresses	Voci: {0}. Niente di personale: niente testo, codici o indirizzi
 Error	Errore
+Everything already works. If you like it, buy Pro to keep it forever.	Funziona già tutto. Se ti piace, acquista Pro e tienilo per sempre.
 Everything is hidden, the remote still works. Tap 👁 in the corner to show it	Tutto è nascosto, il telecomando funziona comunque. Tocca 👁 nell'angolo per mostrarlo
 FEED	FEED
 Fast	Veloce
@@ -140,6 +143,7 @@ Find Too-Touch → On → Allow, then press Back	Trova Too-Touch → Attiva → 
 Find Too-Touch → “Unrestricted”	Trova Too-Touch → «Senza restrizioni»
 Find a screen to control	Trova uno schermo da controllare
 Find another…	Trova un altro…
+Fine-tuning: acceleration, gestures, three-finger drag	Regolazioni fini: accelerazione, gesti, trascinamento con tre dita
 First tap a text field on the screen	Prima tocca un campo di testo sullo schermo
 Flick and let go — the page keeps gliding; a touch stops it	Scorri e lascia — la pagina continua a scorrere; un tocco la ferma
 Flip the page to the left	Sfoglia la pagina a sinistra
@@ -149,6 +153,8 @@ Forget this remote? It will need a code to connect again.	Dimenticare questo tel
 Forget this screen? A code will be needed to connect again.	Rimuovere questo schermo? Per ricollegarlo servirà un codice.
 Forget this touchpad? It will need a code to connect again.	Rimuovere questo touchpad? Per ricollegarlo servirà un codice.
 Forward	Avanti
+Free forever: pointer, click and right click, scrolling, one computer and the remote's main buttons.	Gratis per sempre: puntatore, clic e clic destro, scorrimento, un computer e i tasti principali del telecomando.
+Free version	Versione gratuita
 Gentle	Leggera
 Gesture hints	Suggerimenti sui gesti
 Gestures	Gesti
@@ -178,6 +184,7 @@ Keyboard	Tastiera
 Keyboard layout	Layout tastiera
 Keyboard layout on the computer	Layout della tastiera sul computer
 Keyboard layout on the computer: {0} (tap to change)	Layout della tastiera sul computer: {0} (tocca per cambiarlo)
+Keyboard, shortcuts and voice typing	Tastiera, scorciatoie e dettatura vocale
 Keys	Tasti
 Lab	Sperimentale
 Language	Lingua
@@ -296,6 +303,8 @@ Prev track	Brano prec.
 Previous track	Brano precedente
 Privacy policy	Informativa sulla privacy
 Pro is on. Thank you!	Pro è attivo. Grazie!
+Pro trial: last day	Prova di Pro: ultimo giorno
+Pro trial: {0} days left	Prova di Pro: ancora {0} giorni
 Quick set.	Imp. rapide
 Ready	Pronto
 Recents	Recenti
@@ -313,6 +322,7 @@ Remote rotation	Rotazione del telecomando
 Remote screen off — volume keys flip the feed	Schermo del telecomando spento — i tasti volume scorrono il feed
 Remote screen off: the volume keys flip the feed	Schermo del telecomando spento: i tasti volume scorrono il feed
 Remote volume keys	Tasti volume del telecomando
+Remote: voice, text input and your own tiles	Telecomando: voce, inserimento di testo e riquadri personalizzati
 Reopen tab	Riapri scheda
 Reset to default	Ripristina predefiniti
 Restore	Ripristina
@@ -346,6 +356,7 @@ Service is off	Servizio disattivato
 Service stopped	Servizio interrotto
 Settings	Impostazioni
 Setup	Configurazione
+Several computers	Più computer
 Shortcuts: copy, paste, tabs, screenshot	Scorciatoie: copia, incolla, schede, screenshot
 Show desktop	Mostra desktop
 Show taps	Mostra tocchi
@@ -354,6 +365,7 @@ Skipped characters: {0} — not on the computer's layout	Caratteri saltati: {0} 
 Slow	Lenta
 Small	Piccolo
 Smooth	Fluido
+Smooth momentum scrolling	Scorrimento fluido con inerzia
 So the link doesn't fall asleep with the screen off (Xiaomi: also Autostart and No restrictions)	Così la connessione non si addormenta a schermo spento (Xiaomi: anche «Avvio automatico» e «Nessuna restrizione»)
 So the system does not put the link to sleep	Così il sistema non sospende la connessione
 Sound	Audio
@@ -493,6 +505,7 @@ You have the latest version	Hai già l'ultima versione
 Your phone as a Bluetooth trackpad and keyboard	Il telefono come trackpad e tastiera Bluetooth
 Your phone as a Bluetooth trackpad and keyboard for a computer, Mac or TV	Il telefono come trackpad e tastiera Bluetooth per computer, Mac o TV
 Your phone becomes a trackpad and keyboard for a computer, Mac or TV. Nothing to install there.	Il telefono diventa trackpad e tastiera per computer, Mac o TV. Lì non serve installare nulla.
+Your trial has ended — the basics stay free.	La prova è finita: le funzioni di base restano gratuite.
 a picture of the screen, only while Mini screen is on;	un'immagine dello schermo, solo mentre il Mini schermo è attivo;
 auto	auto
 checking…	verifica…

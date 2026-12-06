@@ -5,6 +5,7 @@
 1. Install Too-Touch on both devices (any Android phone or tablet).\n2. On the one you want to control, choose “Screen” and enable the control service.\n3. On the other, choose “Touchpad” — it finds the screen over Bluetooth or Wi‑Fi.\n4. Enter the code shown on the screen. Next time just open the app on both.	1. दोनों डिवाइस पर Too-Touch इंस्टॉल करें (कोई भी Android फ़ोन या टैबलेट)।\n2. जिस डिवाइस को कंट्रोल करना है, उस पर “स्क्रीन” चुनें और कंट्रोल सेवा चालू करें।\n3. दूसरे पर “टचपैड” चुनें — वह Bluetooth या Wi‑Fi से स्क्रीन ढूंढ लेगा।\n4. स्क्रीन पर दिखा कोड डालें। अगली बार बस दोनों पर ऐप खोलें।
 2 fingers: short flick ↑↓ — one step, slide — content follows\nflick → — back · ← — forward · pinch — zoom	2 उंगलियां: छोटी फ़्लिक ↑↓ — एक कदम, खिसकाएं — कॉन्टेंट साथ चलेगा\nफ़्लिक → — वापस · ← — आगे · पिंच — ज़ूम
 2 zones	2 ज़ोन
+3- and 4-finger gestures and pinch to zoom	3 और 4 उंगलियों के जेस्चर और पिंच करके ज़ूम
 3- and 4-finger gestures are in Pro	3 और 4 उंगलियों वाले जेस्चर Pro में हैं
 3- and 4-finger gestures · {0}	3 और 4 उंगलियों वाले जेस्चर · {0}
 3- and 4-finger gestures — windows, desktops, apps	3 और 4 उंगलियों वाले जेस्चर — विंडो, डेस्कटॉप, ऐप
@@ -102,6 +103,7 @@ Couldn't start Bluetooth mouse mode ({0}).	Bluetooth माउस मोड श�
 Cursor size	कर्सर का साइज़
 Cursor smoothing	कर्सर की स्मूदनेस
 Cursor speed	कर्सर की स्पीड
+Custom tiles are part of Pro	अपनी टाइलें Pro में हैं
 Cut	कट
 Dark pad, minimum brightness	डार्क पैड, सबसे कम चमक
 Default	डिफ़ॉल्ट
@@ -129,6 +131,7 @@ Enter the code on the remote	रिमोट पर कोड डालें
 Enter the code on the touchpad	टचपैड पर कोड डालें
 Entries: {0}. Nothing personal: no text, codes or addresses	प्रविष्टियाँ: {0}। कुछ भी निजी नहीं: न टेक्स्ट, न कोड, न पते
 Error	गड़बड़ी
+Everything already works. If you like it, buy Pro to keep it forever.	सब कुछ पहले से काम कर रहा है। पसंद आए तो Pro खरीदें — यह हमेशा के लिए आपका रहेगा।
 Everything is hidden, the remote still works. Tap 👁 in the corner to show it	सब कुछ छिप गया है, रिमोट काम करता रहेगा। दिखाने के लिए कोने में 👁 पर टैप करें
 FEED	फ़ीड
 Fast	तेज़
@@ -140,6 +143,7 @@ Find Too-Touch → On → Allow, then press Back	Too-Touch ढूंढें �
 Find Too-Touch → “Unrestricted”	Too-Touch ढूंढें → “कोई पाबंदी नहीं”
 Find a screen to control	कंट्रोल करने के लिए स्क्रीन खोजें
 Find another…	दूसरी खोजें…
+Fine-tuning: acceleration, gestures, three-finger drag	बारीक सेटिंग्स: एक्सेलरेशन, जेस्चर, तीन उंगलियों से ड्रैग
 First tap a text field on the screen	पहले स्क्रीन पर किसी टेक्स्ट फ़ील्ड पर टैप करें
 Flick and let go — the page keeps gliding; a touch stops it	फ़्लिक करके छोड़ दें — पेज खिसकता रहेगा; छूने पर रुक जाएगा
 Flip the page to the left	पेज बाईं ओर पलटें
@@ -149,6 +153,8 @@ Forget this remote? It will need a code to connect again.	यह रिमोट
 Forget this screen? A code will be needed to connect again.	इस स्क्रीन को भूल जाएं? दोबारा कनेक्ट करने के लिए कोड चाहिए होगा।
 Forget this touchpad? It will need a code to connect again.	इस टचपैड को भूल जाएं? दोबारा कनेक्ट करने के लिए कोड चाहिए होगा।
 Forward	आगे
+Free forever: pointer, click and right click, scrolling, one computer and the remote's main buttons.	हमेशा के लिए मुफ़्त: पॉइंटर, क्लिक और राइट क्लिक, स्क्रॉलिंग, एक कंप्यूटर और रिमोट के मुख्य बटन।
+Free version	मुफ़्त वर्शन
 Gentle	हल्का
 Gesture hints	जेस्चर के संकेत
 Gestures	जेस्चर
@@ -178,6 +184,7 @@ Keyboard	कीबोर्ड
 Keyboard layout	कीबोर्ड लेआउट
 Keyboard layout on the computer	कंप्यूटर पर कीबोर्ड लेआउट
 Keyboard layout on the computer: {0} (tap to change)	कंप्यूटर पर कीबोर्ड लेआउट: {0} (बदलने के लिए टैप करें)
+Keyboard, shortcuts and voice typing	कीबोर्ड, शॉर्टकट और आवाज़ से टाइपिंग
 Keys	कीज़
 Lab	लैब
 Language	भाषा
@@ -296,6 +303,8 @@ Prev track	पिछला ट्रैक
 Previous track	पिछला ट्रैक
 Privacy policy	निजता नीति
 Pro is on. Thank you!	Pro चालू है। धन्यवाद!
+Pro trial: last day	Pro ट्रायल: आखिरी दिन
+Pro trial: {0} days left	Pro ट्रायल: {0} दिन बाकी
 Quick set.	फटाफट सेटिंग
 Ready	तैयार
 Recents	हाल के ऐप
@@ -313,6 +322,7 @@ Remote rotation	रिमोट का रोटेशन
 Remote screen off — volume keys flip the feed	रिमोट की स्क्रीन बंद — वॉल्यूम बटन से फ़ीड बदलें
 Remote screen off: the volume keys flip the feed	रिमोट की स्क्रीन बंद: वॉल्यूम बटन से फ़ीड बदलें
 Remote volume keys	रिमोट के वॉल्यूम बटन
+Remote: voice, text input and your own tiles	रिमोट: आवाज़, टेक्स्ट इनपुट और अपनी टाइलें
 Reopen tab	टैब फिर से खोलें
 Reset to default	डिफ़ॉल्ट पर रीसेट करें
 Restore	रीस्टोर करें
@@ -346,6 +356,7 @@ Service is off	सेवा बंद है
 Service stopped	सेवा रुक गई
 Settings	सेटिंग
 Setup	सेटअप
+Several computers	कई कंप्यूटर
 Shortcuts: copy, paste, tabs, screenshot	शॉर्टकट: कॉपी, पेस्ट, टैब, स्क्रीनशॉट
 Show desktop	डेस्कटॉप दिखाएं
 Show taps	टैप दिखाएं
@@ -354,6 +365,7 @@ Skipped characters: {0} — not on the computer's layout	छोड़े गए 
 Slow	धीमी
 Small	छोटा
 Smooth	स्मूद
+Smooth momentum scrolling	मोमेंटम के साथ स्मूद स्क्रॉलिंग
 So the link doesn't fall asleep with the screen off (Xiaomi: also Autostart and No restrictions)	ताकि स्क्रीन बंद होने पर कनेक्शन स्लीप में न जाए (Xiaomi: साथ में “ऑटोस्टार्ट” और “कोई प्रतिबंध नहीं”)
 So the system does not put the link to sleep	ताकि सिस्टम कनेक्शन को स्लीप में न भेजे
 Sound	म्यूट
@@ -493,6 +505,7 @@ You have the latest version	आपके पास सबसे नया वर
 Your phone as a Bluetooth trackpad and keyboard	आपका फ़ोन, Bluetooth ट्रैकपैड और कीबोर्ड के रूप में
 Your phone as a Bluetooth trackpad and keyboard for a computer, Mac or TV	आपका फ़ोन, कंप्यूटर, Mac या TV के लिए Bluetooth ट्रैकपैड और कीबोर्ड के रूप में
 Your phone becomes a trackpad and keyboard for a computer, Mac or TV. Nothing to install there.	आपका फ़ोन कंप्यूटर, Mac या TV के लिए ट्रैकपैड और कीबोर्ड बन जाता है। वहां कुछ भी इंस्टॉल नहीं करना पड़ता।
+Your trial has ended — the basics stay free.	ट्रायल खत्म हो गया — बुनियादी फ़ीचर मुफ़्त रहेंगे।
 a picture of the screen, only while Mini screen is on;	स्क्रीन की तस्वीर, सिर्फ़ तब जब “मिनी स्क्रीन” चालू हो;
 auto	ऑटो
 checking…	जांच हो रही है…

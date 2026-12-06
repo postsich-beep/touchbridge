@@ -5,6 +5,7 @@
 1. Install Too-Touch on both devices (any Android phone or tablet).\n2. On the one you want to control, choose “Screen” and enable the control service.\n3. On the other, choose “Touchpad” — it finds the screen over Bluetooth or Wi‑Fi.\n4. Enter the code shown on the screen. Next time just open the app on both.	1. 在兩台裝置上安裝 Too-Touch（任何 Android 手機或平板電腦皆可）。\n2. 在要控制的裝置上選擇「螢幕」，並開啟控制服務。\n3. 在另一台裝置上選擇「觸控板」— 它會透過 Bluetooth 或 Wi‑Fi 找到螢幕端。\n4. 輸入螢幕上顯示的配對碼。下次只要在兩台裝置上開啟應用程式即可。
 2 fingers: short flick ↑↓ — one step, slide — content follows\nflick → — back · ← — forward · pinch — zoom	雙指：快速短滑 ↑↓ — 捲動一步，慢慢滑動 — 內容跟著移動\n快滑 → — 返回 · ← — 前進 · 雙指開合 — 縮放
 2 zones	雙區
+3- and 4-finger gestures and pinch to zoom	三指和四指手勢以及雙指開合縮放
 3- and 4-finger gestures are in Pro	三指和四指手勢是 Pro 功能
 3- and 4-finger gestures · {0}	三指和四指手勢 · {0}
 3- and 4-finger gestures — windows, desktops, apps	三指和四指手勢 — 視窗、桌面、應用程式
@@ -102,6 +103,7 @@ Couldn't start Bluetooth mouse mode ({0}).	無法啟動 Bluetooth 滑鼠模式�
 Cursor size	游標大小
 Cursor smoothing	游標平滑處理
 Cursor speed	游標速度
+Custom tiles are part of Pro	自訂圖塊是 Pro 功能
 Cut	剪下
 Dark pad, minimum brightness	觸控板變暗，亮度調到最低
 Default	預設
@@ -129,6 +131,7 @@ Enter the code on the remote	請在遙控器上輸入代碼
 Enter the code on the touchpad	請在觸控板上輸入配對碼
 Entries: {0}. Nothing personal: no text, codes or addresses	記錄：{0} 筆。不含個人資料：沒有文字、代碼或位址
 Error	錯誤
+Everything already works. If you like it, buy Pro to keep it forever.	所有功能現在都能用。喜歡的話，購買 Pro 即可永久使用。
 Everything is hidden, the remote still works. Tap 👁 in the corner to show it	所有內容都已隱藏，遙控器仍可正常使用。輕觸角落的 👁 即可重新顯示
 FEED	短影音
 Fast	快
@@ -140,6 +143,7 @@ Find Too-Touch → On → Allow, then press Back	找到 Too-Touch → 開啟 →
 Find Too-Touch → “Unrestricted”	找到 Too-Touch → 「不受限制」
 Find a screen to control	尋找要控制的螢幕
 Find another…	尋找其他螢幕…
+Fine-tuning: acceleration, gestures, three-finger drag	細部設定：加速、手勢、三指拖移
 First tap a text field on the screen	請先輕觸螢幕端的文字欄位
 Flick and let go — the page keeps gliding; a touch stops it	快速滑動後放開 — 頁面會繼續滑行；輕觸即可停止
 Flip the page to the left	向左翻頁
@@ -149,6 +153,8 @@ Forget this remote? It will need a code to connect again.	要忘記這個遙控�
 Forget this screen? A code will be needed to connect again.	要移除這個螢幕嗎？之後需要配對碼才能重新連線。
 Forget this touchpad? It will need a code to connect again.	要移除這個觸控板嗎？之後需要配對碼才能重新連線。
 Forward	前進
+Free forever: pointer, click and right click, scrolling, one computer and the remote's main buttons.	永久免費：指標、點擊和右鍵點擊、捲動、一台電腦以及遙控器的主要按鈕。
+Free version	免費版
 Gentle	輕微
 Gesture hints	手勢提示
 Gestures	手勢
@@ -178,6 +184,7 @@ Keyboard	鍵盤
 Keyboard layout	鍵盤配置
 Keyboard layout on the computer	電腦的鍵盤配置
 Keyboard layout on the computer: {0} (tap to change)	電腦的鍵盤配置：{0}（輕觸即可變更）
+Keyboard, shortcuts and voice typing	鍵盤、快速鍵和語音輸入
 Keys	按鍵
 Lab	實驗功能
 Language	語言
@@ -296,6 +303,8 @@ Prev track	上一首
 Previous track	上一首
 Privacy policy	隱私權政策
 Pro is on. Thank you!	Pro 已開啟，感謝您的支持！
+Pro trial: last day	Pro 試用：最後一天
+Pro trial: {0} days left	Pro 試用：還剩 {0} 天
 Quick set.	快速設定
 Ready	就緒
 Recents	最近使用
@@ -313,6 +322,7 @@ Remote rotation	遙控器旋轉
 Remote screen off — volume keys flip the feed	遙控器關閉螢幕 — 音量鍵切換影片
 Remote screen off: the volume keys flip the feed	遙控器螢幕已關閉：音量鍵可切換影片
 Remote volume keys	遙控器音量鍵
+Remote: voice, text input and your own tiles	遙控器：語音、文字輸入和自訂圖塊
 Reopen tab	重新開啟分頁
 Reset to default	還原預設值
 Restore	還原購買
@@ -346,6 +356,7 @@ Service is off	服務已關閉
 Service stopped	服務已停止
 Settings	設定
 Setup	準備工作
+Several computers	多台電腦
 Shortcuts: copy, paste, tabs, screenshot	快速鍵：複製、貼上、分頁、螢幕截圖
 Show desktop	顯示桌面
 Show taps	顯示輕觸位置
@@ -354,6 +365,7 @@ Skipped characters: {0} — not on the computer's layout	已略過 {0} 個字元
 Slow	慢
 Small	小
 Smooth	平滑
+Smooth momentum scrolling	具慣性的流暢捲動
 So the link doesn't fall asleep with the screen off (Xiaomi: also Autostart and No restrictions)	避免關閉螢幕時連線進入休眠（Xiaomi：另需開啟「自動啟動」並設為「無限制」）
 So the system does not put the link to sleep	避免系統讓連線進入休眠
 Sound	靜音
@@ -493,6 +505,7 @@ You have the latest version	已是最新版本
 Your phone as a Bluetooth trackpad and keyboard	將手機當作 Bluetooth 觸控板和鍵盤
 Your phone as a Bluetooth trackpad and keyboard for a computer, Mac or TV	將手機當作電腦、Mac 或電視的 Bluetooth 觸控板和鍵盤
 Your phone becomes a trackpad and keyboard for a computer, Mac or TV. Nothing to install there.	手機會變成電腦、Mac 或電視的觸控板和鍵盤，對方無需安裝任何東西。
+Your trial has ended — the basics stay free.	試用已結束——基本功能仍然免費。
 a picture of the screen, only while Mini screen is on;	螢幕畫面，僅在「迷你螢幕」開啟時讀取；
 auto	自動
 checking…	正在檢查…

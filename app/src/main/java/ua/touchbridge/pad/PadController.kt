@@ -9,6 +9,8 @@ import ua.touchbridge.core.Gest
 import ua.touchbridge.core.Out
 import ua.touchbridge.core.P
 import ua.touchbridge.core.Prefs
+import ua.touchbridge.store.Pro
+import ua.touchbridge.ui.FreePro
 import kotlin.math.hypot
 
 /** Куда отправлять распознанные жесты: экран TouchBridge или Bluetooth-мышь (HID). */
@@ -157,7 +159,8 @@ class PadController(ctx: Context, private val prefs: Prefs, var sink: Sink, priv
         val v = hypot(dx, dy) / dt // dp/мс
         if (dtMs > 80) vSmooth = v else vSmooth += (v - vSmooth) * (dt / 45f).coerceAtMost(1f)
         val boost = ((vSmooth - 0.12f) / 0.5f).coerceIn(0f, 2.5f)
-        val g = prefs.speed * (1f + prefs.accel * boost)
+        // ускорение — тонкая настройка (Pro); без Pro — стандартное, курсор такой же плавный
+        val g = prefs.speed * (1f + FreePro.padAccel(Pro.unlocked, prefs.accel) * boost)
         sentX += dx * g; sentY += dy * g
         sink.move(dx * g, dy * g)
     }
@@ -205,7 +208,8 @@ class PadController(ctx: Context, private val prefs: Prefs, var sink: Sink, priv
 
     override fun pinch(scale: Float) = sink.pinch(scale)
 
-    override fun gesture(g: Gest) = run(prefs.gesture(g))
+    /** Свои действия жестов — Pro; без него — стандартные. */
+    override fun gesture(g: Gest) = run(FreePro.padGesture(Pro.unlocked, prefs.gesture(g), g.default))
 
     /** Режим «Свайпы»: точка тачпада — та же точка экрана. */
     override fun direct(phase: Int, x: Float, y: Float) {

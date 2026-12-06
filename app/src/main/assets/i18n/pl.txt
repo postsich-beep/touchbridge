@@ -5,6 +5,7 @@
 1. Install Too-Touch on both devices (any Android phone or tablet).\n2. On the one you want to control, choose “Screen” and enable the control service.\n3. On the other, choose “Touchpad” — it finds the screen over Bluetooth or Wi‑Fi.\n4. Enter the code shown on the screen. Next time just open the app on both.	1. Zainstaluj Too-Touch na obu urządzeniach (dowolny telefon lub tablet z Androidem).\n2. Na tym, którym chcesz sterować, wybierz „Ekran” i włącz usługę sterowania.\n3. Na drugim wybierz „Touchpad” — znajdzie ekran przez Bluetooth lub Wi‑Fi.\n4. Wpisz kod pokazany na ekranie. Następnym razem wystarczy otworzyć aplikację na obu.
 2 fingers: short flick ↑↓ — one step, slide — content follows\nflick → — back · ← — forward · pinch — zoom	2 palce: krótkie machnięcie ↑↓ — jeden krok, przesuwanie — treść podąża za palcami\nmachnięcie → — wstecz · ← — dalej · szczypanie — powiększenie
 2 zones	2 strefy
+3- and 4-finger gestures and pinch to zoom	Gesty 3 i 4 palcami oraz powiększanie szczypaniem
 3- and 4-finger gestures are in Pro	Gesty 3 i 4 palcami są w Pro
 3- and 4-finger gestures · {0}	Gesty 3 i 4 palcami · {0}
 3- and 4-finger gestures — windows, desktops, apps	Gesty 3 i 4 palcami — okna, pulpity, aplikacje
@@ -102,6 +103,7 @@ Couldn't start Bluetooth mouse mode ({0}).	Nie udało się włączyć trybu mysz
 Cursor size	Rozmiar kursora
 Cursor smoothing	Płynność kursora
 Cursor speed	Szybkość kursora
+Custom tiles are part of Pro	Własne kafelki są w Pro
 Cut	Wytnij
 Dark pad, minimum brightness	Ciemny touchpad, minimalna jasność
 Default	Domyślne
@@ -129,6 +131,7 @@ Enter the code on the remote	Wpisz kod na pilocie
 Enter the code on the touchpad	Wpisz kod na touchpadzie
 Entries: {0}. Nothing personal: no text, codes or addresses	Wpisy: {0}. Nic osobistego: bez tekstu, kodów i adresów
 Error	Błąd
+Everything already works. If you like it, buy Pro to keep it forever.	Wszystko już działa. Jeśli Ci się spodoba, kup Pro i zachowaj je na zawsze.
 Everything is hidden, the remote still works. Tap 👁 in the corner to show it	Wszystko ukryte, pilot nadal działa. Dotknij 👁 w rogu, aby to pokazać
 FEED	FEED
 Fast	Szybko
@@ -140,6 +143,7 @@ Find Too-Touch → On → Allow, then press Back	Znajdź Too-Touch → Wł. → 
 Find Too-Touch → “Unrestricted”	Znajdź Too-Touch → „Bez ograniczeń”
 Find a screen to control	Znajdź ekran do sterowania
 Find another…	Znajdź inny…
+Fine-tuning: acceleration, gestures, three-finger drag	Precyzyjne ustawienia: przyspieszenie, gesty, przeciąganie trzema palcami
 First tap a text field on the screen	Najpierw dotknij pola tekstowego na ekranie
 Flick and let go — the page keeps gliding; a touch stops it	Machnij i puść — strona sunie dalej; dotknięcie ją zatrzymuje
 Flip the page to the left	Przewróć stronę w lewo
@@ -149,6 +153,8 @@ Forget this remote? It will need a code to connect again.	Zapomnieć tego pilota
 Forget this screen? A code will be needed to connect again.	Zapomnieć ten ekran? Ponowne połączenie będzie wymagać kodu.
 Forget this touchpad? It will need a code to connect again.	Zapomnieć ten touchpad? Ponowne połączenie będzie wymagać kodu.
 Forward	Dalej
+Free forever: pointer, click and right click, scrolling, one computer and the remote's main buttons.	Bezpłatnie na zawsze: wskaźnik, kliknięcie i prawy klik, przewijanie, jeden komputer i główne przyciski pilota.
+Free version	Wersja bezpłatna
 Gentle	Łagodne
 Gesture hints	Podpowiedzi gestów
 Gestures	Gesty
@@ -178,6 +184,7 @@ Keyboard	Klawiatura
 Keyboard layout	Układ klawiatury
 Keyboard layout on the computer	Układ klawiatury na komputerze
 Keyboard layout on the computer: {0} (tap to change)	Układ klawiatury na komputerze: {0} (dotknij, aby zmienić)
+Keyboard, shortcuts and voice typing	Klawiatura, skróty i pisanie głosem
 Keys	Klawisze
 Lab	Eksperymenty
 Language	Język
@@ -296,6 +303,8 @@ Prev track	Poprz. utwór
 Previous track	Poprzedni utwór
 Privacy policy	Polityka prywatności
 Pro is on. Thank you!	Pro jest włączone. Dziękujemy!
+Pro trial: last day	Próbny Pro: ostatni dzień
+Pro trial: {0} days left	Próbny Pro: zostało dni: {0}
 Quick set.	Szybkie ust.
 Ready	Gotowy
 Recents	Ostatnie
@@ -313,6 +322,7 @@ Remote rotation	Obracanie pilota
 Remote screen off — volume keys flip the feed	Ekran pilota wyłączony — przyciski głośności przewijają feed
 Remote screen off: the volume keys flip the feed	Ekran pilota wyłączony: przyciski głośności przewijają feed
 Remote volume keys	Przyciski głośności pilota
+Remote: voice, text input and your own tiles	Pilot: głos, wpisywanie tekstu i własne kafelki
 Reopen tab	Przywróć kartę
 Reset to default	Przywróć domyślne
 Restore	Przywróć
@@ -346,6 +356,7 @@ Service is off	Usługa wyłączona
 Service stopped	Usługa zatrzymana
 Settings	Ustawienia
 Setup	Konfiguracja
+Several computers	Kilka komputerów
 Shortcuts: copy, paste, tabs, screenshot	Skróty: kopiuj, wklej, karty, zrzut ekranu
 Show desktop	Pokaż pulpit
 Show taps	Pokazuj dotknięcia
@@ -354,6 +365,7 @@ Skipped characters: {0} — not on the computer's layout	Pominięte znaki: {0} �
 Slow	Wolno
 Small	Mały
 Smooth	Płynnie
+Smooth momentum scrolling	Płynne przewijanie z bezwładnością
 So the link doesn't fall asleep with the screen off (Xiaomi: also Autostart and No restrictions)	Aby połączenie nie zasypiało przy wyłączonym ekranie (Xiaomi: także „Autostart” i „Brak ograniczeń”)
 So the system does not put the link to sleep	Aby system nie usypiał połączenia
 Sound	Dźwięk
@@ -493,6 +505,7 @@ You have the latest version	Masz najnowszą wersję
 Your phone as a Bluetooth trackpad and keyboard	Telefon jako gładzik i klawiatura Bluetooth
 Your phone as a Bluetooth trackpad and keyboard for a computer, Mac or TV	Telefon jako gładzik i klawiatura Bluetooth dla komputera, Maca lub telewizora
 Your phone becomes a trackpad and keyboard for a computer, Mac or TV. Nothing to install there.	Telefon stanie się gładzikiem i klawiaturą dla komputera, Maca lub telewizora. Nic nie trzeba tam instalować.
+Your trial has ended — the basics stay free.	Okres próbny się skończył — podstawowe funkcje pozostają bezpłatne.
 a picture of the screen, only while Mini screen is on;	obraz ekranu, tylko gdy włączony jest Mini ekran;
 auto	auto
 checking…	sprawdzanie…

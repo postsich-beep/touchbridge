@@ -5,6 +5,7 @@
 1. Install Too-Touch on both devices (any Android phone or tablet).\n2. On the one you want to control, choose “Screen” and enable the control service.\n3. On the other, choose “Touchpad” — it finds the screen over Bluetooth or Wi‑Fi.\n4. Enter the code shown on the screen. Next time just open the app on both.	1. Installez Too-Touch sur les deux appareils (n'importe quel téléphone ou tablette Android).\n2. Sur celui à contrôler, choisissez « Écran » et activez le service de contrôle.\n3. Sur l'autre, choisissez « Pavé tactile » — il trouve l'écran via Bluetooth ou Wi‑Fi.\n4. Saisissez le code affiché sur l'écran. La prochaine fois, ouvrez simplement l'appli sur les deux.
 2 fingers: short flick ↑↓ — one step, slide — content follows\nflick → — back · ← — forward · pinch — zoom	2 doigts : petit glissement ↑↓ — un cran, glisser — le contenu suit\nglissement → — retour · ← — avancer · pincer — zoom
 2 zones	2 zones
+3- and 4-finger gestures and pinch to zoom	Gestes à 3 et 4 doigts et zoom par pincement
 3- and 4-finger gestures are in Pro	Les gestes à 3 et 4 doigts font partie de Pro
 3- and 4-finger gestures · {0}	Gestes à 3 et 4 doigts · {0}
 3- and 4-finger gestures — windows, desktops, apps	Gestes à 3 et 4 doigts — fenêtres, bureaux, applis
@@ -102,6 +103,7 @@ Couldn't start Bluetooth mouse mode ({0}).	Impossible d'activer le mode souris B
 Cursor size	Taille du curseur
 Cursor smoothing	Lissage du curseur
 Cursor speed	Vitesse du curseur
+Custom tiles are part of Pro	Les boutons personnalisés font partie de Pro
 Cut	Couper
 Dark pad, minimum brightness	Pavé sombre, luminosité minimale
 Default	Par défaut
@@ -129,6 +131,7 @@ Enter the code on the remote	Saisissez le code sur la télécommande
 Enter the code on the touchpad	Saisissez le code sur le pavé tactile
 Entries: {0}. Nothing personal: no text, codes or addresses	Entrées : {0}. Rien de personnel : ni texte, ni codes, ni adresses
 Error	Erreur
+Everything already works. If you like it, buy Pro to keep it forever.	Tout fonctionne déjà. Si ça vous plaît, achetez Pro pour le garder pour toujours.
 Everything is hidden, the remote still works. Tap 👁 in the corner to show it	Tout est masqué, la télécommande fonctionne toujours. Appuyez sur 👁 dans le coin pour tout réafficher
 FEED	FIL
 Fast	Rapide
@@ -140,6 +143,7 @@ Find Too-Touch → On → Allow, then press Back	Trouvez Too-Touch → Activer �
 Find Too-Touch → “Unrestricted”	Trouvez Too-Touch → « Sans restriction »
 Find a screen to control	Trouvez un écran à contrôler
 Find another…	En trouver un autre…
+Fine-tuning: acceleration, gestures, three-finger drag	Réglages fins : accélération, gestes, glisser à trois doigts
 First tap a text field on the screen	Appuyez d'abord sur un champ de texte à l'écran
 Flick and let go — the page keeps gliding; a touch stops it	Lancez et relâchez — la page continue de défiler ; un appui l'arrête
 Flip the page to the left	Tourner la page vers la gauche
@@ -149,6 +153,8 @@ Forget this remote? It will need a code to connect again.	Oublier cette téléco
 Forget this screen? A code will be needed to connect again.	Oublier cet écran ? Un code sera nécessaire pour le reconnecter.
 Forget this touchpad? It will need a code to connect again.	Oublier ce pavé tactile ? Un code sera nécessaire pour le reconnecter.
 Forward	Avancer
+Free forever: pointer, click and right click, scrolling, one computer and the remote's main buttons.	Gratuit pour toujours : pointeur, clic et clic droit, défilement, un ordinateur et les boutons principaux de la télécommande.
+Free version	Version gratuite
 Gentle	Douce
 Gesture hints	Indications de gestes
 Gestures	Gestes
@@ -178,6 +184,7 @@ Keyboard	Clavier
 Keyboard layout	Disposition du clavier
 Keyboard layout on the computer	Disposition du clavier sur l'ordinateur
 Keyboard layout on the computer: {0} (tap to change)	Disposition du clavier sur l'ordinateur : {0} (appuyez pour changer)
+Keyboard, shortcuts and voice typing	Clavier, raccourcis et saisie vocale
 Keys	Touches
 Lab	Expérimental
 Language	Langue
@@ -296,6 +303,8 @@ Prev track	Piste préc.
 Previous track	Piste précédente
 Privacy policy	Politique de confidentialité
 Pro is on. Thank you!	Pro est activé. Merci !
+Pro trial: last day	Essai Pro : dernier jour
+Pro trial: {0} days left	Essai Pro : encore {0} jours
 Quick set.	Régl. rapides
 Ready	Prêt
 Recents	Récents
@@ -313,6 +322,7 @@ Remote rotation	Rotation de la télécommande
 Remote screen off — volume keys flip the feed	Écran de la télécommande éteint — les touches de volume font défiler le fil
 Remote screen off: the volume keys flip the feed	Écran de la télécommande éteint : les touches de volume font défiler le fil
 Remote volume keys	Touches de volume de la télécommande
+Remote: voice, text input and your own tiles	Télécommande : voix, saisie de texte et boutons personnalisés
 Reopen tab	Rouvrir l'onglet
 Reset to default	Réinitialiser
 Restore	Restaurer
@@ -346,6 +356,7 @@ Service is off	Le service est désactivé
 Service stopped	Service arrêté
 Settings	Paramètres
 Setup	Préparation
+Several computers	Plusieurs ordinateurs
 Shortcuts: copy, paste, tabs, screenshot	Raccourcis : copier, coller, onglets, capture d'écran
 Show desktop	Afficher le bureau
 Show taps	Afficher les appuis
@@ -354,6 +365,7 @@ Skipped characters: {0} — not on the computer's layout	Caractères ignorés :
 Slow	Lente
 Small	Petit
 Smooth	Fluide
+Smooth momentum scrolling	Défilement fluide avec inertie
 So the link doesn't fall asleep with the screen off (Xiaomi: also Autostart and No restrictions)	Pour que la connexion ne se mette pas en veille écran éteint (Xiaomi : aussi Démarrage automatique et Aucune restriction)
 So the system does not put the link to sleep	Pour que le système ne mette pas la connexion en veille
 Sound	Son
@@ -493,6 +505,7 @@ You have the latest version	Vous avez la dernière version
 Your phone as a Bluetooth trackpad and keyboard	Votre téléphone comme trackpad et clavier Bluetooth
 Your phone as a Bluetooth trackpad and keyboard for a computer, Mac or TV	Votre téléphone comme trackpad et clavier Bluetooth pour un ordinateur, un Mac ou une TV
 Your phone becomes a trackpad and keyboard for a computer, Mac or TV. Nothing to install there.	Votre téléphone devient un trackpad et un clavier pour un ordinateur, un Mac ou une TV. Rien à installer dessus.
+Your trial has ended — the basics stay free.	L'essai est terminé — les fonctions de base restent gratuites.
 a picture of the screen, only while Mini screen is on;	une image de l'écran, uniquement quand le Mini-écran est activé ;
 auto	auto
 checking…	vérification…
