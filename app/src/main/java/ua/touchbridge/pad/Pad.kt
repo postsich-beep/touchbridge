@@ -392,9 +392,9 @@ object Pad {
                     1 -> setState(St.NEED_CODE, if (r.has()) trf("Неверный код, осталось попыток: {0}", "Невірний код, залишилось спроб: {0}", "Wrong code, attempts left: {0}", r.u8()) else msg)
                     2 -> setState(St.NEED_CODE, tr("Неверный код. На экране новый код", "Невірний код. На екрані новий код", "Wrong code. A new code is on the screen"))
                     3 -> { wanted = false; setState(St.FAILED, tr(
-                        "На экране откройте Too-Touch и нажмите «Подключить новую панель»",
-                        "На екрані відкрийте Too-Touch і натисніть «Підключити нову панель»",
-                        "On the screen device open Too-Touch and tap “Connect a new touchpad”",
+                        "На экране откройте Too-Touch и нажмите «Подключить новый пульт»",
+                        "На екрані відкрийте Too-Touch і натисніть «Підключити новий пульт»",
+                        "On the screen device open Too-Touch and tap “Connect a new remote”",
                     )); l.close("closed") }
                     else -> { wanted = false; setState(St.FAILED, msg); l.close("closed") }
                 }

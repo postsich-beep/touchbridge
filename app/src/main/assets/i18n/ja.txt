@@ -1,6 +1,7 @@
-# Too-Touch: английский текст TAB перевод (ja)
+# TouchBridge: английский текст TAB перевод (ja)
 \n\nPro: 3 fingers ↑ ↓ ← → — windows and desktops · 4 fingers — your own actions · pinch — zoom · three-finger tap — middle click	\n\nPro：3本指 ↑ ↓ ← → — ウインドウとデスクトップ · 4本指 — 自分で設定した操作 · ピンチ — ズーム · 3本指でタップ — 中クリック
 1 finger — pointer · tap — click\nTwo-finger tap — right click\nTwo fingers — scroll\nTap twice and slide — drag	1本指 — ポインタ · タップ — クリック\n2本指でタップ — 右クリック\n2本指 — スクロール\n2回タップしてスライド — ドラッグ
+1. Install Too-Touch on both devices (any Android phone or tablet).\n2. On the one you want to control, choose “Screen” and enable the control service.\n3. On the other, choose “Remote” — it finds the screen over Bluetooth or Wi‑Fi.\n4. Enter the code shown on the screen. Next time just open the app on both.	1. 両方の端末に Too-Touch をインストールします（Android のスマートフォンやタブレットならどれでも可）。\n2. 操作したい端末で「画面」を選び、操作サービスをオンにします。\n3. もう1台で「リモコン」を選ぶと、Bluetooth または Wi‑Fi で画面を見つけます。\n4. 画面に表示されたコードを入力します。次回からは両方でアプリを開くだけです。
 1. Install Too-Touch on both devices (any Android phone or tablet).\n2. On the one you want to control, choose “Screen” and enable the control service.\n3. On the other, choose “Touchpad” — it finds the screen over Bluetooth or Wi‑Fi.\n4. Enter the code shown on the screen. Next time just open the app on both.	1. 両方の端末に Too-Touch をインストールします（Android のスマートフォンやタブレットならどれでも可）。\n2. 操作したい端末で「画面」を選び、操作サービスをオンにします。\n3. もう1台で「タッチパッド」を選ぶと、Bluetooth または Wi‑Fi で画面を見つけます。\n4. 画面に表示されたコードを入力します。次回からは両方でアプリを開くだけです。
 2 fingers: short flick ↑↓ — one step, slide — content follows\nflick → — back · ← — forward · pinch — zoom	2本指：短くフリック ↑↓ — 1ステップ、スライド — 内容が指についてくる\nフリック → — 戻る · ← — 進む · ピンチ — ズーム
 2 zones	2ゾーン
@@ -18,6 +19,7 @@ Allow	許可
 Allow Too-Touch to control this device	Too-Touch にこの端末の操作を許可する
 Allow access to nearby devices — without it the phone can't act as a Bluetooth mouse.	付近のデバイスへのアクセスを許可してください。許可がないとスマートフォンを Bluetooth マウスとして使えません。
 Allow finding devices	デバイスの検出を許可
+Allowed remotes	許可したリモコン
 Allowed touchpads	許可済みのタッチパッド
 Also accept the pad on the same Wi‑Fi	同じ Wi‑Fi 上のパッドからの接続も受け付ける
 Another computer	別のパソコン
@@ -55,6 +57,7 @@ Click	クリック
 Clicks	クリック
 Close	閉じる
 Close tab	タブを閉じる
+Code for the remote	リモコン用のコード
 Code for the touchpad	タッチパッド用のコード
 Code from the screen	画面に表示されたコード
 Command	コマンド
@@ -62,6 +65,8 @@ Command not recognized	コマンドを認識できませんでした
 Commands work in English, Russian and Ukrainian: “back”, “louder”, “next video”, “open camera”	コマンドは英語、ロシア語、ウクライナ語で認識されます：「back」「louder」「next video」「open camera」
 Computer	パソコン
 Computer settings	パソコンの設定
+Computer trackpad	パソコン用トラックパッド
+Computer · opens “Computer trackpad”	パソコン ·「パソコン用トラックパッド」を開きます
 Computer · opens “Trackpad for a computer”	パソコン · 「パソコン用トラックパッド」を開きます
 Computer, Mac or TV	パソコン、Mac、テレビ
 Computers see this phone as “{0}”	パソコンからはこのスマートフォンが「{0}」として見えます
@@ -69,6 +74,7 @@ Confirm pairing on the phone and the computer	スマートフォンとパソコ�
 Confirm the installation in the system dialog	システムのダイアログでインストールを承認してください
 Confirm the request on the computer and on the phone (on the phone it may be in notifications)	パソコンとスマートフォンで要求を承認してください（スマートフォンでは通知に届くことがあります）
 Connect	接続
+Connect a new remote	新しいリモコンを接続
 Connect a new touchpad	新しいタッチパッドを接続
 Connect by IP	IP で接続
 Connected	接続済み
@@ -85,6 +91,7 @@ Content follows your fingers, like a Mac	Mac のように、内容が指の動�
 Control a phone or tablet from a distance. The second device becomes a touchpad and remote.	スマートフォンやタブレットを離れた場所から操作できます。もう1台の端末がタッチパッド兼リモコンになります。
 Control screen	操作する画面
 Control service	操作サービス
+Controls another phone	別のスマホを操作します
 Copy	コピー
 Could not open	開けませんでした
 Couldn't connect. Please try again	接続できませんでした。もう一度お試しください
@@ -103,6 +110,7 @@ Didn't work	うまくいきませんでした
 Different Too-Touch versions. Update the app on both devices	Too-Touch のバージョンが異なります。両方の端末でアプリを更新してください
 Dim screen	画面を暗く
 Disconnect	切断
+Disconnect the remote	リモコンを切断
 Disconnect the remote from “{0}”?	リモコンを「{0}」から切断しますか？
 Disconnect the touchpad	タッチパッドを切断
 Done	完了
@@ -114,6 +122,7 @@ E.g. “back”, “louder”, “next video”, “open camera”	例：「back
 Empty: repeat the gesture on the remote and come back	記録がありません。リモコンでジェスチャーを再現してから戻ってください
 Enabled	有効
 Enter needs Android 11+	Enter には Android 11 以降が必要です
+Enter the code on the remote	リモコンでコードを入力してください
 Enter the code on the touchpad	タッチパッドでコードを入力してください
 Error	エラー
 Everything is hidden, the remote still works. Tap 👁 in the corner to show it	すべて非表示になりましたが、リモコンは動作しています。表示するには隅の 👁 をタップしてください
@@ -132,6 +141,7 @@ Flick and let go — the page keeps gliding; a touch stops it	フリックして
 Flip the page to the left	ページを左へめくる
 Flip the page to the right	ページを右へめくる
 Forget	削除
+Forget this remote? It will need a code to connect again.	このリモコンを削除しますか？もう一度接続するにはコードが必要です。
 Forget this screen? A code will be needed to connect again.	この画面を削除しますか？再接続にはコードが必要になります。
 Forget this touchpad? It will need a code to connect again.	このタッチパッドを削除しますか？再接続にはコードが必要になります。
 Forward	進む
@@ -182,6 +192,7 @@ Long press — right click	長押しで右クリック
 Looking for screens nearby…	付近の画面を検索中…
 MOUSE	マウス
 Make the phone's screen as dim as possible (gestures still work); again — brightness as before	スマートフォンの画面をできるだけ暗くします（ジェスチャーは使えます）。もう一度押すと元の明るさに戻ります
+Make this device the remote	この端末をリモコンにする
 Make this device the screen	この端末を画面にする
 Make this device the touchpad	この端末をタッチパッドにする
 Make visible (2 min)	検出可能にする（2分）
@@ -221,6 +232,7 @@ No computer connected	パソコン未接続
 No internet for recognition. Download the offline language in Google settings	音声認識にはインターネット接続が必要です。Google の設定でオフライン用の言語をダウンロードしてください
 No microphone permission	マイクの権限がありません
 No speech recognition service. Install or enable the Google app	音声認識サービスがありません。Google アプリをインストールするか有効にしてください
+None yet. The first remote connects with a code.	まだありません。最初のリモコンはコードで接続します。
 None yet. The first touchpad connects with a code.	まだありません。最初のタッチパッドはコードで接続します。
 Normal	標準
 Not a phone?	スマートフォンではない場合
@@ -248,6 +260,7 @@ On the computer: Settings → Bluetooth & devices (Windows 10: Devices) → “A
 On the computer: Settings → Devices → “Add Bluetooth or other device” → Bluetooth (Windows 11: Bluetooth & devices → “Add device”)	パソコンで：設定 → デバイス →「Bluetooth またはその他のデバイスを追加する」→ Bluetooth（Windows 11：Bluetooth とデバイス →「デバイスの追加」）
 On the other device open Too-Touch → “Screen”. It shows its name and becomes visible. The screen will ask for a one-time code.	もう1台の端末で Too-Touch →「画面」を開いてください。端末名が表示され、検出可能になります。画面でワンタイムコードを求められます。
 On the phone the request may come as a notification — tap it. After that the computer connects by itself whenever you open this screen.	スマートフォンでは要求が通知で届くことがあります。通知をタップしてください。以後は、この画面を開くたびにパソコンが自動で接続します。
+On the screen device open Too-Touch and tap “Connect a new remote”	画面側の端末で Too-Touch を開き、「新しいリモコンを接続」をタップしてください
 On the screen device open Too-Touch and tap “Connect a new touchpad”	画面側の端末で Too-Touch を開き、「新しいタッチパッドを接続」をタップしてください
 One purchase, forever, on all your devices with this Google account.	一度購入すれば、この Google アカウントを使うすべての端末でずっとご利用いただけます。
 One-time purchase	買い切り
@@ -290,6 +303,7 @@ Redo	やり直し
 Refresh	再読み込み
 Remote	リモコン
 Remote Back key	リモコンの戻るボタン
+Remote connected	リモコンが接続されました
 Remote connected · {0}	リモコン接続中 · {0}
 Remote rotation	リモコンの向き
 Remote screen off — volume keys flip the feed	リモコンの画面オフ中も音量ボタンでフィードを送る
@@ -312,6 +326,7 @@ Screen not answering, retrying…	画面が応答しません。再試行中…
 Screen off	画面オフ
 Screen or trackpad for a computer	画面、またはパソコン用トラックパッド
 Screen picture on the pad (Android 11+)	パッドに画面の映像を表示（Android 11 以降）
+Screen picture on the remote (Android 11+)	リモコンに画面を表示（Android 11+）
 Screen — this zone is the screen\na touch lands where you touch\nswipe — scroll · tap — click\nhold — the finger stays on the screen	画面 — このゾーンがそのまま画面になる\n触れた位置がそのままタッチされる\nスワイプ — スクロール · タップ — クリック\nタッチしたまま — 画面上で指が押されたまま
 Screenshot	スクリーンショット
 Screenshot (Android 9+)	スクリーンショット（Android 9 以降）
@@ -370,6 +385,7 @@ Text	テキスト
 Text for the computer	パソコンに送るテキスト
 Text on the screen	画面のテキスト
 The Feed tile opens	「フィード」タイルで開くアプリ
+The accessibility service lets Too-Touch tap and scroll for you: move the cursor, click, scroll, type. Nothing goes to the internet — only to your remote.\n\nOpen Settings → Accessibility → Downloaded/Installed services → Too-Touch → On.\n\nIf the switch is greyed out (Android 13+): Settings → Apps → Too-Touch → ⋮ top right → “Allow restricted settings”, then enable the service again.	ユーザー補助サービスを使うと、Too-Touch があなたの代わりにタップやスクロールを行えます（カーソル移動、クリック、スクロール、文字入力）。データがインターネットに送られることはなく、やり取りするのはお使いのリモコンだけです。\n\n設定 → ユーザー補助 → ダウンロードしたアプリ/インストール済みサービス → Too-Touch → オン の順に開いてください。\n\nスイッチがグレー表示の場合（Android 13 以降）：設定 → アプリ → Too-Touch → 右上の ⋮ →「制限付き設定を許可」を選び、もう一度サービスをオンにしてください。
 The accessibility service lets Too-Touch tap and scroll for you: move the cursor, click, scroll, type. Nothing goes to the internet — only to your touchpad.\n\nOpen Settings → Accessibility → Downloaded/Installed services → Too-Touch → On.\n\nIf the switch is greyed out (Android 13+): Settings → Apps → Too-Touch → ⋮ top right → “Allow restricted settings”, then enable the service again.	ユーザー補助サービスを使うと、Too-Touch があなたの代わりにタップやスクロールを行えます（カーソル移動、クリック、スクロール、文字入力）。データがインターネットに送られることはなく、やり取りするのはお使いのタッチパッドだけです。\n\n設定 → ユーザー補助 → ダウンロードしたアプリ/インストール済みサービス → Too-Touch → オン の順に開いてください。\n\nスイッチがグレー表示の場合（Android 13 以降）：設定 → アプリ → Too-Touch → 右上の ⋮ →「制限付き設定を許可」を選び、もう一度サービスをオンにしてください。
 The address and port are shown on the Screen page (Wi‑Fi line).	アドレスとポートは「画面」ページ（Wi‑Fi の行）に表示されます。
 The computer connects by itself as soon as it is on and its Bluetooth works. It usually takes a few seconds.	パソコンの電源が入り Bluetooth が動いていれば、自動で接続します。通常は数秒です。
@@ -391,6 +407,7 @@ This device is not in Screen role	この端末は「画面」の役割になっ�
 This device will be controlled. Place it where it's easy to watch.	この端末が操作される側になります。見やすい場所に置いてください。
 This isn't a Too-Touch screen, or it is closed right now	Too-Touch の画面ではないか、現在閉じられています
 This phone does not support Bluetooth mouse mode ({0})	このスマートフォンは Bluetooth マウスモードに対応していません（{0}）
+This phone will be controlled	このスマホが操作されます
 This phone's Back = Back on the screen	このスマートフォンの「戻る」＝画面の「戻る」
 This phone's name: {0}	このスマートフォンの名前：{0}
 This phone's volume keys change the screen's volume	このスマートフォンの音量ボタンで画面側の音量を変更します
@@ -406,13 +423,14 @@ Tile labels	タイルのラベル
 Tile set and order	タイルの種類と並び順
 Tiles	タイル
 Tip	ヒント
-Top bar	上部バー
-Top tile rows	上部タイルの行数
 Too-Touch Pro — more gestures	Too-Touch Pro — さらに多くのジェスチャー
 Too-Touch updated to 	Too-Touch を更新しました： 
 Too-Touch uses the Accessibility Service to tap, swipe, scroll and type on this device — only on commands from your paired remote. It never acts on its own.	Too-Touch はユーザー補助サービスを使用して、この端末でタップ、スワイプ、スクロール、文字入力を行います。これはペア設定したリモコンからの指示があったときだけで、勝手に動作することはありません。
+Top bar	上部バー
+Top tile rows	上部タイルの行数
 Touchpad	タッチパッド
 Touchpad connected	タッチパッド接続中
+Trackpad and keyboard for Windows, Mac or TV. Nothing to install on the computer.	Windows、Mac、テレビ用のトラックパッドとキーボード。パソコンには何もインストール不要です。
 Trackpad for a computer	パソコン用トラックパッド
 Try again	再試行
 Try again and confirm the request on both screens.\n\nIf it fails again:\n1. On the computer, remove “{0}” and “Too-Touch” from Bluetooth devices, if listed.\n2. On the phone, unpair “{1}”, if paired.\n3. Add “Too-Touch” on the computer again.	もう一度試し、両方の画面で要求を承認してください。\n\nそれでも失敗する場合：\n1. パソコンの Bluetooth デバイスに「{0}」や「Too-Touch」があれば削除します。\n2. スマートフォンで「{1}」とペアリングされていれば解除します。\n3. パソコンで「Too-Touch」を追加し直します。
@@ -426,6 +444,7 @@ Turn on “Record gestures” first	先に「ジェスチャーを記録」を�
 Turn the screen off or on	画面をオフ/オンにする
 Turn the screen off — the volume keys will flip the feed	画面をオフにすると音量ボタンでフィードを送れます
 Two buttons in the top right corner, always visible:\n☀ — the phone's screen as dim as possible (gestures work); again — brightness as before\n👁 — hide everything on the remote: it stays on, gestures, volume and the link work, only ☀ and 👁 remain; tap 👁 to bring it all back\na dot by 👁: amber — reconnecting, red — no link\nlink lost — two long buzzes, back — one short	右上の2つのボタンは常に表示されます：\n☀ — スマートフォンの画面をできるだけ暗くする（ジェスチャーは使えます）。もう一度押すと元の明るさに戻る\n👁 — リモコンの表示をすべて隠す：画面はオンのままで、ジェスチャー・音量・接続も有効。☀ と 👁 だけが残り、👁 をタップすると元に戻る\n👁 の横の点：オレンジ — 再接続中、赤 — 未接続\n接続が切れると長い振動が2回、復帰すると短い振動が1回
+Two phones	スマホ2台で
 Two-finger flick left ←	2本指で左にフリック ←
 Two-finger flick right →	2本指で右にフリック →
 Two-finger tap	2本指でタップ
@@ -453,10 +472,12 @@ Volume keys flip the feed in ③	③ では音量ボタンでフィードを送�
 Volume up	音量を上げる
 Volume up — next video	音量アップで次の動画
 Volume {0} — next video	音量{0}で次の動画
+Waiting for the remote	リモコンを待っています
 Waiting for the touchpad	タッチパッドを待っています
 Waiting for “{0}”…	「{0}」を待っています…
 What is this device?	この端末の役割は？
 What it reads	読み取る情報
+What will this phone do?	このスマホで何をしますか？
 Where to scroll	スクロールする位置
 Window overview	ウインドウ一覧
 Windows may show its own notification about a new device “{0}” — then just click “Connect” in it.	Windows が新しいデバイス「{0}」の通知を自動で表示することがあります。その場合は通知の「接続」をクリックするだけです。

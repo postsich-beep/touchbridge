@@ -193,9 +193,9 @@ class ScreenServer(private val svc: ControlService) {
                     P.PAIR_REQ -> {
                         if (!ScreenHub.pairingOpen && prefs.pads.isNotEmpty()) {
                             link.send(P.PAIR_RESULT, Out().u8(RESULT_CLOSED).str(tr(
-                                "На экране откройте Too-Touch и нажмите «Подключить новую панель»",
-                                "На екрані відкрийте Too-Touch і натисніть «Підключити нову панель»",
-                                "On the screen device open Too-Touch and tap “Connect a new touchpad”",
+                                "На экране откройте Too-Touch и нажмите «Подключить новый пульт»",
+                                "На екрані відкрийте Too-Touch і натисніть «Підключити новий пульт»",
+                                "On the screen device open Too-Touch and tap “Connect a new remote”",
                             )).done())
                             return
                         }

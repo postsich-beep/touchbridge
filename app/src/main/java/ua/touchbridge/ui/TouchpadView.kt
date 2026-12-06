@@ -65,8 +65,9 @@ class TouchpadView(ctx: Context) : View(ctx) {
     /** Крупный номер режима (①②③) и короткое имя рядом. */
     var modeNumber = ""
         set(v) { field = v; invalidate() }
+    /** Имя режима рядом с номером — обычным регистром (без КАПСА), даже если пришло заглавными. */
     var modeLabel = ""
-        set(v) { field = v; invalidate() }
+        set(v) { field = ua.touchbridge.core.L.sentence(v); invalidate() }
     var message: String? = null
         set(v) { field = v; invalidate() }
     var preview: Bitmap? = null
@@ -88,10 +89,10 @@ class TouchpadView(ctx: Context) : View(ctx) {
     private val fillPaint = Paint(Paint.ANTI_ALIAS_FLAG)
     private val dotPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = C.ACCENT }
     private val bmpPaint = Paint(Paint.FILTER_BITMAP_FLAG)
-    private val hintPaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply { color = C.TEXT; textSize = 13.5f * d }
+    private val hintPaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply { color = C.TEXT; textSize = 13f * d; typeface = Ui.regular }
     private val numPaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply { textSize = 28f * d; typeface = Ui.bold }
-    private val labelPaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply { textSize = 11f * d; letterSpacing = 0.15f; typeface = Ui.bold }
-    private val msgPaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply { color = C.TEXT; textSize = 17f * d; typeface = Ui.bold }
+    private val labelPaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply { textSize = 11f * d; typeface = Ui.bold }
+    private val msgPaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply { color = C.TEXT; textSize = 16f * d; typeface = Ui.bold }
     private val path = Path()
     private val proj = RectF()
     private val fingers = HashMap<Int, FloatArray>()

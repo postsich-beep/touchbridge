@@ -1,6 +1,7 @@
-# Too-Touch: английский текст TAB перевод (tr)
+# TouchBridge: английский текст TAB перевод (tr)
 \n\nPro: 3 fingers ↑ ↓ ← → — windows and desktops · 4 fingers — your own actions · pinch — zoom · three-finger tap — middle click	\n\nPro: 3 parmak ↑ ↓ ← → — pencereler ve masaüstleri · 4 parmak — kendi eylemleriniz · sıkıştırma — yakınlaştırma · üç parmakla dokunma — orta tık
 1 finger — pointer · tap — click\nTwo-finger tap — right click\nTwo fingers — scroll\nTap twice and slide — drag	1 parmak — imleç · dokunma — tıklama\nİki parmakla dokunma — sağ tık\nİki parmak — kaydırma\nİki kez dokunup kaydırma — sürükleme
+1. Install Too-Touch on both devices (any Android phone or tablet).\n2. On the one you want to control, choose “Screen” and enable the control service.\n3. On the other, choose “Remote” — it finds the screen over Bluetooth or Wi‑Fi.\n4. Enter the code shown on the screen. Next time just open the app on both.	1. Too-Touch uygulamasını iki cihaza da yükleyin (herhangi bir Android telefon veya tablet).\n2. Kontrol etmek istediğiniz cihazda “Ekran” rolünü seçin ve kontrol hizmetini açın.\n3. Diğerinde “Kumanda” rolünü seçin — ekranı Bluetooth veya Wi‑Fi üzerinden bulur.\n4. Ekranda görünen kodu girin. Sonraki seferlerde uygulamayı iki cihazda da açmanız yeterli.
 1. Install Too-Touch on both devices (any Android phone or tablet).\n2. On the one you want to control, choose “Screen” and enable the control service.\n3. On the other, choose “Touchpad” — it finds the screen over Bluetooth or Wi‑Fi.\n4. Enter the code shown on the screen. Next time just open the app on both.	1. Too-Touch uygulamasını iki cihaza da yükleyin (herhangi bir Android telefon veya tablet).\n2. Kontrol etmek istediğiniz cihazda “Ekran” rolünü seçin ve kontrol hizmetini açın.\n3. Diğerinde “Dokunmatik yüzey” rolünü seçin — ekranı Bluetooth veya Wi‑Fi üzerinden bulur.\n4. Ekranda görünen kodu girin. Sonraki seferlerde uygulamayı iki cihazda da açmanız yeterli.
 2 fingers: short flick ↑↓ — one step, slide — content follows\nflick → — back · ← — forward · pinch — zoom	2 parmak: kısa hızlı kaydırma ↑↓ — bir adım, sürükleme — içerik parmakları izler\nhızlı kaydırma → — geri · ← — ileri · sıkıştırma — yakınlaştırma
 2 zones	2 bölge
@@ -18,6 +19,7 @@ Allow	İzin ver
 Allow Too-Touch to control this device	Too-Touch'ın bu cihazı kontrol etmesine izin verin
 Allow access to nearby devices — without it the phone can't act as a Bluetooth mouse.	Yakındaki cihazlara erişime izin verin — bu olmadan telefon Bluetooth fare olarak çalışamaz.
 Allow finding devices	Cihaz aramaya izin ver
+Allowed remotes	İzin verilen kumandalar
 Allowed touchpads	İzin verilen dokunmatik yüzeyler
 Also accept the pad on the same Wi‑Fi	Aynı Wi‑Fi ağındaki dokunmatik yüzeyi de kabul et
 Another computer	Başka bir bilgisayar
@@ -55,6 +57,7 @@ Click	Tıkla
 Clicks	Tıklamalar
 Close	Kapat
 Close tab	Sekmeyi kapat
+Code for the remote	Kumanda için kod
 Code for the touchpad	Dokunmatik yüzey için kod
 Code from the screen	Ekrandaki kod
 Command	Komut
@@ -62,6 +65,8 @@ Command not recognized	Komut anlaşılamadı
 Commands work in English, Russian and Ukrainian: “back”, “louder”, “next video”, “open camera”	Komutlar İngilizce, Rusça ve Ukraynaca anlaşılır: “back”, “louder”, “next video”, “open camera”
 Computer	Bilgisayar
 Computer settings	Bilgisayar ayarları
+Computer trackpad	Bilgisayar için izleme paneli
+Computer · opens “Computer trackpad”	Bilgisayar · “Bilgisayar için izleme paneli” açılır
 Computer · opens “Trackpad for a computer”	Bilgisayar · “Bilgisayar için dokunmatik yüzey” açılır
 Computer, Mac or TV	Bilgisayar, Mac veya TV
 Computers see this phone as “{0}”	Bilgisayarlar bu telefonu “{0}” olarak görür
@@ -69,6 +74,7 @@ Confirm pairing on the phone and the computer	Eşleştirmeyi telefonda ve bilgis
 Confirm the installation in the system dialog	Sistem penceresinde yüklemeyi onaylayın
 Confirm the request on the computer and on the phone (on the phone it may be in notifications)	İsteği bilgisayarda ve telefonda onaylayın (telefonda bildirimlerde olabilir)
 Connect	Bağlan
+Connect a new remote	Yeni kumanda bağla
 Connect a new touchpad	Yeni dokunmatik yüzey bağla
 Connect by IP	IP ile bağlan
 Connected	Bağlandı
@@ -85,6 +91,7 @@ Content follows your fingers, like a Mac	İçerik, Mac'teki gibi parmaklarınız
 Control a phone or tablet from a distance. The second device becomes a touchpad and remote.	Bir telefonu veya tableti uzaktan kontrol edin. İkinci cihaz dokunmatik yüzey ve kumandaya dönüşür.
 Control screen	Kontrol edilecek ekran
 Control service	Kontrol hizmeti
+Controls another phone	Başka bir telefonu kontrol eder
 Copy	Kopyala
 Could not open	Açılamadı
 Couldn't connect. Please try again	Bağlanılamadı. Lütfen tekrar deneyin
@@ -103,6 +110,7 @@ Didn't work	Başarısız oldu
 Different Too-Touch versions. Update the app on both devices	Too-Touch sürümleri farklı. Uygulamayı iki cihazda da güncelleyin
 Dim screen	Ekranı karart
 Disconnect	Bağlantıyı kes
+Disconnect the remote	Kumandanın bağlantısını kes
 Disconnect the remote from “{0}”?	Kumandanın “{0}” ile bağlantısı kesilsin mi?
 Disconnect the touchpad	Dokunmatik yüzeyin bağlantısını kes
 Done	Bitti
@@ -114,6 +122,7 @@ E.g. “back”, “louder”, “next video”, “open camera”	Örn. (İngil
 Empty: repeat the gesture on the remote and come back	Boş: hareketi kumandada tekrarlayın ve geri dönün
 Enabled	Açık
 Enter needs Android 11+	Enter için Android 11+ gerekir
+Enter the code on the remote	Kodu kumandada girin
 Enter the code on the touchpad	Kodu dokunmatik yüzeye girin
 Error	Hata
 Everything is hidden, the remote still works. Tap 👁 in the corner to show it	Her şey gizlendi, kumanda çalışmaya devam ediyor. Göstermek için köşedeki 👁 simgesine dokunun
@@ -132,6 +141,7 @@ Flick and let go — the page keeps gliding; a touch stops it	Hızlıca kaydır�
 Flip the page to the left	Sayfayı sola çevir
 Flip the page to the right	Sayfayı sağa çevir
 Forget	Unut
+Forget this remote? It will need a code to connect again.	Bu kumanda unutulsun mu? Yeniden bağlanmak için kod gerekecek.
 Forget this screen? A code will be needed to connect again.	Bu ekran unutulsun mu? Yeniden bağlanmak için kod gerekecek.
 Forget this touchpad? It will need a code to connect again.	Bu dokunmatik yüzey unutulsun mu? Yeniden bağlanmak için kod gerekecek.
 Forward	İleri
@@ -182,6 +192,7 @@ Long press — right click	Uzun basma — sağ tık
 Looking for screens nearby…	Yakındaki ekranlar aranıyor…
 MOUSE	FARE
 Make the phone's screen as dim as possible (gestures still work); again — brightness as before	Telefonun ekranını olabildiğince karartır (hareketler çalışmaya devam eder); tekrar — parlaklık eski haline döner
+Make this device the remote	Bu cihazı kumanda yap
 Make this device the screen	Bu cihazı ekran yap
 Make this device the touchpad	Bu cihazı dokunmatik yüzey yap
 Make visible (2 min)	Görünür yap (2 dk)
@@ -221,6 +232,7 @@ No computer connected	Bağlı bilgisayar yok
 No internet for recognition. Download the offline language in Google settings	Tanıma için internet yok. Google ayarlarından çevrimdışı dili indirin
 No microphone permission	Mikrofon izni yok
 No speech recognition service. Install or enable the Google app	Konuşma tanıma hizmeti yok. Google uygulamasını yükleyin veya etkinleştirin
+None yet. The first remote connects with a code.	Henüz yok. İlk kumanda bir kodla bağlanır.
 None yet. The first touchpad connects with a code.	Henüz yok. İlk dokunmatik yüzey kodla bağlanır.
 Normal	Normal
 Not a phone?	Telefon değil mi?
@@ -248,6 +260,7 @@ On the computer: Settings → Bluetooth & devices (Windows 10: Devices) → “A
 On the computer: Settings → Devices → “Add Bluetooth or other device” → Bluetooth (Windows 11: Bluetooth & devices → “Add device”)	Bilgisayarda: Ayarlar → Cihazlar → “Bluetooth veya başka cihaz ekle” → Bluetooth (Windows 11: Bluetooth ve cihazlar → “Cihaz ekle”)
 On the other device open Too-Touch → “Screen”. It shows its name and becomes visible. The screen will ask for a one-time code.	Diğer cihazda Too-Touch → “Ekran” bölümünü açın. Cihaz adını gösterir ve görünür olur. Ekran tek seferlik bir kod isteyecek.
 On the phone the request may come as a notification — tap it. After that the computer connects by itself whenever you open this screen.	Telefondaki istek bildirim olarak gelebilir — ona dokunun. Bundan sonra bu ekranı her açtığınızda bilgisayar kendiliğinden bağlanır.
+On the screen device open Too-Touch and tap “Connect a new remote”	Ekran cihazında Too-Touch'ı açın ve “Yeni kumanda bağla”ya dokunun
 On the screen device open Too-Touch and tap “Connect a new touchpad”	Ekran cihazında Too-Touch uygulamasını açıp “Yeni dokunmatik yüzey bağla” düğmesine dokunun
 One purchase, forever, on all your devices with this Google account.	Tek satın alma, süresiz; bu Google hesabını kullanan tüm cihazlarınızda geçerli.
 One-time purchase	Tek seferlik satın alma
@@ -290,6 +303,7 @@ Redo	Yeniden yap
 Refresh	Yenile
 Remote	Kumanda
 Remote Back key	Kumandanın Geri tuşu
+Remote connected	Kumanda bağlandı
 Remote connected · {0}	Kumanda bağlı · {0}
 Remote rotation	Kumanda yönü
 Remote screen off — volume keys flip the feed	Kumanda ekranı kapalı — ses tuşları akışı kaydırır
@@ -312,6 +326,7 @@ Screen not answering, retrying…	Ekran yanıt vermiyor, yeniden deneniyor…
 Screen off	Ekranı kapat
 Screen or trackpad for a computer	Ekran veya bilgisayar için dokunmatik yüzey
 Screen picture on the pad (Android 11+)	Dokunmatik yüzeyde ekranın görüntüsü (Android 11+)
+Screen picture on the remote (Android 11+)	Kumandada ekran görüntüsü (Android 11+)
 Screen — this zone is the screen\na touch lands where you touch\nswipe — scroll · tap — click\nhold — the finger stays on the screen	Ekran — bu bölge ekranın kendisidir\nnereye dokunursanız dokunma oraya gider\nkaydırma — sayfayı kaydırır · dokunma — tıklama\nbasılı tutma — parmak ekranda kalır
 Screenshot	Ekran görüntüsü
 Screenshot (Android 9+)	Ekran görüntüsü (Android 9+)
@@ -370,6 +385,7 @@ Text	Metin
 Text for the computer	Bilgisayar için metin
 Text on the screen	Ekrandaki metin
 The Feed tile opens	“Akış” kutusunun açacağı uygulama
+The accessibility service lets Too-Touch tap and scroll for you: move the cursor, click, scroll, type. Nothing goes to the internet — only to your remote.\n\nOpen Settings → Accessibility → Downloaded/Installed services → Too-Touch → On.\n\nIf the switch is greyed out (Android 13+): Settings → Apps → Too-Touch → ⋮ top right → “Allow restricted settings”, then enable the service again.	Erişilebilirlik hizmeti, Too-Touch'ın sizin yerinize dokunmasını ve kaydırmasını sağlar: imleci hareket ettirme, tıklama, kaydırma, yazma. Hiçbir veri internete gitmez — yalnızca kumandanıza gider.\n\nAyarlar → Erişilebilirlik → İndirilen uygulamalar/Yüklü hizmetler → Too-Touch → Açık yolunu izleyin.\n\nAnahtar griyse (Android 13+): Ayarlar → Uygulamalar → Too-Touch → sağ üstteki ⋮ → “Kısıtlanmış ayarlara izin verme”, ardından hizmeti tekrar açın.
 The accessibility service lets Too-Touch tap and scroll for you: move the cursor, click, scroll, type. Nothing goes to the internet — only to your touchpad.\n\nOpen Settings → Accessibility → Downloaded/Installed services → Too-Touch → On.\n\nIf the switch is greyed out (Android 13+): Settings → Apps → Too-Touch → ⋮ top right → “Allow restricted settings”, then enable the service again.	Erişilebilirlik hizmeti, Too-Touch'ın sizin yerinize dokunmasını ve kaydırmasını sağlar: imleci hareket ettirme, tıklama, kaydırma, yazma. Hiçbir veri internete gitmez — yalnızca dokunmatik yüzeyinize gider.\n\nAyarlar → Erişilebilirlik → İndirilen uygulamalar/Yüklü hizmetler → Too-Touch → Açık yolunu izleyin.\n\nAnahtar griyse (Android 13+): Ayarlar → Uygulamalar → Too-Touch → sağ üstteki ⋮ → “Kısıtlanmış ayarlara izin verme”, ardından hizmeti tekrar açın.
 The address and port are shown on the Screen page (Wi‑Fi line).	Adres ve bağlantı noktası “Ekran” sayfasında (Wi‑Fi satırı) gösterilir.
 The computer connects by itself as soon as it is on and its Bluetooth works. It usually takes a few seconds.	Bilgisayar açık olduğunda ve Bluetooth'u çalıştığında kendiliğinden bağlanır. Genellikle birkaç saniye sürer.
@@ -391,6 +407,7 @@ This device is not in Screen role	Bu cihaz “Ekran” rolünde değil
 This device will be controlled. Place it where it's easy to watch.	Bu cihaz kontrol edilecek. Rahatça izleyebileceğiniz bir yere koyun.
 This isn't a Too-Touch screen, or it is closed right now	Bu bir Too-Touch ekranı değil veya şu anda kapalı
 This phone does not support Bluetooth mouse mode ({0})	Bu telefon Bluetooth fare modunu desteklemiyor ({0})
+This phone will be controlled	Bu telefon kontrol edilecek
 This phone's Back = Back on the screen	Bu telefonun Geri tuşu = ekrandaki Geri
 This phone's name: {0}	Bu telefonun adı: {0}
 This phone's volume keys change the screen's volume	Bu telefonun ses tuşları ekranın ses düzeyini değiştirir
@@ -406,13 +423,14 @@ Tile labels	Kutu etiketleri
 Tile set and order	Kutular ve sıraları
 Tiles	Kutular
 Tip	İpucu
-Top bar	Üst çubuk
-Top tile rows	Üstteki kutu satırları
 Too-Touch Pro — more gestures	Too-Touch Pro — daha fazla hareket
 Too-Touch updated to 	Too-Touch güncellendi: sürüm 
 Too-Touch uses the Accessibility Service to tap, swipe, scroll and type on this device — only on commands from your paired remote. It never acts on its own.	Too-Touch, bu cihazda dokunmak, kaydırma hareketi yapmak, sayfayı kaydırmak ve yazı yazmak için erişilebilirlik hizmetini kullanır — yalnızca eşlenmiş kumandanızdan gelen komutlarla. Hiçbir zaman kendi başına işlem yapmaz.
+Top bar	Üst çubuk
+Top tile rows	Üstteki kutu satırları
 Touchpad	Dokunmatik yüzey
 Touchpad connected	Dokunmatik yüzey bağlandı
+Trackpad and keyboard for Windows, Mac or TV. Nothing to install on the computer.	Windows, Mac veya TV için izleme paneli ve klavye. Bilgisayara hiçbir şey kurmanız gerekmez.
 Trackpad for a computer	Bilgisayar için dokunmatik yüzey
 Try again	Tekrar dene
 Try again and confirm the request on both screens.\n\nIf it fails again:\n1. On the computer, remove “{0}” and “Too-Touch” from Bluetooth devices, if listed.\n2. On the phone, unpair “{1}”, if paired.\n3. Add “Too-Touch” on the computer again.	Yeniden deneyin ve isteği iki ekranda da onaylayın.\n\nYine olmazsa:\n1. Bilgisayarda “{0}” ve “Too-Touch” cihazlarını, varsa, Bluetooth cihazlarından kaldırın.\n2. Telefonda “{1}” ile eşleştirme varsa kaldırın.\n3. “Too-Touch” cihazını bilgisayara yeniden ekleyin.
@@ -426,6 +444,7 @@ Turn on “Record gestures” first	Önce “Hareketleri kaydet” ayarını aç
 Turn the screen off or on	Ekranı kapat veya aç
 Turn the screen off — the volume keys will flip the feed	Ekranı kapatın — ses tuşları akışı kaydıracak
 Two buttons in the top right corner, always visible:\n☀ — the phone's screen as dim as possible (gestures work); again — brightness as before\n👁 — hide everything on the remote: it stays on, gestures, volume and the link work, only ☀ and 👁 remain; tap 👁 to bring it all back\na dot by 👁: amber — reconnecting, red — no link\nlink lost — two long buzzes, back — one short	Sağ üst köşede her zaman görünen iki düğme:\n☀ — telefonun ekranı olabildiğince kararır (hareketler çalışır); tekrar — parlaklık eski haline döner\n👁 — kumandadaki her şeyi gizler: ekran açık kalır, hareketler, ses ve bağlantı çalışır, yalnızca ☀ ve 👁 kalır; her şeyi geri getirmek için 👁 simgesine dokunun\n👁 yanındaki nokta: turuncu — yeniden bağlanıyor, kırmızı — bağlantı yok\nbağlantı koptu — iki uzun titreşim, geri geldi — bir kısa
+Two phones	İki telefon
 Two-finger flick left ←	İki parmakla sola hızlı kaydırma ←
 Two-finger flick right →	İki parmakla sağa hızlı kaydırma →
 Two-finger tap	İki parmakla dokunma
@@ -453,10 +472,12 @@ Volume keys flip the feed in ③	Ses tuşları ③'te akışı kaydırır
 Volume up	Sesi aç
 Volume up — next video	Ses açma tuşu — sonraki video
 Volume {0} — next video	Ses {0} tuşu — sonraki video
+Waiting for the remote	Kumanda bekleniyor
 Waiting for the touchpad	Dokunmatik yüzey bekleniyor
 Waiting for “{0}”…	“{0}” bekleniyor…
 What is this device?	Bu cihazın rolü ne olacak?
 What it reads	Neleri okur
+What will this phone do?	Bu telefon ne yapacak?
 Where to scroll	Kaydırma konumu
 Window overview	Pencerelere genel bakış
 Windows may show its own notification about a new device “{0}” — then just click “Connect” in it.	Windows yeni cihaz “{0}” için kendiliğinden bir bildirim gösterebilir — o zaman bildirimde “Bağlan”a tıklamanız yeterli.

@@ -907,7 +907,7 @@ class PadActivity : Base() {
         searchLogo = logo
         head.addView(logo, LinearLayout.LayoutParams(dpi(76f), dpi(76f)))
         val ht = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(dpi(14f), 0, 0, 0) }
-        ht.addView(Ui.title(this, tr("Тач-панель", "Тач-панель", "Touchpad")))
+        ht.addView(Ui.title(this, tr("Пульт", "Пульт", "Remote")))
         ht.addView(Ui.caption(this, tr("Найдите экран для управления", "Знайдіть екран для керування", "Find a screen to control")))
         head.addView(ht, Ui.lp(0, -2, 1f))
         col.add(head)
@@ -1113,7 +1113,7 @@ class PadActivity : Base() {
         }
         for (f in items) {
             if (f.pc) {
-                list.addView(Ui.row(this, "laptop", f.name, tr("Компьютер · откроется «Тачпад для компьютера»", "Комп'ютер · відкриється «Тачпад для комп'ютера»", "Computer · opens “Trackpad for a computer”"),
+                list.addView(Ui.row(this, "laptop", f.name, tr("Компьютер · откроется «Тачпад для компьютера»", "Комп'ютер · відкриється «Тачпад для комп'ютера»", "Computer · opens “Computer trackpad”"),
                     Ui.icon(this, "chevron", 20f, C.DIM)) { openComputer() })
                 continue
             }

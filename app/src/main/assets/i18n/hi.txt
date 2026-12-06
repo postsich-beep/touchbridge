@@ -1,6 +1,7 @@
-# Too-Touch: английский текст TAB перевод (hi)
+# TouchBridge: английский текст TAB перевод (hi)
 \n\nPro: 3 fingers ↑ ↓ ← → — windows and desktops · 4 fingers — your own actions · pinch — zoom · three-finger tap — middle click	\n\nPro: 3 उंगलियां ↑ ↓ ← → — विंडो और डेस्कटॉप · 4 उंगलियां — आपकी अपनी कार्रवाइयां · पिंच — ज़ूम · तीन उंगलियों से टैप — मिडिल क्लिक
 1 finger — pointer · tap — click\nTwo-finger tap — right click\nTwo fingers — scroll\nTap twice and slide — drag	1 उंगली — पॉइंटर · टैप — क्लिक\nदो उंगलियों से टैप — राइट क्लिक\nदो उंगलियां — स्क्रॉल\nदो बार टैप करके खिसकाएं — ड्रैग
+1. Install Too-Touch on both devices (any Android phone or tablet).\n2. On the one you want to control, choose “Screen” and enable the control service.\n3. On the other, choose “Remote” — it finds the screen over Bluetooth or Wi‑Fi.\n4. Enter the code shown on the screen. Next time just open the app on both.	1. दोनों डिवाइस पर Too-Touch इंस्टॉल करें (कोई भी Android फ़ोन या टैबलेट)।\n2. जिस डिवाइस को कंट्रोल करना है, उस पर “स्क्रीन” चुनें और कंट्रोल सेवा चालू करें।\n3. दूसरे पर “रिमोट” चुनें — वह Bluetooth या Wi‑Fi से स्क्रीन ढूंढ लेगा।\n4. स्क्रीन पर दिखा कोड डालें। अगली बार बस दोनों पर ऐप खोलें।
 1. Install Too-Touch on both devices (any Android phone or tablet).\n2. On the one you want to control, choose “Screen” and enable the control service.\n3. On the other, choose “Touchpad” — it finds the screen over Bluetooth or Wi‑Fi.\n4. Enter the code shown on the screen. Next time just open the app on both.	1. दोनों डिवाइस पर Too-Touch इंस्टॉल करें (कोई भी Android फ़ोन या टैबलेट)।\n2. जिस डिवाइस को कंट्रोल करना है, उस पर “स्क्रीन” चुनें और कंट्रोल सेवा चालू करें।\n3. दूसरे पर “टचपैड” चुनें — वह Bluetooth या Wi‑Fi से स्क्रीन ढूंढ लेगा।\n4. स्क्रीन पर दिखा कोड डालें। अगली बार बस दोनों पर ऐप खोलें।
 2 fingers: short flick ↑↓ — one step, slide — content follows\nflick → — back · ← — forward · pinch — zoom	2 उंगलियां: छोटी फ़्लिक ↑↓ — एक कदम, खिसकाएं — कॉन्टेंट साथ चलेगा\nफ़्लिक → — वापस · ← — आगे · पिंच — ज़ूम
 2 zones	2 ज़ोन
@@ -18,6 +19,7 @@ Allow	अनुमति दें
 Allow Too-Touch to control this device	Too-Touch को इस डिवाइस को कंट्रोल करने की अनुमति दें
 Allow access to nearby devices — without it the phone can't act as a Bluetooth mouse.	आस-पास के डिवाइस का ऐक्सेस दें — इसके बिना फ़ोन Bluetooth माउस नहीं बन सकता।
 Allow finding devices	डिवाइस खोजने की अनुमति दें
+Allowed remotes	अनुमति वाले रिमोट
 Allowed touchpads	अनुमति वाले टचपैड
 Also accept the pad on the same Wi‑Fi	उसी Wi‑Fi पर मौजूद पैड को भी कनेक्ट होने दें
 Another computer	दूसरा कंप्यूटर
@@ -55,6 +57,7 @@ Click	क्लिक
 Clicks	क्लिक
 Close	बंद करें
 Close tab	टैब बंद करें
+Code for the remote	रिमोट के लिए कोड
 Code for the touchpad	टचपैड के लिए कोड
 Code from the screen	स्क्रीन पर दिखा कोड
 Command	कमांड
@@ -62,6 +65,8 @@ Command not recognized	कमांड समझ नहीं आई
 Commands work in English, Russian and Ukrainian: “back”, “louder”, “next video”, “open camera”	कमांड अंग्रेज़ी, रूसी और यूक्रेनी में काम करती हैं: “back”, “louder”, “next video”, “open camera”
 Computer	कंप्यूटर
 Computer settings	कंप्यूटर सेटिंग
+Computer trackpad	कंप्यूटर के लिए ट्रैकपैड
+Computer · opens “Computer trackpad”	कंप्यूटर · “कंप्यूटर के लिए ट्रैकपैड” खुलेगा
 Computer · opens “Trackpad for a computer”	कंप्यूटर · “कंप्यूटर के लिए ट्रैकपैड” खुलेगा
 Computer, Mac or TV	कंप्यूटर, Mac या TV
 Computers see this phone as “{0}”	कंप्यूटर इस फ़ोन को “{0}” के नाम से देखते हैं
@@ -69,6 +74,7 @@ Confirm pairing on the phone and the computer	फ़ोन और कंप्�
 Confirm the installation in the system dialog	सिस्टम डायलॉग में इंस्टॉल करने की पुष्टि करें
 Confirm the request on the computer and on the phone (on the phone it may be in notifications)	कंप्यूटर और फ़ोन पर अनुरोध की पुष्टि करें (फ़ोन पर यह सूचनाओं में हो सकता है)
 Connect	कनेक्ट करें
+Connect a new remote	नया रिमोट जोड़ें
 Connect a new touchpad	नया टचपैड कनेक्ट करें
 Connect by IP	IP से कनेक्ट करें
 Connected	कनेक्ट हो गया
@@ -85,6 +91,7 @@ Content follows your fingers, like a Mac	कॉन्टेंट आपकी �
 Control a phone or tablet from a distance. The second device becomes a touchpad and remote.	फ़ोन या टैबलेट को दूर से कंट्रोल करें। दूसरा डिवाइस टचपैड और रिमोट बन जाता है।
 Control screen	कौन-सी स्क्रीन कंट्रोल करें
 Control service	कंट्रोल सेवा
+Controls another phone	दूसरे फ़ोन को चलाता है
 Copy	कॉपी
 Could not open	खोला नहीं जा सका
 Couldn't connect. Please try again	कनेक्ट नहीं हो सका। कृपया फिर से कोशिश करें
@@ -103,6 +110,7 @@ Didn't work	काम नहीं हुआ
 Different Too-Touch versions. Update the app on both devices	Too-Touch के वर्शन अलग-अलग हैं। दोनों डिवाइस पर ऐप अपडेट करें
 Dim screen	स्क्रीन मंद करें
 Disconnect	डिस्कनेक्ट करें
+Disconnect the remote	रिमोट डिस्कनेक्ट करें
 Disconnect the remote from “{0}”?	रिमोट को “{0}” से डिस्कनेक्ट करें?
 Disconnect the touchpad	टचपैड डिस्कनेक्ट करें
 Done	हो गया
@@ -114,6 +122,7 @@ E.g. “back”, “louder”, “next video”, “open camera”	जैसे:
 Empty: repeat the gesture on the remote and come back	खाली है: रिमोट पर जेस्चर दोहराएं और फिर वापस आएं
 Enabled	चालू है
 Enter needs Android 11+	Enter के लिए Android 11+ चाहिए
+Enter the code on the remote	रिमोट पर कोड डालें
 Enter the code on the touchpad	टचपैड पर कोड डालें
 Error	गड़बड़ी
 Everything is hidden, the remote still works. Tap 👁 in the corner to show it	सब कुछ छिप गया है, रिमोट काम करता रहेगा। दिखाने के लिए कोने में 👁 पर टैप करें
@@ -132,6 +141,7 @@ Flick and let go — the page keeps gliding; a touch stops it	फ़्लिक
 Flip the page to the left	पेज बाईं ओर पलटें
 Flip the page to the right	पेज दाईं ओर पलटें
 Forget	भूल जाएं
+Forget this remote? It will need a code to connect again.	यह रिमोट भूल जाएं? दोबारा जोड़ने के लिए कोड चाहिए होगा।
 Forget this screen? A code will be needed to connect again.	इस स्क्रीन को भूल जाएं? दोबारा कनेक्ट करने के लिए कोड चाहिए होगा।
 Forget this touchpad? It will need a code to connect again.	इस टचपैड को भूल जाएं? दोबारा कनेक्ट करने के लिए कोड चाहिए होगा।
 Forward	आगे
@@ -182,6 +192,7 @@ Long press — right click	देर तक दबाना — राइट क
 Looking for screens nearby…	आस-पास स्क्रीन खोजी जा रही हैं…
 MOUSE	माउस
 Make the phone's screen as dim as possible (gestures still work); again — brightness as before	फ़ोन की स्क्रीन जितनी हो सके उतनी मंद करें (जेस्चर काम करते रहेंगे); दोबारा — चमक पहले जैसी
+Make this device the remote	इस डिवाइस को रिमोट बनाएं
 Make this device the screen	इस डिवाइस को स्क्रीन बनाएं
 Make this device the touchpad	इस डिवाइस को टचपैड बनाएं
 Make visible (2 min)	दिखने योग्य बनाएं (2 मिनट)
@@ -221,6 +232,7 @@ No computer connected	कोई कंप्यूटर कनेक्ट न�
 No internet for recognition. Download the offline language in Google settings	पहचान के लिए इंटरनेट नहीं है। Google सेटिंग में ऑफ़लाइन भाषा डाउनलोड करें
 No microphone permission	माइक्रोफ़ोन की अनुमति नहीं है
 No speech recognition service. Install or enable the Google app	बोली पहचानने की कोई सेवा नहीं है। Google ऐप इंस्टॉल या चालू करें
+None yet. The first remote connects with a code.	अभी कोई नहीं। पहला रिमोट कोड से जुड़ेगा।
 None yet. The first touchpad connects with a code.	अभी कोई नहीं। पहला टचपैड कोड से कनेक्ट होता है।
 Normal	सामान्य
 Not a phone?	फ़ोन नहीं है?
@@ -248,6 +260,7 @@ On the computer: Settings → Bluetooth & devices (Windows 10: Devices) → “A
 On the computer: Settings → Devices → “Add Bluetooth or other device” → Bluetooth (Windows 11: Bluetooth & devices → “Add device”)	कंप्यूटर पर: सेटिंग्स → डिवाइस → “Bluetooth या अन्य डिवाइस जोड़ें” → Bluetooth (Windows 11: Bluetooth और डिवाइस → “डिवाइस जोड़ें”)
 On the other device open Too-Touch → “Screen”. It shows its name and becomes visible. The screen will ask for a one-time code.	दूसरे डिवाइस पर Too-Touch → “स्क्रीन” खोलें। वह अपना नाम दिखाएगा और दिखने योग्य हो जाएगा। स्क्रीन एक बार इस्तेमाल होने वाला कोड मांगेगी।
 On the phone the request may come as a notification — tap it. After that the computer connects by itself whenever you open this screen.	फ़ोन पर अनुरोध सूचना के रूप में आ सकता है — उस पर टैप करें। इसके बाद जब भी आप यह स्क्रीन खोलेंगे, कंप्यूटर अपने आप कनेक्ट हो जाएगा।
+On the screen device open Too-Touch and tap “Connect a new remote”	स्क्रीन वाले डिवाइस पर Too-Touch खोलें और “नया रिमोट जोड़ें” दबाएं
 On the screen device open Too-Touch and tap “Connect a new touchpad”	स्क्रीन वाले डिवाइस पर Too-Touch खोलें और “नया टचपैड कनेक्ट करें” पर टैप करें
 One purchase, forever, on all your devices with this Google account.	एक बार खरीदें, हमेशा के लिए — इस Google खाते वाले आपके सभी डिवाइस पर।
 One-time purchase	एक बार की खरीदारी
@@ -290,6 +303,7 @@ Redo	फिर से करें
 Refresh	रीफ़्रेश
 Remote	रिमोट
 Remote Back key	रिमोट का “वापस” बटन
+Remote connected	रिमोट जुड़ गया
 Remote connected · {0}	रिमोट कनेक्ट है · {0}
 Remote rotation	रिमोट का रोटेशन
 Remote screen off — volume keys flip the feed	रिमोट की स्क्रीन बंद — वॉल्यूम बटन से फ़ीड बदलें
@@ -312,6 +326,7 @@ Screen not answering, retrying…	स्क्रीन जवाब नही�
 Screen off	स्क्रीन बंद
 Screen or trackpad for a computer	स्क्रीन या कंप्यूटर के लिए ट्रैकपैड
 Screen picture on the pad (Android 11+)	पैड पर स्क्रीन की तस्वीर (Android 11+)
+Screen picture on the remote (Android 11+)	रिमोट पर स्क्रीन की तस्वीर (Android 11+)
 Screen — this zone is the screen\na touch lands where you touch\nswipe — scroll · tap — click\nhold — the finger stays on the screen	स्क्रीन — यह ज़ोन ही स्क्रीन है\nजहां छुएंगे, वहीं टच होगा\nस्वाइप — स्क्रॉल · टैप — क्लिक\nदबाकर रखें — उंगली स्क्रीन पर टिकी रहती है
 Screenshot	स्क्रीनशॉट
 Screenshot (Android 9+)	स्क्रीनशॉट (Android 9+)
@@ -370,6 +385,7 @@ Text	टेक्स्ट
 Text for the computer	कंप्यूटर के लिए टेक्स्ट
 Text on the screen	स्क्रीन पर टेक्स्ट
 The Feed tile opens	फ़ीड टाइल क्या खोले
+The accessibility service lets Too-Touch tap and scroll for you: move the cursor, click, scroll, type. Nothing goes to the internet — only to your remote.\n\nOpen Settings → Accessibility → Downloaded/Installed services → Too-Touch → On.\n\nIf the switch is greyed out (Android 13+): Settings → Apps → Too-Touch → ⋮ top right → “Allow restricted settings”, then enable the service again.	सुलभता सेवा की मदद से Too-Touch आपके लिए टैप और स्क्रॉल कर पाता है: कर्सर चलाना, क्लिक करना, स्क्रॉल करना, टाइप करना। कुछ भी इंटरनेट पर नहीं जाता — सिर्फ़ आपके रिमोट तक।\n\nखोलें: सेटिंग → सुलभता → डाउनलोड किए गए ऐप्लिकेशन/इंस्टॉल की गई सेवाएं → Too-Touch → चालू करें।\n\nअगर स्विच धूसर है (Android 13+): सेटिंग → ऐप्लिकेशन → Too-Touch → ऊपर दाईं ओर ⋮ → “प्रतिबंधित सेटिंग की अनुमति दें”, फिर सेवा को दोबारा चालू करें।
 The accessibility service lets Too-Touch tap and scroll for you: move the cursor, click, scroll, type. Nothing goes to the internet — only to your touchpad.\n\nOpen Settings → Accessibility → Downloaded/Installed services → Too-Touch → On.\n\nIf the switch is greyed out (Android 13+): Settings → Apps → Too-Touch → ⋮ top right → “Allow restricted settings”, then enable the service again.	सुलभता सेवा की मदद से Too-Touch आपके लिए टैप और स्क्रॉल कर पाता है: कर्सर चलाना, क्लिक करना, स्क्रॉल करना, टाइप करना। कुछ भी इंटरनेट पर नहीं जाता — सिर्फ़ आपके टचपैड तक।\n\nखोलें: सेटिंग → सुलभता → डाउनलोड किए गए ऐप्लिकेशन/इंस्टॉल की गई सेवाएं → Too-Touch → चालू करें।\n\nअगर स्विच धूसर है (Android 13+): सेटिंग → ऐप्लिकेशन → Too-Touch → ऊपर दाईं ओर ⋮ → “प्रतिबंधित सेटिंग की अनुमति दें”, फिर सेवा को दोबारा चालू करें।
 The address and port are shown on the Screen page (Wi‑Fi line).	पता और पोर्ट “स्क्रीन” पेज पर (Wi‑Fi वाली लाइन में) दिखते हैं।
 The computer connects by itself as soon as it is on and its Bluetooth works. It usually takes a few seconds.	कंप्यूटर चालू होते ही और उसका Bluetooth चलते ही वह अपने आप कनेक्ट हो जाता है। आम तौर पर कुछ सेकंड लगते हैं।
@@ -391,6 +407,7 @@ This device is not in Screen role	यह डिवाइस “स्क्र�
 This device will be controlled. Place it where it's easy to watch.	इस डिवाइस को कंट्रोल किया जाएगा। इसे ऐसी जगह रखें जहां से देखना आसान हो।
 This isn't a Too-Touch screen, or it is closed right now	यह Too-Touch स्क्रीन नहीं है, या अभी बंद है
 This phone does not support Bluetooth mouse mode ({0})	यह फ़ोन Bluetooth माउस मोड सपोर्ट नहीं करता ({0})
+This phone will be controlled	इस फ़ोन को चलाया जाएगा
 This phone's Back = Back on the screen	इस फ़ोन का “वापस” = स्क्रीन पर “वापस”
 This phone's name: {0}	इस फ़ोन का नाम: {0}
 This phone's volume keys change the screen's volume	इस फ़ोन के वॉल्यूम बटन स्क्रीन का वॉल्यूम बदलते हैं
@@ -406,13 +423,14 @@ Tile labels	टाइलों के नाम
 Tile set and order	टाइलें और उनका क्रम
 Tiles	टाइलें
 Tip	सुझाव
-Top bar	ऊपरी बार
-Top tile rows	ऊपर टाइलों की पंक्तियां
 Too-Touch Pro — more gestures	Too-Touch Pro — और जेस्चर
 Too-Touch updated to 	Too-Touch अपडेट हो गया: 
 Too-Touch uses the Accessibility Service to tap, swipe, scroll and type on this device — only on commands from your paired remote. It never acts on its own.	Too-Touch सुलभता सेवा का इस्तेमाल करके इस डिवाइस पर टैप, स्वाइप, स्क्रॉल और टाइप करता है — सिर्फ़ आपके पेयर किए गए रिमोट के कमांड पर। यह अपने आप कभी कुछ नहीं करता।
+Top bar	ऊपरी बार
+Top tile rows	ऊपर टाइलों की पंक्तियां
 Touchpad	टचपैड
 Touchpad connected	टचपैड कनेक्ट है
+Trackpad and keyboard for Windows, Mac or TV. Nothing to install on the computer.	Windows, Mac या TV के लिए ट्रैकपैड और कीबोर्ड। कंप्यूटर पर कुछ भी इंस्टॉल नहीं करना है।
 Trackpad for a computer	कंप्यूटर के लिए ट्रैकपैड
 Try again	फिर से कोशिश करें
 Try again and confirm the request on both screens.\n\nIf it fails again:\n1. On the computer, remove “{0}” and “Too-Touch” from Bluetooth devices, if listed.\n2. On the phone, unpair “{1}”, if paired.\n3. Add “Too-Touch” on the computer again.	फिर से कोशिश करें और दोनों स्क्रीन पर अनुरोध की पुष्टि करें।\n\nअगर फिर भी न हो:\n1. कंप्यूटर पर Bluetooth डिवाइस से “{0}” और “Too-Touch” हटाएं, अगर वे वहां हों।\n2. फ़ोन पर “{1}” से पेयरिंग हटाएं, अगर हो।\n3. कंप्यूटर पर “Too-Touch” को फिर से जोड़ें।
@@ -426,6 +444,7 @@ Turn on “Record gestures” first	पहले “जेस्चर रिक
 Turn the screen off or on	स्क्रीन बंद या चालू करें
 Turn the screen off — the volume keys will flip the feed	स्क्रीन बंद करें — वॉल्यूम बटन से फ़ीड बदलेगी
 Two buttons in the top right corner, always visible:\n☀ — the phone's screen as dim as possible (gestures work); again — brightness as before\n👁 — hide everything on the remote: it stays on, gestures, volume and the link work, only ☀ and 👁 remain; tap 👁 to bring it all back\na dot by 👁: amber — reconnecting, red — no link\nlink lost — two long buzzes, back — one short	ऊपर दाएं कोने में दो बटन, हमेशा दिखते हैं:\n☀ — फ़ोन की स्क्रीन जितनी हो सके उतनी मंद (जेस्चर काम करते हैं); दोबारा दबाएं — चमक पहले जैसी\n👁 — रिमोट पर सब कुछ छिपाएं: स्क्रीन चालू रहती है, जेस्चर, वॉल्यूम और कनेक्शन काम करते हैं, सिर्फ़ ☀ और 👁 दिखते हैं; सब वापस लाने के लिए 👁 पर टैप करें\n👁 के पास बिंदु: नारंगी — फिर से कनेक्ट हो रहा है, लाल — कनेक्शन नहीं\nकनेक्शन टूटा — दो लंबे वाइब्रेशन, वापस जुड़ा — एक छोटा
+Two phones	दो फ़ोन
 Two-finger flick left ←	दो उंगलियों से बाएं फ़्लिक ←
 Two-finger flick right →	दो उंगलियों से दाएं फ़्लिक →
 Two-finger tap	दो उंगलियों से टैप
@@ -453,10 +472,12 @@ Volume keys flip the feed in ③	③ में वॉल्यूम बटन �
 Volume up	आवाज़ बढ़ाएं
 Volume up — next video	वॉल्यूम ऊपर — अगला वीडियो
 Volume {0} — next video	वॉल्यूम {0} — अगला वीडियो
+Waiting for the remote	रिमोट का इंतज़ार
 Waiting for the touchpad	टचपैड का इंतज़ार है
 Waiting for “{0}”…	“{0}” का इंतज़ार है…
 What is this device?	इस डिवाइस को क्या बनाएं?
 What it reads	यह क्या पढ़ता है
+What will this phone do?	यह फ़ोन क्या करेगा?
 Where to scroll	कहां स्क्रॉल करें
 Window overview	सभी विंडो देखें
 Windows may show its own notification about a new device “{0}” — then just click “Connect” in it.	Windows नए डिवाइस “{0}” के बारे में खुद सूचना दिखा सकता है — तब बस उसमें “कनेक्ट करें” पर क्लिक करें।

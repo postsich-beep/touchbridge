@@ -64,7 +64,8 @@ private class MicView(ctx: Context) : View(ctx) {
 
 private fun chip(ctx: Context, label: String, on: Boolean, click: () -> Unit) = Ui.text(ctx, label, 14f, if (on) C.BG else C.TEXT, Ui.bold).apply {
     gravity = Gravity.CENTER
-    background = Ui.pressable(if (on) Ui.rounded(C.TEXT, 18f, ctx) else Ui.rounded(C.CARD, 18f, ctx, C.LINE, 1f))
+    background = Ui.buttonBg(ctx, on)
+    minHeight = ctx.dpi(48f)
     setPadding(ctx.dpi(16f), ctx.dpi(8f), ctx.dpi(16f), ctx.dpi(8f))
     setOnClickListener { click() }
 }
@@ -249,7 +250,7 @@ class KeyboardPanel(private val act: Activity, private val onClose: (View) -> Un
     init {
         view = LinearLayout(act).apply {
             orientation = LinearLayout.VERTICAL
-            background = Ui.rounded(0xF20B0E12.toInt(), 22f, act, C.LINE, 1f)
+            background = Ui.rounded(C.CARD2, 24f, act)
             setPadding(act.dpi(14f), act.dpi(12f), act.dpi(14f), act.dpi(12f))
             isClickable = true
         }
@@ -266,7 +267,7 @@ class KeyboardPanel(private val act: Activity, private val onClose: (View) -> Un
             minLines = 2
             maxLines = 5
             inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_MULTI_LINE or InputType.TYPE_TEXT_FLAG_CAP_SENTENCES
-            background = Ui.rounded(C.CARD, 14f, act, C.LINE, 1f)
+            background = Ui.rounded(C.CARD2, 14f, act)
             setPadding(act.dpi(12f), act.dpi(10f), act.dpi(12f), act.dpi(10f))
             hint = tr("Печатайте здесь — текст появится на экране", "Друкуйте тут — текст з'явиться на екрані", "Type here — the text appears on the screen")
         }
@@ -347,7 +348,7 @@ class AppsPanel(private val act: Activity, private val onClose: (View) -> Unit) 
             setTextColor(C.TEXT); setHintTextColor(C.FAINT)
             hint = tr("Поиск", "Пошук", "Search")
             isSingleLine = true
-            background = Ui.rounded(C.CARD, 14f, act, C.LINE, 1f)
+            background = Ui.rounded(C.CARD2, 14f, act)
             setPadding(act.dpi(12f), act.dpi(10f), act.dpi(12f), act.dpi(10f))
             addTextChangedListener(object : TextWatcher {
                 override fun beforeTextChanged(s: CharSequence?, a: Int, b: Int, c: Int) {}

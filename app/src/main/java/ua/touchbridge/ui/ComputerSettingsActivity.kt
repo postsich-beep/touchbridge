@@ -43,7 +43,7 @@ class ComputerSettingsActivity : Base() {
     private fun build() {
         val pro = Pro.unlocked
         col = Ui.column(this)
-        col.add(Ui.title(this, tr("Тачпад для компьютера", "Тачпад для комп'ютера", "Trackpad for a computer")))
+        col.add(Ui.title(this, tr("Тачпад для компьютера", "Тачпад для комп'ютера", "Computer trackpad")))
         col.add(Ui.caption(this, tr("Телефон — тачпад и клавиатура по Bluetooth", "Телефон — тачпад і клавіатура через Bluetooth", "Your phone as a Bluetooth trackpad and keyboard")), 4f)
 
         col.add(proRow(pro), 12f)

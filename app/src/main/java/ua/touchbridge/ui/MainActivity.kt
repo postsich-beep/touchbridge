@@ -10,7 +10,7 @@ import ua.touchbridge.ui.Ui.add
 
 /**
  * Начало: выбор роли устройства. Одна и та же программа на обоих устройствах —
- * здесь решаем, кто «Экран», а кто «Тач-панель». В следующий раз роль открывается сразу.
+ * здесь решаем, кто «Экран», кто «Пульт», а кто «Тачпад для компьютера». В следующий раз роль открывается сразу.
  */
 class MainActivity : Base() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -29,65 +29,73 @@ class MainActivity : Base() {
 
     private var crashed = false
 
+    /**
+     * Первый экран (система стиля 1.5): сверху сразу вопрос, компьютер — первой и самой крупной плиткой
+     * (ради него приложение ищут в магазине), две роли для двух телефонов — ниже, под общей подписью.
+     * Три разных слова: Тачпад для компьютера, Пульт, Экран — «Тач-панель» и «Тачпад» путали.
+     */
     private fun build() {
         val col = Ui.column(this)
-        col.add(LogoView(this).apply { mode = LogoView.Mode.IDLE }, 8f).layoutParams =
-            LinearLayout.LayoutParams(dpi(150f), dpi(150f)).apply { gravity = Gravity.CENTER_HORIZONTAL; topMargin = dpi(8f) }
-        col.add(Wordmark.view(this, 32f).apply { gravity = Gravity.CENTER })
-        col.add(Ui.caption(this, tr(
-            "Управляйте телефоном или планшетом на расстоянии. Второе устройство — тачпад и пульт.",
-            "Керуйте телефоном або планшетом на відстані. Другий пристрій — тачпад і пульт.",
-            "Control a phone or tablet from a distance. The second device becomes a touchpad and remote.",
-        )).apply { gravity = Gravity.CENTER; textSize = 15f }, 6f)
+        // шапка: знак и название — небольшие, роль видна без прокрутки
+        val head = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
+        head.addView(LogoView(this).apply { mode = LogoView.Mode.IDLE }, LinearLayout.LayoutParams(dpi(40f), dpi(40f)).apply { rightMargin = dpi(8f) })
+        head.addView(Wordmark.view(this, 20f))
+        col.add(head)
         col.add(updateBanner(), 16f)
         if (crashed) col.add(Ui.row(this, "help",
             tr("В прошлый раз приложение закрылось с ошибкой", "Минулого разу застосунок закрився з помилкою", "Last time the app closed with an error"),
             tr("Выберите роль ещё раз. Нажмите, чтобы посмотреть ошибку", "Виберіть роль ще раз. Натисніть, щоб переглянути помилку", "Pick a role again. Tap to see the error")) {
             info(tr("Ошибка", "Помилка", "Error"), prefs.crashText)
-        }.apply { background = Ui.pressable(Ui.rounded(C.CARD, 16f, this@MainActivity, C.WARN, 1f)); setPadding(dpi(12f), dpi(8f), dpi(12f), dpi(8f)) }, 10f)
+        }.apply { background = Ui.pressable(Ui.rounded(C.CARD, 24f, this@MainActivity)); setPadding(dpi(12f), dpi(8f), dpi(12f), dpi(8f)) }, 12f)
 
-        col.add(sectionTitle(tr("Кем будет это устройство?", "Ким буде цей пристрій?", "What is this device?")), 6f)
-        col.add(roleCard("screen_role", tr("Экран", "Екран", "Screen"),
-            tr("Этим устройством будут управлять. Поставьте его, где удобно смотреть.",
-                "Цим пристроєм керуватимуть. Поставте його, де зручно дивитися.",
-                "This device will be controlled. Place it where it's easy to watch.")) { choose("screen") })
-        col.add(roleCard("pad", tr("Тач-панель", "Тач-панель", "Touchpad"),
-            tr("Это устройство станет тачпадом и пультом в руке.",
-                "Цей пристрій стане тачпадом і пультом у руці.",
-                "This device becomes a touchpad and remote in your hand.")) { choose("pad") }, 12f)
-        col.add(roleCard("laptop", tr("Тачпад для компьютера", "Тачпад для комп'ютера", "Trackpad for a computer"),
-            tr("Телефон станет тачпадом и клавиатурой для компьютера, Mac или ТВ. Там ничего ставить не нужно.",
-                "Телефон стане тачпадом і клавіатурою для комп'ютера, Mac або ТВ. Там нічого встановлювати не треба.",
-                "Your phone becomes a trackpad and keyboard for a computer, Mac or TV. Nothing to install there.")) { choose("computer") }, 12f)
+        col.add(Ui.title(this, tr("Что будет делать этот телефон?", "Що робитиме цей телефон?", "What will this phone do?")), 24f)
 
-        col.add(sectionTitle(tr("Как это работает", "Як це працює", "How it works")), 10f)
-        col.add(Ui.text(this, Help.howItWorks, 14f, C.DIM))
+        // компьютер — первым и крупнее всех
+        col.add(roleTile("laptop", tr("Тачпад для компьютера", "Тачпад для комп'ютера", "Computer trackpad"),
+            tr("Тачпад и клавиатура для Windows, Mac или ТВ. На компьютер ничего ставить не нужно.",
+                "Тачпад і клавіатура для Windows, Mac або ТВ. На комп'ютер нічого встановлювати не треба.",
+                "Trackpad and keyboard for Windows, Mac or TV. Nothing to install on the computer."), big = true) { choose("computer") }, 16f)
 
-        col.add(sectionTitle(tr("Ещё", "Ще", "More")), 10f)
-        col.add(Ui.row(this, "settings", tr("Настройки", "Налаштування", "Settings")) {
+        // две роли для двух телефонов — рядом
+        col.add(sectionTitle(tr("Два телефона", "Два телефони", "Two phones")))
+        val pair = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+        pair.addView(roleTile("pad", tr("Пульт", "Пульт", "Remote"),
+            tr("Управляет другим телефоном", "Керує іншим телефоном", "Controls another phone")) { choose("pad") },
+            Ui.lp(0, LinearLayout.LayoutParams.MATCH_PARENT, 1f).apply { rightMargin = dpi(6f) })
+        pair.addView(roleTile("screen_role", tr("Экран", "Екран", "Screen"),
+            tr("Этим телефоном будут управлять", "Цим телефоном керуватимуть", "This phone will be controlled")) { choose("screen") },
+            Ui.lp(0, LinearLayout.LayoutParams.MATCH_PARENT, 1f).apply { leftMargin = dpi(6f) })
+        col.add(pair)
+
+        col.add(Ui.row(this, "help", tr("Как это работает", "Як це працює", "How it works"), trailing = Ui.icon(this, "chevron", 20f, C.DIM)) {
+            info(tr("Как это работает", "Як це працює", "How it works"), Help.howItWorks)
+        }, 16f)
+        col.add(Ui.row(this, "settings", tr("Настройки", "Налаштування", "Settings"), trailing = Ui.icon(this, "chevron", 20f, C.DIM)) {
             startActivity(Intent(this, SettingsActivity::class.java))
         })
         col.add(footer())
         setContentView(Ui.scroll(this, col))
     }
 
-    private fun roleCard(icon: String, title: String, sub: String, onClick: () -> Unit): View {
+    /** Плитка роли: поверхность без рамки, скругление 24, значок 32. Крупная — во всю ширину, со стрелкой. */
+    private fun roleTile(icon: String, title: String, sub: String, big: Boolean = false, onClick: () -> Unit): View {
         val card = LinearLayout(this).apply {
-            orientation = LinearLayout.HORIZONTAL
-            gravity = Gravity.CENTER_VERTICAL
-            background = Ui.pressable(Ui.rounded(C.CARD, 22f, this@MainActivity, C.LINE, 1f))
-            setPadding(dpi(18f), dpi(20f), dpi(18f), dpi(20f))
+            orientation = LinearLayout.VERTICAL
+            background = Ui.pressable(Ui.rounded(if (big) C.CARD2 else C.CARD, 24f, this@MainActivity))
+            setPadding(dpi(20f), dpi(20f), dpi(20f), dpi(20f))
+            minimumHeight = dpi(if (big) 160f else 132f)
             isClickable = true
+            isFocusable = true
+            contentDescription = "$title. $sub"
             setOnClickListener { onClick() }
         }
-        card.addView(Ui.icon(this, icon, 44f).apply {
-            (layoutParams as LinearLayout.LayoutParams).rightMargin = dpi(18f)
-        })
-        val t = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
-        t.addView(Ui.text(this, title, 21f, C.TEXT, Ui.bold))
-        t.addView(Ui.text(this, sub, 14f, C.DIM))
-        card.addView(t, Ui.lp(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
-        card.addView(Ui.icon(this, "chevron", 22f, C.DIM))
+        val top = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
+        top.addView(Ui.icon(this, icon, 32f))
+        top.addView(View(this), Ui.lp(0, 1, 1f))
+        if (big) top.addView(Ui.icon(this, "chevron", 24f, C.DIM))
+        card.addView(top)
+        card.addView(Ui.text(this, title, 20f, C.TEXT, Ui.bold), Ui.lp().apply { topMargin = dpi(16f) })
+        card.addView(Ui.text(this, sub, if (big) 16f else 13f, C.DIM), Ui.lp().apply { topMargin = dpi(4f) })
         return card
     }
 

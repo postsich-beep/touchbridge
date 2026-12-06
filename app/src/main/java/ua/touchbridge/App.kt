@@ -17,6 +17,8 @@ class App : Application() {
 
     override fun onCreate() {
         super.onCreate()
+        // шрифт Manrope из assets — до первого экрана (Ui.regular/bold/light читают его лениво)
+        ua.touchbridge.ui.Ui.init(this)
         // сбой запоминаем: следующий запуск откроет выбор роли, а не снова упавший экран (иначе приложение
         // «не открывается вообще» — так было с экраном компьютера в 1.2)
         val prev = Thread.getDefaultUncaughtExceptionHandler()

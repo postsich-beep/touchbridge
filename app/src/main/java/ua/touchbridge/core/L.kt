@@ -115,6 +115,16 @@ object L {
     /** ЗАГЛАВНЫЕ по правилам языка (турецкое «bilgi» → «BİLGİ»). */
     fun upper(s: String): String = s.uppercase(locale)
 
+    /**
+     * Обычный регистр: первая буква заглавная, остальные строчные по правилам языка («МЫШЬ» → «Мышь»,
+     * «İKİ BÖLGE» → «İki bölge»). Система стиля 1.5 — без КАПСА; у слов без регистра ничего не меняется.
+     */
+    fun sentence(s: String): String {
+        if (s.isEmpty()) return s
+        val low = s.lowercase(locale)
+        return low.substring(0, 1).uppercase(locale) + low.substring(1)
+    }
+
     /** Для поиска: без регистра и акцентов («İş» находится по «is», «Café» — по «cafe»). */
     fun fold(s: String): String {
         val low = s.lowercase(Locale.ROOT).replace("i\u0307", "i").replace('ı', 'i')

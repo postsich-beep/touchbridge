@@ -40,7 +40,7 @@ class TileBarView(ctx: Context) : View(ctx) {
     private val d = resources.displayMetrics.density
     private var page = 0
     private val icons = HashMap<String, IconDrawable>()
-    private val label = TextPaint(Paint.ANTI_ALIAS_FLAG).apply { color = C.TEXT; textSize = 10.5f * d; textAlign = Paint.Align.CENTER }
+    private val label = TextPaint(Paint.ANTI_ALIAS_FLAG).apply { color = C.TEXT; textSize = 11f * d; textAlign = Paint.Align.CENTER; typeface = Ui.bold }
     private val fill = Paint(Paint.ANTI_ALIAS_FLAG)
     private val dot = Paint(Paint.ANTI_ALIAS_FLAG)
     private val cell = RectF()

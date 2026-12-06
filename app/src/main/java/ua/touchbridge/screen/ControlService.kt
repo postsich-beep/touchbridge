@@ -745,7 +745,7 @@ class ControlService : AccessibilityService(), SharedPreferences.OnSharedPrefere
             val b = if (Build.VERSION.SDK_INT >= 26) Notification.Builder(this, CHANNEL) else @Suppress("DEPRECATION") Notification.Builder(this)
             val via = if (kind == "lan") "Wi‑Fi" else "Bluetooth"
             val n = b.setSmallIcon(R.drawable.ic_stat)
-                .setContentTitle(tr("Тач-панель подключена", "Тач-панель підключена", "Touchpad connected"))
+                .setContentTitle(tr("Пульт подключён", "Пульт підключено", "Remote connected"))
                 .setContentText("$name · $via")
                 .setOngoing(true)
                 .setContentIntent(open)

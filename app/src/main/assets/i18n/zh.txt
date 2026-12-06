@@ -1,6 +1,7 @@
-# Too-Touch: английский текст TAB перевод (zh)
+# TouchBridge: английский текст TAB перевод (zh)
 \n\nPro: 3 fingers ↑ ↓ ← → — windows and desktops · 4 fingers — your own actions · pinch — zoom · three-finger tap — middle click	\n\nPro：三指 ↑ ↓ ← → — 窗口和桌面 · 四指 — 自定义操作 · 双指张合 — 缩放 · 三指点按 — 中键点击
 1 finger — pointer · tap — click\nTwo-finger tap — right click\nTwo fingers — scroll\nTap twice and slide — drag	单指 — 指针 · 点按 — 点击\n双指点按 — 右键点击\n双指 — 滚动\n点按两次并滑动 — 拖拽
+1. Install Too-Touch on both devices (any Android phone or tablet).\n2. On the one you want to control, choose “Screen” and enable the control service.\n3. On the other, choose “Remote” — it finds the screen over Bluetooth or Wi‑Fi.\n4. Enter the code shown on the screen. Next time just open the app on both.	1. 在两台设备上都安装 Too-Touch（任意 Android 手机或平板均可）。\n2. 在要控制的设备上选择“屏幕”，并开启控制服务。\n3. 在另一台设备上选择“遥控器” — 它会通过 Bluetooth 或 Wi‑Fi 找到屏幕。\n4. 输入屏幕上显示的配对码。以后只需在两台设备上打开应用即可。
 1. Install Too-Touch on both devices (any Android phone or tablet).\n2. On the one you want to control, choose “Screen” and enable the control service.\n3. On the other, choose “Touchpad” — it finds the screen over Bluetooth or Wi‑Fi.\n4. Enter the code shown on the screen. Next time just open the app on both.	1. 在两台设备上都安装 Too-Touch（任意 Android 手机或平板均可）。\n2. 在要控制的设备上选择“屏幕”，并开启控制服务。\n3. 在另一台设备上选择“触控板” — 它会通过 Bluetooth 或 Wi‑Fi 找到屏幕。\n4. 输入屏幕上显示的配对码。以后只需在两台设备上打开应用即可。
 2 fingers: short flick ↑↓ — one step, slide — content follows\nflick → — back · ← — forward · pinch — zoom	双指：短促轻扫 ↑↓ — 翻动一步，滑动 — 内容跟随手指\n轻扫 → — 返回 · ← — 前进 · 双指张合 — 缩放
 2 zones	双区
@@ -18,6 +19,7 @@ Allow	允许
 Allow Too-Touch to control this device	允许 Too-Touch 控制此设备
 Allow access to nearby devices — without it the phone can't act as a Bluetooth mouse.	请允许访问附近的设备，否则手机无法用作 Bluetooth 鼠标。
 Allow finding devices	允许查找设备
+Allowed remotes	允许的遥控器
 Allowed touchpads	已授权的触控板
 Also accept the pad on the same Wi‑Fi	同时接受同一 Wi‑Fi 网络中的触控板
 Another computer	另一台电脑
@@ -55,6 +57,7 @@ Click	点击
 Clicks	点击
 Close	关闭
 Close tab	关闭标签页
+Code for the remote	遥控器代码
 Code for the touchpad	触控板配对码
 Code from the screen	屏幕上的配对码
 Command	命令
@@ -62,6 +65,8 @@ Command not recognized	无法识别命令
 Commands work in English, Russian and Ukrainian: “back”, “louder”, “next video”, “open camera”	命令支持英语、俄语和乌克兰语：“back”、“louder”、“next video”、“open camera”
 Computer	电脑
 Computer settings	电脑设置
+Computer trackpad	电脑触控板
+Computer · opens “Computer trackpad”	电脑 · 打开“电脑触控板”
 Computer · opens “Trackpad for a computer”	电脑 · 将打开“电脑触控板”
 Computer, Mac or TV	电脑、Mac 或电视
 Computers see this phone as “{0}”	电脑看到的这部手机名为“{0}”
@@ -69,6 +74,7 @@ Confirm pairing on the phone and the computer	在手机和电脑上确认配对
 Confirm the installation in the system dialog	请在系统对话框中确认安装
 Confirm the request on the computer and on the phone (on the phone it may be in notifications)	在电脑和手机上确认请求（手机上的请求可能在通知里）
 Connect	连接
+Connect a new remote	连接新遥控器
 Connect a new touchpad	连接新触控板
 Connect by IP	通过 IP 连接
 Connected	已连接
@@ -85,6 +91,7 @@ Content follows your fingers, like a Mac	内容跟随手指移动，与 Mac 相�
 Control a phone or tablet from a distance. The second device becomes a touchpad and remote.	远程控制手机或平板。另一台设备将变成触控板和遥控器。
 Control screen	控制屏幕
 Control service	控制服务
+Controls another phone	控制另一部手机
 Copy	复制
 Could not open	无法打开
 Couldn't connect. Please try again	无法连接，请重试
@@ -103,6 +110,7 @@ Didn't work	未成功
 Different Too-Touch versions. Update the app on both devices	Too-Touch 版本不一致。请在两台设备上更新应用
 Dim screen	调暗屏幕
 Disconnect	断开连接
+Disconnect the remote	断开遥控器
 Disconnect the remote from “{0}”?	要断开遥控器与“{0}”的连接吗？
 Disconnect the touchpad	断开触控板
 Done	完成
@@ -114,6 +122,7 @@ E.g. “back”, “louder”, “next video”, “open camera”	例如：“b
 Empty: repeat the gesture on the remote and come back	暂无记录：请在遥控器上重复该手势后再回来
 Enabled	已开启
 Enter needs Android 11+	Enter 需要 Android 11 或更高版本
+Enter the code on the remote	请在遥控器上输入代码
 Enter the code on the touchpad	请在触控板上输入配对码
 Error	错误
 Everything is hidden, the remote still works. Tap 👁 in the corner to show it	所有内容已隐藏，遥控器仍可使用。点按角落的 👁 即可显示
@@ -132,6 +141,7 @@ Flick and let go — the page keeps gliding; a touch stops it	轻扫后松开手
 Flip the page to the left	向左翻页
 Flip the page to the right	向右翻页
 Forget	移除
+Forget this remote? It will need a code to connect again.	要忘记这个遥控器吗？再次连接时需要代码。
 Forget this screen? A code will be needed to connect again.	要移除此屏幕吗？之后需要输入配对码才能重新连接。
 Forget this touchpad? It will need a code to connect again.	要移除此触控板吗？之后需要输入配对码才能重新连接。
 Forward	前进
@@ -182,6 +192,7 @@ Long press — right click	长按 — 右键点击
 Looking for screens nearby…	正在查找附近的屏幕…
 MOUSE	鼠标
 Make the phone's screen as dim as possible (gestures still work); again — brightness as before	将屏幕设备调至最暗（手势仍可用）；再按一次 — 恢复原亮度
+Make this device the remote	将此设备设为遥控器
 Make this device the screen	将这台设备用作屏幕
 Make this device the touchpad	将这台设备用作触控板
 Make visible (2 min)	设为可见（2 分钟）
@@ -221,6 +232,7 @@ No computer connected	未连接电脑
 No internet for recognition. Download the offline language in Google settings	没有网络，无法识别。请在 Google 设置中下载离线语言
 No microphone permission	没有麦克风权限
 No speech recognition service. Install or enable the Google app	没有语音识别服务。请安装或启用 Google 应用
+None yet. The first remote connects with a code.	暂无。第一个遥控器通过代码连接。
 None yet. The first touchpad connects with a code.	暂无。第一个触控板需通过配对码连接。
 Normal	正常
 Not a phone?	不是手机？
@@ -248,6 +260,7 @@ On the computer: Settings → Bluetooth & devices (Windows 10: Devices) → “A
 On the computer: Settings → Devices → “Add Bluetooth or other device” → Bluetooth (Windows 11: Bluetooth & devices → “Add device”)	在电脑上：设置 → 设备 →“添加蓝牙或其他设备”→ 蓝牙（Windows 11：蓝牙和设备 →“添加设备”）
 On the other device open Too-Touch → “Screen”. It shows its name and becomes visible. The screen will ask for a one-time code.	在另一台设备上打开 Too-Touch → “屏幕”。它会显示自己的名称并变为可见。屏幕会要求输入一次性配对码。
 On the phone the request may come as a notification — tap it. After that the computer connects by itself whenever you open this screen.	手机上的请求可能以通知形式出现，请点按通知。之后，每次打开此页面，电脑都会自动连接。
+On the screen device open Too-Touch and tap “Connect a new remote”	在屏幕设备上打开 Too-Touch，然后点按“连接新遥控器”
 On the screen device open Too-Touch and tap “Connect a new touchpad”	请在屏幕设备上打开 Too-Touch，然后点按“连接新触控板”
 One purchase, forever, on all your devices with this Google account.	一次购买，永久有效，适用于使用此 Google 账号的所有设备。
 One-time purchase	一次性购买
@@ -290,6 +303,7 @@ Redo	重做
 Refresh	刷新
 Remote	遥控器
 Remote Back key	遥控器返回键
+Remote connected	遥控器已连接
 Remote connected · {0}	遥控器已连接 · {0}
 Remote rotation	遥控器旋转
 Remote screen off — volume keys flip the feed	遥控器息屏 — 音量键切换视频
@@ -312,6 +326,7 @@ Screen not answering, retrying…	屏幕无响应，正在重试…
 Screen off	息屏
 Screen or trackpad for a computer	屏幕或电脑触控板
 Screen picture on the pad (Android 11+)	在触控板上显示屏幕画面（Android 11 及以上）
+Screen picture on the remote (Android 11+)	在遥控器上显示屏幕画面（Android 11+）
 Screen — this zone is the screen\na touch lands where you touch\nswipe — scroll · tap — click\nhold — the finger stays on the screen	屏幕 — 此区域就是屏幕\n触摸哪里就点到哪里\n滑动 — 滚动 · 点按 — 点击\n按住 — 手指保持在屏幕上
 Screenshot	截屏
 Screenshot (Android 9+)	截屏（Android 9 及以上）
@@ -370,6 +385,7 @@ Text	文字
 Text for the computer	发送到电脑的文字
 Text on the screen	向屏幕输入文字
 The Feed tile opens	“短视频”图块打开
+The accessibility service lets Too-Touch tap and scroll for you: move the cursor, click, scroll, type. Nothing goes to the internet — only to your remote.\n\nOpen Settings → Accessibility → Downloaded/Installed services → Too-Touch → On.\n\nIf the switch is greyed out (Android 13+): Settings → Apps → Too-Touch → ⋮ top right → “Allow restricted settings”, then enable the service again.	无障碍服务让 Too-Touch 能替您点按和滚动：移动光标、点击、滚动、输入文字。数据不会发送到互联网，只会发送到您的遥控器。\n\n请打开 设置 → 无障碍 → 已下载的应用/已安装的服务 → Too-Touch → 开启。\n\n如果开关呈灰色（Android 13 及以上）：设置 → 应用 → Too-Touch → 右上角 ⋮ → “允许受限制的设置”，然后再次开启该服务。
 The accessibility service lets Too-Touch tap and scroll for you: move the cursor, click, scroll, type. Nothing goes to the internet — only to your touchpad.\n\nOpen Settings → Accessibility → Downloaded/Installed services → Too-Touch → On.\n\nIf the switch is greyed out (Android 13+): Settings → Apps → Too-Touch → ⋮ top right → “Allow restricted settings”, then enable the service again.	无障碍服务让 Too-Touch 能替您点按和滚动：移动光标、点击、滚动、输入文字。数据不会发送到互联网，只会发送到您的触控板。\n\n请打开 设置 → 无障碍 → 已下载的应用/已安装的服务 → Too-Touch → 开启。\n\n如果开关呈灰色（Android 13 及以上）：设置 → 应用 → Too-Touch → 右上角 ⋮ → “允许受限制的设置”，然后再次开启该服务。
 The address and port are shown on the Screen page (Wi‑Fi line).	地址和端口显示在“屏幕”页面上（Wi‑Fi 一行）。
 The computer connects by itself as soon as it is on and its Bluetooth works. It usually takes a few seconds.	只要电脑已开机且蓝牙正常，它就会自动连接，通常只需几秒。
@@ -391,6 +407,7 @@ This device is not in Screen role	此设备不是“屏幕”角色
 This device will be controlled. Place it where it's easy to watch.	这台设备将被控制。请把它放在便于观看的位置。
 This isn't a Too-Touch screen, or it is closed right now	这不是 Too-Touch 屏幕，或者它目前已关闭
 This phone does not support Bluetooth mouse mode ({0})	此手机不支持 Bluetooth 鼠标模式（{0}）
+This phone will be controlled	这部手机将被控制
 This phone's Back = Back on the screen	此手机的返回键 = 屏幕设备的返回
 This phone's name: {0}	此手机的名称：{0}
 This phone's volume keys change the screen's volume	用此手机的音量键调节屏幕设备的音量
@@ -406,13 +423,14 @@ Tile labels	图块标签
 Tile set and order	图块组合和顺序
 Tiles	图块
 Tip	提示
-Top bar	顶部栏
-Top tile rows	顶部图块行数
 Too-Touch Pro — more gestures	Too-Touch Pro — 更多手势
 Too-Touch updated to 	Too-Touch 已更新至 
 Too-Touch uses the Accessibility Service to tap, swipe, scroll and type on this device — only on commands from your paired remote. It never acts on its own.	Too-Touch 使用无障碍服务在此设备上点按、滑动、滚动和输入文字 — 仅在收到已配对遥控器的命令时执行，绝不会自行操作。
+Top bar	顶部栏
+Top tile rows	顶部图块行数
 Touchpad	触控板
 Touchpad connected	触控板已连接
+Trackpad and keyboard for Windows, Mac or TV. Nothing to install on the computer.	用于 Windows、Mac 或电视的触控板和键盘。电脑上无需安装任何东西。
 Trackpad for a computer	电脑触控板
 Try again	重试
 Try again and confirm the request on both screens.\n\nIf it fails again:\n1. On the computer, remove “{0}” and “Too-Touch” from Bluetooth devices, if listed.\n2. On the phone, unpair “{1}”, if paired.\n3. Add “Too-Touch” on the computer again.	请重试，并在两个屏幕上确认请求。\n\n如果仍然失败：\n1. 在电脑的蓝牙设备中删除“{0}”和“Too-Touch”（如果有）。\n2. 在手机上取消与“{1}”的配对（如果已配对）。\n3. 在电脑上重新添加“Too-Touch”。
@@ -426,6 +444,7 @@ Turn on “Record gestures” first	请先开启“记录手势”
 Turn the screen off or on	关闭或打开屏幕
 Turn the screen off — the volume keys will flip the feed	关闭屏幕 — 音量键即可切换视频
 Two buttons in the top right corner, always visible:\n☀ — the phone's screen as dim as possible (gestures work); again — brightness as before\n👁 — hide everything on the remote: it stays on, gestures, volume and the link work, only ☀ and 👁 remain; tap 👁 to bring it all back\na dot by 👁: amber — reconnecting, red — no link\nlink lost — two long buzzes, back — one short	右上角始终显示两个按钮：\n☀ — 将屏幕设备调至最暗（手势仍可用）；再按一次 — 恢复原亮度\n👁 — 隐藏遥控器上的所有内容：屏幕保持开启，手势、音量和连接照常工作，只保留 ☀ 和 👁；点按 👁 即可全部恢复\n👁 旁的圆点：琥珀色 — 正在重新连接，红色 — 无连接\n连接断开 — 两次长振动，恢复连接 — 一次短振动
+Two phones	两部手机
 Two-finger flick left ←	双指向左轻扫 ←
 Two-finger flick right →	双指向右轻扫 →
 Two-finger tap	双指点按
@@ -453,10 +472,12 @@ Volume keys flip the feed in ③	在 ③ 中用音量键切换视频
 Volume up	调高音量
 Volume up — next video	音量加 — 下一个视频
 Volume {0} — next video	音量{0}键 — 下一个视频
+Waiting for the remote	正在等待遥控器
 Waiting for the touchpad	正在等待触控板
 Waiting for “{0}”…	正在等待“{0}”…
 What is this device?	将这台设备用作？
 What it reads	读取的内容
+What will this phone do?	这部手机要做什么？
 Where to scroll	滚动位置
 Window overview	窗口概览
 Windows may show its own notification about a new device “{0}” — then just click “Connect” in it.	Windows 可能会自动弹出新设备“{0}”的通知，这时只需点击其中的“连接”。

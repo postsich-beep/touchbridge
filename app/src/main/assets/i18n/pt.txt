@@ -1,6 +1,7 @@
-# Too-Touch: английский текст TAB перевод (pt)
+# TouchBridge: английский текст TAB перевод (pt)
 \n\nPro: 3 fingers ↑ ↓ ← → — windows and desktops · 4 fingers — your own actions · pinch — zoom · three-finger tap — middle click	\n\nPro: 3 dedos ↑ ↓ ← → — janelas e áreas de trabalho · 4 dedos — suas próprias ações · pinça — zoom · toque com três dedos — clique do meio
 1 finger — pointer · tap — click\nTwo-finger tap — right click\nTwo fingers — scroll\nTap twice and slide — drag	1 dedo — ponteiro · toque — clique\nToque com dois dedos — clique direito\nDois dedos — rolar\nToque duas vezes e deslize — arrastar
+1. Install Too-Touch on both devices (any Android phone or tablet).\n2. On the one you want to control, choose “Screen” and enable the control service.\n3. On the other, choose “Remote” — it finds the screen over Bluetooth or Wi‑Fi.\n4. Enter the code shown on the screen. Next time just open the app on both.	1. Instale o Too-Touch nos dois dispositivos (qualquer celular ou tablet Android).\n2. No que você quer controlar, escolha “Tela” e ative o serviço de controle.\n3. No outro, escolha “Controle” — ele encontra a tela por Bluetooth ou Wi‑Fi.\n4. Digite o código mostrado na tela. Da próxima vez, é só abrir o app nos dois.
 1. Install Too-Touch on both devices (any Android phone or tablet).\n2. On the one you want to control, choose “Screen” and enable the control service.\n3. On the other, choose “Touchpad” — it finds the screen over Bluetooth or Wi‑Fi.\n4. Enter the code shown on the screen. Next time just open the app on both.	1. Instale o Too-Touch nos dois dispositivos (qualquer celular ou tablet Android).\n2. No que você quer controlar, escolha “Tela” e ative o serviço de controle.\n3. No outro, escolha “Touchpad” — ele encontra a tela por Bluetooth ou Wi‑Fi.\n4. Digite o código mostrado na tela. Da próxima vez, é só abrir o app nos dois.
 2 fingers: short flick ↑↓ — one step, slide — content follows\nflick → — back · ← — forward · pinch — zoom	2 dedos: deslize curto ↑↓ — um passo, arrastar — o conteúdo acompanha\ndeslize → — voltar · ← — avançar · pinça — zoom
 2 zones	2 zonas
@@ -18,6 +19,7 @@ Allow	Permitir
 Allow Too-Touch to control this device	Permita que o Too-Touch controle este dispositivo
 Allow access to nearby devices — without it the phone can't act as a Bluetooth mouse.	Permita o acesso a dispositivos por perto — sem isso o celular não funciona como mouse Bluetooth.
 Allow finding devices	Permitir encontrar dispositivos
+Allowed remotes	Controles permitidos
 Allowed touchpads	Touchpads autorizados
 Also accept the pad on the same Wi‑Fi	Aceitar também o touchpad na mesma rede Wi‑Fi
 Another computer	Outro computador
@@ -55,6 +57,7 @@ Click	Clique
 Clicks	Cliques
 Close	Fechar
 Close tab	Fechar aba
+Code for the remote	Código para o controle
 Code for the touchpad	Código para o touchpad
 Code from the screen	Código da tela
 Command	Comando
@@ -62,6 +65,8 @@ Command not recognized	Comando não reconhecido
 Commands work in English, Russian and Ukrainian: “back”, “louder”, “next video”, “open camera”	Os comandos funcionam em inglês, russo e ucraniano: “back”, “louder”, “next video”, “open camera”
 Computer	Computador
 Computer settings	Configurações do computador
+Computer trackpad	Trackpad para o computador
+Computer · opens “Computer trackpad”	Computador · abre “Trackpad para o computador”
 Computer · opens “Trackpad for a computer”	Computador · abre “Trackpad para computador”
 Computer, Mac or TV	Computador, Mac ou TV
 Computers see this phone as “{0}”	Os computadores veem este celular como “{0}”
@@ -69,6 +74,7 @@ Confirm pairing on the phone and the computer	Confirme o pareamento no celular e
 Confirm the installation in the system dialog	Confirme a instalação na janela do sistema
 Confirm the request on the computer and on the phone (on the phone it may be in notifications)	Confirme a solicitação no computador e no celular (no celular ela pode estar nas notificações)
 Connect	Conectar
+Connect a new remote	Conectar um novo controle
 Connect a new touchpad	Conectar novo touchpad
 Connect by IP	Conectar por IP
 Connected	Conectado
@@ -85,6 +91,7 @@ Content follows your fingers, like a Mac	O conteúdo acompanha os dedos, como no
 Control a phone or tablet from a distance. The second device becomes a touchpad and remote.	Controle um celular ou tablet à distância. O segundo dispositivo se torna touchpad e controle remoto.
 Control screen	Controlar tela
 Control service	Serviço de controle
+Controls another phone	Controla outro celular
 Copy	Copiar
 Could not open	Não foi possível abrir
 Couldn't connect. Please try again	Não foi possível conectar. Tente de novo
@@ -103,6 +110,7 @@ Didn't work	Não deu certo
 Different Too-Touch versions. Update the app on both devices	Versões diferentes do Too-Touch. Atualize o app nos dois dispositivos
 Dim screen	Escurecer tela
 Disconnect	Desconectar
+Disconnect the remote	Desconectar o controle
 Disconnect the remote from “{0}”?	Desconectar o controle de “{0}”?
 Disconnect the touchpad	Desconectar o touchpad
 Done	Concluído
@@ -114,6 +122,7 @@ E.g. “back”, “louder”, “next video”, “open camera”	Ex.: “back�
 Empty: repeat the gesture on the remote and come back	Vazio: repita o gesto no controle e volte
 Enabled	Ativado
 Enter needs Android 11+	Enter requer Android 11+
+Enter the code on the remote	Digite o código no controle
 Enter the code on the touchpad	Digite o código no touchpad
 Error	Erro
 Everything is hidden, the remote still works. Tap 👁 in the corner to show it	Tudo está oculto, o controle continua funcionando. Toque em 👁 no canto para mostrar
@@ -132,6 +141,7 @@ Flick and let go — the page keeps gliding; a touch stops it	Deslize e solte �
 Flip the page to the left	Virar a página para a esquerda
 Flip the page to the right	Virar a página para a direita
 Forget	Esquecer
+Forget this remote? It will need a code to connect again.	Esquecer este controle? Para conectar de novo será preciso um código.
 Forget this screen? A code will be needed to connect again.	Esquecer esta tela? Será preciso um código para conectar de novo.
 Forget this touchpad? It will need a code to connect again.	Esquecer este touchpad? Será preciso um código para conectá-lo de novo.
 Forward	Avançar
@@ -182,6 +192,7 @@ Long press — right click	Toque longo — clique direito
 Looking for screens nearby…	Procurando telas por perto…
 MOUSE	MOUSE
 Make the phone's screen as dim as possible (gestures still work); again — brightness as before	Deixar a tela do celular o mais escura possível (os gestos continuam funcionando); de novo — o brilho volta ao que era
+Make this device the remote	Tornar este aparelho o controle
 Make this device the screen	Usar este dispositivo como tela
 Make this device the touchpad	Usar este dispositivo como touchpad
 Make visible (2 min)	Tornar visível (2 min)
@@ -221,6 +232,7 @@ No computer connected	Nenhum computador conectado
 No internet for recognition. Download the offline language in Google settings	Sem internet para o reconhecimento. Baixe o idioma off-line nas configurações do Google
 No microphone permission	Sem permissão do microfone
 No speech recognition service. Install or enable the Google app	Sem serviço de reconhecimento de voz. Instale ou ative o app Google
+None yet. The first remote connects with a code.	Nenhum ainda. O primeiro controle se conecta com um código.
 None yet. The first touchpad connects with a code.	Nenhum ainda. O primeiro touchpad se conecta com um código.
 Normal	Normal
 Not a phone?	Não é um celular?
@@ -248,6 +260,7 @@ On the computer: Settings → Bluetooth & devices (Windows 10: Devices) → “A
 On the computer: Settings → Devices → “Add Bluetooth or other device” → Bluetooth (Windows 11: Bluetooth & devices → “Add device”)	No computador: Configurações → Dispositivos → “Adicionar Bluetooth ou outro dispositivo” → Bluetooth (Windows 11: Bluetooth e dispositivos → “Adicionar dispositivo”)
 On the other device open Too-Touch → “Screen”. It shows its name and becomes visible. The screen will ask for a one-time code.	No outro dispositivo, abra o Too-Touch → “Tela”. Ele mostra o nome e fica visível. A tela vai pedir um código de uso único.
 On the phone the request may come as a notification — tap it. After that the computer connects by itself whenever you open this screen.	No celular, a solicitação pode chegar como notificação — toque nela. Depois disso, o computador se conecta sozinho sempre que você abrir esta tela.
+On the screen device open Too-Touch and tap “Connect a new remote”	No aparelho tela, abra o Too-Touch e toque em “Conectar um novo controle”
 On the screen device open Too-Touch and tap “Connect a new touchpad”	No dispositivo de tela, abra o Too-Touch e toque em “Conectar novo touchpad”
 One purchase, forever, on all your devices with this Google account.	Uma compra, para sempre, em todos os seus dispositivos com esta Conta do Google.
 One-time purchase	Compra única
@@ -290,6 +303,7 @@ Redo	Refazer
 Refresh	Atualizar
 Remote	Controle remoto
 Remote Back key	Botão Voltar do controle
+Remote connected	Controle conectado
 Remote connected · {0}	Controle conectado · {0}
 Remote rotation	Rotação do controle
 Remote screen off — volume keys flip the feed	Tela do controle desligada — os botões de volume passam o feed
@@ -312,6 +326,7 @@ Screen not answering, retrying…	A tela não responde, tentando de novo…
 Screen off	Desligar tela
 Screen or trackpad for a computer	Tela ou trackpad para computador
 Screen picture on the pad (Android 11+)	Imagem da tela no touchpad (Android 11+)
+Screen picture on the remote (Android 11+)	Imagem da tela no controle (Android 11+)
 Screen — this zone is the screen\na touch lands where you touch\nswipe — scroll · tap — click\nhold — the finger stays on the screen	Tela — esta zona é a tela\no toque acontece onde você toca\ndeslizar — rolar · toque — clique\nsegurar — o dedo continua na tela
 Screenshot	Captura
 Screenshot (Android 9+)	Captura de tela (Android 9+)
@@ -370,6 +385,7 @@ Text	Texto
 Text for the computer	Texto para o computador
 Text on the screen	Texto na tela
 The Feed tile opens	O botão Feed abre
+The accessibility service lets Too-Touch tap and scroll for you: move the cursor, click, scroll, type. Nothing goes to the internet — only to your remote.\n\nOpen Settings → Accessibility → Downloaded/Installed services → Too-Touch → On.\n\nIf the switch is greyed out (Android 13+): Settings → Apps → Too-Touch → ⋮ top right → “Allow restricted settings”, then enable the service again.	O serviço de acessibilidade permite que o Too-Touch toque e role por você: mover o cursor, clicar, rolar, digitar. Nada vai para a internet — só para o seu controle.\n\nAbra Configurações → Acessibilidade → Serviços baixados/instalados → Too-Touch → Ativar.\n\nSe a chave estiver cinza (Android 13+): Configurações → Apps → Too-Touch → ⋮ no canto superior direito → “Permitir configurações restritas” e depois ative o serviço de novo.
 The accessibility service lets Too-Touch tap and scroll for you: move the cursor, click, scroll, type. Nothing goes to the internet — only to your touchpad.\n\nOpen Settings → Accessibility → Downloaded/Installed services → Too-Touch → On.\n\nIf the switch is greyed out (Android 13+): Settings → Apps → Too-Touch → ⋮ top right → “Allow restricted settings”, then enable the service again.	O serviço de acessibilidade permite que o Too-Touch toque e role por você: mover o cursor, clicar, rolar, digitar. Nada vai para a internet — só para o seu touchpad.\n\nAbra Configurações → Acessibilidade → Serviços baixados/instalados → Too-Touch → Ativar.\n\nSe a chave estiver cinza (Android 13+): Configurações → Apps → Too-Touch → ⋮ no canto superior direito → “Permitir configurações restritas” e depois ative o serviço de novo.
 The address and port are shown on the Screen page (Wi‑Fi line).	O endereço e a porta aparecem na página Tela (linha Wi‑Fi).
 The computer connects by itself as soon as it is on and its Bluetooth works. It usually takes a few seconds.	O computador se conecta sozinho assim que estiver ligado e com o Bluetooth funcionando. Costuma levar alguns segundos.
@@ -391,6 +407,7 @@ This device is not in Screen role	Este dispositivo não está na função Tela
 This device will be controlled. Place it where it's easy to watch.	Este dispositivo será controlado. Coloque-o onde for fácil de ver.
 This isn't a Too-Touch screen, or it is closed right now	Esta não é uma tela do Too-Touch, ou ela está fechada agora
 This phone does not support Bluetooth mouse mode ({0})	Este celular não é compatível com o modo mouse Bluetooth ({0})
+This phone will be controlled	Este celular será controlado
 This phone's Back = Back on the screen	Voltar deste celular = Voltar na tela
 This phone's name: {0}	Nome deste celular: {0}
 This phone's volume keys change the screen's volume	Os botões de volume deste celular mudam o volume da tela
@@ -406,13 +423,14 @@ Tile labels	Rótulos dos botões
 Tile set and order	Seleção e ordem dos botões
 Tiles	Botões
 Tip	Dica
-Top bar	Barra superior
-Top tile rows	Linhas de botões no topo
 Too-Touch Pro — more gestures	Too-Touch Pro — mais gestos
 Too-Touch updated to 	Too-Touch atualizado para a versão 
 Too-Touch uses the Accessibility Service to tap, swipe, scroll and type on this device — only on commands from your paired remote. It never acts on its own.	O Too-Touch usa o serviço de acessibilidade para tocar, deslizar, rolar e digitar neste dispositivo — só por comandos do seu controle remoto pareado. Ele nunca age por conta própria.
+Top bar	Barra superior
+Top tile rows	Linhas de botões no topo
 Touchpad	Touchpad
 Touchpad connected	Touchpad conectado
+Trackpad and keyboard for Windows, Mac or TV. Nothing to install on the computer.	Trackpad e teclado para Windows, Mac ou TV. Não é preciso instalar nada no computador.
 Trackpad for a computer	Trackpad para computador
 Try again	Tentar de novo
 Try again and confirm the request on both screens.\n\nIf it fails again:\n1. On the computer, remove “{0}” and “Too-Touch” from Bluetooth devices, if listed.\n2. On the phone, unpair “{1}”, if paired.\n3. Add “Too-Touch” on the computer again.	Tente de novo e confirme a solicitação nas duas telas.\n\nSe falhar outra vez:\n1. No computador, remova “{0}” e “Too-Touch” dos dispositivos Bluetooth, se estiverem lá.\n2. No celular, desfaça o pareamento com “{1}”, se houver.\n3. Adicione “Too-Touch” no computador de novo.
@@ -426,6 +444,7 @@ Turn on “Record gestures” first	Ative “Gravar gestos” primeiro
 Turn the screen off or on	Desligar ou ligar a tela
 Turn the screen off — the volume keys will flip the feed	Desligue a tela — os botões de volume vão passar o feed
 Two buttons in the top right corner, always visible:\n☀ — the phone's screen as dim as possible (gestures work); again — brightness as before\n👁 — hide everything on the remote: it stays on, gestures, volume and the link work, only ☀ and 👁 remain; tap 👁 to bring it all back\na dot by 👁: amber — reconnecting, red — no link\nlink lost — two long buzzes, back — one short	Dois botões no canto superior direito, sempre visíveis:\n☀ — a tela do celular o mais escura possível (os gestos funcionam); de novo — o brilho volta ao que era\n👁 — ocultar tudo no controle: ele continua ligado, gestos, volume e conexão funcionam, só ficam ☀ e 👁; toque em 👁 para trazer tudo de volta\num ponto perto do 👁: âmbar — reconectando, vermelho — sem conexão\nconexão perdida — duas vibrações longas, de volta — uma curta
+Two phones	Dois celulares
 Two-finger flick left ←	Deslize rápido com dois dedos para a esquerda ←
 Two-finger flick right →	Deslize rápido com dois dedos para a direita →
 Two-finger tap	Toque com dois dedos
@@ -453,10 +472,12 @@ Volume keys flip the feed in ③	Botões de volume passam o feed no ③
 Volume up	Aumentar volume
 Volume up — next video	Aumentar volume — próximo vídeo
 Volume {0} — next video	{0} volume — próximo vídeo
+Waiting for the remote	Aguardando o controle
 Waiting for the touchpad	Aguardando o touchpad
 Waiting for “{0}”…	Aguardando “{0}”…
 What is this device?	O que este dispositivo vai ser?
 What it reads	O que o serviço lê
+What will this phone do?	O que este celular vai fazer?
 Where to scroll	Onde rolar
 Window overview	Visão geral das janelas
 Windows may show its own notification about a new device “{0}” — then just click “Connect” in it.	O Windows pode mostrar sozinho uma notificação sobre o novo dispositivo “{0}” — aí é só clicar em “Conectar”.
