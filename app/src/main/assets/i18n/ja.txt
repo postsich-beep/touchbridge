@@ -15,13 +15,10 @@ Accessibility → Too-Touch → On	ユーザー補助 → Too-Touch → オン
 Add and remove like quick-settings tiles	クイック設定のタイルのように追加・削除できます
 Add to bottom	下部に追加
 Add to top	上部に追加
-All set	準備完了
 Allow	許可
 Allow Too-Touch to control this device	Too-Touch にこの端末の操作を許可する
 Allow access to nearby devices — without it the phone can't act as a Bluetooth mouse.	付近のデバイスへのアクセスを許可してください。許可がないとスマートフォンを Bluetooth マウスとして使えません。
-Allow all	すべて許可
 Allow finding devices	デバイスの検出を許可
-Allowed	許可済み
 Allowed remotes	許可したリモコン
 Allowed touchpads	許可済みのタッチパッド
 Also accept the pad on the same Wi‑Fi	同じ Wi‑Fi 上のパッドからの接続も受け付ける
@@ -40,7 +37,6 @@ Assistant	アシスタント
 Auto update	自動更新
 Available	利用可能
 Back	戻る
-Before Android 12, Bluetooth search needs it. The app never learns where you are	Android 12 より前は Bluetooth の検索に必要です。アプリが居場所を知ることはありません
 Below normal	やや遅い
 Bluetooth LE — the computer finds the phone as a mouse	Bluetooth LE — パソコンがスマートフォンをマウスとして検出
 Bluetooth is off	Bluetooth がオフです
@@ -93,7 +89,6 @@ Connection method: {0}	接続方法：{0}
 Connection notification	接続の通知
 Connects by itself	自動で接続します
 Content follows your fingers, like a Mac	Mac のように、内容が指の動きについてきます
-Continue without it	許可せずに続ける
 Control a phone or tablet from a distance. The second device becomes a touchpad and remote.	スマートフォンやタブレットを離れた場所から操作できます。もう1台の端末がタッチパッド兼リモコンになります。
 Control screen	操作する画面
 Control service	操作サービス
@@ -145,7 +140,6 @@ Find Too-Touch → “Unrestricted”	Too-Touch を選択 →「制限なし」
 Find a screen to control	操作する画面を探す
 Find another…	別の画面を探す…
 First tap a text field on the screen	先に画面上の入力欄をタップしてください
-First, permissions	まずは権限
 Flick and let go — the page keeps gliding; a touch stops it	フリックして指を離すとページが滑り続け、タッチすると止まります
 Flip the page to the left	ページを左へめくる
 Flip the page to the right	ページを右へめくる
@@ -196,7 +190,6 @@ Like a Mac	Mac と同じ
 Like macOS. Window gestures then use four fingers	macOS と同じです。ウインドウ操作のジェスチャーは4本指になります
 Listen again	もう一度聞く
 Loading…	読み込み中…
-Location	位置情報
 Lock	ロック
 Log cleared	ログを消去しました
 Long press	長押し
@@ -211,7 +204,6 @@ Make this device the touchpad	この端末をタッチパッドにする
 Make visible (2 min)	検出可能にする（2分）
 Make visible (5 min)	検出可能にする（5分）
 Medium	中
-Microphone	マイク
 Microphone error	マイクのエラー
 Middle click	中クリック
 Mini screen	ミニ画面
@@ -231,11 +223,9 @@ My screens	登録済みの画面
 Name in search: 	検索に表示される名前： 
 Natural	ナチュラル
 Nearby	付近
-Nearby devices	付近のデバイス
 Needs Android 9 or newer	Android 9 以降が必要です
 Needs the “Nearby devices” permission	「付近のデバイス」の権限が必要です
 New tab	新しいタブ
-Next	次へ
 Next item	次へ
 Next time the computer connects by itself — just open the app.	次回からはパソコンが自動で接続します。アプリを開くだけです。
 Next track	次の曲
@@ -252,7 +242,6 @@ None yet. The first remote connects with a code.	まだありません。最初�
 None yet. The first touchpad connects with a code.	まだありません。最初のタッチパッドはコードで接続します。
 Normal	標準
 Not a phone?	スマートフォンではない場合
-Not allowed	未許可
 Not connecting?	接続されない場合
 Not now	後で
 Not showing up?	表示されない場合
@@ -260,13 +249,10 @@ Nothing	なし
 Nothing (mode ③ only)	なし（モード③のみ）
 Nothing found. On the other device tap “Make visible” in Too-Touch, then tap “Search again” here.	見つかりませんでした。もう1台の端末の Too-Touch で「検出可能にする」をタップしてから、ここで「再検索」をタップしてください。
 Nothing goes to the internet or to the developer. Data travels only between your devices, encrypted. You can turn it off at any time in Settings → Accessibility.	インターネットやデベロッパーには何も送信されません。データは暗号化され、お使いの端末間でのみやり取りされます。設定 → ユーザー補助 でいつでもオフにできます。
-Notifications	通知
 Notifs	通知
-Now choose what this phone will do.	このスマホで何をするか選んでください。
 Off	オフ
 Off (instant)	オフ（即時）
 Off — exactly with the finger	オフ — 指の動きどおり
-Off — tap to turn on	オフ — タップしてオン
 Off: click only with a double tap	オフ：ダブルタップでのみクリック
 Off: content follows the fingers, like a Mac	オフ：Mac のように、内容が指の動きについてきます
 Off: volume down — next, up — previous	オフ：音量ダウンで次、アップで前
@@ -275,7 +261,6 @@ On the Mac open System Settings → Bluetooth	Mac でシステム設定 → Blue
 On the TV: Settings → Remotes & Accessories → pair an accessory	テレビで：設定 → リモコンとアクセサリ → アクセサリをペア設定
 On the computer open Bluetooth settings	パソコンで Bluetooth 設定を開く
 On the computer, Mac or TV open Bluetooth settings → “Add device” and pick “{0}”. Or tap the computer below if it was connected before.	パソコン、Mac、テレビで Bluetooth 設定 →「デバイスを追加」を開き、「{0}」を選んでください。以前に接続したことがあるパソコンなら、下に表示されたものをタップしても接続できます。
-On the computer, open Bluetooth and click “Add device”	パソコンで Bluetooth を開き、「デバイスの追加」をクリックします
 On the computer, remove “{0}” from Bluetooth devices if you haven't yet	まだの場合は、パソコンの Bluetooth デバイスから「{0}」を削除してください
 On the computer: Settings → Bluetooth & devices (Windows 10: Devices) → “Add device” → Bluetooth	パソコンで：設定 → Bluetooth とデバイス（Windows 10 では「デバイス」）→「デバイスの追加」→ Bluetooth
 On the computer: Settings → Devices → “Add Bluetooth or other device” → Bluetooth (Windows 11: Bluetooth & devices → “Add device”)	パソコンで：設定 → デバイス →「Bluetooth またはその他のデバイスを追加する」→ Bluetooth（Windows 11：Bluetooth とデバイス →「デバイスの追加」）
@@ -296,12 +281,10 @@ Opening: 	起動中：
 Optional: shows who is connected, with a Disconnect button	任意：接続中の相手と「切断」ボタンを表示します
 Other devices	他のデバイス
 Other method	別の方法
-Pairing	ペアリング
 Pairing didn't go through. This happens when the request wasn't confirmed in time or the phone was paired with this computer before.\n\n1. On the computer, remove “{0}” from the Bluetooth devices list.\n2. On the phone, forget “{1}” in Bluetooth settings and come back to this app.\n3. Add the phone on the computer again — follow the steps on this screen.	ペアリングできませんでした。要求を時間内に承認しなかった場合や、スマートフォンが以前このパソコンとペアリングされていた場合に起こります。\n\n1. パソコンで Bluetooth デバイスの一覧から「{0}」を削除します。\n2. スマートフォンの Bluetooth 設定で「{1}」の登録を解除し、このアプリに戻ります。\n3. この画面の手順どおりに、パソコンでスマートフォンをもう一度追加します。
 Paste	貼り付け
 Payment is still in progress — Pro turns on once Play confirms it.	お支払いの処理中です。Play で確認されると Pro が自動的に有効になります。
 Permission needed	許可が必要です
-Permissions	権限
 Phone Bluetooth settings	スマートフォンの Bluetooth 設定
 Pick a role again. Tap to see the error	役割を選び直してください。タップするとエラーを表示します
 Pick “{0}” in the list	一覧から「{0}」を選ぶ
@@ -369,14 +352,12 @@ Setup	セットアップ
 Shortcuts: copy, paste, tabs, screenshot	ショートカット：コピー、貼り付け、タブ、スクリーンショット
 Show desktop	デスクトップを表示
 Show taps	タップを表示
-Shows the link stays on while the screen is off	画面がオフでも接続が続いていることを表示します
 Sideways remote. Off: mouse on the left, screen on the right	リモコンを横向きで使用。オフ：左がマウス、右が画面
 Skipped characters: {0} — not on the computer's layout	パソコンの配列にない文字を {0} 文字スキップしました
 Slow	遅い
 Small	小
 Smooth	なめらか
 So the link doesn't fall asleep with the screen off (Xiaomi: also Autostart and No restrictions)	画面オフ時に接続がスリープしないようにします（Xiaomi：「自動起動」と「制限なし」も設定）
-So the phone can act as a mouse and find a computer or another phone	スマホをマウスとして使い、パソコンや別のスマホを見つけるために必要です
 So the system does not put the link to sleep	システムが接続をスリープさせないようにします
 Sound	ミュート
 Source code and issues	ソースコードと問題報告
@@ -449,7 +430,6 @@ Tile labels	タイルのラベル
 Tile set and order	タイルの種類と並び順
 Tiles	タイル
 Tip	ヒント
-To dictate text. Optional	文字の音声入力用。なくても使えます
 Too-Touch Pro — more gestures	Too-Touch Pro — さらに多くのジェスチャー
 Too-Touch updated to 	Too-Touch を更新しました： 
 Too-Touch uses the Accessibility Service to tap, swipe, scroll and type on this device — only on commands from your paired remote. It never acts on its own.	Too-Touch はユーザー補助サービスを使用して、この端末でタップ、スワイプ、スクロール、文字入力を行います。これはペア設定したリモコンからの指示があったときだけで、勝手に動作することはありません。
@@ -508,14 +488,12 @@ What will this phone do?	このスマホで何をしますか？
 Where to scroll	スクロールする位置
 Window overview	ウインドウ一覧
 Windows may show its own notification about a new device “{0}” — then just click “Connect” in it.	Windows が新しいデバイス「{0}」の通知を自動で表示することがあります。その場合は通知の「接続」をクリックするだけです。
-Without nearby devices access the phone can't act as a mouse or find another phone.	付近のデバイスへのアクセスがないと、マウスとして使うことも別のスマホを見つけることもできません。
 Wi‑Fi connections	Wi‑Fi 接続
 Wrong code, attempts left: {0}	コードが違います。残り回数：{0}
 Wrong code. A new code is on the screen	コードが違います。画面に新しいコードが表示されています
 Xiaomi/Redmi/POCO may stop apps in the background. To keep the screen ready:\n• Security → Permissions → Autostart → Too-Touch — on;\n• Settings → Apps → Too-Touch → Battery saver → No restrictions;\n• In Recents, pull the Too-Touch card down and lock it.	Xiaomi/Redmi/POCO ではバックグラウンドのアプリが停止されることがあります。画面側を常に待機させるには：\n• セキュリティ → 権限 → 自動起動 → Too-Touch をオン\n• 設定 → アプリ → Too-Touch → バッテリーセーバー → 制限なし\n• 最近のアプリ画面で Too-Touch のカードを下に引いてロックします。
 Xiaomi: autostart	Xiaomi：自動起動
 You have the latest version	最新バージョンです
-You only do this once. Then you'll choose what this phone will do.	最初の一度だけです。そのあと、このスマホで何をするか選びます。
 Your phone as a Bluetooth trackpad and keyboard	スマートフォンを Bluetooth トラックパッド兼キーボードとして使用
 Your phone as a Bluetooth trackpad and keyboard for a computer, Mac or TV	スマートフォンを Bluetooth トラックパッド兼キーボードとしてパソコン、Mac、テレビで使用
 Your phone becomes a trackpad and keyboard for a computer, Mac or TV. Nothing to install there.	スマートフォンがパソコン、Mac、テレビ用のトラックパッド兼キーボードになります。相手側には何もインストールする必要はありません。

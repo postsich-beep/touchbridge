@@ -15,13 +15,10 @@ Accessibility → Too-Touch → On	การช่วยเหลือพิเ
 Add and remove like quick-settings tiles	เพิ่มและนำออกได้เหมือนการ์ดในการตั้งค่าด่วน
 Add to bottom	เพิ่มในแถบล่าง
 Add to top	เพิ่มในแถบบน
-All set	พร้อมแล้ว
 Allow	อนุญาต
 Allow Too-Touch to control this device	อนุญาตให้ Too-Touch ควบคุมอุปกรณ์นี้
 Allow access to nearby devices — without it the phone can't act as a Bluetooth mouse.	อนุญาตให้เข้าถึงอุปกรณ์ใกล้เคียง หากไม่อนุญาต โทรศัพท์จะใช้เป็นเมาส์ Bluetooth ไม่ได้
-Allow all	อนุญาตทั้งหมด
 Allow finding devices	อนุญาตให้ค้นหาอุปกรณ์
-Allowed	อนุญาตแล้ว
 Allowed remotes	รีโมตที่อนุญาต
 Allowed touchpads	ทัชแพดที่อนุญาต
 Also accept the pad on the same Wi‑Fi	รับทัชแพดที่อยู่ใน Wi‑Fi เดียวกันด้วย
@@ -40,7 +37,6 @@ Assistant	ผู้ช่วย
 Auto update	อัปเดตอัตโนมัติ
 Available	การ์ดที่เพิ่มได้
 Back	กลับ
-Before Android 12, Bluetooth search needs it. The app never learns where you are	ก่อน Android 12 การค้นหา Bluetooth ต้องใช้สิทธิ์นี้ แอปไม่รู้ว่าคุณอยู่ที่ไหน
 Below normal	ค่อนข้างช้า
 Bluetooth LE — the computer finds the phone as a mouse	Bluetooth LE — คอมพิวเตอร์พบโทรศัพท์เป็นเมาส์
 Bluetooth is off	Bluetooth ปิดอยู่
@@ -93,7 +89,6 @@ Connection method: {0}	วิธีเชื่อมต่อ: {0}
 Connection notification	การแจ้งเตือนการเชื่อมต่อ
 Connects by itself	เชื่อมต่อเอง
 Content follows your fingers, like a Mac	เนื้อหาเลื่อนตามนิ้ว เหมือนบน Mac
-Continue without it	ดำเนินการต่อโดยไม่อนุญาต
 Control a phone or tablet from a distance. The second device becomes a touchpad and remote.	ควบคุมโทรศัพท์หรือแท็บเล็ตจากระยะไกล อุปกรณ์เครื่องที่สองจะกลายเป็นทัชแพดและรีโมต
 Control screen	ควบคุมหน้าจอ
 Control service	บริการควบคุม
@@ -145,7 +140,6 @@ Find Too-Touch → “Unrestricted”	หา Too-Touch → “ไม่จำก
 Find a screen to control	หาหน้าจอที่จะควบคุม
 Find another…	หาเครื่องอื่น…
 First tap a text field on the screen	แตะช่องข้อความบนหน้าจอก่อน
-First, permissions	เริ่มจากสิทธิ์ก่อน
 Flick and let go — the page keeps gliding; a touch stops it	ปัดแล้วปล่อย — หน้าจะเลื่อนต่อไปเอง แตะเพื่อหยุด
 Flip the page to the left	พลิกหน้าไปทางซ้าย
 Flip the page to the right	พลิกหน้าไปทางขวา
@@ -196,7 +190,6 @@ Like a Mac	เหมือน Mac
 Like macOS. Window gestures then use four fingers	เหมือนใน macOS ท่าทางสัมผัสของหน้าต่างจะเปลี่ยนไปใช้สี่นิ้ว
 Listen again	ฟังอีกครั้ง
 Loading…	กำลังโหลด…
-Location	ตำแหน่ง
 Lock	ล็อก
 Log cleared	ล้างบันทึกแล้ว
 Long press	กดค้าง
@@ -211,7 +204,6 @@ Make this device the touchpad	ใช้อุปกรณ์นี้เป็�
 Make visible (2 min)	เปิดให้มองเห็น (2 นาที)
 Make visible (5 min)	เปิดให้มองเห็น (5 นาที)
 Medium	กลาง
-Microphone	ไมโครโฟน
 Microphone error	ไมโครโฟนมีข้อผิดพลาด
 Middle click	คลิกกลาง
 Mini screen	หน้าจอย่อ
@@ -231,11 +223,9 @@ My screens	หน้าจอของฉัน
 Name in search: 	ชื่อที่แสดงในการค้นหา: 
 Natural	แบบธรรมชาติ
 Nearby	ใกล้เคียง
-Nearby devices	อุปกรณ์ที่อยู่ใกล้เคียง
 Needs Android 9 or newer	ต้องใช้ Android 9 ขึ้นไป
 Needs the “Nearby devices” permission	ต้องมีสิทธิ์ “อุปกรณ์ที่อยู่ใกล้เคียง”
 New tab	แท็บใหม่
-Next	ถัดไป
 Next item	ถัดไป
 Next time the computer connects by itself — just open the app.	ครั้งต่อไปคอมพิวเตอร์จะเชื่อมต่อเอง เพียงเปิดแอป
 Next track	เพลงถัดไป
@@ -252,7 +242,6 @@ None yet. The first remote connects with a code.	ยังไม่มี รี
 None yet. The first touchpad connects with a code.	ยังไม่มี ทัชแพดเครื่องแรกจะเชื่อมต่อด้วยรหัส
 Normal	ปกติ
 Not a phone?	ไม่ใช่โทรศัพท์?
-Not allowed	ไม่ได้อนุญาต
 Not connecting?	เชื่อมต่อไม่ได้?
 Not now	ไว้ทีหลัง
 Not showing up?	ไม่ปรากฏ?
@@ -260,13 +249,10 @@ Nothing	ไม่มี
 Nothing (mode ③ only)	ไม่มี (เฉพาะโหมด ③)
 Nothing found. On the other device tap “Make visible” in Too-Touch, then tap “Search again” here.	ไม่พบอุปกรณ์ บนอุปกรณ์อีกเครื่องให้แตะ “เปิดให้มองเห็น” ใน Too-Touch แล้วแตะ “ค้นหาอีกครั้ง” ที่นี่
 Nothing goes to the internet or to the developer. Data travels only between your devices, encrypted. You can turn it off at any time in Settings → Accessibility.	ไม่มีข้อมูลใดส่งไปยังอินเทอร์เน็ตหรือนักพัฒนา ข้อมูลจะส่งระหว่างอุปกรณ์ของคุณเท่านั้นและมีการเข้ารหัส คุณปิดบริการได้ทุกเมื่อใน การตั้งค่า → การช่วยเหลือพิเศษ
-Notifications	การแจ้งเตือน
 Notifs	แจ้งเตือน
-Now choose what this phone will do.	ตอนนี้เลือกว่าโทรศัพท์เครื่องนี้จะทำอะไร
 Off	ปิดอยู่
 Off (instant)	ปิด (ทันที)
 Off — exactly with the finger	ปิด — ตามนิ้วพอดี
-Off — tap to turn on	ปิดอยู่ — แตะเพื่อเปิด
 Off: click only with a double tap	ปิด: คลิกด้วยการแตะสองครั้งเท่านั้น
 Off: content follows the fingers, like a Mac	ปิด: เนื้อหาเลื่อนตามนิ้ว เหมือนบน Mac
 Off: volume down — next, up — previous	ปิด: ลดเสียง — ถัดไป, เพิ่มเสียง — ก่อนหน้า
@@ -275,7 +261,6 @@ On the Mac open System Settings → Bluetooth	บน Mac เปิดการ�
 On the TV: Settings → Remotes & Accessories → pair an accessory	บนทีวี: การตั้งค่า → รีโมตและอุปกรณ์เสริม → จับคู่อุปกรณ์เสริม
 On the computer open Bluetooth settings	บนคอมพิวเตอร์ เปิดการตั้งค่า Bluetooth
 On the computer, Mac or TV open Bluetooth settings → “Add device” and pick “{0}”. Or tap the computer below if it was connected before.	บนคอมพิวเตอร์ Mac หรือทีวี ให้เปิดการตั้งค่า Bluetooth → “เพิ่มอุปกรณ์” แล้วเลือก “{0}” หรือแตะคอมพิวเตอร์ด้านล่างหากเคยเชื่อมต่อไว้แล้ว
-On the computer, open Bluetooth and click “Add device”	ที่คอมพิวเตอร์ เปิด Bluetooth แล้วคลิก “เพิ่มอุปกรณ์”
 On the computer, remove “{0}” from Bluetooth devices if you haven't yet	บนคอมพิวเตอร์ ลบ “{0}” ออกจากอุปกรณ์ Bluetooth หากยังไม่ได้ลบ
 On the computer: Settings → Bluetooth & devices (Windows 10: Devices) → “Add device” → Bluetooth	บนคอมพิวเตอร์: การตั้งค่า → Bluetooth และอุปกรณ์ (Windows 10: อุปกรณ์) → “เพิ่มอุปกรณ์” → Bluetooth
 On the computer: Settings → Devices → “Add Bluetooth or other device” → Bluetooth (Windows 11: Bluetooth & devices → “Add device”)	บนคอมพิวเตอร์: การตั้งค่า → อุปกรณ์ → “เพิ่ม Bluetooth หรืออุปกรณ์อื่น” → Bluetooth (Windows 11: Bluetooth และอุปกรณ์ → “เพิ่มอุปกรณ์”)
@@ -296,12 +281,10 @@ Opening: 	กำลังเปิด:
 Optional: shows who is connected, with a Disconnect button	ไม่บังคับ: แสดงว่าใครเชื่อมต่ออยู่ พร้อมปุ่มยกเลิกการเชื่อมต่อ
 Other devices	อุปกรณ์อื่นๆ
 Other method	อีกวิธี
-Pairing	การจับคู่
 Pairing didn't go through. This happens when the request wasn't confirmed in time or the phone was paired with this computer before.\n\n1. On the computer, remove “{0}” from the Bluetooth devices list.\n2. On the phone, forget “{1}” in Bluetooth settings and come back to this app.\n3. Add the phone on the computer again — follow the steps on this screen.	การจับคู่ไม่สำเร็จ กรณีนี้เกิดขึ้นเมื่อไม่ได้ยืนยันคำขอทันเวลา หรือโทรศัพท์เคยจับคู่กับคอมพิวเตอร์เครื่องนี้มาก่อน\n\n1. บนคอมพิวเตอร์ ลบ “{0}” ออกจากรายการอุปกรณ์ Bluetooth\n2. บนโทรศัพท์ เลิกจับคู่ “{1}” ในการตั้งค่า Bluetooth แล้วกลับมาที่แอปนี้\n3. เพิ่มโทรศัพท์บนคอมพิวเตอร์อีกครั้งตามขั้นตอนในหน้าจอนี้
 Paste	วาง
 Payment is still in progress — Pro turns on once Play confirms it.	การชำระเงินยังดำเนินการอยู่ — Pro จะเปิดใช้เมื่อ Play ยืนยันแล้ว
 Permission needed	ต้องได้รับอนุญาต
-Permissions	สิทธิ์
 Phone Bluetooth settings	การตั้งค่า Bluetooth ของโทรศัพท์
 Pick a role again. Tap to see the error	เลือกบทบาทอีกครั้ง แตะเพื่อดูข้อผิดพลาด
 Pick “{0}” in the list	เลือก “{0}” ในรายการ
@@ -369,14 +352,12 @@ Setup	เตรียมพร้อม
 Shortcuts: copy, paste, tabs, screenshot	ทางลัด: คัดลอก วาง แท็บ ภาพหน้าจอ
 Show desktop	แสดงเดสก์ท็อป
 Show taps	แสดงการแตะ
-Shows the link stays on while the screen is off	แสดงว่าการเชื่อมต่อยังอยู่แม้หน้าจอดับ
 Sideways remote. Off: mouse on the left, screen on the right	รีโมตแนวนอน ปิด: เมาส์ทางซ้าย หน้าจอทางขวา
 Skipped characters: {0} — not on the computer's layout	ข้ามอักขระ: {0} — ไม่มีในรูปแบบแป้นพิมพ์ของคอมพิวเตอร์
 Slow	ช้า
 Small	เล็ก
 Smooth	ลื่นไหล
 So the link doesn't fall asleep with the screen off (Xiaomi: also Autostart and No restrictions)	เพื่อไม่ให้การเชื่อมต่อหลับเมื่อปิดหน้าจอ (Xiaomi: เปิด “เริ่มอัตโนมัติ” และ “ไม่มีข้อจำกัด” ด้วย)
-So the phone can act as a mouse and find a computer or another phone	เพื่อให้โทรศัพท์ทำงานเป็นเมาส์และค้นหาคอมพิวเตอร์หรือโทรศัพท์อีกเครื่องได้
 So the system does not put the link to sleep	เพื่อไม่ให้ระบบพักการเชื่อมต่อ
 Sound	เสียง
 Source code and issues	ซอร์สโค้ดและการแจ้งปัญหา
@@ -449,7 +430,6 @@ Tile labels	ป้ายกำกับการ์ด
 Tile set and order	ชุดการ์ดและลำดับ
 Tiles	การ์ด
 Tip	เคล็ดลับ
-To dictate text. Optional	สำหรับพูดเพื่อพิมพ์ข้อความ ไม่บังคับ
 Too-Touch Pro — more gestures	Too-Touch Pro — ท่าทางสัมผัสเพิ่มเติม
 Too-Touch updated to 	อัปเดต Too-Touch เป็นเวอร์ชัน 
 Too-Touch uses the Accessibility Service to tap, swipe, scroll and type on this device — only on commands from your paired remote. It never acts on its own.	Too-Touch ใช้บริการการช่วยเหลือพิเศษเพื่อแตะ ปัด เลื่อน และพิมพ์บนอุปกรณ์นี้ — ตามคำสั่งจากรีโมตที่จับคู่ไว้เท่านั้น แอปจะไม่ดำเนินการใดๆ เอง
@@ -508,14 +488,12 @@ What will this phone do?	โทรศัพท์เครื่องนี้�
 Where to scroll	ตำแหน่งที่เลื่อน
 Window overview	ภาพรวมหน้าต่าง
 Windows may show its own notification about a new device “{0}” — then just click “Connect” in it.	Windows อาจแสดงการแจ้งเตือนเกี่ยวกับอุปกรณ์ใหม่ “{0}” เอง เมื่อเห็นให้คลิก “เชื่อมต่อ” ในการแจ้งเตือนนั้น
-Without nearby devices access the phone can't act as a mouse or find another phone.	หากไม่มีสิทธิ์เข้าถึงอุปกรณ์ใกล้เคียง โทรศัพท์จะใช้เป็นเมาส์หรือค้นหาโทรศัพท์อีกเครื่องไม่ได้
 Wi‑Fi connections	การเชื่อมต่อ Wi‑Fi
 Wrong code, attempts left: {0}	รหัสไม่ถูกต้อง ลองได้อีก {0} ครั้ง
 Wrong code. A new code is on the screen	รหัสไม่ถูกต้อง มีรหัสใหม่แสดงบนหน้าจอ
 Xiaomi/Redmi/POCO may stop apps in the background. To keep the screen ready:\n• Security → Permissions → Autostart → Too-Touch — on;\n• Settings → Apps → Too-Touch → Battery saver → No restrictions;\n• In Recents, pull the Too-Touch card down and lock it.	Xiaomi/Redmi/POCO อาจหยุดแอปที่ทำงานอยู่เบื้องหลัง เพื่อให้หน้าจอพร้อมใช้งานอยู่เสมอ:\n• ความปลอดภัย → การอนุญาต → เริ่มอัตโนมัติ → Too-Touch — เปิด;\n• การตั้งค่า → แอป → Too-Touch → ตัวประหยัดแบตเตอรี่ → ไม่มีข้อจำกัด;\n• ในหน้าแอปล่าสุด ให้ดึงการ์ด Too-Touch ลงแล้วล็อกไว้
 Xiaomi: autostart	Xiaomi: เริ่มอัตโนมัติ
 You have the latest version	คุณใช้เวอร์ชันล่าสุดแล้ว
-You only do this once. Then you'll choose what this phone will do.	ทำแค่ครั้งเดียว จากนั้นค่อยเลือกว่าโทรศัพท์เครื่องนี้จะทำอะไร
 Your phone as a Bluetooth trackpad and keyboard	ใช้โทรศัพท์เป็นแทร็กแพดและแป้นพิมพ์ Bluetooth
 Your phone as a Bluetooth trackpad and keyboard for a computer, Mac or TV	ใช้โทรศัพท์เป็นแทร็กแพดและแป้นพิมพ์ Bluetooth สำหรับคอมพิวเตอร์ Mac หรือทีวี
 Your phone becomes a trackpad and keyboard for a computer, Mac or TV. Nothing to install there.	โทรศัพท์ของคุณจะเป็นแทร็กแพดและแป้นพิมพ์สำหรับคอมพิวเตอร์ Mac หรือทีวี ไม่ต้องติดตั้งอะไรบนเครื่องนั้น

@@ -27,8 +27,6 @@ abstract class Base : Activity() {
         L.apply(prefs.uiLang)
         createdLang = L.lang
         Ui.darkBars(this)
-        // фон окна со свечением (1.6): стеклянные поверхности экранов просвечивают его
-        window.setBackgroundDrawable(Glass.backdrop(this))
         Ui.insets(this)
         val last = prefs.lastRunVersion
         if (last != BuildConfig.VERSION_CODE) {
@@ -61,7 +59,7 @@ abstract class Base : Activity() {
         val box = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             visibility = View.GONE
-            background = Glass.surface(this@Base, 24f, strong = true)
+            background = Ui.rounded(C.CARD2, 24f, this@Base)
             setPadding(dpi(16f), dpi(12f), dpi(16f), dpi(12f))
         }
         fun show(info: Updater.Info) {

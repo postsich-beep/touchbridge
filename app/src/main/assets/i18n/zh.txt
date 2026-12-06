@@ -15,13 +15,10 @@ Accessibility → Too-Touch → On	无障碍 → Too-Touch → 开启
 Add and remove like quick-settings tiles	像快捷设置图块一样添加和移除
 Add to bottom	添加到底部
 Add to top	添加到顶部
-All set	一切就绪
 Allow	允许
 Allow Too-Touch to control this device	允许 Too-Touch 控制此设备
 Allow access to nearby devices — without it the phone can't act as a Bluetooth mouse.	请允许访问附近的设备，否则手机无法用作 Bluetooth 鼠标。
-Allow all	全部允许
 Allow finding devices	允许查找设备
-Allowed	已允许
 Allowed remotes	允许的遥控器
 Allowed touchpads	已授权的触控板
 Also accept the pad on the same Wi‑Fi	同时接受同一 Wi‑Fi 网络中的触控板
@@ -40,7 +37,6 @@ Assistant	助理
 Auto update	自动更新
 Available	可添加
 Back	返回
-Before Android 12, Bluetooth search needs it. The app never learns where you are	Android 12 之前的蓝牙搜索需要此权限。应用不会知道你在哪里
 Below normal	较慢
 Bluetooth LE — the computer finds the phone as a mouse	Bluetooth LE — 电脑把手机识别为鼠标
 Bluetooth is off	Bluetooth 已关闭
@@ -93,7 +89,6 @@ Connection method: {0}	连接方式：{0}
 Connection notification	连接通知
 Connects by itself	会自动连接
 Content follows your fingers, like a Mac	内容跟随手指移动，与 Mac 相同
-Continue without it	不授权继续
 Control a phone or tablet from a distance. The second device becomes a touchpad and remote.	远程控制手机或平板。另一台设备将变成触控板和遥控器。
 Control screen	控制屏幕
 Control service	控制服务
@@ -145,7 +140,6 @@ Find Too-Touch → “Unrestricted”	找到 Too-Touch → “不受限制”
 Find a screen to control	查找要控制的屏幕
 Find another…	查找其他…
 First tap a text field on the screen	请先点按屏幕设备上的输入框
-First, permissions	先授予权限
 Flick and let go — the page keeps gliding; a touch stops it	轻扫后松开手指 — 页面会继续滑动；触摸即可停止
 Flip the page to the left	向左翻页
 Flip the page to the right	向右翻页
@@ -196,7 +190,6 @@ Like a Mac	与 Mac 相同
 Like macOS. Window gestures then use four fingers	与 macOS 相同。窗口手势随之改用四指
 Listen again	再听一次
 Loading…	正在加载…
-Location	位置
 Lock	锁定
 Log cleared	日志已清除
 Long press	长按
@@ -211,7 +204,6 @@ Make this device the touchpad	将这台设备用作触控板
 Make visible (2 min)	设为可见（2 分钟）
 Make visible (5 min)	设为可见（5 分钟）
 Medium	中
-Microphone	麦克风
 Microphone error	麦克风错误
 Middle click	中键点击
 Mini screen	迷你屏幕
@@ -231,11 +223,9 @@ My screens	我的屏幕
 Name in search: 	搜索时显示的名称： 
 Natural	自然滚动
 Nearby	附近
-Nearby devices	附近的设备
 Needs Android 9 or newer	需要 Android 9 或更高版本
 Needs the “Nearby devices” permission	需要“附近的设备”权限
 New tab	新建标签页
-Next	下一步
 Next item	下一个
 Next time the computer connects by itself — just open the app.	下次电脑会自动连接，只需打开应用。
 Next track	下一曲
@@ -252,7 +242,6 @@ None yet. The first remote connects with a code.	暂无。第一个遥控器通�
 None yet. The first touchpad connects with a code.	暂无。第一个触控板需通过配对码连接。
 Normal	正常
 Not a phone?	不是手机？
-Not allowed	未允许
 Not connecting?	连接不上？
 Not now	以后再说
 Not showing up?	没有出现？
@@ -260,13 +249,10 @@ Nothing	无
 Nothing (mode ③ only)	无（仅切换到模式 ③）
 Nothing found. On the other device tap “Make visible” in Too-Touch, then tap “Search again” here.	未找到设备。请在另一台设备的 Too-Touch 中点按“设为可见”，然后在此点按“重新搜索”。
 Nothing goes to the internet or to the developer. Data travels only between your devices, encrypted. You can turn it off at any time in Settings → Accessibility.	不会向互联网或开发者发送任何内容。数据仅在您的设备之间加密传输。您可以随时在 设置 → 无障碍 中关闭此服务。
-Notifications	通知
 Notifs	通知
-Now choose what this phone will do.	现在选择这部手机要做什么。
 Off	已关闭
 Off (instant)	关闭（即时）
 Off — exactly with the finger	关闭 — 完全跟随手指
-Off — tap to turn on	已关闭 — 点按即可开启
 Off: click only with a double tap	关闭时：只有点按两次才会点击
 Off: content follows the fingers, like a Mac	关闭时：内容跟随手指移动，与 Mac 相同
 Off: volume down — next, up — previous	关闭时：音量减 — 下一个，音量加 — 上一个
@@ -275,7 +261,6 @@ On the Mac open System Settings → Bluetooth	在 Mac 上打开系统设置 → 
 On the TV: Settings → Remotes & Accessories → pair an accessory	在电视上：设置 → 遥控器和配件 → 配对配件
 On the computer open Bluetooth settings	在电脑上打开蓝牙设置
 On the computer, Mac or TV open Bluetooth settings → “Add device” and pick “{0}”. Or tap the computer below if it was connected before.	在电脑、Mac 或电视上打开 Bluetooth 设置 → “添加设备”，然后选择“{0}”。如果之前连接过，也可以点按下方的电脑。
-On the computer, open Bluetooth and click “Add device”	在电脑上打开蓝牙，然后点击“添加设备”
 On the computer, remove “{0}” from Bluetooth devices if you haven't yet	如果还没有删除，请在电脑的蓝牙设备中删除“{0}”
 On the computer: Settings → Bluetooth & devices (Windows 10: Devices) → “Add device” → Bluetooth	在电脑上：设置 → 蓝牙和设备（Windows 10：设备）→“添加设备”→ 蓝牙
 On the computer: Settings → Devices → “Add Bluetooth or other device” → Bluetooth (Windows 11: Bluetooth & devices → “Add device”)	在电脑上：设置 → 设备 →“添加蓝牙或其他设备”→ 蓝牙（Windows 11：蓝牙和设备 →“添加设备”）
@@ -296,12 +281,10 @@ Opening: 	正在打开：
 Optional: shows who is connected, with a Disconnect button	可选：显示已连接的设备，并提供“断开连接”按钮
 Other devices	其他设备
 Other method	另一种方式
-Pairing	配对
 Pairing didn't go through. This happens when the request wasn't confirmed in time or the phone was paired with this computer before.\n\n1. On the computer, remove “{0}” from the Bluetooth devices list.\n2. On the phone, forget “{1}” in Bluetooth settings and come back to this app.\n3. Add the phone on the computer again — follow the steps on this screen.	配对没有完成。如果没有及时确认请求，或这部手机以前和这台电脑配对过，就会出现这种情况。\n\n1. 在电脑上，从 Bluetooth 设备列表中删除“{0}”。\n2. 在手机上，于 Bluetooth 设置中取消配对“{1}”，然后回到本应用。\n3. 按本页的步骤，在电脑上重新添加手机。
 Paste	粘贴
 Payment is still in progress — Pro turns on once Play confirms it.	付款仍在处理中 — Play 确认后 Pro 会自动开启。
 Permission needed	需要权限
-Permissions	权限
 Phone Bluetooth settings	手机的 Bluetooth 设置
 Pick a role again. Tap to see the error	请重新选择角色。点按可查看错误
 Pick “{0}” in the list	在列表中选择“{0}”
@@ -369,14 +352,12 @@ Setup	准备工作
 Shortcuts: copy, paste, tabs, screenshot	快捷键：复制、粘贴、标签页、截屏
 Show desktop	显示桌面
 Show taps	显示点按操作
-Shows the link stays on while the screen is off	屏幕熄灭时显示连接仍然保持
 Sideways remote. Off: mouse on the left, screen on the right	横握遥控器。关闭时：左侧鼠标，右侧屏幕
 Skipped characters: {0} — not on the computer's layout	已跳过 {0} 个字符 — 电脑键盘布局中没有这些字符
 Slow	慢
 Small	小
 Smooth	平滑
 So the link doesn't fall asleep with the screen off (Xiaomi: also Autostart and No restrictions)	防止息屏时连接休眠（Xiaomi：还需开启自启动并设为“无限制”）
-So the phone can act as a mouse and find a computer or another phone	让手机能当鼠标，并找到电脑或另一部手机
 So the system does not put the link to sleep	防止系统让连接进入休眠
 Sound	静音
 Source code and issues	源代码和问题反馈
@@ -449,7 +430,6 @@ Tile labels	图块标签
 Tile set and order	图块组合和顺序
 Tiles	图块
 Tip	提示
-To dictate text. Optional	用于语音输入文字。可选
 Too-Touch Pro — more gestures	Too-Touch Pro — 更多手势
 Too-Touch updated to 	Too-Touch 已更新至 
 Too-Touch uses the Accessibility Service to tap, swipe, scroll and type on this device — only on commands from your paired remote. It never acts on its own.	Too-Touch 使用无障碍服务在此设备上点按、滑动、滚动和输入文字 — 仅在收到已配对遥控器的命令时执行，绝不会自行操作。
@@ -508,14 +488,12 @@ What will this phone do?	这部手机要做什么？
 Where to scroll	滚动位置
 Window overview	窗口概览
 Windows may show its own notification about a new device “{0}” — then just click “Connect” in it.	Windows 可能会自动弹出新设备“{0}”的通知，这时只需点击其中的“连接”。
-Without nearby devices access the phone can't act as a mouse or find another phone.	没有附近设备的访问权限，手机就无法当鼠标，也找不到另一部手机。
 Wi‑Fi connections	Wi‑Fi 连接
 Wrong code, attempts left: {0}	配对码错误，剩余尝试次数：{0}
 Wrong code. A new code is on the screen	配对码错误。屏幕上已显示新的配对码
 Xiaomi/Redmi/POCO may stop apps in the background. To keep the screen ready:\n• Security → Permissions → Autostart → Too-Touch — on;\n• Settings → Apps → Too-Touch → Battery saver → No restrictions;\n• In Recents, pull the Too-Touch card down and lock it.	Xiaomi/Redmi/POCO 可能会在后台停止应用。为使屏幕设备随时就绪：\n• 安全 → 权限 → 自启动 → Too-Touch — 开启；\n• 设置 → 应用 → Too-Touch → 省电策略 → 无限制；\n• 在最近任务中，将 Too-Touch 卡片下拉锁定。
 Xiaomi: autostart	Xiaomi：自启动
 You have the latest version	已是最新版本
-You only do this once. Then you'll choose what this phone will do.	只需一次。之后再选择这部手机要做什么。
 Your phone as a Bluetooth trackpad and keyboard	将手机用作 Bluetooth 触控板和键盘
 Your phone as a Bluetooth trackpad and keyboard for a computer, Mac or TV	将手机用作电脑、Mac 或电视的 Bluetooth 触控板和键盘
 Your phone becomes a trackpad and keyboard for a computer, Mac or TV. Nothing to install there.	手机将变成电脑、Mac 或电视的触控板和键盘，对方设备无需安装任何软件。

@@ -6,8 +6,6 @@ import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import ua.touchbridge.core.EventLog
-import ua.touchbridge.ui.PictoSet
-import ua.touchbridge.ui.SvgPath
 
 /** Журнал событий 1.6: файл переживает перезапуск, выгрузка — правильный JSON, личного в нём нет. */
 class EventLogTest {
@@ -66,21 +64,6 @@ class EventLogTest {
         assertTrue(json.contains("Pixel \\\"8\\\""))
         // пустой журнал и пустая шапка — тоже правильный JSON
         Json(EventLog().export(EventLog.Obj()) { "" }).parseAll()
-    }
-
-    @Test fun pictogramsParse() {
-        assertTrue(PictoSet.all.size >= 10)
-        for ((name, layers) in PictoSet.all) {
-            assertTrue(name, layers.isNotEmpty())
-            for (l in layers) {
-                assertTrue("$name: ${l.kind}", l.kind == 'f' || l.kind == 's')
-                assertTrue("$name: ${l.color}", l.color in "wbogk")
-                assertTrue("$name: ${l.d}", SvgPath.parse(l.d).isNotEmpty())
-                if (l.kind == 's') assertTrue(name, l.width > 0f)
-            }
-        }
-        for (n in listOf("nearby", "bt", "notify", "mic", "computer", "remote", "screen_role", "pair", "done"))
-            assertTrue(n, PictoSet.all.containsKey(n))
     }
 
     /** Маленький строгий разбор JSON — только чтобы проверить, что выгрузка правильная. */

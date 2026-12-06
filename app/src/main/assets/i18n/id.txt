@@ -15,13 +15,10 @@ Accessibility → Too-Touch → On	Aksesibilitas → Too-Touch → Aktif
 Add and remove like quick-settings tiles	Tambahkan dan hapus seperti kartu Setelan Cepat
 Add to bottom	Tambahkan ke bawah
 Add to top	Tambahkan ke atas
-All set	Semua siap
 Allow	Izinkan
 Allow Too-Touch to control this device	Izinkan Too-Touch mengendalikan perangkat ini
 Allow access to nearby devices — without it the phone can't act as a Bluetooth mouse.	Izinkan akses ke perangkat di sekitar — tanpanya ponsel tidak bisa menjadi mouse Bluetooth.
-Allow all	Izinkan semua
 Allow finding devices	Izinkan mencari perangkat
-Allowed	Diizinkan
 Allowed remotes	Remote yang diizinkan
 Allowed touchpads	Touchpad yang diizinkan
 Also accept the pad on the same Wi‑Fi	Juga terima touchpad di Wi‑Fi yang sama
@@ -40,7 +37,6 @@ Assistant	Asisten
 Auto update	Update otomatis
 Available	Tersedia
 Back	Kembali
-Before Android 12, Bluetooth search needs it. The app never learns where you are	Sebelum Android 12, pencarian Bluetooth memerlukannya. Aplikasi tidak pernah tahu lokasi Anda
 Below normal	Di bawah normal
 Bluetooth LE — the computer finds the phone as a mouse	Bluetooth LE — komputer menemukan ponsel sebagai mouse
 Bluetooth is off	Bluetooth mati
@@ -93,7 +89,6 @@ Connection method: {0}	Cara koneksi: {0}
 Connection notification	Notifikasi koneksi
 Connects by itself	Terhubung sendiri
 Content follows your fingers, like a Mac	Konten mengikuti jari Anda, seperti di Mac
-Continue without it	Lanjut tanpa ini
 Control a phone or tablet from a distance. The second device becomes a touchpad and remote.	Kendalikan ponsel atau tablet dari jauh. Perangkat kedua menjadi touchpad dan remote.
 Control screen	Kendalikan layar
 Control service	Layanan kontrol
@@ -145,7 +140,6 @@ Find Too-Touch → “Unrestricted”	Cari Too-Touch → “Tidak dibatasi”
 Find a screen to control	Temukan layar untuk dikendalikan
 Find another…	Cari yang lain…
 First tap a text field on the screen	Ketuk kolom teks di layar terlebih dahulu
-First, permissions	Pertama, izin
 Flick and let go — the page keeps gliding; a touch stops it	Geser cepat lalu lepaskan — halaman terus meluncur; sentuhan menghentikannya
 Flip the page to the left	Balik halaman ke kiri
 Flip the page to the right	Balik halaman ke kanan
@@ -196,7 +190,6 @@ Like a Mac	Seperti Mac
 Like macOS. Window gestures then use four fingers	Seperti di macOS. Gestur jendela kemudian memakai empat jari
 Listen again	Dengarkan lagi
 Loading…	Memuat…
-Location	Lokasi
 Lock	Kunci
 Log cleared	Log dihapus
 Long press	Tekan lama
@@ -211,7 +204,6 @@ Make this device the touchpad	Jadikan perangkat ini touchpad
 Make visible (2 min)	Jadikan terlihat (2 mnt)
 Make visible (5 min)	Jadikan terlihat (5 mnt)
 Medium	Sedang
-Microphone	Mikrofon
 Microphone error	Error mikrofon
 Middle click	Klik tengah
 Mini screen	Layar mini
@@ -231,11 +223,9 @@ My screens	Layar saya
 Name in search: 	Nama di pencarian: 
 Natural	Alami
 Nearby	Di sekitar
-Nearby devices	Perangkat di sekitar
 Needs Android 9 or newer	Perlu Android 9 atau yang lebih baru
 Needs the “Nearby devices” permission	Perlu izin “Perangkat di sekitar”
 New tab	Tab baru
-Next	Berikutnya
 Next item	Berikutnya
 Next time the computer connects by itself — just open the app.	Lain kali komputer terhubung sendiri — cukup buka aplikasi.
 Next track	Lagu berikutnya
@@ -252,7 +242,6 @@ None yet. The first remote connects with a code.	Belum ada. Remote pertama terhu
 None yet. The first touchpad connects with a code.	Belum ada. Touchpad pertama terhubung dengan kode.
 Normal	Normal
 Not a phone?	Bukan ponsel?
-Not allowed	Tidak diizinkan
 Not connecting?	Tidak terhubung?
 Not now	Lain kali
 Not showing up?	Tidak muncul?
@@ -260,13 +249,10 @@ Nothing	Tidak ada
 Nothing (mode ③ only)	Tidak ada (hanya mode ③)
 Nothing found. On the other device tap “Make visible” in Too-Touch, then tap “Search again” here.	Tidak ditemukan apa pun. Di perangkat lain, ketuk “Jadikan terlihat” di Too-Touch, lalu ketuk “Cari lagi” di sini.
 Nothing goes to the internet or to the developer. Data travels only between your devices, encrypted. You can turn it off at any time in Settings → Accessibility.	Tidak ada yang dikirim ke internet atau ke developer. Data hanya berpindah antar-perangkat Anda, dalam bentuk terenkripsi. Anda dapat menonaktifkannya kapan saja di Setelan → Aksesibilitas.
-Notifications	Notifikasi
 Notifs	Notifikasi
-Now choose what this phone will do.	Sekarang pilih apa yang akan dilakukan ponsel ini.
 Off	Nonaktif
 Off (instant)	Nonaktif (instan)
 Off — exactly with the finger	Nonaktif — persis mengikuti jari
-Off — tap to turn on	Mati — ketuk untuk menyalakan
 Off: click only with a double tap	Nonaktif: klik hanya dengan ketuk dua kali
 Off: content follows the fingers, like a Mac	Nonaktif: konten mengikuti jari, seperti di Mac
 Off: volume down — next, up — previous	Nonaktif: volume turun — berikutnya, naik — sebelumnya
@@ -275,7 +261,6 @@ On the Mac open System Settings → Bluetooth	Di Mac, buka Pengaturan Sistem →
 On the TV: Settings → Remotes & Accessories → pair an accessory	Di TV: Setelan → Remote & Aksesori → sambungkan aksesori
 On the computer open Bluetooth settings	Di komputer, buka setelan Bluetooth
 On the computer, Mac or TV open Bluetooth settings → “Add device” and pick “{0}”. Or tap the computer below if it was connected before.	Di komputer, Mac, atau TV, buka setelan Bluetooth → “Tambahkan perangkat” lalu pilih “{0}”. Atau ketuk komputer di bawah jika sebelumnya pernah terhubung.
-On the computer, open Bluetooth and click “Add device”	Di komputer, buka Bluetooth lalu klik “Tambahkan perangkat”
 On the computer, remove “{0}” from Bluetooth devices if you haven't yet	Di komputer, hapus “{0}” dari perangkat Bluetooth jika belum
 On the computer: Settings → Bluetooth & devices (Windows 10: Devices) → “Add device” → Bluetooth	Di komputer: Pengaturan → Bluetooth & perangkat (Windows 10: Perangkat) → “Tambahkan perangkat” → Bluetooth
 On the computer: Settings → Devices → “Add Bluetooth or other device” → Bluetooth (Windows 11: Bluetooth & devices → “Add device”)	Di komputer: Pengaturan → Perangkat → “Tambahkan Bluetooth atau perangkat lain” → Bluetooth (Windows 11: Bluetooth & perangkat → “Tambahkan perangkat”)
@@ -296,12 +281,10 @@ Opening: 	Membuka:
 Optional: shows who is connected, with a Disconnect button	Opsional: menampilkan siapa yang terhubung, dengan tombol “Putuskan”
 Other devices	Perangkat lain
 Other method	Cara lain
-Pairing	Penyandingan
 Pairing didn't go through. This happens when the request wasn't confirmed in time or the phone was paired with this computer before.\n\n1. On the computer, remove “{0}” from the Bluetooth devices list.\n2. On the phone, forget “{1}” in Bluetooth settings and come back to this app.\n3. Add the phone on the computer again — follow the steps on this screen.	Penyambungan tidak berhasil. Ini terjadi jika permintaan tidak dikonfirmasi tepat waktu atau ponsel pernah disambungkan dengan komputer ini sebelumnya.\n\n1. Di komputer, hapus “{0}” dari daftar perangkat Bluetooth.\n2. Di ponsel, lupakan “{1}” di setelan Bluetooth lalu kembali ke aplikasi ini.\n3. Tambahkan ponsel di komputer lagi sesuai langkah di layar ini.
 Paste	Tempel
 Payment is still in progress — Pro turns on once Play confirms it.	Pembayaran masih diproses — Pro akan aktif setelah Play mengonfirmasinya.
 Permission needed	Perlu izin
-Permissions	Izin
 Phone Bluetooth settings	Setelan Bluetooth ponsel
 Pick a role again. Tap to see the error	Pilih peran lagi. Ketuk untuk melihat error
 Pick “{0}” in the list	Pilih “{0}” di daftar
@@ -369,14 +352,12 @@ Setup	Persiapan
 Shortcuts: copy, paste, tabs, screenshot	Pintasan: salin, tempel, tab, screenshot
 Show desktop	Tampilkan desktop
 Show taps	Tampilkan ketukan
-Shows the link stays on while the screen is off	Menunjukkan koneksi tetap aktif saat layar mati
 Sideways remote. Off: mouse on the left, screen on the right	Remote mendatar. Nonaktif: mouse di kiri, layar di kanan
 Skipped characters: {0} — not on the computer's layout	Karakter dilewati: {0} — tidak ada di tata letak komputer
 Slow	Lambat
 Small	Kecil
 Smooth	Halus
 So the link doesn't fall asleep with the screen off (Xiaomi: also Autostart and No restrictions)	Agar koneksi tidak tertidur saat layar mati (Xiaomi: juga “Mulai otomatis” dan “Tidak ada batasan”)
-So the phone can act as a mouse and find a computer or another phone	Agar ponsel bisa menjadi mouse dan menemukan komputer atau ponsel lain
 So the system does not put the link to sleep	Agar sistem tidak menidurkan koneksi
 Sound	Suara
 Source code and issues	Kode sumber dan masalah
@@ -449,7 +430,6 @@ Tile labels	Label kartu
 Tile set and order	Pilihan dan urutan kartu
 Tiles	Kartu
 Tip	Tips
-To dictate text. Optional	Untuk mendikte teks. Opsional
 Too-Touch Pro — more gestures	Too-Touch Pro — lebih banyak gestur
 Too-Touch updated to 	Too-Touch diupdate ke versi 
 Too-Touch uses the Accessibility Service to tap, swipe, scroll and type on this device — only on commands from your paired remote. It never acts on its own.	Too-Touch menggunakan layanan aksesibilitas untuk mengetuk, menggeser, menggulir, dan mengetik di perangkat ini — hanya atas perintah dari remote Anda yang telah disambungkan. Too-Touch tidak pernah bertindak sendiri.
@@ -508,14 +488,12 @@ What will this phone do?	Ponsel ini akan dipakai untuk apa?
 Where to scroll	Area gulir
 Window overview	Ikhtisar jendela
 Windows may show its own notification about a new device “{0}” — then just click “Connect” in it.	Windows bisa menampilkan sendiri notifikasi tentang perangkat baru “{0}” — cukup klik “Hubungkan” di notifikasi itu.
-Without nearby devices access the phone can't act as a mouse or find another phone.	Tanpa akses perangkat di sekitar, ponsel tidak bisa menjadi mouse atau menemukan ponsel lain.
 Wi‑Fi connections	Koneksi Wi‑Fi
 Wrong code, attempts left: {0}	Kode salah, sisa percobaan: {0}
 Wrong code. A new code is on the screen	Kode salah. Kode baru ada di layar
 Xiaomi/Redmi/POCO may stop apps in the background. To keep the screen ready:\n• Security → Permissions → Autostart → Too-Touch — on;\n• Settings → Apps → Too-Touch → Battery saver → No restrictions;\n• In Recents, pull the Too-Touch card down and lock it.	Xiaomi/Redmi/POCO dapat menghentikan aplikasi di latar belakang. Agar layar selalu siap:\n• Keamanan → Izin → Mulai otomatis → Too-Touch — aktif;\n• Setelan → Aplikasi → Too-Touch → Penghemat baterai → Tidak ada batasan;\n• Di Terbaru, tarik kartu Too-Touch ke bawah lalu kunci.
 Xiaomi: autostart	Xiaomi: mulai otomatis
 You have the latest version	Anda menggunakan versi terbaru
-You only do this once. Then you'll choose what this phone will do.	Ini hanya perlu sekali. Lalu Anda pilih apa yang akan dilakukan ponsel ini.
 Your phone as a Bluetooth trackpad and keyboard	Ponsel Anda sebagai trackpad dan keyboard Bluetooth
 Your phone as a Bluetooth trackpad and keyboard for a computer, Mac or TV	Ponsel Anda sebagai trackpad dan keyboard Bluetooth untuk komputer, Mac, atau TV
 Your phone becomes a trackpad and keyboard for a computer, Mac or TV. Nothing to install there.	Ponsel Anda menjadi trackpad dan keyboard untuk komputer, Mac, atau TV. Tidak perlu menginstal apa pun di sana.

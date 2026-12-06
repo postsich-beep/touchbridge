@@ -84,7 +84,6 @@
         <activity android:name=".ui.TileEditorActivity" android:exported="false" />
         <activity android:name=".ui.ComputerSettingsActivity" android:exported="false" />
         <activity android:name=".ui.ConsentActivity" android:exported="false" />
-        <activity android:name=".ui.SetupActivity" android:exported="false" />
         <activity
             android:name=".ui.HidActivity"
             android:exported="false"

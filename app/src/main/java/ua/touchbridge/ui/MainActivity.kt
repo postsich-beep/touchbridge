@@ -19,28 +19,12 @@ class MainActivity : Base() {
         // в прошлый раз приложение упало — роль сразу не открываем: если падает её экран, иначе из этого не выйти
         crashed = prefs.crashNew
         if (crashed) prefs.crashNew = false
-        chooseMode = choose
-        // 1.6: сначала разрешения (SetupActivity), потом роль, потом подключение
-        val setup = savedInstanceState == null && SetupActivity.needed(this, prefs)
-        if (!setup && !choose && !crashed && savedInstanceState == null && prefs.openRoleOnStart && prefs.role.isNotEmpty()) {
+        if (!choose && !crashed && savedInstanceState == null && prefs.openRoleOnStart && prefs.role.isNotEmpty()) {
             openRole(prefs.role)
             finish()
             return
         }
         build()
-        if (setup) startActivityForResult(Intent(this, SetupActivity::class.java), REQ_SETUP)
-    }
-
-    /** Открыли «Сменить роль» — роль сразу не открываем, даже после экрана разрешений. */
-    private var chooseMode = false
-
-    /** Разрешения выданы, экран разрешений свернулся: роль уже выбрана раньше — открыть её сразу. */
-    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
-        super.onActivityResult(requestCode, resultCode, data)
-        if (requestCode == REQ_SETUP && resultCode == RESULT_OK && !chooseMode && !crashed && prefs.openRoleOnStart && prefs.role.isNotEmpty()) {
-            openRole(prefs.role)
-            finish()
-        }
     }
 
     private var crashed = false
@@ -61,17 +45,17 @@ class MainActivity : Base() {
         if (crashed) col.add(Ui.row(this, "help",
             tr("В прошлый раз приложение закрылось с ошибкой", "Минулого разу застосунок закрився з помилкою", "Last time the app closed with an error"),
             tr("Выберите роль ещё раз. Нажмите, чтобы посмотреть ошибку", "Виберіть роль ще раз. Натисніть, щоб переглянути помилку", "Pick a role again. Tap to see the error")) {
-            // ошибка и всё, что ей предшествовало, — одним файлом журнала
+            // ошибка и всё, что ей предшествовало, — одним файлом журнала (1.6)
             android.app.AlertDialog.Builder(this, ua.touchbridge.R.style.Theme_TB_Dialog)
                 .setTitle(tr("Ошибка", "Помилка", "Error")).setMessage(prefs.crashText)
                 .setNeutralButton(tr("Отправить журнал", "Надіслати журнал", "Send log")) { _, _ -> ua.touchbridge.core.Events.share(this) }
                 .setPositiveButton("OK", null).show()
-        }.apply { background = Ui.glassPress(this@MainActivity, 24f); setPadding(dpi(12f), dpi(8f), dpi(12f), dpi(8f)) }, 12f)
+        }.apply { background = Ui.pressable(Ui.rounded(C.CARD, 24f, this@MainActivity)); setPadding(dpi(12f), dpi(8f), dpi(12f), dpi(8f)) }, 12f)
 
         col.add(Ui.title(this, tr("Что будет делать этот телефон?", "Що робитиме цей телефон?", "What will this phone do?")), 24f)
 
         // компьютер — первым и крупнее всех
-        col.add(roleTile("computer", tr("Тачпад для компьютера", "Тачпад для комп'ютера", "Computer trackpad"),
+        col.add(roleTile("laptop", tr("Тачпад для компьютера", "Тачпад для комп'ютера", "Computer trackpad"),
             tr("Тачпад и клавиатура для Windows, Mac или ТВ. На компьютер ничего ставить не нужно.",
                 "Тачпад і клавіатура для Windows, Mac або ТВ. На комп'ютер нічого встановлювати не треба.",
                 "Trackpad and keyboard for Windows, Mac or TV. Nothing to install on the computer."), big = true) { choose("computer") }, 16f)
@@ -79,7 +63,7 @@ class MainActivity : Base() {
         // две роли для двух телефонов — рядом
         col.add(sectionTitle(tr("Два телефона", "Два телефони", "Two phones")))
         val pair = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
-        pair.addView(roleTile("remote", tr("Пульт", "Пульт", "Remote"),
+        pair.addView(roleTile("pad", tr("Пульт", "Пульт", "Remote"),
             tr("Управляет другим телефоном", "Керує іншим телефоном", "Controls another phone")) { choose("pad") },
             Ui.lp(0, LinearLayout.LayoutParams.MATCH_PARENT, 1f).apply { rightMargin = dpi(6f) })
         pair.addView(roleTile("screen_role", tr("Экран", "Екран", "Screen"),
@@ -93,19 +77,15 @@ class MainActivity : Base() {
         col.add(Ui.row(this, "settings", tr("Настройки", "Налаштування", "Settings"), trailing = Ui.icon(this, "chevron", 20f, C.DIM)) {
             startActivity(Intent(this, SettingsActivity::class.java))
         })
-        col.add(logRow())
         col.add(footer())
         setContentView(Ui.scroll(this, col))
     }
 
-    /**
-     * Плитка роли: стекло, скругление 24, пиктограмма (1.6, PictoSet): синий — этот телефон, серый — другое
-     * устройство. Крупная — во всю ширину, со стрелкой.
-     */
-    private fun roleTile(picto: String, title: String, sub: String, big: Boolean = false, onClick: () -> Unit): View {
+    /** Плитка роли: поверхность без рамки, скругление 24, значок 32. Крупная — во всю ширину, со стрелкой. */
+    private fun roleTile(icon: String, title: String, sub: String, big: Boolean = false, onClick: () -> Unit): View {
         val card = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            background = Ui.glassPress(this@MainActivity, 24f, strong = big)
+            background = Ui.pressable(Ui.rounded(if (big) C.CARD2 else C.CARD, 24f, this@MainActivity))
             setPadding(dpi(20f), dpi(20f), dpi(20f), dpi(20f))
             minimumHeight = dpi(if (big) 160f else 132f)
             isClickable = true
@@ -114,7 +94,7 @@ class MainActivity : Base() {
             setOnClickListener { onClick() }
         }
         val top = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
-        top.addView(Glass.picto(this, picto, if (big) 72f else 56f))
+        top.addView(Ui.icon(this, icon, 32f))
         top.addView(View(this), Ui.lp(0, 1, 1f))
         if (big) top.addView(Ui.icon(this, "chevron", 24f, C.DIM))
         card.addView(top)
@@ -144,6 +124,5 @@ class MainActivity : Base() {
 
     companion object {
         const val EXTRA_CHOOSE = "choose"
-        private const val REQ_SETUP = 40
     }
 }

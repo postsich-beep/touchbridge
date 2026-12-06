@@ -123,7 +123,6 @@ class IconDrawable(private val ctx: Context, name: String, var color: Int = C.TE
  *  · шесть размеров текста: 56 / 28 / 20 / 16 / 13 / 11 — любой размер в [text] прижимается к ближайшему;
  *  · кнопки и карточки без рамок; главная кнопка — синяя высотой 56, остальные — поверхность не ниже 48;
  *  · скругления 8 / 14 / 24; значки — линии на сетке 24 (IconSet), эмодзи в текстах заменяются значками.
- * 1.6: поверхности — «стекло» (Glass): полупрозрачные, с кромкой, над свечением фона; пиктограммы (PictoSet).
  */
 object Ui {
     /** Поля экрана — одинаковые везде. */
@@ -215,13 +214,6 @@ object Ui {
     fun pressable(bg: Drawable): Drawable =
         RippleDrawable(ColorStateList.valueOf(0x33FFFFFF), bg, null)
 
-    /**
-     * Нажимаемое стекло (1.6). Маска — сплошное скругление: без неё волна нажатия гасла бы вместе с почти
-     * прозрачной заливкой стекла.
-     */
-    fun glassPress(ctx: Context, radiusDp: Float, strong: Boolean = false): Drawable =
-        RippleDrawable(ColorStateList.valueOf(0x33FFFFFF), Glass.surface(ctx, radiusDp, strong), rounded(Color.WHITE, radiusDp, ctx))
-
     /** Текст в шрифте и шкале системы стиля; эмодзи и символы из чужих шрифтов превращаются в значки. */
     fun text(ctx: Context, s: CharSequence, sizeSp: Float = 16f, color: Int = C.TEXT, face: Typeface? = null) =
         TextView(ctx).apply {
@@ -245,7 +237,7 @@ object Ui {
 
     /** Фон кнопки: главная — синяя, остальные — поверхность; без рамок, скругление 14. */
     fun buttonBg(ctx: Context, primary: Boolean): Drawable =
-        if (primary) pressable(rounded(C.ACCENT, 14f, ctx)) else glassPress(ctx, 14f, strong = true)
+        pressable(if (primary) rounded(C.ACCENT, 14f, ctx) else rounded(C.CARD2, 14f, ctx))
 
     /** Кнопка: главная — синяя высотой 56 с тёмным текстом, остальные — поверхность высотой 48; значок слева по желанию. */
     fun button(ctx: Context, label: String, icon: String? = null, primary: Boolean = false, onClick: () -> Unit): View {
@@ -272,7 +264,7 @@ object Ui {
     /** Карточка с вертикальным содержимым: поверхность без рамки, скругление 24. */
     fun card(ctx: Context): LinearLayout = LinearLayout(ctx).apply {
         orientation = LinearLayout.VERTICAL
-        background = Glass.surface(ctx, 24f)
+        background = rounded(C.CARD, 24f, ctx)
         setPadding(ctx.dpi(16f), ctx.dpi(16f), ctx.dpi(16f), ctx.dpi(16f))
     }
 
@@ -282,9 +274,9 @@ object Ui {
         setPadding(ctx.dpi(padDp), ctx.dpi(padDp), ctx.dpi(padDp), ctx.dpi(padDp))
     }
 
-    /** Прокрутка экрана; фон прозрачный — под ним свечение окна (Glass.backdrop, ставит Base). */
     fun scroll(ctx: Context, content: View): ScrollView = ScrollView(ctx).apply {
         isFillViewport = true
+        setBackgroundColor(C.BG)
         addView(content, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
     }
 
@@ -311,7 +303,7 @@ object Ui {
             minimumHeight = ctx.dpi(56f)
             setPadding(ctx.dpi(4f), ctx.dpi(8f), ctx.dpi(4f), ctx.dpi(8f))
             if (onClick != null) {
-                background = RippleDrawable(ColorStateList.valueOf(0x33FFFFFF), null, rounded(Color.WHITE, 12f, ctx))
+                background = pressable(rounded(0, 12f, ctx))
                 isClickable = true
                 setOnClickListener { onClick() }
             }
