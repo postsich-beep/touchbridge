@@ -1,10 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
- <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#16263A"/><stop offset="1" stop-color="#06080C"/></linearGradient></defs>
- <rect width="120" height="120" fill="url(#g)"/>
- <path d="M20,77 H100" stroke="#3BE0FF" stroke-width="4" stroke-linecap="round"/>
- <path d="M33,37 Q58,76 83,37" fill="none" stroke="#3BE0FF" stroke-width="3" stroke-linecap="round"/>
- <path d="M45.5,53.5 V77 M58,57 V77 M70.5,53.5 V77" stroke="#3BE0FF" stroke-width="2" stroke-linecap="round" opacity=".55"/>
- <path d="M19,37 H47 M33,37 V91" fill="none" stroke="#FFFFFF" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/>
- <path d="M83,91 V37 H92 a9.5,9.5 0 0 1 0,19 H83 M83,56 H93.5 a17.5,17.5 0 0 1 0,35 H83" fill="none" stroke="#FFFFFF" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/>
- <circle cx="58" cy="56.5" r="3.6" fill="#FFFFFF"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+ <rect width="100" height="100" rx="24" fill="#FFFFFF"/>
+ <path d="M30 50 C 38 22, 62 22, 70 50" fill="none" stroke="#111418" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="0.5 8.0"/>
+ <rect x="19" y="53" width="22" height="22" rx="4" fill="#2F6BFF"/>
+ <rect x="59" y="53" width="22" height="22" rx="4" fill="#FF7A3D"/>
 </svg>

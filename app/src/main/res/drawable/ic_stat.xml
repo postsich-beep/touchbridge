@@ -1,9 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Значок уведомления: T и B с тросом моста, одним цветом. -->
+<!-- Значок уведомления: знак Too-Touch одним цветом, дуга сплошная. Создано tools/logo.py — правьте там. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp" android:height="24dp"
     android:viewportWidth="24" android:viewportHeight="24">
-    <path android:pathData="M6.5,7.5 Q12,15 17.5,7.5" android:strokeColor="#FFFFFF" android:strokeWidth="1.5" android:strokeLineCap="round" />
-    <path android:pathData="M3.5,7.5 H9.5 M6.5,7.5 V19" android:strokeColor="#FFFFFF" android:strokeWidth="2.3" android:strokeLineCap="round" android:strokeLineJoin="round" />
-    <path android:pathData="M17.5,19 V7.5 H19.3 a1.95,1.95 0 0 1 0,3.9 H17.5 M17.5,11.4 H19.6 a3.8,3.8 0 0 1 0,7.6 H17.5" android:strokeColor="#FFFFFF" android:strokeWidth="2.3" android:strokeLineCap="round" android:strokeLineJoin="round" />
+    <group android:translateX="-5.74" android:translateY="-6.19" android:scaleX="0.35" android:scaleY="0.35">
+        <path android:pathData="M30,50 C38,24 62,24 70,50" android:strokeColor="#FFFFFF" android:strokeWidth="6" android:strokeLineCap="round" />
+        <path android:pathData="M23,53 H37 A4,4 0 0 1 41,57 V71 A4,4 0 0 1 37,75 H23 A4,4 0 0 1 19,71 V57 A4,4 0 0 1 23,53 Z" android:fillColor="#FFFFFF" />
+        <path android:pathData="M63,53 H77 A4,4 0 0 1 81,57 V71 A4,4 0 0 1 77,75 H63 A4,4 0 0 1 59,71 V57 A4,4 0 0 1 63,53 Z" android:fillColor="#FFFFFF" />
+    </group>
 </vector>

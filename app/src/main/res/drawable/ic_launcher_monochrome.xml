@@ -1,13 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Тематический значок Android 13+: тот же знак одним цветом (цвет задаёт система). Создано tools/logo.py — правьте там. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp" android:height="108dp"
     android:viewportWidth="108" android:viewportHeight="108">
-    <group android:translateX="17.6" android:translateY="18.16" android:scaleX="0.56" android:scaleY="0.56">
-        <path android:pathData="M20,77 H100" android:strokeColor="#FFFFFF" android:strokeWidth="4" android:strokeLineCap="round" />
-        <path android:pathData="M33,37 Q58,76 83,37" android:strokeColor="#FFFFFF" android:strokeWidth="3" android:strokeLineCap="round" />
-        <path android:pathData="M45.5,53 V77 M70.5,53 V77 M58,58 V77" android:strokeColor="#FFFFFF" android:strokeAlpha="0.55" android:strokeWidth="2" android:strokeLineCap="round" />
-        <path android:pathData="M19,37 H47 M33,37 V91" android:strokeColor="#FFFFFF" android:strokeWidth="8.5" android:strokeLineCap="round" android:strokeLineJoin="round" />
-        <path android:pathData="M83,91 V37 H92 a9.5,9.5 0 0 1 0,19 H83 M83,56 H93.5 a17.5,17.5 0 0 1 0,35 H83" android:strokeColor="#FFFFFF" android:strokeWidth="8.5" android:strokeLineCap="round" android:strokeLineJoin="round" />
-        <path android:pathData="M54.4,56.5 a3.6,3.6 0 1,0 7.2,0 a3.6,3.6 0 1,0 -7.2,0 Z" android:fillColor="#FFFFFF" />
+    <group android:translateX="18" android:translateY="18" android:scaleX="0.72" android:scaleY="0.72">
+        <path android:pathData="M30,50 L30.14,49.52 M33.03,42.07 L33.26,41.63 M37.75,35.03 L38.09,34.67 M44.58,30.09 L45.04,29.91 M52.91,29.31 L53.4,29.42 M60.37,33.2 L60.74,33.53 M65.71,39.76 L65.97,40.19 M69.22,47.49 L69.37,47.96" android:strokeColor="#FFFFFF" android:strokeWidth="3.5" android:strokeLineCap="round" />
+        <path android:pathData="M23,53 H37 A4,4 0 0 1 41,57 V71 A4,4 0 0 1 37,75 H23 A4,4 0 0 1 19,71 V57 A4,4 0 0 1 23,53 Z" android:fillColor="#FFFFFF" />
+        <path android:pathData="M63,53 H77 A4,4 0 0 1 81,57 V71 A4,4 0 0 1 77,75 H63 A4,4 0 0 1 59,71 V57 A4,4 0 0 1 63,53 Z" android:fillColor="#FFFFFF" />
     </group>
 </vector>

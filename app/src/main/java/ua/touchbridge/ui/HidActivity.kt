@@ -58,6 +58,8 @@ class HidActivity : Base(), Hid.Listener, HidTrack.Ui {
     /** Прокрутка вокруг шагов подключения: в альбомной ориентации и на маленьких экранах они не помещаются. */
     private lateinit var connectScroll: android.widget.ScrollView
     private lateinit var keysRow: LinearLayout
+    /** Знак Too-Touch над шагами подключения: пока ждём компьютер, точки бегут; ошибка — знак приглушён. */
+    private lateinit var mark: LogoView
     /** Последняя ошибка канала (HidLe.OFF — Bluetooth выключен); сбрасывается, когда всё заработало. */
     private var lastError: String? = null
     private lateinit var surface: TrackSurface
@@ -118,6 +120,7 @@ class HidActivity : Base(), Hid.Listener, HidTrack.Ui {
         key("vol_up", tr("Громче", "Гучніше", "Volume up")) { track?.perform(Computer.A.VOL_UP) }
         root.addView(keys)
         keysRow = keys
+        mark = LogoView(this).apply { mode = LogoView.Mode.SEARCH }
         setContentView(root)
 
         val sched = object : Sched {
@@ -316,6 +319,9 @@ class HidActivity : Base(), Hid.Listener, HidTrack.Ui {
         surface.visibility = View.GONE
         keysRow.visibility = View.GONE
         connectBox.removeAllViews()
+        // один и тот же знак при каждой перерисовке — иначе бег точек начинался бы заново
+        connectBox.addView(mark, LinearLayout.LayoutParams(dpi(88f), dpi(88f)).apply { gravity = Gravity.CENTER_HORIZONTAL; bottomMargin = dpi(8f) })
+        mark.mode = LogoView.Mode.OFFLINE
         if (lastError == HidLe.OFF && Bt.isOn(this)) lastError = null
         val err = lastError
         if (err == PERM) {
@@ -354,6 +360,7 @@ class HidActivity : Base(), Hid.Listener, HidTrack.Ui {
         }
 
         val name = Bt.myName(this)
+        mark.mode = LogoView.Mode.SEARCH
         val joining = h.connectingTo
         // компьютер уже сопряжён с этим телефоном «как с телефоном» (например, его выбрали в «Тач-панели» или добавили
         // телефон в Windows): пока это сопряжение не удалить с обеих сторон, компьютер не покажет TouchBridge в списке
@@ -385,6 +392,7 @@ class HidActivity : Base(), Hid.Listener, HidTrack.Ui {
 
         // сначала — только про старое сопряжение; шаги появятся сами, когда его удалят на телефоне
         if (stale.isNotEmpty()) {
+            mark.mode = LogoView.Mode.IDLE
             val pc = stale.joinToString(", ") { Bt.deviceName(it) }
             val real = realName()
             staleName = real
