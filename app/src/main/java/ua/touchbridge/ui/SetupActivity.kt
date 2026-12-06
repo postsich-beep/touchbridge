@@ -116,7 +116,7 @@ class SetupActivity : Base() {
             }, if (n == 0) 0f else 10f)
             if (i.key == "nearby" && Bt.adapter(this) != null) list.add(row("bt", "Bluetooth",
                 if (Bt.isOn(this)) tr("Включён", "Увімкнено", "On") else tr("Выключен — нажмите, чтобы включить", "Вимкнено — натисніть, щоб увімкнути", "Off — tap to turn on"),
-                if (Bt.isOn(this)) State.OK else State.ASK) { enableBt() }, 10f)
+                if (Bt.isOn(this)) State.OK else State.ASK, askLabel = tr("Включить", "Увімкнути", "Turn on")) { enableBt() }, 10f)
         }
 
         val nearby = all.firstOrNull { it.key == "nearby" }
@@ -145,7 +145,7 @@ class SetupActivity : Base() {
     private enum class State { OK, ASK, NO, BLOCKED }
 
     /** Строка разрешения: пиктограмма, что и зачем, справа — состояние. */
-    private fun row(picto: String, title: String, why: String, st: State, onClick: () -> Unit): View {
+    private fun row(picto: String, title: String, why: String, st: State, askLabel: String = tr("Разрешить", "Дозволити", "Allow"), onClick: () -> Unit): View {
         val r = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
@@ -163,7 +163,7 @@ class SetupActivity : Base() {
         r.addView(when (st) {
             State.OK -> Ui.icon(this, "check", 24f, C.OK).apply { contentDescription = tr("Разрешено", "Дозволено", "Allowed") }
             State.NO, State.BLOCKED -> Ui.text(this, tr("Не разрешено", "Не дозволено", "Not allowed"), 13f, C.WARN)
-            State.ASK -> Ui.text(this, tr("Разрешить", "Дозволити", "Allow"), 13f, C.ACCENT, Ui.bold)
+            State.ASK -> Ui.text(this, askLabel, 13f, C.ACCENT, Ui.bold)
         }, LinearLayout.LayoutParams(-2, -2).apply { leftMargin = dpi(8f) })
         return r
     }
