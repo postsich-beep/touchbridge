@@ -130,6 +130,7 @@ Enabled	Açık
 Enter needs Android 11+	Enter için Android 11+ gerekir
 Enter the code on the remote	Kodu kumandada girin
 Enter the code on the touchpad	Kodu dokunmatik yüzeye girin
+Entries: {0}. No typed text or codes; includes the phone model and Bluetooth device names	Kayıt: {0}. Yazılan metin ve kod yok; telefon modeli ve Bluetooth cihaz adlarını içerir
 Entries: {0}. Nothing personal: no text, codes or addresses	Kayıt: {0}. Kişisel bir şey yok: metin, kod ve adres yok
 Error	Hata
 Everything already works. If you like it, buy Pro to keep it forever.	Her şey zaten çalışıyor. Beğenirseniz Pro'yu satın alın, sonsuza kadar sizin olsun.

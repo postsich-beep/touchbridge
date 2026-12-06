@@ -130,6 +130,7 @@ Enabled	已开启
 Enter needs Android 11+	Enter 需要 Android 11 或更高版本
 Enter the code on the remote	请在遥控器上输入代码
 Enter the code on the touchpad	请在触控板上输入配对码
+Entries: {0}. No typed text or codes; includes the phone model and Bluetooth device names	记录：{0} 条。不含输入的文字和代码；包含手机型号和蓝牙设备名称
 Entries: {0}. Nothing personal: no text, codes or addresses	记录：{0} 条。不含个人信息：没有文字、代码或地址
 Error	错误
 Everything already works. If you like it, buy Pro to keep it forever.	所有功能现在都能用。喜欢的话，购买 Pro 即可永久使用。

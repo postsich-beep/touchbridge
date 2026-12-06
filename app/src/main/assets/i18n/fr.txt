@@ -130,6 +130,7 @@ Enabled	Activé
 Enter needs Android 11+	Entrée nécessite Android 11+
 Enter the code on the remote	Saisissez le code sur la télécommande
 Enter the code on the touchpad	Saisissez le code sur le pavé tactile
+Entries: {0}. No typed text or codes; includes the phone model and Bluetooth device names	Entrées : {0}. Aucun texte saisi ni code ; contient le modèle du téléphone et les noms des appareils Bluetooth
 Entries: {0}. Nothing personal: no text, codes or addresses	Entrées : {0}. Rien de personnel : ni texte, ni codes, ni adresses
 Error	Erreur
 Everything already works. If you like it, buy Pro to keep it forever.	Tout fonctionne déjà. Si ça vous plaît, achetez Pro pour le garder pour toujours.

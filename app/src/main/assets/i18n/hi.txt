@@ -130,6 +130,7 @@ Enabled	चालू है
 Enter needs Android 11+	Enter के लिए Android 11+ चाहिए
 Enter the code on the remote	रिमोट पर कोड डालें
 Enter the code on the touchpad	टचपैड पर कोड डालें
+Entries: {0}. No typed text or codes; includes the phone model and Bluetooth device names	प्रविष्टियाँ: {0}। टाइप किया गया टेक्स्ट या कोड नहीं; फ़ोन का मॉडल और ब्लूटूथ डिवाइस के नाम शामिल हैं
 Entries: {0}. Nothing personal: no text, codes or addresses	प्रविष्टियाँ: {0}। कुछ भी निजी नहीं: न टेक्स्ट, न कोड, न पते
 Error	गड़बड़ी
 Everything already works. If you like it, buy Pro to keep it forever.	सब कुछ पहले से काम कर रहा है। पसंद आए तो Pro खरीदें — यह हमेशा के लिए आपका रहेगा।

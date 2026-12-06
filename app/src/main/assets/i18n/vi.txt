@@ -130,6 +130,7 @@ Enabled	Đã bật
 Enter needs Android 11+	Enter cần Android 11 trở lên
 Enter the code on the remote	Nhập mã trên bộ điều khiển
 Enter the code on the touchpad	Nhập mã trên bàn di chuột
+Entries: {0}. No typed text or codes; includes the phone model and Bluetooth device names	Mục nhập: {0}. Không có văn bản đã gõ hay mã; có kiểu điện thoại và tên thiết bị Bluetooth
 Entries: {0}. Nothing personal: no text, codes or addresses	Mục: {0}. Không có gì riêng tư: không văn bản, mã hay địa chỉ
 Error	Lỗi
 Everything already works. If you like it, buy Pro to keep it forever.	Mọi thứ đã hoạt động. Nếu thích, hãy mua Pro để dùng mãi mãi.

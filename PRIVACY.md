@@ -20,6 +20,8 @@ You install Too-Touch on two Android devices that you own or use:
 
 The devices find each other over Bluetooth or the local Wi-Fi network. The first time you connect them, you enter a 6-digit code that the Screen displays. After that, the devices reconnect automatically.
 
+Too-Touch can also work as a **Computer trackpad**: your phone becomes a standard Bluetooth mouse and keyboard for your own computer, laptop or TV. Nothing is installed on the computer. Pointer movements, clicks, scrolling and the text you type or dictate are sent over Bluetooth only to the computer you paired, exactly like an ordinary Bluetooth mouse or keyboard does. They are not stored and never reach us.
+
 ## What the app accesses on your devices, and why
 
 ### On the Screen device (Accessibility Service)
@@ -62,6 +64,8 @@ Too-Touch stores the following **only on your devices**, in the app's private st
 
 - your settings;
 - the list of paired devices (name, identifier, pairing key);
+- the list of computers you connected in Computer trackpad mode (the computer's Bluetooth name and when it was last connected), so the app can reconnect to it;
+- the **event log**: short technical entries about connections (for example "computer connected", the connection interval, error codes), with the phone model, Android version and the Bluetooth names of connected devices. It never contains typed or dictated text, pairing codes or keys. It stays on your phone (up to about 600 KB, oldest entries are removed first) and you can delete it any time with **Clear log** in Settings;
 - *optional:* the **gesture recording**. It is off by default. When you turn it on in Settings, the Touchpad keeps the touch coordinates of the last 60 seconds **in memory**.
 
 Your settings, the list of paired devices and the pairing keys are **never included in any backup** and are not copied to a new phone. All this data is deleted when you uninstall the app or clear its data. You can also remove a paired device with **Forget**.
@@ -82,6 +86,7 @@ We (the developer) **have no access** to this data: it is stored by Google for y
 We receive information only if you decide to send it, for example:
 
 - if you open an issue on our public GitHub page or write to us;
+- if you use **Send log** to send the event log described above, to help us find why a connection does not work. It is sent only when you tap the button, by the app you pick in the Android share menu;
 - if you use **Send gesture recording** to send a gesture recording. It contains only touch coordinates and timings, the app version, the device model, the Android version and the screen size. It is sent by the app you pick in the Android share menu, such as your email app.
 
 We use such information only to answer you and fix problems. We do not share it with anyone. We delete it when it is no longer needed, and at the latest 12 months after the issue is resolved, or sooner if you ask. Information you post publicly on GitHub is subject to GitHub's terms.

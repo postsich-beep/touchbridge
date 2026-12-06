@@ -130,6 +130,7 @@ Enabled	Aktif
 Enter needs Android 11+	Enter memerlukan Android 11+
 Enter the code on the remote	Masukkan kode di remote
 Enter the code on the touchpad	Masukkan kode di touchpad
+Entries: {0}. No typed text or codes; includes the phone model and Bluetooth device names	Entri: {0}. Tanpa teks yang diketik atau kode; berisi model ponsel dan nama perangkat Bluetooth
 Entries: {0}. Nothing personal: no text, codes or addresses	Entri: {0}. Tidak ada yang pribadi: tanpa teks, kode, atau alamat
 Error	Error
 Everything already works. If you like it, buy Pro to keep it forever.	Semua sudah berfungsi. Jika suka, beli Pro agar tetap aktif selamanya.

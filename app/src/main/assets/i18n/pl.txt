@@ -130,6 +130,7 @@ Enabled	Włączona
 Enter needs Android 11+	Enter wymaga Androida 11+
 Enter the code on the remote	Wpisz kod na pilocie
 Enter the code on the touchpad	Wpisz kod na touchpadzie
+Entries: {0}. No typed text or codes; includes the phone model and Bluetooth device names	Wpisy: {0}. Bez wpisanego tekstu i kodów; zawiera model telefonu i nazwy urządzeń Bluetooth
 Entries: {0}. Nothing personal: no text, codes or addresses	Wpisy: {0}. Nic osobistego: bez tekstu, kodów i adresów
 Error	Błąd
 Everything already works. If you like it, buy Pro to keep it forever.	Wszystko już działa. Jeśli Ci się spodoba, kup Pro i zachowaj je na zawsze.

@@ -130,6 +130,7 @@ Enabled	有効
 Enter needs Android 11+	Enter には Android 11 以降が必要です
 Enter the code on the remote	リモコンでコードを入力してください
 Enter the code on the touchpad	タッチパッドでコードを入力してください
+Entries: {0}. No typed text or codes; includes the phone model and Bluetooth device names	記録: {0}件。入力した文字やコードは含みません。スマホの機種名とBluetoothデバイス名を含みます
 Entries: {0}. Nothing personal: no text, codes or addresses	記録: {0} 件。個人的な情報はありません（文字・コード・アドレスなし）
 Error	エラー
 Everything already works. If you like it, buy Pro to keep it forever.	すべての機能をすでに使えます。気に入ったら Pro を購入すると、ずっと使えます。

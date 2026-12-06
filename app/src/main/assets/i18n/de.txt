@@ -130,6 +130,7 @@ Enabled	Aktiviert
 Enter needs Android 11+	Enter erfordert Android 11+
 Enter the code on the remote	Code auf der Fernbedienung eingeben
 Enter the code on the touchpad	Code auf dem Touchpad eingeben
+Entries: {0}. No typed text or codes; includes the phone model and Bluetooth device names	Einträge: {0}. Kein eingegebener Text und keine Codes; enthält das Telefonmodell und Bluetooth-Gerätenamen
 Entries: {0}. Nothing personal: no text, codes or addresses	Einträge: {0}. Nichts Persönliches: kein Text, keine Codes, keine Adressen
 Error	Fehler
 Everything already works. If you like it, buy Pro to keep it forever.	Alles funktioniert schon. Wenn es Ihnen gefällt, kaufen Sie Pro und behalten Sie es für immer.

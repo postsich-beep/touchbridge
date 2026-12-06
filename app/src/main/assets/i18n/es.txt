@@ -130,6 +130,7 @@ Enabled	Activado
 Enter needs Android 11+	Enter requiere Android 11+
 Enter the code on the remote	Introduce el código en el mando
 Enter the code on the touchpad	Escribe el código en el panel táctil
+Entries: {0}. No typed text or codes; includes the phone model and Bluetooth device names	Entradas: {0}. Sin texto escrito ni códigos; incluye el modelo del teléfono y los nombres de dispositivos Bluetooth
 Entries: {0}. Nothing personal: no text, codes or addresses	Entradas: {0}. Nada personal: sin texto, códigos ni direcciones
 Error	Error
 Everything already works. If you like it, buy Pro to keep it forever.	Todo ya funciona. Si te gusta, compra Pro y quédatelo para siempre.

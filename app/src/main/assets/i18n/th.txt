@@ -130,6 +130,7 @@ Enabled	เปิดใช้อยู่
 Enter needs Android 11+	Enter ต้องใช้ Android 11 ขึ้นไป
 Enter the code on the remote	ป้อนรหัสบนรีโมต
 Enter the code on the touchpad	ป้อนรหัสบนทัชแพด
+Entries: {0}. No typed text or codes; includes the phone model and Bluetooth device names	รายการ: {0} ไม่มีข้อความที่พิมพ์หรือรหัส มีรุ่นโทรศัพท์และชื่ออุปกรณ์บลูทูธ
 Entries: {0}. Nothing personal: no text, codes or addresses	รายการ: {0} ไม่มีข้อมูลส่วนตัว: ไม่มีข้อความ รหัส หรือที่อยู่
 Error	ข้อผิดพลาด
 Everything already works. If you like it, buy Pro to keep it forever.	ทุกอย่างใช้งานได้แล้ว ถ้าชอบ ซื้อ Pro แล้วใช้ได้ตลอดไป

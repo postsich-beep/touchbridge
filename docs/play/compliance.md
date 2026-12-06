@@ -1,5 +1,7 @@
 # Too-Touch (бывший TouchBridge) → Google Play: соответствие требованиям
 
+> 1.7: «Мини-экрана» в сборке play нет (снимки экрана выключены в коде: `Act.previewAllowed`, `CAP_SCREENSHOT`, `Preview.supported`), поэтому в декларации спецвозможностей его не упоминать. Цель в декларации — только **App functionality**; «собирает или передаёт персональные данные через API» — **No** (только на второе устройство самого пользователя, сквозное шифрование) — так же, как в Data safety. Перед загрузкой: `bundletool dump manifest --bundle=touchbridge-play.aab` — проверить итоговые разрешения (нет REQUEST_INSTALL_PACKAGES, REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, AD_ID).
+
 > **Обновлено 06.12.2026 (решения Алексея, 22:20):** имя — **Too-Touch**; приложение **бесплатное**, **Too-Touch Pro** — разовая покупка в приложении (товар `touchbridge_pro`, $0.99), 10 дней полного Pro при первом запуске; роли с 1.6 — «Тачпад для компьютера», «Пульт» (Remote), «Экран» (Screen); версию с GitHub убирают при выходе в Play. Ниже — разбор кода версии 1.2 (номера строк того времени); тексты для вставки в консоль (§3.2, §4, §5, §7, §8) уже с новым именем и названиями ролей. Короткие ответы для форм — `console-forms.md`, шаги владельца — `STEPS.md`.
 
 Снимок кода: `scratchpad/cons2` (версия 1.1.13). Пути ниже — от `app/src/main/`. Правила Google Play проверены 01.12.2026, ссылки в конце.
@@ -110,7 +112,6 @@
 > • **The list of installed apps** (names and icons), when you open the app list on the Remote, so you can launch an app.
 > • **Text that is visible on the screen**, for a moment after a Feed step, to check whether the page moved. This text stays in memory on this device and is never sent anywhere.
 > • Battery level, screen on/off and volume, to show them on the Remote.
-> • [Only if Mini screen is kept:] **Images of the screen**, only while you have Mini screen turned on (Android 11+): about one small, low-resolution picture per second. Images are not saved.
 >
 > **Where the data goes:** only to your own paired Remote, directly over Bluetooth or your local Wi-Fi network, end-to-end encrypted. Too-Touch has no servers, no accounts, no ads and no analytics. Nothing is sent to the developer or to anyone else, and nothing is kept after the connection ends.
 >
@@ -126,7 +127,7 @@
 
 *Why does your app use the AccessibilityService API? / Core functionality:*
 
-> Too-Touch turns one Android device (the "Remote", held by the user) into a remote control for a second Android device owned by the same user (the "Screen"), for example a phone on a stand or next to a TV. The AccessibilityService runs only on the Screen device and only while the user has chosen the Screen role and given consent in our in-app disclosure. It executes commands that the user sends in real time from the paired Remote: taps, swipes, scrolling, long presses, pinch, drag (dispatchGesture); global actions (Back, Home, Recents, notifications, quick settings, power dialog, lock screen, screenshot); and text input into the focused field (ACTION_SET_TEXT / ACTION_SET_SELECTION / ACTION_IME_ENTER). It draws a cursor and an optional dimming layer as an accessibility overlay. To make typing work, it reads the focused editable field (text, selection, hint; password fields are excluded) and sends it to the Remote. To launch apps, it lists launcher apps (names and icons). In Feed mode it reads visible on-screen text in memory, only to confirm that a "next/previous" step happened, and if not, repeats the same step once (a fixed rule, not autonomous decision-making). [If kept: With the optional Mini screen feature (Android 11+), it takes a low-resolution screenshot about once per second, only while the user has turned it on, and sends it to the Remote.] The service never initiates actions on its own: every action is a direct, deterministic response to a user command.
+> Too-Touch turns one Android device (the "Remote", held by the user) into a remote control for a second Android device owned by the same user (the "Screen"), for example a phone on a stand or next to a TV. The AccessibilityService runs only on the Screen device and only while the user has chosen the Screen role and given consent in our in-app disclosure. It executes commands that the user sends in real time from the paired Remote: taps, swipes, scrolling, long presses, pinch, drag (dispatchGesture); global actions (Back, Home, Recents, notifications, quick settings, power dialog, lock screen, screenshot); and text input into the focused field (ACTION_SET_TEXT / ACTION_SET_SELECTION / ACTION_IME_ENTER). It draws a cursor and an optional dimming layer as an accessibility overlay. To make typing work, it reads the focused editable field (text, selection, hint; password fields are excluded) and sends it to the Remote. To launch apps, it lists launcher apps (names and icons). In Feed mode it reads visible on-screen text in memory, only to confirm that a "next/previous" step happened, and if not, repeats the same step once (a fixed rule, not autonomous decision-making). The service never initiates actions on its own: every action is a direct, deterministic response to a user command.
 
 *Does your app collect or share personal and sensitive user data via the Accessibility API? — пояснение:*
 
@@ -208,7 +209,6 @@
 5. Нажать **I agree** → приложение открывает Settings › Accessibility › Too-Touch → включить → системный диалог «Allow full control?» → Allow → вернуться в приложение: «Control service: Enabled».
 6. B: открыть Too-Touch → **Remote** → в списке A → ввести 6 цифр, показанных на A → «Connected» на обоих.
 7. Основная функция, видно оба экрана: режим **Mouse** (курсор, двойной тап открывает приложение) → режим **Feed** (свайп на B листает вертикальную ленту своего демо-контента на A) → **клавиатура** (набор на B, текст появляется в заметке на A) → **список приложений** (открыть «Камеру» на A с B) → ☀ затемнение.
-8. *(если мини-экран оставлен)* Lab → Mini screen → миниатюра на B.
 9. Финальная подпись: *"Data goes only to the paired Remote, end-to-end encrypted. No servers."*
 
 ### 8.2 Foreground service connectedDevice

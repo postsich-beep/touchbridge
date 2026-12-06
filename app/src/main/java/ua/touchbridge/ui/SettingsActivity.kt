@@ -223,7 +223,7 @@ class SettingsActivity : Base() {
 
     private fun labBlock() {
         col.add(sectionTitle(tr("Лаборатория", "Лабораторія", "Lab")))
-        col.add(slider(tr("Мини-экран: кадров в секунду", "Міні-екран: кадрів за секунду", "Mini screen: frames per second"), 0.5f, 3f, prefs.previewFps) { prefs.previewFps = it })
+        if (Act.previewAllowed) col.add(slider(tr("Мини-экран: кадров в секунду", "Міні-екран: кадрів за секунду", "Mini screen: frames per second"), 0.5f, 3f, prefs.previewFps) { prefs.previewFps = it })
         col.add(switch(tr("Записывать жесты", "Записувати жести", "Record gestures"),
             tr("Пульт помнит касания последней минуты — если жест сработал не так, отправьте запись разработчику",
                 "Пульт пам'ятає дотики останньої хвилини — якщо жест спрацював не так, надішліть запис розробнику",
@@ -264,7 +264,7 @@ class SettingsActivity : Base() {
         // журнал событий (1.6): отправить файл или начать с чистого листа
         col.add(logRow())
         col.add(Ui.row(this, "log", tr("Очистить журнал", "Очистити журнал", "Clear log"),
-            trf("Записей: {0}. Ничего личного: без текста, кодов и адресов", "Записів: {0}. Нічого особистого: без тексту, кодів і адрес", "Entries: {0}. Nothing personal: no text, codes or addresses",
+            trf("Записей: {0}. Без набранного текста и кодов; есть модель телефона и имена Bluetooth-устройств", "Записів: {0}. Без набраного тексту й кодів; є модель телефона та імена Bluetooth-пристроїв", "Entries: {0}. No typed text or codes; includes the phone model and Bluetooth device names",
                 ua.touchbridge.core.Events.count.toString())) {
             ua.touchbridge.core.Events.clear()
             ua.touchbridge.core.Events.log("app", "log cleared")
@@ -273,7 +273,8 @@ class SettingsActivity : Base() {
         })
         col.add(Ui.row(this, "check", tr("Политика конфиденциальности", "Політика конфіденційності", "Privacy policy"), null) { openUrl(ConsentActivity.PRIVACY_URL) })
         col.add(Ui.row(this, "help", tr("Как пользоваться", "Як користуватися", "How to use"), null) { info("Too-Touch", Help.overview + "\n\n" + Help.touchGestures + "\n\n" + Help.gestures + "\n\n" + Help.feedGestures + "\n\n" + Help.hidden) })
-        col.add(Ui.row(this, "lab", tr("Исходный код и вопросы", "Вихідний код і питання", "Source code and issues"), "GitHub") { openUrl(repoUrl()) })
+        // в сборке для Play ссылки на GitHub нет: там лежит отдельная версия с самообновлением
+        if (BuildConfig.STORE != "play") col.add(Ui.row(this, "lab", tr("Исходный код и вопросы", "Вихідний код і питання", "Source code and issues"), "GitHub") { openUrl(repoUrl()) })
     }
 
     /** «Чёрный ящик»: запись последней минуты касаний — текстом в любой мессенджер или почту. */
