@@ -2,37 +2,40 @@ package ua.touchbridge.pad
 
 import android.annotation.SuppressLint
 import android.annotation.TargetApi
+import android.bluetooth.BluetoothAdapter
 import android.bluetooth.BluetoothDevice
-import android.bluetooth.BluetoothHidDevice
-import android.bluetooth.BluetoothHidDeviceAppQosSettings
-import android.bluetooth.BluetoothHidDeviceAppSdpSettings
-import android.bluetooth.BluetoothProfile
+import android.content.BroadcastReceiver
 import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
 import android.os.Build
 import android.os.Handler
 import android.os.Looper
 import ua.touchbridge.core.Act
 import ua.touchbridge.core.Bt
-import ua.touchbridge.core.P
+import ua.touchbridge.core.BtName
+import ua.touchbridge.core.Prefs
 
 /**
- * Лаборатория: телефон как настоящая Bluetooth-мышь и клавиатура (профиль HID, Android 9+).
- * Работает с компьютером, ноутбуком, телевизором, планшетом — на втором устройстве ничего ставить не нужно.
- * Не все прошивки разрешают этот профиль: если регистрация не удалась, устройство его не поддерживает.
+ * Телефон как настоящая Bluetooth-мышь и клавиатура для компьютера, Mac или ТВ — на втором устройстве ничего
+ * ставить не нужно. Здесь — отчёты HID и их ровная отправка; сам канал — [HidPort]: Bluetooth LE ([HidLe],
+ * основной с 1.3: компьютер находит телефон как мышь «TouchBridge» и потом подключается сам) или
+ * классический HID ([HidClassic], для компьютеров и ТВ без Bluetooth LE).
+ *
+ * Пока открыт экран компьютера, телефон называется в Bluetooth «TouchBridge» (как приложение) — так его
+ * легко найти в списке на компьютере; настоящее имя возвращается, когда экран закрыт.
  */
 @SuppressLint("MissingPermission")
 @TargetApi(28)
-class Hid(private val ctx: Context, private val cb: Listener) {
+class Hid(private val ctx: Context, private val cb: Listener, val le: Boolean) {
     interface Listener {
         fun onHidState(registered: Boolean, host: BluetoothDevice?, connecting: Boolean)
         fun onHidError(msg: String)
+        /** Компьютер не принял телефон: сопряжение не прошло или осталось старое. */
+        fun onHidRefused(device: BluetoothDevice) {}
     }
 
-    private var hid: BluetoothHidDevice? = null
-    @Volatile var host: BluetoothDevice? = null
-        private set
-    @Volatile var registered = false
-        private set
+    private val prefs = Prefs(ctx)
     private val main = Handler(Looper.getMainLooper())
 
     /**
@@ -45,80 +48,92 @@ class Hid(private val ctx: Context, private val cb: Listener) {
     private val tick = Runnable { onTick() }
     @Volatile private var lastWake = 0L
 
+    private val events = object : HidPort.Events {
+        override fun state() { main.post { if (running) cb.onHidState(registered, host, port.connecting != null) } }
+        override fun error(msg: String) { main.post { if (running) cb.onHidError(msg) } }
+        override fun refused(d: BluetoothDevice) { main.post { if (running) cb.onHidRefused(d) } }
+    }
+
+    private val port: HidPort = if (le) HidLe(ctx, prefs, out, events) else HidClassic(ctx, prefs, events)
+
+    val host: BluetoothDevice? get() = port.host
+    val registered: Boolean get() = port.registered
+    /** Телефон сейчас виден компьютерам. */
+    val visible: Boolean get() = port.visible
+    /** Компьютер подключается (сопряжение, настройка). */
+    val connectingTo: BluetoothDevice? get() = port.connecting
+
     val supported: Boolean get() = Build.VERSION.SDK_INT >= 28
+    @Volatile private var running = false
 
-    private val callback = object : BluetoothHidDevice.Callback() {
-        override fun onAppStatusChanged(pluggedDevice: BluetoothDevice?, reg: Boolean) {
-            registered = reg
-            if (pluggedDevice != null && reg) hid?.connect(pluggedDevice)
-            main.post { cb.onHidState(registered, host, false) }
-        }
-
-        override fun onConnectionStateChanged(device: BluetoothDevice?, state: Int) {
-            when (state) {
-                BluetoothProfile.STATE_CONNECTED -> host = device
-                BluetoothProfile.STATE_DISCONNECTED -> if (host == device) host = null
+    /** Bluetooth включили или выключили, пока экран открыт; компьютер сопрягся или забыт. */
+    private val receiver = object : BroadcastReceiver() {
+        override fun onReceive(c: Context, i: Intent) {
+            when (i.action) {
+                BluetoothAdapter.ACTION_STATE_CHANGED -> when (i.getIntExtra(BluetoothAdapter.EXTRA_STATE, -1)) {
+                    // на части прошивок (Samsung, MIUI) сразу после включения службы ещё не открываются — пауза
+                    BluetoothAdapter.STATE_ON -> if (running) { main.removeCallbacks(restart); main.postDelayed(restart, ON_DELAY_MS) }
+                    BluetoothAdapter.STATE_TURNING_OFF, BluetoothAdapter.STATE_OFF -> if (running) { halt(); events.error(HidLe.OFF) }
+                }
+                BluetoothDevice.ACTION_BOND_STATE_CHANGED -> {
+                    @Suppress("DEPRECATION")
+                    val d: BluetoothDevice = (if (Build.VERSION.SDK_INT >= 33) i.getParcelableExtra(BluetoothDevice.EXTRA_DEVICE, BluetoothDevice::class.java)
+                        else i.getParcelableExtra(BluetoothDevice.EXTRA_DEVICE)) ?: return
+                    port.bond(d, i.getIntExtra(BluetoothDevice.EXTRA_BOND_STATE, -1), i.getIntExtra(BluetoothDevice.EXTRA_PREVIOUS_BOND_STATE, -1))
+                    events.state()
+                }
             }
-            main.post { cb.onHidState(registered, host, state == BluetoothProfile.STATE_CONNECTING) }
-        }
-
-        override fun onGetReport(device: BluetoothDevice?, type: Byte, id: Byte, bufferSize: Int) {
-            hid?.replyReport(device, type, id, ByteArray(if (id.toInt() == ID_KEYBOARD) 8 else if (id.toInt() == ID_CONSUMER) 2 else 5))
-        }
-
-        override fun onSetReport(device: BluetoothDevice?, type: Byte, id: Byte, data: ByteArray?) {
-            hid?.reportError(device, BluetoothHidDevice.ERROR_RSP_SUCCESS)
         }
     }
+    private var listening = false
+
+    /** Запуск канала после включения Bluetooth — один, даже если Bluetooth быстро выключили и включили дважды. */
+    private val restart = Runnable { if (running && Bt.isOn(ctx)) { BtName.enter(ctx, prefs); port.start(); events.state() } }
 
     fun start() {
         if (!supported) { cb.onHidError("Android 9+"); return }
-        val a = Bt.adapter(ctx) ?: run { cb.onHidError("Bluetooth"); return }
-        val ok = a.getProfileProxy(ctx, object : BluetoothProfile.ServiceListener {
-            override fun onServiceConnected(profile: Int, proxy: BluetoothProfile) {
-                hid = proxy as BluetoothHidDevice
-                val sdp = BluetoothHidDeviceAppSdpSettings("TouchBridge", "TouchBridge touchpad", "TouchBridge",
-                    BluetoothHidDevice.SUBCLASS1_COMBO, DESCRIPTOR)
-                // QoS как у образцовой Bluetooth-мыши Google (WearMouse): задержка 11,25 мс — компьютер реже
-                // усыпляет канал и отчёты идут ровнее; не приняли — регистрируемся без пожеланий
-                val qos = BluetoothHidDeviceAppQosSettings(BluetoothHidDeviceAppQosSettings.SERVICE_BEST_EFFORT,
-                    800, 9, 0, 11250, BluetoothHidDeviceAppQosSettings.MAX)
-                val r = try { hid?.registerApp(sdp, null, qos, ctx.mainExecutor, callback) == true } catch (_: Exception) { false } ||
-                    try { hid?.registerApp(sdp, null, null, ctx.mainExecutor, callback) == true } catch (_: Exception) { false }
-                if (!r) main.post { cb.onHidError("register") }
+        running = true
+        if (!listening) {
+            val f = IntentFilter().apply {
+                addAction(BluetoothAdapter.ACTION_STATE_CHANGED)
+                addAction(BluetoothDevice.ACTION_BOND_STATE_CHANGED)
             }
-
-            override fun onServiceDisconnected(profile: Int) {
-                hid = null
-                registered = false
-                main.post { cb.onHidState(false, null, false) }
-            }
-        }, BluetoothProfile.HID_DEVICE)
-        if (!ok) cb.onHidError("proxy")
+            if (Build.VERSION.SDK_INT >= 33) ctx.registerReceiver(receiver, f, Context.RECEIVER_EXPORTED) else ctx.registerReceiver(receiver, f)
+            listening = true
+        }
+        if (!Bt.isOn(ctx)) { cb.onHidError(HidLe.OFF); return }
+        BtName.enter(ctx, prefs)
+        port.start()
     }
 
     fun stop() {
+        running = false
+        if (listening) { try { ctx.unregisterReceiver(receiver) } catch (_: Exception) {}; listening = false }
+        halt()
+        BtName.leave(ctx, prefs)
+    }
+
+    /** Остановить канал (экран закрыт или Bluetooth выключили). */
+    private fun halt() {
+        main.removeCallbacks(restart)
         synchronized(pace) {
             out.removeCallbacksAndMessages(null)
             tickPosted = false
             pace.reset()
         }
-        try { hid?.unregisterApp() } catch (_: Exception) {}
-        try { Bt.adapter(ctx)?.closeProfileProxy(BluetoothProfile.HID_DEVICE, hid) } catch (_: Exception) {}
-        hid = null
-        host = null
-        registered = false
+        port.stop()
     }
 
-    fun connect(d: BluetoothDevice) { try { hid?.connect(d) } catch (_: Exception) {} }
-    fun disconnect() { host?.let { try { hid?.disconnect(it) } catch (_: Exception) {} } }
+    /** Подключиться к знакомому компьютеру (классический способ). */
+    fun connect(d: BluetoothDevice) { try { port.connect(d) } catch (_: Exception) {} }
+    fun disconnect() { try { port.disconnect() } catch (_: Exception) {} }
 
     /** Отчёт в очередь потока отправки (по порядку, сразу). */
     private fun send(id: Int, data: ByteArray) { out.post { sendNow(id, data) } }
 
     private fun sendNow(id: Int, data: ByteArray) {
-        val h = host ?: return
-        try { hid?.sendReport(h, id, data) } catch (_: Exception) {}
+        if (port.host == null) return
+        try { port.send(id, data) } catch (_: Exception) {}
     }
 
     private fun motionReport(m: IntArray) = byteArrayOf(buttons.toByte(), m[0].toByte(), m[1].toByte(), 0, 0)
@@ -135,6 +150,8 @@ class Hid(private val ctx: Context, private val cb: Listener) {
 
     private fun onTick() {
         val now = android.os.SystemClock.uptimeMillis()
+        // канал занят (LE: прошлое уведомление ещё не ушло) — движение копится и уйдёт следующим отчётом
+        if (port.host != null && !port.idle()) { out.postAtTime(tick, now + BUSY_RETRY_MS); return }
         val m = synchronized(pace) { pace.take(now) }
         if (m != null) sendNow(ID_MOUSE, motionReport(m))
         // ещё есть движение (в том числе «на будущее» из буфера) — следующий отчёт ровно через такт
@@ -255,6 +272,10 @@ class Hid(private val ctx: Context, private val cb: Listener) {
 
         /** Не чаще одного отчёта движения за 8 мс (125 в секунду — как у обычной Bluetooth-мыши). */
         const val TICK_MS = 8L
+        /** Bluetooth включили — запускать канал через столько мс. */
+        private const val ON_DELAY_MS = 800L
+        /** Канал занят — проверить снова через столько мс. */
+        private const val BUSY_RETRY_MS = 3L
         const val ID_MOUSE = 1
         const val ID_CONSUMER = 2
         const val ID_KEYBOARD = 3

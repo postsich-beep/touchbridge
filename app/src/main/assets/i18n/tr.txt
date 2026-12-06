@@ -16,12 +16,15 @@ Add to bottom	Alta ekle
 Add to top	Üste ekle
 Allow	İzin ver
 Allow TouchBridge to control this device	TouchBridge'in bu cihazı kontrol etmesine izin verin
+Allow access to nearby devices — without it the phone can't act as a Bluetooth mouse.	Yakındaki cihazlara erişime izin verin — bu olmadan telefon Bluetooth fare olarak çalışamaz.
 Allow finding devices	Cihaz aramaya izin ver
 Allowed touchpads	İzin verilen dokunmatik yüzeyler
 Also accept the pad on the same Wi‑Fi	Aynı Wi‑Fi ağındaki dokunmatik yüzeyi de kabul et
+Another computer	Başka bir bilgisayar
 Another remote connected to the screen	Ekrana başka bir kumanda bağlandı
 App	Uygulama
 App name on the screen device	Ekran cihazındaki uygulamanın adı
+App settings will open: Permissions → “Nearby devices” → “Allow”.	Uygulama ayarları açılacak: İzinler → “Yakındaki cihazlar” → “İzin ver”.
 App versions differ — update both devices	Uygulama sürümleri farklı — iki cihazı da güncelleyin
 App windows	Uygulama pencereleri
 App “{0}” not found	“{0}” uygulaması bulunamadı
@@ -33,6 +36,8 @@ Auto update	Otomatik güncelleme
 Available	Kullanılabilir
 Back	Geri
 Below normal	Normalin altında
+Bluetooth LE — the computer finds the phone as a mouse	Bluetooth LE — bilgisayar telefonu fare olarak bulur
+Bluetooth is off	Bluetooth kapalı
 Bottom bar — under the thumb	Alt çubuk — başparmağın altında
 Buy	Satın al
 Buy — {0}	Satın al — {0}
@@ -44,6 +49,7 @@ Check again	Tekrar denetle
 Check for update	Güncellemeleri denetle
 Checking purchases…	Satın alımlar denetleniyor…
 Checking…	Denetleniyor…
+Classic Bluetooth — for older computers and TVs	Klasik Bluetooth — eski bilgisayarlar ve TV'ler için
 Clear	Temizle
 Click	Tıkla
 Clicks	Tıklamalar
@@ -56,16 +62,25 @@ Command not recognized	Komut anlaşılamadı
 Commands work in English, Russian and Ukrainian: “back”, “louder”, “next video”, “open camera”	Komutlar İngilizce, Rusça ve Ukraynaca anlaşılır: “back”, “louder”, “next video”, “open camera”
 Computer	Bilgisayar
 Computer settings	Bilgisayar ayarları
+Computer · opens “Trackpad for a computer”	Bilgisayar · “Bilgisayar için dokunmatik yüzey” açılır
+Computer, Mac or TV	Bilgisayar, Mac veya TV
+Computers see this phone as “{0}”	Bilgisayarlar bu telefonu “{0}” olarak görür
+Confirm pairing on the phone and the computer	Eşleştirmeyi telefonda ve bilgisayarda onaylayın
 Confirm the installation in the system dialog	Sistem penceresinde yüklemeyi onaylayın
+Confirm the request on the computer and on the phone (on the phone it may be in notifications)	İsteği bilgisayarda ve telefonda onaylayın (telefonda bildirimlerde olabilir)
 Connect	Bağlan
 Connect a new touchpad	Yeni dokunmatik yüzey bağla
 Connect by IP	IP ile bağlan
 Connected	Bağlandı
 Connecting	Bağlanıyor
+Connecting {0}…	{0} bağlanıyor…
 Connecting…	Bağlanıyor…
 Connection	Bağlantı
 Connection lost, reconnecting…	Bağlantı koptu, yeniden bağlanıyor…
+Connection method	Bağlantı yöntemi
+Connection method: {0}	Bağlantı yöntemi: {0}
 Connection notification	Bağlantı bildirimi
+Connects by itself	Kendiliğinden bağlanır
 Content follows your fingers, like a Mac	İçerik, Mac'teki gibi parmaklarınızı takip eder
 Control a phone or tablet from a distance. The second device becomes a touchpad and remote.	Bir telefonu veya tableti uzaktan kontrol edin. İkinci cihaz dokunmatik yüzey ve kumandaya dönüşür.
 Control screen	Kontrol edilecek ekran
@@ -73,6 +88,7 @@ Control service	Kontrol hizmeti
 Copy	Kopyala
 Could not open	Açılamadı
 Couldn't connect. Please try again	Bağlanılamadı. Lütfen tekrar deneyin
+Couldn't start Bluetooth mouse mode ({0}).	Bluetooth fare modu başlatılamadı ({0}).
 Cursor size	İmleç boyutu
 Cursor smoothing	İmleç yumuşatma
 Cursor speed	İmleç hızı
@@ -99,6 +115,7 @@ Empty: repeat the gesture on the remote and come back	Boş: hareketi kumandada t
 Enabled	Açık
 Enter needs Android 11+	Enter için Android 11+ gerekir
 Enter the code on the touchpad	Kodu dokunmatik yüzeye girin
+Error	Hata
 Everything is hidden, the remote still works. Tap 👁 in the corner to show it	Her şey gizlendi, kumanda çalışmaya devam ediyor. Göstermek için köşedeki 👁 simgesine dokunun
 FEED	AKIŞ
 Fast	Hızlı
@@ -127,6 +144,7 @@ Hide	Gizle
 Hide cursor after	İmleci gizleme süresi
 Home	Ana ekran
 How it works	Nasıl çalışır
+How to connect	Nasıl bağlanır
 How to use	Nasıl kullanılır
 I agree	Kabul ediyorum
 In any mode: turn the screen off with the power key — the link stays, each press is one video with a buzz. Disconnects after 20 min without presses	Her modda: ekranı güç tuşuyla kapatın — bağlantı sürer, her basış titreşimle bir video geçer. 20 dk basılmazsa bağlantı kesilir
@@ -137,6 +155,7 @@ Insert as text	Metin olarak ekle
 Insert right away	Hemen ekle
 Inserted	Eklendi
 Inserted into the field on the screen	Ekrandaki alana eklendi
+It's a different computer	Bu başka bir bilgisayar
 Keep screen on while connected	Bağlıyken ekranı açık tut
 Keep the remote awake	Kumanda ekranını açık tut
 Keeps a finger on the screen edge — short-video feeds play at 2×. The finger returns by itself after every swipe (Android 8+ on the screen)	Parmağı ekranın kenarında tutar — kısa video akışları 2× hızda oynar. Her kaydırmadan sonra parmak kendiliğinden geri döner (ekran cihazında Android 8+)
@@ -148,6 +167,7 @@ Keys	Tuşlar
 Lab	Deneysel
 Language	Dil
 Large	Büyük
+Last time the app closed with an error	Uygulama geçen sefer bir hatayla kapandı
 Later	Sonra
 Launch apps on the screen	Ekranda uygulama başlatın
 Like	Beğen
@@ -190,6 +210,7 @@ Needs Android 9 or newer	Android 9 veya üstü gerekli
 Needs the “Nearby devices” permission	“Yakındaki cihazlar” izni gerekli
 New tab	Yeni sekme
 Next item	Sonraki
+Next time the computer connects by itself — just open the app.	Bir dahaki sefere bilgisayar kendiliğinden bağlanır — uygulamayı açmanız yeterli.
 Next track	Sonraki parça
 Night	Gece
 No action	İşlem yok
@@ -202,7 +223,10 @@ No microphone permission	Mikrofon izni yok
 No speech recognition service. Install or enable the Google app	Konuşma tanıma hizmeti yok. Google uygulamasını yükleyin veya etkinleştirin
 None yet. The first touchpad connects with a code.	Henüz yok. İlk dokunmatik yüzey kodla bağlanır.
 Normal	Normal
+Not a phone?	Telefon değil mi?
+Not connecting?	Bağlanmıyor mu?
 Not now	Şimdi değil
+Not showing up?	Görünmüyor mu?
 Nothing	Hiçbiri
 Nothing (mode ③ only)	Hiçbiri (yalnızca ③ modu)
 Nothing found. On the other device tap “Make visible” in TouchBridge, then tap “Search again” here.	Hiçbir şey bulunamadı. Diğer cihazda TouchBridge'de “Görünür yap” düğmesine, ardından burada “Tekrar ara” düğmesine dokunun.
@@ -215,8 +239,15 @@ Off: click only with a double tap	Kapalı: yalnızca çift dokunmayla tıklama
 Off: content follows the fingers, like a Mac	Kapalı: içerik, Mac'teki gibi parmakları takip eder
 Off: volume down — next, up — previous	Kapalı: ses kısma — sonraki, ses açma — önceki
 On	Açık
+On the Mac open System Settings → Bluetooth	Mac'te Sistem Ayarları → Bluetooth'u açın
+On the TV: Settings → Remotes & Accessories → pair an accessory	TV'de: Ayarlar → Uzaktan kumandalar ve aksesuarlar → aksesuar eşleştir
+On the computer open Bluetooth settings	Bilgisayarda Bluetooth ayarlarını açın
 On the computer, Mac or TV open Bluetooth settings → “Add device” and pick “{0}”. Or tap the computer below if it was connected before.	Bilgisayarda, Mac'te veya TV'de Bluetooth ayarlarını açın → “Cihaz ekle” seçeneğine dokunup “{0}” öğesini seçin. Daha önce bağlandıysa aşağıdaki bilgisayara da dokunabilirsiniz.
+On the computer, remove “{0}” from Bluetooth devices if you haven't yet	Henüz yapmadıysanız bilgisayarda “{0}” cihazını Bluetooth cihazlarından kaldırın
+On the computer: Settings → Bluetooth & devices (Windows 10: Devices) → “Add device” → Bluetooth	Bilgisayarda: Ayarlar → Bluetooth ve cihazlar (Windows 10: Cihazlar) → “Cihaz ekle” → Bluetooth
+On the computer: Settings → Devices → “Add Bluetooth or other device” → Bluetooth (Windows 11: Bluetooth & devices → “Add device”)	Bilgisayarda: Ayarlar → Cihazlar → “Bluetooth veya başka cihaz ekle” → Bluetooth (Windows 11: Bluetooth ve cihazlar → “Cihaz ekle”)
 On the other device open TouchBridge → “Screen”. It shows its name and becomes visible. The screen will ask for a one-time code.	Diğer cihazda TouchBridge → “Ekran” bölümünü açın. Cihaz adını gösterir ve görünür olur. Ekran tek seferlik bir kod isteyecek.
+On the phone the request may come as a notification — tap it. After that the computer connects by itself whenever you open this screen.	Telefondaki istek bildirim olarak gelebilir — ona dokunun. Bundan sonra bu ekranı her açtığınızda bilgisayar kendiliğinden bağlanır.
 On the screen device open TouchBridge and tap “Connect a new touchpad”	Ekran cihazında TouchBridge uygulamasını açıp “Yeni dokunmatik yüzey bağla” düğmesine dokunun
 One purchase, forever, on all your devices with this Google account.	Tek satın alma, süresiz; bu Google hesabını kullanan tüm cihazlarınızda geçerli.
 One-time purchase	Tek seferlik satın alma
@@ -230,8 +261,14 @@ Opening “{0}”	“{0}” açılıyor
 Opening: 	Açılıyor: 
 Optional: shows who is connected, with a Disconnect button	İsteğe bağlı: kimin bağlı olduğunu ve “Bağlantıyı kes” düğmesini gösterir
 Other devices	Diğer cihazlar
+Other method	Diğer yöntem
+Pairing didn't go through. This happens when the request wasn't confirmed in time or the phone was paired with this computer before.\n\n1. On the computer, remove “{0}” from the Bluetooth devices list.\n2. On the phone, forget “{1}” in Bluetooth settings and come back to this app.\n3. Add the phone on the computer again — follow the steps on this screen.	Eşleştirme tamamlanmadı. İstek zamanında onaylanmadıysa ya da telefon bu bilgisayarla daha önce eşleştirildiyse bu olur.\n\n1. Bilgisayarda “{0}” cihazını Bluetooth cihazları listesinden kaldırın.\n2. Telefonda Bluetooth ayarlarından “{1}” cihazını unutun ve bu uygulamaya geri dönün.\n3. Telefonu bilgisayara bu ekrandaki adımlarla yeniden ekleyin.
 Paste	Yapıştır
 Payment is still in progress — Pro turns on once Play confirms it.	Ödeme hâlâ işleniyor — Play onayladığında Pro açılacak.
+Permission needed	İzin gerekli
+Phone Bluetooth settings	Telefonun Bluetooth ayarları
+Pick a role again. Tap to see the error	Rolü yeniden seçin. Hatayı görmek için dokunun
+Pick “{0}” in the list	Listeden “{0}” öğesini seçin
 Pinch to zoom is in Pro	Sıkıştırarak yakınlaştırma Pro'da
 Play / pause	Oynat / duraklat
 Play/Pause	Oynat/Duraklat
@@ -258,6 +295,7 @@ Remote rotation	Kumanda yönü
 Remote screen off — volume keys flip the feed	Kumanda ekranı kapalı — ses tuşları akışı kaydırır
 Remote screen off: the volume keys flip the feed	Kumanda ekranı kapalı: ses tuşları akışı kaydırır
 Remote volume keys	Kumandanın ses tuşları
+Remove the old pairing first	Önce eski eşleştirmeyi kaldırın
 Reopen tab	Sekmeyi geri aç
 Reset to default	Varsayılana sıfırla
 Restore	Geri yükle
@@ -272,6 +310,7 @@ Screen address	Ekran adresi
 Screen center	Ekranın ortasında
 Screen not answering, retrying…	Ekran yanıt vermiyor, yeniden deneniyor…
 Screen off	Ekranı kapat
+Screen or trackpad for a computer	Ekran veya bilgisayar için dokunmatik yüzey
 Screen picture on the pad (Android 11+)	Dokunmatik yüzeyde ekranın görüntüsü (Android 11+)
 Screen — this zone is the screen\na touch lands where you touch\nswipe — scroll · tap — click\nhold — the finger stays on the screen	Ekran — bu bölge ekranın kendisidir\nnereye dokunursanız dokunma oraya gider\nkaydırma — sayfayı kaydırır · dokunma — tıklama\nbasılı tutma — parmak ekranda kalır
 Screenshot	Ekran görüntüsü
@@ -326,15 +365,20 @@ Tap to customize	Özelleştirmek için dokunun
 Tap to forget	Unutmak için dokunun
 Tap to update. Settings are kept	Güncellemek için dokunun. Ayarlar korunur
 Tap — home, up — recents, down — notifications. Off: a stray touch won't throw you out of the app	Dokunma — ana ekran, yukarı — son uygulamalar, aşağı — bildirimler. Kapalı: yanlışlıkla dokunmak sizi uygulamadan çıkarmaz
+Tap “Make visible” below	Aşağıdaki “Görünür yap” düğmesine dokunun
 Text	Metin
 Text for the computer	Bilgisayar için metin
 Text on the screen	Ekrandaki metin
 The Feed tile opens	“Akış” kutusunun açacağı uygulama
 The accessibility service lets TouchBridge tap and scroll for you: move the cursor, click, scroll, type. Nothing goes to the internet — only to your touchpad.\n\nOpen Settings → Accessibility → Downloaded/Installed services → TouchBridge → On.\n\nIf the switch is greyed out (Android 13+): Settings → Apps → TouchBridge → ⋮ top right → “Allow restricted settings”, then enable the service again.	Erişilebilirlik hizmeti, TouchBridge'in sizin yerinize dokunmasını ve kaydırmasını sağlar: imleci hareket ettirme, tıklama, kaydırma, yazma. Hiçbir veri internete gitmez — yalnızca dokunmatik yüzeyinize gider.\n\nAyarlar → Erişilebilirlik → İndirilen uygulamalar/Yüklü hizmetler → TouchBridge → Açık yolunu izleyin.\n\nAnahtar griyse (Android 13+): Ayarlar → Uygulamalar → TouchBridge → sağ üstteki ⋮ → “Kısıtlanmış ayarlara izin verme”, ardından hizmeti tekrar açın.
 The address and port are shown on the Screen page (Wi‑Fi line).	Adres ve bağlantı noktası “Ekran” sayfasında (Wi‑Fi satırı) gösterilir.
+The computer connects by itself as soon as it is on and its Bluetooth works. It usually takes a few seconds.	Bilgisayar açık olduğunda ve Bluetooth'u çalıştığında kendiliğinden bağlanır. Genellikle birkaç saniye sürer.
+The computer didn't accept the phone	Bilgisayar telefonu kabul etmedi
 The device didn't answer. Open TouchBridge → “Screen” on it	Cihaz yanıt vermedi. Cihazda TouchBridge → “Ekran” bölümünü açın
 The field does not accept text	Alan metin kabul etmiyor
 The field has no Enter action	Alanın Enter işlemi yok
+The phone becomes its Bluetooth mouse and keyboard	Telefon onun Bluetooth faresi ve klavyesi olur
+The phone is already paired with “{0}” as a plain phone — the computer won't see a mouse this way.\n1. On the computer, remove this phone from the Bluetooth list: “{1}” and, if present, “Bluetooth LE Device…”.\n2. On the phone, forget “{0}” in Bluetooth settings and come back here.	Telefon “{0}” ile zaten sıradan bir telefon olarak eşleştirilmiş — bilgisayar bu şekilde fare görmez.\n1. Bilgisayarda bu telefonu Bluetooth listesinden kaldırın: “{1}” ve varsa “Bluetooth LE Device…”.\n2. Telefonda Bluetooth ayarlarından “{0}” cihazını unutun ve buraya dönün.
 The remote keeps the last minute of touches — if a gesture misbehaves, send the recording	Kumanda son bir dakikadaki dokunmaları saklar — bir hareket hatalı çalışırsa kaydı gönderin
 The remote now rotates only with the ⟳ button	Kumanda artık yalnızca ⟳ düğmesiyle döner
 The screen device needs Android {0} or newer	Ekran cihazında Android {0} veya üstü gerekir
@@ -371,6 +415,8 @@ Touchpad	Dokunmatik yüzey
 Touchpad connected	Dokunmatik yüzey bağlandı
 Trackpad for a computer	Bilgisayar için dokunmatik yüzey
 Try again	Tekrar dene
+Try again and confirm the request on both screens.\n\nIf it fails again:\n1. On the computer, remove “{0}” and “TouchBridge” from Bluetooth devices, if listed.\n2. On the phone, unpair “{1}”, if paired.\n3. Add “TouchBridge” on the computer again.	Yeniden deneyin ve isteği iki ekranda da onaylayın.\n\nYine olmazsa:\n1. Bilgisayarda “{0}” ve “TouchBridge” cihazlarını, varsa, Bluetooth cihazlarından kaldırın.\n2. Telefonda “{1}” ile eşleştirme varsa kaldırın.\n3. “TouchBridge” cihazını bilgisayara yeniden ekleyin.
+Try again or use the other connection method.	Yeniden deneyin ya da diğer bağlantı yöntemini kullanın.
 Turn it on below — it is required	Aşağıdan açın — bu gereklidir
 Turn on	Aç
 Turn on Bluetooth	Bluetooth'u aç
@@ -408,10 +454,12 @@ Volume up	Sesi aç
 Volume up — next video	Ses açma tuşu — sonraki video
 Volume {0} — next video	Ses {0} tuşu — sonraki video
 Waiting for the touchpad	Dokunmatik yüzey bekleniyor
+Waiting for “{0}”…	“{0}” bekleniyor…
 What is this device?	Bu cihazın rolü ne olacak?
 What it reads	Neleri okur
 Where to scroll	Kaydırma konumu
 Window overview	Pencerelere genel bakış
+Windows may show its own notification about a new device “{0}” — then just click “Connect” in it.	Windows yeni cihaz “{0}” için kendiliğinden bir bildirim gösterebilir — o zaman bildirimde “Bağlan”a tıklamanız yeterli.
 Wi‑Fi connections	Wi‑Fi bağlantıları
 Wrong code, attempts left: {0}	Yanlış kod, kalan deneme: {0}
 Wrong code. A new code is on the screen	Yanlış kod. Ekranda yeni bir kod var
@@ -438,6 +486,8 @@ word	kelime
 {0} fingers {1}	{0} parmak {1}
 {0} min	{0} dk
 {0} s	{0} sn
+“{0}” knows this phone as “{1}”, not as a mouse.\n1. On the computer: Settings → Devices → click “{1}” → “Remove device”. Same for “Bluetooth LE Device…”, if listed.\n2. On the phone: button below → icon next to “{0}” → “Unpair” (or “Forget”).\n3. Come back here.	“{0}” bu telefonu fare olarak değil, “{1}” olarak tanıyor.\n1. Bilgisayarda: Ayarlar → Cihazlar → “{1}” öğesine tıklayın → “Cihazı kaldır”. Varsa “Bluetooth LE Device…” için de aynısını yapın.\n2. Telefonda: aşağıdaki düğme → “{0}” yanındaki simge → “Eşleştirmeyi kaldır” (veya “Unut”).\n3. Buraya dönün.
+• Turn on Bluetooth on the computer and keep the phone nearby.\n• In Windows 11, select “Show all devices” in the add window if it's there.\n• Does the computer already know this phone (under its old name or as a phone)? Remove it from the computer's Bluetooth list and add it again as “{0}”.\n• Still nothing — try the other connection method. Now: {1}.	• Bilgisayarda Bluetooth'u açın ve telefonu yakında tutun.\n• Windows 11'de ekleme penceresinde varsa “Tüm cihazları göster”i seçin.\n• Bilgisayar bu telefonu zaten tanıyor mu (eski adıyla ya da telefon olarak)? Bilgisayarın Bluetooth listesinden kaldırıp “{0}” olarak yeniden ekleyin.\n• Yine olmadıysa diğer bağlantı yöntemini deneyin. Şu an: {1}.
 ← Desktop	← Masaüstü
 ① Screen — the pad is the screen\na touch lands where you touch\nswipe — scroll · tap — click · double tap — like\nhold — the finger stays down · hold and slide — drag\n	① Ekran — yüzey, ekranın kendisidir\nnereye dokunursanız dokunma oraya gider\nkaydırma — sayfayı kaydırır · dokunma — tıklama · çift dokunma — beğeni\nbasılı tutma — parmak basılı kalır · tutup kaydırma — sürükleyip bırakma\n
 ② Mouse\n1 finger — cursor · double tap — click\ntriple tap — double click (like)\nhold — long press\ndouble tap & drag — drag\n	② Fare\n1 parmak — imleç · çift dokunma — tıklama\nüç kez dokunma — çift tıklama (beğeni)\nbasılı tutma — uzun basma\nçift dokunup sürükleme — sürükleyip bırakma\n

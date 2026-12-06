@@ -17,6 +17,15 @@ class App : Application() {
 
     override fun onCreate() {
         super.onCreate()
+        // сбой запоминаем: следующий запуск откроет выбор роли, а не снова упавший экран (иначе приложение
+        // «не открывается вообще» — так было с экраном компьютера в 1.2)
+        val prev = Thread.getDefaultUncaughtExceptionHandler()
+        Thread.setDefaultUncaughtExceptionHandler { t, e ->
+            try { Prefs(this).saveCrashNow(ua.touchbridge.core.CrashText.of(e, BuildConfig.VERSION_NAME)) } catch (_: Throwable) {}
+            // упали на экране компьютера — телефон не должен остаться в Bluetooth под именем «TouchBridge»
+            try { ua.touchbridge.core.BtName.leave(this, Prefs(this)) } catch (_: Throwable) {}
+            if (prev != null) prev.uncaughtException(t, e) else { android.os.Process.killProcess(android.os.Process.myPid()); System.exit(10) }
+        }
         // каталоги языков (кроме ru/uk/en, которые прямо в коде) — из assets/i18n
         L.init { lang -> try { assets.open("i18n/$lang.txt").bufferedReader(Charsets.UTF_8).use { it.readText() } } catch (_: Exception) { null } }
         ua.touchbridge.core.Act.previewAllowed = BuildConfig.STORE != "play"
@@ -31,6 +40,21 @@ class App : Application() {
         ua.touchbridge.store.Pro.init(this)
         // процесс убили, пока экран пульта был погашен и громкость музыки стояла «посередине» — вернуть свою
         PadLinkService.restoreMusic(this)
+        // процесс убили, пока телефон назывался в Bluetooth «TouchBridge» (экран компьютера) — вернуть настоящее имя;
+        // если сейчас откроется экран компьютера, он снова сменит имя
+        if (prefs.btNameBackup.isNotEmpty()) ua.touchbridge.core.BtName.restore(this, prefs)
+        // Bluetooth выключили, пока был открыт экран компьютера, — имя тогда не вернуть; вернём, как только включат
+        val btOn = object : android.content.BroadcastReceiver() {
+            override fun onReceive(c: android.content.Context, i: android.content.Intent) {
+                if (i.getIntExtra(android.bluetooth.BluetoothAdapter.EXTRA_STATE, -1) != android.bluetooth.BluetoothAdapter.STATE_ON) return
+                val p = Prefs(c)
+                if (p.btNameBackup.isNotEmpty()) main.postDelayed({ ua.touchbridge.core.BtName.restore(this@App, p) }, 500)
+            }
+        }
+        val f = android.content.IntentFilter(android.bluetooth.BluetoothAdapter.ACTION_STATE_CHANGED)
+        try {
+            if (android.os.Build.VERSION.SDK_INT >= 33) registerReceiver(btOn, f, android.content.Context.RECEIVER_EXPORTED) else registerReceiver(btOn, f)
+        } catch (_: Exception) {}
         registerActivityLifecycleCallbacks(object : ActivityLifecycleCallbacks {
             override fun onActivityStarted(a: Activity) { started++; main.removeCallbacks(leave) }
             override fun onActivityStopped(a: Activity) {
@@ -56,6 +80,8 @@ class App : Application() {
         if (started > 0) return
         ua.touchbridge.ui.HidActivity.release()
         val prefs = Prefs(this)
+        // роль «Компьютер»: связь уже отпущена выше — можно ставить скачанное обновление
+        if (prefs.role == "computer") { ua.touchbridge.update.Updater.installIfReady(this); return }
         if (prefs.role != "pad" || Pad.state == Pad.St.IDLE) return
         val pm = getSystemService(POWER_SERVICE) as PowerManager
         val linked = Pad.state == Pad.St.CONNECTED || Pad.state == Pad.St.CONNECTING

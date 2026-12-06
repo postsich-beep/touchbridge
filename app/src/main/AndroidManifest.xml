@@ -87,6 +87,7 @@
         <activity
             android:name=".ui.HidActivity"
             android:exported="false"
+            android:launchMode="singleTask"
             android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden" />
 
         <activity

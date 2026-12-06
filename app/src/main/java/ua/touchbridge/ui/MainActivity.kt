@@ -16,13 +16,18 @@ class MainActivity : Base() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val choose = intent.getBooleanExtra(EXTRA_CHOOSE, false)
-        if (!choose && savedInstanceState == null && prefs.openRoleOnStart && prefs.role.isNotEmpty()) {
+        // в прошлый раз приложение упало — роль сразу не открываем: если падает её экран, иначе из этого не выйти
+        crashed = prefs.crashNew
+        if (crashed) prefs.crashNew = false
+        if (!choose && !crashed && savedInstanceState == null && prefs.openRoleOnStart && prefs.role.isNotEmpty()) {
             openRole(prefs.role)
             finish()
             return
         }
         build()
     }
+
+    private var crashed = false
 
     private fun build() {
         val col = Ui.column(this, 22f)
@@ -35,6 +40,11 @@ class MainActivity : Base() {
             "Control a phone or tablet from a distance. The second device becomes a touchpad and remote.",
         )).apply { gravity = Gravity.CENTER; textSize = 15f }, 6f)
         col.add(updateBanner(), 16f)
+        if (crashed) col.add(Ui.row(this, "help",
+            tr("В прошлый раз приложение закрылось с ошибкой", "Минулого разу застосунок закрився з помилкою", "Last time the app closed with an error"),
+            tr("Выберите роль ещё раз. Нажмите, чтобы посмотреть ошибку", "Виберіть роль ще раз. Натисніть, щоб переглянути помилку", "Pick a role again. Tap to see the error")) {
+            info(tr("Ошибка", "Помилка", "Error"), prefs.crashText)
+        }.apply { background = Ui.pressable(Ui.rounded(C.CARD, 16f, this@MainActivity, C.WARN, 1f)); setPadding(dpi(12f), dpi(8f), dpi(12f), dpi(8f)) }, 10f)
 
         col.add(sectionTitle(tr("Кем будет это устройство?", "Ким буде цей пристрій?", "What is this device?")), 6f)
         col.add(roleCard("screen_role", tr("Экран", "Екран", "Screen"),
@@ -82,6 +92,10 @@ class MainActivity : Base() {
     }
 
     private fun choose(role: String) {
+        // ушли из роли «Компьютер» — телефон больше не мышь (и возвращает себе имя в Bluetooth)
+        if (role != "computer") HidActivity.release()
+        // и наоборот: ушли из «Тач-панели» — связь с экраном не держим
+        if (role != "pad") ua.touchbridge.pad.Pad.disconnect()
         prefs.role = role
         openRole(role)
     }

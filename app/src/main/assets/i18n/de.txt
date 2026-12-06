@@ -16,12 +16,15 @@ Add to bottom	Unten hinzufügen
 Add to top	Oben hinzufügen
 Allow	Zulassen
 Allow TouchBridge to control this device	Erlauben Sie TouchBridge, dieses Gerät zu steuern
+Allow access to nearby devices — without it the phone can't act as a Bluetooth mouse.	Erlaube den Zugriff auf Geräte in der Nähe – ohne ihn kann das Smartphone keine Bluetooth-Maus sein.
 Allow finding devices	Gerätesuche erlauben
 Allowed touchpads	Zugelassene Touchpads
 Also accept the pad on the same Wi‑Fi	Touchpad auch im selben Wi‑Fi annehmen
+Another computer	Anderer Computer
 Another remote connected to the screen	Eine andere Fernbedienung hat sich mit dem Bildschirm verbunden
 App	App
 App name on the screen device	App-Name auf dem Bildschirm-Gerät
+App settings will open: Permissions → “Nearby devices” → “Allow”.	Die App-Einstellungen öffnen sich: Berechtigungen → „Geräte in der Nähe“ → „Zulassen“.
 App versions differ — update both devices	App-Versionen unterschiedlich – aktualisieren Sie beide Geräte
 App windows	App-Fenster
 App “{0}” not found	App „{0}“ nicht gefunden
@@ -33,6 +36,8 @@ Auto update	Automatisch aktualisieren
 Available	Verfügbar
 Back	Zurück
 Below normal	Etwas langsamer
+Bluetooth LE — the computer finds the phone as a mouse	Bluetooth LE – der Computer findet das Smartphone als Maus
+Bluetooth is off	Bluetooth ist aus
 Bottom bar — under the thumb	Untere Leiste – unter dem Daumen
 Buy	Kaufen
 Buy — {0}	Kaufen – {0}
@@ -44,6 +49,7 @@ Check again	Erneut prüfen
 Check for update	Nach Updates suchen
 Checking purchases…	Käufe werden geprüft…
 Checking…	Wird geprüft…
+Classic Bluetooth — for older computers and TVs	Klassisches Bluetooth – für ältere Computer und Fernseher
 Clear	Leeren
 Click	Klick
 Clicks	Klicks
@@ -56,16 +62,25 @@ Command not recognized	Befehl nicht erkannt
 Commands work in English, Russian and Ukrainian: “back”, “louder”, “next video”, “open camera”	Befehle funktionieren auf Englisch, Russisch und Ukrainisch: „back“, „louder“, „next video“, „open camera“
 Computer	Computer
 Computer settings	Computer-Einstellungen
+Computer · opens “Trackpad for a computer”	Computer · öffnet „Trackpad für Computer“
+Computer, Mac or TV	Computer, Mac oder TV
+Computers see this phone as “{0}”	Computer sehen dieses Smartphone als „{0}“
+Confirm pairing on the phone and the computer	Kopplung am Smartphone und am Computer bestätigen
 Confirm the installation in the system dialog	Bestätigen Sie die Installation im Systemdialog
+Confirm the request on the computer and on the phone (on the phone it may be in notifications)	Bestätige die Anfrage am Computer und am Smartphone (am Smartphone steht sie vielleicht in den Benachrichtigungen)
 Connect	Verbinden
 Connect a new touchpad	Neues Touchpad verbinden
 Connect by IP	Per IP verbinden
 Connected	Verbunden
 Connecting	Verbindungsaufbau
+Connecting {0}…	Verbinde {0}…
 Connecting…	Verbindung wird hergestellt…
 Connection	Verbindung
 Connection lost, reconnecting…	Verbindung verloren, wird wiederhergestellt…
+Connection method	Verbindungsart
+Connection method: {0}	Verbindungsart: {0}
 Connection notification	Verbindungsbenachrichtigung
+Connects by itself	Verbindet sich von selbst
 Content follows your fingers, like a Mac	Inhalt folgt den Fingern, wie beim Mac
 Control a phone or tablet from a distance. The second device becomes a touchpad and remote.	Steuern Sie ein Smartphone oder Tablet aus der Ferne. Das zweite Gerät wird zu Touchpad und Fernbedienung.
 Control screen	Bildschirm steuern
@@ -73,6 +88,7 @@ Control service	Steuerungsdienst
 Copy	Kopieren
 Could not open	Öffnen fehlgeschlagen
 Couldn't connect. Please try again	Verbindung fehlgeschlagen. Bitte erneut versuchen
+Couldn't start Bluetooth mouse mode ({0}).	Bluetooth-Mausmodus konnte nicht gestartet werden ({0}).
 Cursor size	Cursorgröße
 Cursor smoothing	Cursorglättung
 Cursor speed	Cursorgeschwindigkeit
@@ -99,6 +115,7 @@ Empty: repeat the gesture on the remote and come back	Noch leer: Wiederholen Sie
 Enabled	Aktiviert
 Enter needs Android 11+	Enter erfordert Android 11+
 Enter the code on the touchpad	Code auf dem Touchpad eingeben
+Error	Fehler
 Everything is hidden, the remote still works. Tap 👁 in the corner to show it	Alles ist ausgeblendet, die Fernbedienung funktioniert weiter. Tippen Sie auf 👁 in der Ecke, um es wieder anzuzeigen
 FEED	FEED
 Fast	Schnell
@@ -127,6 +144,7 @@ Hide	Ausblenden
 Hide cursor after	Cursor ausblenden nach
 Home	Start
 How it works	So funktioniert es
+How to connect	So verbindest du
 How to use	Anleitung
 I agree	Ich stimme zu
 In any mode: turn the screen off with the power key — the link stays, each press is one video with a buzz. Disconnects after 20 min without presses	In jedem Modus: Display mit der Ein/Aus-Taste ausschalten – die Verbindung bleibt, jeder Tastendruck = ein Video mit Vibration. Trennt sich nach 20 Min. ohne Tastendruck
@@ -137,6 +155,7 @@ Insert as text	Als Text einfügen
 Insert right away	Sofort einfügen
 Inserted	Eingefügt
 Inserted into the field on the screen	In das Feld auf dem Bildschirm eingefügt
+It's a different computer	Es ist ein anderer Computer
 Keep screen on while connected	Display bleibt an, solange verbunden
 Keep the remote awake	Display der Fernbedienung anlassen
 Keeps a finger on the screen edge — short-video feeds play at 2×. The finger returns by itself after every swipe (Android 8+ on the screen)	Hält einen Finger am Bildschirmrand – Kurzvideo-Feeds laufen mit 2×. Nach jedem Wischen kehrt der Finger von selbst zurück (Android 8+ auf dem Bildschirm)
@@ -148,6 +167,7 @@ Keys	Tasten
 Lab	Labor
 Language	Sprache
 Large	Groß
+Last time the app closed with an error	Beim letzten Mal wurde die App mit einem Fehler beendet
 Later	Später
 Launch apps on the screen	Apps auf dem Bildschirm starten
 Like	Like
@@ -190,6 +210,7 @@ Needs Android 9 or newer	Erfordert Android 9 oder höher
 Needs the “Nearby devices” permission	Berechtigung „Geräte in der Nähe“ erforderlich
 New tab	Neuer Tab
 Next item	Nächstes
+Next time the computer connects by itself — just open the app.	Beim nächsten Mal verbindet sich der Computer von selbst – öffne einfach die App.
 Next track	Nächster Titel
 Night	Nacht
 No action	Keine Aktion
@@ -202,7 +223,10 @@ No microphone permission	Keine Mikrofonberechtigung
 No speech recognition service. Install or enable the Google app	Kein Spracherkennungsdienst. Installieren oder aktivieren Sie die Google App
 None yet. The first touchpad connects with a code.	Noch keine. Das erste Touchpad verbindet sich mit einem Code.
 Normal	Normal
+Not a phone?	Kein Smartphone?
+Not connecting?	Verbindet nicht?
 Not now	Jetzt nicht
+Not showing up?	Erscheint nicht?
 Nothing	Nichts
 Nothing (mode ③ only)	Nichts (nur Modus ③)
 Nothing found. On the other device tap “Make visible” in TouchBridge, then tap “Search again” here.	Nichts gefunden. Tippen Sie auf dem anderen Gerät in TouchBridge auf „Sichtbar machen“ und dann hier auf „Erneut suchen“.
@@ -215,8 +239,15 @@ Off: click only with a double tap	Aus: Klicken nur durch zweimaliges Tippen
 Off: content follows the fingers, like a Mac	Aus: Inhalt folgt den Fingern, wie beim Mac
 Off: volume down — next, up — previous	Aus: leiser – nächstes, lauter – vorheriges
 On	An
+On the Mac open System Settings → Bluetooth	Öffne auf dem Mac Systemeinstellungen → Bluetooth
+On the TV: Settings → Remotes & Accessories → pair an accessory	Am Fernseher: Einstellungen → Fernbedienungen und Zubehör → Zubehör koppeln
+On the computer open Bluetooth settings	Öffne am Computer die Bluetooth-Einstellungen
 On the computer, Mac or TV open Bluetooth settings → “Add device” and pick “{0}”. Or tap the computer below if it was connected before.	Öffnen Sie am Computer, Mac oder TV die Bluetooth-Einstellungen → „Gerät hinzufügen“ und wählen Sie „{0}“. Oder tippen Sie unten auf den Computer, falls er schon einmal verbunden war.
+On the computer, remove “{0}” from Bluetooth devices if you haven't yet	Entferne am Computer „{0}“ aus den Bluetooth-Geräten, falls noch nicht geschehen
+On the computer: Settings → Bluetooth & devices (Windows 10: Devices) → “Add device” → Bluetooth	Am Computer: Einstellungen → Bluetooth und Geräte (Windows 10: Geräte) → „Gerät hinzufügen“ → Bluetooth
+On the computer: Settings → Devices → “Add Bluetooth or other device” → Bluetooth (Windows 11: Bluetooth & devices → “Add device”)	Am Computer: Einstellungen → Geräte → „Bluetooth- oder anderes Gerät hinzufügen“ → Bluetooth (Windows 11: Bluetooth und Geräte → „Gerät hinzufügen“)
 On the other device open TouchBridge → “Screen”. It shows its name and becomes visible. The screen will ask for a one-time code.	Öffnen Sie auf dem anderen Gerät TouchBridge → „Bildschirm“. Es zeigt seinen Namen an und wird sichtbar. Der Bildschirm fragt dann nach einem Einmalcode.
+On the phone the request may come as a notification — tap it. After that the computer connects by itself whenever you open this screen.	Die Anfrage kann auf dem Smartphone als Benachrichtigung kommen – tippe darauf. Danach verbindet sich der Computer von selbst, sobald du diesen Bildschirm öffnest.
 On the screen device open TouchBridge and tap “Connect a new touchpad”	Öffnen Sie TouchBridge auf dem Bildschirm-Gerät und tippen Sie auf „Neues Touchpad verbinden“
 One purchase, forever, on all your devices with this Google account.	Einmal kaufen, für immer nutzen – auf allen Ihren Geräten mit diesem Google-Konto.
 One-time purchase	Einmalkauf
@@ -230,8 +261,14 @@ Opening “{0}”	„{0}“ wird geöffnet
 Opening: 	Wird geöffnet: 
 Optional: shows who is connected, with a Disconnect button	Optional: zeigt, wer verbunden ist, mit der Schaltfläche „Trennen“
 Other devices	Andere Geräte
+Other method	Andere Methode
+Pairing didn't go through. This happens when the request wasn't confirmed in time or the phone was paired with this computer before.\n\n1. On the computer, remove “{0}” from the Bluetooth devices list.\n2. On the phone, forget “{1}” in Bluetooth settings and come back to this app.\n3. Add the phone on the computer again — follow the steps on this screen.	Die Kopplung hat nicht geklappt. Das passiert, wenn die Anfrage nicht rechtzeitig bestätigt wurde oder das Smartphone schon früher mit diesem Computer gekoppelt war.\n\n1. Entferne „{0}“ am Computer aus der Liste der Bluetooth-Geräte.\n2. Entferne „{1}“ am Smartphone in den Bluetooth-Einstellungen und kehre zu dieser App zurück.\n3. Füge das Smartphone am Computer neu hinzu – nach den Schritten auf diesem Bildschirm.
 Paste	Einfügen
 Payment is still in progress — Pro turns on once Play confirms it.	Die Zahlung wird noch bearbeitet – Pro wird aktiviert, sobald Play sie bestätigt.
+Permission needed	Berechtigung nötig
+Phone Bluetooth settings	Bluetooth-Einstellungen des Smartphones
+Pick a role again. Tap to see the error	Wähle die Rolle noch einmal. Tippen, um den Fehler zu sehen
+Pick “{0}” in the list	Wähle „{0}“ in der Liste
 Pinch to zoom is in Pro	Zoomen durch Zusammenziehen gibt es in Pro
 Play / pause	Wiedergabe / Pause
 Play/Pause	Play/Pause
@@ -258,6 +295,7 @@ Remote rotation	Drehung der Fernbedienung
 Remote screen off — volume keys flip the feed	Display der Fernbedienung aus – Lautstärketasten blättern im Feed
 Remote screen off: the volume keys flip the feed	Display der Fernbedienung aus: Lautstärketasten blättern im Feed
 Remote volume keys	Lautstärketasten der Fernbedienung
+Remove the old pairing first	Entferne zuerst die alte Kopplung
 Reopen tab	Tab wieder öffnen
 Reset to default	Standard wiederherstellen
 Restore	Wiederherstellen
@@ -272,6 +310,7 @@ Screen address	Adresse des Bildschirms
 Screen center	Bildschirmmitte
 Screen not answering, retrying…	Bildschirm antwortet nicht, neuer Versuch…
 Screen off	Display aus
+Screen or trackpad for a computer	Bildschirm oder Trackpad für Computer
 Screen picture on the pad (Android 11+)	Bild des Bildschirms auf dem Touchpad (Android 11+)
 Screen — this zone is the screen\na touch lands where you touch\nswipe — scroll · tap — click\nhold — the finger stays on the screen	Bildschirm – diese Zone ist der Bildschirm\ndie Berührung landet dort, wo Sie tippen\nwischen – scrollen · tippen – Klick\nhalten – der Finger bleibt auf dem Bildschirm
 Screenshot	Screenshot
@@ -326,15 +365,20 @@ Tap to customize	Zum Anpassen tippen
 Tap to forget	Zum Entfernen tippen
 Tap to update. Settings are kept	Zum Aktualisieren tippen. Einstellungen bleiben erhalten
 Tap — home, up — recents, down — notifications. Off: a stray touch won't throw you out of the app	Tippen – Startbildschirm, hoch – letzte Apps, runter – Benachrichtigungen. Aus: Eine versehentliche Berührung wirft Sie nicht aus der App
+Tap “Make visible” below	Tippe unten auf „Sichtbar machen“
 Text	Text
 Text for the computer	Text für den Computer
 Text on the screen	Text auf dem Bildschirm
 The Feed tile opens	Feed-Kachel öffnet
 The accessibility service lets TouchBridge tap and scroll for you: move the cursor, click, scroll, type. Nothing goes to the internet — only to your touchpad.\n\nOpen Settings → Accessibility → Downloaded/Installed services → TouchBridge → On.\n\nIf the switch is greyed out (Android 13+): Settings → Apps → TouchBridge → ⋮ top right → “Allow restricted settings”, then enable the service again.	Der Dienst für Bedienungshilfen ermöglicht TouchBridge, für Sie zu tippen und zu scrollen: Cursor bewegen, klicken, scrollen, Text eingeben. Nichts geht ins Internet – nur an Ihr Touchpad.\n\nÖffnen Sie Einstellungen → Bedienungshilfen → Heruntergeladene Apps/Installierte Dienste → TouchBridge → An.\n\nWenn der Schalter ausgegraut ist (Android 13+): Einstellungen → Apps → TouchBridge → ⋮ oben rechts → „Eingeschränkte Einstellungen zulassen“, dann den Dienst erneut aktivieren.
 The address and port are shown on the Screen page (Wi‑Fi line).	Adresse und Port stehen auf der Bildschirm-Seite (Zeile Wi‑Fi).
+The computer connects by itself as soon as it is on and its Bluetooth works. It usually takes a few seconds.	Der Computer verbindet sich von selbst, sobald er eingeschaltet ist und sein Bluetooth läuft. Meist dauert das ein paar Sekunden.
+The computer didn't accept the phone	Der Computer hat das Smartphone nicht angenommen
 The device didn't answer. Open TouchBridge → “Screen” on it	Das Gerät hat nicht geantwortet. Öffnen Sie dort TouchBridge → „Bildschirm“
 The field does not accept text	Das Feld akzeptiert keinen Text
 The field has no Enter action	Das Feld hat keine Enter-Aktion
+The phone becomes its Bluetooth mouse and keyboard	Das Smartphone wird seine Bluetooth-Maus und -Tastatur
+The phone is already paired with “{0}” as a plain phone — the computer won't see a mouse this way.\n1. On the computer, remove this phone from the Bluetooth list: “{1}” and, if present, “Bluetooth LE Device…”.\n2. On the phone, forget “{0}” in Bluetooth settings and come back here.	Das Smartphone ist mit „{0}“ schon als normales Telefon gekoppelt – so sieht der Computer keine Maus.\n1. Entferne am Computer dieses Smartphone aus der Bluetooth-Liste: „{1}“ und, falls vorhanden, „Bluetooth LE Device…“.\n2. Entferne am Smartphone „{0}“ in den Bluetooth-Einstellungen und komm hierher zurück.
 The remote keeps the last minute of touches — if a gesture misbehaves, send the recording	Die Fernbedienung speichert die Berührungen der letzten Minute – wenn eine Geste falsch reagiert, senden Sie die Aufzeichnung
 The remote now rotates only with the ⟳ button	Die Fernbedienung dreht sich jetzt nur noch mit der Taste ⟳
 The screen device needs Android {0} or newer	Das Bildschirm-Gerät benötigt Android {0} oder höher
@@ -371,6 +415,8 @@ Touchpad	Touchpad
 Touchpad connected	Touchpad verbunden
 Trackpad for a computer	Trackpad für Computer
 Try again	Erneut versuchen
+Try again and confirm the request on both screens.\n\nIf it fails again:\n1. On the computer, remove “{0}” and “TouchBridge” from Bluetooth devices, if listed.\n2. On the phone, unpair “{1}”, if paired.\n3. Add “TouchBridge” on the computer again.	Versuche es noch einmal und bestätige die Anfrage auf beiden Bildschirmen.\n\nWenn es wieder nicht klappt:\n1. Entferne am Computer „{0}“ und „TouchBridge“ aus den Bluetooth-Geräten, falls vorhanden.\n2. Entkopple am Smartphone „{1}“, falls gekoppelt.\n3. Füge „TouchBridge“ am Computer neu hinzu.
+Try again or use the other connection method.	Versuche es noch einmal oder nutze die andere Verbindungsart.
 Turn it on below — it is required	Unten einschalten – er wird benötigt
 Turn on	Einschalten
 Turn on Bluetooth	Bluetooth einschalten
@@ -408,10 +454,12 @@ Volume up	Lauter
 Volume up — next video	Lauter – nächstes Video
 Volume {0} — next video	Lautstärke {0} – nächstes Video
 Waiting for the touchpad	Warte auf das Touchpad
+Waiting for “{0}”…	Warte auf „{0}“…
 What is this device?	Welche Rolle hat dieses Gerät?
 What it reads	Was der Dienst liest
 Where to scroll	Scrollposition
 Window overview	Fensterübersicht
+Windows may show its own notification about a new device “{0}” — then just click “Connect” in it.	Windows zeigt eventuell von selbst eine Benachrichtigung über das neue Gerät „{0}“ – dann einfach darin auf „Verbinden“ klicken.
 Wi‑Fi connections	Wi‑Fi-Verbindungen
 Wrong code, attempts left: {0}	Falscher Code, verbleibende Versuche: {0}
 Wrong code. A new code is on the screen	Falscher Code. Ein neuer Code wird auf dem Bildschirm angezeigt
@@ -438,6 +486,8 @@ word	Wort
 {0} fingers {1}	{0} Finger {1}
 {0} min	{0} Min.
 {0} s	{0} s
+“{0}” knows this phone as “{1}”, not as a mouse.\n1. On the computer: Settings → Devices → click “{1}” → “Remove device”. Same for “Bluetooth LE Device…”, if listed.\n2. On the phone: button below → icon next to “{0}” → “Unpair” (or “Forget”).\n3. Come back here.	„{0}“ kennt dieses Smartphone als „{1}“, nicht als Maus.\n1. Am Computer: Einstellungen → Geräte → auf „{1}“ klicken → „Gerät entfernen“. Ebenso „Bluetooth LE Device…“, falls vorhanden.\n2. Am Smartphone: Schaltfläche unten → Symbol neben „{0}“ → „Entkoppeln“ (oder „Entfernen“).\n3. Komm hierher zurück.
+• Turn on Bluetooth on the computer and keep the phone nearby.\n• In Windows 11, select “Show all devices” in the add window if it's there.\n• Does the computer already know this phone (under its old name or as a phone)? Remove it from the computer's Bluetooth list and add it again as “{0}”.\n• Still nothing — try the other connection method. Now: {1}.	• Schalte Bluetooth am Computer ein und halte das Smartphone in der Nähe.\n• Wähle in Windows 11 im Hinzufügen-Fenster „Alle Geräte anzeigen“, falls vorhanden.\n• Kennt der Computer dieses Smartphone schon (unter altem Namen oder als Telefon)? Entferne es aus der Bluetooth-Liste des Computers und füge es neu als „{0}“ hinzu.\n• Hilft nicht – probiere die andere Verbindungsart. Jetzt: {1}.
 ← Desktop	← Desktop
 ① Screen — the pad is the screen\na touch lands where you touch\nswipe — scroll · tap — click · double tap — like\nhold — the finger stays down · hold and slide — drag\n	① Bildschirm – das Touchpad ist der Bildschirm\ndie Berührung landet dort, wo Sie tippen\nwischen – scrollen · tippen – Klick · zweimal tippen – Like\nhalten – der Finger bleibt unten · halten und ziehen – verschieben\n
 ② Mouse\n1 finger — cursor · double tap — click\ntriple tap — double click (like)\nhold — long press\ndouble tap & drag — drag\n	② Maus\n1 Finger – Cursor · zweimal tippen – Klick\ndreimal tippen – Doppelklick (Like)\nhalten – lange drücken\nzweimal tippen und ziehen – verschieben\n

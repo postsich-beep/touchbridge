@@ -1,6 +1,7 @@
 package ua.touchbridge.ui
 
 import android.app.AlertDialog
+import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import android.widget.LinearLayout
@@ -9,6 +10,7 @@ import ua.touchbridge.core.tr
 import ua.touchbridge.core.trf
 import ua.touchbridge.pad.Computer
 import ua.touchbridge.pad.HidKeymap
+import ua.touchbridge.pad.HidLink
 import ua.touchbridge.pad.TrackEngine
 import ua.touchbridge.store.Pro
 import ua.touchbridge.ui.Ui.add
@@ -41,13 +43,27 @@ class ComputerSettingsActivity : Base() {
     private fun build() {
         val pro = Pro.unlocked
         col = Ui.column(this, 18f)
-        col.add(Ui.title(this, tr("Компьютер", "Комп'ютер", "Computer")))
+        col.add(Ui.title(this, tr("Тачпад для компьютера", "Тачпад для комп'ютера", "Trackpad for a computer")))
         col.add(Ui.caption(this, tr("Телефон — тачпад и клавиатура по Bluetooth", "Телефон — тачпад і клавіатура через Bluetooth", "Your phone as a Bluetooth trackpad and keyboard")), 4f)
 
         col.add(proRow(pro), 12f)
 
         col.add(choice(tr("Компьютер", "Комп'ютер", "Computer"), (listOf("auto") + Computer.OSES).map { it to osName(it) }, prefs.compOs) { prefs.compOs = it }, 8f)
+        // способ подключения (1.3): сменили — экран компьютера перезапустит связь новым способом, когда вернёмся
+        val link = if (HidLink.useLe(this, prefs)) HidLink.LE else HidLink.CLASSIC
+        col.add(choice(tr("Способ подключения", "Спосіб підключення", "Connection method"),
+            listOf(HidLink.LE to HidActivity.linkName(true), HidLink.CLASSIC to HidActivity.linkName(false)), link) { prefs.compLink = it })
         col.add(choice(tr("Раскладка клавиатуры", "Розкладка клавіатури", "Keyboard layout"), HidKeymap.LAYOUTS.entries.map { it.key to it.value }, prefs.hidLayout) { prefs.hidLayout = it })
+
+        // из роли «Компьютер» раньше не было пути ни к общим настройкам (язык, обновления), ни к смене роли
+        col.add(updateBanner(), 8f)
+        col.add(Ui.row(this, "settings", tr("Настройки", "Налаштування", "Settings")) { startActivity(Intent(this, SettingsActivity::class.java)) })
+        col.add(Ui.row(this, "pad", tr("Сменить роль", "Змінити роль", "Change role")) {
+            // экран компьютера закрываем совсем: иначе телефон остался бы «мышью» и под именем TouchBridge в другой роли
+            HidActivity.release()
+            startActivity(Intent(this, MainActivity::class.java).putExtra(MainActivity.EXTRA_CHOOSE, true)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK))
+        })
 
         col.add(sectionTitle(tr("Курсор", "Курсор", "Pointer")))
         col.add(choice(tr("Скорость", "Швидкість", "Speed"), SPEEDS.map { it.first.toString() to it.second() }, nearest(SPEEDS.map { it.first }, prefs.compSpeed).toString()) { prefs.compSpeed = it.toFloat() })

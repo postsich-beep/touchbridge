@@ -1,0 +1,615 @@
+package ua.touchbridge.pad
+
+import android.annotation.SuppressLint
+import android.annotation.TargetApi
+import android.bluetooth.BluetoothAdapter
+import android.bluetooth.BluetoothDevice
+import android.bluetooth.BluetoothGatt
+import android.bluetooth.BluetoothGattCharacteristic
+import android.bluetooth.BluetoothGattDescriptor
+import android.bluetooth.BluetoothGattServer
+import android.bluetooth.BluetoothGattServerCallback
+import android.bluetooth.BluetoothGattService
+import android.bluetooth.BluetoothManager
+import android.bluetooth.BluetoothProfile
+import android.bluetooth.BluetoothStatusCodes
+import android.bluetooth.le.AdvertiseCallback
+import android.bluetooth.le.AdvertiseData
+import android.bluetooth.le.AdvertiseSettings
+import android.content.BroadcastReceiver
+import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
+import android.os.BatteryManager
+import android.os.Build
+import android.os.Handler
+import android.os.Looper
+import android.os.ParcelUuid
+import android.os.SystemClock
+import ua.touchbridge.core.Bt
+import ua.touchbridge.core.Prefs
+import java.util.IdentityHashMap
+
+/**
+ * Телефон — Bluetooth LE-мышь и клавиатура (HID over GATT, 1.3), основной способ режима «Компьютер».
+ *
+ * Как подключается: телефон объявляет себя устройством со службой HID под именем «TouchBridge». На компьютере
+ * «Добавить устройство → Bluetooth» показывает его в списке; компьютер подключается, просит сопряжение
+ * (подтвердить на обоих экранах), читает описание отчётов и подписывается на них — с этого момента это мышь.
+ * Дальше Windows, macOS и Android TV сами переподключают сопряжённую BLE-мышь, как только она снова
+ * объявляется, — то есть как только на телефоне открыт экран компьютера. Нажимать ничего не нужно.
+ *
+ * Службы ([Gatt]) — одни на процесс: открываются при первом открытии экрана и живут, пока жив процесс и
+ * включён Bluetooth. Так номера характеристик у компьютера не «съезжают» между открытиями экрана (Windows и
+ * macOS их запоминают). Экран закрыли — объявление выключается, связь с компьютером отпускается.
+ *
+ * Защита: описание отчётов и сами отчёты читаются только по зашифрованному каналу, поэтому компьютер обязан
+ * сначала сопрячься (так же ведёт себя любая BLE-мышь).
+ */
+@SuppressLint("MissingPermission")
+@TargetApi(28)
+class HidLe(ctx: Context, private val prefs: Prefs, private val out: Handler, private val ev: HidPort.Events) : HidPort {
+    private val app: Context = ctx.applicationContext
+    private val main = Handler(Looper.getMainLooper())
+    private val q = LeQueue()
+
+    @Volatile override var host: BluetoothDevice? = null
+        private set
+    override val registered: Boolean get() = !stopped && Gatt.ready
+    @Volatile override var visible = false
+        private set
+    @Volatile override var connecting: BluetoothDevice? = null
+        private set
+    @Volatile private var stopped = true
+    @Volatile private var advertising = false
+    @Volatile private var withName = true
+    private var nameWait = 0
+    private var advRetries = 0
+    private var openRetried = false
+    /** Повтор уже стоит в очереди потока отправки; «всё отпущено» уже отправлено (поток отправки). */
+    private var retryPosted = false
+    private var releasing = false
+
+    // ------------------------------------------------------------------ запуск и остановка (главный поток)
+
+    override fun start() {
+        stopped = false
+        nameWait = 0
+        advRetries = 0
+        withName = true
+        out.post { retryPosted = false; releasing = false; q.clear() }
+        val a = Bt.adapter(app) ?: run { ev.error("Bluetooth"); return }
+        if (!a.isEnabled) { ev.error(OFF); return }
+        if (a.bluetoothLeAdvertiser == null) { ev.error(NO_LE); return }
+        Gatt.attach(this, app, prefs)
+        if (!Gatt.open(app)) { Gatt.close(); onOpenFailed() }
+    }
+
+    override fun stop() {
+        stopped = true
+        main.removeCallbacksAndMessages(null)
+        stopAdvertising()
+        val h = host
+        host = null
+        connecting = null
+        out.post { q.clear() }
+        val mine = Gatt.detach(this)
+        // компьютер сразу видит, что мышь ушла; вернётся сам, когда экран снова откроют (связь отпускает только
+        // тот экран, который её держал — не старый, остановленный позже нового)
+        if (mine && h != null) Gatt.drop(h)
+        // Bluetooth выключается — службы больше не годны
+        if (!Bt.isOn(app)) Gatt.close()
+    }
+
+    /** Службы не открылись: на части прошивок сразу после включения Bluetooth — ещё раз через секунду. */
+    internal fun onOpenFailed() {
+        if (stopped) return
+        if (!openRetried) { openRetried = true; main.postDelayed({ if (!stopped) start() }, 1_000) } else ev.error("gatt")
+    }
+
+    /** Службы готовы. */
+    internal fun onReady() = main.post {
+        if (stopped) return@post
+        openRetried = false
+        ev.state()
+        // компьютер мог остаться подключённым с прошлого раза — он уже подписан, сразу мышь
+        for (d in Gatt.links()) if (Gatt.reallyLinked(d) && isBonded(d) && Gatt.ccc.enabled(d.address, Hid.ID_MOUSE)) { becomeHost(d); break }
+        advertise()
+    }
+
+    // ------------------------------------------------------------------ объявление «я мышь» (главный поток)
+
+    private val advCb = object : AdvertiseCallback() {
+        override fun onStartSuccess(settingsInEffect: AdvertiseSettings?) {
+            if (stopped || host != null) { stopAdvertising(); return }
+            visible = true
+            ev.state()
+        }
+
+        override fun onStartFailure(errorCode: Int) {
+            advertising = false
+            // Android оставляет неудавшийся запуск «занятым»: без этой остановки повтор вернул бы «уже запущено»,
+            // и экран показал бы «компьютер видит телефон», хотя в эфире ничего нет
+            try { Bt.adapter(app)?.bluetoothLeAdvertiser?.stopAdvertising(this) } catch (_: Exception) {}
+            when (errorCode) {
+                // имя не влезло в ответ на запрос (длинное настоящее имя, если сменить его не дали) — без имени:
+                // компьютер прочитает его после подключения
+                ADVERTISE_FAILED_DATA_TOO_LARGE -> if (withName) { withName = false; advertise() } else ev.error("adv $errorCode")
+                ADVERTISE_FAILED_FEATURE_UNSUPPORTED -> ev.error("adv $errorCode")
+                // занято другими объявлениями или сбой стека — обычно проходит: ещё три попытки
+                else -> if (advRetries++ < 3) main.postDelayed({ advertise() }, 1_500) else ev.error("adv $errorCode")
+            }
+        }
+    }
+
+    private fun advertise() {
+        if (stopped || !Gatt.ready || host != null || advertising) return
+        val a = Bt.adapter(app) ?: return
+        // имя «TouchBridge» Android ставит не мгновенно: объявление берёт текущее имя, подождём до 2 с
+        if (withName && a.name != BtNamePlan.NAME && nameWait < 10) {
+            nameWait++
+            main.postDelayed({ advertise() }, 200)
+            return
+        }
+        val adv = a.bluetoothLeAdvertiser ?: run { ev.error(NO_LE); return }
+        val settings = AdvertiseSettings.Builder()
+            .setAdvertiseMode(AdvertiseSettings.ADVERTISE_MODE_LOW_LATENCY)
+            .setTxPowerLevel(AdvertiseSettings.ADVERTISE_TX_POWER_MEDIUM)
+            .setConnectable(true)
+            .setTimeout(0)
+            .build()
+        // первое сопряжение (ни один компьютер ещё не подписывался) — с маяком Swift Pair: Windows сам предложит
+        // подключить «TouchBridge». Имя — в том же пакете, если помещается (Windows читает его только оттуда),
+        // иначе — в ответе на активный поиск (его делает окно «Добавить устройство»).
+        val swift = Gatt.ccc.isEmpty()
+        val nameInData = withName && HidGatt.nameFitsAdv(a.name ?: "", swift)
+        val data = AdvertiseData.Builder()
+            .setIncludeDeviceName(nameInData)
+            .setIncludeTxPowerLevel(false)
+            .addServiceUuid(ParcelUuid(HidGatt.HID_SERVICE))
+            .apply { if (swift) addManufacturerData(HidGatt.MS_COMPANY, HidGatt.SWIFT_PAIR) }
+            .build()
+        val scan = AdvertiseData.Builder().setIncludeDeviceName(withName && !nameInData).build()
+        advertising = true
+        try { adv.startAdvertising(settings, data, scan, advCb) } catch (_: Exception) { advertising = false; ev.error("adv") }
+    }
+
+    private fun stopAdvertising() {
+        advertising = false
+        visible = false
+        try { Bt.adapter(app)?.bluetoothLeAdvertiser?.stopAdvertising(advCb) } catch (_: Exception) {}
+    }
+
+    /** Объявление заново (контроллер мог сам остановить его при подключении). */
+    private fun readvertise() = main.post {
+        if (stopped || host != null) return@post
+        stopAdvertising()
+        main.postDelayed({ advertise() }, 300)
+    }
+
+    // ------------------------------------------------------------------ события от служб (потоки Binder)
+
+    /** Устройство подключилось или отключилось. Android сообщает сюда о каждом LE-подключении телефона. */
+    internal fun onLink(d: BluetoothDevice, up: Boolean) {
+        if (stopped) return
+        if (up) {
+            if (host?.address == d.address) return               // повтор (наше удержание связи)
+            if (isBonded(d)) {
+                // знакомый компьютер: он уже подписан (Windows после переподключения подписку заново не пишет)
+                if (Gatt.ccc.enabled(d.address, Hid.ID_MOUSE)) { becomeHost(d); return }
+                // Mac / iPad / ТВ впервые сопряглись под временным адресом: подписки перенести на постоянный. Только
+                // для свежего подключения на наше объявление и только с адреса последнего компьютера — иначе
+                // часы или наушники, уже подключённые к телефону, «забрали» бы подписку компьютера
+                if (visible && !looksLikeGadget(d) && Gatt.adoptOrphan(d.address, prefs.compLastHost.removePrefix(PREFIX))) { becomeHost(d); return }
+                // подписка потерялась (стёрли данные приложения), а это последний компьютер: через 3 с считаем,
+                // что он подписан, — сам он подписываться заново не станет
+                if (isLastHost(d)) main.postDelayed({
+                    if (!stopped && host == null && Gatt.isLinked(d) && !Gatt.ccc.any(d.address)) {
+                        if (Gatt.ccc.setAll(d.address, HidGatt.reportIds(Hid.DESCRIPTOR) + HidGatt.BATTERY_ID)) Gatt.saveCcc()
+                        becomeHost(d)
+                    }
+                }, 3_000)
+            } else nudgePairingDialog()
+            // «подключается» не показываем: так сообщают и о часах, и о наушниках — см. joining
+        } else {
+            if (host?.address == d.address) { host = null; out.post { q.clear() } }
+            if (connecting?.address == d.address) connecting = null
+            if (host == null) readvertise()
+        }
+        ev.state()
+    }
+
+    /** Компьютер подписался на отчёт или отписался. */
+    internal fun onSubscribed(d: BluetoothDevice, id: Int, on: Boolean) {
+        if (stopped) return
+        joining(d)
+        // подписался на мышь — значит, сопряжение прошло и он готов принимать курсор
+        if (id == Hid.ID_MOUSE && on && host == null) becomeHost(d)
+    }
+
+    /** onNotificationSent: GATT_SUCCESS или «канал перегружен, но отправлено» — ушло; иначе отчёт снова первым. */
+    internal fun onSent(status: Int) {
+        val ok = status == BluetoothGatt.GATT_SUCCESS || status == BluetoothGatt.GATT_CONNECTION_CONGESTED
+        out.post {
+            if (q.done(ok)) giveUp()
+            if (ok) releasing = false
+            pump()
+        }
+    }
+
+    /** Устройство взялось за мышь (сопряжение, чтение службы HID) — показать «подключается». */
+    internal fun joining(d: BluetoothDevice?) {
+        if (stopped || d == null || host != null || connecting?.address == d.address) return
+        connecting = d
+        ev.state()
+    }
+
+    private fun becomeHost(d: BluetoothDevice) {
+        if (stopped || host?.address == d.address) return
+        host = d
+        connecting = null
+        prefs.compLastHost = PREFIX + d.address
+        out.post { q.clear(); releasing = false }
+        // держим связь и сами: тогда, закрыв экран, мы действительно её отпустим (открыл её компьютер, и без
+        // своего «удержания» Android её не разорвёт)
+        Gatt.hold(d)
+        // один компьютер за раз: пока он подключён, другим телефон не виден
+        main.post { if (host != null) stopAdvertising() }
+        ev.state()
+    }
+
+    /**
+     * Чтобы запрос сопряжения появился на телефоне окном, а не уведомлением. Android (AOSP) показывает его
+     * окном, только если открыты настройки Bluetooth или телефон недавно искал устройства (60 с). Незнакомое
+     * устройство начало подключаться — запускаем поиск на 2 с. На Android 12+ с разрешением «Устройства
+     * поблизости»; ниже нужен доступ к местоположению — его не просим, там останется уведомление (подсказка на экране).
+     */
+    private fun nudgePairingDialog() {
+        if (Build.VERSION.SDK_INT < 31) return
+        if (app.checkSelfPermission(android.Manifest.permission.BLUETOOTH_SCAN) != android.content.pm.PackageManager.PERMISSION_GRANTED) return
+        val a = Bt.adapter(app) ?: return
+        try { if (!a.isDiscovering) a.startDiscovery() } catch (_: Exception) { return }
+        main.postDelayed({ try { a.cancelDiscovery() } catch (_: Exception) {} }, 2_000)
+    }
+
+    override fun bond(d: BluetoothDevice, state: Int, prev: Int) {
+        if (state == BluetoothDevice.BOND_BONDING && !stopped && Gatt.isLinked(d)) { joining(d); return }
+        if (state != BluetoothDevice.BOND_NONE) return
+        // компьютер забыт — забыть и его подписки (при новом сопряжении он подпишется заново)
+        if (Gatt.ccc.forget(d.address)) Gatt.saveCcc()
+        if (!stopped && prev == BluetoothDevice.BOND_BONDING && connecting?.address == d.address) ev.refused(d)
+    }
+
+    private fun isBonded(d: BluetoothDevice) = try { d.bondState == BluetoothDevice.BOND_BONDED } catch (_: Exception) { false }
+
+    /** Часы, телефоны, наушники, медицинские приборы — точно не компьютер. */
+    private fun looksLikeGadget(d: BluetoothDevice): Boolean {
+        val c = try { d.bluetoothClass?.majorDeviceClass } catch (_: Exception) { null } ?: return false
+        return c == android.bluetooth.BluetoothClass.Device.Major.WEARABLE || c == android.bluetooth.BluetoothClass.Device.Major.PHONE ||
+            c == android.bluetooth.BluetoothClass.Device.Major.HEALTH || c == android.bluetooth.BluetoothClass.Device.Major.AUDIO_VIDEO
+    }
+    private fun isLastHost(d: BluetoothDevice) = prefs.compLastHost.equals(PREFIX + d.address, ignoreCase = true)
+
+    // ------------------------------------------------------------------ отчёты (поток отправки)
+
+    override fun connect(d: BluetoothDevice) {}
+
+    override fun disconnect() { host?.let { Gatt.drop(it) } }
+
+    override fun send(id: Int, data: ByteArray) {
+        if (host == null) return
+        q.push(id, data)
+        pump()
+    }
+
+    override fun idle(): Boolean {
+        if (host == null) return false
+        if (q.idle(SystemClock.uptimeMillis())) return true
+        // в очереди что-то есть (в том числе отчёт, возвращённый сторожем) — протолкнуть, иначе курсор встал бы
+        // до следующего нажатия
+        pump()
+        return false
+    }
+
+    /** Отдать Android следующее уведомление из очереди, если канал свободен. */
+    private fun pump() {
+        val now = SystemClock.uptimeMillis()
+        if (!q.free(now)) return
+        val item = q.poll() ?: return
+        val h = host
+        val s = Gatt.server
+        val c = Gatt.report(item.id)
+        if (h == null || s == null) { q.clear(); return }
+        // компьютер не подписан на этот отчёт — не шлём (по правилам GATT и чтобы не тратить канал)
+        if (c == null || !Gatt.ccc.enabled(h.address, item.id)) { pump(); return }
+        val ok = try {
+            if (Build.VERSION.SDK_INT >= 33) s.notifyCharacteristicChanged(h, c, false, item.data) == BluetoothStatusCodes.SUCCESS
+            else synchronized(c) {
+                @Suppress("DEPRECATION")
+                c.value = item.data
+                @Suppress("DEPRECATION")
+                s.notifyCharacteristicChanged(h, c, false)
+            }
+        } catch (_: Exception) { false }
+        if (ok) { q.sent(item, now); return }
+        // Android сразу не принял — повторить чуть позже тот же отчёт (порядок важен: нажатие перед отпусканием)
+        if (q.failed()) giveUp() else q.pushFront(item)
+        if (!retryPosted) { retryPosted = true; out.postDelayed({ retryPosted = false; pump() }, RETRY_MS) }
+    }
+
+    /**
+     * Канал долго не принимает отчёты: очередь бросаем, но один раз шлём «всё отпущено» (кнопки, клавиши,
+     * мультимедиа) — чтобы на компьютере ничего не осталось зажатым.
+     */
+    private fun giveUp() {
+        q.clear()
+        if (releasing) return
+        releasing = true
+        for (id in HidGatt.reportIds(Hid.DESCRIPTOR)) q.push(id, ByteArray(HidGatt.reportLength(id)))
+    }
+
+    companion object {
+        const val PREFIX = "le:"
+        const val OFF = "off"
+        const val NO_LE = "le"
+        private const val RETRY_MS = 4L
+    }
+}
+
+/**
+ * Службы BLE-мыши — одни на процесс (см. [HidLe]). События передаются открытому экрану ([sink]); чтения и
+ * подписки обслуживаются и без него (компьютер может подключиться в любой момент, пока службы открыты).
+ */
+@SuppressLint("MissingPermission")
+@TargetApi(28)
+internal object Gatt {
+    private val lock = Any()
+    @Volatile var server: BluetoothGattServer? = null
+        private set
+    @Volatile var ready = false
+        private set
+    @Volatile private var sink: HidLe? = null
+    @Volatile private var app: Context? = null
+    @Volatile private var prefs: Prefs? = null
+    private val toAdd = ArrayDeque<BluetoothGattService>()
+    private val reports = HashMap<Int, BluetoothGattCharacteristic>()
+    /** Неизменные значения характеристик и дескрипторов. */
+    private val values = IdentityHashMap<Any, ByteArray>()
+    /** Дескриптор подписки → номер отчёта (0 — заряд). */
+    private val cccOf = IdentityHashMap<BluetoothGattDescriptor, Int>()
+    private val linked = LinkedHashMap<String, BluetoothDevice>()
+    /** Подписки компьютеров (сохраняются в настройках). */
+    @Volatile var ccc = CccStore()
+        private set
+    private var cccLoaded = false
+    private var listening = false
+
+    fun attach(h: HidLe, ctx: Context, p: Prefs) {
+        synchronized(lock) {
+            app = ctx.applicationContext
+            prefs = p
+            if (!cccLoaded) { ccc = CccStore(p.leCcc); cccLoaded = true }
+            sink = h
+        }
+    }
+
+    /** true — этот экран и был подключён к службам. */
+    fun detach(h: HidLe): Boolean = synchronized(lock) { if (sink === h) { sink = null; true } else false }
+
+    /** Открыть службы, если ещё не открыты; уже готовы — сразу сообщить экрану. false — не открылись. */
+    fun open(ctx: Context): Boolean {
+        synchronized(lock) {
+            if (server != null) {
+                if (ready) sink?.onReady()
+                return true
+            }
+            // уже идущие подключения сервер сообщит заново сразу после открытия — списки чистим до этого
+            reports.clear(); values.clear(); cccOf.clear(); linked.clear(); toAdd.clear()
+            ready = false
+            val bm = ctx.getSystemService(BluetoothManager::class.java)
+            val s = try { bm?.openGattServer(ctx.applicationContext, cb) } catch (_: Exception) { null } ?: return false
+            server = s
+            toAdd.addAll(listOf(deviceInfo(), battery(), hidService()))
+            listenAdapter(ctx)
+        }
+        addNext()
+        return true
+    }
+
+    /** Закрыть службы (Bluetooth выключают — после включения старые уже не работают). */
+    fun close() {
+        val s: BluetoothGattServer?
+        synchronized(lock) {
+            s = server
+            server = null
+            ready = false
+            linked.clear(); toAdd.clear()
+            if (listening) { try { app?.unregisterReceiver(adapterOff) } catch (_: Exception) {}; listening = false }
+        }
+        try { s?.close() } catch (_: Exception) {}
+    }
+
+    /** Bluetooth выключают, пока экран компьютера закрыт, — службы закрыть, иначе после включения они «мёртвые». */
+    private val adapterOff = object : BroadcastReceiver() {
+        override fun onReceive(c: Context, i: Intent) {
+            val st = i.getIntExtra(BluetoothAdapter.EXTRA_STATE, -1)
+            if (st == BluetoothAdapter.STATE_TURNING_OFF || st == BluetoothAdapter.STATE_OFF) close()
+        }
+    }
+
+    private fun listenAdapter(ctx: Context) {
+        if (listening) return
+        val f = IntentFilter(BluetoothAdapter.ACTION_STATE_CHANGED)
+        try {
+            if (Build.VERSION.SDK_INT >= 33) ctx.applicationContext.registerReceiver(adapterOff, f, Context.RECEIVER_EXPORTED)
+            else ctx.applicationContext.registerReceiver(adapterOff, f)
+            listening = true
+        } catch (_: Exception) {}
+    }
+
+    fun report(id: Int): BluetoothGattCharacteristic? = synchronized(lock) { reports[id] }
+    fun links(): List<BluetoothDevice> = synchronized(lock) { linked.values.toList() }
+    fun isLinked(d: BluetoothDevice): Boolean = synchronized(lock) { linked.containsKey(d.address) }
+
+    /** Связь есть на самом деле (список [linked] мог устареть, пока экран был закрыт). */
+    fun reallyLinked(d: BluetoothDevice): Boolean = try {
+        val bm = app?.getSystemService(BluetoothManager::class.java)
+        bm == null || bm.getConnectedDevices(BluetoothProfile.GATT_SERVER).any { it.address == d.address }
+    } catch (_: Exception) { isLinked(d) }
+
+    /** Связь с компьютером держим и мы (иначе cancelConnection её не разорвёт: открыл её компьютер). */
+    fun hold(d: BluetoothDevice) { try { server?.connect(d, false) } catch (_: Exception) {} }
+    fun drop(d: BluetoothDevice) { try { server?.cancelConnection(d) } catch (_: Exception) {} }
+
+    fun saveCcc() { prefs?.leCcc = ccc.format() }
+
+    /**
+     * Сопряжённый компьютер подключился, а подписок под его адресом нет: если ровно одна запись осталась от
+     * адреса, который больше не сопряжён (временный адрес Mac / iPad / ТВ при первом подключении), — это он.
+     */
+    fun adoptOrphan(addr: String, lastHost: String): Boolean {
+        val ctx = app ?: return false
+        val bonded = try { Bt.adapter(ctx)?.bondedDevices?.map { it.address.uppercase() }?.toSet() } catch (_: Exception) { null } ?: return false
+        val orphans = ccc.addresses().filter { it !in bonded && it != addr.uppercase() }
+        if (orphans.size != 1 || !orphans[0].equals(lastHost, ignoreCase = true) || !ccc.enabled(orphans[0], Hid.ID_MOUSE)) return false
+        val moved = ccc.move(orphans[0], addr)
+        if (moved) saveCcc()
+        return moved
+    }
+
+    // ------------------------------------------------------------------ состав служб
+
+    /** Службы добавляются по одной: следующую — только после onServiceAdded предыдущей. */
+    private fun addNext() {
+        val s: BluetoothGattServer
+        val next: BluetoothGattService?
+        synchronized(lock) {
+            s = server ?: return
+            next = toAdd.removeFirstOrNull()
+            if (next == null) ready = true
+        }
+        if (next == null) { sink?.onReady(); return }
+        val ok = try { s.addService(next) } catch (_: Exception) { false }
+        if (!ok) failed()
+    }
+
+    private fun failed() {
+        close()
+        val h = sink ?: return
+        Handler(Looper.getMainLooper()).post { h.onOpenFailed() }
+    }
+
+    private fun chr(uuid: java.util.UUID, props: Int, perms: Int, value: ByteArray? = null) =
+        BluetoothGattCharacteristic(uuid, props, perms).also { if (value != null) values[it] = value }
+
+    private fun cccd(reportId: Int) = BluetoothGattDescriptor(HidGatt.CCCD,
+        BluetoothGattDescriptor.PERMISSION_READ or BluetoothGattDescriptor.PERMISSION_WRITE_ENCRYPTED).also { cccOf[it] = reportId }
+
+    private fun deviceInfo() = BluetoothGattService(HidGatt.DEVICE_INFO, BluetoothGattService.SERVICE_TYPE_PRIMARY).apply {
+        addCharacteristic(chr(HidGatt.MANUFACTURER, BluetoothGattCharacteristic.PROPERTY_READ, BluetoothGattCharacteristic.PERMISSION_READ,
+            BtNamePlan.NAME.toByteArray(Charsets.UTF_8)))
+        addCharacteristic(chr(HidGatt.PNP_ID, BluetoothGattCharacteristic.PROPERTY_READ, BluetoothGattCharacteristic.PERMISSION_READ, HidGatt.PNP_ID_VALUE))
+    }
+
+    private fun battery() = BluetoothGattService(HidGatt.BATTERY, BluetoothGattService.SERVICE_TYPE_PRIMARY).apply {
+        val level = chr(HidGatt.BATTERY_LEVEL, BluetoothGattCharacteristic.PROPERTY_READ or BluetoothGattCharacteristic.PROPERTY_NOTIFY,
+            BluetoothGattCharacteristic.PERMISSION_READ)
+        level.addDescriptor(cccd(HidGatt.BATTERY_ID))
+        addCharacteristic(level)
+    }
+
+    private fun hidService() = BluetoothGattService(HidGatt.HID_SERVICE, BluetoothGattService.SERVICE_TYPE_PRIMARY).apply {
+        addCharacteristic(chr(HidGatt.HID_INFO, BluetoothGattCharacteristic.PROPERTY_READ, BluetoothGattCharacteristic.PERMISSION_READ_ENCRYPTED,
+            HidGatt.HID_INFO_VALUE))
+        addCharacteristic(chr(HidGatt.REPORT_MAP, BluetoothGattCharacteristic.PROPERTY_READ, BluetoothGattCharacteristic.PERMISSION_READ_ENCRYPTED,
+            Hid.DESCRIPTOR))
+        addCharacteristic(chr(HidGatt.CONTROL_POINT, BluetoothGattCharacteristic.PROPERTY_WRITE_NO_RESPONSE,
+            BluetoothGattCharacteristic.PERMISSION_WRITE_ENCRYPTED))
+        for (id in HidGatt.reportIds(Hid.DESCRIPTOR)) {
+            val r = chr(HidGatt.REPORT, BluetoothGattCharacteristic.PROPERTY_READ or BluetoothGattCharacteristic.PROPERTY_NOTIFY,
+                BluetoothGattCharacteristic.PERMISSION_READ_ENCRYPTED, ByteArray(HidGatt.reportLength(id)))
+            r.addDescriptor(cccd(id))
+            r.addDescriptor(BluetoothGattDescriptor(HidGatt.REPORT_REF, BluetoothGattDescriptor.PERMISSION_READ).also { values[it] = HidGatt.reportRef(id) })
+            reports[id] = r
+            addCharacteristic(r)
+        }
+    }
+
+    private fun batteryPercent(): Int = try {
+        (app?.getSystemService(Context.BATTERY_SERVICE) as BatteryManager).getIntProperty(BatteryManager.BATTERY_PROPERTY_CAPACITY).coerceIn(0, 100)
+    } catch (_: Exception) { 100 }
+
+    // ------------------------------------------------------------------ события GATT (потоки Binder)
+
+    private val cb = object : BluetoothGattServerCallback() {
+        override fun onServiceAdded(status: Int, service: BluetoothGattService?) {
+            if (status == BluetoothGatt.GATT_SUCCESS) addNext() else failed()
+        }
+
+        override fun onConnectionStateChange(device: BluetoothDevice?, status: Int, newState: Int) {
+            device ?: return
+            val up = newState == BluetoothProfile.STATE_CONNECTED
+            if (!up && newState != BluetoothProfile.STATE_DISCONNECTED) return
+            synchronized(lock) { if (up) linked[device.address] = device else linked.remove(device.address) }
+            sink?.onLink(device, up)
+        }
+
+        override fun onCharacteristicReadRequest(device: BluetoothDevice?, requestId: Int, offset: Int, c: BluetoothGattCharacteristic?) {
+            if (c?.service?.uuid == HidGatt.HID_SERVICE) sink?.joining(device)
+            val v: ByteArray = when {
+                c == null -> ByteArray(0)
+                c.uuid == HidGatt.BATTERY_LEVEL -> byteArrayOf(batteryPercent().toByte())
+                else -> synchronized(lock) { values[c] } ?: ByteArray(0)
+            }
+            respond(device, requestId, offset, v)
+        }
+
+        override fun onDescriptorReadRequest(device: BluetoothDevice?, requestId: Int, offset: Int, d: BluetoothGattDescriptor?) {
+            val id = synchronized(lock) { d?.let { cccOf[it] } }
+            val v = when {
+                d == null -> ByteArray(0)
+                id != null -> HidGatt.cccValue(device != null && ccc.enabled(device.address, id))
+                else -> synchronized(lock) { values[d] } ?: ByteArray(0)
+            }
+            respond(device, requestId, offset, v)
+        }
+
+        override fun onDescriptorWriteRequest(device: BluetoothDevice?, requestId: Int, d: BluetoothGattDescriptor?, preparedWrite: Boolean,
+                                              responseNeeded: Boolean, offset: Int, value: ByteArray?) {
+            val id = synchronized(lock) { d?.let { cccOf[it] } }
+            if (device == null || id == null) {
+                if (responseNeeded) reply(device, requestId, BluetoothGatt.GATT_WRITE_NOT_PERMITTED, offset, null)
+                return
+            }
+            val on = HidGatt.notifyOn(value)
+            if (ccc.set(device.address, id, on)) saveCcc()
+            if (responseNeeded) reply(device, requestId, BluetoothGatt.GATT_SUCCESS, offset, value)
+            sink?.onSubscribed(device, id, on)
+        }
+
+        override fun onCharacteristicWriteRequest(device: BluetoothDevice?, requestId: Int, c: BluetoothGattCharacteristic?, preparedWrite: Boolean,
+                                                  responseNeeded: Boolean, offset: Int, value: ByteArray?) {
+            // HID Control Point (сон / пробуждение компьютера) — принять и ничего не делать
+            if (responseNeeded) reply(device, requestId, BluetoothGatt.GATT_SUCCESS, offset, value)
+        }
+
+        override fun onExecuteWrite(device: BluetoothDevice?, requestId: Int, execute: Boolean) {
+            reply(device, requestId, BluetoothGatt.GATT_SUCCESS, 0, null)
+        }
+
+        override fun onNotificationSent(device: BluetoothDevice?, status: Int) {
+            sink?.onSent(status)
+        }
+    }
+
+    private fun respond(device: BluetoothDevice?, requestId: Int, offset: Int, v: ByteArray) {
+        val part = HidGatt.slice(v, offset)
+        if (part == null) reply(device, requestId, BluetoothGatt.GATT_INVALID_OFFSET, offset, null)
+        else reply(device, requestId, BluetoothGatt.GATT_SUCCESS, offset, part)
+    }
+
+    private fun reply(device: BluetoothDevice?, requestId: Int, status: Int, offset: Int, v: ByteArray?) {
+        device ?: return
+        try { server?.sendResponse(device, requestId, status, offset, v) } catch (_: Exception) {}
+    }
+}

@@ -60,6 +60,12 @@ abstract class Base : Activity() {
                 tr("Нажмите, чтобы обновить. Настройки сохранятся", "Натисніть, щоб оновити. Налаштування збережуться", "Tap to update. Settings are kept")) {
                 startUpdate(info, box)
             })
+            // что нового — прямо в плашке (раньше было видно только в настройках)
+            if (info.notes.isNotBlank()) box.addView(Ui.caption(this, info.notes.trim()).apply {
+                maxLines = 6
+                ellipsize = android.text.TextUtils.TruncateAt.END
+                setPadding(dpi(4f), 0, dpi(4f), dpi(4f))
+            })
         }
         // автообновление включено — новая версия тихо скачивается заранее, а ставится, когда приложением
         // не пользуются (пульт свернули, к экрану никто не подключён) или по нажатию на плашку

@@ -102,7 +102,7 @@ class PadActivity : Base() {
     // поиск
     /** probe: 0 — не проверяли, 1 — проверяю, 2 — это экран TouchBridge, 3 — нет. */
     private class Found(val key: String, val kind: String, var name: String, val mac: String = "", val host: String = "", val port: Int = 0,
-                        var id: String? = null, var probe: Int = 0)
+                        var id: String? = null, var probe: Int = 0, val pc: Boolean = false)
     private val found = LinkedHashMap<String, Found>()
     private var btScanner: ua.touchbridge.core.BtScanner? = null
     private var lanScanner: LanScanner? = null
@@ -809,7 +809,20 @@ class PadActivity : Base() {
         connectingMsg = Ui.caption(this, msg).apply { gravity = Gravity.CENTER }
         col.add(connectingMsg!!, 8f)
         col.add(Ui.button(this, tr("Другие устройства", "Інші пристрої", "Other devices"), "search") { Pad.disconnect(); showSearch() }, 28f)
+        col.add(Ui.button(this, tr("Компьютер, Mac или ТВ", "Комп'ютер, Mac або ТВ", "Computer, Mac or TV"), "laptop") { openComputer() }, 10f)
         setConnectView("connecting", Ui.scroll(this, col))
+    }
+
+    /**
+     * Компьютер, Mac или ТВ: для них отдельная роль — телефон становится Bluetooth-мышью и клавиатурой. Отсюда
+     * (из «Тач-панели») к компьютеру не подключиться: здесь ищут другой телефон с TouchBridge в роли «Экран».
+     */
+    private fun openComputer() {
+        stopScan()
+        Pad.disconnect()
+        // роль телефона пока не меняем: её запомнит экран компьютера, когда компьютер подключится
+        startActivity(Intent(this, HidActivity::class.java))
+        finish()
     }
 
     private fun showCode() {
@@ -930,6 +943,12 @@ class PadActivity : Base() {
         col.add(card)
         col.add(Ui.button(this, tr("Искать снова", "Шукати знову", "Search again"), "refresh") { startScan() }, 12f)
         col.add(Ui.button(this, tr("Подключиться по IP", "Підключитися за IP", "Connect by IP"), "wifi") { askIp() }, 10f)
+        col.add(sectionTitle(tr("Не телефон?", "Не телефон?", "Not a phone?")), 6f)
+        col.add(Ui.card(this).apply {
+            addView(Ui.row(this@PadActivity, "laptop", tr("Компьютер, Mac или ТВ", "Комп'ютер, Mac або ТВ", "Computer, Mac or TV"),
+                tr("Телефон станет для него Bluetooth-мышью и клавиатурой", "Телефон стане для нього Bluetooth-мишею і клавіатурою", "The phone becomes its Bluetooth mouse and keyboard"),
+                Ui.icon(this@PadActivity, "chevron", 20f, C.DIM)) { openComputer() })
+        })
         col.add(sectionTitle(tr("Подсказка", "Підказка", "Tip")), 6f)
         col.add(Ui.text(this, tr(
             "На втором устройстве откройте TouchBridge → «Экран». Он покажет своё имя для поиска и сделает себя видимым. Найденный экран попросит одноразовый код.",
@@ -937,7 +956,7 @@ class PadActivity : Base() {
             "On the other device open TouchBridge → “Screen”. It shows its name and becomes visible. The screen will ask for a one-time code.",
         ), 14f, C.DIM))
         col.add(Ui.row(this, "screen_role", tr("Сменить роль", "Змінити роль", "Change role"),
-            tr("Сделать это устройство экраном", "Зробити цей пристрій екраном", "Make this device the screen")) {
+            tr("Экран или тачпад для компьютера", "Екран або тачпад для комп'ютера", "Screen or trackpad for a computer")) {
             startActivity(Intent(this, MainActivity::class.java).putExtra(MainActivity.EXTRA_CHOOSE, true))
         }, 8f)
         col.add(Ui.row(this, "settings", tr("Настройки", "Налаштування", "Settings")) { openOwn(SettingsActivity::class.java) })
@@ -1026,7 +1045,9 @@ class PadActivity : Base() {
     private fun addBt(d: BluetoothDevice) {
         val k = "bt:" + d.address
         if (found.containsKey(k)) return
-        found[k] = Found(k, "bt", Bt.deviceName(d), mac = d.address)
+        // компьютер экраном TouchBridge не бывает — не проверяем его (probe 3), а ведём в «Тачпад для компьютера»
+        val pc = Bt.isPc(d)
+        found[k] = Found(k, "bt", Bt.deviceName(d), mac = d.address, probe = if (pc) 3 else 0, pc = pc)
         renderFound()
     }
 
@@ -1082,7 +1103,7 @@ class PadActivity : Base() {
     private fun renderFound() {
         val list = foundList ?: return
         list.removeAllViews()
-        val items = found.values.sortedWith(compareByDescending<Found> { it.probe == 2 }.thenBy { it.probe == 3 }.thenBy { it.name.lowercase() })
+        val items = found.values.sortedWith(compareByDescending<Found> { it.probe == 2 }.thenBy { it.probe == 3 && !it.pc }.thenBy { it.name.lowercase() })
         if (items.isEmpty()) {
             list.addView(Ui.caption(this, if (scanning) tr("Ищу экраны поблизости…", "Шукаю екрани поблизу…", "Looking for screens nearby…")
             else tr("Ничего не найдено. На втором устройстве в TouchBridge нажмите «Сделать видимым», потом здесь — «Искать снова».",
@@ -1091,6 +1112,11 @@ class PadActivity : Base() {
             return
         }
         for (f in items) {
+            if (f.pc) {
+                list.addView(Ui.row(this, "laptop", f.name, tr("Компьютер · откроется «Тачпад для компьютера»", "Комп'ютер · відкриється «Тачпад для комп'ютера»", "Computer · opens “Trackpad for a computer”"),
+                    Ui.icon(this, "chevron", 20f, C.DIM)) { openComputer() })
+                continue
+            }
             val sub = when {
                 f.kind == "lan" -> "Wi‑Fi · TouchBridge ✓"
                 f.probe == 2 -> "Bluetooth · TouchBridge ✓"
