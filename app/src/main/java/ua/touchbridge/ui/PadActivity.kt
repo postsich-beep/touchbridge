@@ -258,8 +258,8 @@ class PadActivity : Base() {
         // горизонтально: одна плотная строка в строке состояния
         fun tileBar() = TileBarView(this).apply {
             onTap = { a -> controller.run(a) }
-            // свои плитки — Pro: без него удержание открывает окно Pro
-            onLong = { if (ProGate.check(this@PadActivity, FreePro.F.PAD_TILE_SETUP)) openOwn(TileEditorActivity::class.java) }
+            // свои плитки — Pro: редактор без Pro открывается для просмотра и «Как было по умолчанию», правки в нём закрыты
+            onLong = { openOwn(TileEditorActivity::class.java) }
             // голос и ввод текста — Pro: плитки видны с меткой «Pro», нажатие открывает окно Pro (padAction)
             isLocked = { a -> !ProGate.allowedAct(a) }
             isActive = { a ->

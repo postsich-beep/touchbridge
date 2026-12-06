@@ -153,8 +153,10 @@ class SettingsActivity : Base() {
             prefs.volSwap) { prefs.volSwap = it })
 
         col.add(sectionTitle(tr("Плитки", "Плитки", "Tiles")))
-        col.add(ProGate.row(this, FreePro.F.PAD_TILE_SETUP, "edit", tr("Набор и порядок плиток", "Набір і порядок плиток", "Tile set and order"),
-            tr("Добавляйте и убирайте, как плитки в шторке", "Додавайте й прибирайте, як плитки в шторці", "Add and remove like quick-settings tiles"), Ui.icon(this, "chevron", 20f, C.DIM)) {
+        // редактор открывается и без Pro: там видно набор и работает «Как было по умолчанию», правки — Pro
+        col.add(Ui.row(this, "edit", tr("Набор и порядок плиток", "Набір і порядок плиток", "Tile set and order"),
+            tr("Добавляйте и убирайте, как плитки в шторке", "Додавайте й прибирайте, як плитки в шторці", "Add and remove like quick-settings tiles"),
+            if (ProGate.allowed(FreePro.F.PAD_TILE_SETUP)) Ui.icon(this, "chevron", 20f, C.DIM) else ProGate.badge(this)) {
             startActivity(Intent(this, TileEditorActivity::class.java))
         })
         if (ProGate.allowed(FreePro.F.PAD_TILE_SETUP)) {

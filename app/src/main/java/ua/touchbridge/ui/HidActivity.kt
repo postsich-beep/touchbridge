@@ -297,7 +297,7 @@ class HidActivity : Base(), Hid.Listener, HidTrack.Ui {
 
     override fun onHidState(registered: Boolean, host: BluetoothDevice?, connecting: Boolean) {
         // экран закрыт, а компьютер ушёл — держать больше нечего (иначе телефон объявлялся бы в фоне)
-        if (host == null && parked != null && parked === hid && !toSettings) { releaseNow(); return }
+        if (host == null && parked != null && parked === hid && (!toSettings || !ua.touchbridge.App.anyVisible)) { releaseNow(); return }
         if (host != null && !wasHost) connected(host)
         wasHost = host != null
         if (host == null) { engine.cancel(); track?.reset() }
@@ -555,7 +555,12 @@ class HidActivity : Base(), Hid.Listener, HidTrack.Ui {
     /** Строки списка: знакомые и ещё сопряжённые; бесплатно второй и следующие — с отметкой Pro. */
     private fun hostRows(h: Hid): List<HostPolicy.Row> {
         val near = h.nearby()
+        // перенесённый из 1.6 компьютер мог сохраниться без имени (Bluetooth был выключен) — имя из Bluetooth
         return HostPolicy.rows(HostsStore.get(this), Pro.unlocked, h.host?.address, near.keys, HostsStore.bonded(this), near)
+            .map { r ->
+                if (r.name != r.addr) r
+                else r.copy(name = near[r.addr] ?: try { Bt.adapter(this)?.getRemoteDevice(r.addr)?.let { Bt.deviceName(it) } ?: r.addr } catch (_: Exception) { r.addr })
+            }
     }
 
     /** Список под шагами подключения — если есть хоть один знакомый компьютер. */
