@@ -60,8 +60,8 @@ class TrackEngine(private val sched: Sched, private val out: TrackOut) {
     /** Pro: перетаскивание тремя пальцами (мазки окон тогда — четырьмя). */
     var threeDrag = false
 
-    // пороги (dp, мс)
-    var slop = 8f
+    // пороги (dp, мс). 1.6: порог старта 8 → 6 dp (как у пульта, GestureEngine) — курсор трогается раньше
+    var slop = 6f
     var tapMs = 300L
     var multiTapMs = 380L
     var dragWindowMs = 300L
@@ -78,8 +78,8 @@ class TrackEngine(private val sched: Sched, private val out: TrackOut) {
     var momentumMinV = 0.25f
     /** Сгладить дрожание касания (фильтр «1 евро»). */
     var smoothing = true
-    /** За сколько мс курсор догоняет путь, пройденный до начала движения (≈ порог касания). */
-    var catchUpMs = 40L
+    /** За сколько мс курсор догоняет путь, пройденный до начала движения (≈ порог касания). 1.6: 40 → 24 мс. */
+    var catchUpMs = 24L
     var tickMs = 16L
 
     private enum class S { IDLE, ONE, ONE_MOVE, LONG_DONE, DRAG_PENDING, DRAG, MULTI, SCROLL, PINCH, DRAG3, DONE }

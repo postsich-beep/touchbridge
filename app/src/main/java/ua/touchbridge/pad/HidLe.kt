@@ -133,11 +133,13 @@ class HidLe(ctx: Context, private val prefs: Prefs, private val out: Handler, pr
     private val advCb = object : AdvertiseCallback() {
         override fun onStartSuccess(settingsInEffect: AdvertiseSettings?) {
             if (stopped || host != null) { stopAdvertising(); return }
+            ua.touchbridge.core.Events.log("hid", "advertising", "with_name" to withName, "swift_pair" to Gatt.ccc.isEmpty(), "name_wait_ms" to nameWait * 200)
             visible = true
             ev.state()
         }
 
         override fun onStartFailure(errorCode: Int) {
+            ua.touchbridge.core.Events.log("hid", "advertising failed", "code" to errorCode, "retry" to advRetries)
             advertising = false
             // Android оставляет неудавшийся запуск «занятым»: без этой остановки повтор вернул бы «уже запущено»,
             // и экран показал бы «компьютер видит телефон», хотя в эфире ничего нет
@@ -156,16 +158,22 @@ class HidLe(ctx: Context, private val prefs: Prefs, private val out: Handler, pr
     private fun advertise() {
         if (stopped || !Gatt.ready || host != null || advertising) return
         val a = Bt.adapter(app) ?: return
-        // имя «Too-Touch» Android ставит не мгновенно: объявление берёт текущее имя, подождём до 2 с
-        if (withName && a.name != BtNamePlan.NAME && nameWait < 10) {
+        // имя «Too-Touch» Android ставит не мгновенно: объявление берёт текущее имя, подождём до 2 с.
+        // 1.6: знакомый компьютер (кто-то уже подписан) переподключается по адресу, имя ему не нужно — не ждём,
+        // объявляемся сразу (было: каждое открытие экрана — до 2 с лишнего ожидания)
+        if (withName && a.name != BtNamePlan.NAME && nameWait < 10 && Gatt.ccc.isEmpty()) {
             nameWait++
             main.postDelayed({ advertise() }, 200)
             return
         }
         val adv = a.bluetoothLeAdvertiser ?: run { ev.error(NO_LE); return }
+        // объявились раньше, чем Android сменил имя (знакомый компьютер), — как только имя станет «Too-Touch»,
+        // объявиться заново: новый компьютер должен видеть в списке именно «Too-Touch»
+        if (withName && a.name != BtNamePlan.NAME) { renameWait = 0; main.postDelayed(renameCheck, 300) }
         val settings = AdvertiseSettings.Builder()
             .setAdvertiseMode(AdvertiseSettings.ADVERTISE_MODE_LOW_LATENCY)
-            .setTxPowerLevel(AdvertiseSettings.ADVERTISE_TX_POWER_MEDIUM)
+            // 1.6: мощнее (было MEDIUM) — компьютер чаще слышит объявление и находит телефон быстрее
+            .setTxPowerLevel(AdvertiseSettings.ADVERTISE_TX_POWER_HIGH)
             .setConnectable(true)
             .setTimeout(0)
             .build()
@@ -185,6 +193,16 @@ class HidLe(ctx: Context, private val prefs: Prefs, private val out: Handler, pr
         try { adv.startAdvertising(settings, data, scan, advCb) } catch (_: Exception) { advertising = false; ev.error("adv") }
     }
 
+    private var renameWait = 0
+    private val renameCheck: Runnable = object : Runnable {
+        override fun run() {
+            if (stopped || host != null || !advertising) return
+            val name = try { Bt.adapter(app)?.name } catch (_: Exception) { null }
+            if (name == BtNamePlan.NAME) { stopAdvertising(); advertise(); return }
+            if (++renameWait < 10) main.postDelayed(this, 300)
+        }
+    }
+
     private fun stopAdvertising() {
         advertising = false
         visible = false
@@ -202,6 +220,8 @@ class HidLe(ctx: Context, private val prefs: Prefs, private val out: Handler, pr
 
     /** Устройство подключилось или отключилось. Android сообщает сюда о каждом LE-подключении телефона. */
     internal fun onLink(d: BluetoothDevice, up: Boolean) {
+        ua.touchbridge.core.Events.log("hid", if (up) "link up" else "link down", "device" to Bt.deviceName(d), "addr" to ua.touchbridge.core.EventLog.mac(d.address),
+            "bonded" to isBonded(d), "subscribed" to Gatt.ccc.enabled(d.address, Hid.ID_MOUSE), "screen_open" to !stopped)
         if (stopped) return
         if (up) {
             if (host?.address == d.address) return               // повтор (наше удержание связи)
@@ -232,6 +252,7 @@ class HidLe(ctx: Context, private val prefs: Prefs, private val out: Handler, pr
 
     /** Компьютер подписался на отчёт или отписался. */
     internal fun onSubscribed(d: BluetoothDevice, id: Int, on: Boolean) {
+        ua.touchbridge.core.Events.log("hid", "subscribe", "report" to id, "on" to on, "addr" to ua.touchbridge.core.EventLog.mac(d.address))
         if (stopped) return
         joining(d)
         // подписался на мышь — значит, сопряжение прошло и он готов принимать курсор
@@ -295,6 +316,7 @@ class HidLe(ctx: Context, private val prefs: Prefs, private val out: Handler, pr
 
     /** Компьютер сменил интервал связи (поток Binder). */
     internal fun onInterval(ms: Float) {
+        ua.touchbridge.core.Events.log("hid", "interval", "ms" to ms, "asks" to fastAsks)
         if (stopped) return
         val h = host ?: return
         ev.state()
@@ -389,6 +411,7 @@ class HidLe(ctx: Context, private val prefs: Prefs, private val out: Handler, pr
      * мультимедиа) — чтобы на компьютере ничего не осталось зажатым.
      */
     private fun giveUp() {
+        ua.touchbridge.core.Events.log("hid", "queue gave up", "retries" to retryCount)
         q.clear()
         if (releasing) return
         releasing = true

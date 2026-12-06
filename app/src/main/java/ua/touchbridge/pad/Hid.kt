@@ -45,7 +45,8 @@ class Hid(private val ctx: Context, private val cb: Listener, val le: Boolean) {
      * отчёта в 8 мс и без пустых отчётов (иначе канал Bluetooth забивается и курсор идёт рывками).
      */
     private val out = Handler(outLooper)
-    private val pace = HidPace(TICK_MS)
+    /** 1.6: запаздывание буфера подстраивается под то, как быстро доходят касания (см. HidPace.delayNow). */
+    private val pace = HidPace(TICK_MS, adaptive = true)
     @Volatile private var tickPosted = false
     private val tick = Runnable { onTick() }
     @Volatile private var lastWake = 0L
@@ -60,6 +61,10 @@ class Hid(private val ctx: Context, private val cb: Listener, val le: Boolean) {
     private var lastSnap = ""
     private fun snapshot() {
         val h = port.host
+        if (h != null && startedAt > 0L) {
+            Events.log("hid", "connected", "after_ms" to (android.os.SystemClock.uptimeMillis() - startedAt), "device" to Bt.deviceName(h))
+            startedAt = 0L
+        }
         val c = port.connecting
         val snap = "reg=${port.registered} visible=${port.visible} host=${h?.let { Bt.deviceName(it) + " " + EventLog.mac(it.address) } ?: "-"}" +
             " connecting=${c?.let { Bt.deviceName(it) + " " + EventLog.mac(it.address) } ?: "-"}"
@@ -88,9 +93,24 @@ class Hid(private val ctx: Context, private val cb: Listener, val le: Boolean) {
 
     /** Счёт отчётов движения по секундам (поток отправки). */
     private fun countReport(now: Long) {
-        if (now - rateSince >= 1_000L) { if (rateSince != 0L && now - rateSince < 2_000L) rate = rateCount; rateCount = 0; rateSince = now }
+        if (now - rateSince >= 1_000L) { if (rateSince != 0L && now - rateSince < 2_000L) rate = rateCount; rateCount = 0; rateSince = now; logStats(now) }
         rateCount++
     }
+
+    /**
+     * Журнал (1.6): раз в 15 с, пока курсор двигают, — отчётов в секунду, буфер, интервал связи, ответ Android
+     * и повторы. По этим строкам видно, откуда задержка: связь, телефон или сам буфер.
+     */
+    private var statsAt = 0L
+    private fun logStats(now: Long) {
+        if (rate <= 0 || now - statsAt < 15_000L) return
+        statsAt = now
+        Events.log("hid", "stats", "reports_per_s" to rate, "buffer_ms" to pace.delayNow, "link_ms" to (if (port.intervalMs > 0f) port.intervalMs else null),
+            "ack_ms" to (if (port.ackMs >= 0) port.ackMs else null), "retries" to port.retries, "le" to le)
+    }
+
+    /** Журнал: сколько прошло от открытия экрана до подключённого компьютера. */
+    private var startedAt = 0L
     /** Компьютер подключается (сопряжение, настройка). */
     val connectingTo: BluetoothDevice? get() = port.connecting
 
@@ -127,6 +147,7 @@ class Hid(private val ctx: Context, private val cb: Listener, val le: Boolean) {
 
     fun start() {
         Events.log("hid", "start", "le" to le, "bt_on" to Bt.isOn(ctx), "name" to Bt.myName(ctx))
+        startedAt = android.os.SystemClock.uptimeMillis()
         if (!supported) { cb.onHidError("Android 9+"); return }
         running = true
         if (!listening) {
@@ -246,7 +267,8 @@ class Hid(private val ctx: Context, private val cb: Listener, val le: Boolean) {
     /** Сдвиг, который палец сделал за время [t0, t1] (часы касаний = uptimeMillis): уйдёт так же плавно. */
     fun mouseSpan(t0: Long, t1: Long, dx: Float, dy: Float) {
         if (dx == 0f && dy == 0f) return
-        synchronized(pace) { pace.add(t0, t1, dx, dy) }
+        val arrived = android.os.SystemClock.uptimeMillis()
+        synchronized(pace) { pace.add(t0, t1, dx, dy, arrived) }
         scheduleTick()
     }
 
