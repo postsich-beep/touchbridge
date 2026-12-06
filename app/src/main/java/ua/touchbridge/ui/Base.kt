@@ -27,6 +27,8 @@ abstract class Base : Activity() {
         L.apply(prefs.uiLang)
         createdLang = L.lang
         Ui.darkBars(this)
+        // фон окна со свечением (1.6): стеклянные поверхности экранов просвечивают его
+        window.setBackgroundDrawable(Glass.backdrop(this))
         Ui.insets(this)
         val last = prefs.lastRunVersion
         if (last != BuildConfig.VERSION_CODE) {
@@ -39,6 +41,16 @@ abstract class Base : Activity() {
 
     private var createdLang = ""
 
+    /** Журнал (1.6): какие разрешения спросили и что ответил человек — без этого «не работает» не разобрать. */
+    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        val res = permissions.mapIndexed { i, p ->
+            p.substringAfterLast('.') + "=" + (if (grantResults.getOrNull(i) == android.content.pm.PackageManager.PERMISSION_GRANTED) "yes"
+                else if (shouldShowRequestPermissionRationale(p)) "no" else "no_forever")
+        }.joinToString(" ")
+        ua.touchbridge.core.Events.log("perm", "result", "screen" to javaClass.simpleName, "code" to requestCode, "answers" to res)
+    }
+
     override fun onResume() {
         super.onResume()
         if (createdLang.isNotEmpty() && createdLang != L.lang) { createdLang = L.lang; recreate() }
@@ -49,7 +61,7 @@ abstract class Base : Activity() {
         val box = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             visibility = View.GONE
-            background = Ui.rounded(C.CARD2, 24f, this@Base)
+            background = Glass.surface(this@Base, 24f, strong = true)
             setPadding(dpi(16f), dpi(12f), dpi(16f), dpi(12f))
         }
         fun show(info: Updater.Info) {
@@ -106,6 +118,16 @@ abstract class Base : Activity() {
             // эмодзи в подсказках (☀ 👁 ⟳ …) — линейными значками приложения
             .setTitle(title).setMessage(Ui.iconize(this, body, C.TEXT, dp(16f))).setPositiveButton("OK", null).show()
     }
+
+    /**
+     * «Отправить журнал» (1.6): файл JSON со всем, что происходило, — его присылают разработчику,
+     * чтобы не объяснять словами, что не работает.
+     */
+    fun logRow(sub: String? = tr("Если что-то не работает — пришлите этот файл разработчику",
+        "Якщо щось не працює — надішліть цей файл розробнику", "If something doesn't work, send this file to the developer")): LinearLayout =
+        Ui.row(this, "send", tr("Отправить журнал", "Надіслати журнал", "Send log"), sub, Ui.icon(this, "chevron", 20f, C.DIM)) {
+            ua.touchbridge.core.Events.share(this)
+        }
 
     /** Подпись внизу экранов: версия и ссылка на исходники. */
     fun footer(): TextView = Ui.text(this, "Too-Touch " + BuildConfig.VERSION_NAME + " · GitHub", 12f, C.FAINT).apply {

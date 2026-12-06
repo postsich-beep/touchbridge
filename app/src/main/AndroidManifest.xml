@@ -84,6 +84,7 @@
         <activity android:name=".ui.TileEditorActivity" android:exported="false" />
         <activity android:name=".ui.ComputerSettingsActivity" android:exported="false" />
         <activity android:name=".ui.ConsentActivity" android:exported="false" />
+        <activity android:name=".ui.SetupActivity" android:exported="false" />
         <activity
             android:name=".ui.HidActivity"
             android:exported="false"
@@ -119,6 +120,13 @@
             android:name=".pad.PadLinkService"
             android:exported="false"
             android:foregroundServiceType="connectedDevice" />
+
+        <!-- журнал событий: файл JSON для «Поделиться» (только чтение, только cache/share) -->
+        <provider
+            android:name=".core.ShareProvider"
+            android:authorities="${applicationId}.share"
+            android:exported="false"
+            android:grantUriPermissions="true" />
 
         <receiver android:name=".update.InstallReceiver" android:exported="false" />
         <receiver android:name=".screen.DisconnectReceiver" android:exported="false" />

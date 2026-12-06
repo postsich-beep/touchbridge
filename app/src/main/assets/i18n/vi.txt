@@ -15,10 +15,13 @@ Accessibility → Too-Touch → On	Hỗ trợ tiếp cận → Too-Touch → B�
 Add and remove like quick-settings tiles	Thêm và xóa giống như các ô Cài đặt nhanh
 Add to bottom	Thêm vào dưới
 Add to top	Thêm vào trên
+All set	Đã sẵn sàng
 Allow	Cho phép
 Allow Too-Touch to control this device	Cho phép Too-Touch điều khiển thiết bị này
 Allow access to nearby devices — without it the phone can't act as a Bluetooth mouse.	Cho phép truy cập thiết bị ở gần — nếu không, điện thoại không thể làm chuột Bluetooth.
+Allow all	Cho phép tất cả
 Allow finding devices	Cho phép tìm thiết bị
+Allowed	Đã cho phép
 Allowed remotes	Bộ điều khiển được phép
 Allowed touchpads	Bàn di chuột được phép
 Also accept the pad on the same Wi‑Fi	Cũng chấp nhận bàn di chuột trên cùng mạng Wi‑Fi
@@ -37,6 +40,7 @@ Assistant	Trợ lý
 Auto update	Tự động cập nhật
 Available	Có sẵn
 Back	Quay lại
+Before Android 12, Bluetooth search needs it. The app never learns where you are	Trước Android 12, việc tìm Bluetooth cần quyền này. Ứng dụng không bao giờ biết bạn ở đâu
 Below normal	Dưới mức thường
 Bluetooth LE — the computer finds the phone as a mouse	Bluetooth LE — máy tính tự tìm thấy điện thoại như một con chuột
 Bluetooth is off	Bluetooth đang tắt
@@ -53,6 +57,7 @@ Checking purchases…	Đang kiểm tra giao dịch mua…
 Checking…	Đang kiểm tra…
 Classic Bluetooth — for older computers and TVs	Bluetooth cổ điển — cho máy tính và TV đời cũ
 Clear	Xóa hết
+Clear log	Xóa nhật ký
 Click	Nhấp
 Clicks	Nhấp chuột
 Close	Đóng
@@ -88,6 +93,7 @@ Connection method: {0}	Cách kết nối: {0}
 Connection notification	Thông báo kết nối
 Connects by itself	Tự kết nối
 Content follows your fingers, like a Mac	Nội dung di chuyển theo ngón tay, như trên Mac
+Continue without it	Tiếp tục mà không cấp
 Control a phone or tablet from a distance. The second device becomes a touchpad and remote.	Điều khiển điện thoại hoặc máy tính bảng từ xa. Thiết bị thứ hai trở thành bàn di chuột và điều khiển.
 Control screen	Điều khiển màn hình
 Control service	Dịch vụ điều khiển
@@ -95,6 +101,7 @@ Controls another phone	Điều khiển điện thoại khác
 Copy	Sao chép
 Could not open	Không mở được
 Couldn't connect. Please try again	Không kết nối được. Vui lòng thử lại
+Couldn't prepare the log	Không thể chuẩn bị nhật ký
 Couldn't start Bluetooth mouse mode ({0}).	Không bật được chế độ chuột Bluetooth ({0}).
 Cursor size	Kích thước con trỏ
 Cursor smoothing	Làm mượt con trỏ
@@ -124,6 +131,7 @@ Enabled	Đã bật
 Enter needs Android 11+	Enter cần Android 11 trở lên
 Enter the code on the remote	Nhập mã trên bộ điều khiển
 Enter the code on the touchpad	Nhập mã trên bàn di chuột
+Entries: {0}. Nothing personal: no text, codes or addresses	Mục: {0}. Không có gì riêng tư: không văn bản, mã hay địa chỉ
 Error	Lỗi
 Everything is hidden, the remote still works. Tap 👁 in the corner to show it	Mọi thứ đã được ẩn, điều khiển vẫn hoạt động. Nhấn 👁 ở góc để hiện lại
 FEED	BẢNG TIN
@@ -137,6 +145,7 @@ Find Too-Touch → “Unrestricted”	Tìm Too-Touch → “Không hạn chế�
 Find a screen to control	Tìm màn hình để điều khiển
 Find another…	Tìm thiết bị khác…
 First tap a text field on the screen	Trước tiên, hãy nhấn vào một trường văn bản trên màn hình
+First, permissions	Trước tiên là quyền
 Flick and let go — the page keeps gliding; a touch stops it	Vuốt nhanh rồi thả — trang tiếp tục trượt; chạm để dừng
 Flip the page to the left	Lật trang sang trái
 Flip the page to the right	Lật trang sang phải
@@ -157,6 +166,8 @@ How it works	Cách hoạt động
 How to connect	Cách kết nối
 How to use	Cách sử dụng
 I agree	Tôi đồng ý
+If it doesn't work	Nếu không hoạt động
+If something doesn't work, send this file to the developer	Nếu có gì không hoạt động, hãy gửi tệp này cho nhà phát triển
 In any mode: turn the screen off with the power key — the link stays, each press is one video with a buzz. Disconnects after 20 min without presses	Ở mọi chế độ: tắt màn hình bằng nút nguồn — kết nối vẫn duy trì, mỗi lần nhấn là một video kèm rung. Ngắt kết nối sau 20 phút không nhấn
 In ① and ② — the screen's volume	Ở ① và ② — âm lượng màn hình
 In ② click with a double tap. For single taps turn on “Tap to click” in Settings	Ở ②, nhấp bằng cách nhấn đúp. Để nhấp bằng một lần nhấn, hãy bật “Nhấn để nhấp” trong Cài đặt
@@ -185,7 +196,9 @@ Like a Mac	Như Mac
 Like macOS. Window gestures then use four fingers	Như macOS. Khi đó cử chỉ cửa sổ dùng bốn ngón
 Listen again	Nghe lại
 Loading…	Đang tải…
+Location	Vị trí
 Lock	Khóa
+Log cleared	Đã xóa nhật ký
 Long press	Nhấn giữ
 Long press to forget	Nhấn giữ để quên
 Long press — right click	Nhấn giữ — nhấp chuột phải
@@ -198,6 +211,7 @@ Make this device the touchpad	Đặt thiết bị này làm bàn di chuột
 Make visible (2 min)	Cho phép tìm thấy (2 phút)
 Make visible (5 min)	Cho phép tìm thấy (5 phút)
 Medium	Vừa
+Microphone	Micrô
 Microphone error	Lỗi micrô
 Middle click	Nhấp chuột giữa
 Mini screen	Màn hình mini
@@ -217,9 +231,11 @@ My screens	Màn hình của tôi
 Name in search: 	Tên khi tìm kiếm: 
 Natural	Tự nhiên
 Nearby	Ở gần
+Nearby devices	Thiết bị ở gần
 Needs Android 9 or newer	Cần Android 9 trở lên
 Needs the “Nearby devices” permission	Cần quyền “Thiết bị ở gần”
 New tab	Thẻ mới
+Next	Tiếp
 Next item	Mục tiếp theo
 Next time the computer connects by itself — just open the app.	Lần sau máy tính sẽ tự kết nối — chỉ cần mở ứng dụng.
 Next track	Bài tiếp theo
@@ -236,6 +252,7 @@ None yet. The first remote connects with a code.	Chưa có. Bộ điều khiển
 None yet. The first touchpad connects with a code.	Chưa có. Bàn di chuột đầu tiên kết nối bằng mã.
 Normal	Bình thường
 Not a phone?	Không phải điện thoại?
+Not allowed	Chưa cho phép
 Not connecting?	Không kết nối?
 Not now	Để sau
 Not showing up?	Không thấy xuất hiện?
@@ -243,10 +260,13 @@ Nothing	Không có
 Nothing (mode ③ only)	Không mở gì (chỉ chế độ ③)
 Nothing found. On the other device tap “Make visible” in Too-Touch, then tap “Search again” here.	Không tìm thấy gì. Trên thiết bị kia, nhấn “Cho phép tìm thấy” trong Too-Touch, rồi nhấn “Tìm lại” tại đây.
 Nothing goes to the internet or to the developer. Data travels only between your devices, encrypted. You can turn it off at any time in Settings → Accessibility.	Không có gì được gửi lên Internet hoặc cho nhà phát triển. Dữ liệu chỉ truyền giữa các thiết bị của bạn và được mã hóa. Bạn có thể tắt bất cứ lúc nào trong Cài đặt → Hỗ trợ tiếp cận.
+Notifications	Thông báo
 Notifs	Thông báo
+Now choose what this phone will do.	Giờ hãy chọn điện thoại này sẽ làm gì.
 Off	Tắt
 Off (instant)	Tắt (tức thì)
 Off — exactly with the finger	Tắt — đúng theo ngón tay
+Off — tap to turn on	Đang tắt — chạm để bật
 Off: click only with a double tap	Tắt: chỉ nhấp bằng nhấn đúp
 Off: content follows the fingers, like a Mac	Tắt: nội dung di chuyển theo ngón tay, như trên Mac
 Off: volume down — next, up — previous	Tắt: giảm âm lượng — tiếp theo, tăng — trước
@@ -255,6 +275,7 @@ On the Mac open System Settings → Bluetooth	Trên Mac, mở Cài đặt hệ t
 On the TV: Settings → Remotes & Accessories → pair an accessory	Trên TV: Cài đặt → Điều khiển từ xa và phụ kiện → ghép nối phụ kiện
 On the computer open Bluetooth settings	Trên máy tính, mở cài đặt Bluetooth
 On the computer, Mac or TV open Bluetooth settings → “Add device” and pick “{0}”. Or tap the computer below if it was connected before.	Trên máy tính, Mac hoặc TV, mở cài đặt Bluetooth → “Thêm thiết bị” rồi chọn “{0}”. Hoặc nhấn vào máy tính bên dưới nếu trước đây đã kết nối.
+On the computer, open Bluetooth and click “Add device”	Trên máy tính, mở Bluetooth và nhấp “Thêm thiết bị”
 On the computer, remove “{0}” from Bluetooth devices if you haven't yet	Trên máy tính, xóa “{0}” khỏi các thiết bị Bluetooth nếu bạn chưa xóa
 On the computer: Settings → Bluetooth & devices (Windows 10: Devices) → “Add device” → Bluetooth	Trên máy tính: Cài đặt → Bluetooth & thiết bị (Windows 10: Thiết bị) → “Thêm thiết bị” → Bluetooth
 On the computer: Settings → Devices → “Add Bluetooth or other device” → Bluetooth (Windows 11: Bluetooth & devices → “Add device”)	Trên máy tính: Cài đặt → Thiết bị → “Thêm Bluetooth hoặc thiết bị khác” → Bluetooth (Windows 11: Bluetooth & thiết bị → “Thêm thiết bị”)
@@ -275,10 +296,12 @@ Opening: 	Đang mở:
 Optional: shows who is connected, with a Disconnect button	Không bắt buộc: hiển thị ai đang kết nối, kèm nút “Ngắt kết nối”
 Other devices	Thiết bị khác
 Other method	Cách khác
+Pairing	Ghép nối
 Pairing didn't go through. This happens when the request wasn't confirmed in time or the phone was paired with this computer before.\n\n1. On the computer, remove “{0}” from the Bluetooth devices list.\n2. On the phone, forget “{1}” in Bluetooth settings and come back to this app.\n3. Add the phone on the computer again — follow the steps on this screen.	Ghép nối không thành công. Điều này xảy ra khi yêu cầu không được xác nhận kịp hoặc điện thoại đã từng ghép nối với máy tính này.\n\n1. Trên máy tính, xóa “{0}” khỏi danh sách thiết bị Bluetooth.\n2. Trên điện thoại, quên “{1}” trong cài đặt Bluetooth rồi quay lại ứng dụng này.\n3. Thêm lại điện thoại trên máy tính theo các bước trên màn hình này.
 Paste	Dán
 Payment is still in progress — Pro turns on once Play confirms it.	Thanh toán vẫn đang được xử lý — Pro sẽ bật khi Play xác nhận.
 Permission needed	Cần cấp quyền
+Permissions	Quyền
 Phone Bluetooth settings	Cài đặt Bluetooth của điện thoại
 Pick a role again. Tap to see the error	Hãy chọn lại vai trò. Chạm để xem lỗi
 Pick “{0}” in the list	Chọn “{0}” trong danh sách
@@ -337,6 +360,7 @@ Search again	Tìm lại
 Select all	Chọn tất cả
 Send	Gửi
 Send gesture recording	Gửi bản ghi cử chỉ
+Send log	Gửi nhật ký
 Send recording	Gửi bản ghi
 Service is off	Dịch vụ đang tắt
 Service stopped	Dịch vụ đã dừng
@@ -345,12 +369,14 @@ Setup	Chuẩn bị
 Shortcuts: copy, paste, tabs, screenshot	Phím tắt: sao chép, dán, thẻ, chụp màn hình
 Show desktop	Hiện màn hình nền
 Show taps	Hiển thị điểm chạm
+Shows the link stays on while the screen is off	Cho thấy kết nối vẫn duy trì khi màn hình tắt
 Sideways remote. Off: mouse on the left, screen on the right	Điều khiển nằm ngang. Tắt: chuột bên trái, màn hình bên phải
 Skipped characters: {0} — not on the computer's layout	Đã bỏ qua {0} ký tự — không có trong bố cục của máy tính
 Slow	Chậm
 Small	Nhỏ
 Smooth	Mượt
 So the link doesn't fall asleep with the screen off (Xiaomi: also Autostart and No restrictions)	Để kết nối không ngủ khi tắt màn hình (Xiaomi: thêm “Tự khởi động” và “Không hạn chế”)
+So the phone can act as a mouse and find a computer or another phone	Để điện thoại làm chuột và tìm máy tính hoặc điện thoại khác
 So the system does not put the link to sleep	Để hệ thống không cho kết nối ngủ
 Sound	Âm thanh
 Source code and issues	Mã nguồn và báo lỗi
@@ -423,6 +449,7 @@ Tile labels	Nhãn ô
 Tile set and order	Bộ ô và thứ tự
 Tiles	Các ô
 Tip	Mẹo
+To dictate text. Optional	Để đọc chính tả văn bản. Không bắt buộc
 Too-Touch Pro — more gestures	Too-Touch Pro — thêm cử chỉ
 Too-Touch updated to 	Too-Touch đã cập nhật lên phiên bản 
 Too-Touch uses the Accessibility Service to tap, swipe, scroll and type on this device — only on commands from your paired remote. It never acts on its own.	Too-Touch dùng dịch vụ hỗ trợ tiếp cận để nhấn, vuốt, cuộn và nhập văn bản trên thiết bị này — chỉ theo lệnh từ điều khiển đã ghép nối của bạn. Ứng dụng không bao giờ tự hành động.
@@ -481,12 +508,14 @@ What will this phone do?	Điện thoại này sẽ làm gì?
 Where to scroll	Vị trí cuộn
 Window overview	Tổng quan cửa sổ
 Windows may show its own notification about a new device “{0}” — then just click “Connect” in it.	Windows có thể tự hiện thông báo về thiết bị mới “{0}” — khi đó chỉ cần bấm “Kết nối” trong thông báo.
+Without nearby devices access the phone can't act as a mouse or find another phone.	Không có quyền truy cập thiết bị ở gần, điện thoại không thể làm chuột hay tìm điện thoại khác.
 Wi‑Fi connections	Kết nối Wi‑Fi
 Wrong code, attempts left: {0}	Sai mã, còn {0} lần thử
 Wrong code. A new code is on the screen	Sai mã. Mã mới đã hiện trên màn hình
 Xiaomi/Redmi/POCO may stop apps in the background. To keep the screen ready:\n• Security → Permissions → Autostart → Too-Touch — on;\n• Settings → Apps → Too-Touch → Battery saver → No restrictions;\n• In Recents, pull the Too-Touch card down and lock it.	Xiaomi/Redmi/POCO có thể dừng ứng dụng chạy nền. Để màn hình luôn sẵn sàng:\n• Bảo mật → Quyền → Tự khởi động → Too-Touch — bật;\n• Cài đặt → Ứng dụng → Too-Touch → Tiết kiệm pin → Không hạn chế;\n• Trong Gần đây, kéo thẻ Too-Touch xuống và khóa lại.
 Xiaomi: autostart	Xiaomi: tự khởi động
 You have the latest version	Bạn đang dùng phiên bản mới nhất
+You only do this once. Then you'll choose what this phone will do.	Chỉ cần làm một lần. Sau đó bạn chọn điện thoại này sẽ làm gì.
 Your phone as a Bluetooth trackpad and keyboard	Điện thoại làm bàn di chuột và bàn phím Bluetooth
 Your phone as a Bluetooth trackpad and keyboard for a computer, Mac or TV	Điện thoại làm bàn di chuột và bàn phím Bluetooth cho máy tính, Mac hoặc TV
 Your phone becomes a trackpad and keyboard for a computer, Mac or TV. Nothing to install there.	Điện thoại trở thành bàn di chuột và bàn phím cho máy tính, Mac hoặc TV. Không cần cài gì trên thiết bị đó.

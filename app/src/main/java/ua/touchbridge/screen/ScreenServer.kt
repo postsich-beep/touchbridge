@@ -69,9 +69,19 @@ class ScreenServer(private val svc: ControlService) {
         active?.let { it.link.send(P.BYE, byteArrayOf(P.BYE_USER.toByte())); main.postDelayed({ it.link.close("user") }, 150) }
     }
 
+    /** Журнал (1.6): состояние экрана — только смена; сам код не пишем. */
+    private var lastLogged = ""
+
     private fun publish() {
         val a = active
         val code = pending?.code
+        val st = when { a != null -> "connected"; code != null -> "pairing"; else -> "waiting" }
+        val line = st + "|" + (a?.link?.kind ?: "") + "|" + (btSocket != null) + "|" + ((lanSocket?.localPort ?: 0) > 0)
+        if (line != lastLogged) {
+            lastLogged = line
+            ua.touchbridge.core.Events.log("screen-role", "state", "st" to st, "via" to (a?.link?.kind ?: ""),
+                "bt_listening" to (btSocket != null), "lan_listening" to ((lanSocket?.localPort ?: 0) > 0))
+        }
         ScreenHub.set(
             ScreenHub.Snap(
                 state = when {
@@ -274,6 +284,7 @@ class ScreenServer(private val svc: ControlService) {
         }
 
         override fun onClosed(link: Link, reason: String) {
+            ua.touchbridge.core.Events.log("screen-role", "closed", "reason" to reason, "via" to link.kind)
             main.post {
                 if (pending?.session === this) { pending = null; svc.overlay.hideCode() }
                 if (active === this) {

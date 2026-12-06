@@ -15,10 +15,13 @@ Accessibility → Too-Touch → On	접근성 → Too-Touch → 사용
 Add and remove like quick-settings tiles	빠른 설정 타일처럼 추가 및 제거
 Add to bottom	하단에 추가
 Add to top	상단에 추가
+All set	준비 완료
 Allow	허용
 Allow Too-Touch to control this device	Too-Touch가 이 기기를 제어하도록 허용
 Allow access to nearby devices — without it the phone can't act as a Bluetooth mouse.	주변 기기 접근을 허용하세요. 허용하지 않으면 휴대전화를 Bluetooth 마우스로 쓸 수 없습니다.
+Allow all	모두 허용
 Allow finding devices	기기 검색 허용
+Allowed	허용됨
 Allowed remotes	허용된 리모컨
 Allowed touchpads	허용된 터치패드
 Also accept the pad on the same Wi‑Fi	같은 Wi‑Fi의 패드도 허용
@@ -37,6 +40,7 @@ Assistant	어시스턴트
 Auto update	자동 업데이트
 Available	추가 가능
 Back	뒤로
+Before Android 12, Bluetooth search needs it. The app never learns where you are	Android 12 이전에는 블루투스 검색에 필요합니다. 앱은 위치를 알 수 없습니다
 Below normal	조금 느리게
 Bluetooth LE — the computer finds the phone as a mouse	Bluetooth LE — 컴퓨터가 휴대전화를 마우스로 찾습니다
 Bluetooth is off	Bluetooth가 꺼져 있음
@@ -53,6 +57,7 @@ Checking purchases…	구매 내역 확인 중…
 Checking…	확인 중…
 Classic Bluetooth — for older computers and TVs	클래식 Bluetooth — 오래된 컴퓨터와 TV용
 Clear	지우기
+Clear log	로그 지우기
 Click	클릭
 Clicks	클릭
 Close	닫기
@@ -88,6 +93,7 @@ Connection method: {0}	연결 방식: {0}
 Connection notification	연결 알림
 Connects by itself	자동으로 연결됩니다
 Content follows your fingers, like a Mac	Mac처럼 콘텐츠가 손가락을 따라 움직입니다
+Continue without it	허용 없이 계속
 Control a phone or tablet from a distance. The second device becomes a touchpad and remote.	휴대전화나 태블릿을 멀리서 제어하세요. 다른 기기가 터치패드 겸 리모컨이 됩니다.
 Control screen	화면 제어
 Control service	제어 서비스
@@ -95,6 +101,7 @@ Controls another phone	다른 휴대폰을 조작합니다
 Copy	복사
 Could not open	열 수 없습니다
 Couldn't connect. Please try again	연결할 수 없습니다. 다시 시도해 주세요
+Couldn't prepare the log	로그를 준비하지 못했습니다
 Couldn't start Bluetooth mouse mode ({0}).	Bluetooth 마우스 모드를 시작하지 못했습니다({0}).
 Cursor size	커서 크기
 Cursor smoothing	커서 부드럽게 이동
@@ -124,6 +131,7 @@ Enabled	사용 중
 Enter needs Android 11+	Enter는 Android 11 이상이 필요합니다
 Enter the code on the remote	리모컨에서 코드를 입력하세요
 Enter the code on the touchpad	터치패드에 코드를 입력하세요
+Entries: {0}. Nothing personal: no text, codes or addresses	항목: {0}개. 개인 정보 없음: 텍스트, 코드, 주소 없음
 Error	오류
 Everything is hidden, the remote still works. Tap 👁 in the corner to show it	모두 숨겨졌지만 리모컨은 계속 작동합니다. 다시 표시하려면 모서리의 👁을 탭하세요
 FEED	피드
@@ -137,6 +145,7 @@ Find Too-Touch → “Unrestricted”	Too-Touch 찾기 → “제한 없음”
 Find a screen to control	제어할 화면 찾기
 Find another…	다른 화면 찾기…
 First tap a text field on the screen	먼저 화면 기기의 입력란을 탭하세요
+First, permissions	먼저 권한
 Flick and let go — the page keeps gliding; a touch stops it	튕기고 손을 떼면 페이지가 계속 미끄러지듯 움직이고, 터치하면 멈춥니다
 Flip the page to the left	왼쪽으로 페이지 넘기기
 Flip the page to the right	오른쪽으로 페이지 넘기기
@@ -157,6 +166,8 @@ How it works	작동 방식
 How to connect	연결 방법
 How to use	사용 방법
 I agree	동의
+If it doesn't work	작동하지 않으면
+If something doesn't work, send this file to the developer	작동하지 않는 것이 있으면 이 파일을 개발자에게 보내 주세요
 In any mode: turn the screen off with the power key — the link stays, each press is one video with a buzz. Disconnects after 20 min without presses	모든 모드: 전원 키로 화면을 꺼도 연결이 유지되며, 한 번 누를 때마다 진동과 함께 동영상이 하나씩 넘어갑니다. 20분 동안 누르지 않으면 연결이 끊깁니다
 In ① and ② — the screen's volume	① 및 ② 모드 — 화면 기기의 볼륨
 In ② click with a double tap. For single taps turn on “Tap to click” in Settings	②에서는 두 번 탭하면 클릭됩니다. 한 번 탭으로 클릭하려면 설정에서 “탭하여 클릭”을 켜세요
@@ -185,7 +196,9 @@ Like a Mac	Mac처럼
 Like macOS. Window gestures then use four fingers	macOS와 같습니다. 이 경우 창 제스처는 네 손가락으로 합니다
 Listen again	다시 듣기
 Loading…	불러오는 중…
+Location	위치
 Lock	잠금
+Log cleared	로그를 지웠습니다
 Long press	길게 누르기
 Long press to forget	길게 눌러 삭제
 Long press — right click	길게 누르기 — 오른쪽 클릭
@@ -198,6 +211,7 @@ Make this device the touchpad	이 기기를 터치패드로 사용
 Make visible (2 min)	검색 허용(2분)
 Make visible (5 min)	검색 허용(5분)
 Medium	보통
+Microphone	마이크
 Microphone error	마이크 오류
 Middle click	가운데 클릭
 Mini screen	미니 화면
@@ -217,9 +231,11 @@ My screens	내 화면
 Name in search: 	검색 시 표시 이름: 
 Natural	자연스러운 스크롤
 Nearby	주변
+Nearby devices	근처 기기
 Needs Android 9 or newer	Android 9 이상이 필요합니다
 Needs the “Nearby devices” permission	“근처 기기” 권한이 필요합니다
 New tab	새 탭
+Next	다음
 Next item	다음 항목
 Next time the computer connects by itself — just open the app.	다음부터는 컴퓨터가 자동으로 연결됩니다. 앱만 열면 됩니다.
 Next track	다음 곡
@@ -236,6 +252,7 @@ None yet. The first remote connects with a code.	아직 없습니다. 첫 리모
 None yet. The first touchpad connects with a code.	아직 없습니다. 첫 터치패드는 코드로 연결합니다.
 Normal	보통
 Not a phone?	휴대전화가 아닌가요?
+Not allowed	허용 안 됨
 Not connecting?	연결이 안 되나요?
 Not now	나중에
 Not showing up?	목록에 안 보이나요?
@@ -243,10 +260,13 @@ Nothing	없음
 Nothing (mode ③ only)	없음(③ 모드만)
 Nothing found. On the other device tap “Make visible” in Too-Touch, then tap “Search again” here.	찾은 기기가 없습니다. 다른 기기의 Too-Touch에서 “검색 허용”을 탭한 다음 여기에서 “다시 검색”을 탭하세요.
 Nothing goes to the internet or to the developer. Data travels only between your devices, encrypted. You can turn it off at any time in Settings → Accessibility.	인터넷이나 개발자에게는 아무것도 전송되지 않습니다. 데이터는 암호화되어 내 기기 간에만 전송됩니다. 설정 → 접근성에서 언제든지 끌 수 있습니다.
+Notifications	알림
 Notifs	알림
+Now choose what this phone will do.	이제 이 휴대폰이 할 일을 선택하세요.
 Off	꺼짐
 Off (instant)	끄기(즉시)
 Off — exactly with the finger	끄기 — 손가락 움직임 그대로
+Off — tap to turn on	꺼짐 — 탭하여 켜기
 Off: click only with a double tap	끄면: 두 번 탭해야 클릭됩니다
 Off: content follows the fingers, like a Mac	끄면: Mac처럼 콘텐츠가 손가락을 따라 움직입니다
 Off: volume down — next, up — previous	끄면: 볼륨 다운 — 다음, 업 — 이전
@@ -255,6 +275,7 @@ On the Mac open System Settings → Bluetooth	Mac에서 시스템 설정 → Blu
 On the TV: Settings → Remotes & Accessories → pair an accessory	TV에서: 설정 → 리모컨 및 액세서리 → 액세서리 페어링
 On the computer open Bluetooth settings	컴퓨터에서 Bluetooth 설정을 여세요
 On the computer, Mac or TV open Bluetooth settings → “Add device” and pick “{0}”. Or tap the computer below if it was connected before.	컴퓨터, Mac 또는 TV에서 Bluetooth 설정 → “기기 추가”를 열고 “{0}”을(를) 선택하세요. 이전에 연결한 적이 있는 컴퓨터라면 아래에서 탭해도 됩니다.
+On the computer, open Bluetooth and click “Add device”	컴퓨터에서 블루투스를 열고 “디바이스 추가”를 클릭하세요
 On the computer, remove “{0}” from Bluetooth devices if you haven't yet	아직 하지 않았다면 컴퓨터의 Bluetooth 장치에서 “{0}”을(를) 제거하세요
 On the computer: Settings → Bluetooth & devices (Windows 10: Devices) → “Add device” → Bluetooth	컴퓨터에서: 설정 → Bluetooth 및 장치(Windows 10: 장치) → “장치 추가” → Bluetooth
 On the computer: Settings → Devices → “Add Bluetooth or other device” → Bluetooth (Windows 11: Bluetooth & devices → “Add device”)	컴퓨터에서: 설정 → 장치 → “Bluetooth 또는 기타 장치 추가” → Bluetooth (Windows 11: Bluetooth 및 장치 → “장치 추가”)
@@ -275,10 +296,12 @@ Opening: 	여는 중:
 Optional: shows who is connected, with a Disconnect button	선택 사항: 연결된 기기와 연결 해제 버튼을 표시합니다
 Other devices	다른 기기
 Other method	다른 방식
+Pairing	페어링
 Pairing didn't go through. This happens when the request wasn't confirmed in time or the phone was paired with this computer before.\n\n1. On the computer, remove “{0}” from the Bluetooth devices list.\n2. On the phone, forget “{1}” in Bluetooth settings and come back to this app.\n3. Add the phone on the computer again — follow the steps on this screen.	페어링이 완료되지 않았습니다. 요청을 제때 확인하지 않았거나 휴대전화가 이전에 이 컴퓨터와 페어링된 적이 있으면 이런 일이 생깁니다.\n\n1. 컴퓨터의 Bluetooth 기기 목록에서 “{0}”을(를) 제거하세요.\n2. 휴대전화의 Bluetooth 설정에서 “{1}”을(를) 등록 해제한 뒤 이 앱으로 돌아오세요.\n3. 이 화면의 단계에 따라 컴퓨터에서 휴대전화를 다시 추가하세요.
 Paste	붙여넣기
 Payment is still in progress — Pro turns on once Play confirms it.	결제가 아직 진행 중입니다 — Play에서 확인되면 Pro가 켜집니다.
 Permission needed	권한 필요
+Permissions	권한
 Phone Bluetooth settings	휴대전화 Bluetooth 설정
 Pick a role again. Tap to see the error	역할을 다시 선택하세요. 탭하면 오류를 볼 수 있습니다
 Pick “{0}” in the list	목록에서 “{0}”을(를) 선택하세요
@@ -337,6 +360,7 @@ Search again	다시 검색
 Select all	모두 선택
 Send	보내기
 Send gesture recording	제스처 기록 보내기
+Send log	로그 보내기
 Send recording	기록 보내기
 Service is off	서비스가 꺼져 있음
 Service stopped	서비스가 중지되었습니다
@@ -345,12 +369,14 @@ Setup	사전 준비
 Shortcuts: copy, paste, tabs, screenshot	단축키: 복사, 붙여넣기, 탭, 스크린샷
 Show desktop	바탕 화면 보기
 Show taps	탭 표시
+Shows the link stays on while the screen is off	화면이 꺼져도 연결이 유지되는 것을 보여 줍니다
 Sideways remote. Off: mouse on the left, screen on the right	리모컨을 가로로 사용. 끄면: 왼쪽 마우스, 오른쪽 화면
 Skipped characters: {0} — not on the computer's layout	건너뛴 문자: {0}개 — 컴퓨터 레이아웃에 없는 문자입니다
 Slow	느리게
 Small	작게
 Smooth	부드럽게
 So the link doesn't fall asleep with the screen off (Xiaomi: also Autostart and No restrictions)	화면이 꺼져도 연결이 절전되지 않도록(Xiaomi: 자동 시작 및 제한 없음도 설정)
+So the phone can act as a mouse and find a computer or another phone	휴대폰을 마우스로 쓰고 컴퓨터나 다른 휴대폰을 찾는 데 필요합니다
 So the system does not put the link to sleep	시스템이 연결을 절전 상태로 전환하지 않도록
 Sound	음소거
 Source code and issues	소스 코드 및 문제 신고
@@ -423,6 +449,7 @@ Tile labels	타일 이름 표시
 Tile set and order	타일 구성 및 순서
 Tiles	타일
 Tip	도움말
+To dictate text. Optional	텍스트 받아쓰기용. 선택 사항
 Too-Touch Pro — more gestures	Too-Touch Pro — 더 많은 제스처
 Too-Touch updated to 	Too-Touch 업데이트 완료: 
 Too-Touch uses the Accessibility Service to tap, swipe, scroll and type on this device — only on commands from your paired remote. It never acts on its own.	Too-Touch는 접근성 서비스를 사용하여 이 기기에서 탭, 스와이프, 스크롤, 입력을 합니다. 페어링된 리모컨의 명령이 있을 때만 작동하며, 스스로 동작하지 않습니다.
@@ -481,12 +508,14 @@ What will this phone do?	이 휴대폰으로 무엇을 할까요?
 Where to scroll	스크롤 위치
 Window overview	모든 창 보기
 Windows may show its own notification about a new device “{0}” — then just click “Connect” in it.	Windows가 새 장치 “{0}” 알림을 직접 표시할 수 있습니다. 그러면 알림에서 “연결”만 클릭하세요.
+Without nearby devices access the phone can't act as a mouse or find another phone.	근처 기기 접근 권한이 없으면 휴대폰을 마우스로 쓰거나 다른 휴대폰을 찾을 수 없습니다.
 Wi‑Fi connections	Wi‑Fi 연결
 Wrong code, attempts left: {0}	코드가 틀렸습니다. 남은 시도 횟수: {0}
 Wrong code. A new code is on the screen	코드가 틀렸습니다. 화면에 새 코드가 표시됩니다
 Xiaomi/Redmi/POCO may stop apps in the background. To keep the screen ready:\n• Security → Permissions → Autostart → Too-Touch — on;\n• Settings → Apps → Too-Touch → Battery saver → No restrictions;\n• In Recents, pull the Too-Touch card down and lock it.	Xiaomi/Redmi/POCO는 백그라운드에서 앱을 중지할 수 있습니다. 화면 기기를 항상 준비 상태로 두려면:\n• 보안 → 권한 → 자동 시작 → Too-Touch — 켜기\n• 설정 → 앱 → Too-Touch → 배터리 세이버 → 제한 없음\n• 최근 앱에서 Too-Touch 카드를 아래로 당겨 잠그세요.
 Xiaomi: autostart	Xiaomi: 자동 시작
 You have the latest version	최신 버전입니다
+You only do this once. Then you'll choose what this phone will do.	한 번만 하면 됩니다. 그다음 이 휴대폰이 할 일을 선택합니다.
 Your phone as a Bluetooth trackpad and keyboard	휴대전화를 Bluetooth 트랙패드 겸 키보드로 사용
 Your phone as a Bluetooth trackpad and keyboard for a computer, Mac or TV	휴대전화를 컴퓨터, Mac 또는 TV용 Bluetooth 트랙패드 겸 키보드로 사용
 Your phone becomes a trackpad and keyboard for a computer, Mac or TV. Nothing to install there.	휴대전화가 컴퓨터, Mac 또는 TV용 트랙패드 겸 키보드가 됩니다. 상대 기기에는 아무것도 설치할 필요가 없습니다.

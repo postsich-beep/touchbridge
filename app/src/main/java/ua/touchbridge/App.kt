@@ -19,11 +19,14 @@ class App : Application() {
         super.onCreate()
         // шрифт Manrope из assets — до первого экрана (Ui.regular/bold/light читают его лениво)
         ua.touchbridge.ui.Ui.init(this)
+        // журнал событий (1.6) — первым делом: в него пишет всё остальное, в том числе сбой
+        ua.touchbridge.core.Events.init(this)
         // сбой запоминаем: следующий запуск откроет выбор роли, а не снова упавший экран (иначе приложение
         // «не открывается вообще» — так было с экраном компьютера в 1.2)
         val prev = Thread.getDefaultUncaughtExceptionHandler()
         Thread.setDefaultUncaughtExceptionHandler { t, e ->
             try { Prefs(this).saveCrashNow(ua.touchbridge.core.CrashText.of(e, BuildConfig.VERSION_NAME)) } catch (_: Throwable) {}
+            try { ua.touchbridge.core.Events.now("crash", e.javaClass.name, "thread" to t.name, "text" to ua.touchbridge.core.CrashText.of(e, BuildConfig.VERSION_NAME)) } catch (_: Throwable) {}
             // упали на экране компьютера — телефон не должен остаться в Bluetooth под именем «Too-Touch»
             try { ua.touchbridge.core.BtName.leave(this, Prefs(this)) } catch (_: Throwable) {}
             if (prev != null) prev.uncaughtException(t, e) else { android.os.Process.killProcess(android.os.Process.myPid()); System.exit(10) }
@@ -33,6 +36,9 @@ class App : Application() {
         ua.touchbridge.core.Act.previewAllowed = BuildConfig.STORE != "play"
         val prefs = Prefs(this)
         L.apply(prefs.uiLang)
+        ua.touchbridge.core.Events.log("app", "start", "version" to BuildConfig.VERSION_NAME, "store" to BuildConfig.STORE,
+            "role" to prefs.role, "lang" to L.lang, "android" to android.os.Build.VERSION.RELEASE,
+            "device" to android.os.Build.MANUFACTURER + " " + android.os.Build.MODEL, "bt_on" to ua.touchbridge.core.Bt.isOn(this))
         // обновились с GitHub-версии до 1.2: службу человек уже включал сам — экран согласия не навязываем
         val before12 = prefs.lastRunVersion in 1..LAST_11_CODE
         if (BuildConfig.STORE != "play" && before12 && prefs.a11yConsentVer == 0) ua.touchbridge.ui.Consent.give(prefs)
@@ -48,7 +54,15 @@ class App : Application() {
         // Bluetooth выключили, пока был открыт экран компьютера, — имя тогда не вернуть; вернём, как только включат
         val btOn = object : android.content.BroadcastReceiver() {
             override fun onReceive(c: android.content.Context, i: android.content.Intent) {
-                if (i.getIntExtra(android.bluetooth.BluetoothAdapter.EXTRA_STATE, -1) != android.bluetooth.BluetoothAdapter.STATE_ON) return
+                val st = i.getIntExtra(android.bluetooth.BluetoothAdapter.EXTRA_STATE, -1)
+                ua.touchbridge.core.Events.log("bt", "adapter", "state" to when (st) {
+                    android.bluetooth.BluetoothAdapter.STATE_ON -> "on"
+                    android.bluetooth.BluetoothAdapter.STATE_OFF -> "off"
+                    android.bluetooth.BluetoothAdapter.STATE_TURNING_ON -> "turning_on"
+                    android.bluetooth.BluetoothAdapter.STATE_TURNING_OFF -> "turning_off"
+                    else -> st.toString()
+                })
+                if (st != android.bluetooth.BluetoothAdapter.STATE_ON) return
                 val p = Prefs(c)
                 if (p.btNameBackup.isNotEmpty()) main.postDelayed({ ua.touchbridge.core.BtName.restore(this@App, p) }, 500)
             }
@@ -64,8 +78,8 @@ class App : Application() {
                 if (started == 0) { main.removeCallbacks(leave); main.postDelayed(leave, LEAVE_MS) }
             }
             override fun onActivityCreated(a: Activity, b: Bundle?) {}
-            override fun onActivityResumed(a: Activity) {}
-            override fun onActivityPaused(a: Activity) {}
+            override fun onActivityResumed(a: Activity) { ua.touchbridge.core.Events.log("screen", "open", "name" to a.javaClass.simpleName) }
+            override fun onActivityPaused(a: Activity) { ua.touchbridge.core.Events.log("screen", "leave", "name" to a.javaClass.simpleName) }
             override fun onActivitySaveInstanceState(a: Activity, b: Bundle) {}
             override fun onActivityDestroyed(a: Activity) {}
         })
@@ -80,6 +94,7 @@ class App : Application() {
      */
     private fun leaveCheck() {
         if (started > 0) return
+        ua.touchbridge.core.Events.log("app", "background", "role" to Prefs(this).role, "pad" to Pad.state.name)
         ua.touchbridge.ui.HidActivity.release()
         val prefs = Prefs(this)
         // роль «Компьютер»: связь уже отпущена выше — можно ставить скачанное обновление

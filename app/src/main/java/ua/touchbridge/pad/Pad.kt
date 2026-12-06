@@ -106,6 +106,8 @@ object Pad {
     private fun emit(e: Ev) = main.post { listeners.forEach { it(e) } }
 
     private fun setState(s: St, msg: String? = null) {
+        // журнал (1.6): пульт ↔ экран — только смена состояния; код сопряжения сюда не попадает
+        if (s != state || msg != message) ua.touchbridge.core.Events.log("pad", "state", "st" to s.name, "msg" to msg, "via" to link?.kind)
         state = s
         message = msg
         emit(Ev.STATE)
@@ -133,7 +135,12 @@ object Pad {
 
     private var targets: List<Target> = emptyList()
 
+    private fun startTargetsLogged(list: List<Target>) {
+        ua.touchbridge.core.Events.log("pad", "connect", "targets" to list.joinToString(" ") { it.kind + (if (it.kind == "bt") " " + ua.touchbridge.core.EventLog.mac(it.mac) else "") })
+    }
+
     private fun startTargets(list: List<Target>, name: String, id: String?) {
+        startTargetsLogged(list)
         disconnectInternal()
         if (list.isEmpty()) { setState(St.FAILED, tr("Нет адреса экрана", "Немає адреси екрана", "No address for this screen")); return }
         wanted = true

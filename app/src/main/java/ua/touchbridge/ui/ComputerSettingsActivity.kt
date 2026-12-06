@@ -88,6 +88,8 @@ class ComputerSettingsActivity : Base() {
         })
         if (pro && gesturesOpen) gestureRows(os)
 
+        col.add(sectionTitle(tr("Если не работает", "Якщо не працює", "If it doesn't work")))
+        col.add(logRow())
         col.add(footer())
         setContentView(Ui.scroll(this, col))
     }

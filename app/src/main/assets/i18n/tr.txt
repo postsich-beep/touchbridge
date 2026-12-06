@@ -15,10 +15,13 @@ Accessibility → Too-Touch → On	Erişilebilirlik → Too-Touch → Açık
 Add and remove like quick-settings tiles	Hızlı Ayarlar kutuları gibi ekleyin ve kaldırın
 Add to bottom	Alta ekle
 Add to top	Üste ekle
+All set	Her şey hazır
 Allow	İzin ver
 Allow Too-Touch to control this device	Too-Touch'ın bu cihazı kontrol etmesine izin verin
 Allow access to nearby devices — without it the phone can't act as a Bluetooth mouse.	Yakındaki cihazlara erişime izin verin — bu olmadan telefon Bluetooth fare olarak çalışamaz.
+Allow all	Tümüne izin ver
 Allow finding devices	Cihaz aramaya izin ver
+Allowed	İzin verildi
 Allowed remotes	İzin verilen kumandalar
 Allowed touchpads	İzin verilen dokunmatik yüzeyler
 Also accept the pad on the same Wi‑Fi	Aynı Wi‑Fi ağındaki dokunmatik yüzeyi de kabul et
@@ -37,6 +40,7 @@ Assistant	Asistan
 Auto update	Otomatik güncelleme
 Available	Kullanılabilir
 Back	Geri
+Before Android 12, Bluetooth search needs it. The app never learns where you are	Android 12 öncesinde Bluetooth araması için gerekir. Uygulama nerede olduğunuzu asla öğrenmez
 Below normal	Normalin altında
 Bluetooth LE — the computer finds the phone as a mouse	Bluetooth LE — bilgisayar telefonu fare olarak bulur
 Bluetooth is off	Bluetooth kapalı
@@ -53,6 +57,7 @@ Checking purchases…	Satın alımlar denetleniyor…
 Checking…	Denetleniyor…
 Classic Bluetooth — for older computers and TVs	Klasik Bluetooth — eski bilgisayarlar ve TV'ler için
 Clear	Temizle
+Clear log	Günlüğü temizle
 Click	Tıkla
 Clicks	Tıklamalar
 Close	Kapat
@@ -88,6 +93,7 @@ Connection method: {0}	Bağlantı yöntemi: {0}
 Connection notification	Bağlantı bildirimi
 Connects by itself	Kendiliğinden bağlanır
 Content follows your fingers, like a Mac	İçerik, Mac'teki gibi parmaklarınızı takip eder
+Continue without it	Bunsuz devam et
 Control a phone or tablet from a distance. The second device becomes a touchpad and remote.	Bir telefonu veya tableti uzaktan kontrol edin. İkinci cihaz dokunmatik yüzey ve kumandaya dönüşür.
 Control screen	Kontrol edilecek ekran
 Control service	Kontrol hizmeti
@@ -95,6 +101,7 @@ Controls another phone	Başka bir telefonu kontrol eder
 Copy	Kopyala
 Could not open	Açılamadı
 Couldn't connect. Please try again	Bağlanılamadı. Lütfen tekrar deneyin
+Couldn't prepare the log	Günlük hazırlanamadı
 Couldn't start Bluetooth mouse mode ({0}).	Bluetooth fare modu başlatılamadı ({0}).
 Cursor size	İmleç boyutu
 Cursor smoothing	İmleç yumuşatma
@@ -124,6 +131,7 @@ Enabled	Açık
 Enter needs Android 11+	Enter için Android 11+ gerekir
 Enter the code on the remote	Kodu kumandada girin
 Enter the code on the touchpad	Kodu dokunmatik yüzeye girin
+Entries: {0}. Nothing personal: no text, codes or addresses	Kayıt: {0}. Kişisel bir şey yok: metin, kod ve adres yok
 Error	Hata
 Everything is hidden, the remote still works. Tap 👁 in the corner to show it	Her şey gizlendi, kumanda çalışmaya devam ediyor. Göstermek için köşedeki 👁 simgesine dokunun
 FEED	AKIŞ
@@ -137,6 +145,7 @@ Find Too-Touch → “Unrestricted”	Too-Touch'ı bulun → “Kısıtlanmamı�
 Find a screen to control	Kontrol edilecek ekranı bulun
 Find another…	Başkasını bul…
 First tap a text field on the screen	Önce ekrandaki bir metin alanına dokunun
+First, permissions	Önce izinler
 Flick and let go — the page keeps gliding; a touch stops it	Hızlıca kaydırıp bırakın — sayfa kaymaya devam eder; dokunmak onu durdurur
 Flip the page to the left	Sayfayı sola çevir
 Flip the page to the right	Sayfayı sağa çevir
@@ -157,6 +166,8 @@ How it works	Nasıl çalışır
 How to connect	Nasıl bağlanır
 How to use	Nasıl kullanılır
 I agree	Kabul ediyorum
+If it doesn't work	Çalışmazsa
+If something doesn't work, send this file to the developer	Bir şey çalışmıyorsa bu dosyayı geliştiriciye gönderin
 In any mode: turn the screen off with the power key — the link stays, each press is one video with a buzz. Disconnects after 20 min without presses	Her modda: ekranı güç tuşuyla kapatın — bağlantı sürer, her basış titreşimle bir video geçer. 20 dk basılmazsa bağlantı kesilir
 In ① and ② — the screen's volume	① ve ②'de — ekranın ses düzeyi
 In ② click with a double tap. For single taps turn on “Tap to click” in Settings	② modunda tıklama çift dokunmayla yapılır. Tek dokunuşla tıklamak için Ayarlar'da “Dokunarak tıklama” ayarını açın
@@ -185,7 +196,9 @@ Like a Mac	Mac'teki gibi
 Like macOS. Window gestures then use four fingers	macOS'teki gibi. Pencere hareketleri bu durumda dört parmakla yapılır
 Listen again	Tekrar dinle
 Loading…	Yükleniyor…
+Location	Konum
 Lock	Kilitle
+Log cleared	Günlük temizlendi
 Long press	Uzun bas
 Long press to forget	Unutmak için uzun basın
 Long press — right click	Uzun basma — sağ tık
@@ -198,6 +211,7 @@ Make this device the touchpad	Bu cihazı dokunmatik yüzey yap
 Make visible (2 min)	Görünür yap (2 dk)
 Make visible (5 min)	Görünür yap (5 dk)
 Medium	Orta
+Microphone	Mikrofon
 Microphone error	Mikrofon hatası
 Middle click	Orta tık
 Mini screen	Mini ekran
@@ -217,9 +231,11 @@ My screens	Ekranlarım
 Name in search: 	Aramada görünen ad: 
 Natural	Doğal
 Nearby	Yakındakiler
+Nearby devices	Yakındaki cihazlar
 Needs Android 9 or newer	Android 9 veya üstü gerekli
 Needs the “Nearby devices” permission	“Yakındaki cihazlar” izni gerekli
 New tab	Yeni sekme
+Next	İleri
 Next item	Sonraki
 Next time the computer connects by itself — just open the app.	Bir dahaki sefere bilgisayar kendiliğinden bağlanır — uygulamayı açmanız yeterli.
 Next track	Sonraki parça
@@ -236,6 +252,7 @@ None yet. The first remote connects with a code.	Henüz yok. İlk kumanda bir ko
 None yet. The first touchpad connects with a code.	Henüz yok. İlk dokunmatik yüzey kodla bağlanır.
 Normal	Normal
 Not a phone?	Telefon değil mi?
+Not allowed	İzin verilmedi
 Not connecting?	Bağlanmıyor mu?
 Not now	Şimdi değil
 Not showing up?	Görünmüyor mu?
@@ -243,10 +260,13 @@ Nothing	Hiçbiri
 Nothing (mode ③ only)	Hiçbiri (yalnızca ③ modu)
 Nothing found. On the other device tap “Make visible” in Too-Touch, then tap “Search again” here.	Hiçbir şey bulunamadı. Diğer cihazda Too-Touch'ta “Görünür yap” düğmesine, ardından burada “Tekrar ara” düğmesine dokunun.
 Nothing goes to the internet or to the developer. Data travels only between your devices, encrypted. You can turn it off at any time in Settings → Accessibility.	İnternete veya geliştiriciye hiçbir şey gönderilmez. Veriler yalnızca cihazlarınız arasında, şifrelenmiş olarak aktarılır. Hizmeti istediğiniz zaman Ayarlar → Erişilebilirlik bölümünden kapatabilirsiniz.
+Notifications	Bildirimler
 Notifs	Bildirimler
+Now choose what this phone will do.	Şimdi bu telefonun ne yapacağını seçin.
 Off	Kapalı
 Off (instant)	Kapalı (anında)
 Off — exactly with the finger	Kapalı — imleç parmağı birebir izler
+Off — tap to turn on	Kapalı — açmak için dokunun
 Off: click only with a double tap	Kapalı: yalnızca çift dokunmayla tıklama
 Off: content follows the fingers, like a Mac	Kapalı: içerik, Mac'teki gibi parmakları takip eder
 Off: volume down — next, up — previous	Kapalı: ses kısma — sonraki, ses açma — önceki
@@ -255,6 +275,7 @@ On the Mac open System Settings → Bluetooth	Mac'te Sistem Ayarları → Blueto
 On the TV: Settings → Remotes & Accessories → pair an accessory	TV'de: Ayarlar → Uzaktan kumandalar ve aksesuarlar → aksesuar eşleştir
 On the computer open Bluetooth settings	Bilgisayarda Bluetooth ayarlarını açın
 On the computer, Mac or TV open Bluetooth settings → “Add device” and pick “{0}”. Or tap the computer below if it was connected before.	Bilgisayarda, Mac'te veya TV'de Bluetooth ayarlarını açın → “Cihaz ekle” seçeneğine dokunup “{0}” öğesini seçin. Daha önce bağlandıysa aşağıdaki bilgisayara da dokunabilirsiniz.
+On the computer, open Bluetooth and click “Add device”	Bilgisayarda Bluetooth’u açın ve “Cihaz ekle”ye tıklayın
 On the computer, remove “{0}” from Bluetooth devices if you haven't yet	Henüz yapmadıysanız bilgisayarda “{0}” cihazını Bluetooth cihazlarından kaldırın
 On the computer: Settings → Bluetooth & devices (Windows 10: Devices) → “Add device” → Bluetooth	Bilgisayarda: Ayarlar → Bluetooth ve cihazlar (Windows 10: Cihazlar) → “Cihaz ekle” → Bluetooth
 On the computer: Settings → Devices → “Add Bluetooth or other device” → Bluetooth (Windows 11: Bluetooth & devices → “Add device”)	Bilgisayarda: Ayarlar → Cihazlar → “Bluetooth veya başka cihaz ekle” → Bluetooth (Windows 11: Bluetooth ve cihazlar → “Cihaz ekle”)
@@ -275,10 +296,12 @@ Opening: 	Açılıyor:
 Optional: shows who is connected, with a Disconnect button	İsteğe bağlı: kimin bağlı olduğunu ve “Bağlantıyı kes” düğmesini gösterir
 Other devices	Diğer cihazlar
 Other method	Diğer yöntem
+Pairing	Eşleştirme
 Pairing didn't go through. This happens when the request wasn't confirmed in time or the phone was paired with this computer before.\n\n1. On the computer, remove “{0}” from the Bluetooth devices list.\n2. On the phone, forget “{1}” in Bluetooth settings and come back to this app.\n3. Add the phone on the computer again — follow the steps on this screen.	Eşleştirme tamamlanmadı. İstek zamanında onaylanmadıysa ya da telefon bu bilgisayarla daha önce eşleştirildiyse bu olur.\n\n1. Bilgisayarda “{0}” cihazını Bluetooth cihazları listesinden kaldırın.\n2. Telefonda Bluetooth ayarlarından “{1}” cihazını unutun ve bu uygulamaya geri dönün.\n3. Telefonu bilgisayara bu ekrandaki adımlarla yeniden ekleyin.
 Paste	Yapıştır
 Payment is still in progress — Pro turns on once Play confirms it.	Ödeme hâlâ işleniyor — Play onayladığında Pro açılacak.
 Permission needed	İzin gerekli
+Permissions	İzinler
 Phone Bluetooth settings	Telefonun Bluetooth ayarları
 Pick a role again. Tap to see the error	Rolü yeniden seçin. Hatayı görmek için dokunun
 Pick “{0}” in the list	Listeden “{0}” öğesini seçin
@@ -337,6 +360,7 @@ Search again	Tekrar ara
 Select all	Tümünü seç
 Send	Gönder
 Send gesture recording	Hareket kaydını gönder
+Send log	Günlüğü gönder
 Send recording	Kaydı gönder
 Service is off	Hizmet kapalı
 Service stopped	Hizmet durduruldu
@@ -345,12 +369,14 @@ Setup	Kurulum
 Shortcuts: copy, paste, tabs, screenshot	Kısayollar: kopyala, yapıştır, sekmeler, ekran görüntüsü
 Show desktop	Masaüstünü göster
 Show taps	Dokunmaları göster
+Shows the link stays on while the screen is off	Ekran kapalıyken bağlantının sürdüğünü gösterir
 Sideways remote. Off: mouse on the left, screen on the right	Yatay kumanda. Kapalı: solda fare, sağda ekran
 Skipped characters: {0} — not on the computer's layout	Atlanan karakter: {0} — bilgisayarın klavye düzeninde yok
 Slow	Yavaş
 Small	Küçük
 Smooth	Yumuşak
 So the link doesn't fall asleep with the screen off (Xiaomi: also Autostart and No restrictions)	Ekran kapalıyken bağlantı uykuya geçmesin diye (Xiaomi: ayrıca “Otomatik başlatma” ve “Kısıtlama yok”)
+So the phone can act as a mouse and find a computer or another phone	Telefonun fare olarak çalışması ve bir bilgisayarı ya da başka bir telefonu bulması için
 So the system does not put the link to sleep	Sistem bağlantıyı uyku moduna almasın diye
 Sound	Ses
 Source code and issues	Kaynak kod ve sorunlar
@@ -423,6 +449,7 @@ Tile labels	Kutu etiketleri
 Tile set and order	Kutular ve sıraları
 Tiles	Kutular
 Tip	İpucu
+To dictate text. Optional	Metin dikte etmek için. İsteğe bağlı
 Too-Touch Pro — more gestures	Too-Touch Pro — daha fazla hareket
 Too-Touch updated to 	Too-Touch güncellendi: sürüm 
 Too-Touch uses the Accessibility Service to tap, swipe, scroll and type on this device — only on commands from your paired remote. It never acts on its own.	Too-Touch, bu cihazda dokunmak, kaydırma hareketi yapmak, sayfayı kaydırmak ve yazı yazmak için erişilebilirlik hizmetini kullanır — yalnızca eşlenmiş kumandanızdan gelen komutlarla. Hiçbir zaman kendi başına işlem yapmaz.
@@ -481,12 +508,14 @@ What will this phone do?	Bu telefon ne yapacak?
 Where to scroll	Kaydırma konumu
 Window overview	Pencerelere genel bakış
 Windows may show its own notification about a new device “{0}” — then just click “Connect” in it.	Windows yeni cihaz “{0}” için kendiliğinden bir bildirim gösterebilir — o zaman bildirimde “Bağlan”a tıklamanız yeterli.
+Without nearby devices access the phone can't act as a mouse or find another phone.	Yakındaki cihazlara erişim olmadan telefon fare olamaz ve başka bir telefonu bulamaz.
 Wi‑Fi connections	Wi‑Fi bağlantıları
 Wrong code, attempts left: {0}	Yanlış kod, kalan deneme: {0}
 Wrong code. A new code is on the screen	Yanlış kod. Ekranda yeni bir kod var
 Xiaomi/Redmi/POCO may stop apps in the background. To keep the screen ready:\n• Security → Permissions → Autostart → Too-Touch — on;\n• Settings → Apps → Too-Touch → Battery saver → No restrictions;\n• In Recents, pull the Too-Touch card down and lock it.	Xiaomi/Redmi/POCO arka plandaki uygulamaları durdurabilir. Ekranın hazır kalması için:\n• Güvenlik → İzinler → Otomatik başlatma → Too-Touch — açık;\n• Ayarlar → Uygulamalar → Too-Touch → Pil tasarrufu → Kısıtlama yok;\n• Son uygulamalarda Too-Touch kartını aşağı çekip kilitleyin.
 Xiaomi: autostart	Xiaomi: otomatik başlatma
 You have the latest version	En son sürümü kullanıyorsunuz
+You only do this once. Then you'll choose what this phone will do.	Bu yalnızca bir kez gerekir. Sonra bu telefonun ne yapacağını seçeceksiniz.
 Your phone as a Bluetooth trackpad and keyboard	Telefonunuz Bluetooth üzerinden dokunmatik yüzey ve klavye olur
 Your phone as a Bluetooth trackpad and keyboard for a computer, Mac or TV	Telefonunuz bilgisayar, Mac veya TV için Bluetooth dokunmatik yüzey ve klavye olur
 Your phone becomes a trackpad and keyboard for a computer, Mac or TV. Nothing to install there.	Telefonunuz bilgisayar, Mac veya TV için dokunmatik yüzey ve klavye olur. O cihaza hiçbir şey yüklemeniz gerekmez.

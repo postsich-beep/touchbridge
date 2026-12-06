@@ -69,7 +69,8 @@ class HidActivity : Base(), Hid.Listener, HidTrack.Ui {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
-        val root = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setBackgroundColor(C.BG) }
+        // фон — свечение окна (Glass.backdrop из Base)
+        val root = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
 
         // строка состояния: точка связи, имя компьютера и ОС, Pro, настройки
         val bar = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL; setPadding(dpi(16f), dpi(10f), dpi(6f), dpi(6f)) }
@@ -108,7 +109,7 @@ class HidActivity : Base(), Hid.Listener, HidTrack.Ui {
         val keys = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER; setPadding(dpi(6f), dpi(2f), dpi(6f), dpi(8f)) }
         fun key(icon: String, label: String, f: () -> Unit) = keys.addView(Ui.icon(this, icon, 24f).apply {
             setPadding(dpi(10f), dpi(10f), dpi(10f), dpi(10f))
-            background = Ui.pressable(Ui.rounded(C.CARD2, 14f, this@HidActivity))
+            background = Ui.glassPress(this@HidActivity, 14f, strong = true)
             contentDescription = label
             setOnClickListener { f() }
         }, LinearLayout.LayoutParams(0, dpi(48f), 1f).apply { setMargins(dpi(3f), 0, dpi(3f), 0) })
@@ -291,7 +292,20 @@ class HidActivity : Base(), Hid.Listener, HidTrack.Ui {
         else -> tr("Телевизор", "Телевізор", "TV")
     }
 
+    /** Журнал (1.6): что человек видит на экране компьютера — заголовок состояния и ошибка, только при смене. */
+    private var lastUi = ""
+
     private fun render() {
+        renderNow()
+        val t = title.text.toString()
+        val key = t + "|" + (lastError ?: "")
+        if (key != lastUi) {
+            lastUi = key
+            ua.touchbridge.core.Events.log("ui", "computer screen", "title" to t, "sub" to sub.text.toString().substringBefore('\n'), "error" to lastError)
+        }
+    }
+
+    private fun renderNow() {
         val h = hid ?: return
         val host = h.host
         val pro = Pro.unlocked
@@ -319,10 +333,12 @@ class HidActivity : Base(), Hid.Listener, HidTrack.Ui {
         surface.visibility = View.GONE
         keysRow.visibility = View.GONE
         connectBox.removeAllViews()
+        if (lastError == HidLe.OFF && Bt.isOn(this)) lastError = null
+        // 1.6: где мы сейчас — разрешения → сопряжение → готово (третий этап — это уже тачпад на экране)
+        connectBox.addView(stages(if (lastError == PERM || !Bt.isOn(this)) 0 else 1), LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dpi(16f) })
         // один и тот же знак при каждой перерисовке — иначе бег точек начинался бы заново
         connectBox.addView(mark, LinearLayout.LayoutParams(dpi(88f), dpi(88f)).apply { gravity = Gravity.CENTER_HORIZONTAL; bottomMargin = dpi(8f) })
         mark.mode = LogoView.Mode.OFFLINE
-        if (lastError == HidLe.OFF && Bt.isOn(this)) lastError = null
         val err = lastError
         if (err == PERM) {
             title.text = tr("Нужно разрешение", "Потрібен дозвіл", "Permission needed")
@@ -442,7 +458,10 @@ class HidActivity : Base(), Hid.Listener, HidTrack.Ui {
             connectBox.add(step(++n, trf("На компьютере удалите «{0}» из устройств Bluetooth, если ещё не удалили", "На комп'ютері видаліть «{0}» з пристроїв Bluetooth, якщо ще не видалили", "On the computer, remove “{0}” from Bluetooth devices if you haven't yet", it)), 6f)
         }
         if (!h.le) connectBox.add(step(++n, tr("Нажмите «Сделать видимым» ниже", "Натисніть «Зробити видимим» нижче", "Tap “Make visible” below")), 6f)
-        connectBox.add(step(++n, osStep(shown)), 6f)
+        // Windows: коротко, что сделать; точный путь в «Параметрах» — мелко под шагом (1.6)
+        if (shown == Computer.WIN) connectBox.add(step(++n, tr("На компьютере откройте Bluetooth и нажмите «Добавить устройство»",
+            "На комп'ютері відкрийте Bluetooth і натисніть «Додати пристрій»", "On the computer, open Bluetooth and click “Add device”"), osStep(shown)), 6f)
+        else connectBox.add(step(++n, osStep(shown)), 6f)
         connectBox.add(step(++n, trf("В списке выберите «{0}»", "У списку виберіть «{0}»", "Pick “{0}” in the list", name)), 6f)
         connectBox.add(step(++n, tr("Подтвердите запрос на компьютере и на телефоне (на телефоне он может быть в уведомлениях)",
             "Підтвердьте запит на комп'ютері й на телефоні (на телефоні він може бути у сповіщеннях)",
@@ -486,11 +505,48 @@ class HidActivity : Base(), Hid.Listener, HidTrack.Ui {
         return try { Bt.adapter(this)?.bondedDevices?.firstOrNull { it.address.equals(addr, ignoreCase = true) } } catch (_: Exception) { null }
     }
 
-    /** Выход из роли «Компьютер» — на виду, пока компьютер не подключён (потом — в настройках компьютера). */
-    private fun roleRow(): View = Ui.row(this, "pad", tr("Сменить роль", "Змінити роль", "Change role"), null, Ui.icon(this, "chevron", 20f, C.DIM)) {
-        // экран закрываем: в onStop телефон перестаёт быть мышью и возвращает себе имя в Bluetooth
-        startActivity(Intent(this, MainActivity::class.java).putExtra(MainActivity.EXTRA_CHOOSE, true))
-        finish()
+    /**
+     * Выход из роли «Компьютер» — на виду, пока компьютер не подключён (потом — в настройках компьютера).
+     * Под ним (1.6) — «Отправить журнал»: не подключается — файл разработчику вместо объяснений.
+     */
+    private fun roleRow(): View {
+        val box = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+        box.addView(Ui.row(this, "pad", tr("Сменить роль", "Змінити роль", "Change role"), null, Ui.icon(this, "chevron", 20f, C.DIM)) {
+            // экран закрываем: в onStop телефон перестаёт быть мышью и возвращает себе имя в Bluetooth
+            startActivity(Intent(this, MainActivity::class.java).putExtra(MainActivity.EXTRA_CHOOSE, true))
+            finish()
+        })
+        box.addView(logRow())
+        return box
+    }
+
+    /**
+     * Полоса этапов (1.6): «Разрешения → Сопряжение → Готово». Текущий этап — ярко, пройденные — с галочкой,
+     * будущие — приглушены. Пиктограммы — из PictoSet (в духе информационной графики Ґранді: картинка
+     * объясняет, где ты сейчас, без чтения инструкции).
+     */
+    private fun stages(current: Int): View {
+        val names = listOf(tr("Разрешения", "Дозволи", "Permissions"), tr("Сопряжение", "Сполучення", "Pairing"), tr("Готово", "Готово", "Done"))
+        val pictos = listOf("nearby", "pair", "done")
+        val row = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            background = Glass.surface(this@HidActivity, 24f)
+            setPadding(dpi(8f), dpi(12f), dpi(8f), dpi(10f))
+            contentDescription = names.mapIndexed { i, n -> (if (i == current) "▶ " else "") + n }.joinToString(", ")
+        }
+        for (i in names.indices) {
+            val cell = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; gravity = Gravity.CENTER_HORIZONTAL }
+            cell.addView(Glass.picto(this, pictos[i], 40f, dim = i != current))
+            cell.addView(Ui.text(this, (if (i < current) "✓ " else "") + names[i], 11f, if (i == current) C.TEXT else C.DIM, if (i == current) Ui.bold else null).apply {
+                gravity = Gravity.CENTER
+                maxLines = 1
+            }, LinearLayout.LayoutParams(-2, -2).apply { topMargin = dpi(4f) })
+            row.addView(cell, Ui.lp(0, -2, 1f))
+            if (i < names.size - 1) row.addView(View(this).apply { setBackgroundColor(if (i < current) C.ACCENT else C.LINE) },
+                LinearLayout.LayoutParams(dpi(16f), dpi(2f)).apply { bottomMargin = dpi(14f) })
+        }
+        return row
     }
 
     /** «Другой компьютер» — показать шаги первого подключения, хотя знакомый компьютер есть. */
@@ -525,15 +581,21 @@ class HidActivity : Base(), Hid.Listener, HidTrack.Ui {
         return HorizontalScrollView(this).apply { isHorizontalScrollBarEnabled = false; addView(line) }
     }
 
-    /** Шаг инструкции: номер в кружке и текст. */
-    private fun step(n: Int, text: String): View {
-        val r = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
+    /** Шаг инструкции: номер в кружке и текст; [detail] — мелко под ним (точный путь в настройках). */
+    private fun step(n: Int, text: String, detail: String? = null): View {
+        val r = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = if (detail == null) Gravity.CENTER_VERTICAL else Gravity.TOP }
         // номер — в тонком кружке: синий в системе стиля только для главного действия
         r.addView(Ui.text(this, n.toString(), 13f, C.TEXT, Ui.bold).apply {
             gravity = Gravity.CENTER
             background = Ui.rounded(0, 12f, this@HidActivity, C.DIM, 1f)
         }, LinearLayout.LayoutParams(dpi(24f), dpi(24f)).apply { rightMargin = dpi(12f) })
-        r.addView(Ui.text(this, text, 16f, C.TEXT), Ui.lp(0, -2, 1f))
+        if (detail == null) r.addView(Ui.text(this, text, 16f, C.TEXT), Ui.lp(0, -2, 1f))
+        else {
+            val t = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+            t.addView(Ui.text(this, text, 16f, C.TEXT))
+            t.addView(Ui.text(this, detail, 13f, C.DIM), Ui.lp().apply { topMargin = dpi(2f) })
+            r.addView(t, Ui.lp(0, -2, 1f))
+        }
         return r
     }
 

@@ -15,10 +15,13 @@ Accessibility → Too-Touch → On	Accessibilité → Too-Touch → Activer
 Add and remove like quick-settings tiles	Ajoutez et retirez comme dans les Réglages rapides
 Add to bottom	Ajouter en bas
 Add to top	Ajouter en haut
+All set	Tout est prêt
 Allow	Autoriser
 Allow Too-Touch to control this device	Autorisez Too-Touch à contrôler cet appareil
 Allow access to nearby devices — without it the phone can't act as a Bluetooth mouse.	Autorisez l'accès aux appareils à proximité : sans cela, le téléphone ne peut pas servir de souris Bluetooth.
+Allow all	Tout autoriser
 Allow finding devices	Autoriser la recherche d'appareils
+Allowed	Autorisé
 Allowed remotes	Télécommandes autorisées
 Allowed touchpads	Pavés tactiles autorisés
 Also accept the pad on the same Wi‑Fi	Accepter aussi le pavé tactile sur le même réseau Wi‑Fi
@@ -37,6 +40,7 @@ Assistant	Assistant
 Auto update	Mise à jour automatique
 Available	Disponibles
 Back	Retour
+Before Android 12, Bluetooth search needs it. The app never learns where you are	Avant Android 12, la recherche Bluetooth en a besoin. L'appli ne sait jamais où vous êtes
 Below normal	Un peu lente
 Bluetooth LE — the computer finds the phone as a mouse	Bluetooth LE — l'ordinateur trouve le téléphone comme une souris
 Bluetooth is off	Bluetooth désactivé
@@ -53,6 +57,7 @@ Checking purchases…	Vérification des achats…
 Checking…	Vérification…
 Classic Bluetooth — for older computers and TVs	Bluetooth classique — pour les ordinateurs et TV plus anciens
 Clear	Effacer
+Clear log	Effacer le journal
 Click	Clic
 Clicks	Clics
 Close	Fermer
@@ -88,6 +93,7 @@ Connection method: {0}	Mode de connexion : {0}
 Connection notification	Notification de connexion
 Connects by itself	Se connecte tout seul
 Content follows your fingers, like a Mac	Le contenu suit vos doigts, comme sur Mac
+Continue without it	Continuer sans
 Control a phone or tablet from a distance. The second device becomes a touchpad and remote.	Contrôlez un téléphone ou une tablette à distance. Le second appareil devient pavé tactile et télécommande.
 Control screen	Contrôler l'écran
 Control service	Service de contrôle
@@ -95,6 +101,7 @@ Controls another phone	Commande un autre téléphone
 Copy	Copier
 Could not open	Impossible d'ouvrir
 Couldn't connect. Please try again	Connexion impossible. Veuillez réessayer
+Couldn't prepare the log	Impossible de préparer le journal
 Couldn't start Bluetooth mouse mode ({0}).	Impossible d'activer le mode souris Bluetooth ({0}).
 Cursor size	Taille du curseur
 Cursor smoothing	Lissage du curseur
@@ -124,6 +131,7 @@ Enabled	Activé
 Enter needs Android 11+	Entrée nécessite Android 11+
 Enter the code on the remote	Saisissez le code sur la télécommande
 Enter the code on the touchpad	Saisissez le code sur le pavé tactile
+Entries: {0}. Nothing personal: no text, codes or addresses	Entrées : {0}. Rien de personnel : ni texte, ni codes, ni adresses
 Error	Erreur
 Everything is hidden, the remote still works. Tap 👁 in the corner to show it	Tout est masqué, la télécommande fonctionne toujours. Appuyez sur 👁 dans le coin pour tout réafficher
 FEED	FIL
@@ -137,6 +145,7 @@ Find Too-Touch → “Unrestricted”	Trouvez Too-Touch → « Sans restriction
 Find a screen to control	Trouvez un écran à contrôler
 Find another…	En trouver un autre…
 First tap a text field on the screen	Appuyez d'abord sur un champ de texte à l'écran
+First, permissions	D'abord, les autorisations
 Flick and let go — the page keeps gliding; a touch stops it	Lancez et relâchez — la page continue de défiler ; un appui l'arrête
 Flip the page to the left	Tourner la page vers la gauche
 Flip the page to the right	Tourner la page vers la droite
@@ -157,6 +166,8 @@ How it works	Comment ça marche
 How to connect	Comment connecter
 How to use	Mode d'emploi
 I agree	J'accepte
+If it doesn't work	Si ça ne marche pas
+If something doesn't work, send this file to the developer	Si quelque chose ne marche pas, envoyez ce fichier au développeur
 In any mode: turn the screen off with the power key — the link stays, each press is one video with a buzz. Disconnects after 20 min without presses	Dans tous les modes : éteignez l'écran avec le bouton Marche/Arrêt — la connexion reste active, chaque appui = une vidéo avec une vibration. Déconnexion après 20 min sans appui
 In ① and ② — the screen's volume	En ① et ② — volume de l'écran
 In ② click with a double tap. For single taps turn on “Tap to click” in Settings	En ②, cliquez par double appui. Pour cliquer d'un seul appui, activez « Appuyer pour cliquer » dans les Paramètres
@@ -185,7 +196,9 @@ Like a Mac	Comme sur Mac
 Like macOS. Window gestures then use four fingers	Comme sur macOS. Les gestes de fenêtres passent alors à quatre doigts
 Listen again	Recommencer
 Loading…	Chargement…
+Location	Position
 Lock	Verrouiller
+Log cleared	Journal effacé
 Long press	Appui long
 Long press to forget	Appui long pour oublier
 Long press — right click	Appui long — clic droit
@@ -198,6 +211,7 @@ Make this device the touchpad	Utiliser cet appareil comme pavé tactile
 Make visible (2 min)	Rendre visible (2 min)
 Make visible (5 min)	Rendre visible (5 min)
 Medium	Moyen
+Microphone	Micro
 Microphone error	Erreur du micro
 Middle click	Clic central
 Mini screen	Mini-écran
@@ -217,9 +231,11 @@ My screens	Mes écrans
 Name in search: 	Nom dans la recherche : 
 Natural	Naturel
 Nearby	À proximité
+Nearby devices	Appareils à proximité
 Needs Android 9 or newer	Nécessite Android 9 ou version ultérieure
 Needs the “Nearby devices” permission	Nécessite l'autorisation « Appareils à proximité »
 New tab	Nouvel onglet
+Next	Suivant
 Next item	Suivant
 Next time the computer connects by itself — just open the app.	La prochaine fois, l'ordinateur se connectera tout seul : ouvrez simplement l'appli.
 Next track	Piste suiv.
@@ -236,6 +252,7 @@ None yet. The first remote connects with a code.	Aucune pour l'instant. La premi
 None yet. The first touchpad connects with a code.	Aucun pour l'instant. Le premier pavé tactile se connecte avec un code.
 Normal	Normale
 Not a phone?	Pas un téléphone ?
+Not allowed	Non autorisé
 Not connecting?	Pas de connexion ?
 Not now	Pas maintenant
 Not showing up?	Il n'apparaît pas ?
@@ -243,10 +260,13 @@ Nothing	Rien
 Nothing (mode ③ only)	Rien (mode ③ uniquement)
 Nothing found. On the other device tap “Make visible” in Too-Touch, then tap “Search again” here.	Aucun résultat. Sur l'autre appareil, appuyez sur « Rendre visible » dans Too-Touch, puis ici sur « Rechercher à nouveau ».
 Nothing goes to the internet or to the developer. Data travels only between your devices, encrypted. You can turn it off at any time in Settings → Accessibility.	Rien n'est envoyé sur Internet ni au développeur. Les données circulent uniquement entre vos appareils, chiffrées. Vous pouvez désactiver le service à tout moment dans Paramètres → Accessibilité.
+Notifications	Notifications
 Notifs	Notifs
+Now choose what this phone will do.	Choisissez maintenant le rôle de ce téléphone.
 Off	Désactivé
 Off (instant)	Désactivé (instantané)
 Off — exactly with the finger	Désactivée — suit exactement le doigt
+Off — tap to turn on	Désactivé — touchez pour activer
 Off: click only with a double tap	Désactivé : clic uniquement par double appui
 Off: content follows the fingers, like a Mac	Désactivé : le contenu suit les doigts, comme sur Mac
 Off: volume down — next, up — previous	Désactivé : volume bas — suivante, haut — précédente
@@ -255,6 +275,7 @@ On the Mac open System Settings → Bluetooth	Sur le Mac, ouvrez Réglages Syst�
 On the TV: Settings → Remotes & Accessories → pair an accessory	Sur la TV : Paramètres → Télécommandes et accessoires → associer un accessoire
 On the computer open Bluetooth settings	Sur l'ordinateur, ouvrez les paramètres Bluetooth
 On the computer, Mac or TV open Bluetooth settings → “Add device” and pick “{0}”. Or tap the computer below if it was connected before.	Sur l'ordinateur, le Mac ou la TV, ouvrez les réglages Bluetooth → « Ajouter un appareil » et choisissez « {0} ». Ou appuyez sur l'ordinateur ci-dessous s'il a déjà été connecté.
+On the computer, open Bluetooth and click “Add device”	Sur l’ordinateur, ouvrez Bluetooth et cliquez sur « Ajouter un appareil »
 On the computer, remove “{0}” from Bluetooth devices if you haven't yet	Sur l'ordinateur, supprimez « {0} » des appareils Bluetooth si ce n'est pas déjà fait
 On the computer: Settings → Bluetooth & devices (Windows 10: Devices) → “Add device” → Bluetooth	Sur l'ordinateur : Paramètres → Bluetooth et appareils (Windows 10 : Périphériques) → « Ajouter un appareil » → Bluetooth
 On the computer: Settings → Devices → “Add Bluetooth or other device” → Bluetooth (Windows 11: Bluetooth & devices → “Add device”)	Sur l'ordinateur : Paramètres → Périphériques → « Ajouter un appareil Bluetooth ou un autre appareil » → Bluetooth (Windows 11 : Bluetooth et appareils → « Ajouter un appareil »)
@@ -275,10 +296,12 @@ Opening: 	Ouverture :
 Optional: shows who is connected, with a Disconnect button	Facultatif : indique qui est connecté, avec un bouton Déconnecter
 Other devices	Autres appareils
 Other method	Autre mode
+Pairing	Association
 Pairing didn't go through. This happens when the request wasn't confirmed in time or the phone was paired with this computer before.\n\n1. On the computer, remove “{0}” from the Bluetooth devices list.\n2. On the phone, forget “{1}” in Bluetooth settings and come back to this app.\n3. Add the phone on the computer again — follow the steps on this screen.	L'association n'a pas abouti. Cela arrive quand la demande n'a pas été confirmée à temps ou que le téléphone a déjà été associé à cet ordinateur.\n\n1. Sur l'ordinateur, supprimez « {0} » de la liste des appareils Bluetooth.\n2. Sur le téléphone, oubliez « {1} » dans les paramètres Bluetooth et revenez dans cette appli.\n3. Ajoutez de nouveau le téléphone sur l'ordinateur en suivant les étapes de cet écran.
 Paste	Coller
 Payment is still in progress — Pro turns on once Play confirms it.	Le paiement est en cours — Pro s'activera dès que Google Play l'aura confirmé.
 Permission needed	Autorisation nécessaire
+Permissions	Autorisations
 Phone Bluetooth settings	Paramètres Bluetooth du téléphone
 Pick a role again. Tap to see the error	Choisissez de nouveau le rôle. Touchez pour voir l'erreur
 Pick “{0}” in the list	Choisissez « {0} » dans la liste
@@ -337,6 +360,7 @@ Search again	Rechercher à nouveau
 Select all	Tout sélectionner
 Send	Envoyer
 Send gesture recording	Envoyer l'enregistrement des gestes
+Send log	Envoyer le journal
 Send recording	Envoyer l'enregistrement
 Service is off	Le service est désactivé
 Service stopped	Service arrêté
@@ -345,12 +369,14 @@ Setup	Préparation
 Shortcuts: copy, paste, tabs, screenshot	Raccourcis : copier, coller, onglets, capture d'écran
 Show desktop	Afficher le bureau
 Show taps	Afficher les appuis
+Shows the link stays on while the screen is off	Indiquent que la connexion reste active écran éteint
 Sideways remote. Off: mouse on the left, screen on the right	Télécommande à l'horizontale. Désactivé : souris à gauche, écran à droite
 Skipped characters: {0} — not on the computer's layout	Caractères ignorés : {0} — absents de la disposition de l'ordinateur
 Slow	Lente
 Small	Petit
 Smooth	Fluide
 So the link doesn't fall asleep with the screen off (Xiaomi: also Autostart and No restrictions)	Pour que la connexion ne se mette pas en veille écran éteint (Xiaomi : aussi Démarrage automatique et Aucune restriction)
+So the phone can act as a mouse and find a computer or another phone	Pour que le téléphone serve de souris et trouve un ordinateur ou un autre téléphone
 So the system does not put the link to sleep	Pour que le système ne mette pas la connexion en veille
 Sound	Son
 Source code and issues	Code source et signalement de bugs
@@ -423,6 +449,7 @@ Tile labels	Libellés des boutons
 Tile set and order	Choix et ordre des boutons
 Tiles	Boutons
 Tip	Astuce
+To dictate text. Optional	Pour dicter du texte. Facultatif
 Too-Touch Pro — more gestures	Too-Touch Pro — plus de gestes
 Too-Touch updated to 	Too-Touch mis à jour vers la version 
 Too-Touch uses the Accessibility Service to tap, swipe, scroll and type on this device — only on commands from your paired remote. It never acts on its own.	Too-Touch utilise le service d'accessibilité pour appuyer, balayer, faire défiler et saisir du texte sur cet appareil — uniquement sur commande de votre télécommande associée. Il n'agit jamais de lui-même.
@@ -481,12 +508,14 @@ What will this phone do?	Que fera ce téléphone ?
 Where to scroll	Où faire défiler
 Window overview	Aperçu des fenêtres
 Windows may show its own notification about a new device “{0}” — then just click “Connect” in it.	Windows peut afficher de lui-même une notification pour le nouvel appareil « {0} » : cliquez alors simplement sur « Connecter ».
+Without nearby devices access the phone can't act as a mouse or find another phone.	Sans accès aux appareils à proximité, le téléphone ne peut ni servir de souris ni trouver un autre téléphone.
 Wi‑Fi connections	Connexions Wi‑Fi
 Wrong code, attempts left: {0}	Code incorrect, essais restants : {0}
 Wrong code. A new code is on the screen	Code incorrect. Un nouveau code est affiché sur l'écran
 Xiaomi/Redmi/POCO may stop apps in the background. To keep the screen ready:\n• Security → Permissions → Autostart → Too-Touch — on;\n• Settings → Apps → Too-Touch → Battery saver → No restrictions;\n• In Recents, pull the Too-Touch card down and lock it.	Xiaomi/Redmi/POCO peuvent arrêter les applis en arrière-plan. Pour que l'écran reste prêt :\n• Sécurité → Autorisations → Démarrage automatique → Too-Touch — activé ;\n• Paramètres → Applications → Too-Touch → Économiseur de batterie → Aucune restriction ;\n• Dans les Récents, tirez la carte Too-Touch vers le bas pour la verrouiller.
 Xiaomi: autostart	Xiaomi : démarrage automatique
 You have the latest version	Vous avez la dernière version
+You only do this once. Then you'll choose what this phone will do.	C'est à faire une seule fois. Ensuite, vous choisirez le rôle de ce téléphone.
 Your phone as a Bluetooth trackpad and keyboard	Votre téléphone comme trackpad et clavier Bluetooth
 Your phone as a Bluetooth trackpad and keyboard for a computer, Mac or TV	Votre téléphone comme trackpad et clavier Bluetooth pour un ordinateur, un Mac ou une TV
 Your phone becomes a trackpad and keyboard for a computer, Mac or TV. Nothing to install there.	Votre téléphone devient un trackpad et un clavier pour un ordinateur, un Mac ou une TV. Rien à installer dessus.
