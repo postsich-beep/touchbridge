@@ -131,7 +131,8 @@ class GestureEngine(private val sched: Sched, private val out: GestureOut) {
     /** ③: отпустили быстро, не дойдя до feedStep: от feedFlick и в пределах 45° от вертикали — тоже шаг. */
     var feedFlick = 5f
     var feedFlickMs = 400L
-    var feedTapMs = 450L
+    /** Тап (пауза) — отпустили до этого; с feedHoldMs до него — короткий «мёртвый» промежуток, не больше 50 мс. */
+    var feedTapMs = 550L
     /** ③ во время ×2: шаг только от быстрого движения — feedStep за feedHoldWinMs; медленное сползание не листает. */
     var feedHoldWinMs = 150L
     /** Первые feedHoldLockMs касания (и при ×2) шаг — от обычного сдвига на feedStep; дальше — см. ниже. */

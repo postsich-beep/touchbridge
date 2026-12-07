@@ -33,4 +33,21 @@ class FeedTextTest {
         assertTrue(FeedText.moved(a, null, sawScroll = false))
         assertEquals(null, FeedText.join("pkg", emptyList()))
     }
+
+    // 1.8.1: «не сдвинулась» — только когда на экране есть надписи самого видео, не одна «рамка» приложения
+    @Test fun sameOnlyWithOwnTexts() {
+        val pkg = "com.zhiliaoapp.musically"
+        fun sig(vararg t: String) = FeedText.join(pkg, t.mapNotNull { FeedText.norm(it) }.toSortedSet())
+        val chrome = setOf("Following", "For You", "Home", "Inbox", "Profile")
+        val video = sig("Following", "For You", "Home", "Inbox", "Profile", "@cat_lover", "Мой кот утром", "оригинальный звук")
+        assertTrue(FeedText.sureSame(video, video, chrome))
+        // «чистый» режим или экран, где видно одни вкладки, — одинаковые подписи ничего не доказывают
+        val bare = sig("Following", "For You", "Home", "Inbox", "Profile")
+        assertTrue(!FeedText.sureSame(bare, bare, chrome))
+        assertTrue(!FeedText.sureSame(sig("Following", "For You"), sig("Following", "For You"), emptySet()))
+        // разные или непрочитанные — тем более
+        assertTrue(!FeedText.sureSame(video, bare, chrome))
+        assertTrue(!FeedText.sureSame(null, null, chrome))
+        assertEquals(setOf("@cat_lover", "Home"), FeedText.texts(sig("Home", "@cat_lover")))
+    }
 }

@@ -593,7 +593,7 @@ class ControlService : AccessibilityService(), SharedPreferences.OnSharedPrefere
         }
 
     /** Снимок «что на экране» можно читать: служба жива, шаг не идёт и не ждёт. */
-    private val snapOk: () -> Boolean = { !destroyed && !stepBusy && steps.isEmpty() }
+    private val snapOk: () -> Boolean = { !destroyed && !stepBusy && steps.isEmpty() && !injector.streaming }
 
     /**
      * Снимки «что на экране» для следующего шага: когда лента встала (SEED_MS после отпускания) и ещё раз позже
@@ -636,7 +636,8 @@ class ControlService : AccessibilityService(), SharedPreferences.OnSharedPrefere
         }
         // экран сейчас поедет: снимок до шага больше не годится, начатое чтение обрывается
         feed.invalidateSnap()
-        if (vertical) feed.begin()
+        // вбок — ленту не проверяем; слежение за прошлым шагом выключить (иначе «лента поехала сама» не ловится)
+        if (vertical) feed.begin() else feed.end()
         val wait = now - s.at
         stepStats.step(wait, pre, 0L)?.let { ua.touchbridge.core.Events.log("feed", "screen steps", *it.toTypedArray()) }
         if (wait > SLOW_LOG_MS) ua.touchbridge.core.Events.log("feed", "screen slow step", "wait_ms" to wait, "pre" to StepStats.preName(pre))
@@ -671,6 +672,8 @@ class ControlService : AccessibilityService(), SharedPreferences.OnSharedPrefere
         if (my != stepToken || stepBusy) { stepStats.result(StepStats.RES_SKIP); return }
         if (feed.sawScroll || before == null) {
             stepStats.result(if (feed.sawScroll) StepStats.RES_SCROLL else StepStats.RES_UNCHECKED)
+            // лента сдвинулась: общее у «до» и следующего снимка — «рамка» приложения (вкладки, кнопки)
+            if (feed.sawScroll) feed.learnFrom = before
             feed.end()
             // снимки для следующего шага — когда лента точно встала (новый шаг их оборвёт)
             seedSnaps(STEP_CHECK_MS)
@@ -691,9 +694,12 @@ class ControlService : AccessibilityService(), SharedPreferences.OnSharedPrefere
         if (destroyed) return
         // пока читали экран, пошёл новый шаг — проверять нечего
         if (my != stepToken || stepBusy) { stepStats.result(StepStats.RES_SKIP); return }
-        val moved = FeedText.moved(before, after, feed.sawScroll)
+        // «не сдвинулась» — только если на экране есть надписи самого видео, а не одна «рамка» (вкладки,
+        // кнопки) или пустой «чистый» режим: иначе разные видео дали бы одинаковую подпись и лишний шаг
+        val moved = FeedText.moved(before, after, feed.sawScroll) || !feed.sureSame(before, after)
         feed.end()
         if (moved) {
+            feed.learnChrome(before, after)
             stepStats.result(StepStats.RES_TEXT)
             // «после» прочитано, когда лента уже стояла, — это и есть снимок для следующего шага; позже — ещё один
             feed.setSnap(after, readAt, readGen)

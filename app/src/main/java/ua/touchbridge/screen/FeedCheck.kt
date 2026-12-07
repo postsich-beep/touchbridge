@@ -62,6 +62,20 @@ class FeedCheck(private val svc: AccessibilityService) {
     /** Приложение ленты (по последней прочитанной подписи): снимки в фоне читаются, только пока оно на экране. */
     private var feedPkg: String? = null
 
+    // ---- «рамка» приложения: надписи, общие у разных видео (вкладки, кнопки). Учится на шагах, где лента сдвинулась
+    private val chrome = HashSet<String>()
+    /** Подпись до шага, который сдвинул ленту (по скроллу): с первым снимком после него — выучить «рамку». */
+    var learnFrom: String? = null
+
+    fun learnChrome(before: String?, after: String?) {
+        if (before == null || after == null || before == after) return
+        if (chrome.size > 200) chrome.clear()
+        chrome.addAll(FeedText.texts(before) intersect FeedText.texts(after))
+    }
+
+    /** Подписи совпали, и в них есть надписи самого видео (не только «рамка»): «не сдвинулась» — правда. */
+    fun sureSame(before: String?, after: String?): Boolean = FeedText.sureSame(before, after, chrome)
+
     /** Текущее «поколение» картинки — запомнить перед чтением экрана, сверить после. */
     val generation: Int get() = gen
 
@@ -100,7 +114,11 @@ class FeedCheck(private val svc: AccessibilityService) {
             val s = try { signature(w, h, only) { gen != g } } catch (_: Exception) { null }
             main.post {
                 reading = false
-                if (s != null && g == gen && ok()) { snap = s; snapAt = t; snapGen = g; notePkg(s) }
+                if (s != null && g == gen && ok()) {
+                    snap = s; snapAt = t; snapGen = g; notePkg(s)
+                    learnFrom?.let { learnChrome(it, s) }
+                }
+                learnFrom = null
             }
         }
         if (!posted) reading = false
@@ -116,8 +134,10 @@ class FeedCheck(private val svc: AccessibilityService) {
     fun onEvent(e: AccessibilityEvent, screenH: Int) {
         if (e.eventType != AccessibilityEvent.TYPE_VIEW_SCROLLED) return
         if (!watching) {
-            // лента поехала без шага (сама или от пальца на этом телефоне) — снимок «до шага» уже не тот
-            if (e.eventTime > tailUntil && e.packageName?.toString() == feedPkg && (Build.VERSION.SDK_INT < 28 || e.scrollDeltaY != 0)) invalidateSnap()
+            // лента поехала без шага (сама или от пальца на этом телефоне) — снимок «до шага» уже не тот. Любой
+            // скролл приложения ленты, со сдвигом или без (вертикальная лента бывает повёрнутой горизонтальной):
+            // лишний сброс стоит только проверки, пропущенный — лишнего шага
+            if (e.eventTime > tailUntil && e.packageName?.toString() == feedPkg) invalidateSnap()
             return
         }
         if (e.eventTime < countFrom) return
@@ -236,6 +256,21 @@ object FeedText {
         // без обрезки: первые 60 по алфавиту могли совпасть у двух разных видео — «не сдвинулась» и лишний шаг
         return (pkg ?: "") + "|" + texts.sorted().joinToString("|")
     }
+
+    /** Надписи подписи (без пакета). */
+    fun texts(sig: String?): Set<String> {
+        if (sig == null) return emptySet()
+        val i = sig.indexOf('|')
+        if (i < 0) return emptySet()
+        return sig.substring(i + 1).split('|').filter { it.isNotEmpty() }.toSet()
+    }
+
+    /**
+     * Подписи одинаковы, и в них не меньше minOwn надписей не из «рамки» приложения: это точно то же видео.
+     * Иначе (пустой «чистый» режим, на экране одни вкладки) одинаковые подписи у разных видео — не довод.
+     */
+    fun sureSame(before: String?, after: String?, chrome: Set<String>, minOwn: Int = 3): Boolean =
+        before != null && before == after && (texts(after) - chrome).size >= minOwn
 
     /** Лента сдвинулась: был скролл, или подписи не прочитать, или они сменились. */
     fun moved(before: String?, after: String?, sawScroll: Boolean): Boolean =
