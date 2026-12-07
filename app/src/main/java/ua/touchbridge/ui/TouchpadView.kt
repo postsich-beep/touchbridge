@@ -42,8 +42,8 @@ class TouchpadView(ctx: Context) : View(ctx) {
     var night = false
         set(v) { field = v; invalidate() }
     /**
-     * Скрытый экран: ничего не рисовать (ни рамки, ни номера, ни следов, ни вспышек, ни подсказок) —
-     * касания при этом работают как обычно.
+     * Скрытый экран (1.8): поверхность — весь экран пульта. Рисуются только тусклые уголки по краям — видно,
+     * что панель на весь экран; ни рамки, ни номера, ни следов, ни вспышек, ни подсказок. Касания — как обычно.
      */
     var stealth = false
         set(v) { field = v; invalidate() }
@@ -316,8 +316,32 @@ class TouchpadView(ctx: Context) : View(ctx) {
         triangle(c, cx, fy + 19 * d, 0, 1, 6 * d, glyphFill)
     }
 
+    /**
+     * Скрытый экран: четыре тусклых уголка у краёв — «панель на весь экран». Раз в минуту чуть сдвигаются
+     * (как ☀ и 👁), чтобы не выжигать экран.
+     */
+    private fun drawStealthMarks(c: Canvas) {
+        val minute = SystemClock.uptimeMillis() / 60_000L
+        val sx = ((minute % 3) - 1) * 1.5f * d
+        val sy = (((minute / 3) % 3) - 1) * 1.5f * d
+        val i = STEALTH_INSET * d
+        val l = i + sx; val t = i + sy
+        val r = width - i + sx; val b = height - i + sy
+        val len = STEALTH_LEN * d
+        corner.color = C.TEXT
+        corner.strokeWidth = 2f * d
+        corner.alpha = STEALTH_ALPHA
+        bracket(c, l, t, 1, 1, len, 0f); bracket(c, r, t, -1, 1, len, 0f)
+        bracket(c, l, b, 1, -1, len, 0f); bracket(c, r, b, -1, -1, len, 0f)
+        // одна перерисовка к началу следующей минуты (не цепочка от каждого кадра — касания тоже перерисовывают)
+        removeCallbacks(stealthTick)
+        postDelayed(stealthTick, 60_000L - SystemClock.uptimeMillis() % 60_000L + 50L)
+    }
+
+    private val stealthTick = Runnable { invalidate() }
+
     override fun onDraw(c: Canvas) {
-        if (stealth) return
+        if (stealth) { drawStealthMarks(c); return }
         val w = width.toFloat()
         val h = height.toFloat()
         val dim = if (night) 0.3f else 1f
@@ -525,6 +549,10 @@ class TouchpadView(ctx: Context) : View(ctx) {
         const val LOOK_FEED = 2
 
         private const val INSET = 10f
+        /** Уголки скрытого экрана: отступ от края и длина стороны (dp), яркость (из 255; экран на 5 %). */
+        private const val STEALTH_INSET = 8f
+        private const val STEALTH_LEN = 20f
+        private const val STEALTH_ALPHA = 120
         private const val TRAIL = 48
         private const val TRAIL_MS = 240L
         private const val DEMO_MS = 1500L

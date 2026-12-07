@@ -262,6 +262,29 @@ class PadController(ctx: Context, private val prefs: Prefs, var sink: Sink, priv
         }
     }
 
+    // ③: чем кончаются касания ленты — в журнал (1.8). Промахи — сразу (по ним видно, какой порог мешает),
+    // шаги — сводкой раз в FEED_SUMMARY: каким путём сделаны (вёл / мазок / с ×2…). Журнал не засоряется.
+    private val feedHow = IntArray(8)
+    private var feedSteps = 0
+
+    override fun feedNote(how: Int, ms: Long, dx: Float, dy: Float) {
+        fun r(v: Float) = Math.round(v * 10f) / 10f
+        when (how) {
+            GestureEngine.NOTE_MISS -> ua.touchbridge.core.Events.log("feed", "miss", "ms" to ms, "dx" to r(dx), "dy" to r(dy))
+            GestureEngine.NOTE_HOLD_MOVED -> ua.touchbridge.core.Events.log("feed", "hold moved", "ms" to ms, "dx" to r(dx), "dy" to r(dy))
+            else -> {
+                if (how in feedHow.indices) feedHow[how]++
+                if (++feedSteps < FEED_SUMMARY) return
+                ua.touchbridge.core.Events.log("feed", "steps", "n" to feedSteps,
+                    "move" to feedHow[GestureEngine.HOW_MOVE], "flick" to feedHow[GestureEngine.HOW_FLICK],
+                    "side_up" to feedHow[GestureEngine.HOW_SIDE_UP], "hold_move" to feedHow[GestureEngine.HOW_HOLD_MOVE],
+                    "hold_fast" to feedHow[GestureEngine.HOW_HOLD_FAST], "hold_far" to feedHow[GestureEngine.HOW_HOLD_FAR])
+                feedSteps = 0
+                feedHow.fill(0)
+            }
+        }
+    }
+
     /** Три одиночных тапа подряд в ② — человек ждёт нажатия: подсказать про двойной тап. */
     var onLoneTaps: (() -> Unit)? = null
     private val loneAt = LongArray(3)
@@ -299,5 +322,10 @@ class PadController(ctx: Context, private val prefs: Prefs, var sink: Sink, priv
             ua.touchbridge.core.Where.PAD -> onPadAction(a)
             ua.touchbridge.core.Where.NONE -> {}
         }
+    }
+
+    companion object {
+        /** Сводка шагов ленты в журнал — раз в столько шагов. */
+        private const val FEED_SUMMARY = 25
     }
 }

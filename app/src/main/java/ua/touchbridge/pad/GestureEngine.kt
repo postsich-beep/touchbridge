@@ -42,6 +42,12 @@ interface GestureOut {
     /** Режим ③ «Лента»: один шаг — A_UP (следующее видео), A_DOWN (предыдущее), A_LEFT / A_RIGHT. */
     fun step(dir: Int)
     fun feedback(kind: Int)
+    /**
+     * Режим ③: чем кончилось касание — для журнала (1.8). how — HOW_* (каким путём сделан шаг) или
+     * NOTE_MISS (палец двигался, а шага нет), NOTE_HOLD_MOVED (×2 держали и вели, но мало для шага);
+     * ms — от касания, dx, dy — путь пальца (dp).
+     */
+    fun feedNote(how: Int, ms: Long, dx: Float, dy: Float) {}
 }
 
 /**
@@ -56,6 +62,7 @@ interface GestureOut {
  *     шаг (следующее / предыдущее видео), как бы ни вёл палец: коротко, длинно, медленно, с края,
  *     по дуге. Дальше до отрыва палец ничего не делает. Вбок — только явное горизонтальное движение.
  *     Тап — пауза, два тапа — лайк, палец стоит — ×2, пока держите. Число пальцев не важно.
+ *     После секунды ×2 шаг — от быстрого движения или (1.8) когда палец увели на 36 dp за 1,5 с.
  *
  * Два пальца в ① и ②: короткий мазок — один шаг (FLICK; вбок — «Назад» / «Вперёд»), ведение дольше
  * 0,1 с — лента идёт за пальцами, отпустили на ходу — докручивается сама. Если второй палец лёг в
@@ -122,6 +129,14 @@ class GestureEngine(private val sched: Sched, private val out: GestureOut) {
     /** ③ во время ×2: шаг только от быстрого движения — feedStep за feedHoldWinMs; медленное сползание не листает. */
     var feedHoldWinMs = 150L
     var feedHoldLockMs = 1000L
+    /**
+     * ③ во время ×2 (1.8): палец увели так далеко за feedHoldFarMs — это свайп, даже медленный. Раньше после
+     * секунды удержания медленный свайп не листал совсем («свайп не срабатывает»); сползание пальца на ×2 —
+     * единицы dp за секунды (тест H1: 10 dp за 2 с), до этого порога ему далеко.
+     */
+    var feedHoldFar = 36f
+    /** ③ ×2: этот путь нужно пройти за столько — сползание пальца за десятки секунд ×2 не срывает. */
+    var feedHoldFarMs = 1500L
 
     private enum class S {
         IDLE, ONE_PENDING, SECOND_PENDING, MOVING, LONG_DONE, DRAGGING,
@@ -154,6 +169,13 @@ class GestureEngine(private val sched: Sched, private val out: GestureOut) {
     private var refX = 0f
     private var refY = 0f
     private var refT = 0L
+    /** ③: где палец был, когда началось удержание (×2). */
+    private var holdX = 0f
+    private var holdY = 0f
+    /** ③ ×2: откуда считать путь feedHoldFar (раз в feedHoldFarMs — заново). */
+    private var farX = 0f
+    private var farY = 0f
+    private var farT = 0L
     private var timer: Any? = null
 
     val isIdle: Boolean get() = state == S.IDLE
@@ -384,6 +406,8 @@ class GestureEngine(private val sched: Sched, private val out: GestureOut) {
         downX += nx - lastX; downY += ny - lastY
         refX += nx - lastX; refY += ny - lastY
         chkX += nx - lastX; chkY += ny - lastY
+        holdX += nx - lastX; holdY += ny - lastY
+        farX += nx - lastX; farY += ny - lastY
         lastX = nx; lastY = ny
     }
 
@@ -395,6 +419,14 @@ class GestureEngine(private val sched: Sched, private val out: GestureOut) {
         if (dist > feedMax) feedMax = dist
         if (state != S.F_PENDING && state != S.F_HOLD) return
         if (state == S.F_HOLD && t - downT > feedHoldLockMs) {
+            // далеко увели (за последние ~1,5 с) — свайп, даже медленный
+            val gx = x - farX; val gy = y - farY
+            if (hypot(gx, gy) >= feedHoldFar) {
+                val gv = abs(gy) >= feedSlope * abs(gx)
+                fireStep(if (gv) (if (gy < 0) A_UP else A_DOWN) else (if (gx < 0) A_LEFT else A_RIGHT), HOW_HOLD_FAR)
+                return
+            }
+            if (t - farT > feedHoldFarMs) { farX = x; farY = y; farT = t }
             if (t - refT > feedHoldWinMs) { refX = x; refY = y; refT = t; return }
             val hx = x - refX; val hy = y - refY
             val v = abs(hy) >= feedSlope * abs(hx)
@@ -403,7 +435,7 @@ class GestureEngine(private val sched: Sched, private val out: GestureOut) {
                 !v && abs(hx) >= feedSide -> if (hx < 0) A_LEFT else A_RIGHT
                 else -> -1
             }
-            if (d >= 0) fireStep(d)
+            if (d >= 0) fireStep(d, HOW_HOLD_FAST)
             return
         }
         val vertical = abs(fy) >= feedSlope * abs(fx)
@@ -412,7 +444,7 @@ class GestureEngine(private val sched: Sched, private val out: GestureOut) {
             !vertical && abs(fx) >= feedSide -> if (fx < 0) A_LEFT else A_RIGHT
             else -> -1
         }
-        if (dir >= 0) fireStep(dir)
+        if (dir >= 0) fireStep(dir, if (state == S.F_HOLD) HOW_HOLD_MOVE else HOW_MOVE)
     }
 
     private var chkX = 0f
@@ -424,6 +456,8 @@ class GestureEngine(private val sched: Sched, private val out: GestureOut) {
         if (feedMax <= feedHoldSlop || (still && feedMax <= feedHoldSettle)) {
             state = S.F_HOLD
             refX = lastX; refY = lastY; refT = lastT
+            holdX = lastX; holdY = lastY
+            farX = lastX; farY = lastY; farT = lastT
             out.feedback(FB_HEAVY)
             out.anchored(P_DOWN, A_HOLD, lastX, lastY)
         } else if (feedMax <= feedHoldSettle) {
@@ -432,13 +466,14 @@ class GestureEngine(private val sched: Sched, private val out: GestureOut) {
         }
     }
 
-    private fun fireStep(dir: Int) {
+    private fun fireStep(dir: Int, how: Int) {
         cancelTimer()
         // удержание (×2) было — палец на экране убираем «отменой», не нажатием
         if (state == S.F_HOLD) out.anchored(P_CANCEL, A_HOLD, lastX, lastY)
         state = S.F_DONE
         out.feedback(FB_STEP)
         out.step(dir)
+        out.feedNote(how, lastT - downT, lastX - downX, lastY - downY)
     }
 
     private fun upFeed(t: Long) {
@@ -448,17 +483,23 @@ class GestureEngine(private val sched: Sched, private val out: GestureOut) {
         when (state) {
             S.F_PENDING -> when {
                 // короткий быстрый мазок, не дошедший до 8 dp, — тоже шаг
-                t - downT <= feedFlickMs && hypot(fx, fy) >= feedFlick && abs(fy) >= feedSlope * abs(fx) -> fireStep(if (fy < 0) A_UP else A_DOWN)
+                t - downT <= feedFlickMs && hypot(fx, fy) >= feedFlick && abs(fy) >= feedSlope * abs(fx) -> fireStep(if (fy < 0) A_UP else A_DOWN, HOW_FLICK)
                 // короткий мазок вбок (8–16 dp) — шаг вбок при отпускании
-                t - downT <= feedSideMs && abs(fx) >= feedStep && abs(fy) < feedSlope * abs(fx) -> fireStep(if (fx < 0) A_LEFT else A_RIGHT)
+                t - downT <= feedSideMs && abs(fx) >= feedStep && abs(fy) < feedSlope * abs(fx) -> fireStep(if (fx < 0) A_LEFT else A_RIGHT, HOW_SIDE_UP)
                 feedMax < feedStep && t - downT <= feedTapMs -> {
                     out.feedback(FB_TICK)
                     out.anchored(P_DOWN, A_TAP, downX, downY)
                     out.anchored(P_UP, A_TAP, downX, downY)
                 }
+                // палец двигался, а ни шага, ни тапа — промах: в журнал, по нему видно, какой порог мешает
+                feedMax >= NOTE_MOVE_MIN -> out.feedNote(NOTE_MISS, t - downT, fx, fy)
                 else -> {}
             }
-            S.F_HOLD -> out.anchored(P_UP, A_HOLD, lastX, lastY)
+            S.F_HOLD -> {
+                out.anchored(P_UP, A_HOLD, lastX, lastY)
+                val gx = lastX - holdX; val gy = lastY - holdY
+                if (hypot(gx, gy) >= NOTE_HOLD_MIN) out.feedNote(NOTE_HOLD_MOVED, t - downT, gx, gy)
+            }
             else -> {}
         }
         state = S.IDLE
@@ -565,6 +606,20 @@ class GestureEngine(private val sched: Sched, private val out: GestureOut) {
         const val A_LEFT = 3
         const val A_RIGHT = 4
         const val A_HOLD = 5
+
+        // ③: каким путём сделан шаг (feedNote) — для журнала
+        const val HOW_MOVE = 1
+        const val HOW_FLICK = 2
+        const val HOW_SIDE_UP = 3
+        const val HOW_HOLD_MOVE = 4
+        const val HOW_HOLD_FAST = 5
+        const val HOW_HOLD_FAR = 6
+        /** Палец двигался (от NOTE_MOVE_MIN), а шага нет. */
+        const val NOTE_MISS = 10
+        /** ×2 держали и вели (от NOTE_HOLD_MIN), но шага нет. */
+        const val NOTE_HOLD_MOVED = 11
+        private const val NOTE_MOVE_MIN = 4f
+        private const val NOTE_HOLD_MIN = 12f
 
         private const val NEVER = -10_000L
     }
