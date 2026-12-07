@@ -367,7 +367,7 @@ class ControlService : AccessibilityService(), SharedPreferences.OnSharedPrefere
         val r = In(data)
         // касание, прокрутка, ввод — картинка может смениться: снимок «до шага» ленты больше не годится;
         // прочитаем заново, когда касания стихнут
-        if (type in SNAP_BREAKERS) { feed.invalidateSnap(); snapSoon() }
+        if (type in SNAP_BREAKERS) screenTouched()
         try {
             when (type) {
                 P.MOVE -> moveBy(r.f32(), r.f32())
@@ -607,7 +607,10 @@ class ControlService : AccessibilityService(), SharedPreferences.OnSharedPrefere
     /** Касание с пульта (пауза, ×2…) сбросило снимок — прочитать заново, когда всё успокоится. */
     private val snapOnce = Runnable { feed.snapNow(sig, main, size[0], size[1], feed.generation, snapOk) }
 
-    private fun snapSoon() {
+    /** Пульт тронул экран не шагом ленты: снимок и серия шагов больше не годятся; снимок — заново, когда стихнет. */
+    private fun screenTouched() {
+        feed.invalidateSnap()
+        seriesBefore = null; seriesAct = null
         if (SystemClock.uptimeMillis() > feedActiveUntil) return
         main.removeCallbacks(snapOnce)
         main.postDelayed(snapOnce, SNAP_SOON_MS)
@@ -640,7 +643,7 @@ class ControlService : AccessibilityService(), SharedPreferences.OnSharedPrefere
         val checkBefore: String? = when {
             !vertical -> { seriesBefore = null; seriesAct = null; null }
             before != null -> { seriesBefore = before; seriesAct = a; before }
-            seriesAct == a -> seriesBefore
+            seriesAct == a && now - lastStepDoneAt <= SERIES_MS -> seriesBefore
             else -> { seriesBefore = null; seriesAct = null; null }
         }
         // экран сейчас поедет: снимок до шага больше не годится
@@ -779,7 +782,7 @@ class ControlService : AccessibilityService(), SharedPreferences.OnSharedPrefere
         val w = size[0].toFloat()
         val h = size[1].toFloat()
         // действие может сменить картинку — снимок «до шага» ленты больше не годится (шаги делают это сами)
-        if (a !in SNAP_QUIET_ACTS) { feed.invalidateSnap(); snapSoon() }
+        if (a !in SNAP_QUIET_ACTS) screenTouched()
         if (a.minSdk > Build.VERSION.SDK_INT) {
             toast(s, needAndroid(when (a.minSdk) { 24 -> 7; 26 -> 8; 28 -> 9; 30 -> 11; else -> a.minSdk }))
             return

@@ -107,7 +107,12 @@ class FeedCheck(private val svc: AccessibilityService) {
 
     /** Событие скролла: большой элемент (≥ половины экрана) сдвинулся по вертикали — это и есть лента. */
     fun onEvent(e: AccessibilityEvent, screenH: Int) {
-        if (!watching || e.eventType != AccessibilityEvent.TYPE_VIEW_SCROLLED) return
+        if (e.eventType != AccessibilityEvent.TYPE_VIEW_SCROLLED) return
+        if (!watching) {
+            // лента поехала без шага (сама или от пальца на этом телефоне) — снимок «до шага» уже не тот
+            if (snap != null && e.packageName?.toString() == feedPkg && (Build.VERSION.SDK_INT < 28 || e.scrollDeltaY != 0)) invalidateSnap()
+            return
+        }
         if (e.eventTime < countFrom) return
         if (Build.VERSION.SDK_INT >= 28 && e.scrollDeltaY == 0) return
         val src = try { e.source } catch (_: Exception) { null } ?: return
