@@ -53,12 +53,14 @@ import ua.touchbridge.ui.Ui.add
  * Горизонтально: строка значков сверху, под ней колонка режимов у левого края и поверхность (или две зоны).
  * Правый верхний угол (1.1.11): ☀ «тусклый экран» телефона-экрана и 👁 «скрыть всё» — видны всегда, и в скрытом
  * режиме тоже (там всё остальное исчезает, касания и громкость работают).
+ * 1.8: в скрытом режиме поверхность — весь экран пульта (кнопок там всё равно не видно), ☀ и 👁 лежат поверх
+ * неё, по углам — тусклые уголки. В ③ свайп засчитывается и с плиток, и с переключателя (FeedCatchLayout).
  */
 class PadActivity : Base() {
     private val main = Handler(Looper.getMainLooper())
     private lateinit var root: FrameLayout
     private lateinit var connectBox: FrameLayout
-    private lateinit var padBox: LinearLayout
+    private lateinit var padBox: FeedCatchLayout
     private lateinit var statusName: TextView
     private lateinit var statusInfo: TextView
     private lateinit var statusDot: View
@@ -124,9 +126,10 @@ class PadActivity : Base() {
         root = FrameLayout(this).apply { setBackgroundColor(C.BG) }
         connectBox = FrameLayout(this)
         padBox = buildPad()
-        arrange()
+        // сначала в окно, потом раскладка: в скрытом режиме ☀ и 👁 ложатся в root сразу над пультом
         root.addView(padBox, FrameLayout.LayoutParams(-1, -1))
         root.addView(connectBox, FrameLayout.LayoutParams(-1, -1))
+        arrange()
         setContentView(root)
     }
 
@@ -213,8 +216,10 @@ class PadActivity : Base() {
 
     // ------------------------------------------------------------------ тачпад
 
-    private fun buildPad(): LinearLayout {
-        val box = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; visibility = View.GONE }
+    private fun buildPad(): FeedCatchLayout {
+        val box = FeedCatchLayout(this).apply { orientation = LinearLayout.VERTICAL; visibility = View.GONE }
+        // ③ Лента: свайп с плиток, переключателя и строки сверху тоже листает (в «двух зонах» и скрытом — не нужно)
+        box.target = { if (mode == "feed" && !prefs.padHidden && Pad.isConnected) touchpad else null }
         // строка состояния
         bar = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
         statusDot = View(this).apply { background = Ui.rounded(C.OK, 5f, this@PadActivity) }
@@ -241,7 +246,8 @@ class PadActivity : Base() {
                 val quiet = android.os.SystemClock.uptimeMillis() - maxOf(touchpad.touchEndAt, swipePad.touchEndAt) > 300
                 !prefs.padHidden || (!touchpad.touching && !swipePad.touching && quiet)
             }
-            onPress = { setHidden(!prefs.padHidden) }
+            // после отпускания, а не внутри него: 👁 при этом переезжает (скрытый пульт — на весь экран)
+            onPress = { main.post { setHidden(!prefs.padHidden) } }
         }
         // крупные (88 dp): их должно быть легко попасть и видно на погашенной картинке
         corner = LinearLayout(this)
@@ -287,7 +293,7 @@ class PadActivity : Base() {
             onPick = {
                 when (it) {
                     ModeSwitchView.ROTATE -> rotate()
-                    ModeSwitchView.HIDE -> setHidden(!prefs.padHidden)
+                    ModeSwitchView.HIDE -> main.post { setHidden(!prefs.padHidden) }
                     else -> setMode(it)
                 }
             }
@@ -335,12 +341,17 @@ class PadActivity : Base() {
         return box
     }
 
-    /** Разложить пульт под положение и режим: одна поверхность или (◫) две зоны рядом. */
+    /** В каком виде пульт разложен сейчас: скрытым (на весь экран) или обычным; null — ещё не раскладывали. */
+    private var laidHidden: Boolean? = null
+
+    /** Разложить пульт под положение и режим: одна поверхность или (◫) две зоны рядом; скрытый — на весь экран. */
     private fun arrange() {
         land = resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
         touchpad.cancel()
         swipePad.cancel()
         val two = land && mode == "zones"
+        val hidden = prefs.padHidden
+        laidHidden = hidden
         for (v in listOf(statusDot, texts, tiles, tilesBottom, touchpad, swipePad, bar, zones, modeSwitch, corner, barLeft, barRow1, barRow2) + barIcons) (v.parent as? ViewGroup)?.removeView(v)
         // ☀ и 👁: вертикально — рядом в правом верхнем углу, горизонтально — столбиком у правого края (👁 в самом углу)
         corner.removeAllViews()
@@ -359,7 +370,20 @@ class PadActivity : Base() {
         modeSwitch.items = ModeSwitchView.defaultItems(withZones = land)
         modeSwitch.vertical = land
         modeSwitch.current = mode
-        if (land) {
+        if (hidden) {
+            // скрытый экран: кнопок не видно — значит, весь экран пульта и есть панель; ☀ и 👁 — поверх неё в углу
+            if (two) {
+                val left = if (prefs.swapZones) swipePad else touchpad
+                val right = if (prefs.swapZones) touchpad else swipePad
+                zones.addView(left, LinearLayout.LayoutParams(0, -1, 1f))
+                zones.addView(right, LinearLayout.LayoutParams(0, -1, 1f))
+                padBox.addView(zones, LinearLayout.LayoutParams(-1, 0, 1f))
+            } else padBox.addView(touchpad, LinearLayout.LayoutParams(-1, 0, 1f))
+            // там же, где 👁 в обычном вертикальном пульте: 4 dp от верха и от правого края
+            root.addView(corner, root.indexOfChild(padBox) + 1, FrameLayout.LayoutParams(-2, -2, Gravity.TOP or Gravity.END).apply {
+                topMargin = dpi(4f); rightMargin = dpi(4f)
+            })
+        } else if (land) {
             // значки — над поверхностью; режимы — колонкой у левого края, под большим пальцем
             bar.addView(statusDot, LinearLayout.LayoutParams(dpi(9f), dpi(9f)).apply { rightMargin = dpi(8f) })
             bar.setPadding(dpi(12f), dpi(2f), dpi(4f), 0)
@@ -497,19 +521,20 @@ class PadActivity : Base() {
     }
 
     /**
-     * Скрытый экран: строка состояния, плитки и переключатель невидимы (место за ними остаётся — поверхность и ①
-     * не сдвигаются, а невидимое не нажимается), поверхности ничего не рисуют. Остаются только ☀ и 👁 в правом
-     * верхнем углу — белым в кольце, чтобы их было видно. Экран не гаснет, яркость низкая, в «недавних» —
-     * пустая карточка, снимок экрана запрещён.
+     * Скрытый экран (1.8): строки состояния, плиток и переключателя нет совсем — поверхность занимает весь экран
+     * пульта, по углам у неё тусклые уголки. Остаются только ☀ и 👁 в правом верхнем углу поверх поверхности —
+     * белым в кольце, чтобы их было видно. Экран не гаснет, яркость низкая, в «недавних» — пустая карточка,
+     * снимок экрана запрещён. (До 1.8 место за невидимыми плитками оставалось и не нажималось: свайп оттуда
+     * пропадал.)
      */
     private fun applyHidden() {
         val h = prefs.padHidden
+        // раскладка под скрытый / обычный вид (поверхность на весь экран или с плитками)
+        if (laidHidden != h) arrange()
         bar.visibility = View.VISIBLE
-        for (v in listOf(statusDot, texts) + barIcons) v.visibility = if (h) View.INVISIBLE else View.VISIBLE
-        for (t in listOf(tiles, tilesBottom)) {
-            if (h && t.visibility == View.VISIBLE) t.visibility = View.INVISIBLE
-            else if (!h && t.visibility == View.INVISIBLE) t.visibility = View.VISIBLE
-        }
+        for (v in listOf(statusDot, texts) + barIcons) v.visibility = View.VISIBLE
+        // до 1.8 скрытый режим делал плитки невидимыми — вернуть
+        for (t in listOf(tiles, tilesBottom)) if (t.visibility == View.INVISIBLE) t.visibility = View.VISIBLE
         modeSwitch.stealth = h
         touchpad.stealth = h
         swipePad.stealth = h
