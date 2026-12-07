@@ -504,7 +504,8 @@ class TouchpadView(ctx: Context) : View(ctx) {
         // палец стоит на месте — касание удерживается: круг «зажато»
         if (look != LOOK_MOUSE && single && still && fingers.size == 1) {
             // время события и uptimeMillis идут от одних часов
-            val from = 350L
+            // в «Ленте» ×2 включается позже (feedHoldMs) — круг «зажато» тогда же
+            val from = if (look == LOOK_FEED) engine?.feedHoldMs ?: 600L else 350L
             val hold = now - downAt
             if (hold > from) {
                 val k = ((hold - from) / 260f).coerceAtMost(1f)

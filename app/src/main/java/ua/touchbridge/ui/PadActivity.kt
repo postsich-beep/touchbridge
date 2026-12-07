@@ -527,6 +527,7 @@ class PadActivity : Base() {
         if (prefs.haptics) controller.vibrate(if (on) 40 else 18)
         // пока был скрыт, связь могла пропасть — теперь можно показать экраны подключения
         if (!on && Pad.state != Pad.St.CONNECTED) renderState()
+        if (!on && Pad.isConnected) checkScreenVersion()
     }
 
     /**
@@ -627,6 +628,31 @@ class PadActivity : Base() {
         infoUntil = android.os.SystemClock.uptimeMillis() + 5000
         renderStatus()
         main.postDelayed({ renderStatus() }, 5100)
+    }
+
+    /** Для какой сборки экрана уже сказали про старую версию (в этот раз). */
+    private var checkedScreenCode = -1
+
+    /**
+     * 1.8.1: на телефоне-экране старая Too-Touch — «Лента» там листает с паузой (экран читал себя перед каждым
+     * свайпом), а обновляется он реже пульта. Сказать: в строке состояния — каждый раз, окном — один раз на сборку
+     * (в скрытом режиме окна нет — скажем, когда пульт снова будет на виду).
+     */
+    private fun checkScreenVersion() {
+        val code = Pad.screenCode
+        if (code <= 0 || code >= Pad.FAST_FEED_SCREEN || checkedScreenCode == code) return
+        if (prefs.padHidden) return
+        checkedScreenCode = code
+        val text = tr(
+            "На телефоне с видео старая версия Too-Touch — «Лента» там листает с паузой. Откройте Too-Touch на том телефоне и обновите.",
+            "На телефоні з відео стара версія Too-Touch — «Стрічка» там гортає з паузою. Відкрийте Too-Touch на тому телефоні й оновіть.",
+            "The phone with the videos has an old version of Too-Touch, so Feed flips there with a pause. Open Too-Touch on that phone and update it.",
+        )
+        flashInfo(text)
+        val key = "old_screen_$code"
+        if (prefs.seen(key)) return
+        prefs.markSeen(key)
+        AlertDialog.Builder(this).setMessage(text).setPositiveButton(tr("Закрыть", "Закрити", "Close"), null).show()
     }
 
     /** «Выход» рвёт связь — с подтверждением, чтобы случайный тап не выбрасывал на экран поиска. */
@@ -815,6 +841,7 @@ class PadActivity : Base() {
                 immersive(true)
                 renderStatus()
                 refreshTiles()
+                checkScreenVersion()
                 if (previewOn) Pad.send(P.PREVIEW_CTL, Out().bool(true).f32(prefs.previewFps).done())
             }
             Pad.St.CONNECTING -> {

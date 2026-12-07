@@ -553,3 +553,4 @@ classic Bluetooth	クラシック Bluetooth
 just now	たった今
 today, {0}	今日 {0}
 yesterday, {0}	昨日 {0}
+The phone with the videos has an old version of Too-Touch, so Feed flips there with a pause. Open Too-Touch on that phone and update it.	動画を再生している端末の Too-Touch が古いバージョンのため、フィードの切り替えに間があきます。その端末で Too-Touch を開いて更新してください。

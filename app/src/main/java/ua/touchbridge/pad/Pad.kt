@@ -55,6 +55,14 @@ object Pad {
         private set
     @Volatile var screenName = ""
         private set
+    /**
+     * Сборка Too-Touch на экране (versionCode из рукопожатия; 0 — неизвестно). 1.8.1: экран старее
+     * [FAST_FEED_SCREEN] листает «Ленту» с паузой — пульт просит обновить и его.
+     */
+    @Volatile var screenCode = 0
+        private set
+    /** Первая сборка, где шаг «Ленты» на экране уходит сразу (1.8.1: экран не читает себя перед свайпом). */
+    const val FAST_FEED_SCREEN = 196
     @Volatile var screenId = ""
         private set
     @Volatile var kind = ""
@@ -221,6 +229,8 @@ object Pad {
         if (gen != generation) { conn.close(); return }
         screenId = id
         screenName = g.peer.name
+        screenCode = g.peer.appVersion
+        ua.touchbridge.core.Events.log("pad", "screen version", "code" to screenCode, "mine" to BuildConfig.VERSION_CODE)
         kind = conn.kind
         keys = g.keys
         val l = Link(conn, g.io, g.keys.padToScreen, g.keys.screenToPad, isPad = true, listener = listener)

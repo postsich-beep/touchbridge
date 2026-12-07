@@ -553,3 +553,4 @@ classic Bluetooth	经典蓝牙
 just now	刚刚
 today, {0}	今天 {0}
 yesterday, {0}	昨天 {0}
+The phone with the videos has an old version of Too-Touch, so Feed flips there with a pause. Open Too-Touch on that phone and update it.	播放视频的手机上 Too-Touch 版本较旧，所以那里的短视频翻页会停顿。请在那台手机上打开 Too-Touch 并更新。

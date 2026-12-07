@@ -553,3 +553,4 @@ classic Bluetooth	클래식 Bluetooth
 just now	방금
 today, {0}	오늘 {0}
 yesterday, {0}	어제 {0}
+The phone with the videos has an old version of Too-Touch, so Feed flips there with a pause. Open Too-Touch on that phone and update it.	영상이 나오는 휴대폰의 Too-Touch가 이전 버전이라 피드가 멈칫하며 넘어갑니다. 그 휴대폰에서 Too-Touch를 열고 업데이트하세요.

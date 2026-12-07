@@ -115,6 +115,38 @@ class FeedSensitivityTest {
         assertEquals(listOf<Int>(), g.n.notes)
     }
 
+    // 1.8.1 (консилиум): большой палец полежал 0,2–0,55 с и пошёл вверх — сразу шаг; ×2 на экране не включался
+    // (раньше ×2 включался с 0,35 с, и экран сначала снимал его, а уже потом листал).
+    @Test fun restingThumbThenSwipeIsJustAStep() {
+        for (rest in listOf(200L, 400L, 550L)) {
+            val g = Rig()
+            g.down(0, 200f, 400f)
+            var t = 16L
+            while (t < rest) { g.mv(t, 200f, 400.5f); t += 16 }
+            for (i in 1..8) g.mv(rest + i * 16L, 200f, 400f - i * 6f)
+            g.up(rest + 150, 200f, 352f)
+            assertEquals("$rest", listOf("step1"), g.events())
+        }
+    }
+
+    // Палец простоял 0,6 с — ×2, как и было; держим дальше — держится.
+    @Test fun holdStartsAtSixHundredMs() {
+        val g = Rig()
+        g.down(0, 200f, 400f)
+        g.s.advance(590)
+        assertEquals(listOf<String>(), g.events())
+        g.s.advance(610)
+        assertEquals(listOf("a0:5"), g.events())
+        g.up(2000, 200f, 400f)
+        assertEquals(listOf("a0:5", "a2:5"), g.events())
+    }
+
+    // Флаги касания: бит «призрак пальца» — прежний (старые экраны читают только его), бит «Ленты» — новый.
+    @Test fun touchFlagsKeepOldGhostBit() {
+        assertEquals(1, ua.touchbridge.core.TouchFlag.GHOST)
+        assertEquals(2, ua.touchbridge.core.TouchFlag.FEED)
+    }
+
     // Сводка шагов телефона-экрана: раз в N шагов, потом с нуля.
     @Test fun stepStatsSummaryEveryN() {
         val st = StepStats(every = 3)

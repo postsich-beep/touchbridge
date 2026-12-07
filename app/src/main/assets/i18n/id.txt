@@ -553,3 +553,4 @@ classic Bluetooth	Bluetooth klasik
 just now	baru saja
 today, {0}	hari ini, {0}
 yesterday, {0}	kemarin, {0}
+The phone with the videos has an old version of Too-Touch, so Feed flips there with a pause. Open Too-Touch on that phone and update it.	Ponsel dengan video memakai Too-Touch versi lama, jadi Feed di sana berganti dengan jeda. Buka Too-Touch di ponsel itu dan perbarui.

@@ -553,3 +553,4 @@ classic Bluetooth	Bluetooth cổ điển
 just now	vừa xong
 today, {0}	hôm nay, {0}
 yesterday, {0}	hôm qua, {0}
+The phone with the videos has an old version of Too-Touch, so Feed flips there with a pause. Open Too-Touch on that phone and update it.	Điện thoại phát video đang dùng Too-Touch bản cũ nên Bảng tin chuyển ở đó bị khựng. Hãy mở Too-Touch trên điện thoại đó và cập nhật.

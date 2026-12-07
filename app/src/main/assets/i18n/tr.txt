@@ -553,3 +553,4 @@ classic Bluetooth	klasik Bluetooth
 just now	az önce
 today, {0}	bugün, {0}
 yesterday, {0}	dün, {0}
+The phone with the videos has an old version of Too-Touch, so Feed flips there with a pause. Open Too-Touch on that phone and update it.	Videoların oynadığı telefonda Too-Touch'ın eski sürümü var, bu yüzden Akış orada duraksayarak geçiyor. O telefonda Too-Touch'ı açıp güncelleyin.

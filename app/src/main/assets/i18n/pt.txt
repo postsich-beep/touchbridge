@@ -553,3 +553,4 @@ classic Bluetooth	Bluetooth clássico
 just now	agora mesmo
 today, {0}	hoje, {0}
 yesterday, {0}	ontem, {0}
+The phone with the videos has an old version of Too-Touch, so Feed flips there with a pause. Open Too-Touch on that phone and update it.	O celular com os vídeos tem uma versão antiga do Too-Touch, por isso o Feed passa lá com uma pausa. Abra o Too-Touch nesse celular e atualize.

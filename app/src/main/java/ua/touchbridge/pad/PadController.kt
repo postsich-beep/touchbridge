@@ -25,8 +25,11 @@ interface Sink {
     fun flick(alongX: Boolean, d: Float, ms: Long, at: FloatArray?) {}
     val flicks: Boolean get() = false
     fun pinch(scale: Float)
-    /** Живое касание в долях экрана; ghost — не трогать курсор, показать «призрак пальца». */
-    fun direct(phase: Int, nx: Float, ny: Float, ghost: Boolean)
+    /**
+     * Живое касание в долях экрана; ghost — не трогать курсор, показать «призрак пальца»; feed (1.8.1) — касание
+     * «Ленты» (пауза, ×2): ленту не двигает, экран из-за него не сбрасывает подготовку к следующему шагу.
+     */
+    fun direct(phase: Int, nx: Float, ny: Float, ghost: Boolean, feed: Boolean = false)
     fun action(a: Act)
     /** Начало/конец одного события сенсора (t — его время): движения внутри него склеиваются в одну команду. */
     fun batch(on: Boolean, t: Long = 0L) {}
@@ -40,7 +43,7 @@ object NoSink : Sink {
     override fun drag(phase: Int, dx: Float, dy: Float) {}
     override fun scroll(phase: Int, dx: Float, dy: Float, at: FloatArray?) {}
     override fun pinch(scale: Float) {}
-    override fun direct(phase: Int, nx: Float, ny: Float, ghost: Boolean) {}
+    override fun direct(phase: Int, nx: Float, ny: Float, ghost: Boolean, feed: Boolean) {}
     override fun action(a: Act) {}
 }
 
@@ -110,11 +113,13 @@ class TbSink : Sink {
         Pad.send(P.FLICK, o.done())
     }
     override fun pinch(scale: Float) { flush(); Pad.send(P.PINCH, Out().f32(scale).done()) }
-    override fun direct(phase: Int, nx: Float, ny: Float, ghost: Boolean) {
+    override fun direct(phase: Int, nx: Float, ny: Float, ghost: Boolean, feed: Boolean) {
         if (phase == P.PH_MOVE && ghost) { put(P.TOUCH_ABS, nx, ny, false); return }
         flush()
         if (phase == P.PH_DOWN) lastT[P.TOUCH_ABS] = now
-        Pad.send(P.TOUCH_ABS, Out().u8(phase).f32(nx).f32(ny).u8(if (ghost) 1 else 0).done())
+        // флаги: 1 — «призрак пальца», 2 — касание «Ленты» (старые экраны читают только бит 1)
+        val flags = (if (ghost) ua.touchbridge.core.TouchFlag.GHOST else 0) or (if (feed) ua.touchbridge.core.TouchFlag.FEED else 0)
+        Pad.send(P.TOUCH_ABS, Out().u8(phase).f32(nx).f32(ny).u8(flags).done())
     }
     override fun action(a: Act) { flush(); Pad.send(P.ACTION, Out().str(a.id).done()) }
 }
@@ -239,10 +244,10 @@ class PadController(ctx: Context, private val prefs: Prefs, var sink: Sink, priv
                     // не у самого края: там полоса жеста «назад» MIUI
                     if (x > padSize()[0] / 2f) { touchX = 0.90f; touchY = 0.30f } else { touchX = 0.10f; touchY = 0.40f }
                 } else { touchX = 0.5f; touchY = 0.5f }
-                sink.direct(P.PH_DOWN, touchX, touchY, true)
+                sink.direct(P.PH_DOWN, touchX, touchY, true, feed = true)
             }
-            GestureEngine.P_CANCEL -> sink.direct(P.PH_CANCEL, touchX, touchY, true)
-            else -> sink.direct(P.PH_UP, touchX, touchY, true)
+            GestureEngine.P_CANCEL -> sink.direct(P.PH_CANCEL, touchX, touchY, true, feed = true)
+            else -> sink.direct(P.PH_UP, touchX, touchY, true, feed = true)
         }
     }
 

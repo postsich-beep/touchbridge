@@ -553,3 +553,4 @@ classic Bluetooth	Bluetooth แบบคลาสสิก
 just now	เมื่อสักครู่
 today, {0}	วันนี้ {0}
 yesterday, {0}	เมื่อวาน {0}
+The phone with the videos has an old version of Too-Touch, so Feed flips there with a pause. Open Too-Touch on that phone and update it.	โทรศัพท์ที่เปิดวิดีโอใช้ Too-Touch เวอร์ชันเก่า ฟีดจึงเลื่อนช้าเป็นจังหวะ เปิด Too-Touch บนโทรศัพท์เครื่องนั้นแล้วอัปเดต
