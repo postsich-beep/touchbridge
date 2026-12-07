@@ -54,11 +54,12 @@ import ua.touchbridge.ui.Ui.add
  * Правый верхний угол (1.1.11): ☀ «тусклый экран» телефона-экрана и 👁 «скрыть всё» — видны всегда, и в скрытом
  * режиме тоже (там всё остальное исчезает, касания и громкость работают).
  * 1.8: в скрытом режиме поверхность — весь экран пульта (кнопок там всё равно не видно), ☀ и 👁 лежат поверх
- * неё, по углам — тусклые уголки. В ③ свайп засчитывается и с плиток, и с переключателя (FeedCatchLayout).
+ * неё, по углам — тусклые уголки, свайп с ☀ / 👁 тоже идёт панели. В ③ свайп засчитывается и с плиток, и
+ * с переключателя (SwipeRelay).
  */
 class PadActivity : Base() {
     private val main = Handler(Looper.getMainLooper())
-    private lateinit var root: FrameLayout
+    private lateinit var root: CatchFrame
     private lateinit var connectBox: FrameLayout
     private lateinit var padBox: FeedCatchLayout
     private lateinit var statusName: TextView
@@ -123,7 +124,13 @@ class PadActivity : Base() {
         window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE)
         prefs.migrateOrientation(resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE)
         applyOrientation()
-        root = FrameLayout(this).apply { setBackgroundColor(C.BG) }
+        root = CatchFrame(this).apply { setBackgroundColor(C.BG) }
+        // скрытый режим: свайп, начатый на ☀ / 👁 (они поверх поверхности), — тоже свайп по панели
+        root.relay.target = { x, y ->
+            if (prefs.padHidden && corner.parent === root && root.relay.inside(corner, x, y))
+                listOf(touchpad, swipePad).firstOrNull { root.relay.inside(it, x, y) } ?: touchpad
+            else null
+        }
         connectBox = FrameLayout(this)
         padBox = buildPad()
         // сначала в окно, потом раскладка: в скрытом режиме ☀ и 👁 ложатся в root сразу над пультом
@@ -219,7 +226,9 @@ class PadActivity : Base() {
     private fun buildPad(): FeedCatchLayout {
         val box = FeedCatchLayout(this).apply { orientation = LinearLayout.VERTICAL; visibility = View.GONE }
         // ③ Лента: свайп с плиток, переключателя и строки сверху тоже листает (в «двух зонах» и скрытом — не нужно)
-        box.target = { if (mode == "feed" && !prefs.padHidden && Pad.isConnected) touchpad else null }
+        box.relay.target = { x, y ->
+            if (mode == "feed" && !prefs.padHidden && Pad.isConnected && !box.relay.inside(touchpad, x, y)) touchpad else null
+        }
         // строка состояния
         bar = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
         statusDot = View(this).apply { background = Ui.rounded(C.OK, 5f, this@PadActivity) }

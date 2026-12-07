@@ -41,8 +41,8 @@ class FeedSensitivityTest {
         while (t < 1500) { g.mv(t, 200f, 400f); t += 16 }
         // 0,05 dp/мс — медленнее, чем «быстрое движение» во время ×2 (8 dp за 150 мс)
         var y = 400f
-        while (t < 2600) { y -= 0.8f; g.mv(t, 200f, y); t += 16 }
-        g.up(2600, 200f, y)
+        while (t < 3200) { y -= 0.8f; g.mv(t, 200f, y); t += 16 }
+        g.up(3200, 200f, y)
         assertEquals(listOf("a0:5", "a3:5", "step1"), g.events())
         assertTrue(g.n.notes.toString(), GestureEngine.HOW_HOLD_FAR in g.n.notes)
     }
@@ -55,13 +55,13 @@ class FeedSensitivityTest {
             var t = 16L
             while (t < 1200) { g.mv(t, 200f, 400f); t += 16 }
             var x = 200f; var y = 400f
-            while (t < 2400) { x += dx * 0.8f; y += dy * 0.8f; g.mv(t, x, y); t += 16 }
-            g.up(2400, x, y)
+            while (t < 3200) { x += dx * 0.8f; y += dy * 0.8f; g.mv(t, x, y); t += 16 }
+            g.up(3200, x, y)
             assertEquals("$dx,$dy", listOf("a0:5", "a3:5", want), g.events())
         }
     }
 
-    // ×2 держат, палец сползает на 20 dp за 3 с — это не свайп (порог 36 dp), ×2 не сорван; в журнал — «вёл при ×2».
+    // ×2 держат, палец сползает на 20 dp за 3 с — это не свайп (36 dp за 1,5 с), ×2 не сорван; в журнал — «вёл при ×2».
     @Test fun holdCreepBelowFarIsNoStep() {
         val g = Rig()
         g.down(0, 200f, 400f)
@@ -72,6 +72,17 @@ class FeedSensitivityTest {
         g.up(4000, 200f, y)
         assertEquals(listOf("a0:5", "a2:5"), g.events())
         assertEquals(listOf(GestureEngine.NOTE_HOLD_MOVED), g.n.notes)
+    }
+
+    // ×2 держат минуту, палец за это время уполз на 60 dp (по 1 dp в секунду) — видео не листается.
+    @Test fun veryLongHoldCreepIsNoStep() {
+        val g = Rig()
+        g.down(0, 200f, 400f)
+        var t = 16L
+        var y = 400f
+        while (t < 60_000) { if (t > 1000) y -= 0.016f; g.mv(t, 200f, y); t += 16 }
+        g.up(60_000, 200f, y)
+        assertEquals(listOf("a0:5", "a2:5"), g.events())
     }
 
     // Обычный свайп — один шаг, в журнал «как»: вёл пальцем.

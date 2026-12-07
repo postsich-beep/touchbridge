@@ -62,7 +62,7 @@ interface GestureOut {
  *     шаг (следующее / предыдущее видео), как бы ни вёл палец: коротко, длинно, медленно, с края,
  *     по дуге. Дальше до отрыва палец ничего не делает. Вбок — только явное горизонтальное движение.
  *     Тап — пауза, два тапа — лайк, палец стоит — ×2, пока держите. Число пальцев не важно.
- *     После секунды ×2 шаг — от быстрого движения или (1.8) когда палец увели от точки удержания на 36 dp.
+ *     После секунды ×2 шаг — от быстрого движения или (1.8) когда палец увели на 36 dp за 1,5 с.
  *
  * Два пальца в ① и ②: короткий мазок — один шаг (FLICK; вбок — «Назад» / «Вперёд»), ведение дольше
  * 0,1 с — лента идёт за пальцами, отпустили на ходу — докручивается сама. Если второй палец лёг в
@@ -130,11 +130,13 @@ class GestureEngine(private val sched: Sched, private val out: GestureOut) {
     var feedHoldWinMs = 150L
     var feedHoldLockMs = 1000L
     /**
-     * ③ во время ×2 (1.8): палец увели от точки удержания так далеко — это свайп, даже медленный. Раньше после
+     * ③ во время ×2 (1.8): палец увели так далеко за feedHoldFarMs — это свайп, даже медленный. Раньше после
      * секунды удержания медленный свайп не листал совсем («свайп не срабатывает»); сползание пальца на ×2 —
-     * единицы dp (тест H1: 10 dp за 2 с), до этого порога ему далеко.
+     * единицы dp за секунды (тест H1: 10 dp за 2 с), до этого порога ему далеко.
      */
     var feedHoldFar = 36f
+    /** ③ ×2: этот путь нужно пройти за столько — сползание пальца за десятки секунд ×2 не срывает. */
+    var feedHoldFarMs = 1500L
 
     private enum class S {
         IDLE, ONE_PENDING, SECOND_PENDING, MOVING, LONG_DONE, DRAGGING,
@@ -170,6 +172,10 @@ class GestureEngine(private val sched: Sched, private val out: GestureOut) {
     /** ③: где палец был, когда началось удержание (×2). */
     private var holdX = 0f
     private var holdY = 0f
+    /** ③ ×2: откуда считать путь feedHoldFar (раз в feedHoldFarMs — заново). */
+    private var farX = 0f
+    private var farY = 0f
+    private var farT = 0L
     private var timer: Any? = null
 
     val isIdle: Boolean get() = state == S.IDLE
@@ -401,6 +407,7 @@ class GestureEngine(private val sched: Sched, private val out: GestureOut) {
         refX += nx - lastX; refY += ny - lastY
         chkX += nx - lastX; chkY += ny - lastY
         holdX += nx - lastX; holdY += ny - lastY
+        farX += nx - lastX; farY += ny - lastY
         lastX = nx; lastY = ny
     }
 
@@ -412,13 +419,14 @@ class GestureEngine(private val sched: Sched, private val out: GestureOut) {
         if (dist > feedMax) feedMax = dist
         if (state != S.F_PENDING && state != S.F_HOLD) return
         if (state == S.F_HOLD && t - downT > feedHoldLockMs) {
-            // далеко увели от точки удержания — свайп, как бы медленно ни вели
-            val gx = x - holdX; val gy = y - holdY
+            // далеко увели (за последние ~1,5 с) — свайп, даже медленный
+            val gx = x - farX; val gy = y - farY
             if (hypot(gx, gy) >= feedHoldFar) {
                 val gv = abs(gy) >= feedSlope * abs(gx)
                 fireStep(if (gv) (if (gy < 0) A_UP else A_DOWN) else (if (gx < 0) A_LEFT else A_RIGHT), HOW_HOLD_FAR)
                 return
             }
+            if (t - farT > feedHoldFarMs) { farX = x; farY = y; farT = t }
             if (t - refT > feedHoldWinMs) { refX = x; refY = y; refT = t; return }
             val hx = x - refX; val hy = y - refY
             val v = abs(hy) >= feedSlope * abs(hx)
@@ -449,6 +457,7 @@ class GestureEngine(private val sched: Sched, private val out: GestureOut) {
             state = S.F_HOLD
             refX = lastX; refY = lastY; refT = lastT
             holdX = lastX; holdY = lastY
+            farX = lastX; farY = lastY; farT = lastT
             out.feedback(FB_HEAVY)
             out.anchored(P_DOWN, A_HOLD, lastX, lastY)
         } else if (feedMax <= feedHoldSettle) {

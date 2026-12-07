@@ -22,7 +22,7 @@ import android.view.accessibility.AccessibilityNodeInfo
  * (с середины экрана, медленнее).
  *
  * 1.8: «что на экране до шага» — снимок, прочитанный в фоне, пока лента стояла (после прошлого шага и раз
- * в 2 с, пока лентой пользуются). Обход дерева — десятки и сотни мс; раньше он шёл перед каждым свайпом,
+ * в 1,5 с, пока лентой пользуются). Обход дерева — десятки и сотни мс; раньше он шёл перед каждым свайпом,
  * и свайп ждал. Снимок годится, пока экран не трогали (gen не менялся) и он не старше SNAP_MAX_AGE.
  * Снимок и всё вокруг него — только из главного потока; signature() можно звать из любого.
  */
@@ -37,55 +37,78 @@ class FeedCheck(private val svc: AccessibilityService) {
     var sawScroll = false
         private set
 
-    fun begin() { watching = true; sawScroll = false }
+    /** Скроллы раньше этого (uptime) не считаются: это хвост анимации прошлого шага. До arm() — никакие. */
+    private var countFrom = Long.MAX_VALUE
+
+    fun begin() { watching = true; sawScroll = false; countFrom = Long.MAX_VALUE }
+    /** Свайп шага отпущен: дальше скролл ленты — от него (а не докрутка предыдущего шага серии). */
+    fun arm(from: Long) { countFrom = from }
     fun end() { watching = false }
 
     // ---- снимок «что на экране» до шага (главный поток)
     private var snap: String? = null
     private var snapAt = 0L
     private var snapGen = -1
-    /** Меняется, когда картинка могла смениться: шаг, касание с пульта, смена приложения. */
+    /** Меняется, когда картинка могла смениться: шаг, касание с пульта, другое приложение на экране. */
     private var gen = 0
     private var reading = false
+    /** Приложение ленты (по последней прочитанной подписи): снимки в фоне читаются, только пока оно на экране. */
+    private var feedPkg: String? = null
+
+    /** Текущее «поколение» картинки — запомнить перед чтением экрана, сверить после. */
+    val generation: Int get() = gen
 
     /** Снимок для шага сейчас: null — нет свежего. */
     fun snapFor(now: Long): String? = snap?.takeIf { snapGen == gen && now - snapAt in 0L..SNAP_MAX_AGE }
 
-    /** Картинка сейчас сменится (или сменилась) — снимок больше не годится. */
+    /** Картинка сейчас сменится (или сменилась) — снимок больше не годится, начатое чтение — тоже. */
     fun invalidateSnap() { gen++; snap = null }
 
-    /** Готовый снимок (например, «после» проверки шага — лента уже стоит). */
-    fun setSnap(s: String?, at: Long) { if (s != null) { snap = s; snapAt = at; snapGen = gen } }
+    /** Подпись прочитана (до или после шага): запомнить, какое приложение — лента. */
+    fun notePkg(sig: String?) { if (sig != null) feedPkg = sig.substringBefore('|') }
 
-    /** Окно сменилось: другое приложение — снимок не годится (своё окно и окна того же приложения — годится). */
-    fun onWindow(pkg: String?) {
-        val mine = snap?.substringBefore('|') ?: return
-        if (pkg != null && pkg != mine && pkg != svc.packageName) invalidateSnap()
+    /** Готовый снимок («после» проверки, лента уже стоит): годится, только если с начала чтения картинку не трогали. */
+    fun setSnap(s: String?, at: Long, readGen: Int) {
+        if (s == null || readGen != gen) return
+        snap = s; snapAt = at; snapGen = gen
+        notePkg(s)
     }
 
-    /** Прочитать снимок в фоне; пока читали, картинка сменилась (gen другой) — выбросить. */
-    fun snapNow(bg: Handler, main: Handler, w: Int, h: Int) {
-        if (reading) return
+    /** Окно сменилось: другое приложение (не лента и не свои окна) — снимок и начатое чтение не годятся. */
+    fun onWindow(pkg: String?) {
+        if (pkg == null || pkg == svc.packageName || pkg == feedPkg) return
+        invalidateSnap()
+    }
+
+    /**
+     * Прочитать снимок в фоне. g — поколение картинки, когда чтение заказали: с тех пор картинка менялась —
+     * не читать; поменялась, пока читали, — выбросить. ok() — можно ли сейчас (не идёт ли шаг).
+     */
+    fun snapNow(bg: Handler?, main: Handler, w: Int, h: Int, g: Int, ok: () -> Boolean) {
+        if (bg == null || reading || g != gen || !ok()) return
         reading = true
-        val g = gen
         val t = SystemClock.uptimeMillis()
+        val only = feedPkg
         val posted = bg.post {
-            val s = try { signature(w, h) } catch (_: Exception) { null }
+            val s = try { signature(w, h, only) } catch (_: Exception) { null }
             main.post {
                 reading = false
-                if (g == gen && s != null) { snap = s; snapAt = t; snapGen = g }
+                if (s != null && g == gen && ok()) { snap = s; snapAt = t; snapGen = g }
             }
         }
         if (!posted) reading = false
     }
 
-    fun snapLater(bg: Handler, main: Handler, w: Int, h: Int, delayMs: Long) {
-        main.postDelayed({ snapNow(bg, main, w, h) }, delayMs)
+    /** То же через delayMs; поколение — на момент заказа. */
+    fun snapLater(bg: Handler?, main: Handler, w: Int, h: Int, delayMs: Long, ok: () -> Boolean) {
+        val g = gen
+        main.postDelayed({ snapNow(bg, main, w, h, g, ok) }, delayMs)
     }
 
     /** Событие скролла: большой элемент (≥ половины экрана) сдвинулся по вертикали — это и есть лента. */
     fun onEvent(e: AccessibilityEvent, screenH: Int) {
         if (!watching || e.eventType != AccessibilityEvent.TYPE_VIEW_SCROLLED) return
+        if (e.eventTime < countFrom) return
         if (Build.VERSION.SDK_INT >= 28 && e.scrollDeltaY == 0) return
         val src = try { e.source } catch (_: Exception) { null } ?: return
         val r = Rect()
@@ -97,9 +120,13 @@ class FeedCheck(private val svc: AccessibilityService) {
         pagerCls = src.className?.toString()
     }
 
-    /** «Что на экране»: видимые надписи без цифр. null — прочитать нельзя (тогда шаг не перепроверяем). */
-    fun signature(screenW: Int, screenH: Int): String? {
+    /**
+     * «Что на экране»: видимые надписи без цифр. null — прочитать нельзя (тогда шаг не перепроверяем).
+     * onlyPkg — читать, только если на экране это приложение (снимки в фоне не читают чужие приложения).
+     */
+    fun signature(screenW: Int, screenH: Int, onlyPkg: String? = null): String? {
         val root = try { svc.rootInActiveWindow } catch (_: Exception) { null } ?: return null
+        if (onlyPkg != null && root.packageName?.toString() != onlyPkg) return null
         val out = java.util.TreeSet<String>()
         val r = Rect()
         var n = 0
@@ -155,8 +182,8 @@ class FeedCheck(private val svc: AccessibilityService) {
 
     companion object {
         private const val MAX_NODES = 600
-        /** Снимок старше этого «до шага» не годится (обновляется раз в 2 с, пока лентой пользуются). */
-        private const val SNAP_MAX_AGE = 4500L
+        /** Снимок старше этого «до шага» не годится (обновляется раз в 1,5 с, пока лентой пользуются). */
+        private const val SNAP_MAX_AGE = 2600L
     }
 }
 

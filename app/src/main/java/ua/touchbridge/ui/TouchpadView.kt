@@ -333,8 +333,12 @@ class TouchpadView(ctx: Context) : View(ctx) {
         corner.alpha = STEALTH_ALPHA
         bracket(c, l, t, 1, 1, len, 0f); bracket(c, r, t, -1, 1, len, 0f)
         bracket(c, l, b, 1, -1, len, 0f); bracket(c, r, b, -1, -1, len, 0f)
-        postInvalidateDelayed(60_000L)
+        // одна перерисовка к началу следующей минуты (не цепочка от каждого кадра — касания тоже перерисовывают)
+        removeCallbacks(stealthTick)
+        postDelayed(stealthTick, 60_000L - SystemClock.uptimeMillis() % 60_000L + 50L)
     }
+
+    private val stealthTick = Runnable { invalidate() }
 
     override fun onDraw(c: Canvas) {
         if (stealth) { drawStealthMarks(c); return }

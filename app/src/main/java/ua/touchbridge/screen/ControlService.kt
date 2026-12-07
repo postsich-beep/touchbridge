@@ -227,6 +227,8 @@ class ControlService : AccessibilityService(), SharedPreferences.OnSharedPrefere
         ScreenHub.service = null
         try { unregisterReceiver(receiver) } catch (_: Exception) {}
         try { prefs.sp.unregisterOnSharedPreferenceChangeListener(this) } catch (_: Exception) {}
+        destroyed = true
+        stepToken++
         main.removeCallbacksAndMessages(null)
         sigThread?.quitSafely()
         sigThread = null
@@ -291,6 +293,8 @@ class ControlService : AccessibilityService(), SharedPreferences.OnSharedPrefere
         feed.invalidateSnap()
         feedActiveUntil = 0L
         main.removeCallbacks(snapTick)
+        main.removeCallbacks(snapOnce)
+        seriesBefore = null; seriesAct = null
         stepBusy = false
         overlay.finger(0f, 0f, false)
         overlay.keepAwake(false)
@@ -361,8 +365,9 @@ class ControlService : AccessibilityService(), SharedPreferences.OnSharedPrefere
 
     fun handle(s: ScreenServer.Session, type: Int, data: ByteArray) {
         val r = In(data)
-        // касание, прокрутка, ввод — картинка может смениться: снимок «до шага» ленты больше не годится
-        if (type in SNAP_BREAKERS) feed.invalidateSnap()
+        // касание, прокрутка, ввод — картинка может смениться: снимок «до шага» ленты больше не годится;
+        // прочитаем заново, когда касания стихнут
+        if (type in SNAP_BREAKERS) { feed.invalidateSnap(); snapSoon() }
         try {
             when (type) {
                 P.MOVE -> moveBy(r.f32(), r.f32())
@@ -532,7 +537,8 @@ class ControlService : AccessibilityService(), SharedPreferences.OnSharedPrefere
     // (обход дерева спецвозможностей TikTok — сотни узлов, каждый — запрос в чужое приложение), а следующий шаг
     // ждал, пока закончится проверка предыдущего (~0,65 с на шаг). Теперь: «что на экране до шага» берётся из
     // снимка, сделанного в фоне, пока лента стояла; свайп уходит сразу; следующий шаг — через STEP_GAP_MS после
-    // отпускания; проверка «сдвинулась ли лента» идёт в фоне и только для последнего шага серии.
+    // отпускания; проверка «сдвинулась ли лента» — для последнего шага серии, чтение «после» — в фоне. Серию
+    // в одну сторону проверяет её последний шаг по снимку до первого: не сдвинулось ничего — запасной путь.
 
     private class Step(val a: Act, val at: Long)
     private val steps = ArrayDeque<Step>()
@@ -548,6 +554,11 @@ class ControlService : AccessibilityService(), SharedPreferences.OnSharedPrefere
     private var stepToken = 0
     /** Когда система доиграла последний свайп шага (uptime). */
     private var lastStepDoneAt = -100_000L
+    /** Серия быстрых шагов в одну сторону: снимок до её первого шага и её направление. */
+    private var seriesBefore: String? = null
+    private var seriesAct: Act? = null
+    /** Служба остановлена: ответы фонового чтения больше ничего не делают. */
+    private var destroyed = false
 
     /**
      * Новый шаг: встречный гасит последний в очереди, больше трёх не копим. Тот же шаг второй раз быстрее
@@ -570,23 +581,36 @@ class ControlService : AccessibilityService(), SharedPreferences.OnSharedPrefere
     /** Фоновый поток чтения экрана: обход дерева спецвозможностей не держит службу (касания, шаги, связь). */
     private var sigThread: android.os.HandlerThread? = null
     private var sigHandler: Handler? = null
-    private val sig: Handler
-        get() = sigHandler ?: android.os.HandlerThread("feed-sig").let { t ->
-            t.start()
+    private val sig: Handler?
+        get() {
+            if (destroyed) return null
+            sigHandler?.let { return it }
+            val t = android.os.HandlerThread("feed-sig").apply { start() }
             sigThread = t
-            Handler(t.looper).also { sigHandler = it }
+            return Handler(t.looper).also { sigHandler = it }
         }
 
-    /** Лента в работе (шаг был недавно): пока так, снимок «что на экране» обновляется в фоне. */
+    /** Снимок «что на экране» можно читать: служба жива, шаг не идёт и не ждёт. */
+    private val snapOk: () -> Boolean = { !destroyed && !stepBusy && steps.isEmpty() }
+
+    /** Лента в работе (шаг был недавно): пока так, снимок обновляется в фоне. */
     private var feedActiveUntil = 0L
     private val snapTick = object : Runnable {
         override fun run() {
             val now = SystemClock.uptimeMillis()
-            if (now > feedActiveUntil) return
-            // во время шага и его проверки экран едет — снимок сделает сама проверка
-            if (!stepBusy && steps.isEmpty() && now - lastStepDoneAt > STEP_CHECK_MS + 200) feed.snapNow(sig, main, size[0], size[1])
+            if (destroyed || now > feedActiveUntil) return
+            // сразу после шага экран ещё едет — снимок сделает сама проверка
+            if (now - lastStepDoneAt > STEP_CHECK_MS + 200) feed.snapNow(sig, main, size[0], size[1], feed.generation, snapOk)
             main.postDelayed(this, SNAP_EVERY_MS)
         }
+    }
+    /** Касание с пульта (пауза, ×2…) сбросило снимок — прочитать заново, когда всё успокоится. */
+    private val snapOnce = Runnable { feed.snapNow(sig, main, size[0], size[1], feed.generation, snapOk) }
+
+    private fun snapSoon() {
+        if (SystemClock.uptimeMillis() > feedActiveUntil) return
+        main.removeCallbacks(snapOnce)
+        main.postDelayed(snapOnce, SNAP_SOON_MS)
     }
 
     private fun runStep() {
@@ -602,32 +626,43 @@ class ControlService : AccessibilityService(), SharedPreferences.OnSharedPrefere
         val now = SystemClock.uptimeMillis()
         val vertical = a == Act.SWIPE_UP || a == Act.SWIPE_DOWN
         // «что на экране до шага» — для проверки вверх/вниз (фото-карусель, реклама — см. FeedCheck):
-        // свежий снимок из фона — свайп не ждёт; снимка нет и это не серия — прочитать сейчас, как до 1.8;
-        // в серии быстрых шагов проверка не нужна — человек и так листает дальше
+        // свежий снимок из фона — свайп не ждёт; снимка нет и это не серия — прочитать сейчас, как до 1.8
         var pre = StepStats.PRE_NONE
-        var sigMs = 0L
+        var readMs = 0L
         val before: String? = if (!vertical) null else feed.snapFor(now)?.also { pre = StepStats.PRE_SNAP }
             ?: if (now - lastStepDoneAt > SERIES_MS) {
                 pre = StepStats.PRE_SYNC
-                try { feed.signature(size[0], size[1]) } catch (_: Exception) { null }.also { sigMs = SystemClock.uptimeMillis() - now }
+                try { feed.signature(size[0], size[1]) } catch (_: Exception) { null }.also { readMs = SystemClock.uptimeMillis() - now }
             } else null
+        feed.notePkg(before)
+        // серия в одну сторону: её проверит последний шаг — по снимку до первого; сменили сторону — серия кончилась
+        // (вверх и сразу вниз вернули бы ту же картинку — «не сдвинулось» было бы ложным)
+        val checkBefore: String? = when {
+            !vertical -> { seriesBefore = null; seriesAct = null; null }
+            before != null -> { seriesBefore = before; seriesAct = a; before }
+            seriesAct == a -> seriesBefore
+            else -> { seriesBefore = null; seriesAct = null; null }
+        }
         // экран сейчас поедет: снимок до шага больше не годится
         feed.invalidateSnap()
+        main.removeCallbacks(snapOnce)
         if (vertical) feed.begin()
         feedActiveUntil = now + FEED_ACTIVE_MS
         main.removeCallbacks(snapTick)
         main.postDelayed(snapTick, SNAP_EVERY_MS)
         val wait = now - s.at
-        stepStats.step(wait, pre, sigMs)?.let { ua.touchbridge.core.Events.log("feed", "screen steps", *it.toTypedArray()) }
-        if (wait > SLOW_LOG_MS || sigMs > SLOW_LOG_MS) ua.touchbridge.core.Events.log("feed", "screen slow step", "wait_ms" to wait, "read_ms" to sigMs, "pre" to StepStats.preName(pre))
+        stepStats.step(wait, pre, readMs)?.let { ua.touchbridge.core.Events.log("feed", "screen steps", *it.toTypedArray()) }
+        if (wait > SLOW_LOG_MS || readMs > SLOW_LOG_MS) ua.touchbridge.core.Events.log("feed", "screen slow step", "wait_ms" to wait, "read_ms" to readMs, "pre" to StepStats.preName(pre))
         val done: () -> Unit = {
-            if (my == stepToken) {
+            if (my == stepToken && !destroyed) {
                 main.removeCallbacks(stepNext)
                 lastStepDoneAt = SystemClock.uptimeMillis()
+                // скроллы ленты считаем с этого момента: раньше — докрутка прошлого шага серии
+                if (vertical) feed.arm(lastStepDoneAt + 30)
                 // следующий шаг — почти сразу; проверка этого идёт сама по себе и очередь не держит
                 main.postDelayed(stepNext, STEP_GAP_MS)
-                if (vertical) main.postDelayed({ checkStep(a, before, my) }, STEP_CHECK_MS)
-                else feed.snapLater(sig, main, size[0], size[1], STEP_CHECK_MS)
+                if (vertical) main.postDelayed({ checkStep(a, checkBefore, my) }, STEP_CHECK_MS)
+                else feed.snapLater(sig, main, size[0], size[1], STEP_CHECK_MS, snapOk)
             }
         }
         when (a) {
@@ -639,26 +674,31 @@ class ControlService : AccessibilityService(), SharedPreferences.OnSharedPrefere
     }
 
     /**
-     * Через ~0,4 с после шага: лента сдвинулась? Проверяется только последний шаг: пошёл новый — этот уже не важен.
+     * Через ~0,4 с после шага: лента сдвинулась? Проверяется последний шаг серии: пошёл новый — этот уже не важен.
      * Нет — попросить ленту саму, иначе свайп из другого места. Чтение экрана — в фоне.
      */
     private fun checkStep(a: Act, before: String?, my: Int) {
+        if (destroyed) return
         if (my != stepToken || stepBusy) { stepStats.result(StepStats.RES_SKIP); return }
         if (feed.sawScroll || before == null) {
             stepStats.result(if (feed.sawScroll) StepStats.RES_SCROLL else StepStats.RES_UNCHECKED)
             feed.end()
             // лента встала — снимок для следующего шага
-            feed.snapLater(sig, main, size[0], size[1], 150)
+            feed.snapLater(sig, main, size[0], size[1], 150, snapOk)
             return
         }
+        val bg = sig ?: return
         val w = size[0]; val h = size[1]
-        sig.post {
+        val g = feed.generation
+        val t = SystemClock.uptimeMillis()
+        bg.post {
             val after = try { feed.signature(w, h) } catch (_: Exception) { null }
-            main.post { try { afterCheck(a, before, after, my) } catch (_: Exception) { feed.end() } }
+            main.post { try { afterCheck(a, before, after, my, g, t) } catch (_: Exception) { feed.end() } }
         }
     }
 
-    private fun afterCheck(a: Act, before: String, after: String?, my: Int) {
+    private fun afterCheck(a: Act, before: String, after: String?, my: Int, readGen: Int, readAt: Long) {
+        if (destroyed) return
         // пока читали экран, пошёл новый шаг — проверять нечего
         if (my != stepToken || stepBusy) { stepStats.result(StepStats.RES_SKIP); return }
         val moved = FeedText.moved(before, after, feed.sawScroll)
@@ -666,18 +706,20 @@ class ControlService : AccessibilityService(), SharedPreferences.OnSharedPrefere
         if (moved) {
             stepStats.result(StepStats.RES_TEXT)
             // «после» прочитано, когда лента уже стояла, — это и есть снимок для следующего шага
-            feed.setSnap(after, SystemClock.uptimeMillis())
+            feed.setSnap(after, readAt, readGen)
             return
         }
         // не сдвинулась (карусель, реклама): запасной путь; пока он идёт, новые шаги ждут в очереди
+        seriesBefore = null; seriesAct = null
         stepBusy = true
         val up = a == Act.SWIPE_UP
         if (feed.scrollPager(up, size[1])) {
             stepStats.result(StepStats.RES_PAGER)
             ua.touchbridge.core.Events.log("feed", "screen retry", "how" to "pager")
+            feed.invalidateSnap()
             main.removeCallbacks(stepNext)
             main.postDelayed(stepNext, STEP_GAP_MS + 200)
-            feed.snapLater(sig, main, size[0], size[1], STEP_CHECK_MS + 200)
+            feed.snapLater(sig, main, size[0], size[1], STEP_CHECK_MS + 250, snapOk)
             return
         }
         stepStats.result(StepStats.RES_SWIPE2)
@@ -685,11 +727,11 @@ class ControlService : AccessibilityService(), SharedPreferences.OnSharedPrefere
         val w = size[0].toFloat(); val h = size[1].toFloat()
         val next = ++stepToken
         val done: () -> Unit = {
-            if (next == stepToken) {
+            if (next == stepToken && !destroyed) {
                 main.removeCallbacks(stepNext)
                 lastStepDoneAt = SystemClock.uptimeMillis()
                 main.postDelayed(stepNext, STEP_GAP_MS)
-                feed.snapLater(sig, main, size[0], size[1], STEP_CHECK_MS)
+                feed.snapLater(sig, main, size[0], size[1], STEP_CHECK_MS, snapOk)
             }
         }
         main.removeCallbacks(stepNext)
@@ -737,7 +779,7 @@ class ControlService : AccessibilityService(), SharedPreferences.OnSharedPrefere
         val w = size[0].toFloat()
         val h = size[1].toFloat()
         // действие может сменить картинку — снимок «до шага» ленты больше не годится (шаги делают это сами)
-        if (a !in SNAP_QUIET_ACTS) feed.invalidateSnap()
+        if (a !in SNAP_QUIET_ACTS) { feed.invalidateSnap(); snapSoon() }
         if (a.minSdk > Build.VERSION.SDK_INT) {
             toast(s, needAndroid(when (a.minSdk) { 24 -> 7; 26 -> 8; 28 -> 9; 30 -> 11; else -> a.minSdk }))
             return
@@ -878,9 +920,11 @@ class ControlService : AccessibilityService(), SharedPreferences.OnSharedPrefere
         private const val STEP_SWIPE_MS = 120L
         /** Шаг позже этого после предыдущего — не серия: «до шага» можно прочитать и сейчас. */
         private const val SERIES_MS = 1200L
-        /** Снимок «что на экране» в фоне: как часто, пока лента в работе, и сколько он годится. */
-        private const val SNAP_EVERY_MS = 2000L
-        private const val FEED_ACTIVE_MS = 180_000L
+        /** Снимок «что на экране» в фоне: как часто и сколько после последнего шага (лента в работе). */
+        private const val SNAP_EVERY_MS = 1500L
+        private const val FEED_ACTIVE_MS = 120_000L
+        /** Касание с пульта сбросило снимок — прочитать заново через столько тишины. */
+        private const val SNAP_SOON_MS = 450L
         /** Шаг ждал или читал экран дольше этого — отдельной строкой в журнал. */
         private const val SLOW_LOG_MS = 200L
         /** Команды пульта, после которых картинка может смениться: снимок «до шага» ленты сбрасывается. */
