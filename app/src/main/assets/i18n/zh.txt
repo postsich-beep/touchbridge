@@ -211,7 +211,6 @@ Make the phone's screen as dim as possible (gestures still work); again — brig
 Make this device the remote	将此设备设为遥控器
 Make this device the screen	将这台设备用作屏幕
 Make this device the touchpad	将这台设备用作触控板
-Make visible (2 min)	设为可见（2 分钟）
 Make visible (5 min)	设为可见（5 分钟）
 Medium	中
 Microphone error	麦克风错误
@@ -400,7 +399,6 @@ Tap to customize	点按即可自定义
 Tap to forget	点按即可移除
 Tap to update. Settings are kept	点按即可更新，设置将保留
 Tap — home, up — recents, down — notifications. Off: a stray touch won't throw you out of the app	点按 — 主屏幕，上滑 — 最近任务，下滑 — 通知。关闭后：误触不会让您退出应用
-Tap “Make visible” below	点按下方的“设为可见”
 Text	文字
 Text for the computer	发送到电脑的文字
 Text on the screen	向屏幕输入文字

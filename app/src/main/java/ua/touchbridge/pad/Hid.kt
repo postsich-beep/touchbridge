@@ -154,7 +154,7 @@ class Hid(private val ctx: Context, private val cb: Listener, val le: Boolean) {
     val supported: Boolean get() = Build.VERSION.SDK_INT >= 28
     @Volatile private var running = false
 
-    /** Bluetooth включили или выключили, пока экран открыт; компьютер сопрягся или забыт. */
+    /** Bluetooth включили или выключили, пока экран открыт; компьютер сопрягся или забыт; сменилась видимость. */
     private val receiver = object : BroadcastReceiver() {
         override fun onReceive(c: Context, i: Intent) {
             when (i.action) {
@@ -163,6 +163,8 @@ class Hid(private val ctx: Context, private val cb: Listener, val le: Boolean) {
                     BluetoothAdapter.STATE_ON -> if (running) { main.removeCallbacks(restart); main.postDelayed(restart, ON_DELAY_MS) }
                     BluetoothAdapter.STATE_TURNING_OFF, BluetoothAdapter.STATE_OFF -> if (running) { halt(); events.error(HidLe.OFF) }
                 }
+                // классический способ (1.8): телефон стал видимым или видимость кончилась — строка этапа и кнопка на экране
+                BluetoothAdapter.ACTION_SCAN_MODE_CHANGED -> if (running) events.state()
                 BluetoothDevice.ACTION_BOND_STATE_CHANGED -> {
                     @Suppress("DEPRECATION")
                     val d: BluetoothDevice = (if (Build.VERSION.SDK_INT >= 33) i.getParcelableExtra(BluetoothDevice.EXTRA_DEVICE, BluetoothDevice::class.java)
@@ -194,6 +196,7 @@ class Hid(private val ctx: Context, private val cb: Listener, val le: Boolean) {
             val f = IntentFilter().apply {
                 addAction(BluetoothAdapter.ACTION_STATE_CHANGED)
                 addAction(BluetoothDevice.ACTION_BOND_STATE_CHANGED)
+                if (!le) addAction(BluetoothAdapter.ACTION_SCAN_MODE_CHANGED)
             }
             if (Build.VERSION.SDK_INT >= 33) ctx.registerReceiver(receiver, f, Context.RECEIVER_EXPORTED) else ctx.registerReceiver(receiver, f)
             listening = true

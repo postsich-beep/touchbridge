@@ -211,7 +211,6 @@ Make the phone's screen as dim as possible (gestures still work); again — brig
 Make this device the remote	이 기기를 리모컨으로 만들기
 Make this device the screen	이 기기를 화면으로 사용
 Make this device the touchpad	이 기기를 터치패드로 사용
-Make visible (2 min)	검색 허용(2분)
 Make visible (5 min)	검색 허용(5분)
 Medium	보통
 Microphone error	마이크 오류
@@ -400,7 +399,6 @@ Tap to customize	탭하여 맞춤설정
 Tap to forget	탭하여 삭제
 Tap to update. Settings are kept	탭하여 업데이트하세요. 설정은 유지됩니다
 Tap — home, up — recents, down — notifications. Off: a stray touch won't throw you out of the app	탭 — 홈, 위로 — 최근 앱, 아래로 — 알림. 끄면: 실수로 터치해도 앱에서 나가지 않습니다
-Tap “Make visible” below	아래의 “검색 허용”을 탭하세요
 Text	텍스트
 Text for the computer	컴퓨터로 보낼 텍스트
 Text on the screen	화면에 텍스트 입력

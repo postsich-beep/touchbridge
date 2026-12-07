@@ -211,7 +211,6 @@ Make the phone's screen as dim as possible (gestures still work); again — brig
 Make this device the remote	Faire de cet appareil la télécommande
 Make this device the screen	Utiliser cet appareil comme écran
 Make this device the touchpad	Utiliser cet appareil comme pavé tactile
-Make visible (2 min)	Rendre visible (2 min)
 Make visible (5 min)	Rendre visible (5 min)
 Medium	Moyen
 Microphone error	Erreur du micro
@@ -400,7 +399,6 @@ Tap to customize	Appuyez pour personnaliser
 Tap to forget	Appuyez pour oublier
 Tap to update. Settings are kept	Appuyez pour mettre à jour. Vos paramètres sont conservés
 Tap — home, up — recents, down — notifications. Off: a stray touch won't throw you out of the app	Appui — accueil, haut — récents, bas — notifications. Désactivé : un contact accidentel ne vous fera pas quitter l'appli
-Tap “Make visible” below	Touchez « Rendre visible » ci-dessous
 Text	Texte
 Text for the computer	Texte pour l'ordinateur
 Text on the screen	Texte à l'écran

@@ -211,7 +211,6 @@ Make the phone's screen as dim as possible (gestures still work); again — brig
 Make this device the remote	Dieses Gerät zur Fernbedienung machen
 Make this device the screen	Dieses Gerät als Bildschirm nutzen
 Make this device the touchpad	Dieses Gerät als Touchpad nutzen
-Make visible (2 min)	Sichtbar machen (2 Min.)
 Make visible (5 min)	Sichtbar machen (5 Min.)
 Medium	Mittel
 Microphone error	Mikrofonfehler
@@ -400,7 +399,6 @@ Tap to customize	Zum Anpassen tippen
 Tap to forget	Zum Entfernen tippen
 Tap to update. Settings are kept	Zum Aktualisieren tippen. Einstellungen bleiben erhalten
 Tap — home, up — recents, down — notifications. Off: a stray touch won't throw you out of the app	Tippen – Startbildschirm, hoch – letzte Apps, runter – Benachrichtigungen. Aus: Eine versehentliche Berührung wirft Sie nicht aus der App
-Tap “Make visible” below	Tippe unten auf „Sichtbar machen“
 Text	Text
 Text for the computer	Text für den Computer
 Text on the screen	Text auf dem Bildschirm

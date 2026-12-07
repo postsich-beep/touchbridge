@@ -211,7 +211,6 @@ Make the phone's screen as dim as possible (gestures still work); again — brig
 Make this device the remote	この端末をリモコンにする
 Make this device the screen	この端末を画面にする
 Make this device the touchpad	この端末をタッチパッドにする
-Make visible (2 min)	検出可能にする（2分）
 Make visible (5 min)	検出可能にする（5分）
 Medium	中
 Microphone error	マイクのエラー
@@ -400,7 +399,6 @@ Tap to customize	タップしてカスタマイズ
 Tap to forget	タップして削除
 Tap to update. Settings are kept	タップして更新。設定はそのまま引き継がれます
 Tap — home, up — recents, down — notifications. Off: a stray touch won't throw you out of the app	タップ — ホーム、上 — 履歴、下 — 通知。オフ：誤って触れてもアプリから抜けません
-Tap “Make visible” below	下の「検出可能にする」をタップ
 Text	テキスト
 Text for the computer	パソコンに送るテキスト
 Text on the screen	画面のテキスト

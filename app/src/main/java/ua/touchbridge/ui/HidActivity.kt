@@ -37,6 +37,7 @@ import ua.touchbridge.pad.KnownHosts
 import ua.touchbridge.pad.Sched
 import ua.touchbridge.pad.Speech
 import ua.touchbridge.pad.TrackEngine
+import ua.touchbridge.pad.VisibleAsk
 import ua.touchbridge.store.Pro
 import ua.touchbridge.ui.Ui.add
 
@@ -75,6 +76,13 @@ class HidActivity : Base(), Hid.Listener, HidTrack.Ui {
     /** Кнопки внизу, которые требуют Pro (метка «Pro» без него — см. applySettings). */
     private var proKeys: List<Pair<View, FreePro.F>> = emptyList()
     private val proListener: () -> Unit = { applySettings(); render() }
+    /** Классический способ (1.8): экран сам просит Android сделать телефон видимым — без шага на телефоне. */
+    private val vis = VisibleAsk()
+    /** На экране шаги первого подключения классическим способом, профиль мыши готов: телефону нужно быть видимым. */
+    private var needVisible = false
+    /** Экран на переднем плане (окно Android можно открыть только поверх видимого экрана). */
+    private var resumedNow = false
+    private val visCheck = Runnable { maybeAskVisible() }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -173,6 +181,7 @@ class HidActivity : Base(), Hid.Listener, HidTrack.Ui {
     override fun onStart() {
         super.onStart()
         openedAt = android.os.SystemClock.uptimeMillis()
+        vis.opened()
         Pro.listen(proListener)
         ProGate.noticeTrialEnd(this)
         applySettings()
@@ -228,6 +237,19 @@ class HidActivity : Base(), Hid.Listener, HidTrack.Ui {
     }
     private var permDenied = false
     private var askedPerm = false
+
+    override fun onResume() {
+        super.onResume()
+        resumedNow = true
+        // вернулись на экран (или закрылось окно Android) — может, пора спросить видимость
+        main.post(visCheck)
+    }
+
+    override fun onPause() {
+        resumedNow = false
+        main.removeCallbacks(visCheck)
+        super.onPause()
+    }
 
     override fun onStop() {
         super.onStop()
@@ -364,6 +386,7 @@ class HidActivity : Base(), Hid.Listener, HidTrack.Ui {
     }
 
     private fun renderNow() {
+        needVisible = false
         val h = hid ?: return
         val host = h.host
         val pro = Pro.unlocked
@@ -491,7 +514,8 @@ class HidActivity : Base(), Hid.Listener, HidTrack.Ui {
             chipButton(osName(o), primary = o == shown) { prefs.compOs = o; applySettings(); render() }
         }.toTypedArray()), 6f)
         var n = 0
-        if (!h.le) connectBox.add(step(++n, tr("Нажмите «Сделать видимым» ниже", "Натисніть «Зробити видимим» нижче", "Tap “Make visible” below")), 6f)
+        // 1.8: шага «Нажмите «Сделать видимым»» больше нет — классический способ сам просит Android (VisibleAsk)
+        needVisible = !h.le && h.registered
         connectBox.add(step(++n, osStep(shown)), 6f)
         connectBox.add(step(++n, trf("В списке выберите «{0}»", "У списку виберіть «{0}»", "Pick “{0}” in the list", name)), 6f)
         connectBox.add(step(++n, tr("Подтвердите запрос на компьютере и на телефоне (на телефоне он может быть в уведомлениях)",
@@ -507,8 +531,9 @@ class HidActivity : Base(), Hid.Listener, HidTrack.Ui {
             "Next time the computer connects by itself — just open the app."), 13f, C.DIM), 6f)
 
         val row = ArrayList<View>()
-        if (!h.le) row.add(chipButton(tr("Сделать видимым (2 мин)", "Зробити видимим (2 хв)", "Make visible (2 min)"), primary = true) {
-            try { startActivity(Intent(BluetoothAdapter.ACTION_REQUEST_DISCOVERABLE).putExtra(BluetoothAdapter.EXTRA_DISCOVERABLE_DURATION, 120)) } catch (_: Exception) {}
+        // кнопка — только если сами уже спрашивали, а телефон не виден (отказ или видимость кончилась)
+        if (vis.showButton(needVisible, h.visible)) row.add(chipButton(tr("Сделать видимым (5 мин)", "Зробити видимим (5 хв)", "Make visible (5 min)"), primary = true) {
+            askVisible(auto = false)
         })
         row.add(chipButton(tr("Не появляется?", "Не з'являється?", "Not showing up?")) { troubleSheet() })
         if (!h.le) {
@@ -524,6 +549,41 @@ class HidActivity : Base(), Hid.Listener, HidTrack.Ui {
         connectBox.add(chips(*row.toTypedArray()), 10f)
         hostsSection(h)
         connectBox.add(roleRow(), 14f)
+        if (needVisible) { main.removeCallbacks(visCheck); main.post(visCheck) }
+    }
+
+    /** Классический способ: шаги на экране, телефон не виден — сами просим Android (не чаще, чем решит [VisibleAsk]). */
+    private fun maybeAskVisible() {
+        val h = hid ?: return
+        if (!resumedNow || isFinishing || h.le) return
+        if (!needVisible || h.host != null || h.connectingTo != null || lastError != null || !Bt.isOn(this)) return
+        if (vis.shouldAuto(true, h.visible, android.os.SystemClock.uptimeMillis())) askVisible(auto = true)
+    }
+
+    /** Окно Android «Сделать телефон видимым для других устройств Bluetooth?» на [VisibleAsk.DURATION_S] секунд. */
+    @Suppress("DEPRECATION")
+    private fun askVisible(auto: Boolean) {
+        vis.asking(android.os.SystemClock.uptimeMillis(), auto)
+        ua.touchbridge.core.Events.log("hid", "ask visible", "auto" to auto, "s" to VisibleAsk.DURATION_S, "n" to vis.autos)
+        try {
+            startActivityForResult(Intent(BluetoothAdapter.ACTION_REQUEST_DISCOVERABLE)
+                .putExtra(BluetoothAdapter.EXTRA_DISCOVERABLE_DURATION, VisibleAsk.DURATION_S), REQ_VISIBLE)
+        } catch (e: Exception) {
+            ua.touchbridge.core.Events.log("hid", "ask visible failed", "error" to e.javaClass.simpleName)
+            vis.answered(false)
+        }
+        render()
+    }
+
+    @Suppress("OVERRIDE_DEPRECATION", "DEPRECATION")
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode != REQ_VISIBLE) return
+        // разрешили — в ответе число секунд видимости; отказали — RESULT_CANCELED
+        val allowed = resultCode != RESULT_CANCELED
+        vis.answered(allowed)
+        ua.touchbridge.core.Events.log("hid", "visible answer", "allowed" to allowed, "s" to (if (allowed) resultCode else null))
+        render()
     }
 
     /** Строка этапа: что происходит прямо сейчас — простыми словами. */
@@ -916,6 +976,8 @@ class HidActivity : Base(), Hid.Listener, HidTrack.Ui {
 
         /** Ошибка «нет разрешения Устройства поблизости» (своя, не от канала). */
         private const val PERM = "perm"
+        /** Запрос видимости телефона (классический способ). */
+        private const val REQ_VISIBLE = 3
         /** Android 12+: просим и «поиск» (та же группа «Устройства поблизости», отдельного окна нет) — нужен для окна сопряжения. */
         private val SCAN = Build.VERSION.SDK_INT >= 31
 
