@@ -825,14 +825,47 @@ class ControlService : AccessibilityService(), SharedPreferences.OnSharedPrefere
 
     private fun volume(dir: Int) {
         val am = getSystemService(Context.AUDIO_SERVICE) as AudioManager
+        val before = am.getStreamVolume(AudioManager.STREAM_MUSIC)
+        val muted = Build.VERSION.SDK_INT >= 23 && am.isStreamMute(AudioManager.STREAM_MUSIC)
         am.adjustStreamVolume(AudioManager.STREAM_MUSIC, dir, AudioManager.FLAG_SHOW_UI)
+        // громче на максимуме и тише на нуле ничего не меняют — это не отказ системы
+        val max = am.getStreamMaxVolume(AudioManager.STREAM_MUSIC)
+        val expect = !muted && ((dir == AudioManager.ADJUST_RAISE && before < max) || (dir == AudioManager.ADJUST_LOWER && before > 0))
+        if (expect) checkVolume(am, if (dir == AudioManager.ADJUST_RAISE) "up" else "down", before, muted)
     }
 
     @Suppress("DEPRECATION")
     private fun toggleMute() {
         val am = getSystemService(Context.AUDIO_SERVICE) as AudioManager
+        val before = am.getStreamVolume(AudioManager.STREAM_MUSIC)
+        val muted = Build.VERSION.SDK_INT >= 23 && am.isStreamMute(AudioManager.STREAM_MUSIC)
         if (Build.VERSION.SDK_INT >= 23) am.adjustStreamVolume(AudioManager.STREAM_MUSIC, AudioManager.ADJUST_TOGGLE_MUTE, AudioManager.FLAG_SHOW_UI)
         else am.setStreamMute(AudioManager.STREAM_MUSIC, am.getStreamVolume(AudioManager.STREAM_MUSIC) > 0)
+        if (Build.VERSION.SDK_INT >= 23) checkVolume(am, "mute", before, muted)
+    }
+
+    /** Когда последний раз писали в журнал, что громкость не изменилась (не чаще раза в [VOL_LOG_MS]). */
+    private var volIgnoredAt = 0L
+
+    /**
+     * Журнал (1.8): Android 17 молча игнорирует смену громкости из фона, если у приложения нет видимого окна или
+     * фоновой службы (Background audio hardening; служба спецвозможностей в исключениях не названа). Через 150 мс
+     * сверяем громкость: не изменилась — строка «volume ignored» с версией Android. По журналам с телефонов решим,
+     * нужна ли «Экрану» своя фоновая служба (см. docs/android17-volume.md). Поведение не меняется.
+     */
+    private fun checkVolume(am: AudioManager, what: String, before: Int, mutedBefore: Boolean) {
+        if (am.isVolumeFixed) return
+        main.postDelayed({
+            val after = try { am.getStreamVolume(AudioManager.STREAM_MUSIC) } catch (_: Exception) { return@postDelayed }
+            val mutedAfter = Build.VERSION.SDK_INT >= 23 && am.isStreamMute(AudioManager.STREAM_MUSIC)
+            if (after != before || mutedAfter != mutedBefore) return@postDelayed
+            val now = SystemClock.uptimeMillis()
+            if (volIgnoredAt != 0L && now - volIgnoredAt < VOL_LOG_MS) return@postDelayed
+            volIgnoredAt = now
+            ua.touchbridge.core.Events.log("screen", "volume ignored", "what" to what, "sdk" to Build.VERSION.SDK_INT,
+                "vol" to before, "max" to am.getStreamMaxVolume(AudioManager.STREAM_MUSIC), "muted" to mutedBefore,
+                "screen_on" to isScreenOn())
+        }, 150)
     }
 
     private fun mediaKey(code: Int) {
@@ -940,6 +973,8 @@ class ControlService : AccessibilityService(), SharedPreferences.OnSharedPrefere
         private const val STEP_CHECK_MS = 420L
         /** Связь молчит столько (пинг раз в 2 с) — прижатый палец отпускаем. */
         private const val HOLD_SILENCE_MS = 3500L
+        /** «Громкость не изменилась» — в журнал не чаще раза в столько (человек жмёт «Громче» много раз подряд). */
+        private const val VOL_LOG_MS = 10_000L
         /** «×2»: палец у левого края — дальше полосы жеста «назад» MIUI. */
         const val LATCH_X = 0.10f
 
