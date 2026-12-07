@@ -1,8 +1,8 @@
 # Too-Touch — Privacy Policy
 
-**Last updated: December 6, 2026**
+**Last updated: December 7, 2026**
 
-This privacy policy explains how the Too-Touch app for Android ("Too-Touch", "the app") handles your information. Too-Touch is developed by an independent developer in Ukraine ("we", "us"), the same developer named on the app's Google Play page. If you have any question about privacy, open an issue at https://github.com/postsich-beep/touchbridge/issues.
+This privacy policy explains how the Too-Touch app for Android ("Too-Touch", "the app") handles your information. Too-Touch is developed by an independent developer in Ukraine ("we", "us"), the same developer named on the app's Google Play page. If you have any question about privacy, write to support@tootouch.app or open an issue at https://github.com/postsich-beep/touchbridge/issues.
 
 ## Summary
 
@@ -85,7 +85,7 @@ We (the developer) **have no access** to this data: it is stored by Google for y
 
 We receive information only if you decide to send it, for example:
 
-- if you open an issue on our public GitHub page or write to us;
+- if you write to us at support@tootouch.app or open an issue on our public GitHub page;
 - if you use **Send log** to send the event log described above, to help us find why a connection does not work. It is sent only when you tap the button, by the app you pick in the Android share menu;
 - if you use **Send gesture recording** to send a gesture recording. It contains only touch coordinates and timings, the app version, the device model, the Android version and the screen size. It is sent by the app you pick in the Android share menu, such as your email app.
 
@@ -114,5 +114,7 @@ If the way the app handles data changes, we will update this page and the "Last 
 ## Contact
 
 Too-Touch developer, Ukraine
+Email: support@tootouch.app
+Website: https://tootouch.app
 Questions and requests: https://github.com/postsich-beep/touchbridge/issues
 Source code: https://github.com/postsich-beep/touchbridge

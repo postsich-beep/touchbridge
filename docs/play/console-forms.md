@@ -50,7 +50,7 @@ Play App Signing ключом Google. Порядок действий — `STEPS
 ## 4. App content (Policy → App content)
 | Форма | Ответ |
 |---|---|
-| Privacy policy | `https://github.com/postsich-beep/touchbridge/blob/main/PRIVACY.md`. В политике нужна почта для связи — **ВПИШИТЕ** |
+| Privacy policy | `https://tootouch.app/privacy/` (сайт на GitHub Pages, ветка gh-pages; ссылку на github.com Play отклонял). Почта в политике — support@tootouch.app |
 | App access | «All functionality is available without special access» + текст для проверяющих ниже |
 | Ads | No |
 | Content rating (IARC) | All Other App Types. Насилие, секс, лексика, наркотики, азартные игры — No. Users interact / exchange content — **No** (связь только между своими устройствами). Shares location — No. Unrestricted internet / browser — No. **Digital purchases — Yes** (Too-Touch Pro) |
@@ -60,7 +60,7 @@ Play App Signing ключом Google. Порядок действий — `STEPS
 | Government / Financial features / Health / News | No / None / No / No |
 | Accessibility API | декларация — `compliance.md` §4. Служба нужна только роли «Экран»; тачпад для компьютера её не использует |
 | Foreground service (connectedDevice) | `compliance.md` §5. Только связь «Пульт → Экран»; экран компьютера фоновую службу не запускает |
-| Категория (Store settings) | **Tools** (запасной вариант — Productivity). Контактная почта обязательна — **ВПИШИТЕ**; сайт и телефон — по желанию |
+| Категория (Store settings) | **Tools** (запасной вариант — Productivity). Контактная почта — **support@tootouch.app** (пересылка Porkbun → Gmail владельца); сайт — **https://tootouch.app**; телефон — по желанию |
 
 ### Текст для проверяющих (App access → Instructions)
 > Too-Touch has two uses. No account or login is needed; all functionality is available without special access.

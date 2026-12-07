@@ -95,10 +95,10 @@ Settings → Play apps settings → Monetization settings → **License testing*
 ## 8. Содержимое приложения и карточка
 - Policy → App content: все формы по `console-forms.md` §4 (Digital purchases — **Yes**). Декларации спецвозможностей и
   фоновой службы — `compliance.md` §4–5, к ним два видео (сценарии — `compliance.md` §8).
-- Privacy policy: ссылка на `PRIVACY.md`; добавить туда почту для связи — **ВПИШИТЕ**.
+- Privacy policy: **https://tootouch.app/privacy/** (почта для связи support@tootouch.app уже в политике).
 - Store presence → Main store listing (English): тексты из `listing-en.txt`, значок, обложка, 4 скриншота.
   Translations → добавить остальные языки из `listing-<язык>.txt` (es → es-419, pt → pt-BR, zh → zh-CN, zh-TW → zh-TW).
-- Store settings: категория **Tools**, почта — **ВПИШИТЕ**.
+- Store settings: категория **Tools**, почта — **support@tootouch.app**, сайт — **https://tootouch.app**.
 
 ## 9. Закрытый тест — 12 человек × 14 дней, ДО выхода
 1. Test and release → Testing → **Closed testing** → Create track (или Alpha) → тот же AAB → страны.
