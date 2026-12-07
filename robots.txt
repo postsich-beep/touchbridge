@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://tootouch.app/sitemap.xml
