@@ -392,6 +392,14 @@ class VoiceTest {
         // стук: резкий удар и быстрое затухание
         val knock = ShortArray(sr / 2) { i -> (r.gauss() * 12000 * exp(-i / 400.0)).toInt().coerceIn(-32000, 32000).toShort() }
         assertFalse("стук", VoiceGate.voice(Pitch.analyze(knock)))
+        // писк 1 кГц и лязг (1,3 + 2,1 кГц, затухает) повторяются и в голосовом диапазоне — но это не голос
+        val beep = ShortArray(sr / 2) { i -> (8000 * sin(2 * PI * 1000.0 * i / sr)).toInt().toShort() }
+        assertFalse("писк", VoiceGate.voice(Pitch.analyze(beep)))
+        val clang = ShortArray(sr / 2) { i -> ((6000 * sin(2 * PI * 1300.0 * i / sr) + 4000 * sin(2 * PI * 2100.0 * i / sr)) * exp(-i / 3000.0)).toInt().toShort() }
+        assertFalse("лязг", VoiceGate.voice(Pitch.analyze(clang)))
+        // голос повыше (220 Гц) и пониже (85 Гц) — голос
+        assertTrue(VoiceGate.voice(Pitch.analyze(word("eia", f0 = 220.0))))
+        assertTrue(VoiceGate.voice(Pitch.analyze(word("oue", f0 = 85.0))))
         // слишком коротко для разбора — не голос
         assertFalse(VoiceGate.voice(Pitch.analyze(ShortArray(100))))
     }

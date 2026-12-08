@@ -233,7 +233,9 @@ class VoiceEngine(private val ctx: Context, private val prefs: Prefs, val store:
     /** Во фразе прозвучало не только команды — это разговор: до конца фразы ничего не выполнять. */
     private var talk = false
     private var pendingIds: List<String> = emptyList()
-    private val stable = Runnable { firePending() }
+    /** Для каких команд уже ждём STABLE_MS — повтор той же части результата ожидание не продлевает. */
+    private var waitingFor: List<String>? = null
+    private val stable = Runnable { waitingFor = null; firePending() }
     private var fails = 0
     private var restartPending: Runnable? = null
 
@@ -365,6 +367,8 @@ class VoiceEngine(private val ctx: Context, private val prefs: Prefs, val store:
         rec = r
         fired = 0
         talk = false
+        pendingIds = emptyList()
+        waitingFor = null
         main.removeCallbacks(stable)
         r.setRecognitionListener(object : RecognitionListener {
             override fun onReadyForSpeech(params: Bundle?) {}
@@ -407,16 +411,30 @@ class VoiceEngine(private val ctx: Context, private val prefs: Prefs, val store:
     private fun heard(text: String, final: Boolean) {
         if (!running) return
         val p = StdWords.parse(text, customWords())
-        main.removeCallbacks(stable)
-        if (p.other > 0) {
-            if (!talk && p.ids.size > fired) Events.log("voice", "miss", "why" to "talk", "text" to text.take(40))
-            talk = true
+        // разговор — когда в одном результате и команда, и другие слова; неверная первая догадка
+        // распознавания («вне» → «вниз») — ещё не разговор. Итог фразы решает сам за себя
+        val mixed = p.other > 0 && p.ids.isNotEmpty()
+        if (mixed && !talk) Events.log("voice", "miss", "why" to "talk", "text" to text.take(40))
+        if (final) {
+            main.removeCallbacks(stable); waitingFor = null
+            talk = p.other > 0
+            // пустой итог (ошибка распознавания) не отменяет уже услышанную чистую команду
+            if (p.ids.isNotEmpty() || p.other > 0) pendingIds = if (talk) emptyList() else p.ids
+            firePending()
+            if (p.ids.isEmpty() && text.isNotBlank()) {
+                Events.log("voice", "miss", "text" to text.take(40))
+                cb.onVoiceMiss(text)
+            }
+            return
         }
-        pendingIds = if (talk) emptyList() else p.ids
-        if (final) firePending() else if (pendingIds.size > fired) main.postDelayed(stable, STABLE_MS)
-        if (final && p.ids.isEmpty() && text.isNotBlank()) {
-            Events.log("voice", "miss", "text" to text.take(40))
-            cb.onVoiceMiss(text)
+        if (mixed) talk = true
+        if (talk) { main.removeCallbacks(stable); waitingFor = null; pendingIds = emptyList(); return }
+        if (p.other > 0) return // одна догадка без команд — ждём следующую
+        pendingIds = p.ids
+        if (pendingIds.size > fired && pendingIds != waitingFor) {
+            main.removeCallbacks(stable)
+            waitingFor = pendingIds
+            main.postDelayed(stable, STABLE_MS)
         }
     }
 
@@ -428,6 +446,9 @@ class VoiceEngine(private val ctx: Context, private val prefs: Prefs, val store:
 
     private fun failed(e: Int) {
         if (!running) return
+        // распознавание оборвалось, а чистая команда уже услышана — выполнить, не терять
+        main.removeCallbacks(stable); waitingFor = null
+        firePending()
         when (e) {
             SpeechRecognizer.ERROR_NO_MATCH, SpeechRecognizer.ERROR_SPEECH_TIMEOUT -> { fails = 0; restart(60) }
             SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS -> {

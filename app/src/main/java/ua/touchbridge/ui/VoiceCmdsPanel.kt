@@ -314,7 +314,8 @@ class VoiceCmdsPanel(
         if (!isOpen) return
         pending.clear()
         pendingDb.clear()
-        recMic = ""
+        // микрофон может уже слушать (проверка) — новые образцы пишутся им
+        recMic = mic?.kind ?: ""
         renderDots()
         stage = REC
         if (mic == null) ensureMic { startMic() }
@@ -347,7 +348,13 @@ class VoiceCmdsPanel(
         }, { main.post { stopMic(); say(tr("Микрофон занят или недоступен", "Мікрофон зайнятий або недоступний", "The microphone is busy or unavailable"), C.BAD) } })
         if (!r.start()) { say(tr("Микрофон занят или недоступен", "Мікрофон зайнятий або недоступний", "The microphone is busy or unavailable"), C.BAD); return }
         mic = r
-        if (stage == REC) recMic = r.kind
+        if (stage == REC) {
+            // начатое другим микрофоном (гарнитуру вставили или вынули) не смешивать: громкость и звук другие
+            if (pending.isNotEmpty() && recMic.isNotEmpty() && r.kind.isNotEmpty() && r.kind != recMic) {
+                pending.clear(); pendingDb.clear(); renderDots()
+            }
+            recMic = r.kind
+        }
         micBtn?.background = Ui.pressable(Ui.rounded(C.OK, 32f, act))
     }
 
