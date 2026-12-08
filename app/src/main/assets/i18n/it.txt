@@ -335,9 +335,11 @@ Recents	Recenti
 Recognition error ({0})	Errore di riconoscimento ({0})
 Recognition language	Lingua di riconoscimento
 Recognized	Riconosciuto
+Recognized, but too quiet — speak as loudly as when recording	Riconosciuto, ma troppo piano: parla forte come durante la registrazione
 Recognizer busy, try again	Riconoscimento occupato, riprova
 Record gestures	Registra gesti
 Record your voice	Registra la tua voce
+Record your voice again — commands will ignore background sounds better	Registra di nuovo la voce: i comandi ignoreranno meglio i rumori di fondo
 Redo	Ripeti
 Refresh	Ricarica
 Remote	Telecomando
@@ -436,6 +438,7 @@ Tap “Make visible” below	Tocca «Rendi visibile» qui sotto
 Text	Testo
 Text for the computer	Testo per il computer
 Text on the screen	Testo sullo schermo
+That didn't sound like a voice — say the word again	Non sembrava una voce: ripeti la parola
 The Feed tile opens	Il riquadro Feed apre
 The accessibility service lets Too-Touch tap and scroll for you: move the cursor, click, scroll, type. Nothing goes to the internet — only to your remote.\n\nOpen Settings → Accessibility → Downloaded/Installed services → Too-Touch → On.\n\nIf the switch is greyed out (Android 13+): Settings → Apps → Too-Touch → ⋮ top right → “Allow restricted settings”, then enable the service again.	Il servizio di accessibilità permette a Too-Touch di toccare e scorrere al posto tuo: muovere il cursore, fare clic, scorrere, scrivere. Nulla viene inviato a internet — solo al tuo telecomando.\n\nApri Impostazioni → Accessibilità → App scaricate/Servizi installati → Too-Touch → Attiva.\n\nSe l'interruttore è grigio (Android 13+): Impostazioni → App → Too-Touch → ⋮ in alto a destra → «Consenti impostazioni con limitazioni», poi riattiva il servizio.
 The accessibility service lets Too-Touch tap and scroll for you: move the cursor, click, scroll, type. Nothing goes to the internet — only to your touchpad.\n\nOpen Settings → Accessibility → Downloaded/Installed services → Too-Touch → On.\n\nIf the switch is greyed out (Android 13+): Settings → Apps → Too-Touch → ⋮ top right → “Allow restricted settings”, then enable the service again.	Il servizio di accessibilità permette a Too-Touch di toccare e scorrere al posto tuo: muovere il cursore, fare clic, scorrere, scrivere. Nulla viene inviato a internet — solo al tuo touchpad.\n\nApri Impostazioni → Accessibilità → App scaricate/Servizi installati → Too-Touch → Attiva.\n\nSe l'interruttore è grigio (Android 13+): Impostazioni → App → Too-Touch → ⋮ in alto a destra → «Consenti impostazioni con limitazioni», poi riattiva il servizio.
@@ -468,6 +471,7 @@ This phone will be controlled	Questo telefono verrà controllato
 This phone's Back = Back on the screen	Indietro di questo telefono = Indietro sullo schermo
 This phone's name: {0}	Nome di questo telefono: {0}
 This phone's volume keys change the screen's volume	I tasti volume di questo telefono regolano il volume dello schermo
+This voice was recorded before strict mode — tap Redo and record again so background sounds don't trigger the command	Questa voce è stata registrata prima della modalità rigorosa: tocca «Ripeti» e registrala di nuovo, così i rumori di fondo non attiveranno il comando
 Three fingers down ↓	Tre dita in giù ↓
 Three fingers left ←	Tre dita a sinistra ←
 Three fingers right →	Tre dita a destra →
@@ -572,6 +576,7 @@ macOS, Windows, Linux and TV profiles — your own action for each gesture	Profi
 ms	ms
 no Too-Touch screen	nessuno schermo Too-Touch
 on-screen labels, to check that a swipe worked — this stays on this device.	le etichette sullo schermo, per verificare che uno swipe sia riuscito — restano su questo dispositivo.
+record your voice again	registra di nuovo la voce
 reports/s {0} · ack {1} ms · retries {2}	report/s {0} · risposta {1} ms · ripetizioni {2}
 the list of installed apps, so you can open them from the remote;	l'elenco delle app installate, così puoi aprirle dal telecomando;
 the text in the field you are typing in, so you can type from the remote (never passwords);	il testo nel campo in cui stai scrivendo, così puoi scrivere dal telecomando (mai le password);

@@ -335,9 +335,11 @@ Recents	Recientes
 Recognition error ({0})	Error de reconocimiento ({0})
 Recognition language	Idioma de reconocimiento
 Recognized	Reconocido
+Recognized, but too quiet — speak as loudly as when recording	Reconocido, pero muy bajo: habla tan alto como al grabar
 Recognizer busy, try again	El reconocimiento de voz está ocupado, inténtalo de nuevo
 Record gestures	Grabar gestos
 Record your voice	Grabar tu voz
+Record your voice again — commands will ignore background sounds better	Vuelve a grabar tu voz: los comandos ignorarán mejor los ruidos de fondo
 Redo	Rehacer
 Refresh	Actualizar
 Remote	Control remoto
@@ -436,6 +438,7 @@ Tap “Make visible” below	Toca «Hacer visible» abajo
 Text	Texto
 Text for the computer	Texto para la computadora
 Text on the screen	Texto en la pantalla
+That didn't sound like a voice — say the word again	No sonó como una voz: di la palabra otra vez
 The Feed tile opens	El botón Feed abre
 The accessibility service lets Too-Touch tap and scroll for you: move the cursor, click, scroll, type. Nothing goes to the internet — only to your remote.\n\nOpen Settings → Accessibility → Downloaded/Installed services → Too-Touch → On.\n\nIf the switch is greyed out (Android 13+): Settings → Apps → Too-Touch → ⋮ top right → “Allow restricted settings”, then enable the service again.	El servicio de accesibilidad permite que Too-Touch toque y desplace por ti: mover el cursor, hacer clic, desplazarse, escribir. Nada se envía a internet, solo a tu mando.\n\nAbre Configuración → Accesibilidad → Servicios descargados/instalados → Too-Touch → Activar.\n\nSi el interruptor está gris (Android 13+): Configuración → Aplicaciones → Too-Touch → ⋮ arriba a la derecha → «Permitir configuración restringida» y luego vuelve a activar el servicio.
 The accessibility service lets Too-Touch tap and scroll for you: move the cursor, click, scroll, type. Nothing goes to the internet — only to your touchpad.\n\nOpen Settings → Accessibility → Downloaded/Installed services → Too-Touch → On.\n\nIf the switch is greyed out (Android 13+): Settings → Apps → Too-Touch → ⋮ top right → “Allow restricted settings”, then enable the service again.	El servicio de accesibilidad permite que Too-Touch toque y desplace por ti: mover el cursor, hacer clic, desplazarse, escribir. Nada se envía a internet, solo a tu panel táctil.\n\nAbre Configuración → Accesibilidad → Servicios descargados/instalados → Too-Touch → Activar.\n\nSi el interruptor está gris (Android 13+): Configuración → Aplicaciones → Too-Touch → ⋮ arriba a la derecha → «Permitir configuración restringida» y luego vuelve a activar el servicio.
@@ -468,6 +471,7 @@ This phone will be controlled	Este teléfono será controlado
 This phone's Back = Back on the screen	Atrás en este teléfono = Atrás en la pantalla
 This phone's name: {0}	Nombre de este teléfono: {0}
 This phone's volume keys change the screen's volume	Las teclas de volumen de este teléfono cambian el volumen de la pantalla
+This voice was recorded before strict mode — tap Redo and record again so background sounds don't trigger the command	Esta voz se grabó antes del modo estricto: toca «Rehacer» y vuelve a grabarla para que los ruidos de fondo no activen el comando
 Three fingers down ↓	Tres dedos hacia abajo ↓
 Three fingers left ←	Tres dedos a la izquierda ←
 Three fingers right →	Tres dedos a la derecha →
@@ -572,6 +576,7 @@ macOS, Windows, Linux and TV profiles — your own action for each gesture	Perfi
 ms	ms
 no Too-Touch screen	no es una pantalla Too-Touch
 on-screen labels, to check that a swipe worked — this stays on this device.	los textos en pantalla, para comprobar que un deslizamiento funcionó — esto no sale de este dispositivo.
+record your voice again	vuelve a grabar tu voz
 reports/s {0} · ack {1} ms · retries {2}	informes/s {0} · resp. {1} ms · reintentos {2}
 the list of installed apps, so you can open them from the remote;	la lista de apps instaladas, para que puedas abrirlas desde el control remoto;
 the text in the field you are typing in, so you can type from the remote (never passwords);	el texto del campo en el que escribes, para que puedas escribir desde el control remoto (nunca contraseñas);

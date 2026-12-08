@@ -10,12 +10,14 @@ import ua.touchbridge.voice.Dtw
 import ua.touchbridge.pad.HeadsetKeys
 import ua.touchbridge.voice.Matcher
 import ua.touchbridge.voice.Mfcc
+import ua.touchbridge.voice.Pitch
 import ua.touchbridge.voice.Sensitivity
 import ua.touchbridge.voice.StdWords
 import ua.touchbridge.voice.Template
 import ua.touchbridge.voice.Vad
 import ua.touchbridge.voice.VoiceCmd
 import ua.touchbridge.voice.VoiceCmds
+import ua.touchbridge.voice.VoiceGate
 import java.io.File
 import kotlin.math.PI
 import kotlin.math.abs
@@ -296,7 +298,9 @@ class VoiceTest {
         assertEquals(listOf("up"), StdWords.find("давай вверх"))
         assertEquals(listOf("up"), StdWords.find("вгору"))
         assertEquals(listOf("left", "right"), StdWords.find("ліворуч праворуч"))
-        assertEquals(listOf("ok"), StdWords.find("OK"))
+        // «ок» говорят между делом — не команда (08.12: лента вставала на паузу от разговора)
+        assertEquals(emptyList<String>(), StdWords.find("OK"))
+        assertEquals(emptyList<String>(), StdWords.find("окей"))
         assertEquals(listOf("ok"), StdWords.find("Enter"))
         assertEquals(listOf("back"), StdWords.find("назад"))
         assertEquals(listOf("down", "up"), StdWords.find("Down. Up."))
@@ -371,6 +375,79 @@ class VoiceTest {
         assertNull("старая версия признаков — записать заново", VoiceCmds.decode(VoiceCmds.encode(s, version = Mfcc.VERSION + 1)))
         assertNull(VoiceCmds.decode(byteArrayOf(1, 2, 3)))
         assertNull(VoiceCmds.decode(b.copyOf(b.size / 2)))
+    }
+
+    // ------------------------------------------------------------------ строгий режим (08.12 вечер)
+
+    @Test fun voiceHasPitchNoiseDoesNot() {
+        val p = Pitch.analyze(word("aiu", f0 = 120.0))
+        assertTrue("$p", VoiceGate.voice(p))
+        assertTrue("$p", p.voicedFrac > 0.5f)
+        // высота — около 120 Гц (или октавой ниже: для журнала, не для решения)
+        assertTrue("$p", abs(p.f0 - 120f) < 15f || abs(p.f0 - 60f) < 8f)
+        val r = Rnd(5)
+        // шипение — громко, но тона нет
+        val hiss = ShortArray(sr / 2) { (r.gauss() * 6000).toInt().coerceIn(-32000, 32000).toShort() }
+        assertFalse("шипение", VoiceGate.voice(Pitch.analyze(hiss)))
+        // стук: резкий удар и быстрое затухание
+        val knock = ShortArray(sr / 2) { i -> (r.gauss() * 12000 * exp(-i / 400.0)).toInt().coerceIn(-32000, 32000).toShort() }
+        assertFalse("стук", VoiceGate.voice(Pitch.analyze(knock)))
+        // писк 1 кГц и лязг (1,3 + 2,1 кГц, затухает) повторяются и в голосовом диапазоне — но это не голос
+        val beep = ShortArray(sr / 2) { i -> (8000 * sin(2 * PI * 1000.0 * i / sr)).toInt().toShort() }
+        assertFalse("писк", VoiceGate.voice(Pitch.analyze(beep)))
+        val clang = ShortArray(sr / 2) { i -> ((6000 * sin(2 * PI * 1300.0 * i / sr) + 4000 * sin(2 * PI * 2100.0 * i / sr)) * exp(-i / 3000.0)).toInt().toShort() }
+        assertFalse("лязг", VoiceGate.voice(Pitch.analyze(clang)))
+        // голос повыше (220 Гц) и пониже (85 Гц) — голос
+        assertTrue(VoiceGate.voice(Pitch.analyze(word("eia", f0 = 220.0))))
+        assertTrue(VoiceGate.voice(Pitch.analyze(word("oue", f0 = 85.0))))
+        // слишком коротко для разбора — не голос
+        assertFalse(VoiceGate.voice(Pitch.analyze(ShortArray(100))))
+    }
+
+    @Test fun farVoiceIsNotTheOwner() {
+        val near = Pitch.analyze(word("aiu"))
+        val far = Pitch.analyze(word("aiu", gain = 0.1)) // −20 дБ: другой человек, телевизор, лента с другого телефона
+        val enrolled = VoiceGate.level(listOf(near.db, near.db - 2f, near.db + 1f))
+        val tol = Sensitivity.levelTol(Sensitivity.NORMAL)
+        assertEquals(VoiceGate.Why.OK, VoiceGate.check(near, enrolled, tol))
+        assertEquals(VoiceGate.Why.OK, VoiceGate.check(Pitch.analyze(word("aiu", gain = 0.5)), enrolled, tol))
+        assertEquals(VoiceGate.Why.QUIET, VoiceGate.check(far, enrolled, tol))
+        // образцы старые (громкость неизвестна) — не сравнивается
+        assertEquals(VoiceGate.Why.OK, VoiceGate.check(far, Float.NaN, tol))
+        assertTrue(VoiceGate.level(emptyList()).isNaN())
+        assertEquals(-20f, VoiceGate.level(listOf(-30f, -20f, -10f)), 0f)
+    }
+
+    @Test fun strictByDefault() {
+        assertEquals(Sensitivity.NORMAL, Sensitivity.DEFAULT)
+        // 1–3 команды — сравнение строже (второй команды, которая «перебила» бы шум, нет)
+        assertTrue(Sensitivity.theta(Sensitivity.NORMAL, 2) < Sensitivity.theta(Sensitivity.NORMAL, 6))
+        assertTrue(Sensitivity.theta(Sensitivity.NORMAL, 6) < 1f)
+        for (l in Sensitivity.LOW until Sensitivity.MAX) {
+            assertTrue(Sensitivity.theta(l, 6) < Sensitivity.theta(l + 1, 6))
+            assertTrue(Sensitivity.levelTol(l) < Sensitivity.levelTol(l + 1))
+        }
+        // тихий микрофон гарнитуры — слово выделяется и при «обычной»
+        val quiet = stream(word("aiu", gain = 0.015), noise = 4.0, seed = 21)
+        assertEquals(1, words(quiet, Sensitivity.vad(Sensitivity.NORMAL, headset = true)).size)
+        assertEquals(1, words(quiet, Sensitivity.vad(Sensitivity.MAX, headset = true)).size)
+    }
+
+    @Test fun phoneRecognitionTakesOnlyCommandPhrases() {
+        assertTrue(StdWords.parse("Вниз").clean)
+        assertTrue(StdWords.parse("вниз, вниз!").clean)
+        assertTrue(StdWords.parse("Next").clean)
+        assertFalse("разговор", StdWords.parse("давай вверх").clean)
+        assertFalse(StdWords.parse("пойдём дальше смотреть").clean)
+        assertEquals(2, StdWords.parse("ну давай вниз").other)
+        assertFalse("«окей» — не пауза", StdWords.parse("окей").clean)
+        assertFalse(StdWords.parse("下一个视频").clean)
+        assertTrue(StdWords.parse("下一个").clean)
+        assertFalse(StdWords.parse("").clean)
+        // своя команда — тоже целиком
+        val custom = listOf("c1" to "лайк поставь")
+        assertTrue(StdWords.parse("Лайк поставь", custom).clean)
+        assertFalse(StdWords.parse("лайк поставь ему", custom).clean)
     }
 
     /** voice/ — чистая логика: без Android, чтобы проверять тестами. */

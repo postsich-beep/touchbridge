@@ -159,7 +159,9 @@ class Link(
                     f = ctl.poll(250, TimeUnit.MILLISECONDS)
                 }
                 val now = mono()
-                if (isPad && now - lastPing > 2000) {
+                // раз в секунду (было 2 с): связь не засыпает (Bluetooth уходит в экономный режим после нескольких
+                // секунд тишины — первое нажатие после паузы шло бы с задержкой), и задержка связи в журнале свежее
+                if (isPad && now - lastPing > PING_MS) {
                     lastPing = now
                     writeFrame(out, P.PING, Out().i64(now).done())
                 }
@@ -259,5 +261,7 @@ class Link(
         private const val MAX_FRAME = 8 shl 20
         private const val MAX_ASSEMBLING = 4
         private const val TIMEOUT_MS = 9000L
+        /** Пульт спрашивает «жив?» так часто. */
+        private const val PING_MS = 1000L
     }
 }

@@ -13,6 +13,7 @@ import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.os.SystemClock
 import android.provider.Settings
 import android.text.InputType
 import android.view.Gravity
@@ -1476,23 +1477,44 @@ class PadActivity : Base() {
         prefs.headsetKeys && Pad.isConnected && voice?.isOpen != true && keyCode in HeadsetKeys.CODES && fromHeadset(e) &&
             ProGate.allowed(FreePro.F.PAD_FEED)
 
+    /**
+     * Шаг ленты кнопкой (гарнитуры или пульта): одно нажатие — один шаг, сразу. Сначала — на экран, потом вибро
+     * (08.12: «гарнитура запаздывает»). Голос ④ на миг глохнет: щелчок кнопки у микрофона гарнитуры — не слово.
+     */
+    private fun keyStep(keyCode: Int, e: KeyEvent, how: String) {
+        val next = (keyCode == KeyEvent.KEYCODE_VOLUME_DOWN) != prefs.volSwap
+        controller.step(if (next) GestureEngine.A_UP else GestureEngine.A_DOWN)
+        controller.feedback(GestureEngine.FB_STEP)
+        voiceEngine?.deaf(KEY_DEAF_MS)
+        logKey(e, how)
+    }
+
+    /** В журнал: сколько нажатие шло до пульта (система держит «громкость вниз» до 0,15 с) и задержка связи. */
+    private fun logKey(e: KeyEvent, how: String) {
+        val lag = SystemClock.uptimeMillis() - e.eventTime
+        keyLogN++
+        if (lag > KEY_SLOW_MS || keyLogN % 20 == 1) ua.touchbridge.core.Events.log("pad", "key step", "how" to how, "lag_ms" to lag,
+            "rtt" to Pad.rtt, "dev" to (e.device?.name ?: "?").take(24))
+    }
+    private var keyLogN = 0
+
     override fun onKeyDown(keyCode: Int, event: KeyEvent): Boolean {
         if (headsetKey(keyCode, event)) {
             if (event.repeatCount == 0) when (keyCode) {
-                KeyEvent.KEYCODE_VOLUME_DOWN, KeyEvent.KEYCODE_VOLUME_UP -> {
-                    val next = (keyCode == KeyEvent.KEYCODE_VOLUME_DOWN) != prefs.volSwap
-                    controller.feedback(GestureEngine.FB_STEP)
-                    controller.step(if (next) GestureEngine.A_UP else GestureEngine.A_DOWN)
+                KeyEvent.KEYCODE_VOLUME_DOWN, KeyEvent.KEYCODE_VOLUME_UP -> keyStep(keyCode, event, "headset")
+                else -> {
+                    controller.run(Act.TAP_CENTER)
+                    controller.vibrate(15)
+                    voiceEngine?.deaf(KEY_DEAF_MS)
+                    logKey(event, "headset_hook")
                 }
-                else -> { controller.vibrate(15); controller.run(Act.TAP_CENTER) }
             }
             return true
         }
         // ③ Лента: кнопки громкости пульта листают ленту (вниз — следующее видео) — можно совсем не смотреть на пульт
         if (Pad.isConnected && feedLike && prefs.feedVolumeKeys && voice?.isOpen != true &&
             (keyCode == KeyEvent.KEYCODE_VOLUME_DOWN || keyCode == KeyEvent.KEYCODE_VOLUME_UP)) {
-            val next = (keyCode == KeyEvent.KEYCODE_VOLUME_DOWN) != prefs.volSwap
-            if (event.repeatCount == 0) { controller.feedback(GestureEngine.FB_STEP); controller.step(if (next) GestureEngine.A_UP else GestureEngine.A_DOWN) }
+            if (event.repeatCount == 0) keyStep(keyCode, event, "phone")
             return true
         }
         // громкость пульта управляет экраном — Pro; без Pro кнопки громкости — обычные
@@ -1540,5 +1562,9 @@ class PadActivity : Base() {
         private const val REQ_NOTIF = 13
         /** Размер кнопок ☀ и 👁 в углу. */
         private const val CORNER_DP = 88f
+        /** Голос ④ не слышит после нажатия кнопки (щелчок у микрофона гарнитуры). */
+        private const val KEY_DEAF_MS = 600
+        /** Нажатие дошло до пульта позже — в журнал каждое (иначе — каждое 20-е). */
+        private const val KEY_SLOW_MS = 120L
     }
 }

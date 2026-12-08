@@ -335,9 +335,11 @@ Recents	最近使用
 Recognition error ({0})	辨識錯誤（{0}）
 Recognition language	辨識語言
 Recognized	已辨識
+Recognized, but too quiet — speak as loudly as when recording	已辨識，但聲音太小 — 請像錄音時一樣大聲說
 Recognizer busy, try again	辨識器忙碌中，請再試一次
 Record gestures	記錄手勢
 Record your voice	錄下你的聲音
+Record your voice again — commands will ignore background sounds better	請重新錄音 — 指令將更能忽略周圍的聲音
 Redo	重做
 Refresh	重新整理
 Remote	遙控器
@@ -436,6 +438,7 @@ Tap “Make visible” below	點按下方的「設為可偵測」
 Text	文字
 Text for the computer	要傳送到電腦的文字
 Text on the screen	在螢幕端輸入文字
+That didn't sound like a voice — say the word again	聽起來不像人聲 — 請再說一次
 The Feed tile opens	「短影音」圖塊要開啟的應用程式
 The accessibility service lets Too-Touch tap and scroll for you: move the cursor, click, scroll, type. Nothing goes to the internet — only to your remote.\n\nOpen Settings → Accessibility → Downloaded/Installed services → Too-Touch → On.\n\nIf the switch is greyed out (Android 13+): Settings → Apps → Too-Touch → ⋮ top right → “Allow restricted settings”, then enable the service again.	無障礙服務讓 Too-Touch 能替您輕觸和捲動：移動游標、點擊、捲動、輸入文字。資料不會傳送到網際網路，只會傳送到您的遙控器。\n\n請依序開啟：設定 → 無障礙設定 → 已下載的應用程式／已安裝的服務 → Too-Touch → 開啟。\n\n如果開關呈現灰色（Android 13 以上版本）：設定 → 應用程式 → Too-Touch → 右上角的 ⋮ → 「允許受限制的設定」，然後再次開啟這項服務。
 The accessibility service lets Too-Touch tap and scroll for you: move the cursor, click, scroll, type. Nothing goes to the internet — only to your touchpad.\n\nOpen Settings → Accessibility → Downloaded/Installed services → Too-Touch → On.\n\nIf the switch is greyed out (Android 13+): Settings → Apps → Too-Touch → ⋮ top right → “Allow restricted settings”, then enable the service again.	無障礙服務讓 Too-Touch 能替您輕觸和捲動：移動游標、點擊、捲動、輸入文字。資料不會傳送到網際網路，只會傳送到您的觸控板。\n\n請依序開啟：設定 → 無障礙設定 → 已下載的應用程式／已安裝的服務 → Too-Touch → 開啟。\n\n如果開關呈現灰色（Android 13 以上版本）：設定 → 應用程式 → Too-Touch → 右上角的 ⋮ → 「允許受限制的設定」，然後再次開啟這項服務。
@@ -468,6 +471,7 @@ This phone will be controlled	這支手機將被控制
 This phone's Back = Back on the screen	這支手機的「返回」= 螢幕端的「返回」
 This phone's name: {0}	這支手機的名稱：{0}
 This phone's volume keys change the screen's volume	用這支手機的音量鍵調整螢幕端的音量
+This voice was recorded before strict mode — tap Redo and record again so background sounds don't trigger the command	這段聲音是在嚴格模式之前錄的 — 點「重做」重新錄音，周圍的聲音就不會觸發指令
 Three fingers down ↓	三指向下滑 ↓
 Three fingers left ←	三指向左滑 ←
 Three fingers right →	三指向右滑 →
@@ -572,6 +576,7 @@ macOS, Windows, Linux and TV profiles — your own action for each gesture	macOS
 ms	毫秒
 no Too-Touch screen	不是 Too-Touch 螢幕
 on-screen labels, to check that a swipe worked — this stays on this device.	螢幕上的標籤，用來確認滑動是否成功 — 這些資料只會留在這台裝置上。
+record your voice again	請重新錄音
 reports/s {0} · ack {1} ms · retries {2}	報告/秒 {0} · 回應 {1} 毫秒 · 重送 {2}
 the list of installed apps, so you can open them from the remote;	已安裝的應用程式清單，讓您能從遙控器開啟應用程式；
 the text in the field you are typing in, so you can type from the remote (never passwords);	您正在輸入的欄位中的文字，讓您能從遙控器輸入（絕不讀取密碼）；

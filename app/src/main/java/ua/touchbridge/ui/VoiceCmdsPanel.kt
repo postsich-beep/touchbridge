@@ -23,16 +23,19 @@ import ua.touchbridge.pad.VoiceStore
 import ua.touchbridge.ui.Ui.add
 import ua.touchbridge.voice.Matcher
 import ua.touchbridge.voice.Mfcc
+import ua.touchbridge.voice.Pitch
 import ua.touchbridge.voice.Sensitivity
 import ua.touchbridge.voice.Template
 import ua.touchbridge.voice.Vad
 import ua.touchbridge.voice.VoiceCmd
 import ua.touchbridge.voice.VoiceCmds
+import ua.touchbridge.voice.VoiceGate
 
 /**
  * ④ «Голос» → «Голосовые команды» (1.9): список команд (6 стандартных и до 8 своих), у каждой — слово,
  * действие и свой голос. Запись: сказать слово 3 раза (непохожий образец не берётся), потом ещё раз —
- * проверка. Слово, похожее на другую команду, — подсказка выбрать другое. Пока панель открыта, вкладка
+ * проверка. Не голос (стук, щелчок) не берётся; запоминается и громкость голоса — тише неё команда не считается
+ * (далёкий разговор). Слово, похожее на другую команду, — подсказка выбрать другое. Пока панель открыта, вкладка
  * не слушает команды (микрофон один).
  *
  * ensureMic — спросить разрешение на микрофон и потом выполнить; onChanged — команды или образцы поменялись.
@@ -59,6 +62,8 @@ class VoiceCmdsPanel(
     private var recMic = ""
     private val mfcc = Mfcc()
     private val pending = ArrayList<Array<FloatArray>>()
+    /** Громкость каждого образца из pending (дБ); короче pending — громкость старых образцов неизвестна. */
+    private val pendingDb = ArrayList<Float>()
     private var editId: String? = null
     private var word = ""
     private var actId = ""
@@ -131,8 +136,12 @@ class VoiceCmdsPanel(
         for (c in cmds) {
             val n = store.samples(c.id).size
             val a = actOf(c.act)
-            val sub = a.title + " · " + (if (n > 0) "●".repeat(minOf(n, 3)) + " " + tr("голос записан", "голос записано", "voice recorded")
-                else tr("голос не записан", "голос не записано", "voice not recorded"))
+            val sub = a.title + " · " + when {
+                // записан до строгого режима (08.12): громкость голоса неизвестна — лучше записать заново
+                store.oldSamples(c.id) -> tr("запишите голос заново", "запишіть голос заново", "record your voice again")
+                n > 0 -> "●".repeat(minOf(n, 3)) + " " + tr("голос записан", "голос записано", "voice recorded")
+                else -> tr("голос не записан", "голос не записано", "voice not recorded")
+            }
             col.add(Ui.row(act, a.icon, "«${c.word}»", sub) { edit(c.id) }, 4f)
         }
         val next = VoiceCmds.newId(cmds)
@@ -174,6 +183,10 @@ class VoiceCmdsPanel(
         actId = c.act
         pending.clear()
         pending.addAll(store.samples(id))
+        pendingDb.clear()
+        store.levelOf(id).takeIf { !it.isNaN() }?.let { db -> repeat(pending.size) { pendingDb.add(db) } }
+        // «Готово» без новой записи — микрофон и громкость прежних образцов остаются
+        recMic = store.micOf(id)
         stage = IDLE
         col.removeAllViews()
         head(if (c.word.isNotEmpty()) "«${c.word}»" else tr("Своя команда", "Своя команда", "Custom command")) { leave() }
@@ -206,6 +219,9 @@ class VoiceCmdsPanel(
         if (MicReader.headsetInput(act) != null) col.add(Ui.caption(act, tr("Вставлена гарнитура — записываю её микрофоном. Командуйте потом тоже с ней",
             "Вставлено гарнітуру — записую її мікрофоном. Командуйте потім теж із нею",
             "A headset is plugged in — recording with its mic. Use it for commands too")).apply { setTextColor(C.ACCENT) }, 4f)
+        if (store.oldSamples(id)) col.add(Ui.caption(act, tr("Голос записан до строгого режима — нажмите «Повторить» и запишите заново: команда не будет срабатывать от посторонних звуков",
+            "Голос записано до суворого режиму — натисніть «Повторити» і запишіть заново: команда не спрацьовуватиме від сторонніх звуків",
+            "This voice was recorded before strict mode — tap Redo and record again so background sounds don't trigger the command")).apply { setTextColor(C.WARN) }, 4f)
         val row = LinearLayout(act).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
         val m = Ui.icon(act, "mic", 28f, C.BG).apply {
             scaleType = android.widget.ImageView.ScaleType.CENTER_INSIDE
@@ -285,7 +301,8 @@ class VoiceCmdsPanel(
         val id = editId ?: return
         stopMic()
         // что записано сейчас — то и образцы (после «Повторить» без записи голос стирается)
-        store.setSamples(id, ArrayList(pending), recMic)
+        val db = if (pendingDb.size == pending.size) VoiceGate.level(pendingDb) else Float.NaN
+        store.setSamples(id, ArrayList(pending), recMic, db)
         val c = store.cmd(id)
         if (c != null && !c.std && word.isBlank()) word = actOf(actId).title
         saveFields()
@@ -296,7 +313,9 @@ class VoiceCmdsPanel(
     private fun redo() {
         if (!isOpen) return
         pending.clear()
-        recMic = ""
+        pendingDb.clear()
+        // микрофон может уже слушать (проверка) — новые образцы пишутся им
+        recMic = mic?.kind ?: ""
         renderDots()
         stage = REC
         if (mic == null) ensureMic { startMic() }
@@ -316,18 +335,26 @@ class VoiceCmdsPanel(
 
     private fun startMic() {
         if (mic != null || !isOpen) return
-        vad = Sensitivity.vad(prefs.voiceSens)
+        vad = Sensitivity.vad(prefs.voiceSens, headset = MicReader.headsetInput(act) != null)
         val r = MicReader(act, { buf, n ->
             val d = deafReq
             if (d > 0) { deafReq = 0; vad.deaf(d) }
             vad.feed(buf, n) { w ->
+                val (a, b) = mfcc.trim(w.pcm)
+                val p = Pitch.analyze(w.pcm, a, b)
                 val f = mfcc.features(w.pcm, noise = w.noise)
-                main.post { if (mic != null) heard(f) }
+                main.post { if (mic != null) heard(f, p) }
             }
         }, { main.post { stopMic(); say(tr("Микрофон занят или недоступен", "Мікрофон зайнятий або недоступний", "The microphone is busy or unavailable"), C.BAD) } })
         if (!r.start()) { say(tr("Микрофон занят или недоступен", "Мікрофон зайнятий або недоступний", "The microphone is busy or unavailable"), C.BAD); return }
         mic = r
-        if (stage == REC) recMic = r.kind
+        if (stage == REC) {
+            // начатое другим микрофоном (гарнитуру вставили или вынули) не смешивать: громкость и звук другие
+            if (pending.isNotEmpty() && recMic.isNotEmpty() && r.kind.isNotEmpty() && r.kind != recMic) {
+                pending.clear(); pendingDb.clear(); renderDots()
+            }
+            recMic = r.kind
+        }
         micBtn?.background = Ui.pressable(Ui.rounded(C.OK, 32f, act))
     }
 
@@ -339,9 +366,15 @@ class VoiceCmdsPanel(
 
     private fun others(): List<Template> = store.templates().filter { it.id != editId }
 
-    private fun heard(f: Array<FloatArray>) {
+    private fun heard(f: Array<FloatArray>, p: Pitch.Info) {
         val id = editId ?: return
         if (f.isEmpty()) return
+        // стук, щелчок, шипение — не образец и не проверка
+        if (!VoiceGate.voice(p)) {
+            vibrate(60)
+            say(tr("Не похоже на голос — скажите слово ещё раз", "Не схоже на голос — скажіть слово ще раз", "That didn't sound like a voice — say the word again"), C.WARN)
+            return
+        }
         when (stage) {
             REC -> {
                 if (!Matcher.sampleFits(f, pending)) {
@@ -350,6 +383,8 @@ class VoiceCmdsPanel(
                     return
                 }
                 pending.add(f)
+                // громкость старых образцов неизвестна — новая не смешивается с ними
+                if (pendingDb.size == pending.size - 1) pendingDb.add(p.db)
                 vibrate(15)
                 renderDots()
                 deafReq = 150
@@ -361,8 +396,15 @@ class VoiceCmdsPanel(
                 else say(tr("Скажите ещё раз — проверка", "Скажіть ще раз — перевірка", "Say it once more — test"))
             }
             TEST -> {
-                val hit = Matcher.match(f, others() + Template(id, ArrayList(pending)), Sensitivity.theta(prefs.voiceSens))
+                val others = others()
+                val db = if (pendingDb.size == pending.size) VoiceGate.level(pendingDb) else Float.NaN
+                val hit = Matcher.match(f, others + Template(id, ArrayList(pending), db), Sensitivity.theta(prefs.voiceSens, others.size + 1))
                 when {
+                    hit.id == id && VoiceGate.check(p, db, Sensitivity.levelTol(prefs.voiceSens)) == VoiceGate.Why.QUIET -> {
+                        vibrate(60)
+                        say(tr("Узнал, но тихо — говорите так же громко, как при записи", "Впізнав, але тихо — говоріть так само голосно, як під час запису",
+                            "Recognized, but too quiet — speak as loudly as when recording"), C.WARN)
+                    }
                     hit.id == id -> { vibrate(15); say("✓ " + tr("Узнал", "Впізнав", "Recognized"), C.OK) }
                     hit.id != null -> { vibrate(60); say(trf("Похоже на «{0}» — лучше другое слово", "Схоже на «{0}» — краще інше слово", "Sounds like “{0}” — better pick another word", store.cmd(hit.id)?.word ?: ""), C.WARN) }
                     else -> { vibrate(60); say(tr("Не узнал — нажмите «Повторить» и запишите заново", "Не впізнав — натисніть «Повторити» і запишіть заново", "Not recognized — tap Redo and record again"), C.WARN) }
