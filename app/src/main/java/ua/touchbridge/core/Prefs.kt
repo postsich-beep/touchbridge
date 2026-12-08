@@ -144,6 +144,10 @@ class Prefs(ctx: Context) {
     var voiceOn: Boolean get() = sp.getBoolean("voice_on", true); set(v) = put("voice_on", v)
     /** ④ Голос: команды «id<TAB>слово<TAB>действие» (VoiceCmds). */
     var voiceCmds: String get() = s("voice_cmds", ""); set(v) = put("voice_cmds", v)
+    /** ④ Голос: чувствительность микрофона 0..3 (Sensitivity; по умолчанию высокая). */
+    var voiceSens: Int get() = sp.getInt("voice_sens", ua.touchbridge.voice.Sensitivity.DEFAULT); set(v) = put("voice_sens", v)
+    /** Кнопки гарнитуры (громче/тише, кнопка) листают ленту в любом режиме пульта (1.9). */
+    var headsetKeys: Boolean get() = sp.getBoolean("headset_keys", true); set(v) = put("headset_keys", v)
     /** ④ Голос: звук медиа приглушён на время распознавания (щелчки) — вернуть, если приложение упало. */
     var voiceMutedMusic: Boolean get() = sp.getBoolean("voice_muted", false); set(v) = put("voice_muted", v)
     var hidLayout: String get() = s("hid_layout", "en"); set(v) = put("hid_layout", v)

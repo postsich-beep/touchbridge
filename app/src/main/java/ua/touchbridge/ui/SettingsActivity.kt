@@ -148,6 +148,10 @@ class SettingsActivity : Base() {
                 "У будь-якому режимі: згасіть екран кнопкою живлення — зв'язок тримається, кожне натискання — одне відео з вібрацією. Без натискань 20 хв пульт відключиться сам",
                 "In any mode: turn the screen off with the power key — the link stays, each press is one video with a buzz. Disconnects after 20 min without presses"),
             prefs.screenOffFeed) { prefs.screenOffFeed = it })
+        // 1.9: кнопки на проводе гарнитуры — листание в любом режиме
+        col.add(switch(tr("Кнопки гарнитуры листают ленту", "Кнопки гарнітури гортають стрічку", "Headset buttons flip the feed"),
+            tr("В любом режиме: громче/тише на гарнитуре — видео, кнопка — пауза", "У будь-якому режимі: гучніше/тихіше на гарнітурі — відео, кнопка — пауза",
+                "In any mode: headset volume up/down — video, button — pause"), prefs.headsetKeys) { prefs.headsetKeys = it })
         col.add(switch(tr("Громче — следующее видео", "Гучніше — наступне відео", "Volume up — next video"),
             tr("Выключено: тише — следующее, громче — предыдущее", "Вимкнено: тихіше — наступне, гучніше — попереднє", "Off: volume down — next, up — previous"),
             prefs.volSwap) { prefs.volSwap = it })
@@ -189,6 +193,12 @@ class SettingsActivity : Base() {
 
         col.add(sectionTitle(tr("Голос", "Голос", "Voice")))
         if (ProGate.allowed(FreePro.F.PAD_VOICE)) {
+            // ④ Голос: чувствительность микрофона (то же — в «Голосовых командах» на вкладке)
+            col.add(choice(tr("Чувствительность микрофона", "Чутливість мікрофона", "Microphone sensitivity"),
+                listOf("0" to tr("Низкая — для громкого цеха", "Низька — для гучного цеху", "Low — for loud places"),
+                    "1" to tr("Обычная", "Звичайна", "Normal"), "2" to tr("Высокая", "Висока", "High"),
+                    "3" to tr("Максимальная — тихий микрофон, гарнитура", "Максимальна — тихий мікрофон, гарнітура", "Maximum — quiet mic, headset")),
+                prefs.voiceSens.toString()) { prefs.voiceSens = it.toInt() })
             col.add(choice(tr("Язык распознавания", "Мова розпізнавання", "Recognition language"),
                 listOf("auto" to tr("Как в приложении", "Як у застосунку", "Same as app"), "ru-RU" to "Русский", "uk-UA" to "Українська", "en-US" to "English"),
                 prefs.voiceLang) { prefs.voiceLang = it })

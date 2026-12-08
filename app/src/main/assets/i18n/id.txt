@@ -10,6 +10,7 @@
 3- and 4-finger gestures are in Pro	Gestur 3 dan 4 jari tersedia di Pro
 3- and 4-finger gestures · {0}	Gestur 3 dan 4 jari · {0}
 3- and 4-finger gestures — windows, desktops, apps	Gestur 3 dan 4 jari — jendela, desktop, aplikasi
+A headset is plugged in — recording with its mic. Use it for commands too	Headset terpasang — merekam dengan mikrofonnya. Gunakan juga untuk perintah
 A new version is available	Versi baru tersedia
 A ring where you tap	Lingkaran di tempat Anda mengetuk
 A word, e.g. “like”	Satu kata, mis. “suka”
@@ -171,8 +172,10 @@ Gestures	Gestur
 Getting the phone ready…	Menyiapkan ponsel…
 Google Play is unavailable right now	Google Play tidak tersedia saat ini
 Google Play purchases aren't available on this phone right now. Check that you're signed in to the Play Store and online.	Pembelian Google Play tidak tersedia di ponsel ini saat ini. Pastikan Anda sudah login ke Play Store dan terhubung ke internet.
+Headset buttons flip the feed	Tombol headset menggulir feed
 Hide	Sembunyikan
 Hide cursor after	Sembunyikan kursor setelah
+High	Tinggi
 Home	Beranda
 How it works	Cara kerjanya
 How to connect	Cara menghubungkan
@@ -180,6 +183,7 @@ How to use	Cara menggunakan
 I agree	Saya setuju
 If it doesn't work	Jika tidak berfungsi
 If something doesn't work, send this file to the developer	Jika ada yang tidak berfungsi, kirim file ini ke pengembang
+In any mode: headset volume up/down — video, button — pause	Di mode apa pun: volume +/− di headset — video, tombol — jeda
 In any mode: turn the screen off with the power key — the link stays, each press is one video with a buzz. Disconnects after 20 min without presses	Di mode apa pun: matikan layar dengan tombol daya — koneksi tetap terjaga, setiap tekanan = satu video disertai getaran. Terputus setelah 20 menit tanpa tekanan
 In ① and ② — the screen's volume	Di ① dan ② — volume layar
 In ② click with a double tap. For single taps turn on “Tap to click” in Settings	Di ②, klik dengan ketuk dua kali. Untuk klik dengan sekali ketuk, aktifkan “Ketuk untuk klik” di Setelan
@@ -215,6 +219,7 @@ Long press	Tekan lama
 Long press to forget	Tekan lama untuk melupakan
 Long press — right click	Tekan lama — klik kanan
 Looking for screens nearby…	Mencari layar di sekitar…
+Low — for loud places	Rendah — untuk tempat bising
 MOUSE	MOUSE
 Make the phone's screen as dim as possible (gestures still work); again — brightness as before	Buat layar ponsel seredup mungkin (gestur tetap berfungsi); sekali lagi — kecerahan seperti semula
 Make this device the remote	Jadikan perangkat ini remote
@@ -222,9 +227,11 @@ Make this device the screen	Jadikan perangkat ini layar
 Make this device the touchpad	Jadikan perangkat ini touchpad
 Make visible (2 min)	Jadikan terlihat (2 mnt)
 Make visible (5 min)	Jadikan terlihat (5 mnt)
+Maximum — quiet mic, headset	Maksimum — mikrofon pelan, headset
 Medium	Sedang
 Microphone error	Error mikrofon
 Microphone off	Mikrofon mati
+Microphone sensitivity	Sensitivitas mikrofon
 Middle click	Klik tengah
 Mini screen	Layar mini
 Mini screen needs Android 11+ on the screen	Layar mini memerlukan Android 11+ di perangkat layar
@@ -355,6 +362,7 @@ Rotate	Putar
 Rotate the remote upright ↔ sideways. It no longer turns by itself when tilted (same as the ⟳ button by the modes)	Putar remote tegak ↔ mendatar. Remote tidak lagi berputar sendiri saat dimiringkan (sama seperti tombol ⟳ di samping mode)
 SCREEN	LAYAR
 Same as app	Sama dengan aplikasi
+Samples were recorded with another mic — record them again with this one	Sampel direkam dengan mikrofon lain — rekam ulang dengan yang ini
 Say it once more — test	Ucapkan sekali lagi — tes
 Say the command 3 times. Record where you'll use it — in the same noise	Ucapkan perintah 3 kali. Rekam di tempat Anda akan memakainya — dengan kebisingan yang sama
 Screen	Layar
@@ -557,6 +565,7 @@ checking…	memeriksa…
 classic Bluetooth	Bluetooth klasik
 down	turun
 flipped while the screen was off: {0}	video yang dilewati saat layar mati: {0}
+headset	headset
 just now	baru saja
 link {0} ms	koneksi {0} md
 macOS, Windows, Linux and TV profiles — your own action for each gesture	Profil macOS, Windows, Linux, dan TV — tindakan Anda sendiri untuk setiap gestur

@@ -10,6 +10,7 @@
 3- and 4-finger gestures are in Pro	Gesty 3 i 4 palcami są w Pro
 3- and 4-finger gestures · {0}	Gesty 3 i 4 palcami · {0}
 3- and 4-finger gestures — windows, desktops, apps	Gesty 3 i 4 palcami — okna, pulpity, aplikacje
+A headset is plugged in — recording with its mic. Use it for commands too	Podłączono słuchawki — nagrywam ich mikrofonem. Wydawaj polecenia też z nimi
 A new version is available	Dostępna jest nowa wersja
 A ring where you tap	Okrąg w miejscu dotknięcia
 A word, e.g. “like”	Słowo, np. „polub”
@@ -171,8 +172,10 @@ Gestures	Gesty
 Getting the phone ready…	Przygotowuję telefon…
 Google Play is unavailable right now	Google Play jest teraz niedostępny
 Google Play purchases aren't available on this phone right now. Check that you're signed in to the Play Store and online.	Zakupy w Google Play są teraz niedostępne na tym telefonie. Sprawdź logowanie do Sklepu Play i połączenie z internetem.
+Headset buttons flip the feed	Przyciski słuchawek przewijają feed
 Hide	Ukryj
 Hide cursor after	Ukryj kursor po
+High	Wysoka
 Home	Ekran główny
 How it works	Jak to działa
 How to connect	Jak połączyć
@@ -180,6 +183,7 @@ How to use	Instrukcja
 I agree	Zgadzam się
 If it doesn't work	Jeśli nie działa
 If something doesn't work, send this file to the developer	Jeśli coś nie działa, wyślij ten plik deweloperowi
+In any mode: headset volume up/down — video, button — pause	W każdym trybie: głośniej/ciszej na słuchawkach — film, przycisk — pauza
 In any mode: turn the screen off with the power key — the link stays, each press is one video with a buzz. Disconnects after 20 min without presses	W każdym trybie: wyłącz ekran przyciskiem zasilania — połączenie trwa, każde naciśnięcie to jeden film z wibracją. Rozłącza się po 20 min bez naciśnięć
 In ① and ② — the screen's volume	W ① i ② — głośność ekranu
 In ② click with a double tap. For single taps turn on “Tap to click” in Settings	W ② klikasz podwójnym dotknięciem. Aby klikać pojedynczym, włącz w Ustawieniach „Dotknięcie = kliknięcie”
@@ -215,6 +219,7 @@ Long press	Długie naciśnięcie
 Long press to forget	Przytrzymaj, aby zapomnieć
 Long press — right click	Długie naciśnięcie — prawy klik
 Looking for screens nearby…	Szukam ekranów w pobliżu…
+Low — for loud places	Niska — do głośnych miejsc
 MOUSE	MYSZ
 Make the phone's screen as dim as possible (gestures still work); again — brightness as before	Maksymalnie przyciemnij ekran telefonu (gesty nadal działają); ponownie — jasność jak wcześniej
 Make this device the remote	Zrób z tego urządzenia pilota
@@ -222,9 +227,11 @@ Make this device the screen	Ustaw to urządzenie jako ekran
 Make this device the touchpad	Ustaw to urządzenie jako touchpad
 Make visible (2 min)	Włącz widoczność (2 min)
 Make visible (5 min)	Włącz widoczność (5 min)
+Maximum — quiet mic, headset	Maksymalna — cichy mikrofon, słuchawki
 Medium	Średni
 Microphone error	Błąd mikrofonu
 Microphone off	Mikrofon wyłączony
+Microphone sensitivity	Czułość mikrofonu
 Middle click	Środkowy klik
 Mini screen	Mini ekran
 Mini screen needs Android 11+ on the screen	Mini ekran wymaga Androida 11+ na ekranie
@@ -355,6 +362,7 @@ Rotate	Obróć
 Rotate the remote upright ↔ sideways. It no longer turns by itself when tilted (same as the ⟳ button by the modes)	Obróć pilota pionowo ↔ poziomo. Nie obraca się już sam po przechyleniu (to samo co przycisk ⟳ przy trybach)
 SCREEN	EKRAN
 Same as app	Jak w aplikacji
+Samples were recorded with another mic — record them again with this one	Próbki nagrano innym mikrofonem — nagraj je ponownie tym
 Say it once more — test	Powiedz jeszcze raz — próba
 Say the command 3 times. Record where you'll use it — in the same noise	Powiedz polecenie 3 razy. Nagrywaj tam, gdzie będziesz go używać — w tym samym hałasie
 Screen	Ekran
@@ -557,6 +565,7 @@ checking…	sprawdzanie…
 classic Bluetooth	klasyczny Bluetooth
 down	w dół
 flipped while the screen was off: {0}	przewinięto przy wyłączonym ekranie: {0}
+headset	słuchawki
 just now	przed chwilą
 link {0} ms	łącze {0} ms
 macOS, Windows, Linux and TV profiles — your own action for each gesture	Profile macOS, Windows, Linux i telewizora — własna akcja dla każdego gestu

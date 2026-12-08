@@ -12,7 +12,9 @@ import android.widget.FrameLayout
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
+import android.app.AlertDialog
 import ua.touchbridge.core.Act
+import ua.touchbridge.core.Prefs
 import ua.touchbridge.core.Where
 import ua.touchbridge.core.tr
 import ua.touchbridge.core.trf
@@ -21,6 +23,7 @@ import ua.touchbridge.pad.VoiceStore
 import ua.touchbridge.ui.Ui.add
 import ua.touchbridge.voice.Matcher
 import ua.touchbridge.voice.Mfcc
+import ua.touchbridge.voice.Sensitivity
 import ua.touchbridge.voice.Template
 import ua.touchbridge.voice.Vad
 import ua.touchbridge.voice.VoiceCmd
@@ -36,6 +39,7 @@ import ua.touchbridge.voice.VoiceCmds
  */
 class VoiceCmdsPanel(
     private val act: Activity,
+    private val prefs: Prefs,
     private val store: VoiceStore,
     private val ensureMic: (then: () -> Unit) -> Unit,
     private val vibrate: (Long) -> Unit,
@@ -50,7 +54,9 @@ class VoiceCmdsPanel(
 
     // запись
     private var mic: MicReader? = null
-    private val vad = Vad()
+    private var vad = Vad()
+    /** Каким микрофоном записаны новые образцы (гарнитура / телефон). */
+    private var recMic = ""
     private val mfcc = Mfcc()
     private val pending = ArrayList<Array<FloatArray>>()
     private var editId: String? = null
@@ -118,6 +124,9 @@ class VoiceCmdsPanel(
         else tr("Стандартные слова понимает распознавание речи телефона. Запишите свой голос — пульт будет слышать только вас, без интернета",
             "Стандартні слова розуміє розпізнавання мовлення телефона. Запишіть свій голос — пульт чутиме лише вас, без інтернету",
             "Standard words are understood by the phone's speech recognition. Record your voice — the remote will hear only you, no internet needed")), 2f)
+        // чувствительность микрофона (08.12: гарнитура Type-C тише встроенного микрофона)
+        col.add(Ui.row(act, "mic", tr("Чувствительность микрофона", "Чутливість мікрофона", "Microphone sensitivity"), sensName(prefs.voiceSens),
+            Ui.icon(act, "chevron", 20f, C.DIM)) { chooseSens() }, 6f)
         val cmds = store.cmds
         for (c in cmds) {
             val n = store.samples(c.id).size
@@ -133,6 +142,25 @@ class VoiceCmdsPanel(
         }, 12f)
         col.add(Ui.caption(act, tr("Образцы голоса хранятся только на этом телефоне", "Зразки голосу зберігаються лише на цьому телефоні",
             "Voice samples stay on this phone only")), 14f)
+    }
+
+    private fun sensName(l: Int) = when (Sensitivity.clamp(l)) {
+        Sensitivity.LOW -> tr("Низкая — для громкого цеха", "Низька — для гучного цеху", "Low — for loud places")
+        Sensitivity.NORMAL -> tr("Обычная", "Звичайна", "Normal")
+        Sensitivity.HIGH -> tr("Высокая", "Висока", "High")
+        else -> tr("Максимальная — тихий микрофон, гарнитура", "Максимальна — тихий мікрофон, гарнітура", "Maximum — quiet mic, headset")
+    }
+
+    private fun chooseSens() {
+        val levels = listOf(Sensitivity.LOW, Sensitivity.NORMAL, Sensitivity.HIGH, Sensitivity.MAX)
+        AlertDialog.Builder(act, ua.touchbridge.R.style.Theme_TB_Dialog)
+            .setTitle(tr("Чувствительность микрофона", "Чутливість мікрофона", "Microphone sensitivity"))
+            .setSingleChoiceItems(levels.map { sensName(it) }.toTypedArray(), levels.indexOf(Sensitivity.clamp(prefs.voiceSens))) { d, i ->
+                prefs.voiceSens = levels[i]
+                d.dismiss()
+                onChanged()
+                showList()
+            }.show()
     }
 
     // ------------------------------------------------------------------ одна команда
@@ -174,6 +202,10 @@ class VoiceCmdsPanel(
         col.add(Ui.caption(act, tr("Скажите команду 3 раза. Записывайте там, где будете командовать, — в том же шуме",
             "Скажіть команду 3 рази. Записуйте там, де будете командувати, — у тому ж шумі",
             "Say the command 3 times. Record where you'll use it — in the same noise")), 4f)
+        // гарнитура вставлена — образцы запишутся её микрофоном; команды потом тоже слушаются ею
+        if (MicReader.headsetInput(act) != null) col.add(Ui.caption(act, tr("Вставлена гарнитура — записываю её микрофоном. Командуйте потом тоже с ней",
+            "Вставлено гарнітуру — записую її мікрофоном. Командуйте потім теж із нею",
+            "A headset is plugged in — recording with its mic. Use it for commands too")).apply { setTextColor(C.ACCENT) }, 4f)
         val row = LinearLayout(act).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
         val m = Ui.icon(act, "mic", 28f, C.BG).apply {
             scaleType = android.widget.ImageView.ScaleType.CENTER_INSIDE
@@ -253,7 +285,7 @@ class VoiceCmdsPanel(
         val id = editId ?: return
         stopMic()
         // что записано сейчас — то и образцы (после «Повторить» без записи голос стирается)
-        store.setSamples(id, ArrayList(pending))
+        store.setSamples(id, ArrayList(pending), recMic)
         val c = store.cmd(id)
         if (c != null && !c.std && word.isBlank()) word = actOf(actId).title
         saveFields()
@@ -264,6 +296,7 @@ class VoiceCmdsPanel(
     private fun redo() {
         if (!isOpen) return
         pending.clear()
+        recMic = ""
         renderDots()
         stage = REC
         if (mic == null) ensureMic { startMic() }
@@ -283,8 +316,8 @@ class VoiceCmdsPanel(
 
     private fun startMic() {
         if (mic != null || !isOpen) return
-        vad.reset()
-        val r = MicReader({ buf, n ->
+        vad = Sensitivity.vad(prefs.voiceSens)
+        val r = MicReader(act, { buf, n ->
             val d = deafReq
             if (d > 0) { deafReq = 0; vad.deaf(d) }
             vad.feed(buf, n) { w ->
@@ -294,6 +327,7 @@ class VoiceCmdsPanel(
         }, { main.post { stopMic(); say(tr("Микрофон занят или недоступен", "Мікрофон зайнятий або недоступний", "The microphone is busy or unavailable"), C.BAD) } })
         if (!r.start()) { say(tr("Микрофон занят или недоступен", "Мікрофон зайнятий або недоступний", "The microphone is busy or unavailable"), C.BAD); return }
         mic = r
+        if (stage == REC) recMic = r.kind
         micBtn?.background = Ui.pressable(Ui.rounded(C.OK, 32f, act))
     }
 
@@ -327,7 +361,7 @@ class VoiceCmdsPanel(
                 else say(tr("Скажите ещё раз — проверка", "Скажіть ще раз — перевірка", "Say it once more — test"))
             }
             TEST -> {
-                val hit = Matcher.match(f, others() + Template(id, ArrayList(pending)))
+                val hit = Matcher.match(f, others() + Template(id, ArrayList(pending)), Sensitivity.theta(prefs.voiceSens))
                 when {
                     hit.id == id -> { vibrate(15); say("✓ " + tr("Узнал", "Впізнав", "Recognized"), C.OK) }
                     hit.id != null -> { vibrate(60); say(trf("Похоже на «{0}» — лучше другое слово", "Схоже на «{0}» — краще інше слово", "Sounds like “{0}” — better pick another word", store.cmd(hit.id)?.word ?: ""), C.WARN) }

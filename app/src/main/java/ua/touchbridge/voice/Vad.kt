@@ -99,8 +99,12 @@ class Vad(
     }
 
     private fun db(buf: ShortArray): Float {
+        // без постоянной составляющей: у микрофонов гарнитур бывает сдвиг нуля — он не громкость
+        var m = 0.0
+        for (v in buf) m += v
+        m /= buf.size
         var s = 0.0
-        for (v in buf) s += v.toDouble() * v
+        for (v in buf) { val x = v - m; s += x * x }
         val rms = sqrt(s / buf.size) / 32768.0
         return (20 * log10(max(rms, 1e-6))).toFloat()
     }
@@ -204,10 +208,14 @@ class Vad(
         /** Доля переходов через ноль в кадре: голос — мало (< 0,25), шипение и стук — много. */
         fun zcr(buf: ShortArray, off: Int = 0, len: Int = buf.size): Float {
             if (len < 2) return 0f
+            // переходы через среднее, а не через ноль: сдвиг нуля микрофона не делает шум «голосом»
+            var m = 0.0
+            for (i in off until off + len) m += buf[i]
+            m /= len
             var n = 0
-            var prev = buf[off] >= 0
+            var prev = buf[off] >= m
             for (i in off + 1 until off + len) {
-                val cur = buf[i] >= 0
+                val cur = buf[i] >= m
                 if (cur != prev) n++
                 prev = cur
             }

@@ -7,8 +7,10 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import ua.touchbridge.voice.Dtw
+import ua.touchbridge.pad.HeadsetKeys
 import ua.touchbridge.voice.Matcher
 import ua.touchbridge.voice.Mfcc
+import ua.touchbridge.voice.Sensitivity
 import ua.touchbridge.voice.StdWords
 import ua.touchbridge.voice.Template
 import ua.touchbridge.voice.Vad
@@ -191,6 +193,34 @@ class VoiceTest {
         assertEquals(0, words(stream(word("aiu")), v).size)
     }
 
+    // Гарнитура Type-C (08.12): слово тихое (~−58 дБ от полной шкалы) — «обычная» его не слышит, «высокая» — да.
+    @Test fun quietHeadsetMicNeedsHigherSensitivity() {
+        val quiet = stream(word("aiu", gain = 0.015), noise = 4.0, seed = 21)
+        assertEquals(0, words(quiet, Sensitivity.vad(Sensitivity.NORMAL)).size)
+        assertEquals(1, words(quiet, Sensitivity.vad(Sensitivity.HIGH)).size)
+        assertEquals(1, words(quiet, Sensitivity.vad(Sensitivity.MAX)).size)
+        // и громкое слово «высокая» не режет на куски и не теряет
+        assertEquals(1, words(stream(word("aiu"), seed = 22), Sensitivity.vad(Sensitivity.HIGH)).size)
+        assertEquals(1, words(stream(word("aiu"), seed = 23), Sensitivity.vad(Sensitivity.MAX)).size)
+        // уровни упорядочены: выше — смелее сравнение
+        assertTrue(Sensitivity.theta(Sensitivity.LOW) < Sensitivity.theta(Sensitivity.NORMAL))
+        assertTrue(Sensitivity.theta(Sensitivity.HIGH) < Sensitivity.theta(Sensitivity.MAX))
+        assertEquals(Sensitivity.MAX, Sensitivity.clamp(99))
+        // сдвиг нуля микрофона (+3000) — то же слово и та же тишина
+        val shifted = ShortArray(quiet.size) { (quiet[it] + 3000).toShort() }
+        assertEquals(1, words(shifted, Sensitivity.vad(Sensitivity.HIGH)).size)
+    }
+
+    @Test fun headsetButtonsAreRecognizedByDeviceName() {
+        assertTrue(HeadsetKeys.looksLikeHeadset("USB-C to 3.5mm Headphone Jack Adapter"))
+        assertTrue(HeadsetKeys.looksLikeHeadset("sm8350-mtp-snd-card Headset Jack"))
+        assertTrue(HeadsetKeys.looksLikeHeadset("h2w"))
+        assertFalse(HeadsetKeys.looksLikeHeadset("gpio-keys"))
+        assertFalse(HeadsetKeys.looksLikeHeadset("qpnp_pon"))
+        assertFalse(HeadsetKeys.looksLikeHeadset("mtk-kpd"))
+        assertFalse(HeadsetKeys.looksLikeHeadset(null))
+    }
+
     // ------------------------------------------------------------------ сравнение
 
     @Test fun dtwBasics() {
@@ -223,6 +253,12 @@ class VoiceTest {
             if (hit.id == e.key) ok++ else assertNull("путаница: ${e.key} → $hit", hit.id)
         }
         assertTrue("узнано $ok из $n", ok >= n - 2)
+    }
+
+    @Test fun thresholdScaleWidensOrNarrowsTheMatch() {
+        val f = one(stream(word("aiu", f0 = 118.0, tempo = 0.97, gain = 0.8, seed = 61), noise = 150.0, seed = 61))
+        assertEquals("down", Matcher.match(f, templates).id)
+        assertNull("порог ×0,1 — не узнаёт ничего", Matcher.match(f, templates, 0.1f).id)
     }
 
     @Test fun strangerWordIsNotACommand() {

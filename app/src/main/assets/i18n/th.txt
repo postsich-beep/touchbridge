@@ -10,6 +10,7 @@
 3- and 4-finger gestures are in Pro	ท่าทางสัมผัส 3 และ 4 นิ้วมีใน Pro
 3- and 4-finger gestures · {0}	ท่าทางสัมผัส 3 และ 4 นิ้ว · {0}
 3- and 4-finger gestures — windows, desktops, apps	ท่าทางสัมผัส 3 และ 4 นิ้ว — หน้าต่าง เดสก์ท็อป แอป
+A headset is plugged in — recording with its mic. Use it for commands too	เสียบหูฟังอยู่ — บันทึกด้วยไมค์ของหูฟัง ใช้หูฟังสั่งงานด้วย
 A new version is available	มีเวอร์ชันใหม่
 A ring where you tap	แสดงวงกลมตรงจุดที่แตะ
 A word, e.g. “like”	คำหนึ่งคำ เช่น “ถูกใจ”
@@ -171,8 +172,10 @@ Gestures	ท่าทางสัมผัส
 Getting the phone ready…	กำลังเตรียมโทรศัพท์…
 Google Play is unavailable right now	Google Play ไม่พร้อมใช้งานในขณะนี้
 Google Play purchases aren't available on this phone right now. Check that you're signed in to the Play Store and online.	การซื้อผ่าน Google Play ใช้ไม่ได้ในโทรศัพท์นี้ขณะนี้ ตรวจสอบว่าคุณลงชื่อเข้าใช้ Play Store และออนไลน์อยู่
+Headset buttons flip the feed	ปุ่มหูฟังเลื่อนฟีด
 Hide	ซ่อน
 Hide cursor after	ซ่อนเคอร์เซอร์หลังจาก
+High	สูง
 Home	หน้าแรก
 How it works	วิธีการทำงาน
 How to connect	วิธีเชื่อมต่อ
@@ -180,6 +183,7 @@ How to use	วิธีใช้
 I agree	ยอมรับ
 If it doesn't work	ถ้าใช้งานไม่ได้
 If something doesn't work, send this file to the developer	หากมีบางอย่างใช้งานไม่ได้ ให้ส่งไฟล์นี้ถึงนักพัฒนา
+In any mode: headset volume up/down — video, button — pause	ในทุกโหมด: เพิ่ม/ลดเสียงที่หูฟัง — วิดีโอ ปุ่ม — หยุดชั่วคราว
 In any mode: turn the screen off with the power key — the link stays, each press is one video with a buzz. Disconnects after 20 min without presses	ทุกโหมด: ปิดหน้าจอด้วยปุ่มเปิด/ปิด — การเชื่อมต่อยังอยู่ กดหนึ่งครั้งคือหนึ่งวิดีโอพร้อมการสั่น ตัดการเชื่อมต่อหากไม่มีการกด 20 นาที
 In ① and ② — the screen's volume	ใน ① และ ② — ปรับเสียงของหน้าจอ
 In ② click with a double tap. For single taps turn on “Tap to click” in Settings	ใน ② ให้คลิกด้วยการแตะสองครั้ง หากต้องการแตะครั้งเดียว ให้เปิด “แตะเพื่อคลิก” ในการตั้งค่า
@@ -215,6 +219,7 @@ Long press	กดค้าง
 Long press to forget	กดค้างเพื่อไม่จำ
 Long press — right click	กดค้าง — คลิกขวา
 Looking for screens nearby…	กำลังหาหน้าจอที่อยู่ใกล้เคียง…
+Low — for loud places	ต่ำ — สำหรับที่เสียงดัง
 MOUSE	เมาส์
 Make the phone's screen as dim as possible (gestures still work); again — brightness as before	หรี่จอโทรศัพท์ให้มืดที่สุด (ท่าทางสัมผัสยังใช้ได้) กดอีกครั้ง — ความสว่างกลับเป็นเหมือนเดิม
 Make this device the remote	ทำให้อุปกรณ์นี้เป็นรีโมต
@@ -222,9 +227,11 @@ Make this device the screen	ใช้อุปกรณ์นี้เป็น�
 Make this device the touchpad	ใช้อุปกรณ์นี้เป็นทัชแพด
 Make visible (2 min)	เปิดให้มองเห็น (2 นาที)
 Make visible (5 min)	เปิดให้มองเห็น (5 นาที)
+Maximum — quiet mic, headset	สูงสุด — ไมค์เสียงเบา หูฟัง
 Medium	กลาง
 Microphone error	ไมโครโฟนมีข้อผิดพลาด
 Microphone off	ปิดไมโครโฟนแล้ว
+Microphone sensitivity	ความไวของไมโครโฟน
 Middle click	คลิกกลาง
 Mini screen	หน้าจอย่อ
 Mini screen needs Android 11+ on the screen	หน้าจอย่อต้องใช้ Android 11+ บนเครื่องหน้าจอ
@@ -355,6 +362,7 @@ Rotate	หมุน
 Rotate the remote upright ↔ sideways. It no longer turns by itself when tilted (same as the ⟳ button by the modes)	หมุนรีโมต แนวตั้ง ↔ แนวนอน รีโมตจะไม่หมุนเองเมื่อเอียงเครื่องอีก (เหมือนปุ่ม ⟳ ข้างโหมด)
 SCREEN	หน้าจอ
 Same as app	เหมือนในแอป
+Samples were recorded with another mic — record them again with this one	ตัวอย่างเสียงบันทึกด้วยไมค์อื่น — บันทึกใหม่ด้วยไมค์นี้
 Say it once more — test	พูดอีกครั้ง — ทดสอบ
 Say the command 3 times. Record where you'll use it — in the same noise	พูดคำสั่ง 3 ครั้ง บันทึกในที่ที่จะใช้งาน — ในเสียงรบกวนแบบเดียวกัน
 Screen	หน้าจอ
@@ -557,6 +565,7 @@ checking…	กำลังตรวจสอบ…
 classic Bluetooth	Bluetooth แบบคลาสสิก
 down	ลดเสียง
 flipped while the screen was off: {0}	เลื่อนไปขณะปิดหน้าจอ: {0}
+headset	หูฟัง
 just now	เมื่อสักครู่
 link {0} ms	เชื่อมต่อ {0} มิลลิวินาที
 macOS, Windows, Linux and TV profiles — your own action for each gesture	โปรไฟล์ macOS, Windows, Linux และทีวี — กำหนดการทำงานของแต่ละท่าทางสัมผัสได้เอง

@@ -10,6 +10,7 @@
 3- and 4-finger gestures are in Pro	세 손가락과 네 손가락 제스처는 Pro 기능입니다
 3- and 4-finger gestures · {0}	세 손가락과 네 손가락 제스처 · {0}
 3- and 4-finger gestures — windows, desktops, apps	세 손가락과 네 손가락 제스처 — 창, 데스크톱, 앱
+A headset is plugged in — recording with its mic. Use it for commands too	헤드셋이 연결됐어요 — 헤드셋 마이크로 녹음해요. 명령도 헤드셋으로 하세요
 A new version is available	새 버전이 있습니다
 A ring where you tap	탭한 위치에 원 표시
 A word, e.g. “like”	단어 예: “좋아요”
@@ -171,8 +172,10 @@ Gestures	제스처
 Getting the phone ready…	휴대폰 준비 중…
 Google Play is unavailable right now	지금은 Google Play를 사용할 수 없습니다
 Google Play purchases aren't available on this phone right now. Check that you're signed in to the Play Store and online.	지금은 이 휴대전화에서 Google Play 구매를 이용할 수 없습니다. Play 스토어에 로그인되어 있고 인터넷에 연결되어 있는지 확인하세요.
+Headset buttons flip the feed	헤드셋 버튼으로 피드 넘기기
 Hide	숨기기
 Hide cursor after	커서 자동 숨김
+High	높음
 Home	홈
 How it works	작동 방식
 How to connect	연결 방법
@@ -180,6 +183,7 @@ How to use	사용 방법
 I agree	동의
 If it doesn't work	작동하지 않으면
 If something doesn't work, send this file to the developer	작동하지 않는 것이 있으면 이 파일을 개발자에게 보내 주세요
+In any mode: headset volume up/down — video, button — pause	모든 모드에서: 헤드셋 볼륨 +/− — 영상, 버튼 — 일시정지
 In any mode: turn the screen off with the power key — the link stays, each press is one video with a buzz. Disconnects after 20 min without presses	모든 모드: 전원 키로 화면을 꺼도 연결이 유지되며, 한 번 누를 때마다 진동과 함께 동영상이 하나씩 넘어갑니다. 20분 동안 누르지 않으면 연결이 끊깁니다
 In ① and ② — the screen's volume	① 및 ② 모드 — 화면 기기의 볼륨
 In ② click with a double tap. For single taps turn on “Tap to click” in Settings	②에서는 두 번 탭하면 클릭됩니다. 한 번 탭으로 클릭하려면 설정에서 “탭하여 클릭”을 켜세요
@@ -215,6 +219,7 @@ Long press	길게 누르기
 Long press to forget	길게 눌러 삭제
 Long press — right click	길게 누르기 — 오른쪽 클릭
 Looking for screens nearby…	주변 화면을 찾는 중…
+Low — for loud places	낮음 — 시끄러운 곳용
 MOUSE	마우스
 Make the phone's screen as dim as possible (gestures still work); again — brightness as before	화면 기기의 화면을 최대한 어둡게 합니다(제스처는 작동). 한 번 더 — 원래 밝기로
 Make this device the remote	이 기기를 리모컨으로 만들기
@@ -222,9 +227,11 @@ Make this device the screen	이 기기를 화면으로 사용
 Make this device the touchpad	이 기기를 터치패드로 사용
 Make visible (2 min)	검색 허용(2분)
 Make visible (5 min)	검색 허용(5분)
+Maximum — quiet mic, headset	최대 — 작은 마이크, 헤드셋
 Medium	보통
 Microphone error	마이크 오류
 Microphone off	마이크 꺼짐
+Microphone sensitivity	마이크 감도
 Middle click	가운데 클릭
 Mini screen	미니 화면
 Mini screen needs Android 11+ on the screen	미니 화면을 사용하려면 화면 기기에 Android 11 이상이 필요합니다
@@ -355,6 +362,7 @@ Rotate	회전
 Rotate the remote upright ↔ sideways. It no longer turns by itself when tilted (same as the ⟳ button by the modes)	리모컨을 세로 ↔ 가로로 회전합니다. 기울여도 저절로 회전하지 않습니다(모드 옆 ⟳ 버튼과 동일)
 SCREEN	화면
 Same as app	앱과 동일
+Samples were recorded with another mic — record them again with this one	샘플이 다른 마이크로 녹음됐어요 — 이 마이크로 다시 녹음하세요
 Say it once more — test	한 번 더 말하세요 — 테스트
 Say the command 3 times. Record where you'll use it — in the same noise	명령을 3번 말하세요. 사용할 곳에서 같은 소음 속에서 녹음하세요
 Screen	화면
@@ -557,6 +565,7 @@ checking…	확인 중…
 classic Bluetooth	클래식 Bluetooth
 down	다운
 flipped while the screen was off: {0}	화면이 꺼진 동안 넘긴 동영상: {0}
+headset	헤드셋
 just now	방금
 link {0} ms	연결 간격 {0}ms
 macOS, Windows, Linux and TV profiles — your own action for each gesture	macOS, Windows, Linux, TV 프로필 — 제스처마다 원하는 동작 지정
