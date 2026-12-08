@@ -335,9 +335,11 @@ Recents	Son uygulamalar
 Recognition error ({0})	Tanıma hatası ({0})
 Recognition language	Tanıma dili
 Recognized	Tanındı
+Recognized, but too quiet — speak as loudly as when recording	Tanındı ama çok sessiz — kayıttaki kadar yüksek sesle konuşun
 Recognizer busy, try again	Tanıma hizmeti meşgul, tekrar deneyin
 Record gestures	Hareketleri kaydet
 Record your voice	Sesinizi kaydedin
+Record your voice again — commands will ignore background sounds better	Sesinizi yeniden kaydedin — komutlar çevre seslerini daha iyi yok sayar
 Redo	Yeniden yap
 Refresh	Yenile
 Remote	Kumanda
@@ -436,6 +438,7 @@ Tap “Make visible” below	Aşağıdaki “Görünür yap” düğmesine dokun
 Text	Metin
 Text for the computer	Bilgisayar için metin
 Text on the screen	Ekrandaki metin
+That didn't sound like a voice — say the word again	Bu bir ses gibi gelmedi — kelimeyi tekrar söyleyin
 The Feed tile opens	“Akış” kutusunun açacağı uygulama
 The accessibility service lets Too-Touch tap and scroll for you: move the cursor, click, scroll, type. Nothing goes to the internet — only to your remote.\n\nOpen Settings → Accessibility → Downloaded/Installed services → Too-Touch → On.\n\nIf the switch is greyed out (Android 13+): Settings → Apps → Too-Touch → ⋮ top right → “Allow restricted settings”, then enable the service again.	Erişilebilirlik hizmeti, Too-Touch'ın sizin yerinize dokunmasını ve kaydırmasını sağlar: imleci hareket ettirme, tıklama, kaydırma, yazma. Hiçbir veri internete gitmez — yalnızca kumandanıza gider.\n\nAyarlar → Erişilebilirlik → İndirilen uygulamalar/Yüklü hizmetler → Too-Touch → Açık yolunu izleyin.\n\nAnahtar griyse (Android 13+): Ayarlar → Uygulamalar → Too-Touch → sağ üstteki ⋮ → “Kısıtlanmış ayarlara izin verme”, ardından hizmeti tekrar açın.
 The accessibility service lets Too-Touch tap and scroll for you: move the cursor, click, scroll, type. Nothing goes to the internet — only to your touchpad.\n\nOpen Settings → Accessibility → Downloaded/Installed services → Too-Touch → On.\n\nIf the switch is greyed out (Android 13+): Settings → Apps → Too-Touch → ⋮ top right → “Allow restricted settings”, then enable the service again.	Erişilebilirlik hizmeti, Too-Touch'ın sizin yerinize dokunmasını ve kaydırmasını sağlar: imleci hareket ettirme, tıklama, kaydırma, yazma. Hiçbir veri internete gitmez — yalnızca dokunmatik yüzeyinize gider.\n\nAyarlar → Erişilebilirlik → İndirilen uygulamalar/Yüklü hizmetler → Too-Touch → Açık yolunu izleyin.\n\nAnahtar griyse (Android 13+): Ayarlar → Uygulamalar → Too-Touch → sağ üstteki ⋮ → “Kısıtlanmış ayarlara izin verme”, ardından hizmeti tekrar açın.
@@ -468,6 +471,7 @@ This phone will be controlled	Bu telefon kontrol edilecek
 This phone's Back = Back on the screen	Bu telefonun Geri tuşu = ekrandaki Geri
 This phone's name: {0}	Bu telefonun adı: {0}
 This phone's volume keys change the screen's volume	Bu telefonun ses tuşları ekranın ses düzeyini değiştirir
+This voice was recorded before strict mode — tap Redo and record again so background sounds don't trigger the command	Bu ses katı moddan önce kaydedildi — “Yeniden yap”a dokunup yeniden kaydedin ki çevre sesleri komutu tetiklemesin
 Three fingers down ↓	Üç parmak aşağı ↓
 Three fingers left ←	Üç parmak sola ←
 Three fingers right →	Üç parmak sağa →
@@ -572,6 +576,7 @@ macOS, Windows, Linux and TV profiles — your own action for each gesture	macOS
 ms	ms
 no Too-Touch screen	Too-Touch ekranı değil
 on-screen labels, to check that a swipe worked — this stays on this device.	ekrandaki yazılar — kaydırmanın işe yaradığını kontrol etmek için; bunlar bu cihazda kalır.
+record your voice again	sesinizi yeniden kaydedin
 reports/s {0} · ack {1} ms · retries {2}	rapor/sn {0} · yanıt {1} ms · yineleme {2}
 the list of installed apps, so you can open them from the remote;	yüklü uygulamaların listesi — onları kumandadan açabilmeniz için;
 the text in the field you are typing in, so you can type from the remote (never passwords);	yazı yazdığınız alandaki metin — kumandadan yazabilmeniz için (şifreler asla okunmaz);
@@ -590,6 +595,6 @@ yesterday, {0}	dün, {0}
 ① Screen — the pad is the screen\na touch lands where you touch\nswipe — scroll · tap — click · double tap — like\nhold — the finger stays down · hold and slide — drag\n	① Ekran — yüzey, ekranın kendisidir\nnereye dokunursanız dokunma oraya gider\nkaydırma — sayfayı kaydırır · dokunma — tıklama · çift dokunma — beğeni\nbasılı tutma — parmak basılı kalır · tutup kaydırma — sürükleyip bırakma\n
 ② Mouse\n1 finger — cursor · double tap — click\ntriple tap — double click (like)\nhold — long press\ndouble tap & drag — drag\n	② Fare\n1 parmak — imleç · çift dokunma — tıklama\nüç kez dokunma — çift tıklama (beğeni)\nbasılı tutma — uzun basma\nçift dokunup sürükleme — sürükleyip bırakma\n
 ③ Feed\nany swipe up — next video, down — previous\n(short, long, slow, from the edge — doesn't matter)\nsideways — profile / back · tap — pause · double tap — like\nfinger still — 2× speed · the “×2” tile holds for you\nthe remote's volume keys flip too\nturn the remote's screen off — the volume keys still flip (any mode)\n⟳ — rotate the remote (it doesn't turn by itself) · 👁 — hide everything on the remote's screen	③ Akış\nyukarı her kaydırma — sonraki video, aşağı — önceki\n(kısa, uzun, yavaş, kenardan — fark etmez)\nyana — profil / geri · dokunma — duraklat · çift dokunma — beğeni\nparmak sabit — 2× hız · “×2” kutusu sizin yerinize tutar\nkumandanın ses tuşları da video geçirir\nkumandanın ekranını kapatın — ses tuşları yine video geçirir (her modda)\n⟳ — kumandayı döndür (kendiliğinden dönmez) · 👁 — kumanda ekranındaki her şeyi gizle
-④ Voice\nsay “down” — next video, “up” — previous\n“left”, “right”, “enter” (pause), “back”\n✎ — your own commands: word, action and your voice (3 times)\nyour voice recorded — the remote hears only you, no internet needed\nthe mic listens while the tab is open and the remote's screen is on (hidden 👁 too)\nfinger on the panel — commands wait; touches work as in ③ Feed	④ Sesli giriş\n“aşağı” deyin — sonraki video, “yukarı” — önceki\n“sola”, “sağa”, “tamam” (duraklat), “geri”\n✎ — kendi komutlarınız: kelime, eylem ve sesiniz (3 kez)\nses kayıtlıysa kumanda yalnızca sizi duyar, internet gerekmez\nmikrofon, sekme açıkken ve kumandanın ekranı açıkken dinler (gizliyken de 👁)\nparmak paneldeyken komutlar bekler; dokunuşlar ③ Akış'taki gibi
+④ Voice\nsay “down” — next video, “up” — previous\n“left”, “right”, “enter” (pause), “back”\n✎ — your own commands: word, action and your voice (3 times)\nyour voice recorded — the remote hears only you, no internet needed\nthe mic listens while the tab is open and the remote's screen is on (hidden 👁 too)\nfinger on the panel — commands wait; touches work as in ③ Feed	④ Sesli giriş\n“aşağı” deyin — sonraki video, “yukarı” — önceki\n“sola”, “sağa”, “seç” (duraklat), “geri”\n✎ — kendi komutlarınız: kelime, eylem ve sesiniz (3 kez)\nses kayıtlıysa kumanda yalnızca sizi duyar, internet gerekmez\nmikrofon, sekme açıkken ve kumandanın ekranı açıkken dinler (gizliyken de 👁)\nparmak paneldeyken komutlar bekler; dokunuşlar ③ Akış'taki gibi
 ◫ Two zones: screen left, mouse right	◫ İki bölge: solda ekran, sağda fare
 ☀ dims the other phone (the controlled one), not this one	☀ bu telefonu değil, diğer telefonu (kontrol edileni) karartır

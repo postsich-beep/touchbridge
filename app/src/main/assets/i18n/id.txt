@@ -335,9 +335,11 @@ Recents	Terbaru
 Recognition error ({0})	Error pengenalan ({0})
 Recognition language	Bahasa pengenalan
 Recognized	Dikenali
+Recognized, but too quiet — speak as loudly as when recording	Dikenali, tetapi terlalu pelan — bicaralah sekeras saat merekam
 Recognizer busy, try again	Pengenal ucapan sibuk, coba lagi
 Record gestures	Rekam gestur
 Record your voice	Rekam suara Anda
+Record your voice again — commands will ignore background sounds better	Rekam ulang suara Anda — perintah akan lebih mengabaikan suara sekitar
 Redo	Ulangi
 Refresh	Muat ulang
 Remote	Remote
@@ -436,6 +438,7 @@ Tap “Make visible” below	Ketuk “Jadikan terlihat” di bawah
 Text	Teks
 Text for the computer	Teks untuk komputer
 Text on the screen	Teks di layar
+That didn't sound like a voice — say the word again	Itu tidak terdengar seperti suara — ucapkan kata itu lagi
 The Feed tile opens	Kartu “Feed” membuka
 The accessibility service lets Too-Touch tap and scroll for you: move the cursor, click, scroll, type. Nothing goes to the internet — only to your remote.\n\nOpen Settings → Accessibility → Downloaded/Installed services → Too-Touch → On.\n\nIf the switch is greyed out (Android 13+): Settings → Apps → Too-Touch → ⋮ top right → “Allow restricted settings”, then enable the service again.	Layanan aksesibilitas memungkinkan Too-Touch mengetuk dan menggulir untuk Anda: menggerakkan kursor, mengklik, menggulir, mengetik. Tidak ada yang dikirim ke internet — hanya ke remote Anda.\n\nBuka Setelan → Aksesibilitas → Aplikasi yang didownload/Layanan terinstal → Too-Touch → Aktif.\n\nJika tombol berwarna abu-abu (Android 13+): Setelan → Aplikasi → Too-Touch → ⋮ di kanan atas → “Izinkan setelan terbatas”, lalu aktifkan layanan lagi.
 The accessibility service lets Too-Touch tap and scroll for you: move the cursor, click, scroll, type. Nothing goes to the internet — only to your touchpad.\n\nOpen Settings → Accessibility → Downloaded/Installed services → Too-Touch → On.\n\nIf the switch is greyed out (Android 13+): Settings → Apps → Too-Touch → ⋮ top right → “Allow restricted settings”, then enable the service again.	Layanan aksesibilitas memungkinkan Too-Touch mengetuk dan menggulir untuk Anda: menggerakkan kursor, mengklik, menggulir, mengetik. Tidak ada yang dikirim ke internet — hanya ke touchpad Anda.\n\nBuka Setelan → Aksesibilitas → Aplikasi yang didownload/Layanan terinstal → Too-Touch → Aktif.\n\nJika tombol berwarna abu-abu (Android 13+): Setelan → Aplikasi → Too-Touch → ⋮ di kanan atas → “Izinkan setelan terbatas”, lalu aktifkan layanan lagi.
@@ -468,6 +471,7 @@ This phone will be controlled	Ponsel ini akan dikendalikan
 This phone's Back = Back on the screen	Kembali di ponsel ini = Kembali di layar
 This phone's name: {0}	Nama ponsel ini: {0}
 This phone's volume keys change the screen's volume	Tombol volume ponsel ini mengubah volume layar
+This voice was recorded before strict mode — tap Redo and record again so background sounds don't trigger the command	Suara ini direkam sebelum mode ketat — ketuk “Ulangi” dan rekam lagi agar suara sekitar tidak memicu perintah
 Three fingers down ↓	Tiga jari ke bawah ↓
 Three fingers left ←	Tiga jari ke kiri ←
 Three fingers right →	Tiga jari ke kanan →
@@ -572,6 +576,7 @@ macOS, Windows, Linux and TV profiles — your own action for each gesture	Profi
 ms	ms
 no Too-Touch screen	bukan layar Too-Touch
 on-screen labels, to check that a swipe worked — this stays on this device.	label di layar, untuk memeriksa apakah geseran berhasil — data ini tetap di perangkat ini.
+record your voice again	rekam ulang suara Anda
 reports/s {0} · ack {1} ms · retries {2}	laporan/dtk {0} · respons {1} md · ulang {2}
 the list of installed apps, so you can open them from the remote;	daftar aplikasi terinstal, agar Anda bisa membukanya dari remote;
 the text in the field you are typing in, so you can type from the remote (never passwords);	teks di kolom tempat Anda mengetik, agar Anda bisa mengetik dari remote (tidak pernah sandi);
@@ -590,6 +595,6 @@ yesterday, {0}	kemarin, {0}
 ① Screen — the pad is the screen\na touch lands where you touch\nswipe — scroll · tap — click · double tap — like\nhold — the finger stays down · hold and slide — drag\n	① Layar — touchpad adalah layar\nsentuhan terjadi di tempat Anda menyentuh\ngeser — gulir · ketuk — klik · ketuk dua kali — suka\ntahan — jari tetap menempel · tahan lalu geser — seret\n
 ② Mouse\n1 finger — cursor · double tap — click\ntriple tap — double click (like)\nhold — long press\ndouble tap & drag — drag\n	② Mouse\n1 jari — kursor · ketuk dua kali — klik\nketuk tiga kali — klik ganda (suka)\ntahan — tekan lama\nketuk dua kali lalu geser — seret\n
 ③ Feed\nany swipe up — next video, down — previous\n(short, long, slow, from the edge — doesn't matter)\nsideways — profile / back · tap — pause · double tap — like\nfinger still — 2× speed · the “×2” tile holds for you\nthe remote's volume keys flip too\nturn the remote's screen off — the volume keys still flip (any mode)\n⟳ — rotate the remote (it doesn't turn by itself) · 👁 — hide everything on the remote's screen	③ Feed\ngeser ke atas apa pun — video berikutnya, ke bawah — sebelumnya\n(pendek, panjang, pelan, dari tepi — tidak masalah)\nke samping — profil / kembali · ketuk — jeda · ketuk dua kali — suka\njari diam — kecepatan 2× · kartu “×2” menahan untuk Anda\ntombol volume remote juga menggeser feed\nmatikan layar remote — tombol volume tetap menggeser (mode apa pun)\n⟳ — putar remote (tidak berputar sendiri) · 👁 — sembunyikan semua di layar remote
-④ Voice\nsay “down” — next video, “up” — previous\n“left”, “right”, “enter” (pause), “back”\n✎ — your own commands: word, action and your voice (3 times)\nyour voice recorded — the remote hears only you, no internet needed\nthe mic listens while the tab is open and the remote's screen is on (hidden 👁 too)\nfinger on the panel — commands wait; touches work as in ③ Feed	④ Input suara\nucapkan “bawah” — video berikutnya, “atas” — sebelumnya\n“kiri”, “kanan”, “oke” (jeda), “kembali”\n✎ — perintah sendiri: kata, aksi, dan suara Anda (3 kali)\nsuara direkam — remote hanya mendengar Anda, tanpa internet\nmikrofon mendengar selama tab terbuka dan layar remote menyala (juga saat disembunyikan 👁)\njari di panel — perintah menunggu; sentuhan seperti di ③ Feed
+④ Voice\nsay “down” — next video, “up” — previous\n“left”, “right”, “enter” (pause), “back”\n✎ — your own commands: word, action and your voice (3 times)\nyour voice recorded — the remote hears only you, no internet needed\nthe mic listens while the tab is open and the remote's screen is on (hidden 👁 too)\nfinger on the panel — commands wait; touches work as in ③ Feed	④ Input suara\nucapkan “bawah” — video berikutnya, “atas” — sebelumnya\n“kiri”, “kanan”, “pilih” (jeda), “kembali”\n✎ — perintah sendiri: kata, aksi, dan suara Anda (3 kali)\nsuara direkam — remote hanya mendengar Anda, tanpa internet\nmikrofon mendengar selama tab terbuka dan layar remote menyala (juga saat disembunyikan 👁)\njari di panel — perintah menunggu; sentuhan seperti di ③ Feed
 ◫ Two zones: screen left, mouse right	◫ Dua zona: layar di kiri, mouse di kanan
 ☀ dims the other phone (the controlled one), not this one	☀ meredupkan ponsel lain (yang dikendalikan), bukan ponsel ini

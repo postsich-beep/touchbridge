@@ -335,9 +335,11 @@ Recents	हाल के ऐप
 Recognition error ({0})	पहचान में गड़बड़ी ({0})
 Recognition language	पहचान की भाषा
 Recognized	पहचान लिया
+Recognized, but too quiet — speak as loudly as when recording	पहचान लिया, पर बहुत धीमा — उतनी ही ज़ोर से बोलें जितना रिकॉर्डिंग में
 Recognizer busy, try again	पहचान सेवा व्यस्त है, फिर से कोशिश करें
 Record gestures	जेस्चर रिकॉर्ड करें
 Record your voice	अपनी आवाज़ रिकॉर्ड करें
+Record your voice again — commands will ignore background sounds better	आवाज़ फिर से रिकॉर्ड करें — कमांड आसपास की आवाज़ों को बेहतर अनदेखा करेंगे
 Redo	फिर से करें
 Refresh	रीफ़्रेश
 Remote	रिमोट
@@ -436,6 +438,7 @@ Tap “Make visible” below	नीचे “दिखने योग्य ब
 Text	टेक्स्ट
 Text for the computer	कंप्यूटर के लिए टेक्स्ट
 Text on the screen	स्क्रीन पर टेक्स्ट
+That didn't sound like a voice — say the word again	यह आवाज़ जैसा नहीं लगा — शब्द फिर से बोलें
 The Feed tile opens	फ़ीड टाइल क्या खोले
 The accessibility service lets Too-Touch tap and scroll for you: move the cursor, click, scroll, type. Nothing goes to the internet — only to your remote.\n\nOpen Settings → Accessibility → Downloaded/Installed services → Too-Touch → On.\n\nIf the switch is greyed out (Android 13+): Settings → Apps → Too-Touch → ⋮ top right → “Allow restricted settings”, then enable the service again.	सुलभता सेवा की मदद से Too-Touch आपके लिए टैप और स्क्रॉल कर पाता है: कर्सर चलाना, क्लिक करना, स्क्रॉल करना, टाइप करना। कुछ भी इंटरनेट पर नहीं जाता — सिर्फ़ आपके रिमोट तक।\n\nखोलें: सेटिंग → सुलभता → डाउनलोड किए गए ऐप्लिकेशन/इंस्टॉल की गई सेवाएं → Too-Touch → चालू करें।\n\nअगर स्विच धूसर है (Android 13+): सेटिंग → ऐप्लिकेशन → Too-Touch → ऊपर दाईं ओर ⋮ → “प्रतिबंधित सेटिंग की अनुमति दें”, फिर सेवा को दोबारा चालू करें।
 The accessibility service lets Too-Touch tap and scroll for you: move the cursor, click, scroll, type. Nothing goes to the internet — only to your touchpad.\n\nOpen Settings → Accessibility → Downloaded/Installed services → Too-Touch → On.\n\nIf the switch is greyed out (Android 13+): Settings → Apps → Too-Touch → ⋮ top right → “Allow restricted settings”, then enable the service again.	सुलभता सेवा की मदद से Too-Touch आपके लिए टैप और स्क्रॉल कर पाता है: कर्सर चलाना, क्लिक करना, स्क्रॉल करना, टाइप करना। कुछ भी इंटरनेट पर नहीं जाता — सिर्फ़ आपके टचपैड तक।\n\nखोलें: सेटिंग → सुलभता → डाउनलोड किए गए ऐप्लिकेशन/इंस्टॉल की गई सेवाएं → Too-Touch → चालू करें।\n\nअगर स्विच धूसर है (Android 13+): सेटिंग → ऐप्लिकेशन → Too-Touch → ऊपर दाईं ओर ⋮ → “प्रतिबंधित सेटिंग की अनुमति दें”, फिर सेवा को दोबारा चालू करें।
@@ -468,6 +471,7 @@ This phone will be controlled	इस फ़ोन को चलाया जा�
 This phone's Back = Back on the screen	इस फ़ोन का “वापस” = स्क्रीन पर “वापस”
 This phone's name: {0}	इस फ़ोन का नाम: {0}
 This phone's volume keys change the screen's volume	इस फ़ोन के वॉल्यूम बटन स्क्रीन का वॉल्यूम बदलते हैं
+This voice was recorded before strict mode — tap Redo and record again so background sounds don't trigger the command	यह आवाज़ सख़्त मोड से पहले रिकॉर्ड हुई थी — “फिर से करें” दबाकर दोबारा रिकॉर्ड करें, ताकि आसपास की आवाज़ें कमांड न चलाएँ
 Three fingers down ↓	तीन उंगलियां नीचे ↓
 Three fingers left ←	तीन उंगलियां बाएं ←
 Three fingers right →	तीन उंगलियां दाएं →
@@ -572,6 +576,7 @@ macOS, Windows, Linux and TV profiles — your own action for each gesture	macOS
 ms	ms
 no Too-Touch screen	Too-Touch स्क्रीन नहीं मिली
 on-screen labels, to check that a swipe worked — this stays on this device.	स्क्रीन पर दिखने वाले लेबल, यह जांचने के लिए कि स्वाइप हुआ या नहीं — यह जानकारी इसी डिवाइस पर रहती है।
+record your voice again	आवाज़ फिर से रिकॉर्ड करें
 reports/s {0} · ack {1} ms · retries {2}	रिपोर्ट/से. {0} · जवाब {1} मि.से. · दोहराव {2}
 the list of installed apps, so you can open them from the remote;	इंस्टॉल किए गए ऐप्स की सूची, ताकि आप उन्हें रिमोट से खोल सकें;
 the text in the field you are typing in, so you can type from the remote (never passwords);	जिस फ़ील्ड में आप टाइप कर रहे हैं, उसका टेक्स्ट, ताकि आप रिमोट से टाइप कर सकें (पासवर्ड कभी नहीं);
@@ -590,6 +595,6 @@ yesterday, {0}	कल, {0}
 ① Screen — the pad is the screen\na touch lands where you touch\nswipe — scroll · tap — click · double tap — like\nhold — the finger stays down · hold and slide — drag\n	① स्क्रीन — पैड ही स्क्रीन है\nजहां छुएंगे, वहीं टच होगा\nस्वाइप — स्क्रॉल · टैप — क्लिक · डबल टैप — लाइक\nदबाकर रखें — उंगली टिकी रहती है · दबाकर खिसकाएं — ड्रैग\n
 ② Mouse\n1 finger — cursor · double tap — click\ntriple tap — double click (like)\nhold — long press\ndouble tap & drag — drag\n	② माउस\n1 उंगली — कर्सर · डबल टैप — क्लिक\nट्रिपल टैप — डबल क्लिक (लाइक)\nदबाकर रखें — देर तक दबाना\nडबल टैप करके खींचें — ड्रैग\n
 ③ Feed\nany swipe up — next video, down — previous\n(short, long, slow, from the edge — doesn't matter)\nsideways — profile / back · tap — pause · double tap — like\nfinger still — 2× speed · the “×2” tile holds for you\nthe remote's volume keys flip too\nturn the remote's screen off — the volume keys still flip (any mode)\n⟳ — rotate the remote (it doesn't turn by itself) · 👁 — hide everything on the remote's screen	③ फ़ीड\nकोई भी स्वाइप ऊपर — अगला वीडियो, नीचे — पिछला\n(छोटा, लंबा, धीमा, किनारे से — कोई फ़र्क नहीं)\nबगल में — प्रोफ़ाइल / वापस · टैप — पॉज़ · डबल टैप — लाइक\nउंगली रोककर रखें — 2× स्पीड · “×2” टाइल यह आपके लिए करती है\nरिमोट के वॉल्यूम बटन से भी वीडियो बदलते हैं\nरिमोट की स्क्रीन बंद करें — वॉल्यूम बटन फिर भी वीडियो बदलेंगे (किसी भी मोड में)\n⟳ — रिमोट घुमाएं (वह अपने आप नहीं घूमता) · 👁 — रिमोट की स्क्रीन पर सब कुछ छिपाएं
-④ Voice\nsay “down” — next video, “up” — previous\n“left”, “right”, “enter” (pause), “back”\n✎ — your own commands: word, action and your voice (3 times)\nyour voice recorded — the remote hears only you, no internet needed\nthe mic listens while the tab is open and the remote's screen is on (hidden 👁 too)\nfinger on the panel — commands wait; touches work as in ③ Feed	④ आवाज़\n“नीचे” बोलें — अगला वीडियो, “ऊपर” — पिछला\n“बाएं”, “दाएं”, “ओके” (रोकें), “वापस”\n✎ — अपनी कमांड: शब्द, काम और आपकी आवाज़ (3 बार)\nआवाज़ रिकॉर्ड है — रिमोट सिर्फ़ आपको सुनता है, इंटरनेट के बिना\nमाइक तब तक सुनता है जब तक टैब खुला है और रिमोट की स्क्रीन चालू है (छिपी 👁 हो तब भी)\nपैनल पर उंगली — कमांड रुकी रहती हैं; छूना ③ फ़ीड जैसा काम करता है
+④ Voice\nsay “down” — next video, “up” — previous\n“left”, “right”, “enter” (pause), “back”\n✎ — your own commands: word, action and your voice (3 times)\nyour voice recorded — the remote hears only you, no internet needed\nthe mic listens while the tab is open and the remote's screen is on (hidden 👁 too)\nfinger on the panel — commands wait; touches work as in ③ Feed	④ आवाज़\n“नीचे” बोलें — अगला वीडियो, “ऊपर” — पिछला\n“बाएं”, “दाएं”, “चुनें” (रोकें), “वापस”\n✎ — अपनी कमांड: शब्द, काम और आपकी आवाज़ (3 बार)\nआवाज़ रिकॉर्ड है — रिमोट सिर्फ़ आपको सुनता है, इंटरनेट के बिना\nमाइक तब तक सुनता है जब तक टैब खुला है और रिमोट की स्क्रीन चालू है (छिपी 👁 हो तब भी)\nपैनल पर उंगली — कमांड रुकी रहती हैं; छूना ③ फ़ीड जैसा काम करता है
 ◫ Two zones: screen left, mouse right	◫ दो ज़ोन: बाएं स्क्रीन, दाएं माउस
 ☀ dims the other phone (the controlled one), not this one	☀ दूसरे फ़ोन (जिसे कंट्रोल किया जा रहा है) को मंद करता है, इसे नहीं

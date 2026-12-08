@@ -335,9 +335,11 @@ Recents	最近任务
 Recognition error ({0})	识别错误（{0}）
 Recognition language	识别语言
 Recognized	已识别
+Recognized, but too quiet — speak as loudly as when recording	已识别，但声音太小 — 请像录音时一样大声说
 Recognizer busy, try again	识别器正忙，请重试
 Record gestures	记录手势
 Record your voice	录下你的声音
+Record your voice again — commands will ignore background sounds better	请重新录音 — 命令将更好地忽略周围的声音
 Redo	重做
 Refresh	刷新
 Remote	遥控器
@@ -436,6 +438,7 @@ Tap “Make visible” below	点按下方的“设为可见”
 Text	文字
 Text for the computer	发送到电脑的文字
 Text on the screen	向屏幕输入文字
+That didn't sound like a voice — say the word again	听起来不像人声 — 请再说一遍
 The Feed tile opens	“短视频”图块打开
 The accessibility service lets Too-Touch tap and scroll for you: move the cursor, click, scroll, type. Nothing goes to the internet — only to your remote.\n\nOpen Settings → Accessibility → Downloaded/Installed services → Too-Touch → On.\n\nIf the switch is greyed out (Android 13+): Settings → Apps → Too-Touch → ⋮ top right → “Allow restricted settings”, then enable the service again.	无障碍服务让 Too-Touch 能替您点按和滚动：移动光标、点击、滚动、输入文字。数据不会发送到互联网，只会发送到您的遥控器。\n\n请打开 设置 → 无障碍 → 已下载的应用/已安装的服务 → Too-Touch → 开启。\n\n如果开关呈灰色（Android 13 及以上）：设置 → 应用 → Too-Touch → 右上角 ⋮ → “允许受限制的设置”，然后再次开启该服务。
 The accessibility service lets Too-Touch tap and scroll for you: move the cursor, click, scroll, type. Nothing goes to the internet — only to your touchpad.\n\nOpen Settings → Accessibility → Downloaded/Installed services → Too-Touch → On.\n\nIf the switch is greyed out (Android 13+): Settings → Apps → Too-Touch → ⋮ top right → “Allow restricted settings”, then enable the service again.	无障碍服务让 Too-Touch 能替您点按和滚动：移动光标、点击、滚动、输入文字。数据不会发送到互联网，只会发送到您的触控板。\n\n请打开 设置 → 无障碍 → 已下载的应用/已安装的服务 → Too-Touch → 开启。\n\n如果开关呈灰色（Android 13 及以上）：设置 → 应用 → Too-Touch → 右上角 ⋮ → “允许受限制的设置”，然后再次开启该服务。
@@ -468,6 +471,7 @@ This phone will be controlled	这部手机将被控制
 This phone's Back = Back on the screen	此手机的返回键 = 屏幕设备的返回
 This phone's name: {0}	此手机的名称：{0}
 This phone's volume keys change the screen's volume	用此手机的音量键调节屏幕设备的音量
+This voice was recorded before strict mode — tap Redo and record again so background sounds don't trigger the command	这段声音是在严格模式之前录的 — 点“重做”重新录音，周围的声音就不会触发命令
 Three fingers down ↓	三指下滑 ↓
 Three fingers left ←	三指左滑 ←
 Three fingers right →	三指右滑 →
@@ -572,6 +576,7 @@ macOS, Windows, Linux and TV profiles — your own action for each gesture	macOS
 ms	毫秒
 no Too-Touch screen	不是 Too-Touch 屏幕
 on-screen labels, to check that a swipe worked — this stays on this device.	屏幕上的标签文字，用于确认滑动是否生效 — 这些信息只保留在此设备上。
+record your voice again	请重新录音
 reports/s {0} · ack {1} ms · retries {2}	报告/秒 {0} · 响应 {1} 毫秒 · 重发 {2}
 the list of installed apps, so you can open them from the remote;	已安装应用的列表，以便从遥控器打开应用；
 the text in the field you are typing in, so you can type from the remote (never passwords);	您正在输入的输入框中的文字，以便从遥控器输入（绝不读取密码）；

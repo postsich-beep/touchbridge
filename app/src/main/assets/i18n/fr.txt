@@ -335,9 +335,11 @@ Recents	Récents
 Recognition error ({0})	Erreur de reconnaissance ({0})
 Recognition language	Langue de reconnaissance
 Recognized	Reconnu
+Recognized, but too quiet — speak as loudly as when recording	Reconnu, mais trop bas — parlez aussi fort que lors de l'enregistrement
 Recognizer busy, try again	Reconnaissance vocale occupée, réessayez
 Record gestures	Enregistrer les gestes
 Record your voice	Enregistrer votre voix
+Record your voice again — commands will ignore background sounds better	Réenregistrez votre voix — les commandes ignoreront mieux les bruits ambiants
 Redo	Rétablir
 Refresh	Actualiser
 Remote	Télécommande
@@ -436,6 +438,7 @@ Tap “Make visible” below	Touchez « Rendre visible » ci-dessous
 Text	Texte
 Text for the computer	Texte pour l'ordinateur
 Text on the screen	Texte à l'écran
+That didn't sound like a voice — say the word again	Ça ne ressemblait pas à une voix — redites le mot
 The Feed tile opens	Le bouton Fil ouvre
 The accessibility service lets Too-Touch tap and scroll for you: move the cursor, click, scroll, type. Nothing goes to the internet — only to your remote.\n\nOpen Settings → Accessibility → Downloaded/Installed services → Too-Touch → On.\n\nIf the switch is greyed out (Android 13+): Settings → Apps → Too-Touch → ⋮ top right → “Allow restricted settings”, then enable the service again.	Le service d'accessibilité permet à Too-Touch d'appuyer et de faire défiler à votre place : déplacer le curseur, cliquer, faire défiler, saisir du texte. Rien n'est envoyé sur Internet — uniquement vers votre télécommande.\n\nOuvrez Paramètres → Accessibilité → Services téléchargés/installés → Too-Touch → Activer.\n\nSi le bouton est grisé (Android 13+) : Paramètres → Applications → Too-Touch → ⋮ en haut à droite → « Autoriser les paramètres restreints », puis réactivez le service.
 The accessibility service lets Too-Touch tap and scroll for you: move the cursor, click, scroll, type. Nothing goes to the internet — only to your touchpad.\n\nOpen Settings → Accessibility → Downloaded/Installed services → Too-Touch → On.\n\nIf the switch is greyed out (Android 13+): Settings → Apps → Too-Touch → ⋮ top right → “Allow restricted settings”, then enable the service again.	Le service d'accessibilité permet à Too-Touch d'appuyer et de faire défiler à votre place : déplacer le curseur, cliquer, faire défiler, saisir du texte. Rien n'est envoyé sur Internet — uniquement vers votre pavé tactile.\n\nOuvrez Paramètres → Accessibilité → Services téléchargés/installés → Too-Touch → Activer.\n\nSi le bouton est grisé (Android 13+) : Paramètres → Applications → Too-Touch → ⋮ en haut à droite → « Autoriser les paramètres restreints », puis réactivez le service.
@@ -468,6 +471,7 @@ This phone will be controlled	Ce téléphone sera commandé
 This phone's Back = Back on the screen	Retour sur ce téléphone = Retour sur l'écran
 This phone's name: {0}	Nom de ce téléphone : {0}
 This phone's volume keys change the screen's volume	Les touches de volume de ce téléphone règlent le volume de l'écran
+This voice was recorded before strict mode — tap Redo and record again so background sounds don't trigger the command	Cette voix a été enregistrée avant le mode strict — touchez « Rétablir » et réenregistrez-la pour que les bruits ambiants ne déclenchent pas la commande
 Three fingers down ↓	Trois doigts vers le bas ↓
 Three fingers left ←	Trois doigts vers la gauche ←
 Three fingers right →	Trois doigts vers la droite →
@@ -572,6 +576,7 @@ macOS, Windows, Linux and TV profiles — your own action for each gesture	Profi
 ms	ms
 no Too-Touch screen	pas un écran Too-Touch
 on-screen labels, to check that a swipe worked — this stays on this device.	les libellés à l'écran, pour vérifier qu'un balayage a fonctionné — ils restent sur cet appareil.
+record your voice again	réenregistrez votre voix
 reports/s {0} · ack {1} ms · retries {2}	rapports/s {0} · réponse {1} ms · reprises {2}
 the list of installed apps, so you can open them from the remote;	la liste des applis installées, pour les ouvrir depuis la télécommande ;
 the text in the field you are typing in, so you can type from the remote (never passwords);	le texte du champ dans lequel vous écrivez, pour saisir depuis la télécommande (jamais les mots de passe) ;

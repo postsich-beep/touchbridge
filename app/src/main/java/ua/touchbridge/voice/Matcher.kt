@@ -5,9 +5,10 @@ import kotlin.math.min
 /**
  * Своя голосовая команда (1.9): несколько образцов одного слова, записанных голосом хозяина.
  * [theta] — порог «похоже»: считается по тому, насколько сами образцы различаются между собой (кто-то
- * говорит ровно, кто-то каждый раз по-разному — порог подстраивается под человека).
+ * говорит ровно, кто-то каждый раз по-разному — порог подстраивается под человека). [db] — громкость голоса при
+ * записи (NaN — неизвестна), для VoiceGate.
  */
-class Template(val id: String, val samples: List<Array<FloatArray>>) {
+class Template(val id: String, val samples: List<Array<FloatArray>>, val db: Float = Float.NaN) {
     val theta: Float = Matcher.theta(samples)
 }
 

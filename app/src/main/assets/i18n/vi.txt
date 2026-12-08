@@ -335,9 +335,11 @@ Recents	Gần đây
 Recognition error ({0})	Lỗi nhận dạng ({0})
 Recognition language	Ngôn ngữ nhận dạng
 Recognized	Đã nhận ra
+Recognized, but too quiet — speak as loudly as when recording	Đã nhận ra nhưng quá nhỏ — hãy nói to như lúc ghi
 Recognizer busy, try again	Trình nhận dạng đang bận, hãy thử lại
 Record gestures	Ghi cử chỉ
 Record your voice	Ghi giọng của bạn
+Record your voice again — commands will ignore background sounds better	Hãy ghi lại giọng — lệnh sẽ bỏ qua tiếng ồn xung quanh tốt hơn
 Redo	Làm lại
 Refresh	Tải lại
 Remote	Điều khiển
@@ -436,6 +438,7 @@ Tap “Make visible” below	Chạm “Cho phép tìm thấy” bên dưới
 Text	Văn bản
 Text for the computer	Văn bản cho máy tính
 Text on the screen	Văn bản trên màn hình
+That didn't sound like a voice — say the word again	Nghe không giống giọng nói — hãy nói lại từ đó
 The Feed tile opens	Ô “Bảng tin” mở
 The accessibility service lets Too-Touch tap and scroll for you: move the cursor, click, scroll, type. Nothing goes to the internet — only to your remote.\n\nOpen Settings → Accessibility → Downloaded/Installed services → Too-Touch → On.\n\nIf the switch is greyed out (Android 13+): Settings → Apps → Too-Touch → ⋮ top right → “Allow restricted settings”, then enable the service again.	Dịch vụ hỗ trợ tiếp cận cho phép Too-Touch nhấn và cuộn thay bạn: di chuyển con trỏ, nhấp, cuộn, nhập văn bản. Không có gì được gửi lên Internet — chỉ đến bộ điều khiển của bạn.\n\nMở Cài đặt → Hỗ trợ tiếp cận → Ứng dụng đã tải xuống/Dịch vụ đã cài đặt → Too-Touch → Bật.\n\nNếu nút chuyển bị mờ (Android 13+): Cài đặt → Ứng dụng → Too-Touch → ⋮ ở góc trên bên phải → “Cho phép các chế độ cài đặt bị hạn chế”, sau đó bật lại dịch vụ.
 The accessibility service lets Too-Touch tap and scroll for you: move the cursor, click, scroll, type. Nothing goes to the internet — only to your touchpad.\n\nOpen Settings → Accessibility → Downloaded/Installed services → Too-Touch → On.\n\nIf the switch is greyed out (Android 13+): Settings → Apps → Too-Touch → ⋮ top right → “Allow restricted settings”, then enable the service again.	Dịch vụ hỗ trợ tiếp cận cho phép Too-Touch nhấn và cuộn thay bạn: di chuyển con trỏ, nhấp, cuộn, nhập văn bản. Không có gì được gửi lên Internet — chỉ đến bàn di chuột của bạn.\n\nMở Cài đặt → Hỗ trợ tiếp cận → Ứng dụng đã tải xuống/Dịch vụ đã cài đặt → Too-Touch → Bật.\n\nNếu nút chuyển bị mờ (Android 13+): Cài đặt → Ứng dụng → Too-Touch → ⋮ ở góc trên bên phải → “Cho phép các chế độ cài đặt bị hạn chế”, sau đó bật lại dịch vụ.
@@ -468,6 +471,7 @@ This phone will be controlled	Điện thoại này sẽ được điều khiển
 This phone's Back = Back on the screen	Quay lại trên điện thoại này = Quay lại trên màn hình
 This phone's name: {0}	Tên điện thoại này: {0}
 This phone's volume keys change the screen's volume	Nút âm lượng của điện thoại này thay đổi âm lượng màn hình
+This voice was recorded before strict mode — tap Redo and record again so background sounds don't trigger the command	Giọng này được ghi trước chế độ nghiêm ngặt — chạm “Làm lại” và ghi lại để tiếng ồn xung quanh không kích hoạt lệnh
 Three fingers down ↓	Ba ngón xuống ↓
 Three fingers left ←	Ba ngón sang trái ←
 Three fingers right →	Ba ngón sang phải →
@@ -572,6 +576,7 @@ macOS, Windows, Linux and TV profiles — your own action for each gesture	Hồ 
 ms	ms
 no Too-Touch screen	không phải màn hình Too-Touch
 on-screen labels, to check that a swipe worked — this stays on this device.	nhãn trên màn hình, để kiểm tra thao tác vuốt đã có tác dụng — dữ liệu này chỉ ở trên thiết bị này.
+record your voice again	hãy ghi lại giọng
 reports/s {0} · ack {1} ms · retries {2}	báo cáo/giây {0} · phản hồi {1} ms · lặp lại {2}
 the list of installed apps, so you can open them from the remote;	danh sách ứng dụng đã cài đặt, để bạn mở chúng từ điều khiển;
 the text in the field you are typing in, so you can type from the remote (never passwords);	văn bản trong trường bạn đang nhập, để bạn nhập từ điều khiển (không bao giờ đọc mật khẩu);
@@ -590,6 +595,6 @@ yesterday, {0}	hôm qua, {0}
 ① Screen — the pad is the screen\na touch lands where you touch\nswipe — scroll · tap — click · double tap — like\nhold — the finger stays down · hold and slide — drag\n	① Màn hình — bàn di chuột chính là màn hình\nchạm ở đâu thì chạm đúng chỗ đó\nvuốt — cuộn · nhấn — nhấp · nhấn đúp — thích\ngiữ — ngón tay giữ nguyên · giữ và kéo — kéo thả\n
 ② Mouse\n1 finger — cursor · double tap — click\ntriple tap — double click (like)\nhold — long press\ndouble tap & drag — drag\n	② Chuột\n1 ngón — con trỏ · nhấn đúp — nhấp\nnhấn ba lần — nhấp đúp (thích)\ngiữ — nhấn giữ\nnhấn đúp rồi kéo — kéo thả\n
 ③ Feed\nany swipe up — next video, down — previous\n(short, long, slow, from the edge — doesn't matter)\nsideways — profile / back · tap — pause · double tap — like\nfinger still — 2× speed · the “×2” tile holds for you\nthe remote's volume keys flip too\nturn the remote's screen off — the volume keys still flip (any mode)\n⟳ — rotate the remote (it doesn't turn by itself) · 👁 — hide everything on the remote's screen	③ Bảng tin\nvuốt lên kiểu gì cũng được — video tiếp theo, xuống — video trước\n(ngắn, dài, chậm, từ cạnh — đều được)\nsang ngang — hồ sơ / quay lại · nhấn — tạm dừng · nhấn đúp — thích\ngiữ yên ngón tay — tốc độ 2× · ô “×2” giữ giúp bạn\nnút âm lượng của điều khiển cũng lướt được\ntắt màn hình điều khiển — nút âm lượng vẫn lướt (mọi chế độ)\n⟳ — xoay điều khiển (không tự xoay) · 👁 — ẩn mọi thứ trên màn hình điều khiển
-④ Voice\nsay “down” — next video, “up” — previous\n“left”, “right”, “enter” (pause), “back”\n✎ — your own commands: word, action and your voice (3 times)\nyour voice recorded — the remote hears only you, no internet needed\nthe mic listens while the tab is open and the remote's screen is on (hidden 👁 too)\nfinger on the panel — commands wait; touches work as in ③ Feed	④ Giọng nói\nnói “xuống” — video tiếp theo, “lên” — video trước\n“trái”, “phải”, “ok” (tạm dừng), “quay lại”\n✎ — lệnh riêng: từ, hành động và giọng của bạn (3 lần)\nđã ghi giọng — điều khiển chỉ nghe bạn, không cần internet\nmicrô nghe khi thẻ đang mở và màn hình điều khiển đang bật (kể cả khi ẩn 👁)\nngón tay trên bảng — lệnh chờ; chạm như trong ③ Bảng tin
+④ Voice\nsay “down” — next video, “up” — previous\n“left”, “right”, “enter” (pause), “back”\n✎ — your own commands: word, action and your voice (3 times)\nyour voice recorded — the remote hears only you, no internet needed\nthe mic listens while the tab is open and the remote's screen is on (hidden 👁 too)\nfinger on the panel — commands wait; touches work as in ③ Feed	④ Giọng nói\nnói “xuống” — video tiếp theo, “lên” — video trước\n“trái”, “phải”, “chọn” (tạm dừng), “quay lại”\n✎ — lệnh riêng: từ, hành động và giọng của bạn (3 lần)\nđã ghi giọng — điều khiển chỉ nghe bạn, không cần internet\nmicrô nghe khi thẻ đang mở và màn hình điều khiển đang bật (kể cả khi ẩn 👁)\nngón tay trên bảng — lệnh chờ; chạm như trong ③ Bảng tin
 ◫ Two zones: screen left, mouse right	◫ Hai vùng: màn hình bên trái, chuột bên phải
 ☀ dims the other phone (the controlled one), not this one	☀ làm tối điện thoại kia (máy được điều khiển), không phải máy này

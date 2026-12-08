@@ -145,7 +145,8 @@ class Prefs(ctx: Context) {
     /** ④ Голос: команды «id<TAB>слово<TAB>действие» (VoiceCmds). */
     var voiceCmds: String get() = s("voice_cmds", ""); set(v) = put("voice_cmds", v)
     /** ④ Голос: чувствительность микрофона 0..3 (Sensitivity; по умолчанию высокая). */
-    var voiceSens: Int get() = sp.getInt("voice_sens", ua.touchbridge.voice.Sensitivity.DEFAULT); set(v) = put("voice_sens", v)
+    /** Новый ключ (1.9, 08.12 вечер): уровни стали строже, прежний выбор («высокая» по умолчанию 1.9.112) не переносится. */
+    var voiceSens: Int get() = sp.getInt("voice_sens2", ua.touchbridge.voice.Sensitivity.DEFAULT); set(v) = put("voice_sens2", v)
     /** Кнопки гарнитуры (громче/тише, кнопка) листают ленту в любом режиме пульта (1.9). */
     var headsetKeys: Boolean get() = sp.getBoolean("headset_keys", true); set(v) = put("headset_keys", v)
     /** ④ Голос: звук медиа приглушён на время распознавания (щелчки) — вернуть, если приложение упало. */

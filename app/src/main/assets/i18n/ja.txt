@@ -335,9 +335,11 @@ Recents	履歴
 Recognition error ({0})	認識エラー（{0}）
 Recognition language	認識する言語
 Recognized	認識しました
+Recognized, but too quiet — speak as loudly as when recording	認識しましたが小さすぎます — 録音のときと同じ大きさで話してください
 Recognizer busy, try again	音声認識が使用中です。もう一度お試しください
 Record gestures	ジェスチャーを記録
 Record your voice	自分の声を録音
+Record your voice again — commands will ignore background sounds better	声を録音し直してください — 周りの音にコマンドが反応しにくくなります
 Redo	やり直し
 Refresh	再読み込み
 Remote	リモコン
@@ -436,6 +438,7 @@ Tap “Make visible” below	下の「検出可能にする」をタップ
 Text	テキスト
 Text for the computer	パソコンに送るテキスト
 Text on the screen	画面のテキスト
+That didn't sound like a voice — say the word again	声ではないようです — もう一度言ってください
 The Feed tile opens	「フィード」タイルで開くアプリ
 The accessibility service lets Too-Touch tap and scroll for you: move the cursor, click, scroll, type. Nothing goes to the internet — only to your remote.\n\nOpen Settings → Accessibility → Downloaded/Installed services → Too-Touch → On.\n\nIf the switch is greyed out (Android 13+): Settings → Apps → Too-Touch → ⋮ top right → “Allow restricted settings”, then enable the service again.	ユーザー補助サービスを使うと、Too-Touch があなたの代わりにタップやスクロールを行えます（カーソル移動、クリック、スクロール、文字入力）。データがインターネットに送られることはなく、やり取りするのはお使いのリモコンだけです。\n\n設定 → ユーザー補助 → ダウンロードしたアプリ/インストール済みサービス → Too-Touch → オン の順に開いてください。\n\nスイッチがグレー表示の場合（Android 13 以降）：設定 → アプリ → Too-Touch → 右上の ⋮ →「制限付き設定を許可」を選び、もう一度サービスをオンにしてください。
 The accessibility service lets Too-Touch tap and scroll for you: move the cursor, click, scroll, type. Nothing goes to the internet — only to your touchpad.\n\nOpen Settings → Accessibility → Downloaded/Installed services → Too-Touch → On.\n\nIf the switch is greyed out (Android 13+): Settings → Apps → Too-Touch → ⋮ top right → “Allow restricted settings”, then enable the service again.	ユーザー補助サービスを使うと、Too-Touch があなたの代わりにタップやスクロールを行えます（カーソル移動、クリック、スクロール、文字入力）。データがインターネットに送られることはなく、やり取りするのはお使いのタッチパッドだけです。\n\n設定 → ユーザー補助 → ダウンロードしたアプリ/インストール済みサービス → Too-Touch → オン の順に開いてください。\n\nスイッチがグレー表示の場合（Android 13 以降）：設定 → アプリ → Too-Touch → 右上の ⋮ →「制限付き設定を許可」を選び、もう一度サービスをオンにしてください。
@@ -468,6 +471,7 @@ This phone will be controlled	このスマホが操作されます
 This phone's Back = Back on the screen	このスマートフォンの「戻る」＝画面の「戻る」
 This phone's name: {0}	このスマートフォンの名前：{0}
 This phone's volume keys change the screen's volume	このスマートフォンの音量ボタンで画面側の音量を変更します
+This voice was recorded before strict mode — tap Redo and record again so background sounds don't trigger the command	この声は厳格モードの前に録音されました — 「やり直し」をタップして録音し直すと、周りの音でコマンドが動かなくなります
 Three fingers down ↓	3本指で下へ ↓
 Three fingers left ←	3本指で左へ ←
 Three fingers right →	3本指で右へ →
@@ -572,6 +576,7 @@ macOS, Windows, Linux and TV profiles — your own action for each gesture	macOS
 ms	ms
 no Too-Touch screen	Too-Touch の画面ではありません
 on-screen labels, to check that a swipe worked — this stays on this device.	画面上のラベル（スワイプが成功したか確認するため）。この情報はこの端末の外には出ません。
+record your voice again	声を録音し直してください
 reports/s {0} · ack {1} ms · retries {2}	レポート/秒 {0} · 応答 {1} ms · 再送 {2}
 the list of installed apps, so you can open them from the remote;	インストール済みアプリのリスト（リモコンからアプリを開くため）
 the text in the field you are typing in, so you can type from the remote (never passwords);	入力中の欄のテキスト（リモコンから文字を入力するため。パスワードは読み取りません）

@@ -335,9 +335,11 @@ Recents	Letzte Apps
 Recognition error ({0})	Erkennungsfehler ({0})
 Recognition language	Erkennungssprache
 Recognized	Erkannt
+Recognized, but too quiet — speak as loudly as when recording	Erkannt, aber zu leise — sprechen Sie so laut wie bei der Aufnahme
 Recognizer busy, try again	Spracherkennung belegt, bitte erneut versuchen
 Record gestures	Gesten aufzeichnen
 Record your voice	Eigene Stimme aufnehmen
+Record your voice again — commands will ignore background sounds better	Nehmen Sie Ihre Stimme neu auf — dann reagieren Befehle nicht mehr auf Umgebungsgeräusche
 Redo	Wiederholen
 Refresh	Neu laden
 Remote	Fernbedienung
@@ -436,6 +438,7 @@ Tap “Make visible” below	Tippe unten auf „Sichtbar machen“
 Text	Text
 Text for the computer	Text für den Computer
 Text on the screen	Text auf dem Bildschirm
+That didn't sound like a voice — say the word again	Das klang nicht nach einer Stimme — sagen Sie das Wort noch einmal
 The Feed tile opens	Feed-Kachel öffnet
 The accessibility service lets Too-Touch tap and scroll for you: move the cursor, click, scroll, type. Nothing goes to the internet — only to your remote.\n\nOpen Settings → Accessibility → Downloaded/Installed services → Too-Touch → On.\n\nIf the switch is greyed out (Android 13+): Settings → Apps → Too-Touch → ⋮ top right → “Allow restricted settings”, then enable the service again.	Der Dienst für Bedienungshilfen ermöglicht Too-Touch, für Sie zu tippen und zu scrollen: Cursor bewegen, klicken, scrollen, Text eingeben. Nichts geht ins Internet – nur an Ihre Fernbedienung.\n\nÖffnen Sie Einstellungen → Bedienungshilfen → Heruntergeladene Apps/Installierte Dienste → Too-Touch → An.\n\nWenn der Schalter ausgegraut ist (Android 13+): Einstellungen → Apps → Too-Touch → ⋮ oben rechts → „Eingeschränkte Einstellungen zulassen“, dann den Dienst erneut aktivieren.
 The accessibility service lets Too-Touch tap and scroll for you: move the cursor, click, scroll, type. Nothing goes to the internet — only to your touchpad.\n\nOpen Settings → Accessibility → Downloaded/Installed services → Too-Touch → On.\n\nIf the switch is greyed out (Android 13+): Settings → Apps → Too-Touch → ⋮ top right → “Allow restricted settings”, then enable the service again.	Der Dienst für Bedienungshilfen ermöglicht Too-Touch, für Sie zu tippen und zu scrollen: Cursor bewegen, klicken, scrollen, Text eingeben. Nichts geht ins Internet – nur an Ihr Touchpad.\n\nÖffnen Sie Einstellungen → Bedienungshilfen → Heruntergeladene Apps/Installierte Dienste → Too-Touch → An.\n\nWenn der Schalter ausgegraut ist (Android 13+): Einstellungen → Apps → Too-Touch → ⋮ oben rechts → „Eingeschränkte Einstellungen zulassen“, dann den Dienst erneut aktivieren.
@@ -468,6 +471,7 @@ This phone will be controlled	Dieses Telefon wird gesteuert
 This phone's Back = Back on the screen	„Zurück“ dieses Smartphones = „Zurück“ auf dem Bildschirm
 This phone's name: {0}	Name dieses Smartphones: {0}
 This phone's volume keys change the screen's volume	Die Lautstärketasten dieses Smartphones regeln die Lautstärke des Bildschirms
+This voice was recorded before strict mode — tap Redo and record again so background sounds don't trigger the command	Diese Stimme wurde vor dem strengen Modus aufgenommen — tippen Sie auf „Wiederholen“ und nehmen Sie sie neu auf, damit Umgebungsgeräusche den Befehl nicht auslösen
 Three fingers down ↓	Drei Finger nach unten ↓
 Three fingers left ←	Drei Finger nach links ←
 Three fingers right →	Drei Finger nach rechts →
@@ -572,6 +576,7 @@ macOS, Windows, Linux and TV profiles — your own action for each gesture	Profi
 ms	ms
 no Too-Touch screen	kein Too-Touch-Bildschirm
 on-screen labels, to check that a swipe worked — this stays on this device.	Beschriftungen auf dem Bildschirm, um zu prüfen, ob ein Wischen geklappt hat – das bleibt auf diesem Gerät.
+record your voice again	Stimme neu aufnehmen
 reports/s {0} · ack {1} ms · retries {2}	Berichte/s {0} · Antwort {1} ms · Wiederholungen {2}
 the list of installed apps, so you can open them from the remote;	die Liste der installierten Apps, damit Sie sie über die Fernbedienung öffnen können;
 the text in the field you are typing in, so you can type from the remote (never passwords);	den Text im Feld, in das Sie gerade tippen, damit Sie über die Fernbedienung schreiben können (niemals Passwörter);
@@ -590,6 +595,6 @@ yesterday, {0}	gestern, {0}
 ① Screen — the pad is the screen\na touch lands where you touch\nswipe — scroll · tap — click · double tap — like\nhold — the finger stays down · hold and slide — drag\n	① Bildschirm – das Touchpad ist der Bildschirm\ndie Berührung landet dort, wo Sie tippen\nwischen – scrollen · tippen – Klick · zweimal tippen – Like\nhalten – der Finger bleibt unten · halten und ziehen – verschieben\n
 ② Mouse\n1 finger — cursor · double tap — click\ntriple tap — double click (like)\nhold — long press\ndouble tap & drag — drag\n	② Maus\n1 Finger – Cursor · zweimal tippen – Klick\ndreimal tippen – Doppelklick (Like)\nhalten – lange drücken\nzweimal tippen und ziehen – verschieben\n
 ③ Feed\nany swipe up — next video, down — previous\n(short, long, slow, from the edge — doesn't matter)\nsideways — profile / back · tap — pause · double tap — like\nfinger still — 2× speed · the “×2” tile holds for you\nthe remote's volume keys flip too\nturn the remote's screen off — the volume keys still flip (any mode)\n⟳ — rotate the remote (it doesn't turn by itself) · 👁 — hide everything on the remote's screen	③ Feed\nbeliebig nach oben wischen – nächstes Video, nach unten – vorheriges\n(kurz, lang, langsam, vom Rand – egal)\nseitlich – Profil / zurück · tippen – Pause · zweimal tippen – Like\nFinger ruhig halten – 2× Tempo · die Kachel „×2“ hält für Sie\nauch die Lautstärketasten der Fernbedienung blättern\nDisplay der Fernbedienung aus – die Lautstärketasten blättern weiter (in jedem Modus)\n⟳ – Fernbedienung drehen (dreht sich nicht von selbst) · 👁 – alles auf dem Display der Fernbedienung ausblenden
-④ Voice\nsay “down” — next video, “up” — previous\n“left”, “right”, “enter” (pause), “back”\n✎ — your own commands: word, action and your voice (3 times)\nyour voice recorded — the remote hears only you, no internet needed\nthe mic listens while the tab is open and the remote's screen is on (hidden 👁 too)\nfinger on the panel — commands wait; touches work as in ③ Feed	④ Spracheingabe\nsagen Sie „runter“ — nächstes Video, „hoch“ — vorheriges\n„links“, „rechts“, „okay“ (Pause), „zurück“\n✎ — eigene Befehle: Wort, Aktion und Ihre Stimme (3-mal)\nStimme aufgenommen — die Fernbedienung hört nur Sie, ohne Internet\ndas Mikrofon hört zu, solange der Tab offen und der Bildschirm der Fernbedienung an ist (auch versteckt 👁)\nFinger auf der Fläche — Befehle warten; Berührungen wie in ③ Feed
+④ Voice\nsay “down” — next video, “up” — previous\n“left”, “right”, “enter” (pause), “back”\n✎ — your own commands: word, action and your voice (3 times)\nyour voice recorded — the remote hears only you, no internet needed\nthe mic listens while the tab is open and the remote's screen is on (hidden 👁 too)\nfinger on the panel — commands wait; touches work as in ③ Feed	④ Spracheingabe\nsagen Sie „runter“ — nächstes Video, „hoch“ — vorheriges\n„links“, „rechts“, „Eingabe“ (Pause), „zurück“\n✎ — eigene Befehle: Wort, Aktion und Ihre Stimme (3-mal)\nStimme aufgenommen — die Fernbedienung hört nur Sie, ohne Internet\ndas Mikrofon hört zu, solange der Tab offen und der Bildschirm der Fernbedienung an ist (auch versteckt 👁)\nFinger auf der Fläche — Befehle warten; Berührungen wie in ③ Feed
 ◫ Two zones: screen left, mouse right	◫ Zwei Zonen: Bildschirm links, Maus rechts
 ☀ dims the other phone (the controlled one), not this one	☀ dunkelt das andere Smartphone ab (das gesteuerte), nicht dieses

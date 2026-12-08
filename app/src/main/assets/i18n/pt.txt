@@ -335,9 +335,11 @@ Recents	Recentes
 Recognition error ({0})	Erro de reconhecimento ({0})
 Recognition language	Idioma de reconhecimento
 Recognized	Reconhecido
+Recognized, but too quiet — speak as loudly as when recording	Reconhecido, mas baixo demais — fale tão alto quanto na gravação
 Recognizer busy, try again	Reconhecimento de voz ocupado, tente de novo
 Record gestures	Gravar gestos
 Record your voice	Gravar sua voz
+Record your voice again — commands will ignore background sounds better	Grave sua voz de novo — os comandos vão ignorar melhor os ruídos ao redor
 Redo	Refazer
 Refresh	Atualizar
 Remote	Controle remoto
@@ -436,6 +438,7 @@ Tap “Make visible” below	Toque em “Tornar visível” abaixo
 Text	Texto
 Text for the computer	Texto para o computador
 Text on the screen	Texto na tela
+That didn't sound like a voice — say the word again	Isso não pareceu uma voz — diga a palavra de novo
 The Feed tile opens	O botão Feed abre
 The accessibility service lets Too-Touch tap and scroll for you: move the cursor, click, scroll, type. Nothing goes to the internet — only to your remote.\n\nOpen Settings → Accessibility → Downloaded/Installed services → Too-Touch → On.\n\nIf the switch is greyed out (Android 13+): Settings → Apps → Too-Touch → ⋮ top right → “Allow restricted settings”, then enable the service again.	O serviço de acessibilidade permite que o Too-Touch toque e role por você: mover o cursor, clicar, rolar, digitar. Nada vai para a internet — só para o seu controle.\n\nAbra Configurações → Acessibilidade → Serviços baixados/instalados → Too-Touch → Ativar.\n\nSe a chave estiver cinza (Android 13+): Configurações → Apps → Too-Touch → ⋮ no canto superior direito → “Permitir configurações restritas” e depois ative o serviço de novo.
 The accessibility service lets Too-Touch tap and scroll for you: move the cursor, click, scroll, type. Nothing goes to the internet — only to your touchpad.\n\nOpen Settings → Accessibility → Downloaded/Installed services → Too-Touch → On.\n\nIf the switch is greyed out (Android 13+): Settings → Apps → Too-Touch → ⋮ top right → “Allow restricted settings”, then enable the service again.	O serviço de acessibilidade permite que o Too-Touch toque e role por você: mover o cursor, clicar, rolar, digitar. Nada vai para a internet — só para o seu touchpad.\n\nAbra Configurações → Acessibilidade → Serviços baixados/instalados → Too-Touch → Ativar.\n\nSe a chave estiver cinza (Android 13+): Configurações → Apps → Too-Touch → ⋮ no canto superior direito → “Permitir configurações restritas” e depois ative o serviço de novo.
@@ -468,6 +471,7 @@ This phone will be controlled	Este celular será controlado
 This phone's Back = Back on the screen	Voltar deste celular = Voltar na tela
 This phone's name: {0}	Nome deste celular: {0}
 This phone's volume keys change the screen's volume	Os botões de volume deste celular mudam o volume da tela
+This voice was recorded before strict mode — tap Redo and record again so background sounds don't trigger the command	Esta voz foi gravada antes do modo estrito — toque em “Refazer” e grave de novo para que ruídos ao redor não acionem o comando
 Three fingers down ↓	Três dedos para baixo ↓
 Three fingers left ←	Três dedos para a esquerda ←
 Three fingers right →	Três dedos para a direita →
@@ -572,6 +576,7 @@ macOS, Windows, Linux and TV profiles — your own action for each gesture	Perfi
 ms	ms
 no Too-Touch screen	não é uma tela Too-Touch
 on-screen labels, to check that a swipe worked — this stays on this device.	os textos na tela, para verificar se um deslize funcionou — isso fica neste dispositivo.
+record your voice again	grave sua voz de novo
 reports/s {0} · ack {1} ms · retries {2}	relatórios/s {0} · resp. {1} ms · repetições {2}
 the list of installed apps, so you can open them from the remote;	a lista de apps instalados, para você abri-los pelo controle remoto;
 the text in the field you are typing in, so you can type from the remote (never passwords);	o texto do campo em que você está digitando, para você digitar pelo controle remoto (nunca senhas);
@@ -590,6 +595,6 @@ yesterday, {0}	ontem, {0}
 ① Screen — the pad is the screen\na touch lands where you touch\nswipe — scroll · tap — click · double tap — like\nhold — the finger stays down · hold and slide — drag\n	① Tela — o touchpad é a tela\no toque acontece onde você toca\ndeslizar — rolar · toque — clique · toque duplo — curtir\nsegurar — o dedo continua pressionado · segurar e deslizar — arrastar\n
 ② Mouse\n1 finger — cursor · double tap — click\ntriple tap — double click (like)\nhold — long press\ndouble tap & drag — drag\n	② Mouse\n1 dedo — cursor · toque duplo — clique\ntoque triplo — clique duplo (curtir)\nsegurar — toque longo\ntoque duplo e arrastar — arrastar\n
 ③ Feed\nany swipe up — next video, down — previous\n(short, long, slow, from the edge — doesn't matter)\nsideways — profile / back · tap — pause · double tap — like\nfinger still — 2× speed · the “×2” tile holds for you\nthe remote's volume keys flip too\nturn the remote's screen off — the volume keys still flip (any mode)\n⟳ — rotate the remote (it doesn't turn by itself) · 👁 — hide everything on the remote's screen	③ Feed\nqualquer deslize para cima — próximo vídeo, para baixo — anterior\n(curto, longo, lento, da borda — tanto faz)\npara o lado — perfil / voltar · toque — pausa · toque duplo — curtir\ndedo parado — velocidade 2× · o botão “×2” segura por você\nos botões de volume do controle também passam o feed\ndesligue a tela do controle — os botões de volume continuam passando (em qualquer modo)\n⟳ — girar o controle (ele não gira sozinho) · 👁 — ocultar tudo na tela do controle
-④ Voice\nsay “down” — next video, “up” — previous\n“left”, “right”, “enter” (pause), “back”\n✎ — your own commands: word, action and your voice (3 times)\nyour voice recorded — the remote hears only you, no internet needed\nthe mic listens while the tab is open and the remote's screen is on (hidden 👁 too)\nfinger on the panel — commands wait; touches work as in ③ Feed	④ Voz\ndiga “baixo” — próximo vídeo, “cima” — anterior\n“esquerda”, “direita”, “ok” (pausa), “voltar”\n✎ — seus comandos: palavra, ação e sua voz (3 vezes)\nvoz gravada — o controle remoto ouve só você, sem internet\no microfone ouve enquanto a aba está aberta e a tela do controle remoto ligada (oculta 👁 também)\ndedo no painel — os comandos esperam; os toques funcionam como no ③ Feed
+④ Voice\nsay “down” — next video, “up” — previous\n“left”, “right”, “enter” (pause), “back”\n✎ — your own commands: word, action and your voice (3 times)\nyour voice recorded — the remote hears only you, no internet needed\nthe mic listens while the tab is open and the remote's screen is on (hidden 👁 too)\nfinger on the panel — commands wait; touches work as in ③ Feed	④ Voz\ndiga “baixo” — próximo vídeo, “cima” — anterior\n“esquerda”, “direita”, “confirmar” (pausa), “voltar”\n✎ — seus comandos: palavra, ação e sua voz (3 vezes)\nvoz gravada — o controle remoto ouve só você, sem internet\no microfone ouve enquanto a aba está aberta e a tela do controle remoto ligada (oculta 👁 também)\ndedo no painel — os comandos esperam; os toques funcionam como no ③ Feed
 ◫ Two zones: screen left, mouse right	◫ Duas zonas: tela à esquerda, mouse à direita
 ☀ dims the other phone (the controlled one), not this one	☀ escurece o outro celular (o controlado), não este
