@@ -12,6 +12,7 @@
 3- and 4-finger gestures — windows, desktops, apps	Cử chỉ 3 và 4 ngón — cửa sổ, màn hình nền, ứng dụng
 A new version is available	Đã có phiên bản mới
 A ring where you tap	Vòng tròn tại nơi bạn nhấn
+A word, e.g. “like”	Một từ, ví dụ “thích”
 Acceleration	Gia tốc
 Accessibility → Too-Touch → On	Hỗ trợ tiếp cận → Too-Touch → Bật
 Add and remove like quick-settings tiles	Thêm và xóa giống như các ô Cài đặt nhanh
@@ -24,6 +25,7 @@ Allow access to nearby devices — without it the phone can't act as a Bluetooth
 Allow finding devices	Cho phép tìm thiết bị
 Allowed remotes	Bộ điều khiển được phép
 Allowed touchpads	Bàn di chuột được phép
+Almost ready…	Sắp xong…
 Also accept the pad on the same Wi‑Fi	Cũng chấp nhận bàn di chuột trên cùng mạng Wi‑Fi
 Another computer	Máy tính khác
 Another remote connected to the screen	Một điều khiển khác đã kết nối với màn hình
@@ -82,6 +84,7 @@ Connect a new remote	Kết nối bộ điều khiển mới
 Connect a new touchpad	Kết nối bàn di chuột mới
 Connect by IP	Kết nối bằng IP
 Connected	Đã kết nối
+Connected to “{0}”	Đã kết nối với “{0}”
 Connecting	Đang kết nối
 Connecting {0}…	Đang kết nối {0}…
 Connecting…	Đang kết nối…
@@ -104,10 +107,12 @@ Couldn't start Bluetooth mouse mode ({0}).	Không bật được chế độ chu
 Cursor size	Kích thước con trỏ
 Cursor smoothing	Làm mượt con trỏ
 Cursor speed	Tốc độ con trỏ
+Custom command	Lệnh riêng
 Custom tiles are part of Pro	Ô tùy chỉnh có trong Pro
 Cut	Cắt
 Dark pad, minimum brightness	Bàn di chuột tối, độ sáng tối thiểu
 Default	Mặc định
+Delete	Xóa
 Desktop →	Màn hình nền →
 Detect from its name	Nhận biết theo tên
 Dictate	Đọc chính tả
@@ -119,6 +124,7 @@ Disconnect	Ngắt kết nối
 Disconnect the remote	Ngắt kết nối bộ điều khiển
 Disconnect the remote from “{0}”?	Ngắt kết nối điều khiển khỏi “{0}”?
 Disconnect the touchpad	Ngắt kết nối bàn di chuột
+Doesn't match the others — say it again	Không giống các lần trước — hãy nói lại
 Done	Xong
 Double tap the center	Nhấn đúp vào giữa
 Double-tap a text field on the screen	Nhấn đúp vào một trường văn bản trên màn hình
@@ -156,11 +162,13 @@ Forget this remote? It will need a code to connect again.	Quên bộ điều khi
 Forget this screen? A code will be needed to connect again.	Quên màn hình này? Sẽ cần mã để kết nối lại.
 Forget this touchpad? It will need a code to connect again.	Quên bàn di chuột này? Sẽ cần mã để kết nối lại.
 Forward	Tiến
+Free forever: pointer, click and right click, drag, one computer; on the remote — one-finger mouse and Back.	Miễn phí mãi mãi: con trỏ, nhấp và nhấp chuột phải, kéo, một máy tính; trên điều khiển — chuột một ngón và Quay lại.
 Free forever: pointer, click and right click, scrolling, one computer and the remote's main buttons.	Miễn phí mãi mãi: con trỏ, nhấp và nhấp chuột phải, cuộn, một máy tính và các nút chính của điều khiển.
 Free version	Phiên bản miễn phí
 Gentle	Nhẹ
 Gesture hints	Gợi ý cử chỉ
 Gestures	Cử chỉ
+Getting the phone ready…	Đang chuẩn bị điện thoại…
 Google Play is unavailable right now	Google Play hiện không khả dụng
 Google Play purchases aren't available on this phone right now. Check that you're signed in to the Play Store and online.	Hiện không thể mua qua Google Play trên điện thoại này. Hãy kiểm tra xem bạn đã đăng nhập Cửa hàng Play và đang có kết nối Internet chưa.
 Hide	Ẩn
@@ -199,6 +207,7 @@ Like	Thích
 Like a Mac	Như Mac
 Like macOS. Window gestures then use four fingers	Như macOS. Khi đó cử chỉ cửa sổ dùng bốn ngón
 Listen again	Nghe lại
+Listening	Đang nghe
 Loading…	Đang tải…
 Lock	Khóa
 Log cleared	Đã xóa nhật ký
@@ -215,6 +224,7 @@ Make visible (2 min)	Cho phép tìm thấy (2 phút)
 Make visible (5 min)	Cho phép tìm thấy (5 phút)
 Medium	Vừa
 Microphone error	Lỗi micrô
+Microphone off	Micrô đã tắt
 Middle click	Nhấp chuột giữa
 Mini screen	Màn hình mini
 Mini screen needs Android 11+ on the screen	Màn hình mini cần Android 11+ trên thiết bị màn hình
@@ -246,6 +256,7 @@ No address for this screen	Không có địa chỉ cho màn hình này
 No assistant found	Không tìm thấy trợ lý
 No computer connected	Chưa kết nối máy tính
 No internet for recognition. Download the offline language in Google settings	Không có Internet để nhận dạng. Hãy tải ngôn ngữ ngoại tuyến trong cài đặt Google
+No internet for recognition. Download the offline language in Google settings or record your own voice	Không có internet để nhận dạng. Hãy tải ngôn ngữ ngoại tuyến trong cài đặt Google hoặc ghi giọng của bạn
 No microphone permission	Chưa có quyền dùng micrô
 No speech recognition service. Install or enable the Google app	Không có dịch vụ nhận dạng giọng nói. Hãy cài đặt hoặc bật ứng dụng Google
 None yet. The first remote connects with a code.	Chưa có. Bộ điều khiển đầu tiên kết nối bằng mã.
@@ -254,6 +265,7 @@ Normal	Bình thường
 Not a phone?	Không phải điện thoại?
 Not connecting?	Không kết nối?
 Not now	Để sau
+Not recognized — tap Redo and record again	Không nhận ra — nhấn Làm lại và ghi lại
 Not showing up?	Không thấy xuất hiện?
 Nothing	Không có
 Nothing (mode ③ only)	Không mở gì (chỉ chế độ ③)
@@ -272,6 +284,7 @@ On the Mac open System Settings → Bluetooth	Trên Mac, mở Cài đặt hệ t
 On the TV: Settings → Remotes & Accessories → pair an accessory	Trên TV: Cài đặt → Điều khiển từ xa và phụ kiện → ghép nối phụ kiện
 On the computer open Bluetooth settings	Trên máy tính, mở cài đặt Bluetooth
 On the computer, Mac or TV open Bluetooth settings → “Add device” and pick “{0}”. Or tap the computer below if it was connected before.	Trên máy tính, Mac hoặc TV, mở cài đặt Bluetooth → “Thêm thiết bị” rồi chọn “{0}”. Hoặc nhấn vào máy tính bên dưới nếu trước đây đã kết nối.
+On the computer, turn Bluetooth off and on again	Trên máy tính, tắt Bluetooth rồi bật lại
 On the computer: Settings → Bluetooth & devices (Windows 10: Devices) → “Add device” → Bluetooth	Trên máy tính: Cài đặt → Bluetooth & thiết bị (Windows 10: Thiết bị) → “Thêm thiết bị” → Bluetooth
 On the computer: Settings → Devices → “Add Bluetooth or other device” → Bluetooth (Windows 11: Bluetooth & devices → “Add device”)	Trên máy tính: Cài đặt → Thiết bị → “Thêm Bluetooth hoặc thiết bị khác” → Bluetooth (Windows 11: Bluetooth & thiết bị → “Thêm thiết bị”)
 On the other device open Too-Touch → “Screen”. It shows its name and becomes visible. The screen will ask for a one-time code.	Trên thiết bị kia, mở Too-Touch → “Màn hình”. Thiết bị sẽ hiển thị tên và có thể được tìm thấy. Màn hình sẽ yêu cầu mã dùng một lần.
@@ -314,8 +327,10 @@ Ready	Sẵn sàng
 Recents	Gần đây
 Recognition error ({0})	Lỗi nhận dạng ({0})
 Recognition language	Ngôn ngữ nhận dạng
+Recognized	Đã nhận ra
 Recognizer busy, try again	Trình nhận dạng đang bận, hãy thử lại
 Record gestures	Ghi cử chỉ
+Record your voice	Ghi giọng của bạn
 Redo	Làm lại
 Refresh	Tải lại
 Remote	Điều khiển
@@ -327,6 +342,8 @@ Remote screen off — volume keys flip the feed	Tắt màn hình điều khiển
 Remote screen off: the volume keys flip the feed	Màn hình điều khiển đã tắt: nút âm lượng lướt bảng tin
 Remote volume keys	Nút âm lượng trên điều khiển
 Remote: voice, text input and your own tiles	Điều khiển: giọng nói, nhập văn bản và ô tùy chỉnh
+Remote: ③ Feed, ④ Voice, ① Screen, two fingers, tiles and text input	Điều khiển: ③ Bảng tin, ④ Giọng nói, ① Màn hình, hai ngón, ô và nhập văn bản
+Remove from list	Xóa khỏi danh sách
 Reopen tab	Mở lại thẻ
 Reset to default	Đặt lại về mặc định
 Restore	Khôi phục
@@ -336,6 +353,8 @@ Rotate	Xoay
 Rotate the remote upright ↔ sideways. It no longer turns by itself when tilted (same as the ⟳ button by the modes)	Xoay điều khiển dọc ↔ ngang. Không còn tự xoay khi nghiêng (giống nút ⟳ cạnh các chế độ)
 SCREEN	MÀN HÌNH
 Same as app	Giống ứng dụng
+Say it once more — test	Nói thêm một lần — kiểm tra
+Say the command 3 times. Record where you'll use it — in the same noise	Nói lệnh 3 lần. Hãy ghi ở nơi bạn sẽ dùng — trong cùng tiếng ồn
 Screen	Màn hình
 Screen address	Địa chỉ màn hình
 Screen center	Giữa màn hình
@@ -351,6 +370,7 @@ Scroll speed	Tốc độ cuộn
 Scrolling	Cuộn
 Search	Tìm kiếm
 Search again	Tìm lại
+Securing the connection…	Đang bảo mật kết nối…
 Select all	Chọn tất cả
 Send	Gửi
 Send gesture recording	Gửi bản ghi cử chỉ
@@ -373,11 +393,13 @@ Smooth momentum scrolling	Cuộn mượt theo quán tính
 So the link doesn't fall asleep with the screen off (Xiaomi: also Autostart and No restrictions)	Để kết nối không ngủ khi tắt màn hình (Xiaomi: thêm “Tự khởi động” và “Không hạn chế”)
 So the system does not put the link to sleep	Để hệ thống không cho kết nối ngủ
 Sound	Âm thanh
+Sounds like “{0}” — better pick another word	Nghe giống “{0}” — nên chọn từ khác
 Source code and issues	Mã nguồn và báo lỗi
 Speak — text goes into the field on the screen	Nói — văn bản sẽ vào trường trên màn hình
 Speak…	Hãy nói…
 Speech goes straight to the screen (undo available)	Lời nói được đưa thẳng lên màn hình (có thể hoàn tác)
 Speed	Tốc độ
+Standard words are understood by the phone's speech recognition. Record your voice — the remote will hear only you, no internet needed	Các từ chuẩn do tính năng nhận dạng giọng nói của điện thoại hiểu. Hãy ghi giọng của bạn — điều khiển sẽ chỉ nghe bạn, không cần internet
 Starting…	Đang khởi động…
 Strong	Mạnh
 Swipe down: previous video	Vuốt xuống: video trước
@@ -410,11 +432,14 @@ The accessibility service lets Too-Touch tap and scroll for you: move the cursor
 The address and port are shown on the Screen page (Wi‑Fi line).	Địa chỉ và cổng hiển thị trên trang “Màn hình” (dòng Wi‑Fi).
 The computer connects by itself as soon as it is on and its Bluetooth works. It usually takes a few seconds.	Máy tính tự kết nối ngay khi nó bật và Bluetooth của nó hoạt động. Thường mất vài giây.
 The computer didn't accept the phone	Máy tính không chấp nhận điện thoại
+The computer is connecting…	Máy tính đang kết nối…
 The device didn't answer. Open Too-Touch → “Screen” on it	Thiết bị không phản hồi. Hãy mở Too-Touch → “Màn hình” trên thiết bị đó
 The field does not accept text	Trường không nhận văn bản
 The field has no Enter action	Trường không có thao tác Enter
+The microphone is busy or unavailable	Micrô đang bận hoặc không dùng được
 The phone becomes its Bluetooth mouse and keyboard	Điện thoại sẽ thành chuột và bàn phím Bluetooth của nó
 The phone is already paired with “{0}” as a plain phone — the computer won't see a mouse this way.\n1. On the computer, remove this phone from the Bluetooth list: “{1}” and, if present, “Bluetooth LE Device…”.\n2. On the phone, forget “{0}” in Bluetooth settings and come back here.	Điện thoại đã ghép nối với “{0}” như một điện thoại thông thường — như vậy máy tính sẽ không thấy chuột.\n1. Trên máy tính, xóa điện thoại này khỏi danh sách Bluetooth: “{1}” và “Bluetooth LE Device…” nếu có.\n2. Trên điện thoại, quên “{0}” trong cài đặt Bluetooth rồi quay lại đây.
+The phone with the videos has an old version of Too-Touch, so Feed flips there with a pause. Open Too-Touch on that phone and update it.	Điện thoại phát video đang dùng Too-Touch bản cũ nên Bảng tin chuyển ở đó bị khựng. Hãy mở Too-Touch trên điện thoại đó và cập nhật.
 The remote keeps the last minute of touches — if a gesture misbehaves, send the recording	Điều khiển lưu các lần chạm trong một phút gần nhất — nếu cử chỉ hoạt động sai, hãy gửi bản ghi
 The remote now rotates only with the Rotate button	Giờ điều khiển chỉ xoay bằng nút “Xoay”
 The remote now rotates only with the ⟳ button	Giờ điều khiển chỉ xoay bằng nút ⟳
@@ -464,10 +489,13 @@ Turn on “Record gestures” first	Hãy bật “Ghi cử chỉ” trước
 Turn the screen off or on	Tắt hoặc bật màn hình
 Turn the screen off — the volume keys will flip the feed	Tắt màn hình — nút âm lượng sẽ lướt bảng tin
 Two buttons in the top right corner, always visible:\n☀ — the phone's screen as dim as possible (gestures work); again — brightness as before\n👁 — hide everything on the remote: it stays on, gestures, volume and the link work, only ☀ and 👁 remain; tap 👁 to bring it all back\na dot by 👁: amber — reconnecting, red — no link\nlink lost — two long buzzes, back — one short	Hai nút ở góc trên bên phải, luôn hiển thị:\n☀ — màn hình điện thoại tối nhất có thể (cử chỉ vẫn hoạt động); nhấn lại — độ sáng như cũ\n👁 — ẩn mọi thứ trên điều khiển: màn hình vẫn sáng, cử chỉ, âm lượng và kết nối vẫn hoạt động, chỉ còn ☀ và 👁; nhấn 👁 để hiện lại tất cả\nchấm cạnh 👁: vàng cam — đang kết nối lại, đỏ — mất kết nối\nmất kết nối — rung dài hai lần, kết nối lại — rung ngắn một lần
+Two fingers are in Pro	Hai ngón có trong Pro
 Two phones	Hai điện thoại
 Two zones	Hai vùng
 Two-finger flick left ←	Vuốt nhanh hai ngón sang trái ←
 Two-finger flick right →	Vuốt nhanh hai ngón sang phải →
+Two-finger scrolling is in Pro	Cuộn bằng hai ngón có trong Pro
+Two-finger scrolling, media keys and volume	Cuộn bằng hai ngón, phím đa phương tiện và âm lượng
 Two-finger tap	Nhấn bằng hai ngón
 Type	Gõ
 Type here — the text appears on the screen	Nhập tại đây — văn bản sẽ hiện trên màn hình
@@ -485,7 +513,9 @@ Version available: 	Có phiên bản mới:
 Very smooth (slight lag)	Rất mượt (hơi trễ)
 Vibration	Rung
 Voice	Giọng nói
+Voice commands	Lệnh giọng nói
 Voice input needs the microphone	Nhập bằng giọng nói cần micrô
+Voice samples stay on this phone only	Mẫu giọng chỉ được lưu trên điện thoại này
 Vol +	Âm lượng +
 Vol −	Âm lượng −
 Volume down	Giảm âm lượng
@@ -496,8 +526,10 @@ Volume {0} — next video	Nút {0} âm lượng — video tiếp theo
 Waiting for the remote	Đang chờ bộ điều khiển
 Waiting for the touchpad	Đang chờ bàn di chuột
 Waiting for “{0}”…	Đang chờ “{0}”…
+Wake the computer and check that its Bluetooth is on	Đánh thức máy tính và kiểm tra Bluetooth trên máy đã bật
 What is this device?	Thiết bị này sẽ đóng vai trò gì?
 What it reads	Những gì được đọc
+What to do on the screen	Làm gì trên màn hình
 What will this phone do?	Điện thoại này sẽ làm gì?
 Where to scroll	Vị trí cuộn
 Window overview	Tổng quan cửa sổ
@@ -508,17 +540,21 @@ Wrong code. A new code is on the screen	Sai mã. Mã mới đã hiện trên mà
 Xiaomi/Redmi/POCO may stop apps in the background. To keep the screen ready:\n• Security → Permissions → Autostart → Too-Touch — on;\n• Settings → Apps → Too-Touch → Battery saver → No restrictions;\n• In Recents, pull the Too-Touch card down and lock it.	Xiaomi/Redmi/POCO có thể dừng ứng dụng chạy nền. Để màn hình luôn sẵn sàng:\n• Bảo mật → Quyền → Tự khởi động → Too-Touch — bật;\n• Cài đặt → Ứng dụng → Too-Touch → Tiết kiệm pin → Không hạn chế;\n• Trong Gần đây, kéo thẻ Too-Touch xuống và khóa lại.
 Xiaomi: autostart	Xiaomi: tự khởi động
 You have the latest version	Bạn đang dùng phiên bản mới nhất
+Your computers	Máy tính của bạn
 Your phone as a Bluetooth trackpad and keyboard	Điện thoại làm bàn di chuột và bàn phím Bluetooth
 Your phone as a Bluetooth trackpad and keyboard for a computer, Mac or TV	Điện thoại làm bàn di chuột và bàn phím Bluetooth cho máy tính, Mac hoặc TV
 Your phone becomes a trackpad and keyboard for a computer, Mac or TV. Nothing to install there.	Điện thoại trở thành bàn di chuột và bàn phím cho máy tính, Mac hoặc TV. Không cần cài gì trên thiết bị đó.
 Your trial has ended — the basics stay free.	Thời gian dùng thử đã kết thúc — các tính năng cơ bản vẫn miễn phí.
+Your voice is recorded — the remote hears only recorded words, no internet needed	Đã ghi giọng của bạn — điều khiển chỉ nghe các từ đã ghi, không cần internet
 a picture of the screen, only while Mini screen is on;	hình ảnh màn hình, chỉ khi Màn hình mini đang bật;
 auto	tự động
 battery {0}%	pin {0}%
 charging	đang sạc
 checking…	đang kiểm tra…
+classic Bluetooth	Bluetooth cổ điển
 down	giảm
 flipped while the screen was off: {0}	số video đã lướt khi tắt màn hình: {0}
+just now	vừa xong
 link {0} ms	kết nối {0} ms
 macOS, Windows, Linux and TV profiles — your own action for each gesture	Hồ sơ macOS, Windows, Linux và TV — thao tác riêng cho từng cử chỉ
 ms	ms
@@ -527,8 +563,12 @@ on-screen labels, to check that a swipe worked — this stays on this device.	nh
 reports/s {0} · ack {1} ms · retries {2}	báo cáo/giây {0} · phản hồi {1} ms · lặp lại {2}
 the list of installed apps, so you can open them from the remote;	danh sách ứng dụng đã cài đặt, để bạn mở chúng từ điều khiển;
 the text in the field you are typing in, so you can type from the remote (never passwords);	văn bản trong trường bạn đang nhập, để bạn nhập từ điều khiển (không bao giờ đọc mật khẩu);
+today, {0}	hôm nay, {0}
 up	tăng
+voice not recorded	chưa ghi giọng
+voice recorded	đã ghi giọng
 word	từ
+yesterday, {0}	hôm qua, {0}
 {0} defaults	Mặc định của {0}
 {0} fingers {1}	{0} ngón {1}
 {0} min	{0} phút
@@ -538,19 +578,6 @@ word	từ
 ① Screen — the pad is the screen\na touch lands where you touch\nswipe — scroll · tap — click · double tap — like\nhold — the finger stays down · hold and slide — drag\n	① Màn hình — bàn di chuột chính là màn hình\nchạm ở đâu thì chạm đúng chỗ đó\nvuốt — cuộn · nhấn — nhấp · nhấn đúp — thích\ngiữ — ngón tay giữ nguyên · giữ và kéo — kéo thả\n
 ② Mouse\n1 finger — cursor · double tap — click\ntriple tap — double click (like)\nhold — long press\ndouble tap & drag — drag\n	② Chuột\n1 ngón — con trỏ · nhấn đúp — nhấp\nnhấn ba lần — nhấp đúp (thích)\ngiữ — nhấn giữ\nnhấn đúp rồi kéo — kéo thả\n
 ③ Feed\nany swipe up — next video, down — previous\n(short, long, slow, from the edge — doesn't matter)\nsideways — profile / back · tap — pause · double tap — like\nfinger still — 2× speed · the “×2” tile holds for you\nthe remote's volume keys flip too\nturn the remote's screen off — the volume keys still flip (any mode)\n⟳ — rotate the remote (it doesn't turn by itself) · 👁 — hide everything on the remote's screen	③ Bảng tin\nvuốt lên kiểu gì cũng được — video tiếp theo, xuống — video trước\n(ngắn, dài, chậm, từ cạnh — đều được)\nsang ngang — hồ sơ / quay lại · nhấn — tạm dừng · nhấn đúp — thích\ngiữ yên ngón tay — tốc độ 2× · ô “×2” giữ giúp bạn\nnút âm lượng của điều khiển cũng lướt được\ntắt màn hình điều khiển — nút âm lượng vẫn lướt (mọi chế độ)\n⟳ — xoay điều khiển (không tự xoay) · 👁 — ẩn mọi thứ trên màn hình điều khiển
+④ Voice\nsay “down” — next video, “up” — previous\n“left”, “right”, “enter” (pause), “back”\n✎ — your own commands: word, action and your voice (3 times)\nyour voice recorded — the remote hears only you, no internet needed\nthe mic listens while the tab is open and the remote's screen is on (hidden 👁 too)\nfinger on the panel — commands wait; touches work as in ③ Feed	④ Giọng nói\nnói “xuống” — video tiếp theo, “lên” — video trước\n“trái”, “phải”, “ok” (tạm dừng), “quay lại”\n✎ — lệnh riêng: từ, hành động và giọng của bạn (3 lần)\nđã ghi giọng — điều khiển chỉ nghe bạn, không cần internet\nmicrô nghe khi thẻ đang mở và màn hình điều khiển đang bật (kể cả khi ẩn 👁)\nngón tay trên bảng — lệnh chờ; chạm như trong ③ Bảng tin
 ◫ Two zones: screen left, mouse right	◫ Hai vùng: màn hình bên trái, chuột bên phải
 ☀ dims the other phone (the controlled one), not this one	☀ làm tối điện thoại kia (máy được điều khiển), không phải máy này
-Almost ready…	Sắp xong…
-Connected to “{0}”	Đã kết nối với “{0}”
-Getting the phone ready…	Đang chuẩn bị điện thoại…
-On the computer, turn Bluetooth off and on again	Trên máy tính, tắt Bluetooth rồi bật lại
-Remove from list	Xóa khỏi danh sách
-Securing the connection…	Đang bảo mật kết nối…
-The computer is connecting…	Máy tính đang kết nối…
-Wake the computer and check that its Bluetooth is on	Đánh thức máy tính và kiểm tra Bluetooth trên máy đã bật
-Your computers	Máy tính của bạn
-classic Bluetooth	Bluetooth cổ điển
-just now	vừa xong
-today, {0}	hôm nay, {0}
-yesterday, {0}	hôm qua, {0}
-The phone with the videos has an old version of Too-Touch, so Feed flips there with a pause. Open Too-Touch on that phone and update it.	Điện thoại phát video đang dùng Too-Touch bản cũ nên Bảng tin chuyển ở đó bị khựng. Hãy mở Too-Touch trên điện thoại đó và cập nhật.

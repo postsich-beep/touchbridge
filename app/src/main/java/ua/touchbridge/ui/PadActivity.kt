@@ -40,6 +40,9 @@ import ua.touchbridge.pad.PadLinkService
 import ua.touchbridge.pad.Sched
 import ua.touchbridge.pad.TbSink
 import ua.touchbridge.pad.Target
+import ua.touchbridge.pad.VoiceEngine
+import ua.touchbridge.pad.VoiceStore
+import ua.touchbridge.voice.VoiceCmd
 import ua.touchbridge.ui.Ui.add
 
 /**
@@ -92,7 +95,17 @@ class PadActivity : Base() {
     private var land = false
     /** Режим текущего положения: "touch", "mouse", "feed", "voice" или "zones"; без Pro работает только «mouse». */
     private val mode: String get() = FreePro.padMode(if (land) prefs.modeLandscape else prefs.modePortrait, ProGate.pro)
+    /** ③ Лента или ④ Голос: касания листают ленту (в «Голосе» — как в «Ленте»). */
+    private val feedLike: Boolean get() = mode == "feed" || mode == "voice"
     private var voice: VoicePanel? = null
+    // ④ Голос (1.9): команды, микрофон вкладки, полоса под панелью (вкл/выкл, состояние, ✎ свои команды)
+    private lateinit var voiceStore: VoiceStore
+    private var voiceEngine: VoiceEngine? = null
+    private var voiceCmds: VoiceCmdsPanel? = null
+    private lateinit var voiceBand: LinearLayout
+    private lateinit var voiceToggle: android.widget.ImageView
+    private lateinit var voiceStatus: TextView
+    private var resumedNow = false
     private var keyboard: KeyboardPanel? = null
     private var appsPanel: AppsPanel? = null
     private var previewOn = false
@@ -124,6 +137,9 @@ class PadActivity : Base() {
         window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE)
         prefs.migrateOrientation(resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE)
         applyOrientation()
+        // ④: приложение упало, пока звук медиа был приглушён на время распознавания, — вернуть
+        VoiceEngine.unmute(getSystemService(AUDIO_SERVICE) as? android.media.AudioManager, prefs)
+        voiceStore = VoiceStore(this, prefs)
         root = CatchFrame(this).apply { setBackgroundColor(C.BG) }
         // скрытый режим: свайп, начатый на ☀ / 👁 (они поверх поверхности), — тоже свайп по панели
         root.relay.target = { x, y ->
@@ -193,6 +209,8 @@ class PadActivity : Base() {
             showSearch()
         } else onPadEvent(Pad.Ev.STATE)
         ua.touchbridge.update.Updater.prefetch(this)
+        resumedNow = true
+        updateVoice()
     }
 
     private var askedPerms = false
@@ -212,6 +230,9 @@ class PadActivity : Base() {
         ua.touchbridge.store.Pro.unlisten(proListener)
         stopScan()
         voice?.close()
+        voiceCmds?.let { if (it.isOpen) it.close() }
+        resumedNow = false
+        updateVoice()
         if (previewOn) setPreview(false)
         touchpad.cancel()
         swipePad.cancel()
@@ -227,7 +248,7 @@ class PadActivity : Base() {
         val box = FeedCatchLayout(this).apply { orientation = LinearLayout.VERTICAL; visibility = View.GONE }
         // ③ Лента: свайп с плиток, переключателя и строки сверху тоже листает (в «двух зонах» и скрытом — не нужно)
         box.relay.target = { x, y ->
-            if (mode == "feed" && !prefs.padHidden && Pad.isConnected && !box.relay.inside(touchpad, x, y)) touchpad else null
+            if (feedLike && !prefs.padHidden && Pad.isConnected && !box.relay.inside(touchpad, x, y)) touchpad else null
         }
         // строка состояния
         bar = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
@@ -350,7 +371,31 @@ class PadActivity : Base() {
         // иначе её движения или отпускание оборвали бы чужой жест
         touchpad.onFirstDown = { if (swipePad.isAttachedToWindow && !swipeEngine.isIdle) swipePad.cancel() }
         swipePad.onFirstDown = { if (!engine.isIdle) touchpad.cancel() }
+        buildVoiceBand()
         return box
+    }
+
+    /** ④: полоса под панелью — микрофон вкл/выкл (крупно, под большим пальцем), состояние, ✎ свои команды. */
+    private fun buildVoiceBand() {
+        voiceBand = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            setPadding(dpi(14f), dpi(4f), dpi(6f), dpi(4f))
+        }
+        voiceToggle = Ui.icon(this, "mic", 26f, C.BG).apply {
+            scaleType = android.widget.ImageView.ScaleType.CENTER_INSIDE
+            setOnClickListener { toggleVoice() }
+        }
+        voiceBand.addView(voiceToggle, LinearLayout.LayoutParams(dpi(56f), dpi(56f)))
+        voiceStatus = Ui.text(this, "", 13f, C.DIM).apply { maxLines = 2; ellipsize = android.text.TextUtils.TruncateAt.END }
+        voiceBand.addView(voiceStatus, LinearLayout.LayoutParams(0, -2, 1f).apply { leftMargin = dpi(12f) })
+        voiceBand.addView(Ui.icon(this, "edit", 22f, C.TEXT).apply {
+            scaleType = android.widget.ImageView.ScaleType.CENTER_INSIDE
+            background = Ui.pressable(Ui.rounded(C.CARD2, 14f, this@PadActivity))
+            contentDescription = tr("Голосовые команды", "Голосові команди", "Voice commands")
+            setOnClickListener { openVoiceCmds() }
+        }, LinearLayout.LayoutParams(dpi(52f), dpi(48f)))
+        renderVoiceBand(null)
     }
 
     /** В каком виде пульт разложен сейчас: скрытым (на весь экран) или обычным; null — ещё не раскладывали. */
@@ -364,7 +409,8 @@ class PadActivity : Base() {
         val two = land && mode == "zones"
         val hidden = prefs.padHidden
         laidHidden = hidden
-        for (v in listOf(statusDot, texts, tiles, tilesBottom, touchpad, swipePad, bar, zones, modeSwitch, corner, barLeft, barRow1, barRow2) + barIcons) (v.parent as? ViewGroup)?.removeView(v)
+        for (v in listOf(statusDot, texts, tiles, tilesBottom, touchpad, swipePad, bar, zones, modeSwitch, corner, barLeft, barRow1, barRow2, voiceBand) + barIcons) (v.parent as? ViewGroup)?.removeView(v)
+        val withVoice = mode == "voice"
         // ☀ и 👁: вертикально — рядом в правом верхнем углу, горизонтально — столбиком у правого края (👁 в самом углу)
         corner.removeAllViews()
         val cs = dpi(CORNER_DP)
@@ -414,6 +460,7 @@ class PadActivity : Base() {
             zones.addView(corner, LinearLayout.LayoutParams(-2, -1).apply { leftMargin = dpi(2f) })
             padBox.addView(bar, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dpi(6f) })
             padBox.addView(zones, LinearLayout.LayoutParams(-1, 0, 1f))
+            if (withVoice) padBox.addView(voiceBand, LinearLayout.LayoutParams(-1, -2))
         } else {
             // слева: имя экрана и состояние, под ними «?», настройки, выход; справа — крупные ☀ и 👁
             bar.setPadding(dpi(14f), dpi(4f), dpi(4f), dpi(2f))
@@ -429,6 +476,7 @@ class PadActivity : Base() {
             padBox.addView(bar, LinearLayout.LayoutParams(-1, -2))
             padBox.addView(tiles, LinearLayout.LayoutParams(-1, -2))
             padBox.addView(touchpad, LinearLayout.LayoutParams(-1, 0, 1f))
+            if (withVoice) padBox.addView(voiceBand, LinearLayout.LayoutParams(-1, -2))
             padBox.addView(modeSwitch, LinearLayout.LayoutParams(-1, -2))
             padBox.addView(tilesBottom, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dpi(8f) })
         }
@@ -443,22 +491,24 @@ class PadActivity : Base() {
 
     private fun engineMode(m: String) = when (m) {
         "touch" -> GestureEngine.MODE_TOUCH
-        "feed" -> GestureEngine.MODE_FEED
+        "feed", "voice" -> GestureEngine.MODE_FEED
         else -> GestureEngine.MODE_MOUSE
     }
 
     private fun look(m: String) = when (m) {
         "touch" -> TouchpadView.LOOK_TOUCH
         "feed" -> TouchpadView.LOOK_FEED
+        "voice" -> TouchpadView.LOOK_VOICE
         else -> TouchpadView.LOOK_MOUSE
     }
 
     // цифры шрифтом приложения: знаков ①②③ нет в Roboto, а в японском/китайском шрифте они другой ширины
-    private fun markOf(m: String) = when (m) { "touch" -> "1"; "feed" -> "3"; "zones" -> ""; else -> "2" }
+    private fun markOf(m: String) = when (m) { "touch" -> "1"; "feed" -> "3"; "voice" -> "4"; "zones" -> ""; else -> "2" }
 
     private fun nameOf(m: String) = when (m) {
         "touch" -> tr("Экран", "Екран", "Screen")
         "feed" -> tr("Лента", "Стрічка", "Feed")
+        "voice" -> tr("Голос", "Голос", "Voice")
         "zones" -> tr("Две зоны", "Дві зони", "Two zones")
         else -> tr("Мышь", "Миша", "Mouse")
     }
@@ -466,6 +516,7 @@ class PadActivity : Base() {
     private fun helpOf(m: String) = when (m) {
         "touch" -> Help.touchGestures
         "feed" -> Help.feedGestures
+        "voice" -> Help.voice
         else -> Help.gestures
     }
 
@@ -513,6 +564,7 @@ class PadActivity : Base() {
         touchpad.showHints = prefs.hints
         swipePad.showHints = prefs.hints
         applyHidden()
+        updateVoice()
     }
 
     // ------------------------------------------------------------------ скрытый экран
@@ -520,7 +572,7 @@ class PadActivity : Base() {
     /** 👁: скрыть или показать всё на экране пульта. Касания, громкость и связь работают как обычно. */
     private fun setHidden(on: Boolean) {
         if (on) {
-            voice?.close(); keyboard?.close(); appsPanel?.close()
+            voice?.close(); keyboard?.close(); appsPanel?.close(); voiceCmds?.let { if (it.isOpen) it.close() }
             if (previewOn) setPreview(false)
         }
         if (on && !prefs.seen("hide")) {
@@ -706,7 +758,7 @@ class PadActivity : Base() {
 
     private fun pulses(m: String) {
         if (!prefs.haptics) return
-        val n = when (m) { "touch" -> 1; "mouse" -> 2; "feed" -> 3; else -> 0 }
+        val n = when (m) { "touch" -> 1; "mouse" -> 2; "feed" -> 3; "voice" -> 4; else -> 0 }
         if (n == 0) { controller.vibrate(120); return }
         for (i in 0 until n) main.postDelayed({ controller.vibrate(28) }, i * 140L)
     }
@@ -813,7 +865,7 @@ class PadActivity : Base() {
 
     private fun onPadEvent(e: Pad.Ev) {
         when (e) {
-            Pad.Ev.STATE -> renderState()
+            Pad.Ev.STATE -> { renderState(); updateVoice() }
             Pad.Ev.STATUS -> { renderStatus(); refreshTiles(); renderDim() }
             Pad.Ev.RTT -> renderStatus()
             Pad.Ev.FIELD -> keyboard?.onField(Pad.field)
@@ -1238,6 +1290,111 @@ class PadActivity : Base() {
             }.show()
     }
 
+    // ------------------------------------------------------------------ ④ Голос (1.9)
+
+    private fun micGranted() = checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED
+    private var micThen: (() -> Unit)? = null
+    private var micAsked = false
+
+    /** Разрешение на микрофон, потом then (сразу, если уже есть). */
+    private fun ensureMic(then: () -> Unit) {
+        if (micGranted()) { then(); return }
+        micThen = then
+        pendingVoiceMode = VOICE_TAB
+        requestPermissions(arrayOf(Manifest.permission.RECORD_AUDIO), REQ_MIC)
+    }
+
+    /**
+     * Слушать ли сейчас: вкладка ④ открыта, микрофон на ней включён, пульт на экране (в том числе скрытый 👁) и
+     * подключён, окно «Голосовые команды» закрыто (оно само пишет голос).
+     */
+    private fun updateVoice() {
+        if (!::voiceBand.isInitialized) return
+        val want = resumedNow && mode == "voice" && prefs.voiceOn && Pad.isConnected && voiceCmds?.isOpen != true &&
+            ProGate.allowed(FreePro.F.PAD_VOICE)
+        if (want && !micGranted()) {
+            // спросить один раз за открытие пульта; отказали — выключатель покажет «нет доступа»
+            if (!micAsked) { micAsked = true; ensureMic { } }
+            renderVoiceBand(tr("Нет доступа к микрофону", "Немає доступу до мікрофона", "No microphone permission"))
+            return
+        }
+        val e = voiceEngine
+        if (want) {
+            val eng = e ?: VoiceEngine(this, prefs, voiceStore, voiceCb).also { voiceEngine = it }
+            if (!eng.running) eng.start()
+        } else if (e != null && e.running) e.stop()
+        if (!want) renderVoiceBand(null)
+    }
+
+    private fun toggleVoice() {
+        // нет разрешения — кнопка микрофона спрашивает его (а не выключает)
+        if (!micGranted()) { ensureMic { prefs.voiceOn = true; updateVoice() }; return }
+        prefs.voiceOn = !prefs.voiceOn
+        if (prefs.haptics) controller.vibrate(if (prefs.voiceOn) 20 else 12)
+        updateVoice()
+    }
+
+    /** Полоса и рисунок на панели: включён ли микрофон, что с ним (note — ошибка или состояние). */
+    private fun renderVoiceBand(note: String?) {
+        val on = prefs.voiceOn && voiceEngine?.running == true
+        voiceToggle.background = Ui.pressable(Ui.rounded(if (on) C.ACCENT else C.CARD2, 28f, this))
+        (voiceToggle.drawable as? IconDrawable)?.color = if (on) C.BG else C.DIM
+        voiceToggle.invalidate()
+        voiceToggle.contentDescription = if (on) tr("Слушаю", "Слухаю", "Listening") else tr("Микрофон выключен", "Мікрофон вимкнено", "Microphone off")
+        val text = note ?: when {
+            !prefs.voiceOn -> tr("Микрофон выключен", "Мікрофон вимкнено", "Microphone off")
+            on -> voiceHint()
+            else -> ""
+        }
+        voiceStatus.text = text
+        touchpad.voiceOn = on
+        touchpad.voiceNote = note ?: if (!prefs.voiceOn) tr("Микрофон выключен", "Мікрофон вимкнено", "Microphone off") else if (on) tr("Слушаю", "Слухаю", "Listening") else ""
+    }
+
+    /** «Слушаю: «вниз», «вверх»…» — первые слова команд (записанные — если записан свой голос). */
+    private fun voiceHint(): String {
+        val e = voiceEngine
+        val list = voiceStore.cmds.filter { e?.ownWords != true || voiceStore.samples(it.id).isNotEmpty() }.map { "«${it.word}»" }
+        return tr("Слушаю", "Слухаю", "Listening") + ": " + list.take(4).joinToString(", ") + if (list.size > 4) "…" else ""
+    }
+
+    private val voiceCb = object : VoiceEngine.Callback {
+        override fun onVoiceState(state: Int, note: String) {
+            renderVoiceBand(if (state == VoiceEngine.STATE_ERROR) note else null)
+        }
+
+        override fun onVoiceLevel(level: Float) { touchpad.voiceLevel = level }
+
+        override fun onVoiceCommand(cmd: VoiceCmd) {
+            // палец на панели — касание важнее; команда пропадает
+            if (touchpad.touching || android.os.SystemClock.uptimeMillis() - touchpad.touchEndAt < 300) return
+            val a = Act.values().firstOrNull { it.id == cmd.act } ?: return
+            if (prefs.haptics) { controller.vibrate(15); voiceEngine?.deaf(150) }
+            when (a) {
+                Act.SWIPE_UP -> controller.step(GestureEngine.A_UP)
+                Act.SWIPE_DOWN -> controller.step(GestureEngine.A_DOWN)
+                Act.SWIPE_LEFT -> controller.step(GestureEngine.A_LEFT)
+                Act.SWIPE_RIGHT -> controller.step(GestureEngine.A_RIGHT)
+                else -> controller.run(a)
+            }
+            touchpad.voiceHeard("«${cmd.word}» → ${a.title}", true)
+        }
+
+        override fun onVoiceMiss(text: String?) {
+            touchpad.voiceHeard(if (text.isNullOrBlank()) "?" else "«${text.take(24)}»", false)
+        }
+    }
+
+    /** ✎ «Голосовые команды»: пока окно открыто, вкладка не слушает (микрофон пишет образцы). */
+    private fun openVoiceCmds() {
+        val p = voiceCmds ?: VoiceCmdsPanel(this, voiceStore, { then -> ensureMic(then) }, { ms -> if (prefs.haptics) controller.vibrate(ms) },
+            { v -> closePanel(v); updateVoice() }, { }).also { voiceCmds = it }
+        voiceEngine?.stop()
+        showPanel(p.view, Gravity.FILL)
+        p.open()
+        updateVoice()
+    }
+
     // ------------------------------------------------------------------ панели
 
     private fun openVoice(mode: String) {
@@ -1282,8 +1439,13 @@ class PadActivity : Base() {
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
         when (requestCode) {
-            REQ_MIC -> if (grantResults.firstOrNull() == PackageManager.PERMISSION_GRANTED) openVoice(pendingVoiceMode)
-            else Ui.toast(this, tr("Без микрофона голосовой ввод не работает", "Без мікрофона голосове введення не працює", "Voice input needs the microphone"))
+            REQ_MIC -> if (grantResults.firstOrNull() == PackageManager.PERMISSION_GRANTED) {
+                if (pendingVoiceMode == VOICE_TAB) { micThen?.invoke(); micThen = null; updateVoice() } else openVoice(pendingVoiceMode)
+            } else {
+                micThen = null
+                Ui.toast(this, tr("Без микрофона голосовой ввод не работает", "Без мікрофона голосове введення не працює", "Voice input needs the microphone"))
+                if (pendingVoiceMode == VOICE_TAB) renderVoiceBand(tr("Нет доступа к микрофону", "Немає доступу до мікрофона", "No microphone permission"))
+            }
             REQ_SCAN -> {
                 if (!Bt.isOn(this) && Bt.hasPermissions(this, forScan = false, forAdvertise = false)) enableBt()
                 if (screenMode == "search") showSearch() else if (Pad.state == Pad.St.CONNECTING) { Pad.disconnect(); Pad.resumeLast() }
@@ -1295,7 +1457,7 @@ class PadActivity : Base() {
 
     override fun onKeyDown(keyCode: Int, event: KeyEvent): Boolean {
         // ③ Лента: кнопки громкости пульта листают ленту (вниз — следующее видео) — можно совсем не смотреть на пульт
-        if (Pad.isConnected && mode == "feed" && prefs.feedVolumeKeys && voice?.isOpen != true &&
+        if (Pad.isConnected && feedLike && prefs.feedVolumeKeys && voice?.isOpen != true &&
             (keyCode == KeyEvent.KEYCODE_VOLUME_DOWN || keyCode == KeyEvent.KEYCODE_VOLUME_UP)) {
             val next = (keyCode == KeyEvent.KEYCODE_VOLUME_DOWN) != prefs.volSwap
             if (event.repeatCount == 0) { controller.feedback(GestureEngine.FB_STEP); controller.step(if (next) GestureEngine.A_UP else GestureEngine.A_DOWN) }
@@ -1312,7 +1474,7 @@ class PadActivity : Base() {
     }
 
     override fun onKeyUp(keyCode: Int, event: KeyEvent): Boolean {
-        if (Pad.isConnected && ((prefs.volumeKeys && ProGate.allowedAct(Act.VOL_UP)) || (mode == "feed" && prefs.feedVolumeKeys)) &&
+        if (Pad.isConnected && ((prefs.volumeKeys && ProGate.allowedAct(Act.VOL_UP)) || (feedLike && prefs.feedVolumeKeys)) &&
             (keyCode == KeyEvent.KEYCODE_VOLUME_UP || keyCode == KeyEvent.KEYCODE_VOLUME_DOWN)) return true
         return super.onKeyUp(keyCode, event)
     }
@@ -1324,6 +1486,7 @@ class PadActivity : Base() {
             voice?.let { if (it.view === top) { it.close(); return } }
             keyboard?.let { if (it.view === top) { it.close(); return } }
             appsPanel?.let { if (it.view === top) { it.close(); return } }
+            voiceCmds?.let { if (it.view === top) { it.close(); return } }
         }
         // на вводе кода и при подключении «Назад» возвращает к поиску, а не закрывает пульт
         if (screenMode == "code" || screenMode == "connecting") { Pad.disconnect(); showSearch(); return }
@@ -1339,6 +1502,8 @@ class PadActivity : Base() {
         private const val ROTATE_ID = ModeSwitchView.ROTATE
         private const val REQ_SCAN = 11
         private const val REQ_MIC = 12
+        /** Разрешение на микрофон спрошено для вкладки ④ (а не для панели «Голос»). */
+        private const val VOICE_TAB = "tab"
         private const val REQ_NOTIF = 13
         /** Размер кнопок ☀ и 👁 в углу. */
         private const val CORNER_DP = 88f

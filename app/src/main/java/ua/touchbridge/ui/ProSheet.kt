@@ -20,12 +20,13 @@ object ProSheet {
 
     /** Что дал бы Pro — коротко, одной строкой на пункт. */
     fun items(): List<String> = listOf(
+        tr("Прокрутка двумя пальцами, медиа-клавиши и громкость", "Прокрутка двома пальцями, медіа-клавіші та гучність", "Two-finger scrolling, media keys and volume"),
         tr("Жесты 3 и 4 пальцами и масштаб щипком", "Жести 3 і 4 пальцями та масштаб щипком", "3- and 4-finger gestures and pinch to zoom"),
         tr("Клавиатура, быстрые клавиши и голосовой ввод", "Клавіатура, швидкі клавіші та голосове введення", "Keyboard, shortcuts and voice typing"),
         tr("Несколько компьютеров", "Кілька комп'ютерів", "Several computers"),
         tr("Плавная прокрутка с инерцией", "Плавна прокрутка з інерцією", "Smooth momentum scrolling"),
         tr("Тонкие настройки: ускорение, жесты, перетаскивание тремя пальцами", "Тонкі налаштування: прискорення, жести, перетягування трьома пальцями", "Fine-tuning: acceleration, gestures, three-finger drag"),
-        tr("Пульт: голос, ввод текста и свои плитки", "Пульт: голос, введення тексту і свої плитки", "Remote: voice, text input and your own tiles"),
+        tr("Пульт: ③ Лента, ④ Голос, ① Экран, два пальца, плитки и ввод текста", "Пульт: ③ Стрічка, ④ Голос, ① Екран, два пальці, плитки та введення тексту", "Remote: ③ Feed, ④ Voice, ① Screen, two fingers, tiles and text input"),
     )
 
     /**
@@ -49,9 +50,9 @@ object ProSheet {
                 col.add(Ui.text(a, tr("Пробный закончился — базовые функции остаются бесплатными.",
                     "Пробний закінчився — базові функції залишаються безкоштовними.",
                     "Your trial has ended — the basics stay free."), 16f, C.TEXT, Ui.bold))
-                col.add(Ui.text(a, tr("Бесплатно навсегда: курсор, клик и правый клик, прокрутка, один компьютер и основные кнопки пульта.",
-                    "Безкоштовно назавжди: курсор, клік і правий клік, прокрутка, один комп'ютер і основні кнопки пульта.",
-                    "Free forever: pointer, click and right click, scrolling, one computer and the remote's main buttons."), 13f, C.DIM), 4f)
+                col.add(Ui.text(a, tr("Бесплатно навсегда: курсор, клик и правый клик, перетаскивание, один компьютер; на пульте — мышь одним пальцем и «Назад».",
+                    "Безкоштовно назавжди: курсор, клік і правий клік, перетягування, один комп'ютер; на пульті — миша одним пальцем і «Назад».",
+                    "Free forever: pointer, click and right click, drag, one computer; on the remote — one-finger mouse and Back."), 13f, C.DIM), 4f)
             }
             FreePro.Status.FULL -> col.add(Ui.text(a, tr("Pro включён. Спасибо!", "Pro увімкнено. Дякуємо!", "Pro is on. Thank you!"), 16f, C.OK, Ui.bold))
             FreePro.Status.PENDING -> col.add(Ui.text(a, tr("Оплата ещё идёт — Pro включится сам, когда Play её подтвердит.",

@@ -12,6 +12,7 @@
 3- and 4-finger gestures — windows, desktops, apps	3本指・4本指ジェスチャー — ウインドウ、デスクトップ、アプリ
 A new version is available	新しいバージョンがあります
 A ring where you tap	タップした位置にリングを表示
+A word, e.g. “like”	言葉の例：「いいね」
 Acceleration	加速
 Accessibility → Too-Touch → On	ユーザー補助 → Too-Touch → オン
 Add and remove like quick-settings tiles	クイック設定のタイルのように追加・削除できます
@@ -24,6 +25,7 @@ Allow access to nearby devices — without it the phone can't act as a Bluetooth
 Allow finding devices	デバイスの検出を許可
 Allowed remotes	許可したリモコン
 Allowed touchpads	許可済みのタッチパッド
+Almost ready…	もうすぐ完了…
 Also accept the pad on the same Wi‑Fi	同じ Wi‑Fi 上のパッドからの接続も受け付ける
 Another computer	別のパソコン
 Another remote connected to the screen	別のリモコンが画面に接続しました
@@ -82,6 +84,7 @@ Connect a new remote	新しいリモコンを接続
 Connect a new touchpad	新しいタッチパッドを接続
 Connect by IP	IP で接続
 Connected	接続済み
+Connected to “{0}”	「{0}」に接続しました
 Connecting	接続しています
 Connecting {0}…	{0} に接続中…
 Connecting…	接続中…
@@ -104,10 +107,12 @@ Couldn't start Bluetooth mouse mode ({0}).	Bluetooth マウスモードを開始
 Cursor size	カーソルのサイズ
 Cursor smoothing	カーソルのなめらかさ
 Cursor speed	カーソルの速度
+Custom command	自分のコマンド
 Custom tiles are part of Pro	タイルのカスタマイズは Pro の機能です
 Cut	切り取り
 Dark pad, minimum brightness	パッドを暗くし、明るさを最小に
 Default	デフォルト
+Delete	削除
 Desktop →	デスクトップ →
 Detect from its name	名前から判別
 Dictate	音声入力
@@ -119,6 +124,7 @@ Disconnect	切断
 Disconnect the remote	リモコンを切断
 Disconnect the remote from “{0}”?	リモコンを「{0}」から切断しますか？
 Disconnect the touchpad	タッチパッドを切断
+Doesn't match the others — say it again	前の録音と違います — もう一度言ってください
 Done	完了
 Double tap the center	中央をダブルタップ
 Double-tap a text field on the screen	画面上の入力欄をダブルタップしてください
@@ -156,11 +162,13 @@ Forget this remote? It will need a code to connect again.	このリモコンを�
 Forget this screen? A code will be needed to connect again.	この画面を削除しますか？再接続にはコードが必要になります。
 Forget this touchpad? It will need a code to connect again.	このタッチパッドを削除しますか？再接続にはコードが必要になります。
 Forward	進む
+Free forever: pointer, click and right click, drag, one computer; on the remote — one-finger mouse and Back.	ずっと無料：ポインタ、クリックと右クリック、ドラッグ、パソコン1台。リモコンでは1本指のマウスと「戻る」
 Free forever: pointer, click and right click, scrolling, one computer and the remote's main buttons.	ずっと無料：ポインタ、クリックと右クリック、スクロール、パソコン1台、リモコンの基本ボタン
 Free version	無料版
 Gentle	弱
 Gesture hints	ジェスチャーのヒント
 Gestures	ジェスチャー
+Getting the phone ready…	スマートフォンを準備しています…
 Google Play is unavailable right now	現在 Google Play を利用できません
 Google Play purchases aren't available on this phone right now. Check that you're signed in to the Play Store and online.	このスマートフォンでは現在 Google Play での購入を利用できません。Play ストアにログインしていること、インターネットに接続していることを確認してください。
 Hide	非表示
@@ -199,6 +207,7 @@ Like	いいね
 Like a Mac	Mac と同じ
 Like macOS. Window gestures then use four fingers	macOS と同じです。ウインドウ操作のジェスチャーは4本指になります
 Listen again	もう一度聞く
+Listening	聞いています
 Loading…	読み込み中…
 Lock	ロック
 Log cleared	ログを消去しました
@@ -215,6 +224,7 @@ Make visible (2 min)	検出可能にする（2分）
 Make visible (5 min)	検出可能にする（5分）
 Medium	中
 Microphone error	マイクのエラー
+Microphone off	マイクはオフ
 Middle click	中クリック
 Mini screen	ミニ画面
 Mini screen needs Android 11+ on the screen	ミニ画面を使うには、画面側の端末に Android 11 以降が必要です
@@ -246,6 +256,7 @@ No address for this screen	この画面のアドレスがありません
 No assistant found	アシスタントが見つかりません
 No computer connected	パソコン未接続
 No internet for recognition. Download the offline language in Google settings	音声認識にはインターネット接続が必要です。Google の設定でオフライン用の言語をダウンロードしてください
+No internet for recognition. Download the offline language in Google settings or record your own voice	音声認識にインターネットがありません。Google の設定でオフライン言語をダウンロードするか、自分の声を録音してください
 No microphone permission	マイクの権限がありません
 No speech recognition service. Install or enable the Google app	音声認識サービスがありません。Google アプリをインストールするか有効にしてください
 None yet. The first remote connects with a code.	まだありません。最初のリモコンはコードで接続します。
@@ -254,6 +265,7 @@ Normal	標準
 Not a phone?	スマートフォンではない場合
 Not connecting?	接続されない場合
 Not now	後で
+Not recognized — tap Redo and record again	認識できません — 「やり直し」をタップして録音し直してください
 Not showing up?	表示されない場合
 Nothing	なし
 Nothing (mode ③ only)	なし（モード③のみ）
@@ -272,6 +284,7 @@ On the Mac open System Settings → Bluetooth	Mac でシステム設定 → Blue
 On the TV: Settings → Remotes & Accessories → pair an accessory	テレビで：設定 → リモコンとアクセサリ → アクセサリをペア設定
 On the computer open Bluetooth settings	パソコンで Bluetooth 設定を開く
 On the computer, Mac or TV open Bluetooth settings → “Add device” and pick “{0}”. Or tap the computer below if it was connected before.	パソコン、Mac、テレビで Bluetooth 設定 →「デバイスを追加」を開き、「{0}」を選んでください。以前に接続したことがあるパソコンなら、下に表示されたものをタップしても接続できます。
+On the computer, turn Bluetooth off and on again	コンピュータで Bluetooth をオフにしてから、もう一度オンにしてください
 On the computer: Settings → Bluetooth & devices (Windows 10: Devices) → “Add device” → Bluetooth	パソコンで：設定 → Bluetooth とデバイス（Windows 10 では「デバイス」）→「デバイスの追加」→ Bluetooth
 On the computer: Settings → Devices → “Add Bluetooth or other device” → Bluetooth (Windows 11: Bluetooth & devices → “Add device”)	パソコンで：設定 → デバイス →「Bluetooth またはその他のデバイスを追加する」→ Bluetooth（Windows 11：Bluetooth とデバイス →「デバイスの追加」）
 On the other device open Too-Touch → “Screen”. It shows its name and becomes visible. The screen will ask for a one-time code.	もう1台の端末で Too-Touch →「画面」を開いてください。端末名が表示され、検出可能になります。画面でワンタイムコードを求められます。
@@ -314,8 +327,10 @@ Ready	準備完了
 Recents	履歴
 Recognition error ({0})	認識エラー（{0}）
 Recognition language	認識する言語
+Recognized	認識しました
 Recognizer busy, try again	音声認識が使用中です。もう一度お試しください
 Record gestures	ジェスチャーを記録
+Record your voice	自分の声を録音
 Redo	やり直し
 Refresh	再読み込み
 Remote	リモコン
@@ -327,6 +342,8 @@ Remote screen off — volume keys flip the feed	リモコンの画面オフ中�
 Remote screen off: the volume keys flip the feed	リモコン画面オフ：音量ボタンでフィードを送れます
 Remote volume keys	リモコンの音量ボタン
 Remote: voice, text input and your own tiles	リモコン：音声、テキスト入力、タイルのカスタマイズ
+Remote: ③ Feed, ④ Voice, ① Screen, two fingers, tiles and text input	リモコン：③ フィード、④ 音声、① 画面、2本指、タイル、テキスト入力
+Remove from list	リストから削除
 Reopen tab	タブを再度開く
 Reset to default	デフォルトに戻す
 Restore	購入を復元
@@ -336,6 +353,8 @@ Rotate	回転
 Rotate the remote upright ↔ sideways. It no longer turns by itself when tilted (same as the ⟳ button by the modes)	リモコンの向きを縦 ↔ 横に切り替えます。傾けても自動では回転しません（モード横の ⟳ ボタンと同じ）
 SCREEN	画面
 Same as app	アプリと同じ
+Say it once more — test	もう一度言ってください — テスト
+Say the command 3 times. Record where you'll use it — in the same noise	コマンドを3回言ってください。使う場所で、同じ騒音の中で録音してください
 Screen	画面
 Screen address	画面のアドレス
 Screen center	画面の中央
@@ -351,6 +370,7 @@ Scroll speed	スクロールの速度
 Scrolling	スクロール
 Search	検索
 Search again	再検索
+Securing the connection…	接続を保護しています…
 Select all	すべて選択
 Send	送信
 Send gesture recording	ジェスチャーの記録を送信
@@ -373,11 +393,13 @@ Smooth momentum scrolling	慣性付きのなめらかなスクロール
 So the link doesn't fall asleep with the screen off (Xiaomi: also Autostart and No restrictions)	画面オフ時に接続がスリープしないようにします（Xiaomi：「自動起動」と「制限なし」も設定）
 So the system does not put the link to sleep	システムが接続をスリープさせないようにします
 Sound	ミュート
+Sounds like “{0}” — better pick another word	「{0}」に似ています — 別の言葉がおすすめです
 Source code and issues	ソースコードと問題報告
 Speak — text goes into the field on the screen	話すと画面の入力欄に文字が入力されます
 Speak…	話してください…
 Speech goes straight to the screen (undo available)	話した内容がそのまま画面に入力されます（取り消し可能）
 Speed	速度
+Standard words are understood by the phone's speech recognition. Record your voice — the remote will hear only you, no internet needed	標準の言葉はスマホの音声認識が理解します。自分の声を録音すると、リモコンはあなたの声だけを聞き取ります。インターネット不要
 Starting…	起動中…
 Strong	強
 Swipe down: previous video	下にスワイプ：前の動画
@@ -410,11 +432,14 @@ The accessibility service lets Too-Touch tap and scroll for you: move the cursor
 The address and port are shown on the Screen page (Wi‑Fi line).	アドレスとポートは「画面」ページ（Wi‑Fi の行）に表示されます。
 The computer connects by itself as soon as it is on and its Bluetooth works. It usually takes a few seconds.	パソコンの電源が入り Bluetooth が動いていれば、自動で接続します。通常は数秒です。
 The computer didn't accept the phone	パソコンがスマートフォンを受け付けませんでした
+The computer is connecting…	コンピュータが接続しています…
 The device didn't answer. Open Too-Touch → “Screen” on it	端末が応答しませんでした。その端末で Too-Touch →「画面」を開いてください
 The field does not accept text	この入力欄はテキストを受け付けません
 The field has no Enter action	この入力欄には Enter 操作がありません
+The microphone is busy or unavailable	マイクが使用中か、使えません
 The phone becomes its Bluetooth mouse and keyboard	スマートフォンが Bluetooth マウスとキーボードになります
 The phone is already paired with “{0}” as a plain phone — the computer won't see a mouse this way.\n1. On the computer, remove this phone from the Bluetooth list: “{1}” and, if present, “Bluetooth LE Device…”.\n2. On the phone, forget “{0}” in Bluetooth settings and come back here.	このスマートフォンは「{0}」と通常のスマートフォンとして既にペアリングされています。このままではパソコンにマウスとして認識されません。\n1. パソコンの Bluetooth 一覧からこのスマートフォンを削除します：「{1}」と、あれば「Bluetooth LE Device…」。\n2. スマートフォンの Bluetooth 設定で「{0}」の登録を解除し、ここに戻ります。
+The phone with the videos has an old version of Too-Touch, so Feed flips there with a pause. Open Too-Touch on that phone and update it.	動画を再生している端末の Too-Touch が古いバージョンのため、フィードの切り替えに間があきます。その端末で Too-Touch を開いて更新してください。
 The remote keeps the last minute of touches — if a gesture misbehaves, send the recording	リモコンが直近1分間のタッチを記録します。ジェスチャーがうまく動かないときは記録を送信してください
 The remote now rotates only with the Rotate button	リモコンの向きは「回転」ボタンでのみ変わるようになりました
 The remote now rotates only with the ⟳ button	リモコンの向きは ⟳ ボタンでのみ変わるようになりました
@@ -464,10 +489,13 @@ Turn on “Record gestures” first	先に「ジェスチャーを記録」を�
 Turn the screen off or on	画面をオフ/オンにする
 Turn the screen off — the volume keys will flip the feed	画面をオフにすると音量ボタンでフィードを送れます
 Two buttons in the top right corner, always visible:\n☀ — the phone's screen as dim as possible (gestures work); again — brightness as before\n👁 — hide everything on the remote: it stays on, gestures, volume and the link work, only ☀ and 👁 remain; tap 👁 to bring it all back\na dot by 👁: amber — reconnecting, red — no link\nlink lost — two long buzzes, back — one short	右上の2つのボタンは常に表示されます：\n☀ — スマートフォンの画面をできるだけ暗くする（ジェスチャーは使えます）。もう一度押すと元の明るさに戻る\n👁 — リモコンの表示をすべて隠す：画面はオンのままで、ジェスチャー・音量・接続も有効。☀ と 👁 だけが残り、👁 をタップすると元に戻る\n👁 の横の点：オレンジ — 再接続中、赤 — 未接続\n接続が切れると長い振動が2回、復帰すると短い振動が1回
+Two fingers are in Pro	2本指はProの機能です
 Two phones	スマホ2台で
 Two zones	2ゾーン
 Two-finger flick left ←	2本指で左にフリック ←
 Two-finger flick right →	2本指で右にフリック →
+Two-finger scrolling is in Pro	2本指スクロールはProの機能です
+Two-finger scrolling, media keys and volume	2本指スクロール、メディアキー、音量
 Two-finger tap	2本指でタップ
 Type	入力
 Type here — the text appears on the screen	ここに入力すると画面に表示されます
@@ -485,7 +513,9 @@ Version available: 	新しいバージョン：
 Very smooth (slight lag)	とてもなめらか（わずかに遅延）
 Vibration	バイブレーション
 Voice	音声
+Voice commands	音声コマンド
 Voice input needs the microphone	音声入力にはマイクが必要です
+Voice samples stay on this phone only	声のサンプルはこのスマホにだけ保存されます
 Vol +	音量 +
 Vol −	音量 −
 Volume down	音量を下げる
@@ -496,8 +526,10 @@ Volume {0} — next video	音量{0}で次の動画
 Waiting for the remote	リモコンを待っています
 Waiting for the touchpad	タッチパッドを待っています
 Waiting for “{0}”…	「{0}」を待っています…
+Wake the computer and check that its Bluetooth is on	コンピュータをスリープから復帰させ、Bluetooth がオンになっているか確認してください
 What is this device?	この端末の役割は？
 What it reads	読み取る情報
+What to do on the screen	画面で何をするか
 What will this phone do?	このスマホで何をしますか？
 Where to scroll	スクロールする位置
 Window overview	ウインドウ一覧
@@ -508,17 +540,21 @@ Wrong code. A new code is on the screen	コードが違います。画面に新�
 Xiaomi/Redmi/POCO may stop apps in the background. To keep the screen ready:\n• Security → Permissions → Autostart → Too-Touch — on;\n• Settings → Apps → Too-Touch → Battery saver → No restrictions;\n• In Recents, pull the Too-Touch card down and lock it.	Xiaomi/Redmi/POCO ではバックグラウンドのアプリが停止されることがあります。画面側を常に待機させるには：\n• セキュリティ → 権限 → 自動起動 → Too-Touch をオン\n• 設定 → アプリ → Too-Touch → バッテリーセーバー → 制限なし\n• 最近のアプリ画面で Too-Touch のカードを下に引いてロックします。
 Xiaomi: autostart	Xiaomi：自動起動
 You have the latest version	最新バージョンです
+Your computers	あなたのコンピュータ
 Your phone as a Bluetooth trackpad and keyboard	スマートフォンを Bluetooth トラックパッド兼キーボードとして使用
 Your phone as a Bluetooth trackpad and keyboard for a computer, Mac or TV	スマートフォンを Bluetooth トラックパッド兼キーボードとしてパソコン、Mac、テレビで使用
 Your phone becomes a trackpad and keyboard for a computer, Mac or TV. Nothing to install there.	スマートフォンがパソコン、Mac、テレビ用のトラックパッド兼キーボードになります。相手側には何もインストールする必要はありません。
 Your trial has ended — the basics stay free.	お試し期間が終了しました。基本機能は引き続き無料です。
+Your voice is recorded — the remote hears only recorded words, no internet needed	あなたの声を録音済み — リモコンは録音した言葉だけを聞き取ります。インターネット不要
 a picture of the screen, only while Mini screen is on;	画面の映像（「ミニ画面」がオンのときのみ）
 auto	自動
 battery {0}%	バッテリー {0}%
 charging	充電中
 checking…	確認中…
+classic Bluetooth	クラシック Bluetooth
 down	ダウン
 flipped while the screen was off: {0}	画面オフ中に送った動画：{0}本
+just now	たった今
 link {0} ms	接続間隔 {0} ms
 macOS, Windows, Linux and TV profiles — your own action for each gesture	macOS、Windows、Linux、テレビ用のプロファイル — ジェスチャーごとに好きな操作を設定
 ms	ms
@@ -527,8 +563,12 @@ on-screen labels, to check that a swipe worked — this stays on this device.	�
 reports/s {0} · ack {1} ms · retries {2}	レポート/秒 {0} · 応答 {1} ms · 再送 {2}
 the list of installed apps, so you can open them from the remote;	インストール済みアプリのリスト（リモコンからアプリを開くため）
 the text in the field you are typing in, so you can type from the remote (never passwords);	入力中の欄のテキスト（リモコンから文字を入力するため。パスワードは読み取りません）
+today, {0}	今日 {0}
 up	アップ
+voice not recorded	声は未録音
+voice recorded	声を録音済み
 word	単語
+yesterday, {0}	昨日 {0}
 {0} defaults	{0} のデフォルトに戻す
 {0} fingers {1}	{0}本指 {1}
 {0} min	{0}分
@@ -538,19 +578,6 @@ word	単語
 ① Screen — the pad is the screen\na touch lands where you touch\nswipe — scroll · tap — click · double tap — like\nhold — the finger stays down · hold and slide — drag\n	① 画面 — パッドがそのまま画面になる\n触れた位置がそのままタッチされる\nスワイプ — スクロール · タップ — クリック · ダブルタップ — いいね\nタッチしたまま — 指が押されたまま · 押したままスライド — ドラッグ\n
 ② Mouse\n1 finger — cursor · double tap — click\ntriple tap — double click (like)\nhold — long press\ndouble tap & drag — drag\n	② マウス\n1本指 — カーソル · ダブルタップ — クリック\nトリプルタップ — ダブルクリック（いいね）\nタッチしたまま — 長押し\nダブルタップしてドラッグ — ドラッグ\n
 ③ Feed\nany swipe up — next video, down — previous\n(short, long, slow, from the edge — doesn't matter)\nsideways — profile / back · tap — pause · double tap — like\nfinger still — 2× speed · the “×2” tile holds for you\nthe remote's volume keys flip too\nturn the remote's screen off — the volume keys still flip (any mode)\n⟳ — rotate the remote (it doesn't turn by itself) · 👁 — hide everything on the remote's screen	③ フィード\n上へのスワイプはすべて次の動画、下は前の動画\n（短くても長くても、ゆっくりでも端からでも OK）\n横 — プロフィール / 戻る · タップ — 一時停止 · ダブルタップ — いいね\n指を置いたまま — 2× 速で再生 · 「×2」タイルなら自動でキープ\nリモコンの音量ボタンでも送れます\nリモコンの画面をオフにしても音量ボタンで送れます（全モード）\n⟳ — リモコンの向きを変える（自動では回転しません） · 👁 — リモコンの画面表示をすべて隠す
+④ Voice\nsay “down” — next video, “up” — previous\n“left”, “right”, “enter” (pause), “back”\n✎ — your own commands: word, action and your voice (3 times)\nyour voice recorded — the remote hears only you, no internet needed\nthe mic listens while the tab is open and the remote's screen is on (hidden 👁 too)\nfinger on the panel — commands wait; touches work as in ③ Feed	④ 音声\n「下」で次の動画、「上」で前の動画\n「左」「右」「決定」（一時停止）「戻る」\n✎ — 自分のコマンド：言葉、動作、あなたの声（3回）\n声を録音すると、リモコンはあなたの声だけを聞き取ります。インターネット不要\nタブを開いていて、リモコンの画面がオンの間はマイクが聞いています（非表示 👁 でも）\nパネルに指があるとコマンドは待機。タッチは ③ フィードと同じ
 ◫ Two zones: screen left, mouse right	◫ 2ゾーン：左が画面、右がマウス
 ☀ dims the other phone (the controlled one), not this one	☀ で暗くなるのはもう1台のスマートフォン（操作される側）で、この端末ではありません
-Almost ready…	もうすぐ完了…
-Connected to “{0}”	「{0}」に接続しました
-Getting the phone ready…	スマートフォンを準備しています…
-On the computer, turn Bluetooth off and on again	コンピュータで Bluetooth をオフにしてから、もう一度オンにしてください
-Remove from list	リストから削除
-Securing the connection…	接続を保護しています…
-The computer is connecting…	コンピュータが接続しています…
-Wake the computer and check that its Bluetooth is on	コンピュータをスリープから復帰させ、Bluetooth がオンになっているか確認してください
-Your computers	あなたのコンピュータ
-classic Bluetooth	クラシック Bluetooth
-just now	たった今
-today, {0}	今日 {0}
-yesterday, {0}	昨日 {0}
-The phone with the videos has an old version of Too-Touch, so Feed flips there with a pause. Open Too-Touch on that phone and update it.	動画を再生している端末の Too-Touch が古いバージョンのため、フィードの切り替えに間があきます。その端末で Too-Touch を開いて更新してください。

@@ -13,6 +13,7 @@ import android.os.SystemClock
 import android.text.Layout
 import android.text.StaticLayout
 import android.text.TextPaint
+import android.text.TextUtils
 import android.view.MotionEvent
 import android.view.View
 import ua.touchbridge.pad.GestureEngine
@@ -27,7 +28,8 @@ import kotlin.math.hypot
  * Режим узнаётся с одного взгляда, без текста:
  *  · LOOK_MOUSE — ② белые уголки, в центре стрелка-курсор, под ней «два пальца ↕»;
  *  · LOOK_TOUCH — ① голубая рамка со скруглёнными углами (это сам экран), в центре палец с кругом касания;
- *  · LOOK_FEED — ③ крупные ▲ сверху и ▼ снизу: любое движение — шаг ленты.
+ *  · LOOK_FEED — ③ крупные ▲ сверху и ▼ снизу: любое движение — шаг ленты;
+ *  · LOOK_VOICE — ④ микрофон в кольце (кольцо дышит с громкостью), над ним — последняя команда; касания — как в ③.
  * Номер режима — крупно в углу. Текст подсказки — только по кнопке «?» (showHintNow).
  */
 class TouchpadView(ctx: Context) : View(ctx) {
@@ -132,6 +134,29 @@ class TouchpadView(ctx: Context) : View(ctx) {
     /** Шаг ленты: какая стрелка вспыхнула и когда. */
     private var flashDir = -1
     private var flashAt = 0L
+
+    // ④ Голос (1.9)
+    /** Микрофон слушает. */
+    var voiceOn = false
+        set(v) { if (field != v) { field = v; invalidate() } }
+    /** Громкость 0..1 — кольцо вокруг микрофона. */
+    var voiceLevel = 0f
+        set(v) { field = v; if (look == LOOK_VOICE && !stealth) invalidate() }
+    /** Строка под микрофоном: «Слушаю», ошибка… */
+    var voiceNote = ""
+        set(v) { if (field != v) { field = v; invalidate() } }
+    private var voiceSaid = ""
+    private var voiceSaidAt = 0L
+    private var voiceSaidOk = true
+    private val micIcon by lazy { IconDrawable(context, "mic", C.BG, 28f) }
+    private val voicePaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply { textAlign = Paint.Align.CENTER; textSize = 20f * d; typeface = Ui.bold }
+    private val notePaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply { textAlign = Paint.Align.CENTER; textSize = 13f * d; typeface = Ui.regular }
+
+    /** Услышанное — крупно над микрофоном на 2,5 с (ok = false — не команда, серым). */
+    fun voiceHeard(text: String, ok: Boolean) {
+        voiceSaid = text; voiceSaidOk = ok; voiceSaidAt = SystemClock.uptimeMillis()
+        invalidate()
+    }
 
     private fun pointers(e: MotionEvent, skip: Int = -1): List<Ptr> {
         val out = ArrayList<Ptr>(e.pointerCount)
@@ -388,10 +413,10 @@ class TouchpadView(ctx: Context) : View(ctx) {
         val calm = bmp == null && message == null && fingers.isEmpty() && h > 140 * d && w > 140 * d
         if (calm) when (look) {
             LOOK_MOUSE -> drawMouseGlyph(c, w / 2, h / 2 - 22 * d, tint, dim)
-            LOOK_FEED -> {
+            LOOK_FEED, LOOK_VOICE -> {
                 glyphFill.color = tint
-                glyphFill.alpha = (55 * dim).toInt()
-                val s = minOf(w, h) * 0.09f
+                glyphFill.alpha = ((if (look == LOOK_VOICE) 30 else 55) * dim).toInt()
+                val s = minOf(w, h) * (if (look == LOOK_VOICE) 0.06f else 0.09f)
                 triangle(c, w / 2, t + 22 * d + s, 0, -1, s, glyphFill)
                 triangle(c, w / 2, b - 22 * d - s, 0, 1, s, glyphFill)
             }
@@ -402,6 +427,8 @@ class TouchpadView(ctx: Context) : View(ctx) {
                 c.drawCircle(w / 2, h / 2, 14 * d, fillPaint)
             }
         }
+
+        if (look == LOOK_VOICE && bmp == null && message == null && h > 140 * d) anim = drawVoice(c, w, h, dim, now) || anim
 
         // номер режима — крупно; рядом короткое имя
         if (modeNumber.isNotEmpty() || modeLabel.isNotEmpty()) {
@@ -505,7 +532,7 @@ class TouchpadView(ctx: Context) : View(ctx) {
         if (look != LOOK_MOUSE && single && still && fingers.size == 1) {
             // время события и uptimeMillis идут от одних часов
             // в «Ленте» ×2 включается позже (feedHoldMs) — круг «зажато» тогда же
-            val from = if (look == LOOK_FEED) engine?.feedHoldMs ?: 600L else 350L
+            val from = if (look == LOOK_FEED || look == LOOK_VOICE) engine?.feedHoldMs ?: 600L else 350L
             val hold = now - downAt
             if (hold > from) {
                 val k = ((hold - from) / 260f).coerceAtMost(1f)
@@ -538,6 +565,45 @@ class TouchpadView(ctx: Context) : View(ctx) {
         if (anim) postInvalidateOnAnimation()
     }
 
+    /** ④: микрофон в кольце, под ним состояние, над ним — последнее услышанное. true — ещё анимируется. */
+    private fun drawVoice(c: Canvas, w: Float, h: Float, dim: Float, now: Long): Boolean {
+        val cx = w / 2
+        val cy = h / 2
+        val r0 = 30 * d
+        if (voiceOn) {
+            fillPaint.color = C.ACCENT
+            fillPaint.alpha = (50 * dim).toInt()
+            c.drawCircle(cx, cy, r0 * (1.05f + 0.55f * voiceLevel), fillPaint)
+            fillPaint.alpha = (255 * dim).toInt()
+            c.drawCircle(cx, cy, r0 * 0.8f, fillPaint)
+            micIcon.color = C.BG
+        } else {
+            ring.color = C.DIM; ring.strokeWidth = 1.6f * d; ring.alpha = (160 * dim).toInt()
+            c.drawCircle(cx, cy, r0 * 0.8f, ring)
+            micIcon.color = C.DIM
+        }
+        val s = (14 * d).toInt()
+        micIcon.alpha = (255 * dim).toInt()
+        micIcon.setBounds((cx - s).toInt(), (cy - s).toInt(), (cx + s).toInt(), (cy + s).toInt())
+        micIcon.draw(c)
+        if (voiceNote.isNotEmpty()) {
+            notePaint.color = C.DIM
+            notePaint.alpha = (255 * dim).toInt()
+            val line = TextUtils.ellipsize(voiceNote, notePaint, w - 40 * d, TextUtils.TruncateAt.END).toString()
+            c.drawText(line, cx, cy + r0 * 1.6f + 14 * d, notePaint)
+        }
+        val age = now - voiceSaidAt
+        if (voiceSaid.isNotEmpty() && age < SAID_MS) {
+            val k = if (age > SAID_MS - 600) (SAID_MS - age) / 600f else 1f
+            voicePaint.color = if (voiceSaidOk) C.TEXT else C.DIM
+            voicePaint.alpha = (255 * k * dim).toInt()
+            val line = TextUtils.ellipsize(voiceSaid, voicePaint, w - 40 * d, TextUtils.TruncateAt.END).toString()
+            c.drawText(line, cx, cy - r0 * 1.6f - 6 * d, voicePaint)
+            return true
+        }
+        return false
+    }
+
     @Suppress("DEPRECATION")
     private fun makeLayout(s: String, p: TextPaint, w: Int): StaticLayout =
         if (Build.VERSION.SDK_INT >= 23) StaticLayout.Builder.obtain(s, 0, s.length, p, w)
@@ -548,6 +614,9 @@ class TouchpadView(ctx: Context) : View(ctx) {
         const val LOOK_MOUSE = 0
         const val LOOK_TOUCH = 1
         const val LOOK_FEED = 2
+        const val LOOK_VOICE = 3
+        /** Сколько показывать услышанную команду. */
+        private const val SAID_MS = 2500L
 
         private const val INSET = 10f
         /** Уголки скрытого экрана: отступ от края и длина стороны (dp), яркость (из 255; экран на 5 %). */

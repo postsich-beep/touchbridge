@@ -12,6 +12,7 @@
 3- and 4-finger gestures — windows, desktops, apps	Gestur 3 dan 4 jari — jendela, desktop, aplikasi
 A new version is available	Versi baru tersedia
 A ring where you tap	Lingkaran di tempat Anda mengetuk
+A word, e.g. “like”	Satu kata, mis. “suka”
 Acceleration	Akselerasi
 Accessibility → Too-Touch → On	Aksesibilitas → Too-Touch → Aktif
 Add and remove like quick-settings tiles	Tambahkan dan hapus seperti kartu Setelan Cepat
@@ -24,6 +25,7 @@ Allow access to nearby devices — without it the phone can't act as a Bluetooth
 Allow finding devices	Izinkan mencari perangkat
 Allowed remotes	Remote yang diizinkan
 Allowed touchpads	Touchpad yang diizinkan
+Almost ready…	Hampir siap…
 Also accept the pad on the same Wi‑Fi	Juga terima touchpad di Wi‑Fi yang sama
 Another computer	Komputer lain
 Another remote connected to the screen	Remote lain terhubung ke layar
@@ -82,6 +84,7 @@ Connect a new remote	Hubungkan remote baru
 Connect a new touchpad	Hubungkan touchpad baru
 Connect by IP	Hubungkan via IP
 Connected	Terhubung
+Connected to “{0}”	Terhubung ke “{0}”
 Connecting	Menghubungkan
 Connecting {0}…	Menghubungkan {0}…
 Connecting…	Menghubungkan…
@@ -104,10 +107,12 @@ Couldn't start Bluetooth mouse mode ({0}).	Tidak dapat memulai mode mouse Blueto
 Cursor size	Ukuran kursor
 Cursor smoothing	Kehalusan kursor
 Cursor speed	Kecepatan kursor
+Custom command	Perintah sendiri
 Custom tiles are part of Pro	Kartu sendiri ada di Pro
 Cut	Potong
 Dark pad, minimum brightness	Touchpad gelap, kecerahan minimum
 Default	Default
+Delete	Hapus
 Desktop →	Desktop →
 Detect from its name	Deteksi dari namanya
 Dictate	Dikte
@@ -119,6 +124,7 @@ Disconnect	Putuskan
 Disconnect the remote	Putuskan remote
 Disconnect the remote from “{0}”?	Putuskan remote dari “{0}”?
 Disconnect the touchpad	Putuskan touchpad
+Doesn't match the others — say it again	Tidak mirip dengan yang lain — ucapkan lagi
 Done	Selesai
 Double tap the center	Ketuk dua kali di tengah
 Double-tap a text field on the screen	Ketuk dua kali kolom teks di layar
@@ -156,11 +162,13 @@ Forget this remote? It will need a code to connect again.	Lupakan remote ini? Un
 Forget this screen? A code will be needed to connect again.	Lupakan layar ini? Kode akan diperlukan untuk terhubung lagi.
 Forget this touchpad? It will need a code to connect again.	Lupakan touchpad ini? Kode akan diperlukan untuk terhubung lagi.
 Forward	Maju
+Free forever: pointer, click and right click, drag, one computer; on the remote — one-finger mouse and Back.	Gratis selamanya: kursor, klik dan klik kanan, seret, satu komputer; di remote — mouse satu jari dan Kembali.
 Free forever: pointer, click and right click, scrolling, one computer and the remote's main buttons.	Gratis selamanya: kursor, klik dan klik kanan, gulir, satu komputer, dan tombol utama remote.
 Free version	Versi gratis
 Gentle	Lembut
 Gesture hints	Petunjuk gestur
 Gestures	Gestur
+Getting the phone ready…	Menyiapkan ponsel…
 Google Play is unavailable right now	Google Play tidak tersedia saat ini
 Google Play purchases aren't available on this phone right now. Check that you're signed in to the Play Store and online.	Pembelian Google Play tidak tersedia di ponsel ini saat ini. Pastikan Anda sudah login ke Play Store dan terhubung ke internet.
 Hide	Sembunyikan
@@ -199,6 +207,7 @@ Like	Suka
 Like a Mac	Seperti Mac
 Like macOS. Window gestures then use four fingers	Seperti di macOS. Gestur jendela kemudian memakai empat jari
 Listen again	Dengarkan lagi
+Listening	Mendengarkan
 Loading…	Memuat…
 Lock	Kunci
 Log cleared	Log dihapus
@@ -215,6 +224,7 @@ Make visible (2 min)	Jadikan terlihat (2 mnt)
 Make visible (5 min)	Jadikan terlihat (5 mnt)
 Medium	Sedang
 Microphone error	Error mikrofon
+Microphone off	Mikrofon mati
 Middle click	Klik tengah
 Mini screen	Layar mini
 Mini screen needs Android 11+ on the screen	Layar mini memerlukan Android 11+ di perangkat layar
@@ -246,6 +256,7 @@ No address for this screen	Tidak ada alamat untuk layar ini
 No assistant found	Asisten tidak ditemukan
 No computer connected	Tidak ada komputer yang terhubung
 No internet for recognition. Download the offline language in Google settings	Tidak ada internet untuk pengenalan. Download bahasa offline di setelan Google
+No internet for recognition. Download the offline language in Google settings or record your own voice	Tidak ada internet untuk pengenalan. Unduh bahasa offline di setelan Google atau rekam suara Anda sendiri
 No microphone permission	Tidak ada izin mikrofon
 No speech recognition service. Install or enable the Google app	Tidak ada layanan pengenalan ucapan. Instal atau aktifkan aplikasi Google
 None yet. The first remote connects with a code.	Belum ada. Remote pertama terhubung dengan kode.
@@ -254,6 +265,7 @@ Normal	Normal
 Not a phone?	Bukan ponsel?
 Not connecting?	Tidak terhubung?
 Not now	Lain kali
+Not recognized — tap Redo and record again	Tidak dikenali — ketuk Ulangi dan rekam lagi
 Not showing up?	Tidak muncul?
 Nothing	Tidak ada
 Nothing (mode ③ only)	Tidak ada (hanya mode ③)
@@ -272,6 +284,7 @@ On the Mac open System Settings → Bluetooth	Di Mac, buka Pengaturan Sistem →
 On the TV: Settings → Remotes & Accessories → pair an accessory	Di TV: Setelan → Remote & Aksesori → sambungkan aksesori
 On the computer open Bluetooth settings	Di komputer, buka setelan Bluetooth
 On the computer, Mac or TV open Bluetooth settings → “Add device” and pick “{0}”. Or tap the computer below if it was connected before.	Di komputer, Mac, atau TV, buka setelan Bluetooth → “Tambahkan perangkat” lalu pilih “{0}”. Atau ketuk komputer di bawah jika sebelumnya pernah terhubung.
+On the computer, turn Bluetooth off and on again	Di komputer, matikan lalu nyalakan lagi Bluetooth
 On the computer: Settings → Bluetooth & devices (Windows 10: Devices) → “Add device” → Bluetooth	Di komputer: Pengaturan → Bluetooth & perangkat (Windows 10: Perangkat) → “Tambahkan perangkat” → Bluetooth
 On the computer: Settings → Devices → “Add Bluetooth or other device” → Bluetooth (Windows 11: Bluetooth & devices → “Add device”)	Di komputer: Pengaturan → Perangkat → “Tambahkan Bluetooth atau perangkat lain” → Bluetooth (Windows 11: Bluetooth & perangkat → “Tambahkan perangkat”)
 On the other device open Too-Touch → “Screen”. It shows its name and becomes visible. The screen will ask for a one-time code.	Di perangkat lain, buka Too-Touch → “Layar”. Perangkat itu akan menampilkan namanya dan menjadi terlihat. Layar akan meminta kode sekali pakai.
@@ -314,8 +327,10 @@ Ready	Siap
 Recents	Terbaru
 Recognition error ({0})	Error pengenalan ({0})
 Recognition language	Bahasa pengenalan
+Recognized	Dikenali
 Recognizer busy, try again	Pengenal ucapan sibuk, coba lagi
 Record gestures	Rekam gestur
+Record your voice	Rekam suara Anda
 Redo	Ulangi
 Refresh	Muat ulang
 Remote	Remote
@@ -327,6 +342,8 @@ Remote screen off — volume keys flip the feed	Layar remote mati — tombol vol
 Remote screen off: the volume keys flip the feed	Layar remote mati: tombol volume menggeser feed
 Remote volume keys	Tombol volume remote
 Remote: voice, text input and your own tiles	Remote: suara, input teks, dan kartu sendiri
+Remote: ③ Feed, ④ Voice, ① Screen, two fingers, tiles and text input	Remote: ③ Feed, ④ Input suara, ① Layar, dua jari, kartu, dan input teks
+Remove from list	Hapus dari daftar
 Reopen tab	Buka lagi tab
 Reset to default	Reset ke default
 Restore	Pulihkan
@@ -336,6 +353,8 @@ Rotate	Putar
 Rotate the remote upright ↔ sideways. It no longer turns by itself when tilted (same as the ⟳ button by the modes)	Putar remote tegak ↔ mendatar. Remote tidak lagi berputar sendiri saat dimiringkan (sama seperti tombol ⟳ di samping mode)
 SCREEN	LAYAR
 Same as app	Sama dengan aplikasi
+Say it once more — test	Ucapkan sekali lagi — tes
+Say the command 3 times. Record where you'll use it — in the same noise	Ucapkan perintah 3 kali. Rekam di tempat Anda akan memakainya — dengan kebisingan yang sama
 Screen	Layar
 Screen address	Alamat layar
 Screen center	Tengah layar
@@ -351,6 +370,7 @@ Scroll speed	Kecepatan gulir
 Scrolling	Gulir
 Search	Cari
 Search again	Cari lagi
+Securing the connection…	Mengamankan koneksi…
 Select all	Pilih semua
 Send	Kirim
 Send gesture recording	Kirim rekaman gestur
@@ -373,11 +393,13 @@ Smooth momentum scrolling	Gulir halus dengan momentum
 So the link doesn't fall asleep with the screen off (Xiaomi: also Autostart and No restrictions)	Agar koneksi tidak tertidur saat layar mati (Xiaomi: juga “Mulai otomatis” dan “Tidak ada batasan”)
 So the system does not put the link to sleep	Agar sistem tidak menidurkan koneksi
 Sound	Suara
+Sounds like “{0}” — better pick another word	Mirip “{0}” — sebaiknya pilih kata lain
 Source code and issues	Kode sumber dan masalah
 Speak — text goes into the field on the screen	Bicara — teks masuk ke kolom di layar
 Speak…	Silakan bicara…
 Speech goes straight to the screen (undo available)	Ucapan langsung masuk ke layar (bisa diurungkan)
 Speed	Kecepatan
+Standard words are understood by the phone's speech recognition. Record your voice — the remote will hear only you, no internet needed	Kata standar dipahami oleh pengenal ucapan ponsel. Rekam suara Anda — remote hanya akan mendengar Anda, tanpa internet
 Starting…	Memulai…
 Strong	Kuat
 Swipe down: previous video	Geser ke bawah: video sebelumnya
@@ -410,11 +432,14 @@ The accessibility service lets Too-Touch tap and scroll for you: move the cursor
 The address and port are shown on the Screen page (Wi‑Fi line).	Alamat dan port ditampilkan di halaman “Layar” (baris Wi‑Fi).
 The computer connects by itself as soon as it is on and its Bluetooth works. It usually takes a few seconds.	Komputer terhubung sendiri begitu menyala dan Bluetooth-nya aktif. Biasanya butuh beberapa detik.
 The computer didn't accept the phone	Komputer tidak menerima ponsel
+The computer is connecting…	Komputer sedang terhubung…
 The device didn't answer. Open Too-Touch → “Screen” on it	Perangkat tidak merespons. Buka Too-Touch → “Layar” di perangkat tersebut
 The field does not accept text	Kolom tidak menerima teks
 The field has no Enter action	Kolom tidak memiliki tindakan Enter
+The microphone is busy or unavailable	Mikrofon sedang dipakai atau tidak tersedia
 The phone becomes its Bluetooth mouse and keyboard	Ponsel menjadi mouse dan keyboard Bluetooth-nya
 The phone is already paired with “{0}” as a plain phone — the computer won't see a mouse this way.\n1. On the computer, remove this phone from the Bluetooth list: “{1}” and, if present, “Bluetooth LE Device…”.\n2. On the phone, forget “{0}” in Bluetooth settings and come back here.	Ponsel sudah disambungkan dengan “{0}” sebagai ponsel biasa — dengan begitu komputer tidak akan melihat mouse.\n1. Di komputer, hapus ponsel ini dari daftar Bluetooth: “{1}” dan, jika ada, “Bluetooth LE Device…”.\n2. Di ponsel, lupakan “{0}” di setelan Bluetooth lalu kembali ke sini.
+The phone with the videos has an old version of Too-Touch, so Feed flips there with a pause. Open Too-Touch on that phone and update it.	Ponsel dengan video memakai Too-Touch versi lama, jadi Feed di sana berganti dengan jeda. Buka Too-Touch di ponsel itu dan perbarui.
 The remote keeps the last minute of touches — if a gesture misbehaves, send the recording	Remote menyimpan sentuhan selama satu menit terakhir — jika gestur tidak berfungsi dengan benar, kirim rekamannya
 The remote now rotates only with the Rotate button	Remote sekarang hanya berputar dengan tombol “Putar”
 The remote now rotates only with the ⟳ button	Remote sekarang hanya berputar dengan tombol ⟳
@@ -464,10 +489,13 @@ Turn on “Record gestures” first	Aktifkan “Rekam gestur” terlebih dahulu
 Turn the screen off or on	Matikan atau nyalakan layar
 Turn the screen off — the volume keys will flip the feed	Matikan layar — tombol volume akan menggeser feed
 Two buttons in the top right corner, always visible:\n☀ — the phone's screen as dim as possible (gestures work); again — brightness as before\n👁 — hide everything on the remote: it stays on, gestures, volume and the link work, only ☀ and 👁 remain; tap 👁 to bring it all back\na dot by 👁: amber — reconnecting, red — no link\nlink lost — two long buzzes, back — one short	Dua tombol di pojok kanan atas, selalu terlihat:\n☀ — layar ponsel seredup mungkin (gestur tetap berfungsi); sekali lagi — kecerahan seperti semula\n👁 — sembunyikan semua di remote: remote tetap menyala, gestur, volume, dan koneksi berfungsi, hanya ☀ dan 👁 yang tersisa; ketuk 👁 untuk menampilkan semuanya lagi\ntitik di samping 👁: oranye — menghubungkan ulang, merah — tidak ada koneksi\nkoneksi terputus — dua getaran panjang, tersambung lagi — satu pendek
+Two fingers are in Pro	Dua jari ada di Pro
 Two phones	Dua ponsel
 Two zones	Dua zona
 Two-finger flick left ←	Geser cepat dua jari ke kiri ←
 Two-finger flick right →	Geser cepat dua jari ke kanan →
+Two-finger scrolling is in Pro	Gulir dua jari ada di Pro
+Two-finger scrolling, media keys and volume	Gulir dua jari, tombol media, dan volume
 Two-finger tap	Ketuk dua jari
 Type	Ketik
 Type here — the text appears on the screen	Ketik di sini — teks muncul di layar
@@ -485,7 +513,9 @@ Version available: 	Versi tersedia:
 Very smooth (slight lag)	Sangat halus (sedikit tertunda)
 Vibration	Getaran
 Voice	Input suara
+Voice commands	Perintah suara
 Voice input needs the microphone	Input suara memerlukan mikrofon
+Voice samples stay on this phone only	Sampel suara hanya disimpan di ponsel ini
 Vol +	Vol +
 Vol −	Vol −
 Volume down	Volume turun
@@ -496,8 +526,10 @@ Volume {0} — next video	Tombol volume {0} — video berikutnya
 Waiting for the remote	Menunggu remote
 Waiting for the touchpad	Menunggu touchpad
 Waiting for “{0}”…	Menunggu “{0}”…
+Wake the computer and check that its Bluetooth is on	Bangunkan komputer dan pastikan Bluetooth-nya menyala
 What is this device?	Apa peran perangkat ini?
 What it reads	Yang dibaca
+What to do on the screen	Apa yang dilakukan di layar
 What will this phone do?	Ponsel ini akan dipakai untuk apa?
 Where to scroll	Area gulir
 Window overview	Ikhtisar jendela
@@ -508,17 +540,21 @@ Wrong code. A new code is on the screen	Kode salah. Kode baru ada di layar
 Xiaomi/Redmi/POCO may stop apps in the background. To keep the screen ready:\n• Security → Permissions → Autostart → Too-Touch — on;\n• Settings → Apps → Too-Touch → Battery saver → No restrictions;\n• In Recents, pull the Too-Touch card down and lock it.	Xiaomi/Redmi/POCO dapat menghentikan aplikasi di latar belakang. Agar layar selalu siap:\n• Keamanan → Izin → Mulai otomatis → Too-Touch — aktif;\n• Setelan → Aplikasi → Too-Touch → Penghemat baterai → Tidak ada batasan;\n• Di Terbaru, tarik kartu Too-Touch ke bawah lalu kunci.
 Xiaomi: autostart	Xiaomi: mulai otomatis
 You have the latest version	Anda menggunakan versi terbaru
+Your computers	Komputer Anda
 Your phone as a Bluetooth trackpad and keyboard	Ponsel Anda sebagai trackpad dan keyboard Bluetooth
 Your phone as a Bluetooth trackpad and keyboard for a computer, Mac or TV	Ponsel Anda sebagai trackpad dan keyboard Bluetooth untuk komputer, Mac, atau TV
 Your phone becomes a trackpad and keyboard for a computer, Mac or TV. Nothing to install there.	Ponsel Anda menjadi trackpad dan keyboard untuk komputer, Mac, atau TV. Tidak perlu menginstal apa pun di sana.
 Your trial has ended — the basics stay free.	Uji coba sudah berakhir — fitur dasar tetap gratis.
+Your voice is recorded — the remote hears only recorded words, no internet needed	Suara Anda sudah direkam — remote hanya mendengar kata yang direkam, tanpa internet
 a picture of the screen, only while Mini screen is on;	gambar layar, hanya saat Layar mini aktif;
 auto	otomatis
 battery {0}%	baterai {0}%
 charging	mengisi daya
 checking…	memeriksa…
+classic Bluetooth	Bluetooth klasik
 down	turun
 flipped while the screen was off: {0}	video yang dilewati saat layar mati: {0}
+just now	baru saja
 link {0} ms	koneksi {0} md
 macOS, Windows, Linux and TV profiles — your own action for each gesture	Profil macOS, Windows, Linux, dan TV — tindakan Anda sendiri untuk setiap gestur
 ms	ms
@@ -527,8 +563,12 @@ on-screen labels, to check that a swipe worked — this stays on this device.	la
 reports/s {0} · ack {1} ms · retries {2}	laporan/dtk {0} · respons {1} md · ulang {2}
 the list of installed apps, so you can open them from the remote;	daftar aplikasi terinstal, agar Anda bisa membukanya dari remote;
 the text in the field you are typing in, so you can type from the remote (never passwords);	teks di kolom tempat Anda mengetik, agar Anda bisa mengetik dari remote (tidak pernah sandi);
+today, {0}	hari ini, {0}
 up	naik
+voice not recorded	suara belum direkam
+voice recorded	suara direkam
 word	kata
+yesterday, {0}	kemarin, {0}
 {0} defaults	Default {0}
 {0} fingers {1}	{0} jari {1}
 {0} min	{0} mnt
@@ -538,19 +578,6 @@ word	kata
 ① Screen — the pad is the screen\na touch lands where you touch\nswipe — scroll · tap — click · double tap — like\nhold — the finger stays down · hold and slide — drag\n	① Layar — touchpad adalah layar\nsentuhan terjadi di tempat Anda menyentuh\ngeser — gulir · ketuk — klik · ketuk dua kali — suka\ntahan — jari tetap menempel · tahan lalu geser — seret\n
 ② Mouse\n1 finger — cursor · double tap — click\ntriple tap — double click (like)\nhold — long press\ndouble tap & drag — drag\n	② Mouse\n1 jari — kursor · ketuk dua kali — klik\nketuk tiga kali — klik ganda (suka)\ntahan — tekan lama\nketuk dua kali lalu geser — seret\n
 ③ Feed\nany swipe up — next video, down — previous\n(short, long, slow, from the edge — doesn't matter)\nsideways — profile / back · tap — pause · double tap — like\nfinger still — 2× speed · the “×2” tile holds for you\nthe remote's volume keys flip too\nturn the remote's screen off — the volume keys still flip (any mode)\n⟳ — rotate the remote (it doesn't turn by itself) · 👁 — hide everything on the remote's screen	③ Feed\ngeser ke atas apa pun — video berikutnya, ke bawah — sebelumnya\n(pendek, panjang, pelan, dari tepi — tidak masalah)\nke samping — profil / kembali · ketuk — jeda · ketuk dua kali — suka\njari diam — kecepatan 2× · kartu “×2” menahan untuk Anda\ntombol volume remote juga menggeser feed\nmatikan layar remote — tombol volume tetap menggeser (mode apa pun)\n⟳ — putar remote (tidak berputar sendiri) · 👁 — sembunyikan semua di layar remote
+④ Voice\nsay “down” — next video, “up” — previous\n“left”, “right”, “enter” (pause), “back”\n✎ — your own commands: word, action and your voice (3 times)\nyour voice recorded — the remote hears only you, no internet needed\nthe mic listens while the tab is open and the remote's screen is on (hidden 👁 too)\nfinger on the panel — commands wait; touches work as in ③ Feed	④ Input suara\nucapkan “bawah” — video berikutnya, “atas” — sebelumnya\n“kiri”, “kanan”, “oke” (jeda), “kembali”\n✎ — perintah sendiri: kata, aksi, dan suara Anda (3 kali)\nsuara direkam — remote hanya mendengar Anda, tanpa internet\nmikrofon mendengar selama tab terbuka dan layar remote menyala (juga saat disembunyikan 👁)\njari di panel — perintah menunggu; sentuhan seperti di ③ Feed
 ◫ Two zones: screen left, mouse right	◫ Dua zona: layar di kiri, mouse di kanan
 ☀ dims the other phone (the controlled one), not this one	☀ meredupkan ponsel lain (yang dikendalikan), bukan ponsel ini
-Almost ready…	Hampir siap…
-Connected to “{0}”	Terhubung ke “{0}”
-Getting the phone ready…	Menyiapkan ponsel…
-On the computer, turn Bluetooth off and on again	Di komputer, matikan lalu nyalakan lagi Bluetooth
-Remove from list	Hapus dari daftar
-Securing the connection…	Mengamankan koneksi…
-The computer is connecting…	Komputer sedang terhubung…
-Wake the computer and check that its Bluetooth is on	Bangunkan komputer dan pastikan Bluetooth-nya menyala
-Your computers	Komputer Anda
-classic Bluetooth	Bluetooth klasik
-just now	baru saja
-today, {0}	hari ini, {0}
-yesterday, {0}	kemarin, {0}
-The phone with the videos has an old version of Too-Touch, so Feed flips there with a pause. Open Too-Touch on that phone and update it.	Ponsel dengan video memakai Too-Touch versi lama, jadi Feed di sana berganti dengan jeda. Buka Too-Touch di ponsel itu dan perbarui.

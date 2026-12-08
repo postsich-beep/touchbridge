@@ -12,6 +12,7 @@
 3- and 4-finger gestures — windows, desktops, apps	3 और 4 उंगलियों वाले जेस्चर — विंडो, डेस्कटॉप, ऐप
 A new version is available	नया वर्शन उपलब्ध है
 A ring where you tap	जहां टैप करें, वहां एक घेरा
+A word, e.g. “like”	एक शब्द, जैसे “लाइक”
 Acceleration	एक्सेलरेशन
 Accessibility → Too-Touch → On	सुलभता → Too-Touch → चालू करें
 Add and remove like quick-settings tiles	फटाफट सेटिंग की टाइलों की तरह जोड़ें और हटाएं
@@ -24,6 +25,7 @@ Allow access to nearby devices — without it the phone can't act as a Bluetooth
 Allow finding devices	डिवाइस खोजने की अनुमति दें
 Allowed remotes	अनुमति वाले रिमोट
 Allowed touchpads	अनुमति वाले टचपैड
+Almost ready…	लगभग तैयार…
 Also accept the pad on the same Wi‑Fi	उसी Wi‑Fi पर मौजूद पैड को भी कनेक्ट होने दें
 Another computer	दूसरा कंप्यूटर
 Another remote connected to the screen	स्क्रीन से दूसरा रिमोट कनेक्ट हो गया
@@ -82,6 +84,7 @@ Connect a new remote	नया रिमोट जोड़ें
 Connect a new touchpad	नया टचपैड कनेक्ट करें
 Connect by IP	IP से कनेक्ट करें
 Connected	कनेक्ट हो गया
+Connected to “{0}”	“{0}” से कनेक्ट हो गया
 Connecting	कनेक्ट हो रहा है
 Connecting {0}…	{0} कनेक्ट हो रहा है…
 Connecting…	कनेक्ट हो रहा है…
@@ -104,10 +107,12 @@ Couldn't start Bluetooth mouse mode ({0}).	Bluetooth माउस मोड श�
 Cursor size	कर्सर का साइज़
 Cursor smoothing	कर्सर की स्मूदनेस
 Cursor speed	कर्सर की स्पीड
+Custom command	अपनी कमांड
 Custom tiles are part of Pro	अपनी टाइलें Pro में हैं
 Cut	कट
 Dark pad, minimum brightness	डार्क पैड, सबसे कम चमक
 Default	डिफ़ॉल्ट
+Delete	हटाएँ
 Desktop →	डेस्कटॉप →
 Detect from its name	नाम से पहचानें
 Dictate	बोलकर लिखें
@@ -119,6 +124,7 @@ Disconnect	डिस्कनेक्ट करें
 Disconnect the remote	रिमोट डिस्कनेक्ट करें
 Disconnect the remote from “{0}”?	रिमोट को “{0}” से डिस्कनेक्ट करें?
 Disconnect the touchpad	टचपैड डिस्कनेक्ट करें
+Doesn't match the others — say it again	पिछले नमूनों जैसा नहीं — फिर से बोलें
 Done	हो गया
 Double tap the center	बीच में डबल टैप करें
 Double-tap a text field on the screen	स्क्रीन पर किसी टेक्स्ट फ़ील्ड पर डबल टैप करें
@@ -156,11 +162,13 @@ Forget this remote? It will need a code to connect again.	यह रिमोट
 Forget this screen? A code will be needed to connect again.	इस स्क्रीन को भूल जाएं? दोबारा कनेक्ट करने के लिए कोड चाहिए होगा।
 Forget this touchpad? It will need a code to connect again.	इस टचपैड को भूल जाएं? दोबारा कनेक्ट करने के लिए कोड चाहिए होगा।
 Forward	आगे
+Free forever: pointer, click and right click, drag, one computer; on the remote — one-finger mouse and Back.	हमेशा के लिए मुफ़्त: पॉइंटर, क्लिक और राइट क्लिक, खींचना, एक कंप्यूटर; रिमोट पर — एक उंगली से माउस और वापस।
 Free forever: pointer, click and right click, scrolling, one computer and the remote's main buttons.	हमेशा के लिए मुफ़्त: पॉइंटर, क्लिक और राइट क्लिक, स्क्रॉलिंग, एक कंप्यूटर और रिमोट के मुख्य बटन।
 Free version	मुफ़्त वर्शन
 Gentle	हल्का
 Gesture hints	जेस्चर के संकेत
 Gestures	जेस्चर
+Getting the phone ready…	फ़ोन तैयार हो रहा है…
 Google Play is unavailable right now	Google Play अभी उपलब्ध नहीं है
 Google Play purchases aren't available on this phone right now. Check that you're signed in to the Play Store and online.	इस फ़ोन पर अभी Google Play से खरीदारी नहीं हो सकती। देखें कि आपने Play Store में साइन इन किया है और इंटरनेट चालू है।
 Hide	छिपाएं
@@ -199,6 +207,7 @@ Like	लाइक
 Like a Mac	Mac जैसा
 Like macOS. Window gestures then use four fingers	macOS की तरह। तब विंडो वाले जेस्चर चार उंगलियों से होंगे
 Listen again	फिर से सुनें
+Listening	सुन रहा हूँ
 Loading…	लोड हो रहा है…
 Lock	लॉक
 Log cleared	लॉग साफ़ हो गया
@@ -215,6 +224,7 @@ Make visible (2 min)	दिखने योग्य बनाएं (2 मि�
 Make visible (5 min)	दिखने योग्य बनाएं (5 मिनट)
 Medium	मध्यम
 Microphone error	माइक्रोफ़ोन में गड़बड़ी
+Microphone off	माइक्रोफ़ोन बंद
 Middle click	मिडिल क्लिक
 Mini screen	मिनी स्क्रीन
 Mini screen needs Android 11+ on the screen	मिनी स्क्रीन के लिए स्क्रीन वाले डिवाइस पर Android 11+ चाहिए
@@ -246,6 +256,7 @@ No address for this screen	इस स्क्रीन का कोई पत�
 No assistant found	कोई असिस्टेंट नहीं मिला
 No computer connected	कोई कंप्यूटर कनेक्ट नहीं है
 No internet for recognition. Download the offline language in Google settings	पहचान के लिए इंटरनेट नहीं है। Google सेटिंग में ऑफ़लाइन भाषा डाउनलोड करें
+No internet for recognition. Download the offline language in Google settings or record your own voice	पहचान के लिए इंटरनेट नहीं है। Google सेटिंग में ऑफ़लाइन भाषा डाउनलोड करें या अपनी आवाज़ रिकॉर्ड करें
 No microphone permission	माइक्रोफ़ोन की अनुमति नहीं है
 No speech recognition service. Install or enable the Google app	बोली पहचानने की कोई सेवा नहीं है। Google ऐप इंस्टॉल या चालू करें
 None yet. The first remote connects with a code.	अभी कोई नहीं। पहला रिमोट कोड से जुड़ेगा।
@@ -254,6 +265,7 @@ Normal	सामान्य
 Not a phone?	फ़ोन नहीं है?
 Not connecting?	कनेक्ट नहीं हो रहा?
 Not now	अभी नहीं
+Not recognized — tap Redo and record again	नहीं पहचाना — फिर से करें दबाएँ और दोबारा रिकॉर्ड करें
 Not showing up?	दिखाई नहीं दे रहा?
 Nothing	कुछ नहीं
 Nothing (mode ③ only)	कुछ नहीं (सिर्फ़ मोड ③)
@@ -272,6 +284,7 @@ On the Mac open System Settings → Bluetooth	Mac पर सिस्टम स�
 On the TV: Settings → Remotes & Accessories → pair an accessory	TV पर: सेटिंग → रिमोट और ऐक्सेसरी → ऐक्सेसरी पेयर करें
 On the computer open Bluetooth settings	कंप्यूटर पर Bluetooth सेटिंग खोलें
 On the computer, Mac or TV open Bluetooth settings → “Add device” and pick “{0}”. Or tap the computer below if it was connected before.	कंप्यूटर, Mac या TV पर Bluetooth सेटिंग → “डिवाइस जोड़ें” खोलें और “{0}” चुनें। या अगर कंप्यूटर पहले कनेक्ट हो चुका है, तो नीचे उस पर टैप करें।
+On the computer, turn Bluetooth off and on again	कंप्यूटर पर Bluetooth बंद करके फिर से चालू करें
 On the computer: Settings → Bluetooth & devices (Windows 10: Devices) → “Add device” → Bluetooth	कंप्यूटर पर: सेटिंग्स → Bluetooth और डिवाइस (Windows 10: डिवाइस) → “डिवाइस जोड़ें” → Bluetooth
 On the computer: Settings → Devices → “Add Bluetooth or other device” → Bluetooth (Windows 11: Bluetooth & devices → “Add device”)	कंप्यूटर पर: सेटिंग्स → डिवाइस → “Bluetooth या अन्य डिवाइस जोड़ें” → Bluetooth (Windows 11: Bluetooth और डिवाइस → “डिवाइस जोड़ें”)
 On the other device open Too-Touch → “Screen”. It shows its name and becomes visible. The screen will ask for a one-time code.	दूसरे डिवाइस पर Too-Touch → “स्क्रीन” खोलें। वह अपना नाम दिखाएगा और दिखने योग्य हो जाएगा। स्क्रीन एक बार इस्तेमाल होने वाला कोड मांगेगी।
@@ -314,8 +327,10 @@ Ready	तैयार
 Recents	हाल के ऐप
 Recognition error ({0})	पहचान में गड़बड़ी ({0})
 Recognition language	पहचान की भाषा
+Recognized	पहचान लिया
 Recognizer busy, try again	पहचान सेवा व्यस्त है, फिर से कोशिश करें
 Record gestures	जेस्चर रिकॉर्ड करें
+Record your voice	अपनी आवाज़ रिकॉर्ड करें
 Redo	फिर से करें
 Refresh	रीफ़्रेश
 Remote	रिमोट
@@ -327,6 +342,8 @@ Remote screen off — volume keys flip the feed	रिमोट की स्क
 Remote screen off: the volume keys flip the feed	रिमोट की स्क्रीन बंद: वॉल्यूम बटन से फ़ीड बदलें
 Remote volume keys	रिमोट के वॉल्यूम बटन
 Remote: voice, text input and your own tiles	रिमोट: आवाज़, टेक्स्ट इनपुट और अपनी टाइलें
+Remote: ③ Feed, ④ Voice, ① Screen, two fingers, tiles and text input	रिमोट: ③ फ़ीड, ④ आवाज़, ① स्क्रीन, दो उंगलियाँ, टाइलें और टेक्स्ट इनपुट
+Remove from list	सूची से हटाएँ
 Reopen tab	टैब फिर से खोलें
 Reset to default	डिफ़ॉल्ट पर रीसेट करें
 Restore	रीस्टोर करें
@@ -336,6 +353,8 @@ Rotate	घुमाएं
 Rotate the remote upright ↔ sideways. It no longer turns by itself when tilted (same as the ⟳ button by the modes)	रिमोट को सीधा ↔ आड़ा घुमाएं। झुकाने पर वह अपने आप नहीं घूमता (मोड के पास वाले ⟳ बटन जैसा)
 SCREEN	स्क्रीन
 Same as app	ऐप वाली भाषा
+Say it once more — test	एक बार और बोलें — जाँच
+Say the command 3 times. Record where you'll use it — in the same noise	कमांड 3 बार बोलें। वहीं रिकॉर्ड करें जहाँ इस्तेमाल करेंगे — उसी शोर में
 Screen	स्क्रीन
 Screen address	स्क्रीन का पता
 Screen center	स्क्रीन के बीच में
@@ -351,6 +370,7 @@ Scroll speed	स्क्रॉल की स्पीड
 Scrolling	स्क्रॉलिंग
 Search	खोजें
 Search again	फिर से खोजें
+Securing the connection…	कनेक्शन सुरक्षित किया जा रहा है…
 Select all	सभी चुनें
 Send	भेजें
 Send gesture recording	जेस्चर रिकॉर्डिंग भेजें
@@ -373,11 +393,13 @@ Smooth momentum scrolling	मोमेंटम के साथ स्मूद
 So the link doesn't fall asleep with the screen off (Xiaomi: also Autostart and No restrictions)	ताकि स्क्रीन बंद होने पर कनेक्शन स्लीप में न जाए (Xiaomi: साथ में “ऑटोस्टार्ट” और “कोई प्रतिबंध नहीं”)
 So the system does not put the link to sleep	ताकि सिस्टम कनेक्शन को स्लीप में न भेजे
 Sound	म्यूट
+Sounds like “{0}” — better pick another word	“{0}” जैसा लगता है — दूसरा शब्द चुनें
 Source code and issues	सोर्स कोड और समस्याएं
 Speak — text goes into the field on the screen	बोलें — टेक्स्ट स्क्रीन के फ़ील्ड में चला जाएगा
 Speak…	बोलें…
 Speech goes straight to the screen (undo available)	बोला गया टेक्स्ट सीधे स्क्रीन पर जाता है (पहले जैसा किया जा सकता है)
 Speed	स्पीड
+Standard words are understood by the phone's speech recognition. Record your voice — the remote will hear only you, no internet needed	सामान्य शब्द फ़ोन की आवाज़ पहचान समझती है। अपनी आवाज़ रिकॉर्ड करें — रिमोट सिर्फ़ आपको सुनेगा, इंटरनेट के बिना
 Starting…	शुरू हो रहा है…
 Strong	ज़्यादा
 Swipe down: previous video	नीचे स्वाइप: पिछला वीडियो
@@ -410,11 +432,14 @@ The accessibility service lets Too-Touch tap and scroll for you: move the cursor
 The address and port are shown on the Screen page (Wi‑Fi line).	पता और पोर्ट “स्क्रीन” पेज पर (Wi‑Fi वाली लाइन में) दिखते हैं।
 The computer connects by itself as soon as it is on and its Bluetooth works. It usually takes a few seconds.	कंप्यूटर चालू होते ही और उसका Bluetooth चलते ही वह अपने आप कनेक्ट हो जाता है। आम तौर पर कुछ सेकंड लगते हैं।
 The computer didn't accept the phone	कंप्यूटर ने फ़ोन को स्वीकार नहीं किया
+The computer is connecting…	कंप्यूटर कनेक्ट हो रहा है…
 The device didn't answer. Open Too-Touch → “Screen” on it	डिवाइस ने जवाब नहीं दिया। उस पर Too-Touch → “स्क्रीन” खोलें
 The field does not accept text	यह फ़ील्ड टेक्स्ट स्वीकार नहीं करता
 The field has no Enter action	इस फ़ील्ड में Enter कार्रवाई नहीं है
+The microphone is busy or unavailable	माइक्रोफ़ोन व्यस्त है या उपलब्ध नहीं है
 The phone becomes its Bluetooth mouse and keyboard	फ़ोन उसका Bluetooth माउस और कीबोर्ड बन जाएगा
 The phone is already paired with “{0}” as a plain phone — the computer won't see a mouse this way.\n1. On the computer, remove this phone from the Bluetooth list: “{1}” and, if present, “Bluetooth LE Device…”.\n2. On the phone, forget “{0}” in Bluetooth settings and come back here.	फ़ोन पहले से “{0}” के साथ सामान्य फ़ोन के रूप में पेयर है — इस तरह कंप्यूटर को माउस नहीं दिखेगा।\n1. कंप्यूटर पर Bluetooth सूची से यह फ़ोन हटाएं: “{1}” और, अगर हो, “Bluetooth LE Device…”।\n2. फ़ोन पर Bluetooth सेटिंग में “{0}” को भूल जाएं और यहां लौट आएं।
+The phone with the videos has an old version of Too-Touch, so Feed flips there with a pause. Open Too-Touch on that phone and update it.	वीडियो वाले फ़ोन पर Too-Touch का पुराना वर्शन है, इसलिए वहाँ फ़ीड रुककर बदलता है। उस फ़ोन पर Too-Touch खोलें और अपडेट करें।
 The remote keeps the last minute of touches — if a gesture misbehaves, send the recording	रिमोट पिछले एक मिनट के टच सहेजकर रखता है — अगर कोई जेस्चर ठीक से काम न करे, तो रिकॉर्डिंग भेजें
 The remote now rotates only with the Rotate button	अब रिमोट सिर्फ़ “घुमाएं” बटन से घूमेगा
 The remote now rotates only with the ⟳ button	अब रिमोट सिर्फ़ ⟳ बटन से घूमेगा
@@ -464,10 +489,13 @@ Turn on “Record gestures” first	पहले “जेस्चर रिक
 Turn the screen off or on	स्क्रीन बंद या चालू करें
 Turn the screen off — the volume keys will flip the feed	स्क्रीन बंद करें — वॉल्यूम बटन से फ़ीड बदलेगी
 Two buttons in the top right corner, always visible:\n☀ — the phone's screen as dim as possible (gestures work); again — brightness as before\n👁 — hide everything on the remote: it stays on, gestures, volume and the link work, only ☀ and 👁 remain; tap 👁 to bring it all back\na dot by 👁: amber — reconnecting, red — no link\nlink lost — two long buzzes, back — one short	ऊपर दाएं कोने में दो बटन, हमेशा दिखते हैं:\n☀ — फ़ोन की स्क्रीन जितनी हो सके उतनी मंद (जेस्चर काम करते हैं); दोबारा दबाएं — चमक पहले जैसी\n👁 — रिमोट पर सब कुछ छिपाएं: स्क्रीन चालू रहती है, जेस्चर, वॉल्यूम और कनेक्शन काम करते हैं, सिर्फ़ ☀ और 👁 दिखते हैं; सब वापस लाने के लिए 👁 पर टैप करें\n👁 के पास बिंदु: नारंगी — फिर से कनेक्ट हो रहा है, लाल — कनेक्शन नहीं\nकनेक्शन टूटा — दो लंबे वाइब्रेशन, वापस जुड़ा — एक छोटा
+Two fingers are in Pro	दो उंगलियाँ Pro में हैं
 Two phones	दो फ़ोन
 Two zones	दो ज़ोन
 Two-finger flick left ←	दो उंगलियों से बाएं फ़्लिक ←
 Two-finger flick right →	दो उंगलियों से दाएं फ़्लिक →
+Two-finger scrolling is in Pro	दो उंगलियों से स्क्रॉल Pro में है
+Two-finger scrolling, media keys and volume	दो उंगलियों से स्क्रॉल, मीडिया बटन और वॉल्यूम
 Two-finger tap	दो उंगलियों से टैप
 Type	टाइप करें
 Type here — the text appears on the screen	यहां टाइप करें — टेक्स्ट स्क्रीन पर दिखेगा
@@ -485,7 +513,9 @@ Version available: 	नया वर्शन उपलब्ध:
 Very smooth (slight lag)	बहुत स्मूद (थोड़ी देरी)
 Vibration	वाइब्रेशन
 Voice	आवाज़
+Voice commands	आवाज़ से कमांड
 Voice input needs the microphone	आवाज़ से इनपुट के लिए माइक्रोफ़ोन चाहिए
+Voice samples stay on this phone only	आवाज़ के नमूने सिर्फ़ इसी फ़ोन पर रहते हैं
 Vol +	आवाज़ +
 Vol −	आवाज़ −
 Volume down	आवाज़ कम करें
@@ -496,8 +526,10 @@ Volume {0} — next video	वॉल्यूम {0} — अगला वीड�
 Waiting for the remote	रिमोट का इंतज़ार
 Waiting for the touchpad	टचपैड का इंतज़ार है
 Waiting for “{0}”…	“{0}” का इंतज़ार है…
+Wake the computer and check that its Bluetooth is on	कंप्यूटर को जगाएँ और देखें कि उस पर Bluetooth चालू है
 What is this device?	इस डिवाइस को क्या बनाएं?
 What it reads	यह क्या पढ़ता है
+What to do on the screen	स्क्रीन पर क्या करना है
 What will this phone do?	यह फ़ोन क्या करेगा?
 Where to scroll	कहां स्क्रॉल करें
 Window overview	सभी विंडो देखें
@@ -508,17 +540,21 @@ Wrong code. A new code is on the screen	गलत कोड। स्क्र�
 Xiaomi/Redmi/POCO may stop apps in the background. To keep the screen ready:\n• Security → Permissions → Autostart → Too-Touch — on;\n• Settings → Apps → Too-Touch → Battery saver → No restrictions;\n• In Recents, pull the Too-Touch card down and lock it.	Xiaomi/Redmi/POCO बैकग्राउंड में ऐप्स बंद कर सकते हैं। स्क्रीन को हमेशा तैयार रखने के लिए:\n• सुरक्षा → अनुमतियां → ऑटोस्टार्ट → Too-Touch — चालू करें;\n• सेटिंग → ऐप्स → Too-Touch → बैटरी सेवर → कोई प्रतिबंध नहीं;\n• हाल के ऐप्स में Too-Touch कार्ड को नीचे खींचें और लॉक करें।
 Xiaomi: autostart	Xiaomi: ऑटोस्टार्ट
 You have the latest version	आपके पास सबसे नया वर्शन है
+Your computers	आपके कंप्यूटर
 Your phone as a Bluetooth trackpad and keyboard	आपका फ़ोन, Bluetooth ट्रैकपैड और कीबोर्ड के रूप में
 Your phone as a Bluetooth trackpad and keyboard for a computer, Mac or TV	आपका फ़ोन, कंप्यूटर, Mac या TV के लिए Bluetooth ट्रैकपैड और कीबोर्ड के रूप में
 Your phone becomes a trackpad and keyboard for a computer, Mac or TV. Nothing to install there.	आपका फ़ोन कंप्यूटर, Mac या TV के लिए ट्रैकपैड और कीबोर्ड बन जाता है। वहां कुछ भी इंस्टॉल नहीं करना पड़ता।
 Your trial has ended — the basics stay free.	ट्रायल खत्म हो गया — बुनियादी फ़ीचर मुफ़्त रहेंगे।
+Your voice is recorded — the remote hears only recorded words, no internet needed	आपकी आवाज़ रिकॉर्ड है — रिमोट सिर्फ़ रिकॉर्ड किए शब्द सुनता है, इंटरनेट के बिना
 a picture of the screen, only while Mini screen is on;	स्क्रीन की तस्वीर, सिर्फ़ तब जब “मिनी स्क्रीन” चालू हो;
 auto	ऑटो
 battery {0}%	बैटरी {0}%
 charging	चार्ज हो रहा है
 checking…	जांच हो रही है…
+classic Bluetooth	क्लासिक Bluetooth
 down	नीचे
 flipped while the screen was off: {0}	स्क्रीन बंद रहते बदले गए वीडियो: {0}
+just now	अभी-अभी
 link {0} ms	लिंक {0} मि.से.
 macOS, Windows, Linux and TV profiles — your own action for each gesture	macOS, Windows, Linux और TV प्रोफ़ाइल — हर जेस्चर के लिए अपनी कार्रवाई
 ms	ms
@@ -527,8 +563,12 @@ on-screen labels, to check that a swipe worked — this stays on this device.	�
 reports/s {0} · ack {1} ms · retries {2}	रिपोर्ट/से. {0} · जवाब {1} मि.से. · दोहराव {2}
 the list of installed apps, so you can open them from the remote;	इंस्टॉल किए गए ऐप्स की सूची, ताकि आप उन्हें रिमोट से खोल सकें;
 the text in the field you are typing in, so you can type from the remote (never passwords);	जिस फ़ील्ड में आप टाइप कर रहे हैं, उसका टेक्स्ट, ताकि आप रिमोट से टाइप कर सकें (पासवर्ड कभी नहीं);
+today, {0}	आज, {0}
 up	ऊपर
+voice not recorded	आवाज़ रिकॉर्ड नहीं है
+voice recorded	आवाज़ रिकॉर्ड है
 word	शब्द
+yesterday, {0}	कल, {0}
 {0} defaults	{0} के डिफ़ॉल्ट पर रीसेट करें
 {0} fingers {1}	{0} उंगलियां {1}
 {0} min	{0} मिनट
@@ -538,19 +578,6 @@ word	शब्द
 ① Screen — the pad is the screen\na touch lands where you touch\nswipe — scroll · tap — click · double tap — like\nhold — the finger stays down · hold and slide — drag\n	① स्क्रीन — पैड ही स्क्रीन है\nजहां छुएंगे, वहीं टच होगा\nस्वाइप — स्क्रॉल · टैप — क्लिक · डबल टैप — लाइक\nदबाकर रखें — उंगली टिकी रहती है · दबाकर खिसकाएं — ड्रैग\n
 ② Mouse\n1 finger — cursor · double tap — click\ntriple tap — double click (like)\nhold — long press\ndouble tap & drag — drag\n	② माउस\n1 उंगली — कर्सर · डबल टैप — क्लिक\nट्रिपल टैप — डबल क्लिक (लाइक)\nदबाकर रखें — देर तक दबाना\nडबल टैप करके खींचें — ड्रैग\n
 ③ Feed\nany swipe up — next video, down — previous\n(short, long, slow, from the edge — doesn't matter)\nsideways — profile / back · tap — pause · double tap — like\nfinger still — 2× speed · the “×2” tile holds for you\nthe remote's volume keys flip too\nturn the remote's screen off — the volume keys still flip (any mode)\n⟳ — rotate the remote (it doesn't turn by itself) · 👁 — hide everything on the remote's screen	③ फ़ीड\nकोई भी स्वाइप ऊपर — अगला वीडियो, नीचे — पिछला\n(छोटा, लंबा, धीमा, किनारे से — कोई फ़र्क नहीं)\nबगल में — प्रोफ़ाइल / वापस · टैप — पॉज़ · डबल टैप — लाइक\nउंगली रोककर रखें — 2× स्पीड · “×2” टाइल यह आपके लिए करती है\nरिमोट के वॉल्यूम बटन से भी वीडियो बदलते हैं\nरिमोट की स्क्रीन बंद करें — वॉल्यूम बटन फिर भी वीडियो बदलेंगे (किसी भी मोड में)\n⟳ — रिमोट घुमाएं (वह अपने आप नहीं घूमता) · 👁 — रिमोट की स्क्रीन पर सब कुछ छिपाएं
+④ Voice\nsay “down” — next video, “up” — previous\n“left”, “right”, “enter” (pause), “back”\n✎ — your own commands: word, action and your voice (3 times)\nyour voice recorded — the remote hears only you, no internet needed\nthe mic listens while the tab is open and the remote's screen is on (hidden 👁 too)\nfinger on the panel — commands wait; touches work as in ③ Feed	④ आवाज़\n“नीचे” बोलें — अगला वीडियो, “ऊपर” — पिछला\n“बाएं”, “दाएं”, “ओके” (रोकें), “वापस”\n✎ — अपनी कमांड: शब्द, काम और आपकी आवाज़ (3 बार)\nआवाज़ रिकॉर्ड है — रिमोट सिर्फ़ आपको सुनता है, इंटरनेट के बिना\nमाइक तब तक सुनता है जब तक टैब खुला है और रिमोट की स्क्रीन चालू है (छिपी 👁 हो तब भी)\nपैनल पर उंगली — कमांड रुकी रहती हैं; छूना ③ फ़ीड जैसा काम करता है
 ◫ Two zones: screen left, mouse right	◫ दो ज़ोन: बाएं स्क्रीन, दाएं माउस
 ☀ dims the other phone (the controlled one), not this one	☀ दूसरे फ़ोन (जिसे कंट्रोल किया जा रहा है) को मंद करता है, इसे नहीं
-Almost ready…	लगभग तैयार…
-Connected to “{0}”	“{0}” से कनेक्ट हो गया
-Getting the phone ready…	फ़ोन तैयार हो रहा है…
-On the computer, turn Bluetooth off and on again	कंप्यूटर पर Bluetooth बंद करके फिर से चालू करें
-Remove from list	सूची से हटाएँ
-Securing the connection…	कनेक्शन सुरक्षित किया जा रहा है…
-The computer is connecting…	कंप्यूटर कनेक्ट हो रहा है…
-Wake the computer and check that its Bluetooth is on	कंप्यूटर को जगाएँ और देखें कि उस पर Bluetooth चालू है
-Your computers	आपके कंप्यूटर
-classic Bluetooth	क्लासिक Bluetooth
-just now	अभी-अभी
-today, {0}	आज, {0}
-yesterday, {0}	कल, {0}
-The phone with the videos has an old version of Too-Touch, so Feed flips there with a pause. Open Too-Touch on that phone and update it.	वीडियो वाले फ़ोन पर Too-Touch का पुराना वर्शन है, इसलिए वहाँ फ़ीड रुककर बदलता है। उस फ़ोन पर Too-Touch खोलें और अपडेट करें।

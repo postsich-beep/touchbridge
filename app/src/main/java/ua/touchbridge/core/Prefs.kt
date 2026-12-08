@@ -88,15 +88,15 @@ class Prefs(ctx: Context) {
     /** Режим одного пальца в вертикальном пульте: "finger" — ① свайпы (панель = экран), "mouse" — ②, "tiktok". */
     /**
      * Режим пульта, свой для каждого положения: "touch" — ① Экран, "mouse" — ② Мышь, "feed" — ③ Лента,
-     * "zones" — две зоны (только горизонтально). Поворот пульта режим не меняет.
+     * "voice" — ④ Голос (1.9), "zones" — две зоны (только горизонтально). Поворот пульта режим не меняет.
      */
     var modePortrait: String
         get() = when (val m = sp.getString("mode_portrait", null) ?: s("pad_mode", "mouse")) {
-            "touch", "finger" -> "touch"; "feed", "tiktok" -> "feed"; else -> "mouse"
+            "touch", "finger" -> "touch"; "feed", "tiktok" -> "feed"; "voice" -> "voice"; else -> "mouse"
         }
         set(v) = put("mode_portrait", v)
     var modeLandscape: String
-        get() = when (val m = s("mode_landscape", "zones")) { "touch", "mouse", "feed" -> m; else -> "zones" }
+        get() = when (val m = s("mode_landscape", "zones")) { "touch", "mouse", "feed", "voice" -> m; else -> "zones" }
         set(v) = put("mode_landscape", v)
     /** Какое приложение открывает плитка «Лента» ("" — не открывать). */
     var feedApp: String get() = s("feed_app", ""); set(v) = put("feed_app", v)
@@ -140,6 +140,12 @@ class Prefs(ctx: Context) {
     var voiceAutoInsert: Boolean get() = sp.getBoolean("voice_auto", true); set(v) = put("voice_auto", v)
     var voiceCommands: Boolean get() = sp.getBoolean("voice_cmd", true); set(v) = put("voice_cmd", v)
     var voiceMode: String get() = s("voice_mode", "text"); set(v) = put("voice_mode", v)
+    /** ④ Голос (1.9): микрофон слушает, пока открыта вкладка (выключатель на ней). */
+    var voiceOn: Boolean get() = sp.getBoolean("voice_on", true); set(v) = put("voice_on", v)
+    /** ④ Голос: команды «id<TAB>слово<TAB>действие» (VoiceCmds). */
+    var voiceCmds: String get() = s("voice_cmds", ""); set(v) = put("voice_cmds", v)
+    /** ④ Голос: звук медиа приглушён на время распознавания (щелчки) — вернуть, если приложение упало. */
+    var voiceMutedMusic: Boolean get() = sp.getBoolean("voice_muted", false); set(v) = put("voice_muted", v)
     var hidLayout: String get() = s("hid_layout", "en"); set(v) = put("hid_layout", v)
     var lastScreenId: String get() = s("last_screen", ""); set(v) = put("last_screen", v)
 
