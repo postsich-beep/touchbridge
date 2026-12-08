@@ -173,6 +173,7 @@ Getting the phone ready…	スマートフォンを準備しています…
 Google Play is unavailable right now	現在 Google Play を利用できません
 Google Play purchases aren't available on this phone right now. Check that you're signed in to the Play Store and online.	このスマートフォンでは現在 Google Play での購入を利用できません。Play ストアにログインしていること、インターネットに接続していることを確認してください。
 Headset buttons flip the feed	ヘッドセットのボタンでフィードを切り替え
+Headset: volume up / down flips the feed, the button pauses	ヘッドセット：音量＋／－でフィードをめくり、ボタンで一時停止
 Hide	非表示
 Hide cursor after	カーソルを隠すまでの時間
 High	高

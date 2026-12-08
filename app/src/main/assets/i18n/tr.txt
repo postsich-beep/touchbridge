@@ -173,6 +173,7 @@ Getting the phone ready…	Telefon hazırlanıyor…
 Google Play is unavailable right now	Google Play şu anda kullanılamıyor
 Google Play purchases aren't available on this phone right now. Check that you're signed in to the Play Store and online.	Google Play satın alımları şu anda bu telefonda kullanılamıyor. Play Store'da oturum açtığınızdan ve internete bağlı olduğunuzdan emin olun.
 Headset buttons flip the feed	Kulaklık tuşları akışı kaydırır
+Headset: volume up / down flips the feed, the button pauses	Kulaklık: ses açma / kısma akışı kaydırır, düğme duraklatır
 Hide	Gizle
 Hide cursor after	İmleci gizleme süresi
 High	Yüksek

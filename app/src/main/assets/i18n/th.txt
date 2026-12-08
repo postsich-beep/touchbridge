@@ -173,6 +173,7 @@ Getting the phone ready…	กำลังเตรียมโทรศัพ�
 Google Play is unavailable right now	Google Play ไม่พร้อมใช้งานในขณะนี้
 Google Play purchases aren't available on this phone right now. Check that you're signed in to the Play Store and online.	การซื้อผ่าน Google Play ใช้ไม่ได้ในโทรศัพท์นี้ขณะนี้ ตรวจสอบว่าคุณลงชื่อเข้าใช้ Play Store และออนไลน์อยู่
 Headset buttons flip the feed	ปุ่มหูฟังเลื่อนฟีด
+Headset: volume up / down flips the feed, the button pauses	หูฟัง: เพิ่ม / ลดเสียงเลื่อนฟีด ปุ่มกลางหยุดชั่วคราว
 Hide	ซ่อน
 Hide cursor after	ซ่อนเคอร์เซอร์หลังจาก
 High	สูง

@@ -173,6 +173,7 @@ Getting the phone ready…	Preparando o celular…
 Google Play is unavailable right now	O Google Play não está disponível agora
 Google Play purchases aren't available on this phone right now. Check that you're signed in to the Play Store and online.	As compras do Google Play não estão disponíveis neste celular agora. Verifique se você fez login na Play Store e se está conectado à internet.
 Headset buttons flip the feed	Os botões do fone passam o feed
+Headset: volume up / down flips the feed, the button pauses	Fone: volume + / − passa o feed, o botão pausa
 Hide	Ocultar
 Hide cursor after	Ocultar o cursor após
 High	Alta

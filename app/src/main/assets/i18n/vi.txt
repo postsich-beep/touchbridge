@@ -173,6 +173,7 @@ Getting the phone ready…	Đang chuẩn bị điện thoại…
 Google Play is unavailable right now	Google Play hiện không khả dụng
 Google Play purchases aren't available on this phone right now. Check that you're signed in to the Play Store and online.	Hiện không thể mua qua Google Play trên điện thoại này. Hãy kiểm tra xem bạn đã đăng nhập Cửa hàng Play và đang có kết nối Internet chưa.
 Headset buttons flip the feed	Nút tai nghe lướt bảng tin
+Headset: volume up / down flips the feed, the button pauses	Tai nghe: tăng / giảm âm lượng để lướt feed, nút để tạm dừng
 Hide	Ẩn
 Hide cursor after	Ẩn con trỏ sau
 High	Cao

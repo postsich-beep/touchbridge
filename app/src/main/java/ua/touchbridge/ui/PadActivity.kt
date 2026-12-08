@@ -42,6 +42,7 @@ import ua.touchbridge.pad.Sched
 import ua.touchbridge.pad.TbSink
 import ua.touchbridge.pad.Target
 import ua.touchbridge.pad.HeadsetKeys
+import ua.touchbridge.pad.HeadsetWatch
 import ua.touchbridge.pad.MicReader
 import ua.touchbridge.pad.VoiceEngine
 import ua.touchbridge.pad.VoiceStore
@@ -101,6 +102,14 @@ class PadActivity : Base() {
     /** ③ Лента или ④ Голос: касания листают ленту (в «Голосе» — как в «Ленте»). */
     private val feedLike: Boolean get() = mode == "feed" || mode == "voice"
     private var voice: VoicePanel? = null
+    /** Гарнитура на пульте: вставлена ли, и запасной путь её кнопок (по смене громкости). */
+    private val headset by lazy {
+        HeadsetWatch(this, { plugged ->
+            applyAwake()
+            if (plugged && headsetFeed()) flashInfo(tr("Гарнитура: громче / тише — листать ленту, кнопка — пауза",
+                "Гарнітура: гучніше / тихіше — гортати стрічку, кнопка — пауза", "Headset: volume up / down flips the feed, the button pauses"))
+        }) { dir -> stepDir(dir, null, "headset_vol") }
+    }
     // ④ Голос (1.9): команды, микрофон вкладки, полоса под панелью (вкл/выкл, состояние, ✎ свои команды)
     private lateinit var voiceStore: VoiceStore
     private var voiceEngine: VoiceEngine? = null
@@ -214,6 +223,8 @@ class PadActivity : Base() {
         ua.touchbridge.update.Updater.prefetch(this)
         resumedNow = true
         updateVoice()
+        headset.start()
+        applyAwake()
     }
 
     private var askedPerms = false
@@ -240,6 +251,7 @@ class PadActivity : Base() {
         if (previewOn) setPreview(false)
         touchpad.cancel()
         swipePad.cancel()
+        headset.stop()
     }
 
     // Уход из приложения (другое приложение, погашенный экран, смахнули из «недавних») решает App.leaveCheck:
@@ -616,8 +628,7 @@ class PadActivity : Base() {
         eyeBtn.alert = if (!h || Pad.state == Pad.St.CONNECTED) 0 else if (Pad.state == Pad.St.CONNECTING) 1 else 2
         renderDim()
         if (h) window.addFlags(WindowManager.LayoutParams.FLAG_SECURE) else window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE)
-        if (h || prefs.keepPadAwake) window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
-        else window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+        applyAwake()
         applyNight()
     }
 
@@ -753,6 +764,7 @@ class PadActivity : Base() {
         arrange()
         applyPrefs()
         refreshTiles()
+        applyAwake()
         if (!changed) return
         // имя режима и так крупно на панели; подсказка сама — только первые два раза, дальше по «?»
         if (prefs.hints && prefs.hintShown(m) < 2) { prefs.hintSeen(m); showZoneHints() }
@@ -869,7 +881,7 @@ class PadActivity : Base() {
 
     private fun onPadEvent(e: Pad.Ev) {
         when (e) {
-            Pad.Ev.STATE -> { renderState(); updateVoice() }
+            Pad.Ev.STATE -> { renderState(); updateVoice(); applyAwake() }
             Pad.Ev.STATUS -> { renderStatus(); refreshTiles(); renderDim() }
             Pad.Ev.RTT -> renderStatus()
             Pad.Ev.FIELD -> keyboard?.onField(Pad.field)
@@ -1477,46 +1489,97 @@ class PadActivity : Base() {
         prefs.headsetKeys && Pad.isConnected && voice?.isOpen != true && keyCode in HeadsetKeys.CODES && fromHeadset(e) &&
             ProGate.allowed(FreePro.F.PAD_FEED)
 
+    /** Кнопки гарнитуры листают в ③ Ленте и ④ Голосе: экран пульта не гаснет, запасной путь по громкости включён. */
+    private fun headsetFeed(): Boolean =
+        feedLike && Pad.isConnected && prefs.headsetKeys && voice?.isOpen != true && ProGate.allowed(FreePro.F.PAD_FEED)
+
     /**
-     * Шаг ленты кнопкой (гарнитуры или пульта): одно нажатие — один шаг, сразу. Сначала — на экран, потом вибро
-     * (08.12: «гарнитура запаздывает»). Голос ④ на миг глохнет: щелчок кнопки у микрофона гарнитуры — не слово.
+     * Экран пульта не гаснет: скрытый режим, «не гасить экран» или гарнитура в ③/④ — при погашенном экране кнопки
+     * USB-гарнитуры уходят системе, а не пульту (08.12 22:18: «практически не реагирует»). Громкость кнопок,
+     * которые всё же достались системе, — музыкальная: по её смене листает запасной путь (HeadsetWatch).
      */
-    private fun keyStep(keyCode: Int, e: KeyEvent, how: String) {
-        val next = (keyCode == KeyEvent.KEYCODE_VOLUME_DOWN) != prefs.volSwap
-        controller.step(if (next) GestureEngine.A_UP else GestureEngine.A_DOWN)
-        controller.feedback(GestureEngine.FB_STEP)
-        voiceEngine?.deaf(KEY_DEAF_MS)
-        logKey(e, how)
+    private fun applyAwake() {
+        val hs = headsetFeed()
+        headset.enabled = hs
+        headset.swap = prefs.volSwap
+        val on = prefs.padHidden || prefs.keepPadAwake || (hs && headset.plugged)
+        if (on) window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+        else window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+        volumeControlStream = if (hs && headset.plugged) android.media.AudioManager.STREAM_MUSIC else android.media.AudioManager.USE_DEFAULT_STREAM_TYPE
     }
 
-    /** В журнал: сколько нажатие шло до пульта (система держит «громкость вниз» до 0,15 с) и задержка связи. */
-    private fun logKey(e: KeyEvent, how: String) {
+    /** Чем листает кнопка: "headset", "phone" (громкость пульта в ③/④) или null — не шаг. */
+    private fun stepRoute(code: Int, e: KeyEvent): String? = when {
+        headsetKey(code, e) -> "headset"
+        (code == KeyEvent.KEYCODE_VOLUME_DOWN || code == KeyEvent.KEYCODE_VOLUME_UP) && Pad.isConnected && feedLike &&
+            prefs.feedVolumeKeys && voice?.isOpen != true -> "phone"
+        else -> null
+    }
+
+    /** Для каждой кнопки — время «нажал» (downTime), по которому шаг уже сделан. */
+    private val keyDowns = HashMap<Int, Long>()
+
+    /**
+     * Кнопки гарнитуры и громкости ловятся раньше всего окна (до панелей и полей): одно нажатие — один шаг, сразу,
+     * по «нажал». Если «нажал» не пришёл (бывает у USB-гарнитур), шаг — по «отпустил».
+     */
+    override fun dispatchKeyEvent(e: KeyEvent): Boolean {
+        val code = e.keyCode
+        if (code == KeyEvent.KEYCODE_VOLUME_UP || code == KeyEvent.KEYCODE_VOLUME_DOWN) headset.keySeen()
+        val route = stepRoute(code, e)
+        if (e.action == KeyEvent.ACTION_DOWN && e.repeatCount == 0 && (code in HeadsetKeys.CODES)) logKeyIn(e, route)
+        if (route == null) return super.dispatchKeyEvent(e)
+        when (e.action) {
+            KeyEvent.ACTION_DOWN -> if (e.repeatCount == 0) { keyDowns[code] = e.downTime; stepKey(code, e, route) }
+            KeyEvent.ACTION_UP -> if (keyDowns.remove(code) != e.downTime) stepKey(code, e, "$route-up")
+        }
+        return true
+    }
+
+    private fun stepKey(code: Int, e: KeyEvent, how: String) {
+        when (code) {
+            KeyEvent.KEYCODE_VOLUME_DOWN, KeyEvent.KEYCODE_VOLUME_UP -> {
+                val next = (code == KeyEvent.KEYCODE_VOLUME_DOWN) != prefs.volSwap
+                stepDir(if (next) GestureEngine.A_UP else GestureEngine.A_DOWN, e, how)
+            }
+            KeyEvent.KEYCODE_MEDIA_NEXT -> stepDir(GestureEngine.A_UP, e, how)
+            KeyEvent.KEYCODE_MEDIA_PREVIOUS -> stepDir(GestureEngine.A_DOWN, e, how)
+            else -> {
+                controller.run(Act.TAP_CENTER)
+                controller.vibrate(15)
+                voiceEngine?.deaf(KEY_DEAF_MS)
+            }
+        }
+    }
+
+    /**
+     * Шаг ленты кнопкой (гарнитуры или пульта): сначала — на экран, потом вибро (08.12: «гарнитура запаздывает»).
+     * Голос ④ на миг глохнет: щелчок кнопки у микрофона гарнитуры — не слово.
+     */
+    private fun stepDir(dir: Int, e: KeyEvent?, how: String) {
+        controller.step(dir)
+        controller.feedback(GestureEngine.FB_STEP)
+        voiceEngine?.deaf(KEY_DEAF_MS)
+        if (e == null) ua.touchbridge.core.Events.log("pad", "key step", "how" to how, "rtt" to Pad.rtt)
+    }
+
+    /**
+     * В журнал — каждая кнопка гарнитуры/громкости, дошедшая до пульта (первые 80, дальше каждая 20-я и медленные):
+     * от какого устройства, чем листала (route; пусто — не листала), сколько шла до пульта и задержка связи.
+     */
+    private fun logKeyIn(e: KeyEvent, route: String?) {
         val lag = SystemClock.uptimeMillis() - e.eventTime
         keyLogN++
-        if (lag > KEY_SLOW_MS || keyLogN % 20 == 1) ua.touchbridge.core.Events.log("pad", "key step", "how" to how, "lag_ms" to lag,
-            "rtt" to Pad.rtt, "dev" to (e.device?.name ?: "?").take(24))
+        if (keyLogN > 80 && lag <= KEY_SLOW_MS && keyLogN % 20 != 0) return
+        val d = e.device
+        ua.touchbridge.core.Events.log("pad", "key", "code" to KeyEvent.keyCodeToString(e.keyCode).removePrefix("KEYCODE_"),
+            "route" to (route ?: ""), "lag_ms" to lag, "rtt" to Pad.rtt, "dev" to (d?.name ?: "?").take(32),
+            "ext" to (Build.VERSION.SDK_INT >= 29 && d?.isExternal == true), "mode" to mode, "conn" to Pad.isConnected)
     }
     private var keyLogN = 0
 
     override fun onKeyDown(keyCode: Int, event: KeyEvent): Boolean {
-        if (headsetKey(keyCode, event)) {
-            if (event.repeatCount == 0) when (keyCode) {
-                KeyEvent.KEYCODE_VOLUME_DOWN, KeyEvent.KEYCODE_VOLUME_UP -> keyStep(keyCode, event, "headset")
-                else -> {
-                    controller.run(Act.TAP_CENTER)
-                    controller.vibrate(15)
-                    voiceEngine?.deaf(KEY_DEAF_MS)
-                    logKey(event, "headset_hook")
-                }
-            }
-            return true
-        }
-        // ③ Лента: кнопки громкости пульта листают ленту (вниз — следующее видео) — можно совсем не смотреть на пульт
-        if (Pad.isConnected && feedLike && prefs.feedVolumeKeys && voice?.isOpen != true &&
-            (keyCode == KeyEvent.KEYCODE_VOLUME_DOWN || keyCode == KeyEvent.KEYCODE_VOLUME_UP)) {
-            if (event.repeatCount == 0) keyStep(keyCode, event, "phone")
-            return true
-        }
+        // кнопки гарнитуры и громкость пульта в ③/④ листают — это раньше, в dispatchKeyEvent
         // громкость пульта управляет экраном — Pro; без Pro кнопки громкости — обычные
         if (Pad.isConnected && prefs.volumeKeys && voice?.isOpen != true && ProGate.allowedAct(Act.VOL_UP)) {
             when (keyCode) {
@@ -1528,8 +1591,8 @@ class PadActivity : Base() {
     }
 
     override fun onKeyUp(keyCode: Int, event: KeyEvent): Boolean {
-        if (headsetKey(keyCode, event)) return true
-        if (Pad.isConnected && ((prefs.volumeKeys && ProGate.allowedAct(Act.VOL_UP)) || (feedLike && prefs.feedVolumeKeys)) &&
+        // кнопки гарнитуры и шаги ③/④ — в dispatchKeyEvent
+        if (Pad.isConnected && prefs.volumeKeys && ProGate.allowedAct(Act.VOL_UP) &&
             (keyCode == KeyEvent.KEYCODE_VOLUME_UP || keyCode == KeyEvent.KEYCODE_VOLUME_DOWN)) return true
         return super.onKeyUp(keyCode, event)
     }
@@ -1564,7 +1627,7 @@ class PadActivity : Base() {
         private const val CORNER_DP = 88f
         /** Голос ④ не слышит после нажатия кнопки (щелчок у микрофона гарнитуры). */
         private const val KEY_DEAF_MS = 600
-        /** Нажатие дошло до пульта позже — в журнал каждое (иначе — каждое 20-е). */
+        /** Нажатие дошло до пульта позже — в журнал каждое (после первых 80 — иначе каждое 20-е). */
         private const val KEY_SLOW_MS = 120L
     }
 }
