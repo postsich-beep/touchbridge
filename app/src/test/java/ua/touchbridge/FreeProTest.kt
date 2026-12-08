@@ -13,15 +13,16 @@ import ua.touchbridge.ui.FreePro
 import ua.touchbridge.ui.FreePro.F
 import java.io.File
 
-/** Раскладка Free/Pro (решение 06.12.2026): таблица FreePro и то, что из неё следует для движков. */
+/** Раскладка Free/Pro (решение 08.12.2026: бесплатно — только мышь): таблица FreePro и то, что из неё следует для движков. */
 class FreeProTest {
 
-    /** Бесплатно по решению Алексея — и в Pro по решению. */
+    /** Бесплатно по решению Алексея 08.12 — только мышь; остальное в Pro. */
     @Test fun decisionIsInTheTable() {
-        val free = listOf(F.CURSOR, F.CLICK, F.RIGHT_CLICK, F.SCROLL, F.ONE_COMPUTER,
-            F.PAD_TOUCH, F.PAD_SCROLL, F.PAD_BUTTONS)
-        val pro = listOf(F.GESTURES_34, F.TYPE_TEXT, F.DICTATION, F.MULTI_COMPUTER, F.MOMENTUM, F.POINTER_ACCEL, F.GESTURE_SETUP,
-            F.PAD_VOICE, F.PAD_KEYBOARD, F.PAD_TILE_SETUP, F.PAD_ACCEL, F.PAD_GESTURE_SETUP)
+        val free = listOf(F.CURSOR, F.CLICK, F.RIGHT_CLICK, F.ONE_COMPUTER, F.PAD_MOUSE, F.PAD_BACK)
+        val pro = listOf(F.SCROLL, F.MEDIA_KEYS, F.BASIC_KEYS, F.GESTURES_34, F.TYPE_TEXT, F.DICTATION, F.MULTI_COMPUTER,
+            F.MOMENTUM, F.POINTER_ACCEL, F.GESTURE_SETUP,
+            F.PAD_SCREEN, F.PAD_FEED, F.PAD_VOICE, F.PAD_ZONES, F.PAD_TWO_FINGERS, F.PAD_BUTTONS,
+            F.PAD_KEYBOARD, F.PAD_TILE_SETUP, F.PAD_ACCEL, F.PAD_GESTURE_SETUP)
         for (f in free) assertFalse("$f должно быть бесплатным", f.pro)
         for (f in pro) assertTrue("$f должно быть в Pro", f.pro)
         for (f in free) assertTrue(FreePro.allowed(f, pro = false))
@@ -44,26 +45,35 @@ class FreeProTest {
     @Test fun bothRolesHaveFreeAndPro() {
         for (r in FreePro.Role.values()) {
             val fs = F.values().filter { it.role == r }
-            assertTrue("$r: бесплатного мало", fs.count { !it.pro } >= 4)
+            // 08.12: бесплатно — только мышь (у пульта: мышь, «Назад», вид пульта)
+            assertTrue("$r: бесплатного мало", fs.count { !it.pro } >= 3)
             assertTrue("$r: Pro пуст", fs.count { it.pro } >= 4)
         }
     }
 
-    /** Пульт: из всех действий в Pro только голос и ввод текста; основные кнопки и жесты по умолчанию — бесплатно. */
+    /** Пульт без Pro: «Назад» и мышь; остальные кнопки — Pro. Режимы: бесплатна только ② «Мышь». */
     @Test fun remoteActs() {
-        val locked = Act.values().filter { !FreePro.actAllowed(it, pro = false) }.toSet()
-        assertEquals(setOf(Act.VOICE, Act.KEYBOARD), locked)
-        for (a in Act.defaultBottomTiles) assertTrue("нижняя панель: $a", FreePro.actAllowed(a, false))
-        for (g in Gest.values()) assertTrue("жест по умолчанию $g → ${g.default}", FreePro.actAllowed(g.default, false))
+        val free = Act.values().filter { FreePro.actAllowed(it, pro = false) }.toSet()
+        assertEquals(FreePro.FREE_ACTS, free)
+        assertTrue(Act.BACK in free)
+        for (a in listOf(Act.HOME, Act.VOL_UP, Act.MUTE, Act.SPEED, Act.DIM, Act.APPS, Act.SWIPE_UP, Act.VOICE, Act.KEYBOARD, Act.MODE1, Act.TIKTOK))
+            assertFalse("$a должно быть в Pro", FreePro.actAllowed(a, false))
         // свой жест без Pro — стандартный; с Pro — свой
         for (g in Gest.values()) assertEquals(g.default, FreePro.padGesture(false, Act.VOICE, g.default))
+        // режимы
+        assertEquals("mouse", FreePro.padMode("mouse", false))
+        for (m in listOf("touch", "feed", "voice", "zones")) {
+            assertEquals("$m без Pro", "mouse", FreePro.padMode(m, false))
+            assertEquals("$m с Pro", m, FreePro.padMode(m, true))
+        }
     }
 
-    /** Клавиши: Esc, Enter, Tab, удаление и стрелки — бесплатно; быстрые клавиши — Pro. */
+    /** Клавиши (08.12): все — Pro; основные (Esc, Enter, Tab, удаление, стрелки) — BASIC_KEYS, остальные — быстрые. */
     @Test fun keys() {
         val free = Computer.Key.values().filter { FreePro.allowed(FreePro.keyFeature(it), false) }.toSet()
-        assertEquals(setOf(Computer.Key.ESC, Computer.Key.ENTER, Computer.Key.TAB, Computer.Key.BACKSPACE, Computer.Key.DELETE,
-            Computer.Key.UP, Computer.Key.DOWN, Computer.Key.LEFT, Computer.Key.RIGHT), free)
+        assertEquals(emptySet<Computer.Key>(), free)
+        for (k in listOf(Computer.Key.ESC, Computer.Key.ENTER, Computer.Key.TAB, Computer.Key.BACKSPACE, Computer.Key.DELETE,
+            Computer.Key.UP, Computer.Key.DOWN, Computer.Key.LEFT, Computer.Key.RIGHT)) assertEquals(F.BASIC_KEYS, FreePro.keyFeature(k))
         for (k in listOf(Computer.Key.COPY, Computer.Key.PASTE, Computer.Key.SCREENSHOT, Computer.Key.NEW_TAB))
             assertEquals(F.SHORTCUTS, FreePro.keyFeature(k))
     }

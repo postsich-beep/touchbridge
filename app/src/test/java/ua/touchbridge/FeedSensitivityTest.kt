@@ -96,6 +96,7 @@ class FeedSensitivityTest {
     }
 
     // Палец поёрзал на 7 dp наискосок и отпущен через 0,6 с: ни шага, ни тапа, ни ×2 — промах, он пишется в журнал.
+    // (1.9: вверх он ушёл только на 3,25 dp от точки посадки, а вбок — на 5,5: для «чуть-чуть повёл» мало и наискосок.)
     @Test fun moveWithoutResultIsNotedAsMiss() {
         val g = Rig()
         g.down(0, 200f, 400f)
@@ -113,6 +114,144 @@ class FeedSensitivityTest {
         g.down(0, 200f, 400f); g.up(80, 201f, 400f)
         assertEquals(listOf("a0:0", "a2:0"), g.events())
         assertEquals(listOf<Int>(), g.n.notes)
+    }
+
+    // 1.8.1 (консилиум): большой палец полежал 0,2–0,55 с и пошёл вверх — сразу шаг; ×2 на экране не включался
+    // (раньше ×2 включался с 0,35 с, и экран сначала снимал его, а уже потом листал).
+    @Test fun restingThumbThenSwipeIsJustAStep() {
+        for (rest in listOf(200L, 400L, 550L)) {
+            val g = Rig()
+            g.down(0, 200f, 400f)
+            var t = 16L
+            while (t < rest) { g.mv(t, 200f, 400.5f); t += 16 }
+            for (i in 1..8) g.mv(rest + i * 16L, 200f, 400f - i * 6f)
+            g.up(rest + 150, 200f, 352f)
+            assertEquals("$rest", listOf("step1"), g.events())
+        }
+    }
+
+    // Палец простоял 0,6 с — ×2, как и было; держим дальше — держится.
+    @Test fun holdStartsAtSixHundredMs() {
+        val g = Rig()
+        g.down(0, 200f, 400f)
+        g.s.advance(590)
+        assertEquals(listOf<String>(), g.events())
+        g.s.advance(610)
+        assertEquals(listOf("a0:5"), g.events())
+        g.up(2000, 200f, 400f)
+        assertEquals(listOf("a0:5", "a2:5"), g.events())
+    }
+
+    // ---- 1.9: «коснулся и чуть-чуть повёл» — шаг (жалоба 08.12: «то считается, то не считается»)
+
+    // Палец лёг, постоял 0,2 с, медленно поехал вверх по 0,25 dp на отсчёт — шаг, как только ушёл на 3,5 dp.
+    @Test fun slowNudgeIsAStep() {
+        for (sign in listOf(-1f, 1f)) {
+            val g = Rig()
+            g.down(0, 200f, 400f)
+            var t = 16L
+            while (t <= 192) { g.mv(t, 200f, 400f); t += 16 }
+            for (i in 1..20) g.mv(192 + 16L * i, 200f, 400f + sign * 0.25f * i)
+            t = 192 + 16L * 21
+            while (t < 700) { g.mv(t, 200f, 400f + sign * 5f); t += 16 }
+            g.up(700, 200f, 400f + sign * 5f)
+            assertEquals("$sign", listOf(if (sign < 0) "step1" else "step2"), g.events())
+            assertEquals(listOf(GestureEngine.HOW_NUDGE), g.n.notes)
+        }
+    }
+
+    // Коснулся, на 4 dp вверх и сразу отпустил — шаг (раньше — пауза).
+    @Test fun quickNudgeOnReleaseIsAStep() {
+        val g = Rig()
+        g.down(0, 180f, 225f)
+        var t = 16L
+        while (t <= 80) { g.mv(t, 180f, 225f); t += 16 }
+        g.mv(96, 180f, 223f)
+        g.up(112, 180f, 221f)
+        assertEquals(listOf("step1"), g.events())
+        assertEquals(listOf(GestureEngine.HOW_NUDGE_UP), g.n.notes)
+        // то же, но палец ещё постоял почти секунду — шаг один, ×2 не включался
+        val h = Rig()
+        h.down(0, 180f, 225f)
+        t = 16L
+        while (t <= 80) { h.mv(t, 180f, 225f); t += 16 }
+        h.mv(96, 180f, 223f); h.mv(112, 180f, 221f)
+        t = 128L
+        while (t < 900) { h.mv(t, 180f, 221f); t += 16 }
+        h.up(900, 180f, 221f)
+        assertEquals(listOf("step1"), h.events())
+    }
+
+    // Подушечка «расплющилась» на 6 dp в первые 32 мс и замерла — тап (пауза); держали — ×2; дрожь ±1,5 dp — тап.
+    @Test fun flatteningAndJitterStayTap() {
+        fun flat(g: Rig) { g.down(0, 180f, 225f); g.mv(8, 180f, 227f); g.mv(16, 180f, 229f); g.mv(24, 180f, 230f); g.mv(32, 180f, 231f) }
+        val a = Rig(); flat(a)
+        var t = 48L
+        while (t <= 144) { a.mv(t, 180f, 231f); t += 16 }
+        a.up(150, 180f, 231f)
+        assertEquals(listOf("a0:0", "a2:0"), a.events())
+        val b = Rig(); flat(b)
+        t = 48L
+        while (t < 1000) { b.mv(t, 180f, 231f); t += 16 }
+        b.up(1000, 180f, 231f)
+        assertEquals(listOf("a0:5", "a2:5"), b.events())
+        val c = Rig()
+        c.down(0, 180f, 225f)
+        t = 8L
+        var k = 0
+        while (t <= 120) { c.mv(t, 180f, 225f + (if (k++ % 2 == 0) 1.5f else -1.5f)); t += 8 }
+        c.up(124, 180f, 225f)
+        assertEquals(listOf("a0:0", "a2:0"), c.events())
+        // подушечка расплющивается дольше — 4 dp за 80 мс — всё равно тап
+        val d = Rig()
+        d.down(0, 180f, 225f)
+        t = 8L
+        while (t <= 80) { d.mv(t, 180f, 225f + 4f * t / 80f); t += 8 }
+        while (t <= 150) { d.mv(t, 180f, 229f); t += 8 }
+        d.up(150, 180f, 229f)
+        assertEquals(listOf("a0:0", "a2:0"), d.events())
+    }
+
+    // Проверка 08.12: дрожь +1,5 dp в «посадке», а при отрыве палец уехал на 2–3 dp в другую сторону — тап, не шаг.
+    @Test fun liftDriftIsNotANudge() {
+        for (lift in listOf(-2f, -3f, 3f)) {
+            val g = Rig()
+            g.down(0, 180f, 225f)
+            var t = 8L
+            var k = 0
+            while (t <= 120) { g.mv(t, 180f, 225f + (if (k++ % 2 == 0) 1.5f else 0f)); t += 8 }
+            g.up(128, 180f, 225f + lift)
+            assertEquals("$lift", listOf("a0:0", "a2:0"), g.events())
+        }
+        // двойной тап (лайк) с дрожью и таким же отрывом — тоже не шаг
+        val h = Rig()
+        for (t0 in listOf(0L, 200L)) {
+            h.down(t0, 180f, 225f)
+            var t = t0 + 8
+            var k = 0
+            while (t <= t0 + 96) { h.mv(t, 180f, 225f + (if (k++ % 2 == 0) 1.5f else 0f)); t += 8 }
+            h.up(t0 + 104, 180f, 222.5f)
+        }
+        assertTrue(h.n.notes.none { it == GestureEngine.HOW_NUDGE || it == GestureEngine.HOW_NUDGE_UP })
+    }
+
+    // ×2 уже включён — лёгкий сдвиг на 4 dp видео не листает (после ×2 шаг — от 8 dp).
+    @Test fun nudgeDuringX2DoesNotFlip() {
+        val g = Rig()
+        g.down(0, 200f, 400f)
+        var t = 16L
+        while (t <= 896) { g.mv(t, 200f, 400f); t += 16 }
+        g.mv(912, 200f, 398f); g.mv(928, 200f, 396f)
+        t = 944L
+        while (t < 1200) { g.mv(t, 200f, 396f); t += 16 }
+        g.up(1200, 200f, 396f)
+        assertEquals(listOf("a0:5", "a2:5"), g.events())
+    }
+
+    // Флаги касания: бит «призрак пальца» — прежний (старые экраны читают только его), бит «Ленты» — новый.
+    @Test fun touchFlagsKeepOldGhostBit() {
+        assertEquals(1, ua.touchbridge.core.TouchFlag.GHOST)
+        assertEquals(2, ua.touchbridge.core.TouchFlag.FEED)
     }
 
     // Сводка шагов телефона-экрана: раз в N шагов, потом с нуля.

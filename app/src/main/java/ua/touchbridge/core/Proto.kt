@@ -212,3 +212,9 @@ fun String.unhex(): ByteArray {
     if (s.length % 2 != 0) return ByteArray(0)
     return ByteArray(s.length / 2) { i -> s.substring(i * 2, i * 2 + 2).toInt(16).toByte() }
 }
+
+/** Флаги TOUCH_ABS (байт после координат): «призрак пальца» и (1.8.1) касание «Ленты» — пауза, ×2. Старые экраны читают только бит GHOST. */
+object TouchFlag {
+    const val GHOST = 1
+    const val FEED = 2
+}

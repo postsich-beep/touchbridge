@@ -78,6 +78,13 @@ object Help {
         "③ Feed\nany swipe up — next video, down — previous\n(short, long, slow, from the edge — doesn't matter)\nsideways — profile / back · tap — pause · double tap — like\nfinger still — 2× speed · the “×2” tile holds for you\nthe remote's volume keys flip too\nturn the remote's screen off — the volume keys still flip (any mode)\n⟳ — rotate the remote (it doesn't turn by itself) · 👁 — hide everything on the remote's screen",
     )
 
+    /** ④ Голос (1.9). */
+    val voice: String get() = tr(
+        "④ Голос\nскажите «вниз» — следующее видео, «вверх» — предыдущее\n«влево», «вправо», «ввод» (пауза), «назад»\n✎ — свои команды: слово, действие и свой голос (3 раза)\nзаписан свой голос — пульт слышит только вас и без интернета\nмикрофон слушает, пока открыта вкладка и экран пульта включён (и скрытый 👁)\nпалец на панели — команды не выполняются; касания — как в ③ Ленте",
+        "④ Голос\nскажіть «вниз» — наступне відео, «вгору» — попереднє\n«ліворуч», «праворуч», «ввід» (пауза), «назад»\n✎ — свої команди: слово, дія і свій голос (3 рази)\nзаписано свій голос — пульт чує лише вас і без інтернету\nмікрофон слухає, поки відкрита вкладка й екран пульта ввімкнений (і прихований 👁)\nпалець на панелі — команди не виконуються; дотики — як у ③ Стрічці",
+        "④ Voice\nsay “down” — next video, “up” — previous\n“left”, “right”, “enter” (pause), “back”\n✎ — your own commands: word, action and your voice (3 times)\nyour voice recorded — the remote hears only you, no internet needed\nthe mic listens while the tab is open and the remote's screen is on (hidden 👁 too)\nfinger on the panel — commands wait; touches work as in ③ Feed",
+    )
+
     val hidden: String get() = tr(
         "В правом верхнем углу — две кнопки, видны всегда:\n☀ — экран телефона максимально тусклый (жесты работают); ещё раз — яркость как была\n👁 — скрыть всё с экрана пульта: он не гаснет, жесты, громкость и связь работают, остаются только ☀ и 👁; нажмите 👁 — всё вернётся\nточка у 👁: янтарная — связь переподключается, красная — нет связи\nсвязь пропала — два длинных вибро, вернулась — один короткий",
         "У правому верхньому куті — дві кнопки, видно завжди:\n☀ — екран телефона максимально тьмяний (жести працюють); ще раз — яскравість як була\n👁 — сховати все з екрана пульта: він не гасне, жести, гучність і зв'язок працюють, лишаються тільки ☀ і 👁; натисніть 👁 — усе повернеться\nкрапка біля 👁: бурштинова — зв'язок перепідключається, червона — немає зв'язку\nзв'язок зник — дві довгі вібрації, повернувся — одна коротка",

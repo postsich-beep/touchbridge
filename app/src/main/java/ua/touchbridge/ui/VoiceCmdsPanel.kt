@@ -1,0 +1,346 @@
+package ua.touchbridge.ui
+
+import android.annotation.SuppressLint
+import android.app.Activity
+import android.os.Handler
+import android.os.Looper
+import android.text.InputType
+import android.view.Gravity
+import android.view.View
+import android.widget.EditText
+import android.widget.FrameLayout
+import android.widget.LinearLayout
+import android.widget.ScrollView
+import android.widget.TextView
+import ua.touchbridge.core.Act
+import ua.touchbridge.core.Where
+import ua.touchbridge.core.tr
+import ua.touchbridge.core.trf
+import ua.touchbridge.pad.MicReader
+import ua.touchbridge.pad.VoiceStore
+import ua.touchbridge.ui.Ui.add
+import ua.touchbridge.voice.Matcher
+import ua.touchbridge.voice.Mfcc
+import ua.touchbridge.voice.Template
+import ua.touchbridge.voice.Vad
+import ua.touchbridge.voice.VoiceCmd
+import ua.touchbridge.voice.VoiceCmds
+
+/**
+ * ④ «Голос» → «Голосовые команды» (1.9): список команд (6 стандартных и до 8 своих), у каждой — слово,
+ * действие и свой голос. Запись: сказать слово 3 раза (непохожий образец не берётся), потом ещё раз —
+ * проверка. Слово, похожее на другую команду, — подсказка выбрать другое. Пока панель открыта, вкладка
+ * не слушает команды (микрофон один).
+ *
+ * ensureMic — спросить разрешение на микрофон и потом выполнить; onChanged — команды или образцы поменялись.
+ */
+class VoiceCmdsPanel(
+    private val act: Activity,
+    private val store: VoiceStore,
+    private val ensureMic: (then: () -> Unit) -> Unit,
+    private val vibrate: (Long) -> Unit,
+    private val onClose: (View) -> Unit,
+    private val onChanged: () -> Unit,
+) {
+    val view: FrameLayout = FrameLayout(act).apply { setBackgroundColor(0xF50B0D10.toInt()); isClickable = true }
+    private val col = LinearLayout(act).apply { orientation = LinearLayout.VERTICAL; setPadding(act.dpi(16f), act.dpi(14f), act.dpi(16f), act.dpi(16f)) }
+    private val main = Handler(Looper.getMainLooper())
+    var isOpen = false
+        private set
+
+    // запись
+    private var mic: MicReader? = null
+    private val vad = Vad()
+    private val mfcc = Mfcc()
+    private val pending = ArrayList<Array<FloatArray>>()
+    private var editId: String? = null
+    private var word = ""
+    private var actId = ""
+    private var stage = IDLE
+    private var status: TextView? = null
+    private var dots: LinearLayout? = null
+    private var micBtn: View? = null
+    /** «Не слушать» для потока микрофона (Vad живёт на нём). */
+    @Volatile private var deafReq = 0
+
+    init {
+        view.addView(ScrollView(act).apply { addView(col) }, FrameLayout.LayoutParams(-1, -1))
+    }
+
+    fun open() {
+        isOpen = true
+        showList()
+    }
+
+    /** Закрыть (✕, «Назад» телефона): правка слова и действия не теряется, пустая своя команда убирается. */
+    fun close() {
+        stopMic()
+        if (editId != null) keepEdit()
+        editId = null
+        isOpen = false
+        onClose(view)
+    }
+
+    /** Пульт ушёл с экрана: микрофон панели выключить, сама панель остаётся (вернутся — продолжат). */
+    fun pause() {
+        stopMic()
+        if (stage != IDLE) say("")
+    }
+
+    // ------------------------------------------------------------------ список
+
+    private fun head(title: String, back: (() -> Unit)?) {
+        val h = LinearLayout(act).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
+        if (back != null) h.addView(iconBtn("back", tr("Назад", "Назад", "Back"), back), LinearLayout.LayoutParams(act.dpi(48f), act.dpi(48f)))
+        h.addView(Ui.text(act, title, 18f, C.TEXT, Ui.bold).apply { maxLines = 2 }, Ui.lp(0, -2, 1f))
+        h.addView(iconBtn("close", tr("Закрыть", "Закрити", "Close")) { close() }, LinearLayout.LayoutParams(act.dpi(48f), act.dpi(48f)))
+        col.addView(h)
+    }
+
+    private fun iconBtn(icon: String, desc: String, click: () -> Unit) = Ui.icon(act, icon, 24f, C.DIM).apply {
+        setPadding(act.dpi(12f), act.dpi(12f), act.dpi(12f), act.dpi(12f))
+        background = Ui.pressable(Ui.rounded(0, 24f, act))
+        contentDescription = desc
+        setOnClickListener { click() }
+    }
+
+    private fun actOf(id: String): Act = Act.values().firstOrNull { it.id == id } ?: Act.NONE
+
+    private fun showList() {
+        stopMic()
+        editId = null
+        col.removeAllViews()
+        head(tr("Голосовые команды", "Голосові команди", "Voice commands"), null)
+        val own = store.hasSamples()
+        col.add(Ui.caption(act, if (own) tr("Записан свой голос — пульт слышит только записанные слова, без интернета",
+            "Записано свій голос — пульт чує лише записані слова, без інтернету",
+            "Your voice is recorded — the remote hears only recorded words, no internet needed")
+        else tr("Стандартные слова понимает распознавание речи телефона. Запишите свой голос — пульт будет слышать только вас, без интернета",
+            "Стандартні слова розуміє розпізнавання мовлення телефона. Запишіть свій голос — пульт чутиме лише вас, без інтернету",
+            "Standard words are understood by the phone's speech recognition. Record your voice — the remote will hear only you, no internet needed")), 2f)
+        val cmds = store.cmds
+        for (c in cmds) {
+            val n = store.samples(c.id).size
+            val a = actOf(c.act)
+            val sub = a.title + " · " + (if (n > 0) "●".repeat(minOf(n, 3)) + " " + tr("голос записан", "голос записано", "voice recorded")
+                else tr("голос не записан", "голос не записано", "voice not recorded"))
+            col.add(Ui.row(act, a.icon, "«${c.word}»", sub) { edit(c.id) }, 4f)
+        }
+        val next = VoiceCmds.newId(cmds)
+        if (next != null) col.add(Ui.button(act, tr("Своя команда", "Своя команда", "Custom command"), "add") {
+            store.put(VoiceCmd(next, "", "like"))
+            edit(next)
+        }, 12f)
+        col.add(Ui.caption(act, tr("Образцы голоса хранятся только на этом телефоне", "Зразки голосу зберігаються лише на цьому телефоні",
+            "Voice samples stay on this phone only")), 14f)
+    }
+
+    // ------------------------------------------------------------------ одна команда
+
+    @SuppressLint("SetTextI18n")
+    private fun edit(id: String) {
+        stopMic()
+        val c = store.cmd(id) ?: return showList()
+        editId = id
+        word = c.word
+        actId = c.act
+        pending.clear()
+        pending.addAll(store.samples(id))
+        stage = IDLE
+        col.removeAllViews()
+        head(if (c.word.isNotEmpty()) "«${c.word}»" else tr("Своя команда", "Своя команда", "Custom command")) { leave() }
+
+        if (!c.std) {
+            col.add(EditText(act).apply {
+                setTextColor(C.TEXT); setHintTextColor(C.FAINT)
+                hint = tr("Слово, например «лайк»", "Слово, наприклад «лайк»", "A word, e.g. “like”")
+                setText(word)
+                isSingleLine = true
+                inputType = InputType.TYPE_CLASS_TEXT
+                background = Ui.rounded(C.CARD2, 14f, act)
+                setPadding(act.dpi(12f), act.dpi(12f), act.dpi(12f), act.dpi(12f))
+                addTextChangedListener(object : android.text.TextWatcher {
+                    override fun beforeTextChanged(s: CharSequence?, a: Int, b: Int, c: Int) {}
+                    override fun onTextChanged(s: CharSequence?, a: Int, b: Int, c: Int) {}
+                    override fun afterTextChanged(s: android.text.Editable?) { word = VoiceCmds.cleanWord(s?.toString() ?: "") }
+                })
+            }, 6f)
+        }
+        val a = actOf(actId)
+        col.add(Ui.row(act, a.icon, a.title, tr("Что сделать на экране", "Що зробити на екрані", "What to do on the screen"),
+            Ui.icon(act, "chevron", 20f, C.DIM)) { chooseAct() }, 8f)
+
+        col.add(Ui.text(act, tr("Записать свой голос", "Записати свій голос", "Record your voice"), 16f, C.TEXT, Ui.bold), 18f)
+        col.add(Ui.caption(act, tr("Скажите команду 3 раза. Записывайте там, где будете командовать, — в том же шуме",
+            "Скажіть команду 3 рази. Записуйте там, де будете командувати, — у тому ж шумі",
+            "Say the command 3 times. Record where you'll use it — in the same noise")), 4f)
+        val row = LinearLayout(act).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
+        val m = Ui.icon(act, "mic", 28f, C.BG).apply {
+            scaleType = android.widget.ImageView.ScaleType.CENTER_INSIDE
+            background = Ui.pressable(Ui.rounded(C.ACCENT, 32f, act))
+            contentDescription = tr("Записать свой голос", "Записати свій голос", "Record your voice")
+            setOnClickListener { ensureMic { toggleRec() } }
+        }
+        micBtn = m
+        row.addView(m, LinearLayout.LayoutParams(act.dpi(64f), act.dpi(64f)))
+        val d = LinearLayout(act).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
+        dots = d
+        row.addView(d, LinearLayout.LayoutParams(-2, -2).apply { leftMargin = act.dpi(16f) })
+        col.add(row, 10f)
+        val st = Ui.text(act, "", 15f, C.TEXT).apply { minHeight = act.dpi(44f) }
+        status = st
+        col.add(st, 8f)
+        renderDots()
+
+        val btns = LinearLayout(act).apply { orientation = LinearLayout.HORIZONTAL }
+        btns.addView(Ui.button(act, tr("Повторить", "Повторити", "Redo"), "refresh") { redo() }, Ui.lp(0, -2, 1f))
+        btns.addView(View(act), LinearLayout.LayoutParams(act.dpi(10f), 1))
+        btns.addView(Ui.button(act, tr("Готово", "Готово", "Done"), "check", primary = true) { save() }, Ui.lp(0, -2, 1f))
+        col.add(btns, 16f)
+        col.add(Ui.button(act, if (c.std) tr("Как было по умолчанию", "Як було за замовчуванням", "Reset to default")
+            else tr("Удалить", "Видалити", "Delete"), if (c.std) "undo" else "close") {
+            store.remove(id)
+            onChanged()
+            showList()
+        }, 10f)
+    }
+
+    private fun renderDots() {
+        val d = dots ?: return
+        d.removeAllViews()
+        for (i in 0 until 3) d.addView(View(act).apply {
+            background = Ui.rounded(if (i < pending.size) C.OK else C.LINE, 7f, act)
+        }, LinearLayout.LayoutParams(act.dpi(14f), act.dpi(14f)).apply { rightMargin = act.dpi(8f) })
+    }
+
+    private fun say(s: String, color: Int = C.TEXT) { status?.let { it.text = s; it.setTextColor(color) } }
+
+    private fun chooseAct() {
+        stopMic()
+        val id = editId ?: return
+        col.removeAllViews()
+        head(tr("Что сделать на экране", "Що зробити на екрані", "What to do on the screen")) { saveFields(); edit(id) }
+        for (a in Act.values().filter { it.where == Where.SCREEN }) {
+            col.add(Ui.row(act, a.icon, a.title, null, if (a.id == actId) Ui.icon(act, "check", 20f, C.ACCENT) else null) {
+                actId = a.id
+                saveFields()
+                edit(id)
+            }, 2f)
+        }
+    }
+
+    /** Слово и действие — сразу в список (образцы — только по «Готово»). */
+    private fun saveFields() {
+        val id = editId ?: return
+        val c = store.cmd(id) ?: return
+        store.put(c.with(word = if (c.std) c.word else word, act = actId))
+    }
+
+    private fun leave() {
+        keepEdit()
+        showList()
+    }
+
+    private fun keepEdit() {
+        val id = editId ?: return
+        saveFields()
+        // своя команда без слова и без голоса — не нужна
+        store.cmd(id)?.let { if (!it.std && it.word.isBlank() && store.samples(id).isEmpty()) store.remove(id) }
+        onChanged()
+    }
+
+    private fun save() {
+        val id = editId ?: return
+        stopMic()
+        // что записано сейчас — то и образцы (после «Повторить» без записи голос стирается)
+        store.setSamples(id, ArrayList(pending))
+        val c = store.cmd(id)
+        if (c != null && !c.std && word.isBlank()) word = actOf(actId).title
+        saveFields()
+        onChanged()
+        showList()
+    }
+
+    private fun redo() {
+        if (!isOpen) return
+        pending.clear()
+        renderDots()
+        stage = REC
+        if (mic == null) ensureMic { startMic() }
+        say(tr("Говорите…", "Говоріть…", "Speak…"))
+    }
+
+    // ------------------------------------------------------------------ микрофон
+
+    private fun toggleRec() {
+        if (!isOpen || editId == null) return
+        if (mic != null) { stopMic(); say(""); return }
+        stage = if (pending.size >= 3) TEST else REC
+        startMic()
+        say(if (stage == TEST) tr("Скажите ещё раз — проверка", "Скажіть ще раз — перевірка", "Say it once more — test")
+            else tr("Говорите…", "Говоріть…", "Speak…"))
+    }
+
+    private fun startMic() {
+        if (mic != null || !isOpen) return
+        vad.reset()
+        val r = MicReader({ buf, n ->
+            val d = deafReq
+            if (d > 0) { deafReq = 0; vad.deaf(d) }
+            vad.feed(buf, n) { w ->
+                val f = mfcc.features(w.pcm, noise = w.noise)
+                main.post { if (mic != null) heard(f) }
+            }
+        }, { main.post { stopMic(); say(tr("Микрофон занят или недоступен", "Мікрофон зайнятий або недоступний", "The microphone is busy or unavailable"), C.BAD) } })
+        if (!r.start()) { say(tr("Микрофон занят или недоступен", "Мікрофон зайнятий або недоступний", "The microphone is busy or unavailable"), C.BAD); return }
+        mic = r
+        micBtn?.background = Ui.pressable(Ui.rounded(C.OK, 32f, act))
+    }
+
+    private fun stopMic() {
+        mic?.stop()
+        mic = null
+        micBtn?.background = Ui.pressable(Ui.rounded(C.ACCENT, 32f, act))
+    }
+
+    private fun others(): List<Template> = store.templates().filter { it.id != editId }
+
+    private fun heard(f: Array<FloatArray>) {
+        val id = editId ?: return
+        if (f.isEmpty()) return
+        when (stage) {
+            REC -> {
+                if (!Matcher.sampleFits(f, pending)) {
+                    vibrate(60)
+                    say(tr("Не похоже на прежние — скажите ещё раз", "Не схоже на попередні — скажіть ще раз", "Doesn't match the others — say it again"), C.WARN)
+                    return
+                }
+                pending.add(f)
+                vibrate(15)
+                renderDots()
+                deafReq = 150
+                if (pending.size < 3) { say(tr("Говорите…", "Говоріть…", "Speak…")); return }
+                stage = TEST
+                val clash = Matcher.clash(Template(id, ArrayList(pending)), others())
+                val w = clash?.let { store.cmd(it)?.word }
+                if (w != null) say(trf("Похоже на «{0}» — лучше другое слово", "Схоже на «{0}» — краще інше слово", "Sounds like “{0}” — better pick another word", w), C.WARN)
+                else say(tr("Скажите ещё раз — проверка", "Скажіть ще раз — перевірка", "Say it once more — test"))
+            }
+            TEST -> {
+                val hit = Matcher.match(f, others() + Template(id, ArrayList(pending)))
+                when {
+                    hit.id == id -> { vibrate(15); say("✓ " + tr("Узнал", "Впізнав", "Recognized"), C.OK) }
+                    hit.id != null -> { vibrate(60); say(trf("Похоже на «{0}» — лучше другое слово", "Схоже на «{0}» — краще інше слово", "Sounds like “{0}” — better pick another word", store.cmd(hit.id)?.word ?: ""), C.WARN) }
+                    else -> { vibrate(60); say(tr("Не узнал — нажмите «Повторить» и запишите заново", "Не впізнав — натисніть «Повторити» і запишіть заново", "Not recognized — tap Redo and record again"), C.WARN) }
+                }
+                deafReq = 150
+            }
+        }
+    }
+
+    companion object {
+        private const val IDLE = 0
+        private const val REC = 1
+        private const val TEST = 2
+    }
+}

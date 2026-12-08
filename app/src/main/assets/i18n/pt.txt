@@ -12,6 +12,7 @@
 3- and 4-finger gestures — windows, desktops, apps	Gestos com 3 e 4 dedos — janelas, áreas de trabalho, apps
 A new version is available	Há uma nova versão disponível
 A ring where you tap	Um círculo onde você toca
+A word, e.g. “like”	Uma palavra, por ex. “curtir”
 Acceleration	Aceleração
 Accessibility → Too-Touch → On	Acessibilidade → Too-Touch → Ativar
 Add and remove like quick-settings tiles	Adicione e remova como nas Configurações rápidas
@@ -24,6 +25,7 @@ Allow access to nearby devices — without it the phone can't act as a Bluetooth
 Allow finding devices	Permitir encontrar dispositivos
 Allowed remotes	Controles permitidos
 Allowed touchpads	Touchpads autorizados
+Almost ready…	Quase pronto…
 Also accept the pad on the same Wi‑Fi	Aceitar também o touchpad na mesma rede Wi‑Fi
 Another computer	Outro computador
 Another remote connected to the screen	Outro controle se conectou à tela
@@ -82,6 +84,7 @@ Connect a new remote	Conectar um novo controle
 Connect a new touchpad	Conectar novo touchpad
 Connect by IP	Conectar por IP
 Connected	Conectado
+Connected to “{0}”	Conectado a “{0}”
 Connecting	Conectando
 Connecting {0}…	Conectando {0}…
 Connecting…	Conectando…
@@ -104,10 +107,12 @@ Couldn't start Bluetooth mouse mode ({0}).	Não foi possível ativar o modo de m
 Cursor size	Tamanho do cursor
 Cursor smoothing	Suavização do cursor
 Cursor speed	Velocidade do cursor
+Custom command	Comando próprio
 Custom tiles are part of Pro	Botões personalizados fazem parte do Pro
 Cut	Recortar
 Dark pad, minimum brightness	Touchpad escuro, brilho mínimo
 Default	Padrão
+Delete	Excluir
 Desktop →	Área de trabalho →
 Detect from its name	Detectar pelo nome
 Dictate	Ditar
@@ -119,6 +124,7 @@ Disconnect	Desconectar
 Disconnect the remote	Desconectar o controle
 Disconnect the remote from “{0}”?	Desconectar o controle de “{0}”?
 Disconnect the touchpad	Desconectar o touchpad
+Doesn't match the others — say it again	Não parece com as outras — diga de novo
 Done	Concluído
 Double tap the center	Toque duplo no centro
 Double-tap a text field on the screen	Toque duas vezes em um campo de texto na tela
@@ -156,11 +162,13 @@ Forget this remote? It will need a code to connect again.	Esquecer este controle
 Forget this screen? A code will be needed to connect again.	Esquecer esta tela? Será preciso um código para conectar de novo.
 Forget this touchpad? It will need a code to connect again.	Esquecer este touchpad? Será preciso um código para conectá-lo de novo.
 Forward	Avançar
+Free forever: pointer, click and right click, drag, one computer; on the remote — one-finger mouse and Back.	Grátis para sempre: ponteiro, clique e clique direito, arrastar, um computador; no controle remoto — mouse com um dedo e Voltar.
 Free forever: pointer, click and right click, scrolling, one computer and the remote's main buttons.	Grátis para sempre: ponteiro, clique e clique direito, rolagem, um computador e os botões principais do controle remoto.
 Free version	Versão gratuita
 Gentle	Suave
 Gesture hints	Dicas de gestos
 Gestures	Gestos
+Getting the phone ready…	Preparando o celular…
 Google Play is unavailable right now	O Google Play não está disponível agora
 Google Play purchases aren't available on this phone right now. Check that you're signed in to the Play Store and online.	As compras do Google Play não estão disponíveis neste celular agora. Verifique se você fez login na Play Store e se está conectado à internet.
 Hide	Ocultar
@@ -199,6 +207,7 @@ Like	Curtir
 Like a Mac	Como no Mac
 Like macOS. Window gestures then use four fingers	Como no macOS. Os gestos de janelas passam a usar quatro dedos
 Listen again	De novo
+Listening	Ouvindo
 Loading…	Carregando…
 Lock	Bloquear
 Log cleared	Registro limpo
@@ -215,6 +224,7 @@ Make visible (2 min)	Tornar visível (2 min)
 Make visible (5 min)	Tornar visível (5 min)
 Medium	Médio
 Microphone error	Erro no microfone
+Microphone off	Microfone desligado
 Middle click	Clique do meio
 Mini screen	Minitela
 Mini screen needs Android 11+ on the screen	A minitela requer Android 11+ na tela
@@ -246,6 +256,7 @@ No address for this screen	Sem endereço para esta tela
 No assistant found	Nenhum assistente encontrado
 No computer connected	Nenhum computador conectado
 No internet for recognition. Download the offline language in Google settings	Sem internet para o reconhecimento. Baixe o idioma off-line nas configurações do Google
+No internet for recognition. Download the offline language in Google settings or record your own voice	Sem internet para o reconhecimento. Baixe o idioma offline nas configurações do Google ou grave sua própria voz
 No microphone permission	Sem permissão do microfone
 No speech recognition service. Install or enable the Google app	Sem serviço de reconhecimento de voz. Instale ou ative o app Google
 None yet. The first remote connects with a code.	Nenhum ainda. O primeiro controle se conecta com um código.
@@ -254,6 +265,7 @@ Normal	Normal
 Not a phone?	Não é um celular?
 Not connecting?	Não conecta?
 Not now	Agora não
+Not recognized — tap Redo and record again	Não reconhecido — toque em Refazer e grave de novo
 Not showing up?	Não aparece?
 Nothing	Nada
 Nothing (mode ③ only)	Nada (só o modo ③)
@@ -272,6 +284,7 @@ On the Mac open System Settings → Bluetooth	No Mac, abra Ajustes do Sistema �
 On the TV: Settings → Remotes & Accessories → pair an accessory	Na TV: Configurações → Controles remotos e acessórios → parear um acessório
 On the computer open Bluetooth settings	No computador, abra as configurações de Bluetooth
 On the computer, Mac or TV open Bluetooth settings → “Add device” and pick “{0}”. Or tap the computer below if it was connected before.	No computador, Mac ou TV, abra as configurações de Bluetooth → “Adicionar dispositivo” e escolha “{0}”. Ou toque no computador abaixo se ele já foi conectado antes.
+On the computer, turn Bluetooth off and on again	No computador, desligue e ligue o Bluetooth de novo
 On the computer: Settings → Bluetooth & devices (Windows 10: Devices) → “Add device” → Bluetooth	No computador: Configurações → Bluetooth e dispositivos (Windows 10: Dispositivos) → “Adicionar dispositivo” → Bluetooth
 On the computer: Settings → Devices → “Add Bluetooth or other device” → Bluetooth (Windows 11: Bluetooth & devices → “Add device”)	No computador: Configurações → Dispositivos → “Adicionar Bluetooth ou outro dispositivo” → Bluetooth (Windows 11: Bluetooth e dispositivos → “Adicionar dispositivo”)
 On the other device open Too-Touch → “Screen”. It shows its name and becomes visible. The screen will ask for a one-time code.	No outro dispositivo, abra o Too-Touch → “Tela”. Ele mostra o nome e fica visível. A tela vai pedir um código de uso único.
@@ -314,8 +327,10 @@ Ready	Pronto
 Recents	Recentes
 Recognition error ({0})	Erro de reconhecimento ({0})
 Recognition language	Idioma de reconhecimento
+Recognized	Reconhecido
 Recognizer busy, try again	Reconhecimento de voz ocupado, tente de novo
 Record gestures	Gravar gestos
+Record your voice	Gravar sua voz
 Redo	Refazer
 Refresh	Atualizar
 Remote	Controle remoto
@@ -327,6 +342,8 @@ Remote screen off — volume keys flip the feed	Tela do controle desligada — o
 Remote screen off: the volume keys flip the feed	Tela do controle desligada: os botões de volume passam o feed
 Remote volume keys	Botões de volume do controle
 Remote: voice, text input and your own tiles	Controle remoto: voz, digitação de texto e botões personalizados
+Remote: ③ Feed, ④ Voice, ① Screen, two fingers, tiles and text input	Controle remoto: ③ Feed, ④ Voz, ① Tela, dois dedos, botões e digitação de texto
+Remove from list	Remover da lista
 Reopen tab	Reabrir aba
 Reset to default	Restaurar padrão
 Restore	Restaurar
@@ -336,6 +353,8 @@ Rotate	Girar
 Rotate the remote upright ↔ sideways. It no longer turns by itself when tilted (same as the ⟳ button by the modes)	Girar o controle: vertical ↔ horizontal. Ele deixa de girar sozinho ao inclinar (o mesmo que o botão ⟳ ao lado dos modos)
 SCREEN	TELA
 Same as app	Igual ao app
+Say it once more — test	Diga mais uma vez — teste
+Say the command 3 times. Record where you'll use it — in the same noise	Diga o comando 3 vezes. Grave onde vai usar — com o mesmo barulho
 Screen	Tela
 Screen address	Endereço da tela
 Screen center	Centro da tela
@@ -351,6 +370,7 @@ Scroll speed	Velocidade de rolagem
 Scrolling	Rolagem
 Search	Buscar
 Search again	Buscar de novo
+Securing the connection…	Protegendo a conexão…
 Select all	Selecionar tudo
 Send	Enviar
 Send gesture recording	Enviar gravação de gestos
@@ -373,11 +393,13 @@ Smooth momentum scrolling	Rolagem suave com inércia
 So the link doesn't fall asleep with the screen off (Xiaomi: also Autostart and No restrictions)	Para a conexão não dormir com a tela desligada (Xiaomi: também Inicialização automática e Sem restrições)
 So the system does not put the link to sleep	Para o sistema não suspender a conexão
 Sound	Som
+Sounds like “{0}” — better pick another word	Parece com “{0}” — melhor escolher outra palavra
 Source code and issues	Código-fonte e relato de problemas
 Speak — text goes into the field on the screen	Fale — o texto vai para o campo na tela
 Speak…	Fale…
 Speech goes straight to the screen (undo available)	A fala vai direto para a tela (dá para desfazer)
 Speed	Velocidade
+Standard words are understood by the phone's speech recognition. Record your voice — the remote will hear only you, no internet needed	As palavras padrão são entendidas pelo reconhecimento de voz do celular. Grave sua voz — o controle remoto vai ouvir só você, sem internet
 Starting…	Iniciando…
 Strong	Forte
 Swipe down: previous video	Deslizar para baixo: vídeo anterior
@@ -410,11 +432,14 @@ The accessibility service lets Too-Touch tap and scroll for you: move the cursor
 The address and port are shown on the Screen page (Wi‑Fi line).	O endereço e a porta aparecem na página Tela (linha Wi‑Fi).
 The computer connects by itself as soon as it is on and its Bluetooth works. It usually takes a few seconds.	O computador se conecta sozinho assim que estiver ligado e com o Bluetooth funcionando. Costuma levar alguns segundos.
 The computer didn't accept the phone	O computador não aceitou o celular
+The computer is connecting…	O computador está se conectando…
 The device didn't answer. Open Too-Touch → “Screen” on it	O dispositivo não respondeu. Abra o Too-Touch → “Tela” nele
 The field does not accept text	O campo não aceita texto
 The field has no Enter action	O campo não tem ação Enter
+The microphone is busy or unavailable	O microfone está ocupado ou indisponível
 The phone becomes its Bluetooth mouse and keyboard	O celular vira mouse e teclado Bluetooth dele
 The phone is already paired with “{0}” as a plain phone — the computer won't see a mouse this way.\n1. On the computer, remove this phone from the Bluetooth list: “{1}” and, if present, “Bluetooth LE Device…”.\n2. On the phone, forget “{0}” in Bluetooth settings and come back here.	O celular já está pareado com “{0}” como um celular comum — assim o computador não vai ver um mouse.\n1. No computador, remova este celular da lista de Bluetooth: “{1}” e, se houver, “Bluetooth LE Device…”.\n2. No celular, esqueça “{0}” nas configurações de Bluetooth e volte aqui.
+The phone with the videos has an old version of Too-Touch, so Feed flips there with a pause. Open Too-Touch on that phone and update it.	O celular com os vídeos tem uma versão antiga do Too-Touch, por isso o Feed passa lá com uma pausa. Abra o Too-Touch nesse celular e atualize.
 The remote keeps the last minute of touches — if a gesture misbehaves, send the recording	O controle guarda o último minuto de toques — se um gesto falhar, envie a gravação
 The remote now rotates only with the Rotate button	Agora o controle só gira com o botão “Girar”
 The remote now rotates only with the ⟳ button	Agora o controle só gira com o botão ⟳
@@ -464,10 +489,13 @@ Turn on “Record gestures” first	Ative “Gravar gestos” primeiro
 Turn the screen off or on	Desligar ou ligar a tela
 Turn the screen off — the volume keys will flip the feed	Desligue a tela — os botões de volume vão passar o feed
 Two buttons in the top right corner, always visible:\n☀ — the phone's screen as dim as possible (gestures work); again — brightness as before\n👁 — hide everything on the remote: it stays on, gestures, volume and the link work, only ☀ and 👁 remain; tap 👁 to bring it all back\na dot by 👁: amber — reconnecting, red — no link\nlink lost — two long buzzes, back — one short	Dois botões no canto superior direito, sempre visíveis:\n☀ — a tela do celular o mais escura possível (os gestos funcionam); de novo — o brilho volta ao que era\n👁 — ocultar tudo no controle: ele continua ligado, gestos, volume e conexão funcionam, só ficam ☀ e 👁; toque em 👁 para trazer tudo de volta\num ponto perto do 👁: âmbar — reconectando, vermelho — sem conexão\nconexão perdida — duas vibrações longas, de volta — uma curta
+Two fingers are in Pro	Dois dedos são do Pro
 Two phones	Dois celulares
 Two zones	Duas zonas
 Two-finger flick left ←	Deslize rápido com dois dedos para a esquerda ←
 Two-finger flick right →	Deslize rápido com dois dedos para a direita →
+Two-finger scrolling is in Pro	A rolagem com dois dedos é do Pro
+Two-finger scrolling, media keys and volume	Rolagem com dois dedos, teclas de mídia e volume
 Two-finger tap	Toque com dois dedos
 Type	Digitar
 Type here — the text appears on the screen	Digite aqui — o texto aparece na tela
@@ -485,7 +513,9 @@ Version available: 	Versão disponível:
 Very smooth (slight lag)	Muito suave (leve atraso)
 Vibration	Vibração
 Voice	Voz
+Voice commands	Comandos de voz
 Voice input needs the microphone	A entrada de voz precisa do microfone
+Voice samples stay on this phone only	As amostras de voz ficam só neste celular
 Vol +	Vol +
 Vol −	Vol −
 Volume down	Diminuir volume
@@ -496,8 +526,10 @@ Volume {0} — next video	{0} volume — próximo vídeo
 Waiting for the remote	Aguardando o controle
 Waiting for the touchpad	Aguardando o touchpad
 Waiting for “{0}”…	Aguardando “{0}”…
+Wake the computer and check that its Bluetooth is on	Acorde o computador e verifique se o Bluetooth dele está ligado
 What is this device?	O que este dispositivo vai ser?
 What it reads	O que o serviço lê
+What to do on the screen	O que fazer na tela
 What will this phone do?	O que este celular vai fazer?
 Where to scroll	Onde rolar
 Window overview	Visão geral das janelas
@@ -508,17 +540,21 @@ Wrong code. A new code is on the screen	Código incorreto. Há um novo código n
 Xiaomi/Redmi/POCO may stop apps in the background. To keep the screen ready:\n• Security → Permissions → Autostart → Too-Touch — on;\n• Settings → Apps → Too-Touch → Battery saver → No restrictions;\n• In Recents, pull the Too-Touch card down and lock it.	Xiaomi/Redmi/POCO podem encerrar apps em segundo plano. Para a tela ficar sempre pronta:\n• Segurança → Permissões → Inicialização automática → Too-Touch — ativar;\n• Configurações → Apps → Too-Touch → Economia de bateria → Sem restrições;\n• Em Recentes, puxe o card do Too-Touch para baixo e trave-o com o cadeado.
 Xiaomi: autostart	Xiaomi: inicialização automática
 You have the latest version	Você tem a versão mais recente
+Your computers	Seus computadores
 Your phone as a Bluetooth trackpad and keyboard	Seu celular como trackpad e teclado Bluetooth
 Your phone as a Bluetooth trackpad and keyboard for a computer, Mac or TV	Seu celular como trackpad e teclado Bluetooth para computador, Mac ou TV
 Your phone becomes a trackpad and keyboard for a computer, Mac or TV. Nothing to install there.	Seu celular vira trackpad e teclado para um computador, Mac ou TV. Não é preciso instalar nada neles.
 Your trial has ended — the basics stay free.	O teste terminou — as funções básicas continuam gratuitas.
+Your voice is recorded — the remote hears only recorded words, no internet needed	Sua voz está gravada — o controle remoto só ouve as palavras gravadas, sem internet
 a picture of the screen, only while Mini screen is on;	uma imagem da tela, só enquanto a Minitela estiver ativada;
 auto	auto
 battery {0}%	bateria {0}%
 charging	carregando
 checking…	verificando…
+classic Bluetooth	Bluetooth clássico
 down	Diminuir
 flipped while the screen was off: {0}	vídeos passados com a tela desligada: {0}
+just now	agora mesmo
 link {0} ms	conexão {0} ms
 macOS, Windows, Linux and TV profiles — your own action for each gesture	Perfis para macOS, Windows, Linux e TV — sua própria ação para cada gesto
 ms	ms
@@ -527,8 +563,12 @@ on-screen labels, to check that a swipe worked — this stays on this device.	os
 reports/s {0} · ack {1} ms · retries {2}	relatórios/s {0} · resp. {1} ms · repetições {2}
 the list of installed apps, so you can open them from the remote;	a lista de apps instalados, para você abri-los pelo controle remoto;
 the text in the field you are typing in, so you can type from the remote (never passwords);	o texto do campo em que você está digitando, para você digitar pelo controle remoto (nunca senhas);
+today, {0}	hoje, {0}
 up	Aumentar
+voice not recorded	voz não gravada
+voice recorded	voz gravada
 word	palavra
+yesterday, {0}	ontem, {0}
 {0} defaults	Restaurar padrão: {0}
 {0} fingers {1}	{0} dedos {1}
 {0} min	{0} min
@@ -538,18 +578,6 @@ word	palavra
 ① Screen — the pad is the screen\na touch lands where you touch\nswipe — scroll · tap — click · double tap — like\nhold — the finger stays down · hold and slide — drag\n	① Tela — o touchpad é a tela\no toque acontece onde você toca\ndeslizar — rolar · toque — clique · toque duplo — curtir\nsegurar — o dedo continua pressionado · segurar e deslizar — arrastar\n
 ② Mouse\n1 finger — cursor · double tap — click\ntriple tap — double click (like)\nhold — long press\ndouble tap & drag — drag\n	② Mouse\n1 dedo — cursor · toque duplo — clique\ntoque triplo — clique duplo (curtir)\nsegurar — toque longo\ntoque duplo e arrastar — arrastar\n
 ③ Feed\nany swipe up — next video, down — previous\n(short, long, slow, from the edge — doesn't matter)\nsideways — profile / back · tap — pause · double tap — like\nfinger still — 2× speed · the “×2” tile holds for you\nthe remote's volume keys flip too\nturn the remote's screen off — the volume keys still flip (any mode)\n⟳ — rotate the remote (it doesn't turn by itself) · 👁 — hide everything on the remote's screen	③ Feed\nqualquer deslize para cima — próximo vídeo, para baixo — anterior\n(curto, longo, lento, da borda — tanto faz)\npara o lado — perfil / voltar · toque — pausa · toque duplo — curtir\ndedo parado — velocidade 2× · o botão “×2” segura por você\nos botões de volume do controle também passam o feed\ndesligue a tela do controle — os botões de volume continuam passando (em qualquer modo)\n⟳ — girar o controle (ele não gira sozinho) · 👁 — ocultar tudo na tela do controle
+④ Voice\nsay “down” — next video, “up” — previous\n“left”, “right”, “enter” (pause), “back”\n✎ — your own commands: word, action and your voice (3 times)\nyour voice recorded — the remote hears only you, no internet needed\nthe mic listens while the tab is open and the remote's screen is on (hidden 👁 too)\nfinger on the panel — commands wait; touches work as in ③ Feed	④ Voz\ndiga “baixo” — próximo vídeo, “cima” — anterior\n“esquerda”, “direita”, “ok” (pausa), “voltar”\n✎ — seus comandos: palavra, ação e sua voz (3 vezes)\nvoz gravada — o controle remoto ouve só você, sem internet\no microfone ouve enquanto a aba está aberta e a tela do controle remoto ligada (oculta 👁 também)\ndedo no painel — os comandos esperam; os toques funcionam como no ③ Feed
 ◫ Two zones: screen left, mouse right	◫ Duas zonas: tela à esquerda, mouse à direita
 ☀ dims the other phone (the controlled one), not this one	☀ escurece o outro celular (o controlado), não este
-Almost ready…	Quase pronto…
-Connected to “{0}”	Conectado a “{0}”
-Getting the phone ready…	Preparando o celular…
-On the computer, turn Bluetooth off and on again	No computador, desligue e ligue o Bluetooth de novo
-Remove from list	Remover da lista
-Securing the connection…	Protegendo a conexão…
-The computer is connecting…	O computador está se conectando…
-Wake the computer and check that its Bluetooth is on	Acorde o computador e verifique se o Bluetooth dele está ligado
-Your computers	Seus computadores
-classic Bluetooth	Bluetooth clássico
-just now	agora mesmo
-today, {0}	hoje, {0}
-yesterday, {0}	ontem, {0}

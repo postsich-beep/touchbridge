@@ -291,9 +291,6 @@ class ControlService : AccessibilityService(), SharedPreferences.OnSharedPrefere
         stepToken++
         feed.end()
         feed.invalidateSnap()
-        feedActiveUntil = 0L
-        main.removeCallbacks(snapTick)
-        main.removeCallbacks(snapOnce)
         seriesBefore = null; seriesAct = null
         stepBusy = false
         overlay.finger(0f, 0f, false)
@@ -441,8 +438,11 @@ class ControlService : AccessibilityService(), SharedPreferences.OnSharedPrefere
                     val ph = r.u8()
                     val x = (r.f32() * size[0]).coerceIn(0f, size[0] - 1f)
                     val y = (r.f32() * size[1]).coerceIn(0f, size[1] - 1f)
-                    val ghost = r.has() && (r.u8() and 1) != 0
+                    val flags = if (r.has()) r.u8() else 0
+                    val ghost = (flags and ua.touchbridge.core.TouchFlag.GHOST) != 0
                     val dt = if (r.has()) r.u16() else 0
+                    // пауза и ×2 «Ленты» ленту не двигают — подготовку к следующему шагу не сбрасываем
+                    if ((flags and ua.touchbridge.core.TouchFlag.FEED) == 0) screenTouched()
                     if (ghost) {
                         // виртуальный палец: курсор остаётся там, куда его навели, на экране виден «призрак пальца»
                         when (ph) {
@@ -534,11 +534,13 @@ class ControlService : AccessibilityService(), SharedPreferences.OnSharedPrefere
     // ---- шаги ленты: «следующее / предыдущее видео», «вбок» — по очереди, не обрывая друг друга
     //
     // 1.8 (жалоба «листает с задержкой»): раньше перед каждым свайпом служба на главном потоке читала весь экран
-    // (обход дерева спецвозможностей TikTok — сотни узлов, каждый — запрос в чужое приложение), а следующий шаг
-    // ждал, пока закончится проверка предыдущего (~0,65 с на шаг). Теперь: «что на экране до шага» берётся из
-    // снимка, сделанного в фоне, пока лента стояла; свайп уходит сразу; следующий шаг — через STEP_GAP_MS после
-    // отпускания; проверка «сдвинулась ли лента» — для последнего шага серии, чтение «после» — в фоне. Серию
-    // в одну сторону проверяет её последний шаг по снимку до первого: не сдвинулось ничего — запасной путь.
+    // (обход дерева спецвозможностей TikTok — сотни узлов, каждый — запрос в главный поток TikTok), а следующий
+    // шаг ждал, пока закончится проверка предыдущего (~0,65 с на шаг). 1.8.1 (жалоба: «одним пальцем — свайп,
+    // пауза; двумя пальцами в ② — сразу»): шаг уходит так же сразу, как мазок двумя пальцами. Перед свайпом экран
+    // не читается никогда; периодических чтений нет. «Что на экране до шага» — снимок, прочитанный в фоне после
+    // прошлого шага, когда лента встала; нет его — шаг без проверки. Проверка «сдвинулась ли лента» — для
+    // последнего шага серии, чтение «после» — в фоне и обрывается новым шагом. Серию в одну сторону проверяет её
+    // последний шаг по снимку до первого: не сдвинулось ничего — запасной путь.
 
     private class Step(val a: Act, val at: Long)
     private val steps = ArrayDeque<Step>()
@@ -591,29 +593,21 @@ class ControlService : AccessibilityService(), SharedPreferences.OnSharedPrefere
         }
 
     /** Снимок «что на экране» можно читать: служба жива, шаг не идёт и не ждёт. */
-    private val snapOk: () -> Boolean = { !destroyed && !stepBusy && steps.isEmpty() }
+    private val snapOk: () -> Boolean = { !destroyed && !stepBusy && steps.isEmpty() && !injector.streaming }
 
-    /** Лента в работе (шаг был недавно): пока так, снимок обновляется в фоне. */
-    private var feedActiveUntil = 0L
-    private val snapTick = object : Runnable {
-        override fun run() {
-            val now = SystemClock.uptimeMillis()
-            if (destroyed || now > feedActiveUntil) return
-            // сразу после шага экран ещё едет — снимок сделает сама проверка
-            if (now - lastStepDoneAt > STEP_CHECK_MS + 200) feed.snapNow(sig, main, size[0], size[1], feed.generation, snapOk)
-            main.postDelayed(this, SNAP_EVERY_MS)
-        }
+    /**
+     * Снимки «что на экране» для следующего шага: когда лента встала (SEED_MS после отпускания) и ещё раз позже
+     * (SEED2_MS: у рекламы кнопка «Подробнее» появляется через несколько секунд). sinceDone — сколько уже прошло.
+     */
+    private fun seedSnaps(sinceDone: Long) {
+        feed.snapLater(sig, main, size[0], size[1], (SEED_MS - sinceDone).coerceAtLeast(50L), snapOk)
+        feed.snapLater(sig, main, size[0], size[1], SEED2_MS - sinceDone, snapOk)
     }
-    /** Касание с пульта (пауза, ×2…) сбросило снимок — прочитать заново, когда всё успокоится. */
-    private val snapOnce = Runnable { feed.snapNow(sig, main, size[0], size[1], feed.generation, snapOk) }
 
-    /** Пульт тронул экран не шагом ленты: снимок и серия шагов больше не годятся; снимок — заново, когда стихнет. */
+    /** Пульт тронул экран не шагом ленты: снимок и серия шагов больше не годятся (новый снимок — после шага). */
     private fun screenTouched() {
         feed.invalidateSnap()
         seriesBefore = null; seriesAct = null
-        if (SystemClock.uptimeMillis() > feedActiveUntil) return
-        main.removeCallbacks(snapOnce)
-        main.postDelayed(snapOnce, SNAP_SOON_MS)
     }
 
     private fun runStep() {
@@ -628,16 +622,10 @@ class ControlService : AccessibilityService(), SharedPreferences.OnSharedPrefere
         val my = ++stepToken
         val now = SystemClock.uptimeMillis()
         val vertical = a == Act.SWIPE_UP || a == Act.SWIPE_DOWN
-        // «что на экране до шага» — для проверки вверх/вниз (фото-карусель, реклама — см. FeedCheck):
-        // свежий снимок из фона — свайп не ждёт; снимка нет и это не серия — прочитать сейчас, как до 1.8
-        var pre = StepStats.PRE_NONE
-        var readMs = 0L
-        val before: String? = if (!vertical) null else feed.snapFor(now)?.also { pre = StepStats.PRE_SNAP }
-            ?: if (now - lastStepDoneAt > SERIES_MS) {
-                pre = StepStats.PRE_SYNC
-                try { feed.signature(size[0], size[1]) } catch (_: Exception) { null }.also { readMs = SystemClock.uptimeMillis() - now }
-            } else null
-        feed.notePkg(before)
+        // «что на экране до шага» — для проверки вверх/вниз (фото-карусель, реклама — см. FeedCheck): только
+        // готовый снимок из фона. Экран здесь не читается — свайп не ждёт ни мгновения
+        val before: String? = if (vertical) feed.snapFor(now) else null
+        val pre = if (before != null) StepStats.PRE_SNAP else StepStats.PRE_NONE
         // серия в одну сторону: её проверит последний шаг — по снимку до первого; сменили сторону — серия кончилась
         // (вверх и сразу вниз вернули бы ту же картинку — «не сдвинулось» было бы ложным)
         val checkBefore: String? = when {
@@ -646,16 +634,13 @@ class ControlService : AccessibilityService(), SharedPreferences.OnSharedPrefere
             seriesAct == a && now - lastStepDoneAt <= SERIES_MS -> seriesBefore
             else -> { seriesBefore = null; seriesAct = null; null }
         }
-        // экран сейчас поедет: снимок до шага больше не годится
+        // экран сейчас поедет: снимок до шага больше не годится, начатое чтение обрывается
         feed.invalidateSnap()
-        main.removeCallbacks(snapOnce)
-        if (vertical) feed.begin()
-        feedActiveUntil = now + FEED_ACTIVE_MS
-        main.removeCallbacks(snapTick)
-        main.postDelayed(snapTick, SNAP_EVERY_MS)
+        // вбок — ленту не проверяем; слежение за прошлым шагом выключить (иначе «лента поехала сама» не ловится)
+        if (vertical) feed.begin() else feed.end()
         val wait = now - s.at
-        stepStats.step(wait, pre, readMs)?.let { ua.touchbridge.core.Events.log("feed", "screen steps", *it.toTypedArray()) }
-        if (wait > SLOW_LOG_MS || readMs > SLOW_LOG_MS) ua.touchbridge.core.Events.log("feed", "screen slow step", "wait_ms" to wait, "read_ms" to readMs, "pre" to StepStats.preName(pre))
+        stepStats.step(wait, pre, 0L)?.let { ua.touchbridge.core.Events.log("feed", "screen steps", *it.toTypedArray()) }
+        if (wait > SLOW_LOG_MS) ua.touchbridge.core.Events.log("feed", "screen slow step", "wait_ms" to wait, "pre" to StepStats.preName(pre))
         val done: () -> Unit = {
             if (my == stepToken && !destroyed) {
                 main.removeCallbacks(stepNext)
@@ -665,12 +650,14 @@ class ControlService : AccessibilityService(), SharedPreferences.OnSharedPrefere
                 // следующий шаг — почти сразу; проверка этого идёт сама по себе и очередь не держит
                 main.postDelayed(stepNext, STEP_GAP_MS)
                 if (vertical) main.postDelayed({ checkStep(a, checkBefore, my) }, STEP_CHECK_MS)
-                else feed.snapLater(sig, main, size[0], size[1], STEP_CHECK_MS, snapOk)
+                else seedSnaps(0L)
             }
         }
         when (a) {
-            Act.SWIPE_UP -> injector.swipe(w * 0.5f, h * 0.72f, w * 0.5f, h * 0.30f, STEP_SWIPE_MS, done)
-            Act.SWIPE_DOWN -> injector.swipe(w * 0.5f, h * 0.30f, w * 0.5f, h * 0.72f, STEP_SWIPE_MS, done)
+            // с середины экрана, как мазок двумя пальцами (1.8.1; было 0,72 → 0,30): внизу подпись, карточка
+            // рекламы и полоса карусели — они забирали свайп себе, и лента листалась только со второй попытки
+            Act.SWIPE_UP -> injector.swipe(w * 0.5f, h * 0.62f, w * 0.5f, h * 0.20f, STEP_SWIPE_MS, done)
+            Act.SWIPE_DOWN -> injector.swipe(w * 0.5f, h * 0.25f, w * 0.5f, h * 0.67f, STEP_SWIPE_MS, done)
             Act.SWIPE_LEFT -> injector.swipe(w * 0.82f, h * 0.5f, w * 0.18f, h * 0.5f, 200, done)
             else -> injector.swipe(w * 0.18f, h * 0.5f, w * 0.82f, h * 0.5f, 200, done)
         }
@@ -685,9 +672,11 @@ class ControlService : AccessibilityService(), SharedPreferences.OnSharedPrefere
         if (my != stepToken || stepBusy) { stepStats.result(StepStats.RES_SKIP); return }
         if (feed.sawScroll || before == null) {
             stepStats.result(if (feed.sawScroll) StepStats.RES_SCROLL else StepStats.RES_UNCHECKED)
+            // лента сдвинулась: общее у «до» и следующего снимка — «рамка» приложения (вкладки, кнопки)
+            if (feed.sawScroll) feed.learnFrom = before
             feed.end()
-            // лента встала — снимок для следующего шага
-            feed.snapLater(sig, main, size[0], size[1], 150, snapOk)
+            // снимки для следующего шага — когда лента точно встала (новый шаг их оборвёт)
+            seedSnaps(STEP_CHECK_MS)
             return
         }
         val bg = sig ?: return
@@ -695,7 +684,8 @@ class ControlService : AccessibilityService(), SharedPreferences.OnSharedPrefere
         val g = feed.generation
         val t = SystemClock.uptimeMillis()
         bg.post {
-            val after = try { feed.signature(w, h) } catch (_: Exception) { null }
+            // новый шаг или касание с пульта — бросить чтение: TikTok в это время должен листать, а не отвечать нам
+            val after = try { feed.signature(w, h) { feed.generation != g } } catch (_: Exception) { null }
             main.post { try { afterCheck(a, before, after, my, g, t) } catch (_: Exception) { feed.end() } }
         }
     }
@@ -704,12 +694,16 @@ class ControlService : AccessibilityService(), SharedPreferences.OnSharedPrefere
         if (destroyed) return
         // пока читали экран, пошёл новый шаг — проверять нечего
         if (my != stepToken || stepBusy) { stepStats.result(StepStats.RES_SKIP); return }
-        val moved = FeedText.moved(before, after, feed.sawScroll)
+        // «не сдвинулась» — только если на экране есть надписи самого видео, а не одна «рамка» (вкладки,
+        // кнопки) или пустой «чистый» режим: иначе разные видео дали бы одинаковую подпись и лишний шаг
+        val moved = FeedText.moved(before, after, feed.sawScroll) || !feed.sureSame(before, after)
         feed.end()
         if (moved) {
+            feed.learnChrome(before, after)
             stepStats.result(StepStats.RES_TEXT)
-            // «после» прочитано, когда лента уже стояла, — это и есть снимок для следующего шага
+            // «после» прочитано, когда лента уже стояла, — это и есть снимок для следующего шага; позже — ещё один
             feed.setSnap(after, readAt, readGen)
+            feed.snapLater(sig, main, size[0], size[1], SEED2_MS - STEP_CHECK_MS, snapOk)
             return
         }
         // не сдвинулась (карусель, реклама): запасной путь; пока он идёт, новые шаги ждут в очереди
@@ -722,7 +716,7 @@ class ControlService : AccessibilityService(), SharedPreferences.OnSharedPrefere
             feed.invalidateSnap()
             main.removeCallbacks(stepNext)
             main.postDelayed(stepNext, STEP_GAP_MS + 200)
-            feed.snapLater(sig, main, size[0], size[1], STEP_CHECK_MS + 250, snapOk)
+            seedSnaps(-200L)
             return
         }
         stepStats.result(StepStats.RES_SWIPE2)
@@ -734,7 +728,7 @@ class ControlService : AccessibilityService(), SharedPreferences.OnSharedPrefere
                 main.removeCallbacks(stepNext)
                 lastStepDoneAt = SystemClock.uptimeMillis()
                 main.postDelayed(stepNext, STEP_GAP_MS)
-                feed.snapLater(sig, main, size[0], size[1], STEP_CHECK_MS, snapOk)
+                seedSnaps(0L)
             }
         }
         main.removeCallbacks(stepNext)
@@ -921,17 +915,18 @@ class ControlService : AccessibilityService(), SharedPreferences.OnSharedPrefere
         private const val STEP_GAP_MS = 180L
         /** Свайп шага вверх/вниз (1.8: было 160 мс) — лента начинает перелистываться раньше. */
         private const val STEP_SWIPE_MS = 120L
-        /** Шаг позже этого после предыдущего — не серия: «до шага» можно прочитать и сейчас. */
+        /** Шаг позже этого после предыдущего — уже не серия (её снимок до первого шага не годится). */
         private const val SERIES_MS = 1200L
-        /** Снимок «что на экране» в фоне: как часто и сколько после последнего шага (лента в работе). */
-        private const val SNAP_EVERY_MS = 1500L
-        private const val FEED_ACTIVE_MS = 120_000L
-        /** Касание с пульта сбросило снимок — прочитать заново через столько тишины. */
-        private const val SNAP_SOON_MS = 450L
+        /**
+         * Снимок «что на экране» для следующего шага — через столько после отпускания свайпа: лента уже стоит,
+         * видео пошло; новый шаг чтение оборвёт.
+         */
+        private const val SEED_MS = 900L
+        private const val SEED2_MS = 4000L
         /** Шаг ждал или читал экран дольше этого — отдельной строкой в журнал. */
         private const val SLOW_LOG_MS = 200L
-        /** Команды пульта, после которых картинка может смениться: снимок «до шага» ленты сбрасывается. */
-        private val SNAP_BREAKERS = setOf(P.CLICK, P.LONG_PRESS, P.DRAG, P.SCROLL, P.FLICK, P.PINCH, P.TAP_AT, P.TOUCH_ABS,
+        /** Команды пульта, после которых картинка может смениться: снимок «до шага» ленты сбрасывается (TOUCH_ABS — отдельно, по флагу). */
+        private val SNAP_BREAKERS = setOf(P.CLICK, P.LONG_PRESS, P.DRAG, P.SCROLL, P.FLICK, P.PINCH, P.TAP_AT,
             P.TEXT_INSERT, P.FIELD_SET, P.TEXT_DELETE, P.TEXT_UNDO, P.IME_ENTER, P.APP_LAUNCH, P.APP_OPEN_NAME)
         /** Действия, которые картинку ленты не меняют (шаги сбрасывают снимок сами). */
         private val SNAP_QUIET_ACTS = setOf(Act.SWIPE_UP, Act.SWIPE_DOWN, Act.SWIPE_LEFT, Act.SWIPE_RIGHT,

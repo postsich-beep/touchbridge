@@ -142,7 +142,8 @@ class PadLinkService : Service() {
 
     /** Взвести: держать связь и ловить кнопки громкости. */
     fun arm() {
-        if (armed || quitting || !prefs.screenOffFeed) return
+        // громкость листает ленту при погашенном экране — это «Лента», Pro (08.12)
+        if (armed || quitting || !prefs.screenOffFeed || !ua.touchbridge.ui.ProGate.allowed(ua.touchbridge.ui.FreePro.F.PAD_FEED)) return
         if (Pad.state != Pad.St.CONNECTED && Pad.state != Pad.St.CONNECTING) return
         armed = true
         armedAt = SystemClock.uptimeMillis()
@@ -282,7 +283,7 @@ class PadLinkService : Service() {
         val title = if (armed) tr("Экран пульта погашен: громкость листает ленту", "Екран пульта згашено: гучність гортає стрічку", "Remote screen off: the volume keys flip the feed")
         else trf("Пульт подключён · {0}", "Пульт підключено · {0}", "Remote connected · {0}", Pad.screenName)
         val text = if (armed) trf("Кнопка {0} — следующее видео", "Кнопка {0} — наступне відео", "Volume {0} — next video", next)
-        else if (prefs.screenOffFeed) tr("Погасите экран — кнопки громкости будут листать ленту", "Згасіть екран — кнопки гучності гортатимуть стрічку", "Turn the screen off — the volume keys will flip the feed")
+        else if (prefs.screenOffFeed && ua.touchbridge.ui.ProGate.allowed(ua.touchbridge.ui.FreePro.F.PAD_FEED)) tr("Погасите экран — кнопки громкости будут листать ленту", "Згасіть екран — кнопки гучності гортатимуть стрічку", "Turn the screen off — the volume keys will flip the feed")
         else ""
         return b.setSmallIcon(R.drawable.ic_stat)
             .setContentTitle(title)

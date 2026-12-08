@@ -12,6 +12,7 @@
 3- and 4-finger gestures — windows, desktops, apps	3 ve 4 parmak hareketleri — pencereler, masaüstleri, uygulamalar
 A new version is available	Yeni sürüm mevcut
 A ring where you tap	Dokunduğunuz yerde bir halka
+A word, e.g. “like”	Bir kelime, ör. “beğen”
 Acceleration	İvme
 Accessibility → Too-Touch → On	Erişilebilirlik → Too-Touch → Açık
 Add and remove like quick-settings tiles	Hızlı Ayarlar kutuları gibi ekleyin ve kaldırın
@@ -24,6 +25,7 @@ Allow access to nearby devices — without it the phone can't act as a Bluetooth
 Allow finding devices	Cihaz aramaya izin ver
 Allowed remotes	İzin verilen kumandalar
 Allowed touchpads	İzin verilen dokunmatik yüzeyler
+Almost ready…	Neredeyse hazır…
 Also accept the pad on the same Wi‑Fi	Aynı Wi‑Fi ağındaki dokunmatik yüzeyi de kabul et
 Another computer	Başka bir bilgisayar
 Another remote connected to the screen	Ekrana başka bir kumanda bağlandı
@@ -82,6 +84,7 @@ Connect a new remote	Yeni kumanda bağla
 Connect a new touchpad	Yeni dokunmatik yüzey bağla
 Connect by IP	IP ile bağlan
 Connected	Bağlandı
+Connected to “{0}”	“{0}” cihazına bağlandı
 Connecting	Bağlanıyor
 Connecting {0}…	{0} bağlanıyor…
 Connecting…	Bağlanıyor…
@@ -104,10 +107,12 @@ Couldn't start Bluetooth mouse mode ({0}).	Bluetooth fare modu başlatılamadı 
 Cursor size	İmleç boyutu
 Cursor smoothing	İmleç yumuşatma
 Cursor speed	İmleç hızı
+Custom command	Özel komut
 Custom tiles are part of Pro	Özel kutular Pro'da
 Cut	Kes
 Dark pad, minimum brightness	Karanlık yüzey, en düşük parlaklık
 Default	Varsayılan
+Delete	Sil
 Desktop →	Masaüstü →
 Detect from its name	Adından algıla
 Dictate	Dikte et
@@ -119,6 +124,7 @@ Disconnect	Bağlantıyı kes
 Disconnect the remote	Kumandanın bağlantısını kes
 Disconnect the remote from “{0}”?	Kumandanın “{0}” ile bağlantısı kesilsin mi?
 Disconnect the touchpad	Dokunmatik yüzeyin bağlantısını kes
+Doesn't match the others — say it again	Diğerlerine benzemiyor — tekrar söyleyin
 Done	Bitti
 Double tap the center	Ortaya çift dokun
 Double-tap a text field on the screen	Ekrandaki bir metin alanına çift dokunun
@@ -156,11 +162,13 @@ Forget this remote? It will need a code to connect again.	Bu kumanda unutulsun m
 Forget this screen? A code will be needed to connect again.	Bu ekran unutulsun mu? Yeniden bağlanmak için kod gerekecek.
 Forget this touchpad? It will need a code to connect again.	Bu dokunmatik yüzey unutulsun mu? Yeniden bağlanmak için kod gerekecek.
 Forward	İleri
+Free forever: pointer, click and right click, drag, one computer; on the remote — one-finger mouse and Back.	Sonsuza kadar ücretsiz: imleç, tıklama ve sağ tıklama, sürükleme, bir bilgisayar; kumandada — tek parmakla fare ve Geri.
 Free forever: pointer, click and right click, scrolling, one computer and the remote's main buttons.	Sonsuza kadar ücretsiz: imleç, tıklama ve sağ tıklama, kaydırma, bir bilgisayar ve kumandanın ana düğmeleri.
 Free version	Ücretsiz sürüm
 Gentle	Hafif
 Gesture hints	Hareket ipuçları
 Gestures	Hareketler
+Getting the phone ready…	Telefon hazırlanıyor…
 Google Play is unavailable right now	Google Play şu anda kullanılamıyor
 Google Play purchases aren't available on this phone right now. Check that you're signed in to the Play Store and online.	Google Play satın alımları şu anda bu telefonda kullanılamıyor. Play Store'da oturum açtığınızdan ve internete bağlı olduğunuzdan emin olun.
 Hide	Gizle
@@ -199,6 +207,7 @@ Like	Beğen
 Like a Mac	Mac'teki gibi
 Like macOS. Window gestures then use four fingers	macOS'teki gibi. Pencere hareketleri bu durumda dört parmakla yapılır
 Listen again	Tekrar dinle
+Listening	Dinliyorum
 Loading…	Yükleniyor…
 Lock	Kilitle
 Log cleared	Günlük temizlendi
@@ -215,6 +224,7 @@ Make visible (2 min)	Görünür yap (2 dk)
 Make visible (5 min)	Görünür yap (5 dk)
 Medium	Orta
 Microphone error	Mikrofon hatası
+Microphone off	Mikrofon kapalı
 Middle click	Orta tık
 Mini screen	Mini ekran
 Mini screen needs Android 11+ on the screen	Mini ekran için ekran cihazında Android 11+ gerekir
@@ -246,6 +256,7 @@ No address for this screen	Bu ekranın adresi yok
 No assistant found	Asistan bulunamadı
 No computer connected	Bağlı bilgisayar yok
 No internet for recognition. Download the offline language in Google settings	Tanıma için internet yok. Google ayarlarından çevrimdışı dili indirin
+No internet for recognition. Download the offline language in Google settings or record your own voice	Tanıma için internet yok. Google ayarlarından çevrimdışı dili indirin veya kendi sesinizi kaydedin
 No microphone permission	Mikrofon izni yok
 No speech recognition service. Install or enable the Google app	Konuşma tanıma hizmeti yok. Google uygulamasını yükleyin veya etkinleştirin
 None yet. The first remote connects with a code.	Henüz yok. İlk kumanda bir kodla bağlanır.
@@ -254,6 +265,7 @@ Normal	Normal
 Not a phone?	Telefon değil mi?
 Not connecting?	Bağlanmıyor mu?
 Not now	Şimdi değil
+Not recognized — tap Redo and record again	Tanınmadı — Yeniden yap'a dokunun ve tekrar kaydedin
 Not showing up?	Görünmüyor mu?
 Nothing	Hiçbiri
 Nothing (mode ③ only)	Hiçbiri (yalnızca ③ modu)
@@ -272,6 +284,7 @@ On the Mac open System Settings → Bluetooth	Mac'te Sistem Ayarları → Blueto
 On the TV: Settings → Remotes & Accessories → pair an accessory	TV'de: Ayarlar → Uzaktan kumandalar ve aksesuarlar → aksesuar eşleştir
 On the computer open Bluetooth settings	Bilgisayarda Bluetooth ayarlarını açın
 On the computer, Mac or TV open Bluetooth settings → “Add device” and pick “{0}”. Or tap the computer below if it was connected before.	Bilgisayarda, Mac'te veya TV'de Bluetooth ayarlarını açın → “Cihaz ekle” seçeneğine dokunup “{0}” öğesini seçin. Daha önce bağlandıysa aşağıdaki bilgisayara da dokunabilirsiniz.
+On the computer, turn Bluetooth off and on again	Bilgisayarda Bluetooth’u kapatıp yeniden açın
 On the computer: Settings → Bluetooth & devices (Windows 10: Devices) → “Add device” → Bluetooth	Bilgisayarda: Ayarlar → Bluetooth ve cihazlar (Windows 10: Cihazlar) → “Cihaz ekle” → Bluetooth
 On the computer: Settings → Devices → “Add Bluetooth or other device” → Bluetooth (Windows 11: Bluetooth & devices → “Add device”)	Bilgisayarda: Ayarlar → Cihazlar → “Bluetooth veya başka cihaz ekle” → Bluetooth (Windows 11: Bluetooth ve cihazlar → “Cihaz ekle”)
 On the other device open Too-Touch → “Screen”. It shows its name and becomes visible. The screen will ask for a one-time code.	Diğer cihazda Too-Touch → “Ekran” bölümünü açın. Cihaz adını gösterir ve görünür olur. Ekran tek seferlik bir kod isteyecek.
@@ -314,8 +327,10 @@ Ready	Hazır
 Recents	Son uygulamalar
 Recognition error ({0})	Tanıma hatası ({0})
 Recognition language	Tanıma dili
+Recognized	Tanındı
 Recognizer busy, try again	Tanıma hizmeti meşgul, tekrar deneyin
 Record gestures	Hareketleri kaydet
+Record your voice	Sesinizi kaydedin
 Redo	Yeniden yap
 Refresh	Yenile
 Remote	Kumanda
@@ -327,6 +342,8 @@ Remote screen off — volume keys flip the feed	Kumanda ekranı kapalı — ses 
 Remote screen off: the volume keys flip the feed	Kumanda ekranı kapalı: ses tuşları akışı kaydırır
 Remote volume keys	Kumandanın ses tuşları
 Remote: voice, text input and your own tiles	Kumanda: ses, metin girişi ve özel kutular
+Remote: ③ Feed, ④ Voice, ① Screen, two fingers, tiles and text input	Kumanda: ③ Akış, ④ Sesli giriş, ① Ekran, iki parmak, kutular ve metin girişi
+Remove from list	Listeden kaldır
 Reopen tab	Sekmeyi geri aç
 Reset to default	Varsayılana sıfırla
 Restore	Geri yükle
@@ -336,6 +353,8 @@ Rotate	Döndür
 Rotate the remote upright ↔ sideways. It no longer turns by itself when tilted (same as the ⟳ button by the modes)	Kumandayı döndürür: dikey ↔ yatay. Eğildiğinde artık kendiliğinden dönmez (modların yanındaki ⟳ düğmesiyle aynı)
 SCREEN	EKRAN
 Same as app	Uygulamayla aynı
+Say it once more — test	Bir kez daha söyleyin — deneme
+Say the command 3 times. Record where you'll use it — in the same noise	Komutu 3 kez söyleyin. Kullanacağınız yerde kaydedin — aynı gürültüde
 Screen	Ekran
 Screen address	Ekran adresi
 Screen center	Ekranın ortasında
@@ -351,6 +370,7 @@ Scroll speed	Kaydırma hızı
 Scrolling	Kaydırma
 Search	Ara
 Search again	Tekrar ara
+Securing the connection…	Bağlantı güvenli hâle getiriliyor…
 Select all	Tümünü seç
 Send	Gönder
 Send gesture recording	Hareket kaydını gönder
@@ -373,11 +393,13 @@ Smooth momentum scrolling	Eylemsizlikli akıcı kaydırma
 So the link doesn't fall asleep with the screen off (Xiaomi: also Autostart and No restrictions)	Ekran kapalıyken bağlantı uykuya geçmesin diye (Xiaomi: ayrıca “Otomatik başlatma” ve “Kısıtlama yok”)
 So the system does not put the link to sleep	Sistem bağlantıyı uyku moduna almasın diye
 Sound	Ses
+Sounds like “{0}” — better pick another word	“{0}” gibi duyuluyor — başka bir kelime seçin
 Source code and issues	Kaynak kod ve sorunlar
 Speak — text goes into the field on the screen	Konuşun — metin ekrandaki alana yazılır
 Speak…	Konuşun…
 Speech goes straight to the screen (undo available)	Söyledikleriniz doğrudan ekrana gider (geri alınabilir)
 Speed	Hız
+Standard words are understood by the phone's speech recognition. Record your voice — the remote will hear only you, no internet needed	Standart kelimeleri telefonun konuşma tanıma özelliği anlar. Sesinizi kaydedin — kumanda yalnızca sizi duyar, internet gerekmez
 Starting…	Başlatılıyor…
 Strong	Güçlü
 Swipe down: previous video	Aşağı kaydır: önceki video
@@ -410,11 +432,14 @@ The accessibility service lets Too-Touch tap and scroll for you: move the cursor
 The address and port are shown on the Screen page (Wi‑Fi line).	Adres ve bağlantı noktası “Ekran” sayfasında (Wi‑Fi satırı) gösterilir.
 The computer connects by itself as soon as it is on and its Bluetooth works. It usually takes a few seconds.	Bilgisayar açık olduğunda ve Bluetooth'u çalıştığında kendiliğinden bağlanır. Genellikle birkaç saniye sürer.
 The computer didn't accept the phone	Bilgisayar telefonu kabul etmedi
+The computer is connecting…	Bilgisayar bağlanıyor…
 The device didn't answer. Open Too-Touch → “Screen” on it	Cihaz yanıt vermedi. Cihazda Too-Touch → “Ekran” bölümünü açın
 The field does not accept text	Alan metin kabul etmiyor
 The field has no Enter action	Alanın Enter işlemi yok
+The microphone is busy or unavailable	Mikrofon meşgul veya kullanılamıyor
 The phone becomes its Bluetooth mouse and keyboard	Telefon onun Bluetooth faresi ve klavyesi olur
 The phone is already paired with “{0}” as a plain phone — the computer won't see a mouse this way.\n1. On the computer, remove this phone from the Bluetooth list: “{1}” and, if present, “Bluetooth LE Device…”.\n2. On the phone, forget “{0}” in Bluetooth settings and come back here.	Telefon “{0}” ile zaten sıradan bir telefon olarak eşleştirilmiş — bilgisayar bu şekilde fare görmez.\n1. Bilgisayarda bu telefonu Bluetooth listesinden kaldırın: “{1}” ve varsa “Bluetooth LE Device…”.\n2. Telefonda Bluetooth ayarlarından “{0}” cihazını unutun ve buraya dönün.
+The phone with the videos has an old version of Too-Touch, so Feed flips there with a pause. Open Too-Touch on that phone and update it.	Videoların oynadığı telefonda Too-Touch'ın eski sürümü var, bu yüzden Akış orada duraksayarak geçiyor. O telefonda Too-Touch'ı açıp güncelleyin.
 The remote keeps the last minute of touches — if a gesture misbehaves, send the recording	Kumanda son bir dakikadaki dokunmaları saklar — bir hareket hatalı çalışırsa kaydı gönderin
 The remote now rotates only with the Rotate button	Kumanda artık yalnızca “Döndür” düğmesiyle döner
 The remote now rotates only with the ⟳ button	Kumanda artık yalnızca ⟳ düğmesiyle döner
@@ -464,10 +489,13 @@ Turn on “Record gestures” first	Önce “Hareketleri kaydet” ayarını aç
 Turn the screen off or on	Ekranı kapat veya aç
 Turn the screen off — the volume keys will flip the feed	Ekranı kapatın — ses tuşları akışı kaydıracak
 Two buttons in the top right corner, always visible:\n☀ — the phone's screen as dim as possible (gestures work); again — brightness as before\n👁 — hide everything on the remote: it stays on, gestures, volume and the link work, only ☀ and 👁 remain; tap 👁 to bring it all back\na dot by 👁: amber — reconnecting, red — no link\nlink lost — two long buzzes, back — one short	Sağ üst köşede her zaman görünen iki düğme:\n☀ — telefonun ekranı olabildiğince kararır (hareketler çalışır); tekrar — parlaklık eski haline döner\n👁 — kumandadaki her şeyi gizler: ekran açık kalır, hareketler, ses ve bağlantı çalışır, yalnızca ☀ ve 👁 kalır; her şeyi geri getirmek için 👁 simgesine dokunun\n👁 yanındaki nokta: turuncu — yeniden bağlanıyor, kırmızı — bağlantı yok\nbağlantı koptu — iki uzun titreşim, geri geldi — bir kısa
+Two fingers are in Pro	İki parmak Pro'da
 Two phones	İki telefon
 Two zones	İki bölge
 Two-finger flick left ←	İki parmakla sola hızlı kaydırma ←
 Two-finger flick right →	İki parmakla sağa hızlı kaydırma →
+Two-finger scrolling is in Pro	İki parmakla kaydırma Pro'da
+Two-finger scrolling, media keys and volume	İki parmakla kaydırma, medya tuşları ve ses
 Two-finger tap	İki parmakla dokunma
 Type	Yaz
 Type here — the text appears on the screen	Buraya yazın — metin ekranda görünür
@@ -485,7 +513,9 @@ Version available: 	Yeni sürüm mevcut:
 Very smooth (slight lag)	Çok yumuşak (hafif gecikme)
 Vibration	Titreşim
 Voice	Sesli giriş
+Voice commands	Sesli komutlar
 Voice input needs the microphone	Sesli giriş için mikrofon gerekli
+Voice samples stay on this phone only	Ses örnekleri yalnızca bu telefonda kalır
 Vol +	Ses +
 Vol −	Ses −
 Volume down	Sesi kıs
@@ -496,8 +526,10 @@ Volume {0} — next video	Ses {0} tuşu — sonraki video
 Waiting for the remote	Kumanda bekleniyor
 Waiting for the touchpad	Dokunmatik yüzey bekleniyor
 Waiting for “{0}”…	“{0}” bekleniyor…
+Wake the computer and check that its Bluetooth is on	Bilgisayarı uyandırın ve Bluetooth’unun açık olduğunu kontrol edin
 What is this device?	Bu cihazın rolü ne olacak?
 What it reads	Neleri okur
+What to do on the screen	Ekranda ne yapılsın
 What will this phone do?	Bu telefon ne yapacak?
 Where to scroll	Kaydırma konumu
 Window overview	Pencerelere genel bakış
@@ -508,17 +540,21 @@ Wrong code. A new code is on the screen	Yanlış kod. Ekranda yeni bir kod var
 Xiaomi/Redmi/POCO may stop apps in the background. To keep the screen ready:\n• Security → Permissions → Autostart → Too-Touch — on;\n• Settings → Apps → Too-Touch → Battery saver → No restrictions;\n• In Recents, pull the Too-Touch card down and lock it.	Xiaomi/Redmi/POCO arka plandaki uygulamaları durdurabilir. Ekranın hazır kalması için:\n• Güvenlik → İzinler → Otomatik başlatma → Too-Touch — açık;\n• Ayarlar → Uygulamalar → Too-Touch → Pil tasarrufu → Kısıtlama yok;\n• Son uygulamalarda Too-Touch kartını aşağı çekip kilitleyin.
 Xiaomi: autostart	Xiaomi: otomatik başlatma
 You have the latest version	En son sürümü kullanıyorsunuz
+Your computers	Bilgisayarlarınız
 Your phone as a Bluetooth trackpad and keyboard	Telefonunuz Bluetooth üzerinden dokunmatik yüzey ve klavye olur
 Your phone as a Bluetooth trackpad and keyboard for a computer, Mac or TV	Telefonunuz bilgisayar, Mac veya TV için Bluetooth dokunmatik yüzey ve klavye olur
 Your phone becomes a trackpad and keyboard for a computer, Mac or TV. Nothing to install there.	Telefonunuz bilgisayar, Mac veya TV için dokunmatik yüzey ve klavye olur. O cihaza hiçbir şey yüklemeniz gerekmez.
 Your trial has ended — the basics stay free.	Deneme süresi bitti — temel özellikler ücretsiz kalıyor.
+Your voice is recorded — the remote hears only recorded words, no internet needed	Sesiniz kayıtlı — kumanda yalnızca kayıtlı kelimeleri duyar, internet gerekmez
 a picture of the screen, only while Mini screen is on;	ekranın görüntüsü — yalnızca Mini ekran açıkken;
 auto	otomatik
 battery {0}%	pil %{0}
 charging	şarj oluyor
 checking…	denetleniyor…
+classic Bluetooth	klasik Bluetooth
 down	kısma
 flipped while the screen was off: {0}	ekran kapalıyken geçilen video: {0}
+just now	az önce
 link {0} ms	bağlantı {0} ms
 macOS, Windows, Linux and TV profiles — your own action for each gesture	macOS, Windows, Linux ve TV profilleri — her hareket için kendi eyleminiz
 ms	ms
@@ -527,8 +563,12 @@ on-screen labels, to check that a swipe worked — this stays on this device.	ek
 reports/s {0} · ack {1} ms · retries {2}	rapor/sn {0} · yanıt {1} ms · yineleme {2}
 the list of installed apps, so you can open them from the remote;	yüklü uygulamaların listesi — onları kumandadan açabilmeniz için;
 the text in the field you are typing in, so you can type from the remote (never passwords);	yazı yazdığınız alandaki metin — kumandadan yazabilmeniz için (şifreler asla okunmaz);
+today, {0}	bugün, {0}
 up	açma
+voice not recorded	ses kaydedilmedi
+voice recorded	ses kayıtlı
 word	kelime
+yesterday, {0}	dün, {0}
 {0} defaults	{0} varsayılanları
 {0} fingers {1}	{0} parmak {1}
 {0} min	{0} dk
@@ -538,18 +578,6 @@ word	kelime
 ① Screen — the pad is the screen\na touch lands where you touch\nswipe — scroll · tap — click · double tap — like\nhold — the finger stays down · hold and slide — drag\n	① Ekran — yüzey, ekranın kendisidir\nnereye dokunursanız dokunma oraya gider\nkaydırma — sayfayı kaydırır · dokunma — tıklama · çift dokunma — beğeni\nbasılı tutma — parmak basılı kalır · tutup kaydırma — sürükleyip bırakma\n
 ② Mouse\n1 finger — cursor · double tap — click\ntriple tap — double click (like)\nhold — long press\ndouble tap & drag — drag\n	② Fare\n1 parmak — imleç · çift dokunma — tıklama\nüç kez dokunma — çift tıklama (beğeni)\nbasılı tutma — uzun basma\nçift dokunup sürükleme — sürükleyip bırakma\n
 ③ Feed\nany swipe up — next video, down — previous\n(short, long, slow, from the edge — doesn't matter)\nsideways — profile / back · tap — pause · double tap — like\nfinger still — 2× speed · the “×2” tile holds for you\nthe remote's volume keys flip too\nturn the remote's screen off — the volume keys still flip (any mode)\n⟳ — rotate the remote (it doesn't turn by itself) · 👁 — hide everything on the remote's screen	③ Akış\nyukarı her kaydırma — sonraki video, aşağı — önceki\n(kısa, uzun, yavaş, kenardan — fark etmez)\nyana — profil / geri · dokunma — duraklat · çift dokunma — beğeni\nparmak sabit — 2× hız · “×2” kutusu sizin yerinize tutar\nkumandanın ses tuşları da video geçirir\nkumandanın ekranını kapatın — ses tuşları yine video geçirir (her modda)\n⟳ — kumandayı döndür (kendiliğinden dönmez) · 👁 — kumanda ekranındaki her şeyi gizle
+④ Voice\nsay “down” — next video, “up” — previous\n“left”, “right”, “enter” (pause), “back”\n✎ — your own commands: word, action and your voice (3 times)\nyour voice recorded — the remote hears only you, no internet needed\nthe mic listens while the tab is open and the remote's screen is on (hidden 👁 too)\nfinger on the panel — commands wait; touches work as in ③ Feed	④ Sesli giriş\n“aşağı” deyin — sonraki video, “yukarı” — önceki\n“sola”, “sağa”, “tamam” (duraklat), “geri”\n✎ — kendi komutlarınız: kelime, eylem ve sesiniz (3 kez)\nses kayıtlıysa kumanda yalnızca sizi duyar, internet gerekmez\nmikrofon, sekme açıkken ve kumandanın ekranı açıkken dinler (gizliyken de 👁)\nparmak paneldeyken komutlar bekler; dokunuşlar ③ Akış'taki gibi
 ◫ Two zones: screen left, mouse right	◫ İki bölge: solda ekran, sağda fare
 ☀ dims the other phone (the controlled one), not this one	☀ bu telefonu değil, diğer telefonu (kontrol edileni) karartır
-Almost ready…	Neredeyse hazır…
-Connected to “{0}”	“{0}” cihazına bağlandı
-Getting the phone ready…	Telefon hazırlanıyor…
-On the computer, turn Bluetooth off and on again	Bilgisayarda Bluetooth’u kapatıp yeniden açın
-Remove from list	Listeden kaldır
-Securing the connection…	Bağlantı güvenli hâle getiriliyor…
-The computer is connecting…	Bilgisayar bağlanıyor…
-Wake the computer and check that its Bluetooth is on	Bilgisayarı uyandırın ve Bluetooth’unun açık olduğunu kontrol edin
-Your computers	Bilgisayarlarınız
-classic Bluetooth	klasik Bluetooth
-just now	az önce
-today, {0}	bugün, {0}
-yesterday, {0}	dün, {0}

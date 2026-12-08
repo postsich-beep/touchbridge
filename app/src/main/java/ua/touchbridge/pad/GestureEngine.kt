@@ -48,6 +48,8 @@ interface GestureOut {
      * ms — от касания, dx, dy — путь пальца (dp).
      */
     fun feedNote(how: Int, ms: Long, dx: Float, dy: Float) {}
+    /** Жест только в Pro (08.12): LOCK_MULTI — два и три пальца. Интерфейс подскажет. */
+    fun locked(what: Int) {}
 }
 
 /**
@@ -62,7 +64,8 @@ interface GestureOut {
  *     шаг (следующее / предыдущее видео), как бы ни вёл палец: коротко, длинно, медленно, с края,
  *     по дуге. Дальше до отрыва палец ничего не делает. Вбок — только явное горизонтальное движение.
  *     Тап — пауза, два тапа — лайк, палец стоит — ×2, пока держите. Число пальцев не важно.
- *     После секунды ×2 шаг — от быстрого движения или (1.8) когда палец увели на 36 dp за 1,5 с.
+ *     ×2 — когда палец простоял 0,6 с (1.8.1; было 0,35). После 1,25 с касания шаг — от быстрого движения
+ *     или (1.8) когда палец увели на 36 dp за 1,5 с.
  *
  * Два пальца в ① и ②: короткий мазок — один шаг (FLICK; вбок — «Назад» / «Вперёд»), ведение дольше
  * 0,1 с — лента идёт за пальцами, отпустили на ходу — докручивается сама. Если второй палец лёг в
@@ -78,6 +81,8 @@ class GestureEngine(private val sched: Sched, private val out: GestureOut) {
     var panHorizontal = true
     /** Жесты тремя пальцами (по умолчанию выключены: случайный тап выбрасывал на рабочий стол). */
     var threeFingers = false
+    /** Два и больше пальцев в ① и ② (08.12: Pro). Без них второй палец заканчивает жест, ничего не делая. */
+    var multi = true
 
     // пороги (dp, мс)
     var slop = 6f
@@ -112,11 +117,16 @@ class GestureEngine(private val sched: Sched, private val out: GestureOut) {
      * даже сильно наискосок (до ~50° от вертикали) — следующим видео.
      */
     var feedStep = 8f
-    var feedSide = 16f
+    /** 1.8.1: было 16 — дуга большого пальца уходила в «профиль / назад» раньше, чем вверх. */
+    var feedSide = 24f
     var feedSlope = 0.8f
     var feedSideMs = 1000L
-    /** ③: палец стоит (сдвиг не больше feedHoldSlop) feedHoldMs — удержание (×2). */
-    var feedHoldMs = 350L
+    /**
+     * ③: палец стоит (сдвиг не больше feedHoldSlop) feedHoldMs — удержание (×2). 1.8.1: было 350 — большой палец
+     * часто лежит 0,3–0,6 с перед свайпом, ×2 успевал включиться на экране, и свайп ждал, пока его снимут
+     * (консилиум 07.12: главная причина «свайп — пауза — листание»). Теперь ×2 — от 0,6 с.
+     */
+    var feedHoldMs = 600L
     var feedHoldSlop = 6f
     /** ③: палец лёг и «расплющился» дальше feedHoldSlop, но не шагнул и потом замер (≤ feedStillSlop за feedStillMs) — тоже ×2. */
     var feedHoldSettle = 12f
@@ -125,10 +135,12 @@ class GestureEngine(private val sched: Sched, private val out: GestureOut) {
     /** ③: отпустили быстро, не дойдя до feedStep: от feedFlick и в пределах 45° от вертикали — тоже шаг. */
     var feedFlick = 5f
     var feedFlickMs = 400L
-    var feedTapMs = 350L
+    /** Тап (пауза) — отпустили до этого; с feedHoldMs до него — короткий «мёртвый» промежуток, не больше 50 мс. */
+    var feedTapMs = 550L
     /** ③ во время ×2: шаг только от быстрого движения — feedStep за feedHoldWinMs; медленное сползание не листает. */
     var feedHoldWinMs = 150L
-    var feedHoldLockMs = 1000L
+    /** Первые feedHoldLockMs касания (и при ×2) шаг — от обычного сдвига на feedStep; дальше — см. ниже. */
+    var feedHoldLockMs = 1250L
     /**
      * ③ во время ×2 (1.8): палец увели так далеко за feedHoldFarMs — это свайп, даже медленный. Раньше после
      * секунды удержания медленный свайп не листал совсем («свайп не срабатывает»); сползание пальца на ×2 —
@@ -137,6 +149,19 @@ class GestureEngine(private val sched: Sched, private val out: GestureOut) {
     var feedHoldFar = 36f
     /** ③ ×2: этот путь нужно пройти за столько — сползание пальца за десятки секунд ×2 не срывает. */
     var feedHoldFarMs = 1500L
+    /**
+     * ③ (1.9): «коснулся и чуть-чуть повёл» — тоже шаг (жалоба 08.12: «то считается, то не считается»). Сдвиг
+     * вверх/вниз на feedNudge от точки, где палец «сел» (среднее отсчётов второй половины первых feedSettleMs:
+     * в них подушечка расплющивается, центр касания сам уходит на несколько dp), — шаг, при движении (по среднему
+     * двух отсчётов) и при отпускании, как бы долго ни держали. И там и там нужен ход, а не один скачок: и
+     * предыдущий отсчёт уже сдвинут в ту же сторону хотя бы на треть feedNudge — отрыв пальца (последний отсчёт
+     * уезжает на 2–3 dp) и дрожь тап в шаг не превращают. Быстрый мазок на отпускании (feedFlick от точки
+     * касания) засчитывается, только если и после «посадки» палец прошёл feedFlickAfter в ту же сторону — иначе
+     * это было одно расплющивание, тап.
+     */
+    var feedNudge = 3.5f
+    var feedSettleMs = 60L
+    var feedFlickAfter = 1.5f
 
     private enum class S {
         IDLE, ONE_PENDING, SECOND_PENDING, MOVING, LONG_DONE, DRAGGING,
@@ -176,6 +201,16 @@ class GestureEngine(private val sched: Sched, private val out: GestureOut) {
     private var farX = 0f
     private var farY = 0f
     private var farT = 0L
+    /** ③: точка «посадки» пальца (см. feedNudge) и когда начинать её искать. */
+    private var ancX = 0f
+    private var ancY = 0f
+    private var ancSet = false
+    private var settleT = 0L
+    /** Сколько отсчётов в среднем точки посадки (0 — пока только последний отсчёт, вторая половина не началась). */
+    private var ancN = 0
+    /** ③: отсчёт перед последним — «ход», а не скачок (см. feedNudge). */
+    private var fpX = 0f
+    private var fpY = 0f
     private var timer: Any? = null
 
     val isIdle: Boolean get() = state == S.IDLE
@@ -193,6 +228,8 @@ class GestureEngine(private val sched: Sched, private val out: GestureOut) {
             MODE_FEED -> {
                 state = S.F_PENDING
                 feedMax = 0f
+                ancX = x; ancY = y; ancSet = false; settleT = t; ancN = 0
+                fpX = x; fpY = y
                 timer = sched.post(feedHoldMs) { holdCheck(true) }
             }
             MODE_TOUCH -> {
@@ -232,9 +269,20 @@ class GestureEngine(private val sched: Sched, private val out: GestureOut) {
     fun onPointerDown(t: Long, all: List<Ptr>) {
         val n = all.size
         maxPointers = max(maxPointers, n)
-        if (mode == MODE_FEED) { rebaseFeed(all); return }
+        if (mode == MODE_FEED) { rebaseFeed(all, t); return }
         cancelTimer()
         lastTapUpT = NEVER
+        if (!multi) {
+            // без Pro — один палец: начатое отпускаем как есть, дальше до отрыва — ничего
+            when (state) {
+                S.DRAGGING -> out.dragEnd()
+                S.D_TOUCH -> out.direct(P_CANCEL, downX, downY)
+                else -> {}
+            }
+            if (state != S.DONE_WAIT) out.locked(LOCK_MULTI)
+            state = S.DONE_WAIT
+            return
+        }
         // первый палец успел начать что-то сам — решаем, что с этим делать
         val early = n == 2 && t - downT <= secondFingerMs
         // где первый палец сейчас (последнее его движение могло не дойти до движка отдельным событием)
@@ -399,10 +447,14 @@ class GestureEngine(private val sched: Sched, private val out: GestureOut) {
     // ---------------------------------------------------------------- ③ Лента
 
     /** Сменилось число пальцев: точка отсчёта сдвигается так, чтобы путь не прыгнул. */
-    private fun rebaseFeed(all: List<Ptr>) {
+    private fun rebaseFeed(all: List<Ptr>, t: Long) {
         if (all.isEmpty()) return
         val nx = cx(all)
         val ny = cy(all)
+        ancX += nx - lastX; ancY += ny - lastY
+        // новый палец тоже «садится» — точку посадки ищем заново
+        if (state == S.F_PENDING) { ancSet = false; settleT = t; ancN = 0 }
+        fpX += nx - lastX; fpY += ny - lastY
         downX += nx - lastX; downY += ny - lastY
         refX += nx - lastX; refY += ny - lastY
         chkX += nx - lastX; chkY += ny - lastY
@@ -412,6 +464,9 @@ class GestureEngine(private val sched: Sched, private val out: GestureOut) {
     }
 
     private fun moveFeed(t: Long, x: Float, y: Float) {
+        val px = lastX
+        val py = lastY
+        fpX = px; fpY = py
         lastX = x; lastY = y; lastT = t
         val fx = x - downX
         val fy = y - downY
@@ -444,7 +499,33 @@ class GestureEngine(private val sched: Sched, private val out: GestureOut) {
             !vertical && abs(fx) >= feedSide -> if (fx < 0) A_LEFT else A_RIGHT
             else -> -1
         }
-        if (dir >= 0) fireStep(dir, if (state == S.F_HOLD) HOW_HOLD_MOVE else HOW_MOVE)
+        if (dir >= 0) { fireStep(dir, if (state == S.F_HOLD) HOW_HOLD_MOVE else HOW_MOVE); return }
+        // «чуть-чуть повёл» — от точки посадки, по среднему двух последних отсчётов (дрожь ±2 dp гасится)
+        if (state == S.F_PENDING) {
+            if (!ancSet) {
+                val age = t - settleT
+                if (age > feedSettleMs) ancSet = true
+                else {
+                    // вторая половина «посадки» — среднее (одна дрожь точку не сдвигает); до неё — последний отсчёт
+                    if (age * 2 < feedSettleMs) { ancX = x; ancY = y; ancN = 0 }
+                    else if (ancN == 0) { ancX = x; ancY = y; ancN = 1 }
+                    else { ancN++; ancX += (x - ancX) / ancN; ancY += (y - ancY) / ancN }
+                    return
+                }
+            }
+            val d = nudge((x + px) / 2, (y + py) / 2, py)
+            if (d >= 0) fireStep(d, HOW_NUDGE)
+        }
+    }
+
+    /** Сдвиг от точки посадки — шаг (A_UP / A_DOWN) или -1; prevY — предыдущий отсчёт: нужен ход, не скачок. */
+    private fun nudge(x: Float, y: Float, prevY: Float): Int {
+        val mx = x - ancX
+        val my = y - ancY
+        val pv = prevY - ancY
+        if (abs(my) < feedNudge || abs(my) < feedSlope * abs(mx)) return -1
+        if (pv * my <= 0f || abs(pv) < feedNudge / 3) return -1
+        return if (my < 0) A_UP else A_DOWN
     }
 
     private var chkX = 0f
@@ -471,8 +552,9 @@ class GestureEngine(private val sched: Sched, private val out: GestureOut) {
         // удержание (×2) было — палец на экране убираем «отменой», не нажатием
         if (state == S.F_HOLD) out.anchored(P_CANCEL, A_HOLD, lastX, lastY)
         state = S.F_DONE
-        out.feedback(FB_STEP)
+        // сначала команда, потом вибрация — шаг уходит на миллисекунду раньше
         out.step(dir)
+        out.feedback(FB_STEP)
         out.feedNote(how, lastT - downT, lastX - downX, lastY - downY)
     }
 
@@ -482,8 +564,11 @@ class GestureEngine(private val sched: Sched, private val out: GestureOut) {
         val fy = lastY - downY
         when (state) {
             S.F_PENDING -> when {
-                // короткий быстрый мазок, не дошедший до 8 dp, — тоже шаг
-                t - downT <= feedFlickMs && hypot(fx, fy) >= feedFlick && abs(fy) >= feedSlope * abs(fx) -> fireStep(if (fy < 0) A_UP else A_DOWN, HOW_FLICK)
+                // «чуть-чуть повёл и отпустил» — шаг, сколько бы ни держали (до ×2)
+                ancSet && nudge(lastX, lastY, fpY) >= 0 -> fireStep(nudge(lastX, lastY, fpY), HOW_NUDGE_UP)
+                // короткий быстрый мазок, не дошедший до 8 dp, — тоже шаг (если не одно расплющивание)
+                t - downT <= feedFlickMs && hypot(fx, fy) >= feedFlick && abs(fy) >= feedSlope * abs(fx) &&
+                    (!ancSet || ((lastY - ancY) * fy > 0 && abs(lastY - ancY) >= feedFlickAfter)) -> fireStep(if (fy < 0) A_UP else A_DOWN, HOW_FLICK)
                 // короткий мазок вбок (8–16 dp) — шаг вбок при отпускании
                 t - downT <= feedSideMs && abs(fx) >= feedStep && abs(fy) < feedSlope * abs(fx) -> fireStep(if (fx < 0) A_LEFT else A_RIGHT, HOW_SIDE_UP)
                 feedMax < feedStep && t - downT <= feedTapMs -> {
@@ -509,7 +594,7 @@ class GestureEngine(private val sched: Sched, private val out: GestureOut) {
 
     fun onPointerUp(t: Long, remaining: List<Ptr>) {
         val n = remaining.size
-        if (mode == MODE_FEED) { rebaseFeed(remaining); return }
+        if (mode == MODE_FEED) { rebaseFeed(remaining, t); return }
         when (state) {
             S.TWO_PENDING -> {
                 cancelTimer()
@@ -607,6 +692,9 @@ class GestureEngine(private val sched: Sched, private val out: GestureOut) {
         const val A_RIGHT = 4
         const val A_HOLD = 5
 
+        /** locked(): два и три пальца — в Pro. */
+        const val LOCK_MULTI = 1
+
         // ③: каким путём сделан шаг (feedNote) — для журнала
         const val HOW_MOVE = 1
         const val HOW_FLICK = 2
@@ -614,6 +702,9 @@ class GestureEngine(private val sched: Sched, private val out: GestureOut) {
         const val HOW_HOLD_MOVE = 4
         const val HOW_HOLD_FAST = 5
         const val HOW_HOLD_FAR = 6
+        /** 1.9: «чуть-чуть повёл» — при движении / при отпускании. */
+        const val HOW_NUDGE = 7
+        const val HOW_NUDGE_UP = 8
         /** Палец двигался (от NOTE_MOVE_MIN), а шага нет. */
         const val NOTE_MISS = 10
         /** ×2 держали и вели (от NOTE_HOLD_MIN), но шага нет. */

@@ -12,6 +12,7 @@
 3- and 4-finger gestures — windows, desktops, apps	ท่าทางสัมผัส 3 และ 4 นิ้ว — หน้าต่าง เดสก์ท็อป แอป
 A new version is available	มีเวอร์ชันใหม่
 A ring where you tap	แสดงวงกลมตรงจุดที่แตะ
+A word, e.g. “like”	คำหนึ่งคำ เช่น “ถูกใจ”
 Acceleration	ความเร่ง
 Accessibility → Too-Touch → On	การช่วยเหลือพิเศษ → Too-Touch → เปิด
 Add and remove like quick-settings tiles	เพิ่มและนำออกได้เหมือนการ์ดในการตั้งค่าด่วน
@@ -24,6 +25,7 @@ Allow access to nearby devices — without it the phone can't act as a Bluetooth
 Allow finding devices	อนุญาตให้ค้นหาอุปกรณ์
 Allowed remotes	รีโมตที่อนุญาต
 Allowed touchpads	ทัชแพดที่อนุญาต
+Almost ready…	ใกล้เสร็จแล้ว…
 Also accept the pad on the same Wi‑Fi	รับทัชแพดที่อยู่ใน Wi‑Fi เดียวกันด้วย
 Another computer	คอมพิวเตอร์เครื่องอื่น
 Another remote connected to the screen	รีโมตอื่นเชื่อมต่อกับหน้าจอแล้ว
@@ -82,6 +84,7 @@ Connect a new remote	เชื่อมต่อรีโมตใหม่
 Connect a new touchpad	เชื่อมต่อทัชแพดใหม่
 Connect by IP	เชื่อมต่อด้วย IP
 Connected	เชื่อมต่อแล้ว
+Connected to “{0}”	เชื่อมต่อกับ “{0}” แล้ว
 Connecting	กำลังเชื่อมต่อ
 Connecting {0}…	กำลังเชื่อมต่อ {0}…
 Connecting…	กำลังเชื่อมต่อ…
@@ -104,10 +107,12 @@ Couldn't start Bluetooth mouse mode ({0}).	เริ่มโหมดเมา�
 Cursor size	ขนาดเคอร์เซอร์
 Cursor smoothing	ความลื่นไหลของเคอร์เซอร์
 Cursor speed	ความเร็วเคอร์เซอร์
+Custom command	คำสั่งของคุณเอง
 Custom tiles are part of Pro	การ์ดที่กำหนดเองมีใน Pro
 Cut	ตัด
 Dark pad, minimum brightness	แพดมืด ความสว่างต่ำสุด
 Default	ค่าเริ่มต้น
+Delete	ลบ
 Desktop →	เดสก์ท็อป →
 Detect from its name	ตรวจหาจากชื่อ
 Dictate	พูดเพื่อพิมพ์
@@ -119,6 +124,7 @@ Disconnect	ยกเลิกการเชื่อมต่อ
 Disconnect the remote	ตัดการเชื่อมต่อรีโมต
 Disconnect the remote from “{0}”?	ยกเลิกการเชื่อมต่อรีโมตจาก “{0}” ใช่ไหม
 Disconnect the touchpad	ยกเลิกการเชื่อมต่อทัชแพด
+Doesn't match the others — say it again	ไม่เหมือนครั้งก่อน — พูดอีกครั้ง
 Done	เสร็จสิ้น
 Double tap the center	แตะสองครั้งที่กลางจอ
 Double-tap a text field on the screen	แตะสองครั้งที่ช่องข้อความบนหน้าจอ
@@ -156,11 +162,13 @@ Forget this remote? It will need a code to connect again.	ลืมรีโม�
 Forget this screen? A code will be needed to connect again.	ไม่จำหน้าจอนี้ใช่ไหม ต้องใช้รหัสเพื่อเชื่อมต่ออีกครั้ง
 Forget this touchpad? It will need a code to connect again.	ไม่จำทัชแพดนี้ใช่ไหม ต้องใช้รหัสเพื่อเชื่อมต่ออีกครั้ง
 Forward	ไปข้างหน้า
+Free forever: pointer, click and right click, drag, one computer; on the remote — one-finger mouse and Back.	ฟรีตลอดไป: ตัวชี้ คลิกและคลิกขวา การลาก คอมพิวเตอร์หนึ่งเครื่อง และบนรีโมต — เมาส์นิ้วเดียวและกลับ
 Free forever: pointer, click and right click, scrolling, one computer and the remote's main buttons.	ฟรีตลอดไป: ตัวชี้ คลิกและคลิกขวา การเลื่อน คอมพิวเตอร์หนึ่งเครื่อง และปุ่มหลักของรีโมต
 Free version	เวอร์ชันฟรี
 Gentle	เบา
 Gesture hints	คำแนะนำท่าทางสัมผัส
 Gestures	ท่าทางสัมผัส
+Getting the phone ready…	กำลังเตรียมโทรศัพท์…
 Google Play is unavailable right now	Google Play ไม่พร้อมใช้งานในขณะนี้
 Google Play purchases aren't available on this phone right now. Check that you're signed in to the Play Store and online.	การซื้อผ่าน Google Play ใช้ไม่ได้ในโทรศัพท์นี้ขณะนี้ ตรวจสอบว่าคุณลงชื่อเข้าใช้ Play Store และออนไลน์อยู่
 Hide	ซ่อน
@@ -199,6 +207,7 @@ Like	ถูกใจ
 Like a Mac	เหมือน Mac
 Like macOS. Window gestures then use four fingers	เหมือนใน macOS ท่าทางสัมผัสของหน้าต่างจะเปลี่ยนไปใช้สี่นิ้ว
 Listen again	ฟังอีกครั้ง
+Listening	กำลังฟัง
 Loading…	กำลังโหลด…
 Lock	ล็อก
 Log cleared	ล้างบันทึกแล้ว
@@ -215,6 +224,7 @@ Make visible (2 min)	เปิดให้มองเห็น (2 นาที)
 Make visible (5 min)	เปิดให้มองเห็น (5 นาที)
 Medium	กลาง
 Microphone error	ไมโครโฟนมีข้อผิดพลาด
+Microphone off	ปิดไมโครโฟนแล้ว
 Middle click	คลิกกลาง
 Mini screen	หน้าจอย่อ
 Mini screen needs Android 11+ on the screen	หน้าจอย่อต้องใช้ Android 11+ บนเครื่องหน้าจอ
@@ -246,6 +256,7 @@ No address for this screen	ไม่มีที่อยู่ของหน�
 No assistant found	ไม่พบผู้ช่วย
 No computer connected	ไม่ได้เชื่อมต่อคอมพิวเตอร์
 No internet for recognition. Download the offline language in Google settings	ไม่มีอินเทอร์เน็ตสำหรับการจดจำเสียง ดาวน์โหลดภาษาแบบออฟไลน์ในการตั้งค่า Google
+No internet for recognition. Download the offline language in Google settings or record your own voice	ไม่มีอินเทอร์เน็ตสำหรับการจดจำเสียง ดาวน์โหลดภาษาแบบออฟไลน์ในการตั้งค่า Google หรือบันทึกเสียงของคุณเอง
 No microphone permission	ไม่มีสิทธิ์เข้าถึงไมโครโฟน
 No speech recognition service. Install or enable the Google app	ไม่มีบริการจดจำเสียงพูด ติดตั้งหรือเปิดใช้แอป Google
 None yet. The first remote connects with a code.	ยังไม่มี รีโมตเครื่องแรกจะเชื่อมต่อด้วยรหัส
@@ -254,6 +265,7 @@ Normal	ปกติ
 Not a phone?	ไม่ใช่โทรศัพท์?
 Not connecting?	เชื่อมต่อไม่ได้?
 Not now	ไว้ทีหลัง
+Not recognized — tap Redo and record again	จดจำไม่ได้ — แตะ ทำซ้ำ แล้วบันทึกใหม่
 Not showing up?	ไม่ปรากฏ?
 Nothing	ไม่มี
 Nothing (mode ③ only)	ไม่มี (เฉพาะโหมด ③)
@@ -272,6 +284,7 @@ On the Mac open System Settings → Bluetooth	บน Mac เปิดการ�
 On the TV: Settings → Remotes & Accessories → pair an accessory	บนทีวี: การตั้งค่า → รีโมตและอุปกรณ์เสริม → จับคู่อุปกรณ์เสริม
 On the computer open Bluetooth settings	บนคอมพิวเตอร์ เปิดการตั้งค่า Bluetooth
 On the computer, Mac or TV open Bluetooth settings → “Add device” and pick “{0}”. Or tap the computer below if it was connected before.	บนคอมพิวเตอร์ Mac หรือทีวี ให้เปิดการตั้งค่า Bluetooth → “เพิ่มอุปกรณ์” แล้วเลือก “{0}” หรือแตะคอมพิวเตอร์ด้านล่างหากเคยเชื่อมต่อไว้แล้ว
+On the computer, turn Bluetooth off and on again	บนคอมพิวเตอร์ ให้ปิด Bluetooth แล้วเปิดใหม่
 On the computer: Settings → Bluetooth & devices (Windows 10: Devices) → “Add device” → Bluetooth	บนคอมพิวเตอร์: การตั้งค่า → Bluetooth และอุปกรณ์ (Windows 10: อุปกรณ์) → “เพิ่มอุปกรณ์” → Bluetooth
 On the computer: Settings → Devices → “Add Bluetooth or other device” → Bluetooth (Windows 11: Bluetooth & devices → “Add device”)	บนคอมพิวเตอร์: การตั้งค่า → อุปกรณ์ → “เพิ่ม Bluetooth หรืออุปกรณ์อื่น” → Bluetooth (Windows 11: Bluetooth และอุปกรณ์ → “เพิ่มอุปกรณ์”)
 On the other device open Too-Touch → “Screen”. It shows its name and becomes visible. The screen will ask for a one-time code.	บนอุปกรณ์อีกเครื่อง ให้เปิด Too-Touch → “หน้าจอ” อุปกรณ์จะแสดงชื่อและเปิดให้มองเห็น หน้าจอจะขอรหัสแบบใช้ครั้งเดียว
@@ -314,8 +327,10 @@ Ready	พร้อม
 Recents	แอปล่าสุด
 Recognition error ({0})	ข้อผิดพลาดในการจดจำเสียง ({0})
 Recognition language	ภาษาที่ใช้จดจำเสียง
+Recognized	จดจำได้
 Recognizer busy, try again	ระบบจดจำเสียงไม่ว่าง ลองอีกครั้ง
 Record gestures	บันทึกท่าทางสัมผัส
+Record your voice	บันทึกเสียงของคุณ
 Redo	ทำซ้ำ
 Refresh	รีเฟรช
 Remote	รีโมต
@@ -327,6 +342,8 @@ Remote screen off — volume keys flip the feed	ปิดจอรีโมต �
 Remote screen off: the volume keys flip the feed	ปิดจอรีโมตแล้ว: ปุ่มปรับเสียงเลื่อนฟีด
 Remote volume keys	ปุ่มปรับเสียงของรีโมต
 Remote: voice, text input and your own tiles	รีโมต: เสียงพูด การป้อนข้อความ และการ์ดที่กำหนดเอง
+Remote: ③ Feed, ④ Voice, ① Screen, two fingers, tiles and text input	รีโมต: ③ ฟีด ④ เสียงพูด ① หน้าจอ สองนิ้ว การ์ด และการป้อนข้อความ
+Remove from list	นำออกจากรายการ
 Reopen tab	เปิดแท็บอีกครั้ง
 Reset to default	รีเซ็ตเป็นค่าเริ่มต้น
 Restore	กู้คืนการซื้อ
@@ -336,6 +353,8 @@ Rotate	หมุน
 Rotate the remote upright ↔ sideways. It no longer turns by itself when tilted (same as the ⟳ button by the modes)	หมุนรีโมต แนวตั้ง ↔ แนวนอน รีโมตจะไม่หมุนเองเมื่อเอียงเครื่องอีก (เหมือนปุ่ม ⟳ ข้างโหมด)
 SCREEN	หน้าจอ
 Same as app	เหมือนในแอป
+Say it once more — test	พูดอีกครั้ง — ทดสอบ
+Say the command 3 times. Record where you'll use it — in the same noise	พูดคำสั่ง 3 ครั้ง บันทึกในที่ที่จะใช้งาน — ในเสียงรบกวนแบบเดียวกัน
 Screen	หน้าจอ
 Screen address	ที่อยู่ของหน้าจอ
 Screen center	กลางหน้าจอ
@@ -351,6 +370,7 @@ Scroll speed	ความเร็วการเลื่อน
 Scrolling	การเลื่อน
 Search	ค้นหา
 Search again	ค้นหาอีกครั้ง
+Securing the connection…	กำลังรักษาความปลอดภัยการเชื่อมต่อ…
 Select all	เลือกทั้งหมด
 Send	ส่ง
 Send gesture recording	ส่งบันทึกท่าทางสัมผัส
@@ -373,11 +393,13 @@ Smooth momentum scrolling	การเลื่อนที่ลื่นไห
 So the link doesn't fall asleep with the screen off (Xiaomi: also Autostart and No restrictions)	เพื่อไม่ให้การเชื่อมต่อหลับเมื่อปิดหน้าจอ (Xiaomi: เปิด “เริ่มอัตโนมัติ” และ “ไม่มีข้อจำกัด” ด้วย)
 So the system does not put the link to sleep	เพื่อไม่ให้ระบบพักการเชื่อมต่อ
 Sound	เสียง
+Sounds like “{0}” — better pick another word	ฟังดูเหมือน “{0}” — ควรเลือกคำอื่น
 Source code and issues	ซอร์สโค้ดและการแจ้งปัญหา
 Speak — text goes into the field on the screen	พูด — ข้อความจะไปอยู่ในช่องบนหน้าจอ
 Speak…	พูดได้เลย…
 Speech goes straight to the screen (undo available)	คำพูดจะส่งไปที่หน้าจอทันที (เลิกทำได้)
 Speed	ความเร็ว
+Standard words are understood by the phone's speech recognition. Record your voice — the remote will hear only you, no internet needed	คำมาตรฐานเข้าใจได้ด้วยการจดจำเสียงพูดของโทรศัพท์ บันทึกเสียงของคุณ — รีโมตจะได้ยินเฉพาะคุณ ไม่ต้องใช้อินเทอร์เน็ต
 Starting…	กำลังเริ่ม…
 Strong	แรง
 Swipe down: previous video	ปัดลง: วิดีโอก่อนหน้า
@@ -410,11 +432,14 @@ The accessibility service lets Too-Touch tap and scroll for you: move the cursor
 The address and port are shown on the Screen page (Wi‑Fi line).	ที่อยู่และพอร์ตแสดงอยู่ในหน้า “หน้าจอ” (บรรทัด Wi‑Fi)
 The computer connects by itself as soon as it is on and its Bluetooth works. It usually takes a few seconds.	คอมพิวเตอร์จะเชื่อมต่อเองทันทีที่เปิดเครื่องและ Bluetooth ทำงาน โดยปกติใช้เวลาไม่กี่วินาที
 The computer didn't accept the phone	คอมพิวเตอร์ไม่ยอมรับโทรศัพท์
+The computer is connecting…	คอมพิวเตอร์กำลังเชื่อมต่อ…
 The device didn't answer. Open Too-Touch → “Screen” on it	อุปกรณ์ไม่ตอบสนอง เปิด Too-Touch → “หน้าจอ” บนเครื่องนั้น
 The field does not accept text	ช่องนี้ไม่รับข้อความ
 The field has no Enter action	ช่องนี้ไม่มีการทำงาน Enter
+The microphone is busy or unavailable	ไมโครโฟนไม่ว่างหรือใช้งานไม่ได้
 The phone becomes its Bluetooth mouse and keyboard	โทรศัพท์จะเป็นเมาส์และคีย์บอร์ด Bluetooth ของเครื่องนั้น
 The phone is already paired with “{0}” as a plain phone — the computer won't see a mouse this way.\n1. On the computer, remove this phone from the Bluetooth list: “{1}” and, if present, “Bluetooth LE Device…”.\n2. On the phone, forget “{0}” in Bluetooth settings and come back here.	โทรศัพท์จับคู่กับ “{0}” ไว้แล้วในฐานะโทรศัพท์ธรรมดา แบบนี้คอมพิวเตอร์จะไม่เห็นเป็นเมาส์\n1. บนคอมพิวเตอร์ ลบโทรศัพท์เครื่องนี้ออกจากรายการ Bluetooth: “{1}” และ “Bluetooth LE Device…” หากมี\n2. บนโทรศัพท์ เลิกจับคู่ “{0}” ในการตั้งค่า Bluetooth แล้วกลับมาที่นี่
+The phone with the videos has an old version of Too-Touch, so Feed flips there with a pause. Open Too-Touch on that phone and update it.	โทรศัพท์ที่เปิดวิดีโอใช้ Too-Touch เวอร์ชันเก่า ฟีดจึงเลื่อนช้าเป็นจังหวะ เปิด Too-Touch บนโทรศัพท์เครื่องนั้นแล้วอัปเดต
 The remote keeps the last minute of touches — if a gesture misbehaves, send the recording	รีโมตจะเก็บการสัมผัสในนาทีล่าสุดไว้ — หากท่าทางสัมผัสทำงานผิดพลาด ให้ส่งบันทึกนี้
 The remote now rotates only with the Rotate button	ตอนนี้รีโมตจะหมุนด้วยปุ่ม “หมุน” เท่านั้น
 The remote now rotates only with the ⟳ button	ตอนนี้รีโมตจะหมุนด้วยปุ่ม ⟳ เท่านั้น
@@ -464,10 +489,13 @@ Turn on “Record gestures” first	เปิด “บันทึกท่า�
 Turn the screen off or on	ปิดหรือเปิดหน้าจอ
 Turn the screen off — the volume keys will flip the feed	ปิดหน้าจอ — ปุ่มปรับเสียงจะเลื่อนฟีด
 Two buttons in the top right corner, always visible:\n☀ — the phone's screen as dim as possible (gestures work); again — brightness as before\n👁 — hide everything on the remote: it stays on, gestures, volume and the link work, only ☀ and 👁 remain; tap 👁 to bring it all back\na dot by 👁: amber — reconnecting, red — no link\nlink lost — two long buzzes, back — one short	ปุ่มสองปุ่มที่มุมขวาบน แสดงอยู่เสมอ:\n☀ — หรี่จอโทรศัพท์ให้มืดที่สุด (ท่าทางสัมผัสยังใช้ได้) แตะอีกครั้ง — ความสว่างกลับเป็นเหมือนเดิม\n👁 — ซ่อนทุกอย่างบนรีโมต: จอยังเปิดอยู่ ท่าทางสัมผัส ปุ่มปรับเสียง และการเชื่อมต่อยังทำงาน เหลือเพียง ☀ และ 👁 แตะ 👁 เพื่อแสดงทุกอย่างกลับมา\nจุดข้าง 👁: สีเหลืองอำพัน — กำลังเชื่อมต่อใหม่, สีแดง — ไม่มีการเชื่อมต่อ\nการเชื่อมต่อขาด — สั่นยาวสองครั้ง, กลับมาเชื่อมต่อ — สั่นสั้นหนึ่งครั้ง
+Two fingers are in Pro	สองนิ้วอยู่ใน Pro
 Two phones	โทรศัพท์สองเครื่อง
 Two zones	2 โซน
 Two-finger flick left ←	สองนิ้วปัดซ้าย ←
 Two-finger flick right →	สองนิ้วปัดขวา →
+Two-finger scrolling is in Pro	การเลื่อนด้วยสองนิ้วอยู่ใน Pro
+Two-finger scrolling, media keys and volume	การเลื่อนด้วยสองนิ้ว ปุ่มสื่อ และระดับเสียง
 Two-finger tap	แตะด้วยสองนิ้ว
 Type	พิมพ์
 Type here — the text appears on the screen	พิมพ์ที่นี่ — ข้อความจะปรากฏบนหน้าจอ
@@ -485,7 +513,9 @@ Version available: 	มีเวอร์ชันใหม่:
 Very smooth (slight lag)	ลื่นไหลมาก (หน่วงเล็กน้อย)
 Vibration	การสั่น
 Voice	เสียงพูด
+Voice commands	คำสั่งเสียง
 Voice input needs the microphone	การป้อนข้อมูลด้วยเสียงต้องใช้ไมโครโฟน
+Voice samples stay on this phone only	ตัวอย่างเสียงจะเก็บไว้ในโทรศัพท์เครื่องนี้เท่านั้น
 Vol +	เสียง +
 Vol −	เสียง −
 Volume down	ลดเสียง
@@ -496,8 +526,10 @@ Volume {0} — next video	ปุ่ม{0} — วิดีโอถัดไป
 Waiting for the remote	กำลังรอรีโมต
 Waiting for the touchpad	กำลังรอทัชแพด
 Waiting for “{0}”…	กำลังรอ “{0}”…
+Wake the computer and check that its Bluetooth is on	ปลุกคอมพิวเตอร์และตรวจสอบว่าเปิด Bluetooth อยู่
 What is this device?	อุปกรณ์นี้จะใช้เป็นอะไร
 What it reads	ข้อมูลที่แอปอ่าน
+What to do on the screen	จะทำอะไรบนหน้าจอ
 What will this phone do?	โทรศัพท์เครื่องนี้จะทำอะไร?
 Where to scroll	ตำแหน่งที่เลื่อน
 Window overview	ภาพรวมหน้าต่าง
@@ -508,17 +540,21 @@ Wrong code. A new code is on the screen	รหัสไม่ถูกต้อ�
 Xiaomi/Redmi/POCO may stop apps in the background. To keep the screen ready:\n• Security → Permissions → Autostart → Too-Touch — on;\n• Settings → Apps → Too-Touch → Battery saver → No restrictions;\n• In Recents, pull the Too-Touch card down and lock it.	Xiaomi/Redmi/POCO อาจหยุดแอปที่ทำงานอยู่เบื้องหลัง เพื่อให้หน้าจอพร้อมใช้งานอยู่เสมอ:\n• ความปลอดภัย → การอนุญาต → เริ่มอัตโนมัติ → Too-Touch — เปิด;\n• การตั้งค่า → แอป → Too-Touch → ตัวประหยัดแบตเตอรี่ → ไม่มีข้อจำกัด;\n• ในหน้าแอปล่าสุด ให้ดึงการ์ด Too-Touch ลงแล้วล็อกไว้
 Xiaomi: autostart	Xiaomi: เริ่มอัตโนมัติ
 You have the latest version	คุณใช้เวอร์ชันล่าสุดแล้ว
+Your computers	คอมพิวเตอร์ของคุณ
 Your phone as a Bluetooth trackpad and keyboard	ใช้โทรศัพท์เป็นแทร็กแพดและแป้นพิมพ์ Bluetooth
 Your phone as a Bluetooth trackpad and keyboard for a computer, Mac or TV	ใช้โทรศัพท์เป็นแทร็กแพดและแป้นพิมพ์ Bluetooth สำหรับคอมพิวเตอร์ Mac หรือทีวี
 Your phone becomes a trackpad and keyboard for a computer, Mac or TV. Nothing to install there.	โทรศัพท์ของคุณจะเป็นแทร็กแพดและแป้นพิมพ์สำหรับคอมพิวเตอร์ Mac หรือทีวี ไม่ต้องติดตั้งอะไรบนเครื่องนั้น
 Your trial has ended — the basics stay free.	ช่วงทดลองใช้สิ้นสุดแล้ว ฟีเจอร์พื้นฐานยังคงฟรี
+Your voice is recorded — the remote hears only recorded words, no internet needed	บันทึกเสียงของคุณแล้ว — รีโมตจะได้ยินเฉพาะคำที่บันทึกไว้ ไม่ต้องใช้อินเทอร์เน็ต
 a picture of the screen, only while Mini screen is on;	ภาพของหน้าจอ เฉพาะตอนที่เปิด “หน้าจอย่อ” อยู่;
 auto	อัตโนมัติ
 battery {0}%	แบตเตอรี่ {0}%
 charging	กำลังชาร์จ
 checking…	กำลังตรวจสอบ…
+classic Bluetooth	Bluetooth แบบคลาสสิก
 down	ลดเสียง
 flipped while the screen was off: {0}	เลื่อนไปขณะปิดหน้าจอ: {0}
+just now	เมื่อสักครู่
 link {0} ms	เชื่อมต่อ {0} มิลลิวินาที
 macOS, Windows, Linux and TV profiles — your own action for each gesture	โปรไฟล์ macOS, Windows, Linux และทีวี — กำหนดการทำงานของแต่ละท่าทางสัมผัสได้เอง
 ms	ms
@@ -527,8 +563,12 @@ on-screen labels, to check that a swipe worked — this stays on this device.	�
 reports/s {0} · ack {1} ms · retries {2}	รายงาน/วินาที {0} · ตอบกลับ {1} มิลลิวินาที · ส่งซ้ำ {2}
 the list of installed apps, so you can open them from the remote;	รายการแอปที่ติดตั้ง เพื่อให้เปิดแอปจากรีโมตได้;
 the text in the field you are typing in, so you can type from the remote (never passwords);	ข้อความในช่องที่คุณกำลังพิมพ์ เพื่อให้พิมพ์จากรีโมตได้ (ไม่อ่านรหัสผ่าน);
+today, {0}	วันนี้ {0}
 up	เพิ่มเสียง
+voice not recorded	ยังไม่ได้บันทึกเสียง
+voice recorded	บันทึกเสียงแล้ว
 word	คำ
+yesterday, {0}	เมื่อวาน {0}
 {0} defaults	ค่าเริ่มต้นของ {0}
 {0} fingers {1}	{0} นิ้ว {1}
 {0} min	{0} นาที
@@ -538,18 +578,6 @@ word	คำ
 ① Screen — the pad is the screen\na touch lands where you touch\nswipe — scroll · tap — click · double tap — like\nhold — the finger stays down · hold and slide — drag\n	① หน้าจอ — แพดคือหน้าจอ\nแตะตรงไหน ก็แตะตรงนั้นบนหน้าจอ\nปัด — เลื่อน · แตะ — คลิก · แตะสองครั้ง — ถูกใจ\nค้างนิ้วไว้ — นิ้วค้างอยู่บนหน้าจอ · ค้างแล้วเลื่อน — ลาก\n
 ② Mouse\n1 finger — cursor · double tap — click\ntriple tap — double click (like)\nhold — long press\ndouble tap & drag — drag\n	② เมาส์\n1 นิ้ว — เคอร์เซอร์ · แตะสองครั้ง — คลิก\nแตะสามครั้ง — ดับเบิลคลิก (ถูกใจ)\nค้างนิ้วไว้ — กดค้าง\nแตะสองครั้งแล้วลาก — ลาก\n
 ③ Feed\nany swipe up — next video, down — previous\n(short, long, slow, from the edge — doesn't matter)\nsideways — profile / back · tap — pause · double tap — like\nfinger still — 2× speed · the “×2” tile holds for you\nthe remote's volume keys flip too\nturn the remote's screen off — the volume keys still flip (any mode)\n⟳ — rotate the remote (it doesn't turn by itself) · 👁 — hide everything on the remote's screen	③ ฟีด\nปัดขึ้นแบบใดก็ได้ — วิดีโอถัดไป, ปัดลง — ก่อนหน้า\n(สั้น ยาว ช้า หรือจากขอบจอ — ได้ทั้งหมด)\nปัดด้านข้าง — โปรไฟล์ / กลับ · แตะ — หยุดชั่วคราว · แตะสองครั้ง — ถูกใจ\nค้างนิ้วนิ่งๆ — ความเร็ว 2× · การ์ด “×2” ค้างนิ้วไว้ให้แทนคุณ\nปุ่มปรับเสียงของรีโมตก็เลื่อนฟีดได้\nปิดจอรีโมต — ปุ่มปรับเสียงยังเลื่อนฟีดได้ (ทุกโหมด)\n⟳ — หมุนรีโมต (รีโมตไม่หมุนเอง) · 👁 — ซ่อนทุกอย่างบนจอรีโมต
+④ Voice\nsay “down” — next video, “up” — previous\n“left”, “right”, “enter” (pause), “back”\n✎ — your own commands: word, action and your voice (3 times)\nyour voice recorded — the remote hears only you, no internet needed\nthe mic listens while the tab is open and the remote's screen is on (hidden 👁 too)\nfinger on the panel — commands wait; touches work as in ③ Feed	④ เสียงพูด\nพูด “ลง” — วิดีโอถัดไป “ขึ้น” — ก่อนหน้า\n“ซ้าย” “ขวา” “ตกลง” (หยุดชั่วคราว) “กลับ”\n✎ — คำสั่งของคุณเอง: คำ การกระทำ และเสียงของคุณ (3 ครั้ง)\nบันทึกเสียงแล้ว — รีโมตได้ยินเฉพาะคุณ ไม่ต้องใช้อินเทอร์เน็ต\nไมโครโฟนฟังขณะที่แท็บเปิดอยู่และหน้าจอรีโมตเปิดอยู่ (รวมถึงตอนซ่อน 👁)\nนิ้วอยู่บนแผง — คำสั่งรอก่อน การแตะทำงานเหมือนใน ③ ฟีด
 ◫ Two zones: screen left, mouse right	◫ 2 โซน: หน้าจอซ้าย เมาส์ขวา
 ☀ dims the other phone (the controlled one), not this one	☀ หรี่จอของโทรศัพท์อีกเครื่อง (เครื่องที่ถูกควบคุม) ไม่ใช่เครื่องนี้
-Almost ready…	ใกล้เสร็จแล้ว…
-Connected to “{0}”	เชื่อมต่อกับ “{0}” แล้ว
-Getting the phone ready…	กำลังเตรียมโทรศัพท์…
-On the computer, turn Bluetooth off and on again	บนคอมพิวเตอร์ ให้ปิด Bluetooth แล้วเปิดใหม่
-Remove from list	นำออกจากรายการ
-Securing the connection…	กำลังรักษาความปลอดภัยการเชื่อมต่อ…
-The computer is connecting…	คอมพิวเตอร์กำลังเชื่อมต่อ…
-Wake the computer and check that its Bluetooth is on	ปลุกคอมพิวเตอร์และตรวจสอบว่าเปิด Bluetooth อยู่
-Your computers	คอมพิวเตอร์ของคุณ
-classic Bluetooth	Bluetooth แบบคลาสสิก
-just now	เมื่อสักครู่
-today, {0}	วันนี้ {0}
-yesterday, {0}	เมื่อวาน {0}

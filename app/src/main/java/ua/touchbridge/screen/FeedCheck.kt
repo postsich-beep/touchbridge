@@ -21,9 +21,11 @@ import android.view.accessibility.AccessibilityNodeInfo
  * вперёд/назад» — касания тут вообще ни при чём), а если она так не умеет — второй свайп из другого места
  * (с середины экрана, медленнее).
  *
- * 1.8: «что на экране до шага» — снимок, прочитанный в фоне, пока лента стояла (после прошлого шага и раз
- * в 1,5 с, пока лентой пользуются). Обход дерева — десятки и сотни мс; раньше он шёл перед каждым свайпом,
- * и свайп ждал. Снимок годится, пока экран не трогали (gen не менялся) и он не старше SNAP_MAX_AGE.
+ * 1.8.1: «что на экране до шага» — снимок, прочитанный в фоне после прошлого шага, когда лента встала.
+ * Перед свайпом экран не читается никогда: обход дерева — сотни мс, и каждый узел отвечает главный поток
+ * TikTok — он в это время не листает (жалоба 07.12: «свайп — пауза — листание»; двумя пальцами в ② —
+ * быстро, там чтения нет). Нет свежего снимка — шаг идёт без проверки. Чтение в фоне обрывается, как только
+ * пошёл новый шаг или пульт тронул экран. Снимок годится, пока экран не трогали (gen) и не старше SNAP_MAX_AGE.
  * Снимок и всё вокруг него — только из главного потока; signature() можно звать из любого.
  */
 class FeedCheck(private val svc: AccessibilityService) {
@@ -40,9 +42,14 @@ class FeedCheck(private val svc: AccessibilityService) {
     /** Скроллы раньше этого (uptime) не считаются: это хвост анимации прошлого шага. До arm() — никакие. */
     private var countFrom = Long.MAX_VALUE
 
+    private var pagerLogs = 0
+
+    /** До этого (uptime) скроллы — докрутка нашего шага: снимок из-за них не сбрасываем. */
+    private var tailUntil = 0L
+
     fun begin() { watching = true; sawScroll = false; countFrom = Long.MAX_VALUE }
     /** Свайп шага отпущен: дальше скролл ленты — от него (а не докрутка предыдущего шага серии). */
-    fun arm(from: Long) { countFrom = from }
+    fun arm(from: Long) { countFrom = from; tailUntil = from + TAIL_MS }
     fun end() { watching = false }
 
     // ---- снимок «что на экране» до шага (главный поток)
@@ -50,10 +57,24 @@ class FeedCheck(private val svc: AccessibilityService) {
     private var snapAt = 0L
     private var snapGen = -1
     /** Меняется, когда картинка могла смениться: шаг, касание с пульта, другое приложение на экране. */
-    private var gen = 0
+    @Volatile private var gen = 0
     private var reading = false
     /** Приложение ленты (по последней прочитанной подписи): снимки в фоне читаются, только пока оно на экране. */
     private var feedPkg: String? = null
+
+    // ---- «рамка» приложения: надписи, общие у разных видео (вкладки, кнопки). Учится на шагах, где лента сдвинулась
+    private val chrome = HashSet<String>()
+    /** Подпись до шага, который сдвинул ленту (по скроллу): с первым снимком после него — выучить «рамку». */
+    var learnFrom: String? = null
+
+    fun learnChrome(before: String?, after: String?) {
+        if (before == null || after == null || before == after) return
+        if (chrome.size > 200) chrome.clear()
+        chrome.addAll(FeedText.texts(before) intersect FeedText.texts(after))
+    }
+
+    /** Подписи совпали, и в них есть надписи самого видео (не только «рамка»): «не сдвинулась» — правда. */
+    fun sureSame(before: String?, after: String?): Boolean = FeedText.sureSame(before, after, chrome)
 
     /** Текущее «поколение» картинки — запомнить перед чтением экрана, сверить после. */
     val generation: Int get() = gen
@@ -82,7 +103,7 @@ class FeedCheck(private val svc: AccessibilityService) {
 
     /**
      * Прочитать снимок в фоне. g — поколение картинки, когда чтение заказали: с тех пор картинка менялась —
-     * не читать; поменялась, пока читали, — выбросить. ok() — можно ли сейчас (не идёт ли шаг).
+     * не читать; поменялась, пока читали, — чтение обрывается. ok() — можно ли сейчас (не идёт ли шаг).
      */
     fun snapNow(bg: Handler?, main: Handler, w: Int, h: Int, g: Int, ok: () -> Boolean) {
         if (bg == null || reading || g != gen || !ok()) return
@@ -90,10 +111,14 @@ class FeedCheck(private val svc: AccessibilityService) {
         val t = SystemClock.uptimeMillis()
         val only = feedPkg
         val posted = bg.post {
-            val s = try { signature(w, h, only) } catch (_: Exception) { null }
+            val s = try { signature(w, h, only) { gen != g } } catch (_: Exception) { null }
             main.post {
                 reading = false
-                if (s != null && g == gen && ok()) { snap = s; snapAt = t; snapGen = g }
+                if (s != null && g == gen && ok()) {
+                    snap = s; snapAt = t; snapGen = g; notePkg(s)
+                    learnFrom?.let { learnChrome(it, s) }
+                }
+                learnFrom = null
             }
         }
         if (!posted) reading = false
@@ -109,11 +134,23 @@ class FeedCheck(private val svc: AccessibilityService) {
     fun onEvent(e: AccessibilityEvent, screenH: Int) {
         if (e.eventType != AccessibilityEvent.TYPE_VIEW_SCROLLED) return
         if (!watching) {
-            // лента поехала без шага (сама или от пальца на этом телефоне) — снимок «до шага» уже не тот
-            if (snap != null && e.packageName?.toString() == feedPkg && (Build.VERSION.SDK_INT < 28 || e.scrollDeltaY != 0)) invalidateSnap()
+            // лента поехала без шага (сама или от пальца на этом телефоне) — снимок «до шага» уже не тот. Любой
+            // скролл приложения ленты, со сдвигом или без (вертикальная лента бывает повёрнутой горизонтальной):
+            // лишний сброс стоит только проверки, пропущенный — лишнего шага
+            if (e.eventTime > tailUntil && e.packageName?.toString() == feedPkg) invalidateSnap()
             return
         }
         if (e.eventTime < countFrom) return
+        // уже знаем, что лента поехала: e.source — запрос в чужое приложение, лишний раз не нужен
+        if (sawScroll) return
+        // первые события прокрутки после шагов — в журнал (поля самого события, без запросов к приложению):
+        // по ним видно, как устроена лента (номер видео в событии или только сдвиг) — для проверки без чтения экрана
+        if (pagerLogs < 3) {
+            pagerLogs++
+            ua.touchbridge.core.Events.log("feed", "scroll event", "pkg" to e.packageName, "cls" to e.className,
+                "from" to e.fromIndex, "to" to e.toIndex, "count" to e.itemCount, "sy" to e.scrollY,
+                "dy" to (if (Build.VERSION.SDK_INT >= 28) e.scrollDeltaY else null))
+        }
         if (Build.VERSION.SDK_INT >= 28 && e.scrollDeltaY == 0) return
         val src = try { e.source } catch (_: Exception) { null } ?: return
         val r = Rect()
@@ -128,28 +165,33 @@ class FeedCheck(private val svc: AccessibilityService) {
     /**
      * «Что на экране»: видимые надписи без цифр. null — прочитать нельзя (тогда шаг не перепроверяем).
      * onlyPkg — читать, только если на экране это приложение (снимки в фоне не читают чужие приложения).
+     * stop() — бросить чтение (пошёл шаг): каждый узел — запрос в главный поток чужого приложения.
      */
-    fun signature(screenW: Int, screenH: Int, onlyPkg: String? = null): String? {
+    fun signature(screenW: Int, screenH: Int, onlyPkg: String? = null, stop: () -> Boolean = { false }): String? {
         val root = try { svc.rootInActiveWindow } catch (_: Exception) { null } ?: return null
         if (onlyPkg != null && root.packageName?.toString() != onlyPkg) return null
         val out = java.util.TreeSet<String>()
         val r = Rect()
         var n = 0
+        var stopped = false
         fun walk(node: AccessibilityNodeInfo?, depth: Int) {
-            if (node == null || n > MAX_NODES || depth > 40) return
+            if (node == null || stopped || n > MAX_NODES || depth > 40) return
+            if (stop()) { stopped = true; return }
             n++
             try {
-                if (node.isVisibleToUser) {
-                    node.getBoundsInScreen(r)
-                    if (r.bottom > 0 && r.top < screenH && r.right > 0 && r.left < screenW) {
-                        FeedText.norm(node.text)?.let { out.add(it) }
-                        FeedText.norm(node.contentDescription)?.let { out.add(it) }
-                    }
+                // невидимое (соседние видео ленты за краем экрана) не обходим: меньше запросов к TikTok,
+                // и лимит узлов не съедают чужие страницы
+                if (!node.isVisibleToUser) return
+                node.getBoundsInScreen(r)
+                if (r.bottom > 0 && r.top < screenH && r.right > 0 && r.left < screenW) {
+                    FeedText.norm(node.text)?.let { out.add(it) }
+                    FeedText.norm(node.contentDescription)?.let { out.add(it) }
                 }
                 for (i in 0 until node.childCount) walk(node.getChild(i), depth + 1)
             } catch (_: Exception) {}
         }
         walk(root, 0)
+        if (stopped) return null
         return FeedText.join(root.packageName?.toString(), out)
     }
 
@@ -187,8 +229,13 @@ class FeedCheck(private val svc: AccessibilityService) {
 
     companion object {
         private const val MAX_NODES = 600
-        /** Снимок старше этого «до шага» не годится (обновляется раз в 1,5 с, пока лентой пользуются). */
-        private const val SNAP_MAX_AGE = 2600L
+        /**
+         * Снимок старше этого «до шага» не годится. Читается после шага (через 0,9 и 4 с), а видео смотрят дольше;
+         * лента поехала без шага, пульт тронул экран, открылось другое приложение — снимок сброшен и так.
+         */
+        private const val SNAP_MAX_AGE = 120_000L
+        /** Докрутка ленты после свайпа шага — не «лента поехала сама». */
+        private const val TAIL_MS = 1200L
     }
 }
 
@@ -206,8 +253,24 @@ object FeedText {
 
     fun join(pkg: String?, texts: Collection<String>): String? {
         if (texts.isEmpty()) return null
-        return (pkg ?: "") + "|" + texts.sorted().take(60).joinToString("|")
+        // без обрезки: первые 60 по алфавиту могли совпасть у двух разных видео — «не сдвинулась» и лишний шаг
+        return (pkg ?: "") + "|" + texts.sorted().joinToString("|")
     }
+
+    /** Надписи подписи (без пакета). */
+    fun texts(sig: String?): Set<String> {
+        if (sig == null) return emptySet()
+        val i = sig.indexOf('|')
+        if (i < 0) return emptySet()
+        return sig.substring(i + 1).split('|').filter { it.isNotEmpty() }.toSet()
+    }
+
+    /**
+     * Подписи одинаковы, и в них не меньше minOwn надписей не из «рамки» приложения: это точно то же видео.
+     * Иначе (пустой «чистый» режим, на экране одни вкладки) одинаковые подписи у разных видео — не довод.
+     */
+    fun sureSame(before: String?, after: String?, chrome: Set<String>, minOwn: Int = 3): Boolean =
+        before != null && before == after && (texts(after) - chrome).size >= minOwn
 
     /** Лента сдвинулась: был скролл, или подписи не прочитать, или они сменились. */
     fun moved(before: String?, after: String?, sawScroll: Boolean): Boolean =

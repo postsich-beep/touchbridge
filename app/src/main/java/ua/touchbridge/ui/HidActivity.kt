@@ -129,12 +129,15 @@ class HidActivity : Base(), Hid.Listener, HidTrack.Ui {
         key("keyboard", tr("Напечатать текст", "Надрукувати текст", "Type text")) { typeDialog() }
         key("mic", tr("Диктовать", "Диктувати", "Dictate")) { dictate() }
         key("keys", tr("Клавиши", "Клавіші", "Keys")) { keysSheet() }
-        key("play", tr("Пауза / воспроизведение", "Пауза / відтворення", "Play / pause")) { track?.perform(Computer.A.PLAY_PAUSE) }
-        key("vol_down", tr("Тише", "Тихіше", "Volume down")) { track?.perform(Computer.A.VOL_DOWN) }
-        key("vol_up", tr("Громче", "Гучніше", "Volume up")) { track?.perform(Computer.A.VOL_UP) }
+        // пауза и громкость — Pro (решение 08.12)
+        key("play", tr("Пауза / воспроизведение", "Пауза / відтворення", "Play / pause")) { if (ProGate.check(this, FreePro.F.MEDIA_KEYS)) track?.perform(Computer.A.PLAY_PAUSE) }
+        key("vol_down", tr("Тише", "Тихіше", "Volume down")) { if (ProGate.check(this, FreePro.F.MEDIA_KEYS)) track?.perform(Computer.A.VOL_DOWN) }
+        key("vol_up", tr("Громче", "Гучніше", "Volume up")) { if (ProGate.check(this, FreePro.F.MEDIA_KEYS)) track?.perform(Computer.A.VOL_UP) }
         root.addView(keys)
         keysRow = keys
-        proKeys = listOf(keys.getChildAt(0) to FreePro.F.TYPE_TEXT, keys.getChildAt(1) to FreePro.F.DICTATION)
+        proKeys = listOf(keys.getChildAt(0) to FreePro.F.TYPE_TEXT, keys.getChildAt(1) to FreePro.F.DICTATION,
+            keys.getChildAt(2) to FreePro.F.BASIC_KEYS, keys.getChildAt(3) to FreePro.F.MEDIA_KEYS,
+            keys.getChildAt(4) to FreePro.F.MEDIA_KEYS, keys.getChildAt(5) to FreePro.F.MEDIA_KEYS)
         mark = LogoView(this).apply { mode = LogoView.Mode.SEARCH }
         setContentView(root)
 
@@ -263,6 +266,7 @@ class HidActivity : Base(), Hid.Listener, HidTrack.Ui {
         engine.momentum = FreePro.compMomentum(pro, prefs.compMomentum)
         engine.longPressRight = prefs.compLongRight
         engine.threeDrag = FreePro.compThreeDrag(pro, prefs.compThreeDrag)
+        engine.scrollOn = FreePro.allowed(FreePro.F.SCROLL, pro)
         for ((v, f) in proKeys) ProGate.mark(v, !FreePro.allowed(f, pro))
         val t = track ?: return
         val os = currentOs()
@@ -739,8 +743,11 @@ class HidActivity : Base(), Hid.Listener, HidTrack.Ui {
         // подсказка, а не напоминание: не чаще раза в 2 минуты
         if (now - proHintAt < 120_000) return
         proHintAt = now
-        surface.flash(if (what == TrackEngine.PRO_PINCH) tr("Масштаб щипком — в Pro", "Масштаб щипком — у Pro", "Pinch to zoom is in Pro")
-        else tr("Жесты 3 и 4 пальцами — в Pro", "Жести 3 і 4 пальцями — у Pro", "3- and 4-finger gestures are in Pro"))
+        surface.flash(when (what) {
+            TrackEngine.PRO_PINCH -> tr("Масштаб щипком — в Pro", "Масштаб щипком — у Pro", "Pinch to zoom is in Pro")
+            TrackEngine.PRO_SCROLL -> tr("Прокрутка двумя пальцами — в Pro", "Прокрутка двома пальцями — у Pro", "Two-finger scrolling is in Pro")
+            else -> tr("Жесты 3 и 4 пальцами — в Pro", "Жести 3 і 4 пальцями — у Pro", "3- and 4-finger gestures are in Pro")
+        })
     }
 
     override fun haptic(kind: Int) {
@@ -865,7 +872,8 @@ class HidActivity : Base(), Hid.Listener, HidTrack.Ui {
     }
 
     override fun onKeyDown(keyCode: Int, event: KeyEvent): Boolean {
-        if (hid?.host != null && prefs.volumeKeys) when (keyCode) {
+        // кнопки громкости телефона — громкость компьютера (Pro); без Pro — обычная громкость телефона
+        if (hid?.host != null && prefs.volumeKeys && ProGate.allowed(FreePro.F.MEDIA_KEYS)) when (keyCode) {
             KeyEvent.KEYCODE_VOLUME_UP -> { track?.perform(Computer.A.VOL_UP); return true }
             KeyEvent.KEYCODE_VOLUME_DOWN -> { track?.perform(Computer.A.VOL_DOWN); return true }
         }

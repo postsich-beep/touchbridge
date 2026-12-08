@@ -13,7 +13,7 @@ import ua.touchbridge.core.tr
 import kotlin.math.hypot
 
 /**
- * Постоянный переключатель пульта: режимы ① Экран, ② Мышь, ③ Лента и (горизонтально) ◫ две зоны, а за
+ * Постоянный переключатель пульта: режимы ① Экран, ② Мышь, ③ Лента, ④ Голос (1.9) и (горизонтально) ◫ две зоны, а за
  * небольшим зазором — кнопка-действие без круга ⟳ «Поворот» (👁 и ☀ с 1.1.11 — в правом верхнем углу).
  * Не плитка: его нельзя случайно убрать в редакторе. Вертикально — ряд под панелью, горизонтально —
  * колонка у левого края, под большим пальцем; подписи есть в обоих положениях. Активный режим — залитый
@@ -42,6 +42,9 @@ class ModeSwitchView(ctx: Context) : View(ctx) {
     var onPick: ((String) -> Unit)? = null
     /** Можно ли сейчас нажать «показать» в скрытом режиме (не когда палец на поверхности). */
     var canReveal: () -> Boolean = { true }
+    /** Режим только в Pro (08.12): кружок приглушён, рядом метка «Pro»; нажатие всё равно уходит в onPick. */
+    var isLocked: (String) -> Boolean = { false }
+    private val proBadge by lazy { ProBadge(context, C.BG) }
 
     private val d = resources.displayMetrics.density
     private val stroke = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE; strokeWidth = 1.4f * d }
@@ -134,20 +137,22 @@ class ModeSwitchView(ctx: Context) : View(ctx) {
                     stroke.color = C.DIM; stroke.alpha = (200 * dim).toInt()
                     c.drawCircle(cx, cy, radius, stroke)
                 }
+                val locked = !on && isLocked(it.id)
                 val ic = it.icon
                 if (ic != null) {
                     val dr = icon(ic)
                     dr.color = if (on) C.BG else C.TEXT
-                    dr.alpha = (255 * dim).toInt()
+                    dr.alpha = ((if (locked) 128 else 255) * dim).toInt()
                     val h = radius * 0.62f
                     dr.setBounds((cx - h).toInt(), (cy - h).toInt(), (cx + h).toInt(), (cy + h).toInt())
                     dr.draw(c)
                 } else {
                     mark.textSize = (if (it.mark.length > 1) 12f else if (vertical) 15f else 17f) * d
                     mark.color = if (on) C.BG else C.TEXT
-                    mark.alpha = (255 * dim).toInt()
+                    mark.alpha = ((if (locked) 128 else 255) * dim).toInt()
                     c.drawText(it.mark, cx, cy + mark.textSize * 0.36f, mark)
                 }
+                if (locked) proBadge.draw(c, cx + radius * 0.85f, cy - radius * 0.85f, (255 * dim).toInt())
             }
             if (withLabels) {
                 // подпись — наименьший размер шкалы (11) и с крупным шрифтом системы, но не выше 13 dp: над ней круг
@@ -227,6 +232,7 @@ class ModeSwitchView(ctx: Context) : View(ctx) {
                 Item("touch", "1", tr("Экран", "Екран", "Screen")),
                 Item("mouse", "2", tr("Мышь", "Миша", "Mouse")),
                 Item("feed", "3", tr("Лента", "Стрічка", "Feed")),
+                Item("voice", "4", tr("Голос", "Голос", "Voice")),
             )
             if (withZones) l.add(Item("zones", "", tr("2 зоны", "2 зони", "2 zones"), icon = "split"))
             l.add(Item(ROTATE, "⟳", tr("Поворот", "Поворот", "Rotate"), icon = "rotate", action = true))
