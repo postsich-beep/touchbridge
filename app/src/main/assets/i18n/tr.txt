@@ -337,6 +337,8 @@ Remote	Kumanda
 Remote Back key	Kumandanın Geri tuşu
 Remote connected	Kumanda bağlandı
 Remote connected · {0}	Kumanda bağlı · {0}
+Remote or computer trackpad	Kumanda veya bilgisayar için izleme paneli
+Remote or screen	Kumanda veya ekran
 Remote rotation	Kumanda yönü
 Remote screen off — volume keys flip the feed	Kumanda ekranı kapalı — ses tuşları akışı kaydırır
 Remote screen off: the volume keys flip the feed	Kumanda ekranı kapalı: ses tuşları akışı kaydırır
@@ -452,6 +454,7 @@ This device becomes a touchpad and remote in your hand.	Bu cihaz elinizde dokunm
 This device is not in Screen role	Bu cihaz “Ekran” rolünde değil
 This device will be controlled. Place it where it's easy to watch.	Bu cihaz kontrol edilecek. Rahatça izleyebileceğiniz bir yere koyun.
 This isn't a Too-Touch screen, or it is closed right now	Bu bir Too-Touch ekranı değil veya şu anda kapalı
+This phone	Bu telefon
 This phone does not support Bluetooth mouse mode ({0})	Bu telefon Bluetooth fare modunu desteklemiyor ({0})
 This phone will be controlled	Bu telefon kontrol edilecek
 This phone's Back = Back on the screen	Bu telefonun Geri tuşu = ekrandaki Geri

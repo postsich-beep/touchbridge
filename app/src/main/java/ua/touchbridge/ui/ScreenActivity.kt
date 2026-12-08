@@ -28,6 +28,7 @@ import ua.touchbridge.ui.Ui.add
  */
 class ScreenActivity : Base() {
     private lateinit var logo: LogoView
+    private lateinit var roleBar: RoleBar
     private lateinit var statusTitle: TextView
     private lateinit var statusSub: TextView
     private lateinit var codeText: TextView
@@ -48,17 +49,19 @@ class ScreenActivity : Base() {
             askedDiscoverable = it.getBoolean("askedDiscoverable")
         }
         val col = Ui.column(this)
+        // в самом верху — кто этот телефон и «Сменить роль» (08.12: раньше смена роли была внизу списка)
+        roleBar = RoleBar(this, "screen")
+        col.add(roleBar.view)
         val head = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
         logo = LogoView(this)
-        head.addView(logo, LinearLayout.LayoutParams(dpi(84f), dpi(84f)))
+        head.addView(logo, LinearLayout.LayoutParams(dpi(72f), dpi(72f)))
         val ht = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(dpi(14f), 0, 0, 0) }
-        ht.addView(Ui.title(this, tr("Экран", "Екран", "Screen")))
+        // состояние («Подключено», «Жду пульт»…) — в плитке роли сверху; здесь — подробность (кто, как, что сделать)
         statusTitle = Ui.text(this, "", 16f, C.TEXT, Ui.bold)
-        statusSub = Ui.text(this, "", 13f, C.DIM)
-        ht.addView(statusTitle)
+        statusSub = Ui.text(this, "", 15f, C.TEXT)
         ht.addView(statusSub)
         head.addView(ht, Ui.lp(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
-        col.add(head)
+        col.add(head, 14f)
         col.add(updateBanner(), 12f)
 
         codeText = Ui.text(this, "", 48f, C.TEXT, Ui.bold).apply {
@@ -85,9 +88,6 @@ class ScreenActivity : Base() {
 
         col.add(sectionTitle(tr("Ещё", "Ще", "More")), 8f)
         col.add(Ui.row(this, "settings", tr("Настройки", "Налаштування", "Settings")) { startActivity(Intent(this, SettingsActivity::class.java)) })
-        col.add(Ui.row(this, "pad", tr("Сменить роль", "Змінити роль", "Change role")) {
-            startActivity(Intent(this, MainActivity::class.java).putExtra(MainActivity.EXTRA_CHOOSE, true))
-        })
         col.add(Ui.row(this, "help", tr("Как пользоваться", "Як користуватися", "How to use")) { info("Too-Touch", Help.howItWorks) })
         col.add(footer())
         setContentView(Ui.scroll(this, col))
@@ -176,6 +176,7 @@ class ScreenActivity : Base() {
                 statusSub.text = tr("Имя для поиска: ", "Ім'я для пошуку: ", "Name in search: ") + Bt.myName(this)
             }
         }
+        roleBar.status(statusTitle.text)
         codeText.visibility = if (s.code != null) View.VISIBLE else View.GONE
         codeText.text = s.code?.let { Crypto.pretty(it) } ?: ""
         if (s.code != null) { fitCode(); codeText.post { fitCode() } }

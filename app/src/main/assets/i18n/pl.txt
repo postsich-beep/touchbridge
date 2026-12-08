@@ -337,6 +337,8 @@ Remote	Pilot
 Remote Back key	Przycisk Wstecz pilota
 Remote connected	Pilot połączony
 Remote connected · {0}	Pilot połączony · {0}
+Remote or computer trackpad	Pilot lub gładzik do komputera
+Remote or screen	Pilot lub ekran
 Remote rotation	Obracanie pilota
 Remote screen off — volume keys flip the feed	Ekran pilota wyłączony — przyciski głośności przewijają feed
 Remote screen off: the volume keys flip the feed	Ekran pilota wyłączony: przyciski głośności przewijają feed
@@ -452,6 +454,7 @@ This device becomes a touchpad and remote in your hand.	To urządzenie stanie si
 This device is not in Screen role	To urządzenie nie ma roli „Ekran”
 This device will be controlled. Place it where it's easy to watch.	To urządzenie będzie sterowane. Postaw je tam, gdzie dobrze je widać.
 This isn't a Too-Touch screen, or it is closed right now	To nie jest ekran Too-Touch albo jest teraz zamknięty
+This phone	Ten telefon
 This phone does not support Bluetooth mouse mode ({0})	Ten telefon nie obsługuje trybu myszy Bluetooth ({0})
 This phone will be controlled	Tym telefonem będzie się sterować
 This phone's Back = Back on the screen	Wstecz na tym telefonie = Wstecz na ekranie

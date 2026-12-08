@@ -1047,15 +1047,16 @@ class PadActivity : Base() {
 
     private fun showSearch(error: String? = null) {
         val col = Ui.column(this)
+        // в самом верху — кто этот телефон и «Сменить роль» (08.12)
+        col.add(RoleBar(this, "pad").apply { status(tr("Ищу экраны поблизости…", "Шукаю екрани поблизу…", "Looking for screens nearby…")) }.view)
         val head = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
         val logo = LogoView(this).apply { mode = LogoView.Mode.SEARCH }
         searchLogo = logo
-        head.addView(logo, LinearLayout.LayoutParams(dpi(76f), dpi(76f)))
+        head.addView(logo, LinearLayout.LayoutParams(dpi(64f), dpi(64f)))
         val ht = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(dpi(14f), 0, 0, 0) }
-        ht.addView(Ui.title(this, tr("Пульт", "Пульт", "Remote")))
-        ht.addView(Ui.caption(this, tr("Найдите экран для управления", "Знайдіть екран для керування", "Find a screen to control")))
+        ht.addView(Ui.text(this, tr("Найдите экран для управления", "Знайдіть екран для керування", "Find a screen to control"), 16f, C.TEXT, Ui.bold))
         head.addView(ht, Ui.lp(0, -2, 1f))
-        col.add(head)
+        col.add(head, 14f)
         col.add(updateBanner(), 12f)
         if (error != null) col.add(Ui.text(this, error, 14f, C.WARN).apply {
             background = Ui.rounded(C.CARD, 14f, this@PadActivity, C.WARN, 1f)
@@ -1100,11 +1101,7 @@ class PadActivity : Base() {
             "На другому пристрої відкрийте Too-Touch → «Екран». Він покаже своє ім'я для пошуку і зробить себе видимим. Знайдений екран попросить одноразовий код.",
             "On the other device open Too-Touch → “Screen”. It shows its name and becomes visible. The screen will ask for a one-time code.",
         ), 14f, C.DIM))
-        col.add(Ui.row(this, "screen_role", tr("Сменить роль", "Змінити роль", "Change role"),
-            tr("Экран или тачпад для компьютера", "Екран або тачпад для комп'ютера", "Screen or trackpad for a computer")) {
-            startActivity(Intent(this, MainActivity::class.java).putExtra(MainActivity.EXTRA_CHOOSE, true))
-        }, 8f)
-        col.add(Ui.row(this, "settings", tr("Настройки", "Налаштування", "Settings")) { openOwn(SettingsActivity::class.java) })
+        col.add(Ui.row(this, "settings", tr("Настройки", "Налаштування", "Settings")) { openOwn(SettingsActivity::class.java) }, 8f)
         col.add(footer())
         setConnectView("search", Ui.scroll(this, col))
         renderFound()

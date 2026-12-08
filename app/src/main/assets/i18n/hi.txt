@@ -337,6 +337,8 @@ Remote	रिमोट
 Remote Back key	रिमोट का “वापस” बटन
 Remote connected	रिमोट जुड़ गया
 Remote connected · {0}	रिमोट कनेक्ट है · {0}
+Remote or computer trackpad	रिमोट या कंप्यूटर के लिए ट्रैकपैड
+Remote or screen	रिमोट या स्क्रीन
 Remote rotation	रिमोट का रोटेशन
 Remote screen off — volume keys flip the feed	रिमोट की स्क्रीन बंद — वॉल्यूम बटन से फ़ीड बदलें
 Remote screen off: the volume keys flip the feed	रिमोट की स्क्रीन बंद: वॉल्यूम बटन से फ़ीड बदलें
@@ -452,6 +454,7 @@ This device becomes a touchpad and remote in your hand.	यह डिवाइ�
 This device is not in Screen role	यह डिवाइस “स्क्रीन” भूमिका में नहीं है
 This device will be controlled. Place it where it's easy to watch.	इस डिवाइस को कंट्रोल किया जाएगा। इसे ऐसी जगह रखें जहां से देखना आसान हो।
 This isn't a Too-Touch screen, or it is closed right now	यह Too-Touch स्क्रीन नहीं है, या अभी बंद है
+This phone	यह फ़ोन
 This phone does not support Bluetooth mouse mode ({0})	यह फ़ोन Bluetooth माउस मोड सपोर्ट नहीं करता ({0})
 This phone will be controlled	इस फ़ोन को चलाया जाएगा
 This phone's Back = Back on the screen	इस फ़ोन का “वापस” = स्क्रीन पर “वापस”

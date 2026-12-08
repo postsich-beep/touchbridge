@@ -337,6 +337,8 @@ Remote	รีโมต
 Remote Back key	ปุ่มกลับของรีโมต
 Remote connected	เชื่อมต่อรีโมตแล้ว
 Remote connected · {0}	เชื่อมต่อรีโมตแล้ว · {0}
+Remote or computer trackpad	รีโมตหรือแทร็กแพดสำหรับคอมพิวเตอร์
+Remote or screen	รีโมตหรือหน้าจอ
 Remote rotation	การหมุนรีโมต
 Remote screen off — volume keys flip the feed	ปิดจอรีโมต — ปุ่มปรับเสียงเลื่อนฟีด
 Remote screen off: the volume keys flip the feed	ปิดจอรีโมตแล้ว: ปุ่มปรับเสียงเลื่อนฟีด
@@ -452,6 +454,7 @@ This device becomes a touchpad and remote in your hand.	อุปกรณ์น
 This device is not in Screen role	อุปกรณ์นี้ไม่ได้อยู่ในบทบาท “หน้าจอ”
 This device will be controlled. Place it where it's easy to watch.	อุปกรณ์นี้จะถูกควบคุม วางไว้ในจุดที่ดูได้สะดวก
 This isn't a Too-Touch screen, or it is closed right now	นี่ไม่ใช่หน้าจอ Too-Touch หรือแอปปิดอยู่ในขณะนี้
+This phone	โทรศัพท์เครื่องนี้
 This phone does not support Bluetooth mouse mode ({0})	โทรศัพท์เครื่องนี้ไม่รองรับโหมดเมาส์ Bluetooth ({0})
 This phone will be controlled	โทรศัพท์เครื่องนี้จะถูกควบคุม
 This phone's Back = Back on the screen	ปุ่มกลับของโทรศัพท์นี้ = กลับบนหน้าจอ

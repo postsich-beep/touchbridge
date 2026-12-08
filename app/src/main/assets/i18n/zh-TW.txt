@@ -337,6 +337,8 @@ Remote	遙控器
 Remote Back key	遙控器返回鍵
 Remote connected	遙控器已連接
 Remote connected · {0}	遙控器已連線 · {0}
+Remote or computer trackpad	遙控器或電腦觸控板
+Remote or screen	遙控器或螢幕
 Remote rotation	遙控器旋轉
 Remote screen off — volume keys flip the feed	遙控器關閉螢幕 — 音量鍵切換影片
 Remote screen off: the volume keys flip the feed	遙控器螢幕已關閉：音量鍵可切換影片
@@ -452,6 +454,7 @@ This device becomes a touchpad and remote in your hand.	這台裝置會成為您
 This device is not in Screen role	這台裝置目前不是「螢幕」角色
 This device will be controlled. Place it where it's easy to watch.	這台裝置將受到控制。請放在方便觀看的位置。
 This isn't a Too-Touch screen, or it is closed right now	這不是 Too-Touch 螢幕，或目前已關閉
+This phone	這支手機
 This phone does not support Bluetooth mouse mode ({0})	這支手機不支援 Bluetooth 滑鼠模式（{0}）
 This phone will be controlled	這支手機將被控制
 This phone's Back = Back on the screen	這支手機的「返回」= 螢幕端的「返回」

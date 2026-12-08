@@ -337,6 +337,8 @@ Remote	Điều khiển
 Remote Back key	Nút Quay lại của điều khiển
 Remote connected	Đã kết nối bộ điều khiển
 Remote connected · {0}	Đã kết nối điều khiển · {0}
+Remote or computer trackpad	Điều khiển hoặc bàn di chuột cho máy tính
+Remote or screen	Điều khiển hoặc màn hình
 Remote rotation	Xoay điều khiển
 Remote screen off — volume keys flip the feed	Tắt màn hình điều khiển — nút âm lượng lướt bảng tin
 Remote screen off: the volume keys flip the feed	Màn hình điều khiển đã tắt: nút âm lượng lướt bảng tin
@@ -452,6 +454,7 @@ This device becomes a touchpad and remote in your hand.	Thiết bị này trở 
 This device is not in Screen role	Thiết bị này không ở vai trò Màn hình
 This device will be controlled. Place it where it's easy to watch.	Thiết bị này sẽ được điều khiển. Hãy đặt ở nơi dễ xem.
 This isn't a Too-Touch screen, or it is closed right now	Đây không phải màn hình Too-Touch, hoặc ứng dụng đang đóng
+This phone	Điện thoại này
 This phone does not support Bluetooth mouse mode ({0})	Điện thoại này không hỗ trợ chế độ chuột Bluetooth ({0})
 This phone will be controlled	Điện thoại này sẽ được điều khiển
 This phone's Back = Back on the screen	Quay lại trên điện thoại này = Quay lại trên màn hình

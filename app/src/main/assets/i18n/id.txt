@@ -337,6 +337,8 @@ Remote	Remote
 Remote Back key	Tombol Kembali remote
 Remote connected	Remote terhubung
 Remote connected · {0}	Remote terhubung · {0}
+Remote or computer trackpad	Remote atau trackpad untuk komputer
+Remote or screen	Remote atau layar
 Remote rotation	Rotasi remote
 Remote screen off — volume keys flip the feed	Layar remote mati — tombol volume menggeser feed
 Remote screen off: the volume keys flip the feed	Layar remote mati: tombol volume menggeser feed
@@ -452,6 +454,7 @@ This device becomes a touchpad and remote in your hand.	Perangkat ini menjadi to
 This device is not in Screen role	Perangkat ini tidak dalam peran Layar
 This device will be controlled. Place it where it's easy to watch.	Perangkat ini akan dikendalikan. Letakkan di tempat yang nyaman untuk ditonton.
 This isn't a Too-Touch screen, or it is closed right now	Ini bukan layar Too-Touch, atau layar sedang ditutup
+This phone	Ponsel ini
 This phone does not support Bluetooth mouse mode ({0})	Ponsel ini tidak mendukung mode mouse Bluetooth ({0})
 This phone will be controlled	Ponsel ini akan dikendalikan
 This phone's Back = Back on the screen	Kembali di ponsel ini = Kembali di layar
