@@ -4,14 +4,14 @@ import ua.touchbridge.core.Act
 import ua.touchbridge.pad.Computer
 
 /**
- * Что бесплатно, а что в Pro (решение Алексея 06.12.2026 22:20) — одна таблица на всё приложение.
- * Чистая логика без Android: проверяется тестами (FreeProTest). Экраны спрашивают через ProGate.
+ * Что бесплатно, а что в Pro — одна таблица на всё приложение. Чистая логика без Android: проверяется тестами
+ * (FreeProTest). Экраны спрашивают через ProGate.
  *
- * Бесплатная часть — цельная, ей реально пользуются каждый день: курсор (такой же плавный, как в Pro), клик,
- * правый клик, перетаскивание, прокрутка двумя пальцами, кнопки звука, основные клавиши, один компьютер;
- * в «Пульте» — режимы, курсор и касания, прокрутка, жесты, плитки с основными кнопками, запуск приложений.
- * Pro — «больше и удобнее»: жесты 3–4 пальцами и щипок, клавиатура и голос, несколько компьютеров, инерция
- * прокрутки, тонкие настройки; в «Пульте» — голос, ввод текста, свои плитки и тонкие настройки.
+ * Решение Алексея 08.12.2026 (вместо 06.12): ограничения бесплатной версии — серьёзные, чтобы Pro за $0.99 хотелось
+ * купить. Бесплатно — только мышь: на компьютере курсор, нажатие (и перетаскивание) и правый клик; на пульте для
+ * телефона или планшета — ② «Мышь» одним пальцем (курсор, нажатие — «открыть») и «Назад» («закрыть»).
+ * Всё остальное — Pro: прокрутка двумя пальцами, клавиши, звук и пауза, жесты; на пульте — ① «Экран», ③ «Лента»,
+ * ④ «Голос», две зоны, два и три пальца, плитки, кроме «Назад», и громкость пульта. 10 дней полного Pro на пробу.
  * Роль «Экран» бесплатна целиком: Pro покупают на телефоне, которым управляют.
  * Что настроено во время пробного, не стирается: Pro-функции просто перестают работать, а тонкие
  * настройки берутся стандартные (как у нового человека); вернётся Pro — вернутся и они.
@@ -28,20 +28,20 @@ object FreePro {
         CLICK(Role.COMPUTER, false),
         /** Правый клик: касание двумя пальцами или долгое касание. */
         RIGHT_CLICK(Role.COMPUTER, false),
-        /** Перетаскивание: коснуться дважды и вести. */
+        /** Перетаскивание: коснуться дважды и вести (это та же мышь — кнопка зажата). */
         TAP_DRAG(Role.COMPUTER, false),
-        /** Прокрутка двумя пальцами (скорость и «естественная» — тоже бесплатно). */
-        SCROLL(Role.COMPUTER, false),
-        /** Пауза, тише, громче внизу экрана и кнопки громкости телефона. */
-        MEDIA_KEYS(Role.COMPUTER, false),
-        /** Esc, Enter, Tab, ⌫, Del, стрелки. */
-        BASIC_KEYS(Role.COMPUTER, false),
         /** Один компьютер: подключение и автоподключение. */
         ONE_COMPUTER(Role.COMPUTER, false),
-        /** ОС, способ подключения, скорость курсора и прокрутки, «долгое касание — правый клик». */
+        /** ОС, способ подключения, скорость курсора, «долгое касание — правый клик». */
         BASIC_SETTINGS(Role.COMPUTER, false),
 
         // ---- Тачпад для компьютера: Pro
+        /** Прокрутка двумя пальцами (08.12: в Pro). */
+        SCROLL(Role.COMPUTER, true),
+        /** Пауза, тише, громче внизу экрана и кнопки громкости телефона (08.12: в Pro). */
+        MEDIA_KEYS(Role.COMPUTER, true),
+        /** Esc, Enter, Tab, ⌫, Del, стрелки (08.12: в Pro). */
+        BASIC_KEYS(Role.COMPUTER, true),
         /** Мазки 3 и 4 пальцами, касание тремя — средняя кнопка. */
         GESTURES_34(Role.COMPUTER, true),
         /** Щипок — масштаб. */
@@ -64,20 +64,26 @@ object FreePro {
         GESTURE_SETUP(Role.COMPUTER, true),
 
         // ---- Пульт: бесплатно
-        /** Режимы ① ② ③ и ◫, курсор, касания и нажатия. */
-        PAD_TOUCH(Role.REMOTE, false),
-        /** Прокрутка и лента. */
-        PAD_SCROLL(Role.REMOTE, false),
-        /** Жесты пульта (2 и 3 пальца) — со стандартными действиями. */
-        PAD_GESTURES(Role.REMOTE, false),
-        /** Плитки с основными кнопками: назад, домой, звук, громкость, погасить, ×2, приложения… */
-        PAD_BUTTONS(Role.REMOTE, false),
-        /** Кнопки громкости и «Назад» пульта, скрытый и тусклый экран, ночь, поворот, скорость курсора и прокрутки. */
+        /** ② «Мышь» одним пальцем: курсор, нажатие (открыть), долгое нажатие, перетаскивание. */
+        PAD_MOUSE(Role.REMOTE, false),
+        /** «Назад» (закрыть): плитка, кнопка «Назад» пульта. */
+        PAD_BACK(Role.REMOTE, false),
+        /** Скрытый экран 👁, ночь, поворот, скорость курсора; подключение к экранам. */
         PAD_BASIC_SETTINGS(Role.REMOTE, false),
 
         // ---- Пульт: Pro
-        /** Голосовой ввод и голосовые команды (и их настройки). */
+        /** ① «Экран»: касание 1:1. */
+        PAD_SCREEN(Role.REMOTE, true),
+        /** ③ «Лента»; кнопки громкости пульта листают ленту (и при погашенном экране). */
+        PAD_FEED(Role.REMOTE, true),
+        /** ④ «Голос»: голосовое управление, свои команды, голосовой ввод. */
         PAD_VOICE(Role.REMOTE, true),
+        /** ◫ «Две зоны» в горизонтальном пульте. */
+        PAD_ZONES(Role.REMOTE, true),
+        /** Два и три пальца: прокрутка, мазки, щипок, жесты. */
+        PAD_TWO_FINGERS(Role.REMOTE, true),
+        /** Плитки и кнопки, кроме «Назад»: домой, звук, громкость, погасить, ×2, приложения, тусклый экран… */
+        PAD_BUTTONS(Role.REMOTE, true),
         /** Ввод текста с клавиатуры этого телефона. */
         PAD_KEYBOARD(Role.REMOTE, true),
         /** Набор, порядок, ряды и подписи плиток (редактор плиток). */
@@ -91,20 +97,38 @@ object FreePro {
     /** Можно ли пользоваться: с Pro — всем, без Pro — только бесплатным. */
     fun allowed(f: F, pro: Boolean): Boolean = pro || !f.pro
 
+    /** Действия пульта без Pro: «Назад» и то, что относится к самой мыши и к виду этого пульта. */
+    val FREE_ACTS: Set<Act> = setOf(Act.BACK, Act.CLICK, Act.LONG_PRESS, Act.CURSOR_CENTER, Act.MODE2, Act.ROTATE, Act.NIGHT, Act.NONE)
+
     /** Действие пульта (плитка, жест, голосовая команда), которое требует Pro; null — бесплатное. */
     fun actFeature(a: Act): F? = when (a) {
         Act.VOICE -> F.PAD_VOICE
         Act.KEYBOARD -> F.PAD_KEYBOARD
-        else -> null
+        Act.MODE1 -> F.PAD_SCREEN
+        Act.TIKTOK -> F.PAD_FEED
+        in FREE_ACTS -> null
+        else -> F.PAD_BUTTONS
     }
+
+    /** Режим пульта ("touch", "mouse", "feed", "voice", "zones") → функция; бесплатен только «mouse». */
+    fun modeFeature(mode: String): F = when (mode) {
+        "touch" -> F.PAD_SCREEN
+        "feed" -> F.PAD_FEED
+        "voice" -> F.PAD_VOICE
+        "zones" -> F.PAD_ZONES
+        else -> F.PAD_MOUSE
+    }
+
+    /** Режим, который реально работает: выбранный, если он доступен, иначе ② «Мышь». */
+    fun padMode(chosen: String, pro: Boolean): String = if (allowed(modeFeature(chosen), pro)) chosen else "mouse"
 
     fun actAllowed(a: Act, pro: Boolean): Boolean = actFeature(a)?.let { allowed(it, pro) } ?: true
 
-    /** Клавиши без Pro: то, без чего не обойтись (Esc, Enter, Tab, удаление, стрелки). */
-    val FREE_KEYS: Set<Computer.Key> = setOf(Computer.Key.ESC, Computer.Key.ENTER, Computer.Key.TAB, Computer.Key.BACKSPACE,
+    /** Основные клавиши (Esc, Enter, Tab, удаление, стрелки) — BASIC_KEYS (08.12: Pro); остальные — быстрые клавиши. */
+    val BASIC_KEY_SET: Set<Computer.Key> = setOf(Computer.Key.ESC, Computer.Key.ENTER, Computer.Key.TAB, Computer.Key.BACKSPACE,
         Computer.Key.DELETE, Computer.Key.UP, Computer.Key.DOWN, Computer.Key.LEFT, Computer.Key.RIGHT)
 
-    fun keyFeature(k: Computer.Key): F = if (k in FREE_KEYS) F.BASIC_KEYS else F.SHORTCUTS
+    fun keyFeature(k: Computer.Key): F = if (k in BASIC_KEY_SET) F.BASIC_KEYS else F.SHORTCUTS
 
     /** Ускорение курсора компьютера без Pro — «Как на Mac» (то же, что по умолчанию в Pro). */
     const val FREE_COMP_ACCEL = 0.6f

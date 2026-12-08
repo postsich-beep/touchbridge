@@ -47,6 +47,8 @@ interface TrackOut {
  */
 class TrackEngine(private val sched: Sched, private val out: TrackOut) {
     var pro = false
+    /** Прокрутка двумя пальцами (08.12: Pro); без неё два пальца — только правый клик тапом. */
+    var scrollOn = true
     /** Скорость курсора (1 — обычная). */
     var speed = 1f
     /** Ускорение 0…1: 0 — курсор идёт ровно за пальцем, 1 — как трекпад Mac (быстрый мазок — через весь экран). */
@@ -358,6 +360,13 @@ class TrackEngine(private val sched: Sched, private val out: TrackOut) {
                     if (pro) { state = S.PINCH; zoomDone = 0 }
                     else if (abs(dd) > pinchSlop * 2 && !hinted) { hinted = true; out.proOnly(PRO_PINCH) }
                 }
+                dc > scrollSlop && !scrollOn -> {
+                    // без Pro прокрутки нет: жест закончен (тап двумя — правый клик — уже не получится, палец ушёл)
+                    if (dc > scrollSlop * 3) {
+                        state = S.DONE
+                        if (!hinted) { hinted = true; out.proOnly(PRO_SCROLL) }
+                    }
+                }
                 dc > scrollSlop -> {
                     state = S.SCROLL
                     axis = when { abs(dcy) > 2 * abs(dcx) -> 1; abs(dcx) > 2 * abs(dcy) -> 2; else -> 0 }
@@ -482,6 +491,7 @@ class TrackEngine(private val sched: Sched, private val out: TrackOut) {
 
         const val PRO_SWIPE = 1
         const val PRO_PINCH = 2
+        const val PRO_SCROLL = 3
 
         const val HAPTIC_CLICK = 1
         const val HAPTIC_GESTURE = 2

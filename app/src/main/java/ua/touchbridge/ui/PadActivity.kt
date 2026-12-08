@@ -90,8 +90,8 @@ class PadActivity : Base() {
     private lateinit var swipeController: PadController
     /** Пульт сейчас горизонтальный. */
     private var land = false
-    /** Режим текущего положения: "touch", "mouse", "feed" или "zones". */
-    private val mode: String get() = if (land) prefs.modeLandscape else prefs.modePortrait
+    /** Режим текущего положения: "touch", "mouse", "feed", "voice" или "zones"; без Pro работает только «mouse». */
+    private val mode: String get() = FreePro.padMode(if (land) prefs.modeLandscape else prefs.modePortrait, ProGate.pro)
     private var voice: VoicePanel? = null
     private var keyboard: KeyboardPanel? = null
     private var appsPanel: AppsPanel? = null
@@ -114,8 +114,8 @@ class PadActivity : Base() {
     private var searchLogo: LogoView? = null
 
     private val padListener: (Pad.Ev) -> Unit = { onPadEvent(it) }
-    /** Pro купили (или закончился пробный) — метки «Pro» на плитках перерисовать. */
-    private val proListener: () -> Unit = { refreshTiles() }
+    /** Pro купили (или закончился пробный) — режимы и метки «Pro» пересчитать. */
+    private val proListener: () -> Unit = { main.post { if (::padBox.isInitialized) { arrange(); applyPrefs(); refreshTiles() } } }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -272,7 +272,8 @@ class PadActivity : Base() {
         // вертикально: верхняя панель — редкие действия; нижняя, под большим пальцем, — лента, навигация, громкость.
         // горизонтально: одна плотная строка в строке состояния
         fun tileBar() = TileBarView(this).apply {
-            onTap = { a -> controller.run(a) }
+            // без Pro работают только «Назад» и мышь (FreePro.FREE_ACTS); остальное открывает окно Pro
+            onTap = { a -> if (ProGate.checkAct(this@PadActivity, a)) controller.run(a) }
             // свои плитки — Pro: редактор без Pro открывается для просмотра и «Как было по умолчанию», правки в нём закрыты
             onLong = { openOwn(TileEditorActivity::class.java) }
             // голос и ввод текста — Pro: плитки видны с меткой «Pro», нажатие открывает окно Pro (padAction)
@@ -306,6 +307,7 @@ class PadActivity : Base() {
                     else -> setMode(it)
                 }
             }
+            isLocked = { id -> id != ROTATE_ID && !ProGate.allowed(FreePro.modeFeature(id)) }
             // «показать» — только чистым нажатием, не вторым пальцем во время жеста на панели
             canReveal = {
                 val quiet = android.os.SystemClock.uptimeMillis() - maxOf(touchpad.touchEndAt, swipePad.touchEndAt) > 300
@@ -334,6 +336,7 @@ class PadActivity : Base() {
                 floatArrayOf(pad.width / d, pad.height / d)
             }
             ctl.onStep = { dir -> pad.flashStep(dir) }
+            ctl.onLocked = { twoFingersLocked() }
             val eng = GestureEngine(sched, ctl)
             pad.engine = eng
             pad.onBatch = { on, t -> ctl.batch(on, t) }
@@ -499,10 +502,13 @@ class PadActivity : Base() {
             dress(swipePad, swipeEngine, swipeController, "touch")
         } else dress(touchpad, engine, controller, m)
         modeSwitch.current = m
+        val multi = ProGate.allowed(FreePro.F.PAD_TWO_FINGERS)
         for (e in listOf(engine, swipeEngine)) {
             e.tapToClick = prefs.tapToClick
             e.threeFingers = prefs.threeFingers
+            e.multi = multi
         }
+        ProGate.mark(dimBtn, !ProGate.allowedAct(Act.DIM), C.BG)
         ua.touchbridge.pad.GestureLog.enabled = prefs.recordGestures
         touchpad.showHints = prefs.hints
         swipePad.showHints = prefs.hints
@@ -600,6 +606,7 @@ class PadActivity : Base() {
     /** ☀: экран телефона-экрана — максимально тусклый или как был. Состояние приходит с экрана (STATUS). */
     private fun toggleDim() {
         if (!Pad.isConnected) { buzz(2, 25); return }
+        if (!ProGate.checkAct(this, Act.DIM)) return
         if (!prefs.seen("dim")) {
             prefs.markSeen("dim")
             flashInfo(tr("☀ — яркость другого телефона (экрана), не этого", "☀ — яскравість іншого телефона (екрана), не цього", "☀ dims the other phone (the controlled one), not this one"))
@@ -681,6 +688,8 @@ class PadActivity : Base() {
      * вибро-импульса (◫ — один длинный), а на дальнем экране на секунду появляется его значок.
      */
     private fun setMode(m: String) {
+        // ① ③ ④ ◫ — Pro: без него окно Pro, режим не меняется
+        if (!ProGate.check(this, FreePro.modeFeature(m))) return
         val changed = mode != m
         touchpad.cancel()
         swipePad.cancel()
@@ -702,8 +711,19 @@ class PadActivity : Base() {
         for (i in 0 until n) main.postDelayed({ controller.vibrate(28) }, i * 140L)
     }
 
+    /** Два пальца без Pro: второй палец жест закончил. Подсказать в строке состояния — не чаще раза в минуту. */
+    private var lockedHintAt = 0L
+    private fun twoFingersLocked() {
+        if (prefs.haptics) controller.vibrate(12)
+        val now = android.os.SystemClock.uptimeMillis()
+        if (now - lockedHintAt < 60_000) return
+        lockedHintAt = now
+        flashInfo(tr("Два пальца — в Pro", "Два пальці — у Pro", "Two fingers are in Pro"))
+    }
+
     /** Плитка «Лента»: режим ③ и (если выбрано) приложение ленты на экране. */
     private fun openFeed() {
+        if (!ProGate.check(this, FreePro.F.PAD_FEED)) return
         setMode("feed")
         val app = prefs.feedApp
         if (app.isNotEmpty()) Pad.send(P.APP_OPEN_NAME, Out().str(app).done())
@@ -1281,7 +1301,8 @@ class PadActivity : Base() {
             if (event.repeatCount == 0) { controller.feedback(GestureEngine.FB_STEP); controller.step(if (next) GestureEngine.A_UP else GestureEngine.A_DOWN) }
             return true
         }
-        if (Pad.isConnected && prefs.volumeKeys && voice?.isOpen != true) {
+        // громкость пульта управляет экраном — Pro; без Pro кнопки громкости — обычные
+        if (Pad.isConnected && prefs.volumeKeys && voice?.isOpen != true && ProGate.allowedAct(Act.VOL_UP)) {
             when (keyCode) {
                 KeyEvent.KEYCODE_VOLUME_UP -> { controller.run(Act.VOL_UP); return true }
                 KeyEvent.KEYCODE_VOLUME_DOWN -> { controller.run(Act.VOL_DOWN); return true }
@@ -1291,7 +1312,7 @@ class PadActivity : Base() {
     }
 
     override fun onKeyUp(keyCode: Int, event: KeyEvent): Boolean {
-        if (Pad.isConnected && (prefs.volumeKeys || (mode == "feed" && prefs.feedVolumeKeys)) &&
+        if (Pad.isConnected && ((prefs.volumeKeys && ProGate.allowedAct(Act.VOL_UP)) || (mode == "feed" && prefs.feedVolumeKeys)) &&
             (keyCode == KeyEvent.KEYCODE_VOLUME_UP || keyCode == KeyEvent.KEYCODE_VOLUME_DOWN)) return true
         return super.onKeyUp(keyCode, event)
     }
@@ -1315,6 +1336,7 @@ class PadActivity : Base() {
     }
 
     companion object {
+        private const val ROTATE_ID = ModeSwitchView.ROTATE
         private const val REQ_SCAN = 11
         private const val REQ_MIC = 12
         private const val REQ_NOTIF = 13

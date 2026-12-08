@@ -138,6 +138,10 @@ class PadController(ctx: Context, private val prefs: Prefs, var sink: Sink, priv
     var fingerAnchor = false
     /** Шаг «Ленты» сделан — пульт показывает стрелку. */
     var onStep: ((Int) -> Unit)? = null
+    /** Жест только в Pro (GestureEngine.LOCK_*) — пульт подскажет. */
+    var onLocked: ((Int) -> Unit)? = null
+
+    override fun locked(what: Int) { onLocked?.invoke(what) }
     private var scrollPending = false
     private var scrollActive = false
     private var scrollAt: FloatArray? = null
@@ -269,7 +273,7 @@ class PadController(ctx: Context, private val prefs: Prefs, var sink: Sink, priv
 
     // ③: чем кончаются касания ленты — в журнал (1.8). Промахи — сразу (по ним видно, какой порог мешает),
     // шаги — сводкой раз в FEED_SUMMARY: каким путём сделаны (вёл / мазок / с ×2…). Журнал не засоряется.
-    private val feedHow = IntArray(8)
+    private val feedHow = IntArray(10)
     private var feedSteps = 0
 
     override fun feedNote(how: Int, ms: Long, dx: Float, dy: Float) {
@@ -283,7 +287,8 @@ class PadController(ctx: Context, private val prefs: Prefs, var sink: Sink, priv
                 ua.touchbridge.core.Events.log("feed", "steps", "n" to feedSteps,
                     "move" to feedHow[GestureEngine.HOW_MOVE], "flick" to feedHow[GestureEngine.HOW_FLICK],
                     "side_up" to feedHow[GestureEngine.HOW_SIDE_UP], "hold_move" to feedHow[GestureEngine.HOW_HOLD_MOVE],
-                    "hold_fast" to feedHow[GestureEngine.HOW_HOLD_FAST], "hold_far" to feedHow[GestureEngine.HOW_HOLD_FAR])
+                    "hold_fast" to feedHow[GestureEngine.HOW_HOLD_FAST], "hold_far" to feedHow[GestureEngine.HOW_HOLD_FAR],
+                    "nudge" to feedHow[GestureEngine.HOW_NUDGE], "nudge_up" to feedHow[GestureEngine.HOW_NUDGE_UP])
                 feedSteps = 0
                 feedHow.fill(0)
             }
