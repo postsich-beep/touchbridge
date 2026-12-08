@@ -35,6 +35,8 @@ class App : Application() {
             try { ua.touchbridge.core.BtName.leave(this, Prefs(this)) } catch (_: Throwable) {}
             if (prev != null) prev.uncaughtException(t, e) else { android.os.Process.killProcess(android.os.Process.myPid()); System.exit(10) }
         }
+        // ④ Голос: приложение упало, пока звук медиа был приглушён на время распознавания, — вернуть сразу
+        try { ua.touchbridge.pad.VoiceEngine.unmute(getSystemService(AUDIO_SERVICE) as? android.media.AudioManager, Prefs(this)) } catch (_: Exception) {}
         // каталоги языков (кроме ru/uk/en, которые прямо в коде) — из assets/i18n
         L.init { lang -> try { assets.open("i18n/$lang.txt").bufferedReader(Charsets.UTF_8).use { it.readText() } } catch (_: Exception) { null } }
         ua.touchbridge.core.Act.previewAllowed = BuildConfig.STORE != "play"

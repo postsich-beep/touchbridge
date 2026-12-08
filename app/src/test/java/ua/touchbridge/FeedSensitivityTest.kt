@@ -164,15 +164,19 @@ class FeedSensitivityTest {
     @Test fun quickNudgeOnReleaseIsAStep() {
         val g = Rig()
         g.down(0, 180f, 225f)
-        g.mv(16, 180f, 225f); g.mv(32, 180f, 225f); g.mv(48, 180f, 223f)
-        g.up(64, 180f, 221f)
+        var t = 16L
+        while (t <= 80) { g.mv(t, 180f, 225f); t += 16 }
+        g.mv(96, 180f, 223f)
+        g.up(112, 180f, 221f)
         assertEquals(listOf("step1"), g.events())
         assertEquals(listOf(GestureEngine.HOW_NUDGE_UP), g.n.notes)
         // то же, но палец ещё постоял почти секунду — шаг один, ×2 не включался
         val h = Rig()
         h.down(0, 180f, 225f)
-        h.mv(16, 180f, 225f); h.mv(32, 180f, 225f); h.mv(48, 180f, 223f); h.mv(64, 180f, 221f)
-        var t = 80L
+        t = 16L
+        while (t <= 80) { h.mv(t, 180f, 225f); t += 16 }
+        h.mv(96, 180f, 223f); h.mv(112, 180f, 221f)
+        t = 128L
         while (t < 900) { h.mv(t, 180f, 221f); t += 16 }
         h.up(900, 180f, 221f)
         assertEquals(listOf("step1"), h.events())
@@ -198,6 +202,37 @@ class FeedSensitivityTest {
         while (t <= 120) { c.mv(t, 180f, 225f + (if (k++ % 2 == 0) 1.5f else -1.5f)); t += 8 }
         c.up(124, 180f, 225f)
         assertEquals(listOf("a0:0", "a2:0"), c.events())
+        // подушечка расплющивается дольше — 4 dp за 80 мс — всё равно тап
+        val d = Rig()
+        d.down(0, 180f, 225f)
+        t = 8L
+        while (t <= 80) { d.mv(t, 180f, 225f + 4f * t / 80f); t += 8 }
+        while (t <= 150) { d.mv(t, 180f, 229f); t += 8 }
+        d.up(150, 180f, 229f)
+        assertEquals(listOf("a0:0", "a2:0"), d.events())
+    }
+
+    // Проверка 08.12: дрожь +1,5 dp в «посадке», а при отрыве палец уехал на 2–3 dp в другую сторону — тап, не шаг.
+    @Test fun liftDriftIsNotANudge() {
+        for (lift in listOf(-2f, -3f, 3f)) {
+            val g = Rig()
+            g.down(0, 180f, 225f)
+            var t = 8L
+            var k = 0
+            while (t <= 120) { g.mv(t, 180f, 225f + (if (k++ % 2 == 0) 1.5f else 0f)); t += 8 }
+            g.up(128, 180f, 225f + lift)
+            assertEquals("$lift", listOf("a0:0", "a2:0"), g.events())
+        }
+        // двойной тап (лайк) с дрожью и таким же отрывом — тоже не шаг
+        val h = Rig()
+        for (t0 in listOf(0L, 200L)) {
+            h.down(t0, 180f, 225f)
+            var t = t0 + 8
+            var k = 0
+            while (t <= t0 + 96) { h.mv(t, 180f, 225f + (if (k++ % 2 == 0) 1.5f else 0f)); t += 8 }
+            h.up(t0 + 104, 180f, 222.5f)
+        }
+        assertTrue(h.n.notes.none { it == GestureEngine.HOW_NUDGE || it == GestureEngine.HOW_NUDGE_UP })
     }
 
     // ×2 уже включён — лёгкий сдвиг на 4 dp видео не листает (после ×2 шаг — от 8 dp).

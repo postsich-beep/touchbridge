@@ -151,14 +151,16 @@ class GestureEngine(private val sched: Sched, private val out: GestureOut) {
     var feedHoldFarMs = 1500L
     /**
      * ③ (1.9): «коснулся и чуть-чуть повёл» — тоже шаг (жалоба 08.12: «то считается, то не считается»). Сдвиг
-     * вверх/вниз на feedNudge от точки, где палец «сел» (последний отсчёт первых feedSettleMs: в них подушечка
-     * расплющивается, центр касания сам уходит на несколько dp), — шаг, при движении (по двум отсчётам — без
-     * дрожи) и при отпускании, как бы долго ни держали. Быстрый мазок на отпускании (feedFlick от точки касания)
-     * засчитывается, только если и после «посадки» палец прошёл feedFlickAfter в ту же сторону — иначе это было
-     * одно расплющивание, тап.
+     * вверх/вниз на feedNudge от точки, где палец «сел» (среднее отсчётов второй половины первых feedSettleMs:
+     * в них подушечка расплющивается, центр касания сам уходит на несколько dp), — шаг, при движении (по среднему
+     * двух отсчётов) и при отпускании, как бы долго ни держали. И там и там нужен ход, а не один скачок: и
+     * предыдущий отсчёт уже сдвинут в ту же сторону хотя бы на треть feedNudge — отрыв пальца (последний отсчёт
+     * уезжает на 2–3 dp) и дрожь тап в шаг не превращают. Быстрый мазок на отпускании (feedFlick от точки
+     * касания) засчитывается, только если и после «посадки» палец прошёл feedFlickAfter в ту же сторону — иначе
+     * это было одно расплющивание, тап.
      */
     var feedNudge = 3.5f
-    var feedSettleMs = 40L
+    var feedSettleMs = 60L
     var feedFlickAfter = 1.5f
 
     private enum class S {
@@ -204,6 +206,11 @@ class GestureEngine(private val sched: Sched, private val out: GestureOut) {
     private var ancY = 0f
     private var ancSet = false
     private var settleT = 0L
+    /** Сколько отсчётов в среднем точки посадки (0 — пока только последний отсчёт, вторая половина не началась). */
+    private var ancN = 0
+    /** ③: отсчёт перед последним — «ход», а не скачок (см. feedNudge). */
+    private var fpX = 0f
+    private var fpY = 0f
     private var timer: Any? = null
 
     val isIdle: Boolean get() = state == S.IDLE
@@ -221,7 +228,8 @@ class GestureEngine(private val sched: Sched, private val out: GestureOut) {
             MODE_FEED -> {
                 state = S.F_PENDING
                 feedMax = 0f
-                ancX = x; ancY = y; ancSet = false; settleT = t
+                ancX = x; ancY = y; ancSet = false; settleT = t; ancN = 0
+                fpX = x; fpY = y
                 timer = sched.post(feedHoldMs) { holdCheck(true) }
             }
             MODE_TOUCH -> {
@@ -445,7 +453,8 @@ class GestureEngine(private val sched: Sched, private val out: GestureOut) {
         val ny = cy(all)
         ancX += nx - lastX; ancY += ny - lastY
         // новый палец тоже «садится» — точку посадки ищем заново
-        if (state == S.F_PENDING) { ancSet = false; settleT = t }
+        if (state == S.F_PENDING) { ancSet = false; settleT = t; ancN = 0 }
+        fpX += nx - lastX; fpY += ny - lastY
         downX += nx - lastX; downY += ny - lastY
         refX += nx - lastX; refY += ny - lastY
         chkX += nx - lastX; chkY += ny - lastY
@@ -457,6 +466,7 @@ class GestureEngine(private val sched: Sched, private val out: GestureOut) {
     private fun moveFeed(t: Long, x: Float, y: Float) {
         val px = lastX
         val py = lastY
+        fpX = px; fpY = py
         lastX = x; lastY = y; lastT = t
         val fx = x - downX
         val fy = y - downY
@@ -493,13 +503,29 @@ class GestureEngine(private val sched: Sched, private val out: GestureOut) {
         // «чуть-чуть повёл» — от точки посадки, по среднему двух последних отсчётов (дрожь ±2 dp гасится)
         if (state == S.F_PENDING) {
             if (!ancSet) {
-                if (t - settleT > feedSettleMs) ancSet = true
-                else { ancX = x; ancY = y; return }
+                val age = t - settleT
+                if (age > feedSettleMs) ancSet = true
+                else {
+                    // вторая половина «посадки» — среднее (одна дрожь точку не сдвигает); до неё — последний отсчёт
+                    if (age * 2 < feedSettleMs) { ancX = x; ancY = y; ancN = 0 }
+                    else if (ancN == 0) { ancX = x; ancY = y; ancN = 1 }
+                    else { ancN++; ancX += (x - ancX) / ancN; ancY += (y - ancY) / ancN }
+                    return
+                }
             }
-            val mx = (x + px) / 2 - ancX
-            val my = (y + py) / 2 - ancY
-            if (abs(my) >= feedNudge && abs(my) >= feedSlope * abs(mx)) fireStep(if (my < 0) A_UP else A_DOWN, HOW_NUDGE)
+            val d = nudge((x + px) / 2, (y + py) / 2, py)
+            if (d >= 0) fireStep(d, HOW_NUDGE)
         }
+    }
+
+    /** Сдвиг от точки посадки — шаг (A_UP / A_DOWN) или -1; prevY — предыдущий отсчёт: нужен ход, не скачок. */
+    private fun nudge(x: Float, y: Float, prevY: Float): Int {
+        val mx = x - ancX
+        val my = y - ancY
+        val pv = prevY - ancY
+        if (abs(my) < feedNudge || abs(my) < feedSlope * abs(mx)) return -1
+        if (pv * my <= 0f || abs(pv) < feedNudge / 3) return -1
+        return if (my < 0) A_UP else A_DOWN
     }
 
     private var chkX = 0f
@@ -539,8 +565,7 @@ class GestureEngine(private val sched: Sched, private val out: GestureOut) {
         when (state) {
             S.F_PENDING -> when {
                 // «чуть-чуть повёл и отпустил» — шаг, сколько бы ни держали (до ×2)
-                ancSet && abs(lastY - ancY) >= feedNudge && abs(lastY - ancY) >= feedSlope * abs(lastX - ancX) ->
-                    fireStep(if (lastY - ancY < 0) A_UP else A_DOWN, HOW_NUDGE_UP)
+                ancSet && nudge(lastX, lastY, fpY) >= 0 -> fireStep(nudge(lastX, lastY, fpY), HOW_NUDGE_UP)
                 // короткий быстрый мазок, не дошедший до 8 dp, — тоже шаг (если не одно расплющивание)
                 t - downT <= feedFlickMs && hypot(fx, fy) >= feedFlick && abs(fy) >= feedSlope * abs(fx) &&
                     (!ancSet || ((lastY - ancY) * fy > 0 && abs(lastY - ancY) >= feedFlickAfter)) -> fireStep(if (fy < 0) A_UP else A_DOWN, HOW_FLICK)

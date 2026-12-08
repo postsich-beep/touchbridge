@@ -81,7 +81,7 @@ class Vad(
     /** Не слушать ms миллисекунд (и бросить начатое слово). */
     fun deaf(ms: Int) {
         deafLeft = max(deafLeft, rate * ms / 1000)
-        inWord = false; loud = 0; wordLen = 0; ringFill = 0
+        inWord = false; loud = 0; wordLen = 0; ringFill = 0; framePos = 0
     }
 
     /** Подать отсчёты; на каждое законченное слово — onWord. */

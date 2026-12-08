@@ -19,6 +19,7 @@ import ua.touchbridge.core.Events
 import ua.touchbridge.core.L
 import ua.touchbridge.core.Prefs
 import ua.touchbridge.core.tr
+import ua.touchbridge.core.trf
 import ua.touchbridge.voice.Matcher
 import ua.touchbridge.voice.Mfcc
 import ua.touchbridge.voice.StdWords
@@ -111,7 +112,8 @@ class MicReader(private val onChunk: (ShortArray, Int) -> Unit, private val onFa
             while (running) {
                 val n = try { rec.read(buf, 0, buf.size) } catch (_: Exception) { -1 }
                 if (n < 0) { failed = true; break }
-                if (n > 0) onChunk(buf, n)
+                // ошибка в разборе звука не должна ронять приложение: кусок пропускается
+                if (n > 0) try { onChunk(buf, n) } catch (e: Exception) { Events.log("voice", "chunk error", "e" to e.javaClass.simpleName) }
             }
             try { rec.stop() } catch (_: Exception) {}
             rec.release()
@@ -159,9 +161,6 @@ class VoiceEngine(private val ctx: Context, private val prefs: Prefs, val store:
     /** Своё распознавание по образцам (true) или распознавание телефона (false). */
     var ownWords = false
         private set
-    /** Палец на панели — услышанное не выполнять. */
-    @Volatile var paused = false
-    private var lastAt = 0L
 
     // ---- свои образцы
     private var mic: MicReader? = null
@@ -203,11 +202,6 @@ class VoiceEngine(private val ctx: Context, private val prefs: Prefs, val store:
 
     private fun fire(id: String, how: String) {
         val c = store.cmd(id) ?: return
-        if (paused) return
-        // своё распознавание: одно слово, разрезанное паузой на два куска, — одна команда
-        val now = SystemClock.uptimeMillis()
-        if (how == "own" && now - lastAt < COOLDOWN_MS) return
-        lastAt = now
         Events.log("voice", "cmd", "id" to id, "how" to how)
         cb.onVoiceCommand(c)
     }
@@ -242,7 +236,6 @@ class VoiceEngine(private val ctx: Context, private val prefs: Prefs, val store:
     }
 
     private fun onWord(w: Vad.Word) {
-        if (paused) return
         val f = mfcc.features(w.pcm, noise = w.noise)
         val hit = Matcher.match(f, templates)
         main.post {
@@ -343,7 +336,18 @@ class VoiceEngine(private val ctx: Context, private val prefs: Prefs, val store:
                 restart(minOf(8000L, 1500L * fails))
             }
             SpeechRecognizer.ERROR_RECOGNIZER_BUSY -> { fails++; restart(600L + 300L * minOf(fails, 10)) }
-            else -> { fails++; restart(minOf(5000L, 250L * fails)) }
+            else -> {
+                fails++
+                // ошибка не проходит (нет языка, микрофон, служба отвалилась) — сказать, а пробовать реже
+                if (fails >= 3) cb.onVoiceState(STATE_ERROR, when (e) {
+                    ERROR_LANGUAGE_NOT_SUPPORTED, ERROR_LANGUAGE_UNAVAILABLE -> tr("Нет интернета для распознавания. Скачайте офлайн-язык в настройках Google или запишите свой голос",
+                        "Немає інтернету для розпізнавання. Завантажте офлайн-мову в налаштуваннях Google або запишіть свій голос",
+                        "No internet for recognition. Download the offline language in Google settings or record your own voice")
+                    SpeechRecognizer.ERROR_AUDIO -> tr("Ошибка микрофона", "Помилка мікрофона", "Microphone error")
+                    else -> trf("Ошибка распознавания ({0})", "Помилка розпізнавання ({0})", "Recognition error ({0})", e)
+                })
+                restart(minOf(8000L, 250L * fails * fails))
+            }
         }
     }
 
@@ -363,6 +367,8 @@ class VoiceEngine(private val ctx: Context, private val prefs: Prefs, val store:
         val a = am ?: return
         if (prefs.voiceMutedMusic) return
         try {
+            // уже выключен самим человеком — не трогать (и потом не включать)
+            if (Build.VERSION.SDK_INT >= 23 && a.isStreamMute(AudioManager.STREAM_MUSIC)) return
             if (Build.VERSION.SDK_INT >= 23) a.adjustStreamVolume(AudioManager.STREAM_MUSIC, AudioManager.ADJUST_MUTE, 0)
             else @Suppress("DEPRECATION") a.setStreamMute(AudioManager.STREAM_MUSIC, true)
             prefs.voiceMutedMusic = true
@@ -375,8 +381,9 @@ class VoiceEngine(private val ctx: Context, private val prefs: Prefs, val store:
         const val STATE_OFF = 0
         const val STATE_LISTEN = 1
         const val STATE_ERROR = 2
-        /** Своё распознавание: после команды следующая — не раньше чем через… */
-        private const val COOLDOWN_MS = 250L
+        /** SpeechRecognizer.ERROR_LANGUAGE_* (Android 12+): язык не поддерживается / не скачан. */
+        private const val ERROR_LANGUAGE_NOT_SUPPORTED = 12
+        private const val ERROR_LANGUAGE_UNAVAILABLE = 13
 
         /** Вернуть звук медиа (и после падения приложения — при следующем открытии пульта). */
         fun unmute(am: AudioManager?, prefs: Prefs) {

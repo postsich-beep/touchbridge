@@ -105,7 +105,7 @@ object VoiceCmds {
             List(n) {
                 val frames = i.readInt()
                 val dim = i.readInt()
-                if (frames !in 0..1000 || dim !in 0..64) return null
+                if (frames !in 1..1000 || dim != Mfcc.DIM) return null
                 Array(frames) { FloatArray(dim) { i.readFloat() } }
             }
         }

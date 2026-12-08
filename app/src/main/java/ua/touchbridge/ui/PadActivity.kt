@@ -229,9 +229,10 @@ class PadActivity : Base() {
         Pad.unlisten(padListener)
         ua.touchbridge.store.Pro.unlisten(proListener)
         stopScan()
-        voice?.close()
-        voiceCmds?.let { if (it.isOpen) it.close() }
         resumedNow = false
+        voice?.close()
+        // окно «Голосовые команды» остаётся (могли уйти в окно разрешения на микрофон) — только его микрофон стоп
+        voiceCmds?.pause()
         updateVoice()
         if (previewOn) setPreview(false)
         touchpad.cancel()
@@ -1310,8 +1311,9 @@ class PadActivity : Base() {
      */
     private fun updateVoice() {
         if (!::voiceBand.isInitialized) return
+        // и не вместе с панелью «Голос» (диктовка): микрофон один
         val want = resumedNow && mode == "voice" && prefs.voiceOn && Pad.isConnected && voiceCmds?.isOpen != true &&
-            ProGate.allowed(FreePro.F.PAD_VOICE)
+            voice?.isOpen != true && ProGate.allowed(FreePro.F.PAD_VOICE)
         if (want && !micGranted()) {
             // спросить один раз за открытие пульта; отказали — выключатель покажет «нет доступа»
             if (!micAsked) { micAsked = true; ensureMic { } }
@@ -1403,9 +1405,12 @@ class PadActivity : Base() {
             requestPermissions(arrayOf(Manifest.permission.RECORD_AUDIO), REQ_MIC)
             return
         }
-        val v = voice ?: VoicePanel(this, prefs, controller) { closePanel(it) }.also { voice = it }
+        val v = voice ?: VoicePanel(this, prefs, controller) { closePanel(it); updateVoice() }.also { voice = it }
+        // ④ слушает — отдать микрофон диктовке, вернуть после
+        voiceEngine?.stop()
         showPanel(v.view, Gravity.BOTTOM)
         v.open(mode)
+        updateVoice()
     }
 
     private var pendingVoiceMode = "text"

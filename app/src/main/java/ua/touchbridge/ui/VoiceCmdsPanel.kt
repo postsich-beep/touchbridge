@@ -72,10 +72,19 @@ class VoiceCmdsPanel(
         showList()
     }
 
+    /** Закрыть (✕, «Назад» телефона): правка слова и действия не теряется, пустая своя команда убирается. */
     fun close() {
         stopMic()
+        if (editId != null) keepEdit()
+        editId = null
         isOpen = false
         onClose(view)
+    }
+
+    /** Пульт ушёл с экрана: микрофон панели выключить, сама панель остаётся (вернутся — продолжат). */
+    fun pause() {
+        stopMic()
+        if (stage != IDLE) say("")
     }
 
     // ------------------------------------------------------------------ список
@@ -228,18 +237,23 @@ class VoiceCmdsPanel(
     }
 
     private fun leave() {
-        val id = editId
+        keepEdit()
+        showList()
+    }
+
+    private fun keepEdit() {
+        val id = editId ?: return
         saveFields()
         // своя команда без слова и без голоса — не нужна
-        if (id != null) store.cmd(id)?.let { if (!it.std && it.word.isBlank() && store.samples(id).isEmpty()) store.remove(id) }
+        store.cmd(id)?.let { if (!it.std && it.word.isBlank() && store.samples(id).isEmpty()) store.remove(id) }
         onChanged()
-        showList()
     }
 
     private fun save() {
         val id = editId ?: return
         stopMic()
-        if (pending.size >= 2) store.setSamples(id, ArrayList(pending))
+        // что записано сейчас — то и образцы (после «Повторить» без записи голос стирается)
+        store.setSamples(id, ArrayList(pending))
         val c = store.cmd(id)
         if (c != null && !c.std && word.isBlank()) word = actOf(actId).title
         saveFields()
@@ -248,6 +262,7 @@ class VoiceCmdsPanel(
     }
 
     private fun redo() {
+        if (!isOpen) return
         pending.clear()
         renderDots()
         stage = REC
@@ -258,6 +273,7 @@ class VoiceCmdsPanel(
     // ------------------------------------------------------------------ микрофон
 
     private fun toggleRec() {
+        if (!isOpen || editId == null) return
         if (mic != null) { stopMic(); say(""); return }
         stage = if (pending.size >= 3) TEST else REC
         startMic()
@@ -266,7 +282,7 @@ class VoiceCmdsPanel(
     }
 
     private fun startMic() {
-        if (mic != null) return
+        if (mic != null || !isOpen) return
         vad.reset()
         val r = MicReader({ buf, n ->
             val d = deafReq
