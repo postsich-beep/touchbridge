@@ -173,6 +173,7 @@ Getting the phone ready…	正在准备手机…
 Google Play is unavailable right now	Google Play 目前无法使用
 Google Play purchases aren't available on this phone right now. Check that you're signed in to the Play Store and online.	此手机目前无法通过 Google Play 购买。请检查是否已登录 Play 商店并已连接网络。
 Headset buttons flip the feed	耳机按键翻动短视频
+Headset: volume up / down flips the feed, the button pauses	耳机：音量 + / − 翻动信息流，按键暂停
 Hide	隐藏
 Hide cursor after	自动隐藏光标
 High	高

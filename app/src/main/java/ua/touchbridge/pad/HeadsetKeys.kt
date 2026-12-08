@@ -9,7 +9,9 @@ import android.view.KeyEvent
  * Кнопки самого телефона («gpio-keys», «qpnp_pon», «mtk-kpd») сюда не попадают.
  */
 object HeadsetKeys {
-    val CODES = setOf(KeyEvent.KEYCODE_VOLUME_UP, KeyEvent.KEYCODE_VOLUME_DOWN, KeyEvent.KEYCODE_HEADSETHOOK, KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE)
+    /** Громче/тише — шаг, «дальше»/«назад» (двойное/тройное нажатие у части гарнитур) — шаг, кнопка — пауза. */
+    val CODES = setOf(KeyEvent.KEYCODE_VOLUME_UP, KeyEvent.KEYCODE_VOLUME_DOWN, KeyEvent.KEYCODE_HEADSETHOOK, KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE,
+        KeyEvent.KEYCODE_MEDIA_NEXT, KeyEvent.KEYCODE_MEDIA_PREVIOUS)
 
     private val words = listOf("headset", "jack", "h2w", "usb", "earphone", "headphone", "earbud")
 

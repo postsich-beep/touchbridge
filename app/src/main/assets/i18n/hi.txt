@@ -173,6 +173,7 @@ Getting the phone ready…	फ़ोन तैयार हो रहा है�
 Google Play is unavailable right now	Google Play अभी उपलब्ध नहीं है
 Google Play purchases aren't available on this phone right now. Check that you're signed in to the Play Store and online.	इस फ़ोन पर अभी Google Play से खरीदारी नहीं हो सकती। देखें कि आपने Play Store में साइन इन किया है और इंटरनेट चालू है।
 Headset buttons flip the feed	हेडसेट के बटन फ़ीड बदलते हैं
+Headset: volume up / down flips the feed, the button pauses	हेडसेट: आवाज़ बढ़ाएँ / घटाएँ — फ़ीड बदलें, बटन — रोकें
 Hide	छिपाएं
 Hide cursor after	कर्सर कितनी देर बाद छिपे
 High	ज़्यादा

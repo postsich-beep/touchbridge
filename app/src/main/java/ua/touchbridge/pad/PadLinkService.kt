@@ -23,6 +23,7 @@ import android.os.Looper
 import android.os.PowerManager
 import android.os.SystemClock
 import ua.touchbridge.R
+import ua.touchbridge.core.Events
 import ua.touchbridge.core.Prefs
 import ua.touchbridge.core.tr
 import ua.touchbridge.core.trf
@@ -63,6 +64,8 @@ class PadLinkService : Service() {
     private var midVol = -1
     private var stepsOff = 0
     private var armedAt = 0L
+    /** Сколько нажатий при погашенном экране уже записано в журнал. */
+    private var offLog = 0
 
     private val idle = Runnable { quit(disconnect = true) }
     private val leftPad = Runnable { if (!ua.touchbridge.App.anyVisible) quit(disconnect = true) }
@@ -174,10 +177,27 @@ class PadLinkService : Service() {
                             return@post
                         }
                         val d = keys.press(SystemClock.uptimeMillis(), direction)
+                        if (offLog++ < 30) Events.log("pad", "off vol", "dir" to direction, "step" to d)
                         if (d >= 0) step(d)
                     }
                 }
             })
+            // «дальше» / «назад» гарнитуры при погашенном экране — тоже шаг
+            s.setCallback(object : MediaSession.Callback() {
+                override fun onMediaButtonEvent(i: Intent): Boolean {
+                    @Suppress("DEPRECATION")
+                    val k = i.getParcelableExtra<android.view.KeyEvent>(Intent.EXTRA_KEY_EVENT) ?: return false
+                    if (k.action != android.view.KeyEvent.ACTION_DOWN || k.repeatCount != 0) return k.keyCode == android.view.KeyEvent.KEYCODE_MEDIA_NEXT ||
+                        k.keyCode == android.view.KeyEvent.KEYCODE_MEDIA_PREVIOUS
+                    if (offLog++ < 30) Events.log("pad", "off key", "code" to k.keyCode)
+                    when (k.keyCode) {
+                        android.view.KeyEvent.KEYCODE_MEDIA_NEXT -> main.post { step(GestureEngine.A_UP) }
+                        android.view.KeyEvent.KEYCODE_MEDIA_PREVIOUS -> main.post { step(GestureEngine.A_DOWN) }
+                        else -> return false
+                    }
+                    return true
+                }
+            }, main)
             s.isActive = true
             session = s
         } catch (_: Exception) {}

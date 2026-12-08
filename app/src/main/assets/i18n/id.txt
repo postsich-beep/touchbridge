@@ -173,6 +173,7 @@ Getting the phone ready…	Menyiapkan ponsel…
 Google Play is unavailable right now	Google Play tidak tersedia saat ini
 Google Play purchases aren't available on this phone right now. Check that you're signed in to the Play Store and online.	Pembelian Google Play tidak tersedia di ponsel ini saat ini. Pastikan Anda sudah login ke Play Store dan terhubung ke internet.
 Headset buttons flip the feed	Tombol headset menggulir feed
+Headset: volume up / down flips the feed, the button pauses	Headset: volume naik / turun menggulir feed, tombolnya menjeda
 Hide	Sembunyikan
 Hide cursor after	Sembunyikan kursor setelah
 High	Tinggi
