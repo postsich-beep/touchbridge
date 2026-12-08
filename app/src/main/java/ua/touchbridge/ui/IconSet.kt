@@ -88,6 +88,8 @@ object IconSet {
         "dots" to "f:${c(5.5f, 12f, 1.6f)} ${c(12f, 12f, 1.6f)} ${c(18.5f, 12f, 1.6f)}",
         "laptop" to "s:M5,6 H19 V15.5 H5 Z M2.5,18.5 H21.5",
         "split" to "s:M4,5 H20 V19 H4 Z M12,5 V19",
+        // сменить роль: две встречные стрелки
+        "swap" to "s:M4,8 H19 M15,4 L19,8 L15,12 M20,16 H5 M9,12 L5,16 L9,20",
     )
 
     fun spec(name: String): String = all[name] ?: all.getValue("none")

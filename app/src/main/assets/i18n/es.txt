@@ -337,6 +337,8 @@ Remote	Control remoto
 Remote Back key	Botón Atrás del control
 Remote connected	Mando conectado
 Remote connected · {0}	Control conectado · {0}
+Remote or computer trackpad	Control remoto o trackpad para el ordenador
+Remote or screen	Control remoto o pantalla
 Remote rotation	Rotación del control
 Remote screen off — volume keys flip the feed	Pantalla del control apagada — las teclas de volumen pasan el feed
 Remote screen off: the volume keys flip the feed	Pantalla del control apagada: las teclas de volumen pasan el feed
@@ -452,6 +454,7 @@ This device becomes a touchpad and remote in your hand.	Este dispositivo será u
 This device is not in Screen role	Este dispositivo no tiene el rol Pantalla
 This device will be controlled. Place it where it's easy to watch.	Este dispositivo será controlado. Colócalo donde sea fácil de ver.
 This isn't a Too-Touch screen, or it is closed right now	No es una pantalla de Too-Touch o está cerrada en este momento
+This phone	Este teléfono
 This phone does not support Bluetooth mouse mode ({0})	Este teléfono no admite el modo mouse Bluetooth ({0})
 This phone will be controlled	Este teléfono será controlado
 This phone's Back = Back on the screen	Atrás en este teléfono = Atrás en la pantalla

@@ -62,6 +62,7 @@ class HidActivity : Base(), Hid.Listener, HidTrack.Ui {
     private lateinit var keysRow: LinearLayout
     /** Знак Too-Touch над шагами подключения: пока ждём компьютер, точки бегут; ошибка — знак приглушён. */
     private lateinit var mark: LogoView
+    private lateinit var roleBar: RoleBar
     /** Последняя ошибка канала (HidLe.OFF — Bluetooth выключен); сбрасывается, когда всё заработало. */
     private var lastError: String? = null
     private lateinit var surface: TrackSurface
@@ -139,6 +140,9 @@ class HidActivity : Base(), Hid.Listener, HidTrack.Ui {
             keys.getChildAt(2) to FreePro.F.BASIC_KEYS, keys.getChildAt(3) to FreePro.F.MEDIA_KEYS,
             keys.getChildAt(4) to FreePro.F.MEDIA_KEYS, keys.getChildAt(5) to FreePro.F.MEDIA_KEYS)
         mark = LogoView(this).apply { mode = LogoView.Mode.SEARCH }
+        // пока компьютер не подключён — в самом верху кто этот телефон и «Сменить роль» (08.12)
+        // (1.7: выбор роли сам собирает стопку после выбора, поэтому экран не закрываем — «Назад» вернёт сюда)
+        roleBar = RoleBar(this, "computer")
         setContentView(root)
 
         val sched = object : Sched {
@@ -359,6 +363,7 @@ class HidActivity : Base(), Hid.Listener, HidTrack.Ui {
 
     private fun render() {
         renderNow()
+        if (::roleBar.isInitialized && hid?.host == null) roleBar.status(title.text)
         val t = title.text.toString()
         val key = t + "|" + (lastError ?: "")
         if (key != lastUi) {
@@ -397,6 +402,7 @@ class HidActivity : Base(), Hid.Listener, HidTrack.Ui {
         surface.visibility = View.GONE
         keysRow.visibility = View.GONE
         connectBox.removeAllViews()
+        connectBox.addView(roleBar.view, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dpi(14f) })
         // один и тот же знак при каждой перерисовке — иначе бег точек начинался бы заново
         connectBox.addView(mark, LinearLayout.LayoutParams(dpi(88f), dpi(88f)).apply { gravity = Gravity.CENTER_HORIZONTAL; bottomMargin = dpi(8f) })
         mark.mode = LogoView.Mode.OFFLINE
@@ -631,16 +637,11 @@ class HidActivity : Base(), Hid.Listener, HidTrack.Ui {
     private fun realName(): String = prefs.btNameBackup.ifEmpty { Bt.myName(this) }
 
     /**
-     * Выход из роли «Компьютер» — на виду, пока компьютер не подключён (потом — в настройках компьютера).
-     * Под ним (1.6) — «Отправить журнал»: не подключается — файл разработчику вместо объяснений.
+     * Под шагами подключения (1.6) — «Отправить журнал»: не подключается — файл разработчику вместо объяснений.
+     * «Сменить роль» с 1.9 — плиткой в самом верху (RoleBar).
      */
     private fun roleRow(): View {
         val box = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
-        box.addView(Ui.row(this, "pad", tr("Сменить роль", "Змінити роль", "Change role"), null, Ui.icon(this, "chevron", 20f, C.DIM)) {
-            // 1.7: выбор роли сам собирает стопку после выбора (MainActivity), поэтому экран не закрываем —
-            // «Назад» из выбора вернёт сюда; уйдя с экрана, телефон отпустит компьютер, как обычно
-            startActivity(Intent(this, MainActivity::class.java).putExtra(MainActivity.EXTRA_CHOOSE, true))
-        })
         box.addView(logRow())
         return box
     }

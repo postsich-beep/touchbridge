@@ -337,6 +337,8 @@ Remote	Telecomando
 Remote Back key	Tasto Indietro del telecomando
 Remote connected	Telecomando collegato
 Remote connected · {0}	Telecomando connesso · {0}
+Remote or computer trackpad	Telecomando o trackpad per il computer
+Remote or screen	Telecomando o schermo
 Remote rotation	Rotazione del telecomando
 Remote screen off — volume keys flip the feed	Schermo del telecomando spento — i tasti volume scorrono il feed
 Remote screen off: the volume keys flip the feed	Schermo del telecomando spento: i tasti volume scorrono il feed
@@ -452,6 +454,7 @@ This device becomes a touchpad and remote in your hand.	Questo dispositivo diven
 This device is not in Screen role	Questo dispositivo non ha il ruolo Schermo
 This device will be controlled. Place it where it's easy to watch.	Questo dispositivo verrà controllato. Mettilo dove è comodo guardarlo.
 This isn't a Too-Touch screen, or it is closed right now	Questo non è uno schermo Too-Touch, oppure al momento è chiuso
+This phone	Questo telefono
 This phone does not support Bluetooth mouse mode ({0})	Questo telefono non supporta la modalità mouse Bluetooth ({0})
 This phone will be controlled	Questo telefono verrà controllato
 This phone's Back = Back on the screen	Indietro di questo telefono = Indietro sullo schermo

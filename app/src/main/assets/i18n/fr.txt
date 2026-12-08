@@ -337,6 +337,8 @@ Remote	Télécommande
 Remote Back key	Bouton Retour de la télécommande
 Remote connected	Télécommande connectée
 Remote connected · {0}	Télécommande connectée · {0}
+Remote or computer trackpad	Télécommande ou trackpad pour ordinateur
+Remote or screen	Télécommande ou écran
 Remote rotation	Rotation de la télécommande
 Remote screen off — volume keys flip the feed	Écran de la télécommande éteint — les touches de volume font défiler le fil
 Remote screen off: the volume keys flip the feed	Écran de la télécommande éteint : les touches de volume font défiler le fil
@@ -452,6 +454,7 @@ This device becomes a touchpad and remote in your hand.	Cet appareil devient un 
 This device is not in Screen role	Cet appareil n'a pas le rôle Écran
 This device will be controlled. Place it where it's easy to watch.	Cet appareil sera contrôlé. Placez-le là où il est facile à regarder.
 This isn't a Too-Touch screen, or it is closed right now	Ce n'est pas un écran Too-Touch, ou il est fermé pour le moment
+This phone	Ce téléphone
 This phone does not support Bluetooth mouse mode ({0})	Ce téléphone ne prend pas en charge le mode souris Bluetooth ({0})
 This phone will be controlled	Ce téléphone sera commandé
 This phone's Back = Back on the screen	Retour sur ce téléphone = Retour sur l'écran

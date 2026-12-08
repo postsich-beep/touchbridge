@@ -337,6 +337,8 @@ Remote	リモコン
 Remote Back key	リモコンの戻るボタン
 Remote connected	リモコンが接続されました
 Remote connected · {0}	リモコン接続中 · {0}
+Remote or computer trackpad	リモコンまたはパソコン用トラックパッド
+Remote or screen	リモコンまたは画面
 Remote rotation	リモコンの向き
 Remote screen off — volume keys flip the feed	リモコンの画面オフ中も音量ボタンでフィードを送る
 Remote screen off: the volume keys flip the feed	リモコン画面オフ：音量ボタンでフィードを送れます
@@ -452,6 +454,7 @@ This device becomes a touchpad and remote in your hand.	この端末が手元の
 This device is not in Screen role	この端末は「画面」の役割になっていません
 This device will be controlled. Place it where it's easy to watch.	この端末が操作される側になります。見やすい場所に置いてください。
 This isn't a Too-Touch screen, or it is closed right now	Too-Touch の画面ではないか、現在閉じられています
+This phone	このスマホ
 This phone does not support Bluetooth mouse mode ({0})	このスマートフォンは Bluetooth マウスモードに対応していません（{0}）
 This phone will be controlled	このスマホが操作されます
 This phone's Back = Back on the screen	このスマートフォンの「戻る」＝画面の「戻る」

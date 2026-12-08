@@ -337,6 +337,8 @@ Remote	Fernbedienung
 Remote Back key	Zurück-Taste der Fernbedienung
 Remote connected	Fernbedienung verbunden
 Remote connected · {0}	Fernbedienung verbunden · {0}
+Remote or computer trackpad	Fernbedienung oder Trackpad für den Computer
+Remote or screen	Fernbedienung oder Bildschirm
 Remote rotation	Drehung der Fernbedienung
 Remote screen off — volume keys flip the feed	Display der Fernbedienung aus – Lautstärketasten blättern im Feed
 Remote screen off: the volume keys flip the feed	Display der Fernbedienung aus: Lautstärketasten blättern im Feed
@@ -452,6 +454,7 @@ This device becomes a touchpad and remote in your hand.	Dieses Gerät wird zu To
 This device is not in Screen role	Dieses Gerät hat nicht die Rolle „Bildschirm“
 This device will be controlled. Place it where it's easy to watch.	Dieses Gerät wird gesteuert. Stellen Sie es dort auf, wo Sie gut hinsehen können.
 This isn't a Too-Touch screen, or it is closed right now	Das ist kein Too-Touch-Bildschirm, oder er ist gerade geschlossen
+This phone	Dieses Telefon
 This phone does not support Bluetooth mouse mode ({0})	Dieses Smartphone unterstützt den Bluetooth-Mausmodus nicht ({0})
 This phone will be controlled	Dieses Telefon wird gesteuert
 This phone's Back = Back on the screen	„Zurück“ dieses Smartphones = „Zurück“ auf dem Bildschirm

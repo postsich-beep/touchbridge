@@ -337,6 +337,8 @@ Remote	리모컨
 Remote Back key	리모컨 뒤로 키
 Remote connected	리모컨이 연결됨
 Remote connected · {0}	리모컨 연결됨 · {0}
+Remote or computer trackpad	리모컨 또는 컴퓨터용 트랙패드
+Remote or screen	리모컨 또는 화면
 Remote rotation	리모컨 회전
 Remote screen off — volume keys flip the feed	리모컨 화면 꺼짐 — 볼륨 키로 피드 넘기기
 Remote screen off: the volume keys flip the feed	리모컨 화면 꺼짐: 볼륨 키로 피드 넘기기
@@ -452,6 +454,7 @@ This device becomes a touchpad and remote in your hand.	이 기기가 손에 쥐
 This device is not in Screen role	이 기기는 화면 역할이 아닙니다
 This device will be controlled. Place it where it's easy to watch.	이 기기가 제어됩니다. 보기 편한 곳에 두세요.
 This isn't a Too-Touch screen, or it is closed right now	Too-Touch 화면이 아니거나 지금 닫혀 있습니다
+This phone	이 휴대폰
 This phone does not support Bluetooth mouse mode ({0})	이 휴대전화는 Bluetooth 마우스 모드를 지원하지 않습니다({0})
 This phone will be controlled	이 휴대폰이 조작됩니다
 This phone's Back = Back on the screen	이 휴대전화의 뒤로 = 화면 기기의 뒤로
