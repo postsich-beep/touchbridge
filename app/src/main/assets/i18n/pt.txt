@@ -10,6 +10,7 @@
 3- and 4-finger gestures are in Pro	Gestos com 3 e 4 dedos são recursos do Pro
 3- and 4-finger gestures · {0}	Gestos com 3 e 4 dedos · {0}
 3- and 4-finger gestures — windows, desktops, apps	Gestos com 3 e 4 dedos — janelas, áreas de trabalho, apps
+A headset is plugged in — recording with its mic. Use it for commands too	Fone de ouvido conectado — gravando com o microfone dele. Use-o também para os comandos
 A new version is available	Há uma nova versão disponível
 A ring where you tap	Um círculo onde você toca
 A word, e.g. “like”	Uma palavra, por ex. “curtir”
@@ -171,8 +172,10 @@ Gestures	Gestos
 Getting the phone ready…	Preparando o celular…
 Google Play is unavailable right now	O Google Play não está disponível agora
 Google Play purchases aren't available on this phone right now. Check that you're signed in to the Play Store and online.	As compras do Google Play não estão disponíveis neste celular agora. Verifique se você fez login na Play Store e se está conectado à internet.
+Headset buttons flip the feed	Os botões do fone passam o feed
 Hide	Ocultar
 Hide cursor after	Ocultar o cursor após
+High	Alta
 Home	Início
 How it works	Como funciona
 How to connect	Como conectar
@@ -180,6 +183,7 @@ How to use	Como usar
 I agree	Concordo
 If it doesn't work	Se não funcionar
 If something doesn't work, send this file to the developer	Se algo não funcionar, envie este arquivo ao desenvolvedor
+In any mode: headset volume up/down — video, button — pause	Em qualquer modo: volume +/− no fone — vídeo, botão — pausa
 In any mode: turn the screen off with the power key — the link stays, each press is one video with a buzz. Disconnects after 20 min without presses	Em qualquer modo: desligue a tela com o botão liga/desliga — a conexão continua, cada toque no botão passa um vídeo, com vibração. Desconecta após 20 min sem uso
 In ① and ② — the screen's volume	Em ① e ② — volume da tela
 In ② click with a double tap. For single taps turn on “Tap to click” in Settings	No ② o clique é com toque duplo. Para clicar com um toque, ative “Tocar para clicar” nas Configurações
@@ -215,6 +219,7 @@ Long press	Toque longo
 Long press to forget	Mantenha pressionado para esquecer
 Long press — right click	Toque longo — clique direito
 Looking for screens nearby…	Procurando telas por perto…
+Low — for loud places	Baixa — para lugares barulhentos
 MOUSE	MOUSE
 Make the phone's screen as dim as possible (gestures still work); again — brightness as before	Deixar a tela do celular o mais escura possível (os gestos continuam funcionando); de novo — o brilho volta ao que era
 Make this device the remote	Tornar este aparelho o controle
@@ -222,9 +227,11 @@ Make this device the screen	Usar este dispositivo como tela
 Make this device the touchpad	Usar este dispositivo como touchpad
 Make visible (2 min)	Tornar visível (2 min)
 Make visible (5 min)	Tornar visível (5 min)
+Maximum — quiet mic, headset	Máxima — microfone baixo, fone de ouvido
 Medium	Médio
 Microphone error	Erro no microfone
 Microphone off	Microfone desligado
+Microphone sensitivity	Sensibilidade do microfone
 Middle click	Clique do meio
 Mini screen	Minitela
 Mini screen needs Android 11+ on the screen	A minitela requer Android 11+ na tela
@@ -355,6 +362,7 @@ Rotate	Girar
 Rotate the remote upright ↔ sideways. It no longer turns by itself when tilted (same as the ⟳ button by the modes)	Girar o controle: vertical ↔ horizontal. Ele deixa de girar sozinho ao inclinar (o mesmo que o botão ⟳ ao lado dos modos)
 SCREEN	TELA
 Same as app	Igual ao app
+Samples were recorded with another mic — record them again with this one	As amostras foram gravadas com outro microfone — grave de novo com este
 Say it once more — test	Diga mais uma vez — teste
 Say the command 3 times. Record where you'll use it — in the same noise	Diga o comando 3 vezes. Grave onde vai usar — com o mesmo barulho
 Screen	Tela
@@ -557,6 +565,7 @@ checking…	verificando…
 classic Bluetooth	Bluetooth clássico
 down	Diminuir
 flipped while the screen was off: {0}	vídeos passados com a tela desligada: {0}
+headset	fone
 just now	agora mesmo
 link {0} ms	conexão {0} ms
 macOS, Windows, Linux and TV profiles — your own action for each gesture	Perfis para macOS, Windows, Linux e TV — sua própria ação para cada gesto

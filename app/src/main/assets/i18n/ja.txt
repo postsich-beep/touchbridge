@@ -10,6 +10,7 @@
 3- and 4-finger gestures are in Pro	3本指・4本指ジェスチャーは Pro の機能です
 3- and 4-finger gestures · {0}	3本指・4本指ジェスチャー · {0}
 3- and 4-finger gestures — windows, desktops, apps	3本指・4本指ジェスチャー — ウインドウ、デスクトップ、アプリ
+A headset is plugged in — recording with its mic. Use it for commands too	ヘッドセットが接続されています — そのマイクで録音します。コマンドもヘッドセットで話してください
 A new version is available	新しいバージョンがあります
 A ring where you tap	タップした位置にリングを表示
 A word, e.g. “like”	言葉の例：「いいね」
@@ -171,8 +172,10 @@ Gestures	ジェスチャー
 Getting the phone ready…	スマートフォンを準備しています…
 Google Play is unavailable right now	現在 Google Play を利用できません
 Google Play purchases aren't available on this phone right now. Check that you're signed in to the Play Store and online.	このスマートフォンでは現在 Google Play での購入を利用できません。Play ストアにログインしていること、インターネットに接続していることを確認してください。
+Headset buttons flip the feed	ヘッドセットのボタンでフィードを切り替え
 Hide	非表示
 Hide cursor after	カーソルを隠すまでの時間
+High	高
 Home	ホーム
 How it works	仕組み
 How to connect	接続のしかた
@@ -180,6 +183,7 @@ How to use	使い方
 I agree	同意する
 If it doesn't work	うまくいかない場合
 If something doesn't work, send this file to the developer	うまく動かないときは、このファイルを開発者に送ってください
+In any mode: headset volume up/down — video, button — pause	どのモードでも：ヘッドセットの音量＋／− で動画、ボタンで一時停止
 In any mode: turn the screen off with the power key — the link stays, each press is one video with a buzz. Disconnects after 20 min without presses	どのモードでも：電源ボタンで画面をオフにしても接続は維持され、1回押すごとに振動とともに動画が1本進みます。20分間押さないと切断されます
 In ① and ② — the screen's volume	①・② で画面の音量を操作
 In ② click with a double tap. For single taps turn on “Tap to click” in Settings	② ではダブルタップでクリックします。1回のタップでクリックするには、設定で「タップでクリック」をオンにしてください
@@ -215,6 +219,7 @@ Long press	長押し
 Long press to forget	長押しで削除
 Long press — right click	長押しで右クリック
 Looking for screens nearby…	付近の画面を検索中…
+Low — for loud places	低 — うるさい場所向け
 MOUSE	マウス
 Make the phone's screen as dim as possible (gestures still work); again — brightness as before	スマートフォンの画面をできるだけ暗くします（ジェスチャーは使えます）。もう一度押すと元の明るさに戻ります
 Make this device the remote	この端末をリモコンにする
@@ -222,9 +227,11 @@ Make this device the screen	この端末を画面にする
 Make this device the touchpad	この端末をタッチパッドにする
 Make visible (2 min)	検出可能にする（2分）
 Make visible (5 min)	検出可能にする（5分）
+Maximum — quiet mic, headset	最大 — 小さいマイク、ヘッドセット
 Medium	中
 Microphone error	マイクのエラー
 Microphone off	マイクはオフ
+Microphone sensitivity	マイクの感度
 Middle click	中クリック
 Mini screen	ミニ画面
 Mini screen needs Android 11+ on the screen	ミニ画面を使うには、画面側の端末に Android 11 以降が必要です
@@ -355,6 +362,7 @@ Rotate	回転
 Rotate the remote upright ↔ sideways. It no longer turns by itself when tilted (same as the ⟳ button by the modes)	リモコンの向きを縦 ↔ 横に切り替えます。傾けても自動では回転しません（モード横の ⟳ ボタンと同じ）
 SCREEN	画面
 Same as app	アプリと同じ
+Samples were recorded with another mic — record them again with this one	サンプルは別のマイクで録音されています — このマイクで録音し直してください
 Say it once more — test	もう一度言ってください — テスト
 Say the command 3 times. Record where you'll use it — in the same noise	コマンドを3回言ってください。使う場所で、同じ騒音の中で録音してください
 Screen	画面
@@ -557,6 +565,7 @@ checking…	確認中…
 classic Bluetooth	クラシック Bluetooth
 down	ダウン
 flipped while the screen was off: {0}	画面オフ中に送った動画：{0}本
+headset	ヘッドセット
 just now	たった今
 link {0} ms	接続間隔 {0} ms
 macOS, Windows, Linux and TV profiles — your own action for each gesture	macOS、Windows、Linux、テレビ用のプロファイル — ジェスチャーごとに好きな操作を設定

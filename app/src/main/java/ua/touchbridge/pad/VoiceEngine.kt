@@ -3,6 +3,7 @@ package ua.touchbridge.pad
 import android.annotation.SuppressLint
 import android.content.Context
 import android.content.Intent
+import android.media.AudioDeviceInfo
 import android.media.AudioFormat
 import android.media.AudioManager
 import android.media.AudioRecord
@@ -22,6 +23,7 @@ import ua.touchbridge.core.tr
 import ua.touchbridge.core.trf
 import ua.touchbridge.voice.Matcher
 import ua.touchbridge.voice.Mfcc
+import ua.touchbridge.voice.Sensitivity
 import ua.touchbridge.voice.StdWords
 import ua.touchbridge.voice.Template
 import ua.touchbridge.voice.Vad
@@ -64,13 +66,22 @@ class VoiceStore(ctx: Context, private val prefs: Prefs) {
         if (!f.exists()) emptyList() else VoiceCmds.decode(try { f.readBytes() } catch (_: Exception) { ByteArray(0) }) ?: emptyList()
     }
 
-    fun setSamples(id: String, s: List<Array<FloatArray>>) {
+    /** mic — каким микрофоном записано (MicReader.kind): другим микрофоном образцы узнаются хуже. */
+    fun setSamples(id: String, s: List<Array<FloatArray>>, mic: String = "") {
         cache[id] = s
         try {
-            if (s.isEmpty()) file(id).delete()
-            else { dir.mkdirs(); file(id).writeBytes(VoiceCmds.encode(s)) }
+            if (s.isEmpty()) { file(id).delete(); micFile(id).delete() }
+            else {
+                dir.mkdirs(); file(id).writeBytes(VoiceCmds.encode(s))
+                if (mic.isNotEmpty()) micFile(id).writeText(mic)
+            }
         } catch (_: Exception) {}
     }
+
+    private fun micFile(id: String) = File(dir, "$id.mic")
+
+    /** Каким микрофоном записаны образцы команды (пусто — неизвестно). */
+    fun micOf(id: String): String = try { micFile(id).takeIf { it.exists() }?.readText()?.trim() ?: "" } catch (_: Exception) { "" }
 
     /** Записан ли голос хоть для одной команды — тогда слушает своё распознавание (только записанные слова). */
     fun hasSamples(): Boolean = cmds.any { samples(it.id).isNotEmpty() }
@@ -87,10 +98,13 @@ class VoiceStore(ctx: Context, private val prefs: Prefs) {
  * Микрофон 16 кГц на своём потоке (1.9): куски по 40 мс отдаются в onChunk (на этом же потоке).
  * Источник VOICE_RECOGNITION — без «улучшений» звонка, которые портят слова.
  */
-class MicReader(private val onChunk: (ShortArray, Int) -> Unit, private val onFail: () -> Unit) {
+class MicReader(private val ctx: Context?, private val onChunk: (ShortArray, Int) -> Unit, private val onFail: () -> Unit) {
     @Volatile private var running = false
     private var thread: Thread? = null
     val active: Boolean get() = running
+    /** Каким микрофоном слушаем: MIC_HEADSET, MIC_BUILTIN, MIC_BT или пусто (неизвестно). */
+    @Volatile var kind: String = ""
+        private set
 
     /** Начать; false — микрофон не открылся (занят другим приложением, нет разрешения). */
     @SuppressLint("MissingPermission") // разрешение проверяет пульт перед запуском
@@ -103,8 +117,12 @@ class MicReader(private val onChunk: (ShortArray, Int) -> Unit, private val onFa
                 AudioFormat.ENCODING_PCM_16BIT, maxOf(min, Mfcc.SR))
         } catch (_: Exception) { return false }
         if (rec.state != AudioRecord.STATE_INITIALIZED) { rec.release(); return false }
+        // гарнитура вставлена — слушать её микрофон (он у рта), а не телефона
+        if (Build.VERSION.SDK_INT >= 23) headsetInput(ctx)?.let { try { rec.preferredDevice = it } catch (_: Exception) {} }
         try { rec.startRecording() } catch (_: Exception) { rec.release(); return false }
         if (rec.recordingState != AudioRecord.RECORDSTATE_RECORDING) { rec.release(); return false }
+        kind = if (Build.VERSION.SDK_INT >= 24) kindOf(rec.routedDevice?.type) else if (headsetInput(ctx) != null) MIC_HEADSET else ""
+        Events.log("voice", "mic", "kind" to kind.ifEmpty { "?" })
         running = true
         thread = Thread({
             val buf = ShortArray(CHUNK)
@@ -131,6 +149,26 @@ class MicReader(private val onChunk: (ShortArray, Int) -> Unit, private val onFa
     companion object {
         /** 40 мс. */
         const val CHUNK = 640
+        const val MIC_HEADSET = "headset"
+        const val MIC_BUILTIN = "builtin"
+        const val MIC_BT = "bt"
+
+        fun kindOf(type: Int?): String = when (type) {
+            AudioDeviceInfo.TYPE_USB_HEADSET, AudioDeviceInfo.TYPE_USB_DEVICE, AudioDeviceInfo.TYPE_WIRED_HEADSET -> MIC_HEADSET
+            AudioDeviceInfo.TYPE_BUILTIN_MIC -> MIC_BUILTIN
+            AudioDeviceInfo.TYPE_BLUETOOTH_SCO -> MIC_BT
+            null -> ""
+            else -> "other"
+        }
+
+        /** Микрофон проводной или USB-C гарнитуры, если вставлена. */
+        fun headsetInput(ctx: Context?): AudioDeviceInfo? {
+            if (ctx == null || Build.VERSION.SDK_INT < 23) return null
+            val am = ctx.getSystemService(Context.AUDIO_SERVICE) as? AudioManager ?: return null
+            return try {
+                am.getDevices(AudioManager.GET_DEVICES_INPUTS).firstOrNull { kindOf(it.type) == MIC_HEADSET }
+            } catch (_: Exception) { null }
+        }
     }
 }
 
@@ -164,8 +202,11 @@ class VoiceEngine(private val ctx: Context, private val prefs: Prefs, val store:
 
     // ---- свои образцы
     private var mic: MicReader? = null
-    private val vad = Vad()
+    private var vad = Vad()
+    private var thetaScale = 1f
     private val mfcc = Mfcc()
+    /** Каким микрофоном слушаем (своё распознавание) — для строки «Слушаю (гарнитура)». */
+    val micKind: String get() = mic?.kind ?: if (MicReader.headsetInput(ctx) != null) MicReader.MIC_HEADSET else ""
     @Volatile private var templates: List<Template> = emptyList()
     @Volatile private var deafReq = 0
     private var levelAt = 0L
@@ -210,8 +251,9 @@ class VoiceEngine(private val ctx: Context, private val prefs: Prefs, val store:
 
     private fun startOwn() {
         templates = store.templates()
-        vad.reset()
-        val m = MicReader({ buf, n -> onPcm(buf, n) }, { main.post { if (running) { stop(); cb.onVoiceState(STATE_ERROR, micError()) } } })
+        vad = Sensitivity.vad(prefs.voiceSens)
+        thetaScale = Sensitivity.theta(prefs.voiceSens)
+        val m = MicReader(ctx, { buf, n -> onPcm(buf, n) }, { main.post { if (running) { stop(); cb.onVoiceState(STATE_ERROR, micError()) } } })
         mic = m
         if (!m.start()) {
             mic = null
@@ -219,7 +261,11 @@ class VoiceEngine(private val ctx: Context, private val prefs: Prefs, val store:
             cb.onVoiceState(STATE_ERROR, micError())
             return
         }
-        cb.onVoiceState(STATE_LISTEN, tr("Слушаю", "Слухаю", "Listening"))
+        // образцы записаны другим микрофоном (телефона, а сейчас гарнитура, или наоборот) — узнаются хуже
+        val other = m.kind.isNotEmpty() && templates.any { store.micOf(it.id).let { k -> k.isNotEmpty() && k != m.kind } }
+        if (other) cb.onVoiceState(STATE_WARN, tr("Образцы записаны другим микрофоном — запишите заново этим",
+            "Зразки записано іншим мікрофоном — запишіть заново цим", "Samples were recorded with another mic — record them again with this one"))
+        else cb.onVoiceState(STATE_LISTEN, tr("Слушаю", "Слухаю", "Listening"))
     }
 
     /** Поток микрофона. */
@@ -237,7 +283,7 @@ class VoiceEngine(private val ctx: Context, private val prefs: Prefs, val store:
 
     private fun onWord(w: Vad.Word) {
         val f = mfcc.features(w.pcm, noise = w.noise)
-        val hit = Matcher.match(f, templates)
+        val hit = Matcher.match(f, templates, thetaScale)
         main.post {
             if (!running) return@post
             if (hit.id != null) fire(hit.id, "own") else {
@@ -381,6 +427,8 @@ class VoiceEngine(private val ctx: Context, private val prefs: Prefs, val store:
         const val STATE_OFF = 0
         const val STATE_LISTEN = 1
         const val STATE_ERROR = 2
+        /** Слушаю, но есть что сказать (образцы другим микрофоном). */
+        const val STATE_WARN = 3
         /** SpeechRecognizer.ERROR_LANGUAGE_* (Android 12+): язык не поддерживается / не скачан. */
         private const val ERROR_LANGUAGE_NOT_SUPPORTED = 12
         private const val ERROR_LANGUAGE_UNAVAILABLE = 13

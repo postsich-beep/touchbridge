@@ -10,6 +10,7 @@
 3- and 4-finger gestures are in Pro	Los gestos con 3 y 4 dedos son parte de Pro
 3- and 4-finger gestures · {0}	Gestos con 3 y 4 dedos · {0}
 3- and 4-finger gestures — windows, desktops, apps	Gestos con 3 y 4 dedos — ventanas, escritorios, apps
+A headset is plugged in — recording with its mic. Use it for commands too	Hay auriculares conectados: grabo con su micrófono. Da los comandos también con ellos
 A new version is available	Hay una nueva versión disponible
 A ring where you tap	Un círculo donde tocas
 A word, e.g. “like”	Una palabra, p. ej. “me gusta”
@@ -171,8 +172,10 @@ Gestures	Gestos
 Getting the phone ready…	Preparando el teléfono…
 Google Play is unavailable right now	Google Play no está disponible en este momento
 Google Play purchases aren't available on this phone right now. Check that you're signed in to the Play Store and online.	Las compras de Google Play no están disponibles en este teléfono por ahora. Comprueba que hayas iniciado sesión en Play Store y que tengas conexión a internet.
+Headset buttons flip the feed	Los botones de los auriculares pasan el feed
 Hide	Ocultar
 Hide cursor after	Ocultar el cursor tras
+High	Alta
 Home	Inicio
 How it works	Cómo funciona
 How to connect	Cómo conectar
@@ -180,6 +183,7 @@ How to use	Cómo usar
 I agree	Acepto
 If it doesn't work	Si no funciona
 If something doesn't work, send this file to the developer	Si algo no funciona, envía este archivo al desarrollador
+In any mode: headset volume up/down — video, button — pause	En cualquier modo: subir/bajar volumen en los auriculares — video, botón — pausa
 In any mode: turn the screen off with the power key — the link stays, each press is one video with a buzz. Disconnects after 20 min without presses	En cualquier modo: apaga la pantalla con el botón de encendido — la conexión se mantiene y cada pulsación pasa un video con una vibración. Se desconecta tras 20 min sin pulsaciones
 In ① and ② — the screen's volume	En ① y ② — volumen de la pantalla
 In ② click with a double tap. For single taps turn on “Tap to click” in Settings	En ② el clic se hace con doble toque. Para usar un solo toque, activa «Tocar para hacer clic» en Ajustes
@@ -215,6 +219,7 @@ Long press	Mantener presionado
 Long press to forget	Mantén presionado para olvidar
 Long press — right click	Mantener presionado — clic derecho
 Looking for screens nearby…	Buscando pantallas cercanas…
+Low — for loud places	Baja — para lugares ruidosos
 MOUSE	MOUSE
 Make the phone's screen as dim as possible (gestures still work); again — brightness as before	Dejar la pantalla del teléfono lo más tenue posible (los gestos siguen funcionando); otra vez — el brillo vuelve a ser el de antes
 Make this device the remote	Convertir este dispositivo en el mando
@@ -222,9 +227,11 @@ Make this device the screen	Usar este dispositivo como pantalla
 Make this device the touchpad	Usar este dispositivo como panel táctil
 Make visible (2 min)	Hacer visible (2 min)
 Make visible (5 min)	Hacer visible (5 min)
+Maximum — quiet mic, headset	Máxima — micrófono bajo, auriculares
 Medium	Mediano
 Microphone error	Error del micrófono
 Microphone off	Micrófono apagado
+Microphone sensitivity	Sensibilidad del micrófono
 Middle click	Clic central
 Mini screen	Minipantalla
 Mini screen needs Android 11+ on the screen	La minipantalla requiere Android 11+ en la pantalla
@@ -355,6 +362,7 @@ Rotate	Girar
 Rotate the remote upright ↔ sideways. It no longer turns by itself when tilted (same as the ⟳ button by the modes)	Girar el control: vertical ↔ horizontal. Ya no gira solo al inclinarlo (igual que el botón ⟳ junto a los modos)
 SCREEN	PANTALLA
 Same as app	Igual que la app
+Samples were recorded with another mic — record them again with this one	Las muestras se grabaron con otro micrófono: vuelve a grabarlas con este
 Say it once more — test	Dilo una vez más: prueba
 Say the command 3 times. Record where you'll use it — in the same noise	Di el comando 3 veces. Graba donde lo vayas a usar, con el mismo ruido
 Screen	Pantalla
@@ -557,6 +565,7 @@ checking…	verificando…
 classic Bluetooth	Bluetooth clásico
 down	Bajar
 flipped while the screen was off: {0}	videos pasados con la pantalla apagada: {0}
+headset	auriculares
 just now	ahora mismo
 link {0} ms	enlace {0} ms
 macOS, Windows, Linux and TV profiles — your own action for each gesture	Perfiles para macOS, Windows, Linux y TV — tu propia acción para cada gesto

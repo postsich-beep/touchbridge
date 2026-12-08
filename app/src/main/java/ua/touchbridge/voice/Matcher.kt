@@ -80,7 +80,8 @@ object Matcher {
         return if (b2 >= Dtw.FAR / 2) b1 else (b1 + b2) / 2
     }
 
-    fun match(word: Array<FloatArray>, templates: List<Template>): Hit {
+    /** thetaScale — допуск чувствительности (Sensitivity.theta): выше — узнаёт смелее. */
+    fun match(word: Array<FloatArray>, templates: List<Template>, thetaScale: Float = 1f): Hit {
         if (word.isEmpty() || templates.isEmpty()) return Hit(null, Dtw.FAR, Dtw.FAR, 0f, Why.NONE)
         var best: Template? = null
         var s1 = Dtw.FAR; var s2 = Dtw.FAR
@@ -90,7 +91,7 @@ object Matcher {
             if (s < s1) { s2 = s1; s1 = s; best = t } else if (s < s2) s2 = s
         }
         val b = best ?: return Hit(null, s1, s2, 0f, Why.NONE)
-        val th = b.theta
+        val th = b.theta * thetaScale
         return when {
             s1 > th -> Hit(null, s1, s2, th, Why.FAR)
             s2 < RATIO * s1 -> Hit(null, s1, s2, th, Why.CLOSE_SECOND)

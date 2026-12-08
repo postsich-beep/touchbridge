@@ -10,6 +10,7 @@
 3- and 4-finger gestures are in Pro	Cử chỉ 3 và 4 ngón có trong Pro
 3- and 4-finger gestures · {0}	Cử chỉ 3 và 4 ngón · {0}
 3- and 4-finger gestures — windows, desktops, apps	Cử chỉ 3 và 4 ngón — cửa sổ, màn hình nền, ứng dụng
+A headset is plugged in — recording with its mic. Use it for commands too	Đã cắm tai nghe — ghi bằng micrô của nó. Hãy ra lệnh bằng tai nghe luôn
 A new version is available	Đã có phiên bản mới
 A ring where you tap	Vòng tròn tại nơi bạn nhấn
 A word, e.g. “like”	Một từ, ví dụ “thích”
@@ -171,8 +172,10 @@ Gestures	Cử chỉ
 Getting the phone ready…	Đang chuẩn bị điện thoại…
 Google Play is unavailable right now	Google Play hiện không khả dụng
 Google Play purchases aren't available on this phone right now. Check that you're signed in to the Play Store and online.	Hiện không thể mua qua Google Play trên điện thoại này. Hãy kiểm tra xem bạn đã đăng nhập Cửa hàng Play và đang có kết nối Internet chưa.
+Headset buttons flip the feed	Nút tai nghe lướt bảng tin
 Hide	Ẩn
 Hide cursor after	Ẩn con trỏ sau
+High	Cao
 Home	Màn hình chính
 How it works	Cách hoạt động
 How to connect	Cách kết nối
@@ -180,6 +183,7 @@ How to use	Cách sử dụng
 I agree	Tôi đồng ý
 If it doesn't work	Nếu không hoạt động
 If something doesn't work, send this file to the developer	Nếu có gì không hoạt động, hãy gửi tệp này cho nhà phát triển
+In any mode: headset volume up/down — video, button — pause	Ở mọi chế độ: tăng/giảm âm lượng trên tai nghe — video, nút — tạm dừng
 In any mode: turn the screen off with the power key — the link stays, each press is one video with a buzz. Disconnects after 20 min without presses	Ở mọi chế độ: tắt màn hình bằng nút nguồn — kết nối vẫn duy trì, mỗi lần nhấn là một video kèm rung. Ngắt kết nối sau 20 phút không nhấn
 In ① and ② — the screen's volume	Ở ① và ② — âm lượng màn hình
 In ② click with a double tap. For single taps turn on “Tap to click” in Settings	Ở ②, nhấp bằng cách nhấn đúp. Để nhấp bằng một lần nhấn, hãy bật “Nhấn để nhấp” trong Cài đặt
@@ -215,6 +219,7 @@ Long press	Nhấn giữ
 Long press to forget	Nhấn giữ để quên
 Long press — right click	Nhấn giữ — nhấp chuột phải
 Looking for screens nearby…	Đang tìm màn hình ở gần…
+Low — for loud places	Thấp — cho nơi ồn ào
 MOUSE	CHUỘT
 Make the phone's screen as dim as possible (gestures still work); again — brightness as before	Làm màn hình điện thoại tối nhất có thể (cử chỉ vẫn hoạt động); nhấn lại — độ sáng như cũ
 Make this device the remote	Biến thiết bị này thành bộ điều khiển
@@ -222,9 +227,11 @@ Make this device the screen	Đặt thiết bị này làm màn hình
 Make this device the touchpad	Đặt thiết bị này làm bàn di chuột
 Make visible (2 min)	Cho phép tìm thấy (2 phút)
 Make visible (5 min)	Cho phép tìm thấy (5 phút)
+Maximum — quiet mic, headset	Tối đa — micrô nhỏ, tai nghe
 Medium	Vừa
 Microphone error	Lỗi micrô
 Microphone off	Micrô đã tắt
+Microphone sensitivity	Độ nhạy micrô
 Middle click	Nhấp chuột giữa
 Mini screen	Màn hình mini
 Mini screen needs Android 11+ on the screen	Màn hình mini cần Android 11+ trên thiết bị màn hình
@@ -355,6 +362,7 @@ Rotate	Xoay
 Rotate the remote upright ↔ sideways. It no longer turns by itself when tilted (same as the ⟳ button by the modes)	Xoay điều khiển dọc ↔ ngang. Không còn tự xoay khi nghiêng (giống nút ⟳ cạnh các chế độ)
 SCREEN	MÀN HÌNH
 Same as app	Giống ứng dụng
+Samples were recorded with another mic — record them again with this one	Mẫu được ghi bằng micrô khác — hãy ghi lại bằng micrô này
 Say it once more — test	Nói thêm một lần — kiểm tra
 Say the command 3 times. Record where you'll use it — in the same noise	Nói lệnh 3 lần. Hãy ghi ở nơi bạn sẽ dùng — trong cùng tiếng ồn
 Screen	Màn hình
@@ -557,6 +565,7 @@ checking…	đang kiểm tra…
 classic Bluetooth	Bluetooth cổ điển
 down	giảm
 flipped while the screen was off: {0}	số video đã lướt khi tắt màn hình: {0}
+headset	tai nghe
 just now	vừa xong
 link {0} ms	kết nối {0} ms
 macOS, Windows, Linux and TV profiles — your own action for each gesture	Hồ sơ macOS, Windows, Linux và TV — thao tác riêng cho từng cử chỉ

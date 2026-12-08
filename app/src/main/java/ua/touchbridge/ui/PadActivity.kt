@@ -40,6 +40,8 @@ import ua.touchbridge.pad.PadLinkService
 import ua.touchbridge.pad.Sched
 import ua.touchbridge.pad.TbSink
 import ua.touchbridge.pad.Target
+import ua.touchbridge.pad.HeadsetKeys
+import ua.touchbridge.pad.MicReader
 import ua.touchbridge.pad.VoiceEngine
 import ua.touchbridge.pad.VoiceStore
 import ua.touchbridge.voice.VoiceCmd
@@ -1354,12 +1356,14 @@ class PadActivity : Base() {
     private fun voiceHint(): String {
         val e = voiceEngine
         val list = voiceStore.cmds.filter { e?.ownWords != true || voiceStore.samples(it.id).isNotEmpty() }.map { "«${it.word}»" }
-        return tr("Слушаю", "Слухаю", "Listening") + ": " + list.take(4).joinToString(", ") + if (list.size > 4) "…" else ""
+        // слушаем гарнитуру — сказать (иначе непонятно, каким микрофоном говорить)
+        val via = if (e?.micKind == MicReader.MIC_HEADSET) " (" + tr("гарнитура", "гарнітура", "headset") + ")" else ""
+        return tr("Слушаю", "Слухаю", "Listening") + via + ": " + list.take(4).joinToString(", ") + if (list.size > 4) "…" else ""
     }
 
     private val voiceCb = object : VoiceEngine.Callback {
         override fun onVoiceState(state: Int, note: String) {
-            renderVoiceBand(if (state == VoiceEngine.STATE_ERROR) note else null)
+            renderVoiceBand(if (state == VoiceEngine.STATE_ERROR || state == VoiceEngine.STATE_WARN) note else null)
         }
 
         override fun onVoiceLevel(level: Float) { touchpad.voiceLevel = level }
@@ -1386,7 +1390,7 @@ class PadActivity : Base() {
 
     /** ✎ «Голосовые команды»: пока окно открыто, вкладка не слушает (микрофон пишет образцы). */
     private fun openVoiceCmds() {
-        val p = voiceCmds ?: VoiceCmdsPanel(this, voiceStore, { then -> ensureMic(then) }, { ms -> if (prefs.haptics) controller.vibrate(ms) },
+        val p = voiceCmds ?: VoiceCmdsPanel(this, prefs, voiceStore, { then -> ensureMic(then) }, { ms -> if (prefs.haptics) controller.vibrate(ms) },
             { v -> closePanel(v); updateVoice() }, { }).also { voiceCmds = it }
         voiceEngine?.stop()
         showPanel(p.view, Gravity.FILL)
@@ -1457,7 +1461,33 @@ class PadActivity : Base() {
 
     // ------------------------------------------------------------------ кнопки телефона-пульта
 
+    /**
+     * Кнопка гарнитуры (1.9, просьба 08.12): громче/тише на проводе или на USB-C гарнитуре — листание ленты в
+     * любом режиме пульта, кнопка гарнитуры — пауза (тап в центр). Кнопки самого телефона — как раньше.
+     */
+    private fun fromHeadset(e: KeyEvent): Boolean {
+        val d = e.device ?: return false
+        if (d.isVirtual) return false
+        if (Build.VERSION.SDK_INT >= 29 && d.isExternal) return true
+        return HeadsetKeys.looksLikeHeadset(d.name)
+    }
+
+    private fun headsetKey(keyCode: Int, e: KeyEvent): Boolean =
+        prefs.headsetKeys && Pad.isConnected && voice?.isOpen != true && keyCode in HeadsetKeys.CODES && fromHeadset(e) &&
+            ProGate.allowed(FreePro.F.PAD_FEED)
+
     override fun onKeyDown(keyCode: Int, event: KeyEvent): Boolean {
+        if (headsetKey(keyCode, event)) {
+            if (event.repeatCount == 0) when (keyCode) {
+                KeyEvent.KEYCODE_VOLUME_DOWN, KeyEvent.KEYCODE_VOLUME_UP -> {
+                    val next = (keyCode == KeyEvent.KEYCODE_VOLUME_DOWN) != prefs.volSwap
+                    controller.feedback(GestureEngine.FB_STEP)
+                    controller.step(if (next) GestureEngine.A_UP else GestureEngine.A_DOWN)
+                }
+                else -> { controller.vibrate(15); controller.run(Act.TAP_CENTER) }
+            }
+            return true
+        }
         // ③ Лента: кнопки громкости пульта листают ленту (вниз — следующее видео) — можно совсем не смотреть на пульт
         if (Pad.isConnected && feedLike && prefs.feedVolumeKeys && voice?.isOpen != true &&
             (keyCode == KeyEvent.KEYCODE_VOLUME_DOWN || keyCode == KeyEvent.KEYCODE_VOLUME_UP)) {
@@ -1476,6 +1506,7 @@ class PadActivity : Base() {
     }
 
     override fun onKeyUp(keyCode: Int, event: KeyEvent): Boolean {
+        if (headsetKey(keyCode, event)) return true
         if (Pad.isConnected && ((prefs.volumeKeys && ProGate.allowedAct(Act.VOL_UP)) || (feedLike && prefs.feedVolumeKeys)) &&
             (keyCode == KeyEvent.KEYCODE_VOLUME_UP || keyCode == KeyEvent.KEYCODE_VOLUME_DOWN)) return true
         return super.onKeyUp(keyCode, event)

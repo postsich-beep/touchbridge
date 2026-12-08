@@ -10,6 +10,7 @@
 3- and 4-finger gestures are in Pro	3 ve 4 parmak hareketleri Pro'da
 3- and 4-finger gestures · {0}	3 ve 4 parmak hareketleri · {0}
 3- and 4-finger gestures — windows, desktops, apps	3 ve 4 parmak hareketleri — pencereler, masaüstleri, uygulamalar
+A headset is plugged in — recording with its mic. Use it for commands too	Kulaklık takılı — onun mikrofonuyla kaydediyorum. Komutları da onunla verin
 A new version is available	Yeni sürüm mevcut
 A ring where you tap	Dokunduğunuz yerde bir halka
 A word, e.g. “like”	Bir kelime, ör. “beğen”
@@ -171,8 +172,10 @@ Gestures	Hareketler
 Getting the phone ready…	Telefon hazırlanıyor…
 Google Play is unavailable right now	Google Play şu anda kullanılamıyor
 Google Play purchases aren't available on this phone right now. Check that you're signed in to the Play Store and online.	Google Play satın alımları şu anda bu telefonda kullanılamıyor. Play Store'da oturum açtığınızdan ve internete bağlı olduğunuzdan emin olun.
+Headset buttons flip the feed	Kulaklık tuşları akışı kaydırır
 Hide	Gizle
 Hide cursor after	İmleci gizleme süresi
+High	Yüksek
 Home	Ana ekran
 How it works	Nasıl çalışır
 How to connect	Nasıl bağlanır
@@ -180,6 +183,7 @@ How to use	Nasıl kullanılır
 I agree	Kabul ediyorum
 If it doesn't work	Çalışmazsa
 If something doesn't work, send this file to the developer	Bir şey çalışmıyorsa bu dosyayı geliştiriciye gönderin
+In any mode: headset volume up/down — video, button — pause	Her modda: kulaklıkta ses +/− — video, tuş — duraklat
 In any mode: turn the screen off with the power key — the link stays, each press is one video with a buzz. Disconnects after 20 min without presses	Her modda: ekranı güç tuşuyla kapatın — bağlantı sürer, her basış titreşimle bir video geçer. 20 dk basılmazsa bağlantı kesilir
 In ① and ② — the screen's volume	① ve ②'de — ekranın ses düzeyi
 In ② click with a double tap. For single taps turn on “Tap to click” in Settings	② modunda tıklama çift dokunmayla yapılır. Tek dokunuşla tıklamak için Ayarlar'da “Dokunarak tıklama” ayarını açın
@@ -215,6 +219,7 @@ Long press	Uzun bas
 Long press to forget	Unutmak için uzun basın
 Long press — right click	Uzun basma — sağ tık
 Looking for screens nearby…	Yakındaki ekranlar aranıyor…
+Low — for loud places	Düşük — gürültülü yerler için
 MOUSE	FARE
 Make the phone's screen as dim as possible (gestures still work); again — brightness as before	Telefonun ekranını olabildiğince karartır (hareketler çalışmaya devam eder); tekrar — parlaklık eski haline döner
 Make this device the remote	Bu cihazı kumanda yap
@@ -222,9 +227,11 @@ Make this device the screen	Bu cihazı ekran yap
 Make this device the touchpad	Bu cihazı dokunmatik yüzey yap
 Make visible (2 min)	Görünür yap (2 dk)
 Make visible (5 min)	Görünür yap (5 dk)
+Maximum — quiet mic, headset	En yüksek — sessiz mikrofon, kulaklık
 Medium	Orta
 Microphone error	Mikrofon hatası
 Microphone off	Mikrofon kapalı
+Microphone sensitivity	Mikrofon hassasiyeti
 Middle click	Orta tık
 Mini screen	Mini ekran
 Mini screen needs Android 11+ on the screen	Mini ekran için ekran cihazında Android 11+ gerekir
@@ -355,6 +362,7 @@ Rotate	Döndür
 Rotate the remote upright ↔ sideways. It no longer turns by itself when tilted (same as the ⟳ button by the modes)	Kumandayı döndürür: dikey ↔ yatay. Eğildiğinde artık kendiliğinden dönmez (modların yanındaki ⟳ düğmesiyle aynı)
 SCREEN	EKRAN
 Same as app	Uygulamayla aynı
+Samples were recorded with another mic — record them again with this one	Örnekler başka bir mikrofonla kaydedildi — bununla yeniden kaydedin
 Say it once more — test	Bir kez daha söyleyin — deneme
 Say the command 3 times. Record where you'll use it — in the same noise	Komutu 3 kez söyleyin. Kullanacağınız yerde kaydedin — aynı gürültüde
 Screen	Ekran
@@ -557,6 +565,7 @@ checking…	denetleniyor…
 classic Bluetooth	klasik Bluetooth
 down	kısma
 flipped while the screen was off: {0}	ekran kapalıyken geçilen video: {0}
+headset	kulaklık
 just now	az önce
 link {0} ms	bağlantı {0} ms
 macOS, Windows, Linux and TV profiles — your own action for each gesture	macOS, Windows, Linux ve TV profilleri — her hareket için kendi eyleminiz

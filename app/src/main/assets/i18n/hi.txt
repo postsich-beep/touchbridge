@@ -10,6 +10,7 @@
 3- and 4-finger gestures are in Pro	3 और 4 उंगलियों वाले जेस्चर Pro में हैं
 3- and 4-finger gestures · {0}	3 और 4 उंगलियों वाले जेस्चर · {0}
 3- and 4-finger gestures — windows, desktops, apps	3 और 4 उंगलियों वाले जेस्चर — विंडो, डेस्कटॉप, ऐप
+A headset is plugged in — recording with its mic. Use it for commands too	हेडसेट लगा है — उसके माइक से रिकॉर्ड कर रहा हूँ। कमांड भी उसी से दें
 A new version is available	नया वर्शन उपलब्ध है
 A ring where you tap	जहां टैप करें, वहां एक घेरा
 A word, e.g. “like”	एक शब्द, जैसे “लाइक”
@@ -171,8 +172,10 @@ Gestures	जेस्चर
 Getting the phone ready…	फ़ोन तैयार हो रहा है…
 Google Play is unavailable right now	Google Play अभी उपलब्ध नहीं है
 Google Play purchases aren't available on this phone right now. Check that you're signed in to the Play Store and online.	इस फ़ोन पर अभी Google Play से खरीदारी नहीं हो सकती। देखें कि आपने Play Store में साइन इन किया है और इंटरनेट चालू है।
+Headset buttons flip the feed	हेडसेट के बटन फ़ीड बदलते हैं
 Hide	छिपाएं
 Hide cursor after	कर्सर कितनी देर बाद छिपे
+High	ज़्यादा
 Home	होम
 How it works	यह कैसे काम करता है
 How to connect	कैसे कनेक्ट करें
@@ -180,6 +183,7 @@ How to use	इस्तेमाल कैसे करें
 I agree	मैं सहमत हूं
 If it doesn't work	अगर काम न करे
 If something doesn't work, send this file to the developer	अगर कुछ काम न करे, तो यह फ़ाइल डेवलपर को भेजें
+In any mode: headset volume up/down — video, button — pause	हर मोड में: हेडसेट पर आवाज़ +/− — वीडियो, बटन — रोकें
 In any mode: turn the screen off with the power key — the link stays, each press is one video with a buzz. Disconnects after 20 min without presses	किसी भी मोड में: पावर बटन से स्क्रीन बंद करें — कनेक्शन बना रहता है, हर बार दबाने पर एक वीडियो और हल्का वाइब्रेशन। 20 मिनट तक कुछ न दबाने पर डिस्कनेक्ट हो जाता है
 In ① and ② — the screen's volume	① और ② में — स्क्रीन का वॉल्यूम
 In ② click with a double tap. For single taps turn on “Tap to click” in Settings	② में क्लिक डबल टैप से होता है। एक टैप से क्लिक के लिए सेटिंग में “टैप से क्लिक” चालू करें
@@ -215,6 +219,7 @@ Long press	देर तक दबाएं
 Long press to forget	भूलने के लिए देर तक दबाएं
 Long press — right click	देर तक दबाना — राइट क्लिक
 Looking for screens nearby…	आस-पास स्क्रीन खोजी जा रही हैं…
+Low — for loud places	कम — शोर वाली जगहों के लिए
 MOUSE	माउस
 Make the phone's screen as dim as possible (gestures still work); again — brightness as before	फ़ोन की स्क्रीन जितनी हो सके उतनी मंद करें (जेस्चर काम करते रहेंगे); दोबारा — चमक पहले जैसी
 Make this device the remote	इस डिवाइस को रिमोट बनाएं
@@ -222,9 +227,11 @@ Make this device the screen	इस डिवाइस को स्क्री�
 Make this device the touchpad	इस डिवाइस को टचपैड बनाएं
 Make visible (2 min)	दिखने योग्य बनाएं (2 मिनट)
 Make visible (5 min)	दिखने योग्य बनाएं (5 मिनट)
+Maximum — quiet mic, headset	सबसे ज़्यादा — धीमा माइक, हेडसेट
 Medium	मध्यम
 Microphone error	माइक्रोफ़ोन में गड़बड़ी
 Microphone off	माइक्रोफ़ोन बंद
+Microphone sensitivity	माइक्रोफ़ोन की संवेदनशीलता
 Middle click	मिडिल क्लिक
 Mini screen	मिनी स्क्रीन
 Mini screen needs Android 11+ on the screen	मिनी स्क्रीन के लिए स्क्रीन वाले डिवाइस पर Android 11+ चाहिए
@@ -355,6 +362,7 @@ Rotate	घुमाएं
 Rotate the remote upright ↔ sideways. It no longer turns by itself when tilted (same as the ⟳ button by the modes)	रिमोट को सीधा ↔ आड़ा घुमाएं। झुकाने पर वह अपने आप नहीं घूमता (मोड के पास वाले ⟳ बटन जैसा)
 SCREEN	स्क्रीन
 Same as app	ऐप वाली भाषा
+Samples were recorded with another mic — record them again with this one	नमूने दूसरे माइक से रिकॉर्ड हुए थे — इस माइक से फिर रिकॉर्ड करें
 Say it once more — test	एक बार और बोलें — जाँच
 Say the command 3 times. Record where you'll use it — in the same noise	कमांड 3 बार बोलें। वहीं रिकॉर्ड करें जहाँ इस्तेमाल करेंगे — उसी शोर में
 Screen	स्क्रीन
@@ -557,6 +565,7 @@ checking…	जांच हो रही है…
 classic Bluetooth	क्लासिक Bluetooth
 down	नीचे
 flipped while the screen was off: {0}	स्क्रीन बंद रहते बदले गए वीडियो: {0}
+headset	हेडसेट
 just now	अभी-अभी
 link {0} ms	लिंक {0} मि.से.
 macOS, Windows, Linux and TV profiles — your own action for each gesture	macOS, Windows, Linux और TV प्रोफ़ाइल — हर जेस्चर के लिए अपनी कार्रवाई
