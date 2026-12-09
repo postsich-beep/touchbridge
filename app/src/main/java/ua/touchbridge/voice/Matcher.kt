@@ -8,8 +8,16 @@ import kotlin.math.min
  * говорит ровно, кто-то каждый раз по-разному — порог подстраивается под человека). [db] — громкость голоса при
  * записи (NaN — неизвестна), для VoiceGate.
  */
-class Template(val id: String, val samples: List<Array<FloatArray>>, val db: Float = Float.NaN) {
+class Template(
+    val id: String,
+    val samples: List<Array<FloatArray>>,
+    val db: Float = Float.NaN,
+    /** Выученные в работе (OwnVoice): сравниваются вместе с образцами, но порог не расширяют. */
+    val learned: List<Array<FloatArray>> = emptyList(),
+) {
     val theta: Float = Matcher.theta(samples)
+    /** Все, с чем сравнивается слово. */
+    val all: List<Array<FloatArray>> get() = if (learned.isEmpty()) samples else samples + learned
 }
 
 /**
@@ -47,7 +55,8 @@ object Matcher {
 
     enum class Why { OK, FAR, CLOSE_SECOND, NONE }
 
-    class Hit(val id: String?, val score: Float, val second: Float, val theta: Float, val why: Why) {
+    /** best — ближайшая команда, даже если не узнана (для «почти»: повтор её подтверждает). */
+    class Hit(val id: String?, val score: Float, val second: Float, val theta: Float, val why: Why, val best: String? = id) {
         val ok: Boolean get() = id != null
         override fun toString() = "Hit(${id ?: "-"} s=${fmt(score)} s2=${fmt(second)} θ=${fmt(theta)} $why)"
         private fun fmt(v: Float) = if (v >= Dtw.FAR / 2) "∞" else String.format(java.util.Locale.US, "%.2f", v)
@@ -73,7 +82,7 @@ object Matcher {
     /** Оценка слова против команды: среднее двух лучших расстояний до образцов. */
     fun score(word: Array<FloatArray>, t: Template): Float {
         var b1 = Dtw.FAR; var b2 = Dtw.FAR
-        for (s in t.samples) {
+        for (s in t.all) {
             val d = Dtw.distance(word, s)
             if (d < b1) { b2 = b1; b1 = d } else if (d < b2) b2 = d
         }
@@ -82,7 +91,8 @@ object Matcher {
     }
 
     /** thetaScale — допуск чувствительности (Sensitivity.theta): выше — узнаёт смелее. */
-    fun match(word: Array<FloatArray>, templates: List<Template>, thetaScale: Float = 1f): Hit {
+    /** floor — порог не уже этого после thetaScale (OwnVoice: строгость — фильтрами, а не глухотой к своему голосу). */
+    fun match(word: Array<FloatArray>, templates: List<Template>, thetaScale: Float = 1f, floor: Float = 0f): Hit {
         if (word.isEmpty() || templates.isEmpty()) return Hit(null, Dtw.FAR, Dtw.FAR, 0f, Why.NONE)
         var best: Template? = null
         var s1 = Dtw.FAR; var s2 = Dtw.FAR
@@ -92,10 +102,10 @@ object Matcher {
             if (s < s1) { s2 = s1; s1 = s; best = t } else if (s < s2) s2 = s
         }
         val b = best ?: return Hit(null, s1, s2, 0f, Why.NONE)
-        val th = b.theta * thetaScale
+        val th = maxOf(b.theta * thetaScale, floor)
         return when {
-            s1 > th -> Hit(null, s1, s2, th, Why.FAR)
-            s2 < RATIO * s1 -> Hit(null, s1, s2, th, Why.CLOSE_SECOND)
+            s1 > th -> Hit(null, s1, s2, th, Why.FAR, b.id)
+            s2 < RATIO * s1 -> Hit(null, s1, s2, th, Why.CLOSE_SECOND, b.id)
             else -> Hit(b.id, s1, s2, th, Why.OK)
         }
     }

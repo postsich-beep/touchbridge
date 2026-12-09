@@ -27,6 +27,7 @@ Allow finding devices	デバイスの検出を許可
 Allowed remotes	許可したリモコン
 Allowed touchpads	許可済みのタッチパッド
 Almost ready…	もうすぐ完了…
+Almost — say it again	もう少し — もう一度言ってください
 Also accept the pad on the same Wi‑Fi	同じ Wi‑Fi 上のパッドからの接続も受け付ける
 Another computer	別のパソコン
 Another remote connected to the screen	別のリモコンが画面に接続しました
@@ -275,6 +276,7 @@ Not connecting?	接続されない場合
 Not now	後で
 Not recognized — tap Redo and record again	認識できません — 「やり直し」をタップして録音し直してください
 Not showing up?	表示されない場合
+Not sure — it also sounds like another command	自信がありません — 別のコマンドにも似ています
 Nothing	なし
 Nothing (mode ③ only)	なし（モード③のみ）
 Nothing found	見つかりません
@@ -336,11 +338,13 @@ Recents	履歴
 Recognition error ({0})	認識エラー（{0}）
 Recognition language	認識する言語
 Recognized	認識しました
+Recognized on the second try — the tab works the same way	2回目で認識しました — タブでも同じように動きます
 Recognized, but too quiet — speak as loudly as when recording	認識しましたが小さすぎます — 録音のときと同じ大きさで話してください
 Recognizer busy, try again	音声認識が使用中です。もう一度お試しください
 Record gestures	ジェスチャーを記録
 Record your voice	自分の声を録音
 Record your voice again — commands will ignore background sounds better	声を録音し直してください — 周りの音にコマンドが反応しにくくなります
+Record your voice again — the remote will fit it to noise and recognize it better	声を録音し直してください — リモコンが騒音に合わせて調整し、よりよく聞き取ります
 Redo	やり直し
 Refresh	再読み込み
 Remote	リモコン
@@ -473,6 +477,7 @@ This phone's Back = Back on the screen	このスマートフォンの「戻る�
 This phone's name: {0}	このスマートフォンの名前：{0}
 This phone's volume keys change the screen's volume	このスマートフォンの音量ボタンで画面側の音量を変更します
 This voice was recorded before strict mode — tap Redo and record again so background sounds don't trigger the command	この声は厳格モードの前に録音されました — 「やり直し」をタップして録音し直すと、周りの音でコマンドが動かなくなります
+This voice was recorded by an older version — tap Redo and record again: the remote will fit it to noise and distance and recognize it better	この声は以前のバージョンで録音されました — 「やり直し」をタップして録音し直すと、リモコンが騒音や距離に合わせて調整し、よりよく聞き取ります
 Three fingers down ↓	3本指で下へ ↓
 Three fingers left ←	3本指で左へ ←
 Three fingers right →	3本指で右へ →

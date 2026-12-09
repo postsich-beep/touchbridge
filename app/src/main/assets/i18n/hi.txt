@@ -27,6 +27,7 @@ Allow finding devices	डिवाइस खोजने की अनुमत�
 Allowed remotes	अनुमति वाले रिमोट
 Allowed touchpads	अनुमति वाले टचपैड
 Almost ready…	लगभग तैयार…
+Almost — say it again	लगभग — फिर से बोलें
 Also accept the pad on the same Wi‑Fi	उसी Wi‑Fi पर मौजूद पैड को भी कनेक्ट होने दें
 Another computer	दूसरा कंप्यूटर
 Another remote connected to the screen	स्क्रीन से दूसरा रिमोट कनेक्ट हो गया
@@ -275,6 +276,7 @@ Not connecting?	कनेक्ट नहीं हो रहा?
 Not now	अभी नहीं
 Not recognized — tap Redo and record again	नहीं पहचाना — फिर से करें दबाएँ और दोबारा रिकॉर्ड करें
 Not showing up?	दिखाई नहीं दे रहा?
+Not sure — it also sounds like another command	पक्का नहीं — यह किसी दूसरी कमांड जैसा भी लगता है
 Nothing	कुछ नहीं
 Nothing (mode ③ only)	कुछ नहीं (सिर्फ़ मोड ③)
 Nothing found	कुछ नहीं मिला
@@ -336,11 +338,13 @@ Recents	हाल के ऐप
 Recognition error ({0})	पहचान में गड़बड़ी ({0})
 Recognition language	पहचान की भाषा
 Recognized	पहचान लिया
+Recognized on the second try — the tab works the same way	दूसरी बार में पहचान लिया — टैब में भी ऐसा ही होता है
 Recognized, but too quiet — speak as loudly as when recording	पहचान लिया, पर बहुत धीमा — उतनी ही ज़ोर से बोलें जितना रिकॉर्डिंग में
 Recognizer busy, try again	पहचान सेवा व्यस्त है, फिर से कोशिश करें
 Record gestures	जेस्चर रिकॉर्ड करें
 Record your voice	अपनी आवाज़ रिकॉर्ड करें
 Record your voice again — commands will ignore background sounds better	आवाज़ फिर से रिकॉर्ड करें — कमांड आसपास की आवाज़ों को बेहतर अनदेखा करेंगे
+Record your voice again — the remote will fit it to noise and recognize it better	आवाज़ फिर से रिकॉर्ड करें — रिमोट उसे शोर के हिसाब से ढालेगा और बेहतर पहचानेगा
 Redo	फिर से करें
 Refresh	रीफ़्रेश
 Remote	रिमोट
@@ -473,6 +477,7 @@ This phone's Back = Back on the screen	इस फ़ोन का “वाप�
 This phone's name: {0}	इस फ़ोन का नाम: {0}
 This phone's volume keys change the screen's volume	इस फ़ोन के वॉल्यूम बटन स्क्रीन का वॉल्यूम बदलते हैं
 This voice was recorded before strict mode — tap Redo and record again so background sounds don't trigger the command	यह आवाज़ सख़्त मोड से पहले रिकॉर्ड हुई थी — “फिर से करें” दबाकर दोबारा रिकॉर्ड करें, ताकि आसपास की आवाज़ें कमांड न चलाएँ
+This voice was recorded by an older version — tap Redo and record again: the remote will fit it to noise and distance and recognize it better	यह आवाज़ पुराने संस्करण से रिकॉर्ड हुई थी — “फिर से करें” दबाकर दोबारा रिकॉर्ड करें: रिमोट उसे शोर और दूरी के हिसाब से ढालेगा और बेहतर पहचानेगा
 Three fingers down ↓	तीन उंगलियां नीचे ↓
 Three fingers left ←	तीन उंगलियां बाएं ←
 Three fingers right →	तीन उंगलियां दाएं →

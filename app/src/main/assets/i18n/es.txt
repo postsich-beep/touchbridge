@@ -27,6 +27,7 @@ Allow finding devices	Permitir buscar dispositivos
 Allowed remotes	Mandos permitidos
 Allowed touchpads	Paneles táctiles autorizados
 Almost ready…	Casi listo…
+Almost — say it again	Casi: dilo otra vez
 Also accept the pad on the same Wi‑Fi	Aceptar también el panel en la misma red Wi‑Fi
 Another computer	Otra computadora
 Another remote connected to the screen	Otro control se conectó a la pantalla
@@ -275,6 +276,7 @@ Not connecting?	¿No se conecta?
 Not now	Ahora no
 Not recognized — tap Redo and record again	No reconocido: toca Rehacer y graba de nuevo
 Not showing up?	¿No aparece?
+Not sure — it also sounds like another command	No estoy seguro: también se parece a otro comando
 Nothing	Nada
 Nothing (mode ③ only)	Nada (solo modo ③)
 Nothing found	No se encontró nada
@@ -336,11 +338,13 @@ Recents	Recientes
 Recognition error ({0})	Error de reconocimiento ({0})
 Recognition language	Idioma de reconocimiento
 Recognized	Reconocido
+Recognized on the second try — the tab works the same way	Reconocido al segundo intento: en la pestaña funciona igual
 Recognized, but too quiet — speak as loudly as when recording	Reconocido, pero muy bajo: habla tan alto como al grabar
 Recognizer busy, try again	El reconocimiento de voz está ocupado, inténtalo de nuevo
 Record gestures	Grabar gestos
 Record your voice	Grabar tu voz
 Record your voice again — commands will ignore background sounds better	Vuelve a grabar tu voz: los comandos ignorarán mejor los ruidos de fondo
+Record your voice again — the remote will fit it to noise and recognize it better	Vuelve a grabar tu voz: el control remoto la ajustará al ruido y la reconocerá mejor
 Redo	Rehacer
 Refresh	Actualizar
 Remote	Control remoto
@@ -473,6 +477,7 @@ This phone's Back = Back on the screen	Atrás en este teléfono = Atrás en la p
 This phone's name: {0}	Nombre de este teléfono: {0}
 This phone's volume keys change the screen's volume	Las teclas de volumen de este teléfono cambian el volumen de la pantalla
 This voice was recorded before strict mode — tap Redo and record again so background sounds don't trigger the command	Esta voz se grabó antes del modo estricto: toca «Rehacer» y vuelve a grabarla para que los ruidos de fondo no activen el comando
+This voice was recorded by an older version — tap Redo and record again: the remote will fit it to noise and distance and recognize it better	Esta voz se grabó con una versión anterior: toca «Rehacer» y vuelve a grabarla; el control remoto la ajustará al ruido y a la distancia y la reconocerá mejor
 Three fingers down ↓	Tres dedos hacia abajo ↓
 Three fingers left ←	Tres dedos a la izquierda ←
 Three fingers right →	Tres dedos a la derecha →

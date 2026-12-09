@@ -27,6 +27,7 @@ Allow finding devices	Consenti ricerca dispositivi
 Allowed remotes	Telecomandi autorizzati
 Allowed touchpads	Touchpad autorizzati
 Almost ready…	Quasi pronto…
+Almost — say it again	Quasi: ripetilo
 Also accept the pad on the same Wi‑Fi	Accetta il touchpad anche sulla stessa rete Wi‑Fi
 Another computer	Un altro computer
 Another remote connected to the screen	Un altro telecomando si è connesso allo schermo
@@ -275,6 +276,7 @@ Not connecting?	Non si connette?
 Not now	Non ora
 Not recognized — tap Redo and record again	Non riconosciuto: tocca Ripeti e registra di nuovo
 Not showing up?	Non compare?
+Not sure — it also sounds like another command	Non sono sicuro: somiglia anche a un altro comando
 Nothing	Niente
 Nothing (mode ③ only)	Niente (solo modalità ③)
 Nothing found	Nessun risultato
@@ -336,11 +338,13 @@ Recents	Recenti
 Recognition error ({0})	Errore di riconoscimento ({0})
 Recognition language	Lingua di riconoscimento
 Recognized	Riconosciuto
+Recognized on the second try — the tab works the same way	Riconosciuto al secondo tentativo: nella scheda funziona allo stesso modo
 Recognized, but too quiet — speak as loudly as when recording	Riconosciuto, ma troppo piano: parla forte come durante la registrazione
 Recognizer busy, try again	Riconoscimento occupato, riprova
 Record gestures	Registra gesti
 Record your voice	Registra la tua voce
 Record your voice again — commands will ignore background sounds better	Registra di nuovo la voce: i comandi ignoreranno meglio i rumori di fondo
+Record your voice again — the remote will fit it to noise and recognize it better	Registra di nuovo la voce: il telecomando la adatterà al rumore e la riconoscerà meglio
 Redo	Ripeti
 Refresh	Ricarica
 Remote	Telecomando
@@ -473,6 +477,7 @@ This phone's Back = Back on the screen	Indietro di questo telefono = Indietro su
 This phone's name: {0}	Nome di questo telefono: {0}
 This phone's volume keys change the screen's volume	I tasti volume di questo telefono regolano il volume dello schermo
 This voice was recorded before strict mode — tap Redo and record again so background sounds don't trigger the command	Questa voce è stata registrata prima della modalità rigorosa: tocca «Ripeti» e registrala di nuovo, così i rumori di fondo non attiveranno il comando
+This voice was recorded by an older version — tap Redo and record again: the remote will fit it to noise and distance and recognize it better	Questa voce è stata registrata con una versione precedente: tocca «Ripeti» e registrala di nuovo; il telecomando la adatterà al rumore e alla distanza e la riconoscerà meglio
 Three fingers down ↓	Tre dita in giù ↓
 Three fingers left ←	Tre dita a sinistra ←
 Three fingers right →	Tre dita a destra →

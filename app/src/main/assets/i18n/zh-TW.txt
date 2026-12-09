@@ -27,6 +27,7 @@ Allow finding devices	允許搜尋裝置
 Allowed remotes	允許的遙控器
 Allowed touchpads	已允許的觸控板
 Almost ready…	快好了…
+Almost — say it again	差一點 — 請再說一次
 Also accept the pad on the same Wi‑Fi	也接受同一個 Wi‑Fi 網路中的觸控板
 Another computer	另一台電腦
 Another remote connected to the screen	另一個遙控器已連線到螢幕
@@ -275,6 +276,7 @@ Not connecting?	無法連線？
 Not now	暫時不要
 Not recognized — tap Redo and record again	無法辨識 — 點「重做」重新錄
 Not showing up?	沒有出現？
+Not sure — it also sounds like another command	不確定 — 也像另一個指令
 Nothing	無
 Nothing (mode ③ only)	無（僅切換至模式 ③）
 Nothing found	找不到任何項目
@@ -336,11 +338,13 @@ Recents	最近使用
 Recognition error ({0})	辨識錯誤（{0}）
 Recognition language	辨識語言
 Recognized	已辨識
+Recognized on the second try — the tab works the same way	第二次辨識成功 — 分頁裡也是這樣
 Recognized, but too quiet — speak as loudly as when recording	已辨識，但聲音太小 — 請像錄音時一樣大聲說
 Recognizer busy, try again	辨識器忙碌中，請再試一次
 Record gestures	記錄手勢
 Record your voice	錄下你的聲音
 Record your voice again — commands will ignore background sounds better	請重新錄音 — 指令將更能忽略周圍的聲音
+Record your voice again — the remote will fit it to noise and recognize it better	請重新錄音 — 遙控器會讓它適應噪音，辨識得更好
 Redo	重做
 Refresh	重新整理
 Remote	遙控器
@@ -473,6 +477,7 @@ This phone's Back = Back on the screen	這支手機的「返回」= 螢幕端的
 This phone's name: {0}	這支手機的名稱：{0}
 This phone's volume keys change the screen's volume	用這支手機的音量鍵調整螢幕端的音量
 This voice was recorded before strict mode — tap Redo and record again so background sounds don't trigger the command	這段聲音是在嚴格模式之前錄的 — 點「重做」重新錄音，周圍的聲音就不會觸發指令
+This voice was recorded by an older version — tap Redo and record again: the remote will fit it to noise and distance and recognize it better	這段聲音是舊版本錄的 — 點「重做」重新錄音：遙控器會讓它適應噪音和距離，辨識得更好
 Three fingers down ↓	三指向下滑 ↓
 Three fingers left ←	三指向左滑 ←
 Three fingers right →	三指向右滑 →
