@@ -27,6 +27,7 @@ Allow finding devices	Cho phép tìm thiết bị
 Allowed remotes	Bộ điều khiển được phép
 Allowed touchpads	Bàn di chuột được phép
 Almost ready…	Sắp xong…
+Almost — say it again	Gần đúng — hãy nói lại
 Also accept the pad on the same Wi‑Fi	Cũng chấp nhận bàn di chuột trên cùng mạng Wi‑Fi
 Another computer	Máy tính khác
 Another remote connected to the screen	Một điều khiển khác đã kết nối với màn hình
@@ -275,6 +276,7 @@ Not connecting?	Không kết nối?
 Not now	Để sau
 Not recognized — tap Redo and record again	Không nhận ra — nhấn Làm lại và ghi lại
 Not showing up?	Không thấy xuất hiện?
+Not sure — it also sounds like another command	Không chắc — nghe cũng giống một lệnh khác
 Nothing	Không có
 Nothing (mode ③ only)	Không mở gì (chỉ chế độ ③)
 Nothing found	Không tìm thấy gì
@@ -336,11 +338,13 @@ Recents	Gần đây
 Recognition error ({0})	Lỗi nhận dạng ({0})
 Recognition language	Ngôn ngữ nhận dạng
 Recognized	Đã nhận ra
+Recognized on the second try — the tab works the same way	Nhận ra ở lần thứ hai — trong thẻ cũng hoạt động như vậy
 Recognized, but too quiet — speak as loudly as when recording	Đã nhận ra nhưng quá nhỏ — hãy nói to như lúc ghi
 Recognizer busy, try again	Trình nhận dạng đang bận, hãy thử lại
 Record gestures	Ghi cử chỉ
 Record your voice	Ghi giọng của bạn
 Record your voice again — commands will ignore background sounds better	Hãy ghi lại giọng — lệnh sẽ bỏ qua tiếng ồn xung quanh tốt hơn
+Record your voice again — the remote will fit it to noise and recognize it better	Hãy ghi lại giọng — điều khiển sẽ điều chỉnh theo tiếng ồn và nhận ra tốt hơn
 Redo	Làm lại
 Refresh	Tải lại
 Remote	Điều khiển
@@ -473,6 +477,7 @@ This phone's Back = Back on the screen	Quay lại trên điện thoại này = Q
 This phone's name: {0}	Tên điện thoại này: {0}
 This phone's volume keys change the screen's volume	Nút âm lượng của điện thoại này thay đổi âm lượng màn hình
 This voice was recorded before strict mode — tap Redo and record again so background sounds don't trigger the command	Giọng này được ghi trước chế độ nghiêm ngặt — chạm “Làm lại” và ghi lại để tiếng ồn xung quanh không kích hoạt lệnh
+This voice was recorded by an older version — tap Redo and record again: the remote will fit it to noise and distance and recognize it better	Giọng này được ghi bằng phiên bản cũ — chạm “Làm lại” và ghi lại: điều khiển sẽ điều chỉnh theo tiếng ồn và khoảng cách và nhận ra tốt hơn
 Three fingers down ↓	Ba ngón xuống ↓
 Three fingers left ←	Ba ngón sang trái ←
 Three fingers right →	Ba ngón sang phải →

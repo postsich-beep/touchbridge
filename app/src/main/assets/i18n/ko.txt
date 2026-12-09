@@ -27,6 +27,7 @@ Allow finding devices	기기 검색 허용
 Allowed remotes	허용된 리모컨
 Allowed touchpads	허용된 터치패드
 Almost ready…	거의 다 됐어요…
+Almost — say it again	거의 됐어요 — 한 번 더 말하세요
 Also accept the pad on the same Wi‑Fi	같은 Wi‑Fi의 패드도 허용
 Another computer	다른 컴퓨터
 Another remote connected to the screen	다른 리모컨이 화면에 연결되었습니다
@@ -275,6 +276,7 @@ Not connecting?	연결이 안 되나요?
 Not now	나중에
 Not recognized — tap Redo and record again	인식하지 못했어요 — 다시 실행을 누르고 다시 녹음하세요
 Not showing up?	목록에 안 보이나요?
+Not sure — it also sounds like another command	확실하지 않아요 — 다른 명령과도 비슷해요
 Nothing	없음
 Nothing (mode ③ only)	없음(③ 모드만)
 Nothing found	찾은 항목이 없습니다
@@ -336,11 +338,13 @@ Recents	최근 앱
 Recognition error ({0})	인식 오류({0})
 Recognition language	인식 언어
 Recognized	인식했어요
+Recognized on the second try — the tab works the same way	두 번째에 인식했어요 — 탭에서도 똑같이 동작해요
 Recognized, but too quiet — speak as loudly as when recording	인식했지만 너무 작아요 — 녹음할 때만큼 크게 말하세요
 Recognizer busy, try again	음성 인식기가 사용 중입니다. 다시 시도하세요
 Record gestures	제스처 기록
 Record your voice	내 목소리 녹음
 Record your voice again — commands will ignore background sounds better	목소리를 다시 녹음하세요 — 명령이 주변 소리에 덜 반응해요
+Record your voice again — the remote will fit it to noise and recognize it better	목소리를 다시 녹음하세요 — 리모컨이 소음에 맞춰 조정해 더 잘 알아들어요
 Redo	다시 실행
 Refresh	새로고침
 Remote	리모컨
@@ -473,6 +477,7 @@ This phone's Back = Back on the screen	이 휴대전화의 뒤로 = 화면 기�
 This phone's name: {0}	이 휴대전화의 이름: {0}
 This phone's volume keys change the screen's volume	이 휴대전화의 볼륨 키로 화면 기기의 볼륨을 조절합니다
 This voice was recorded before strict mode — tap Redo and record again so background sounds don't trigger the command	엄격 모드 전에 녹음한 목소리예요 — '다시 실행'을 누르고 다시 녹음하면 주변 소리로 명령이 실행되지 않아요
+This voice was recorded by an older version — tap Redo and record again: the remote will fit it to noise and distance and recognize it better	이전 버전에서 녹음한 목소리예요 — '다시 실행'을 누르고 다시 녹음하면 리모컨이 소음과 거리에 맞춰 조정해 더 잘 알아들어요
 Three fingers down ↓	세 손가락 아래로 ↓
 Three fingers left ←	세 손가락 왼쪽으로 ←
 Three fingers right →	세 손가락 오른쪽으로 →

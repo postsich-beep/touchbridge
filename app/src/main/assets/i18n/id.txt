@@ -27,6 +27,7 @@ Allow finding devices	Izinkan mencari perangkat
 Allowed remotes	Remote yang diizinkan
 Allowed touchpads	Touchpad yang diizinkan
 Almost ready…	Hampir siap…
+Almost — say it again	Hampir — ucapkan lagi
 Also accept the pad on the same Wi‑Fi	Juga terima touchpad di Wi‑Fi yang sama
 Another computer	Komputer lain
 Another remote connected to the screen	Remote lain terhubung ke layar
@@ -275,6 +276,7 @@ Not connecting?	Tidak terhubung?
 Not now	Lain kali
 Not recognized — tap Redo and record again	Tidak dikenali — ketuk Ulangi dan rekam lagi
 Not showing up?	Tidak muncul?
+Not sure — it also sounds like another command	Tidak yakin — terdengar juga seperti perintah lain
 Nothing	Tidak ada
 Nothing (mode ③ only)	Tidak ada (hanya mode ③)
 Nothing found	Tidak ada yang ditemukan
@@ -336,11 +338,13 @@ Recents	Terbaru
 Recognition error ({0})	Error pengenalan ({0})
 Recognition language	Bahasa pengenalan
 Recognized	Dikenali
+Recognized on the second try — the tab works the same way	Dikenali pada percobaan kedua — di tab juga begitu
 Recognized, but too quiet — speak as loudly as when recording	Dikenali, tetapi terlalu pelan — bicaralah sekeras saat merekam
 Recognizer busy, try again	Pengenal ucapan sibuk, coba lagi
 Record gestures	Rekam gestur
 Record your voice	Rekam suara Anda
 Record your voice again — commands will ignore background sounds better	Rekam ulang suara Anda — perintah akan lebih mengabaikan suara sekitar
+Record your voice again — the remote will fit it to noise and recognize it better	Rekam ulang suara Anda — remote akan menyesuaikannya dengan kebisingan dan mengenalinya lebih baik
 Redo	Ulangi
 Refresh	Muat ulang
 Remote	Remote
@@ -473,6 +477,7 @@ This phone's Back = Back on the screen	Kembali di ponsel ini = Kembali di layar
 This phone's name: {0}	Nama ponsel ini: {0}
 This phone's volume keys change the screen's volume	Tombol volume ponsel ini mengubah volume layar
 This voice was recorded before strict mode — tap Redo and record again so background sounds don't trigger the command	Suara ini direkam sebelum mode ketat — ketuk “Ulangi” dan rekam lagi agar suara sekitar tidak memicu perintah
+This voice was recorded by an older version — tap Redo and record again: the remote will fit it to noise and distance and recognize it better	Suara ini direkam oleh versi lama — ketuk “Ulangi” dan rekam lagi: remote akan menyesuaikannya dengan kebisingan dan jarak serta mengenalinya lebih baik
 Three fingers down ↓	Tiga jari ke bawah ↓
 Three fingers left ←	Tiga jari ke kiri ←
 Three fingers right →	Tiga jari ke kanan →

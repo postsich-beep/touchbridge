@@ -27,6 +27,7 @@ Allow finding devices	Gerätesuche erlauben
 Allowed remotes	Zugelassene Fernbedienungen
 Allowed touchpads	Zugelassene Touchpads
 Almost ready…	Fast fertig…
+Almost — say it again	Fast — sagen Sie es noch einmal
 Also accept the pad on the same Wi‑Fi	Touchpad auch im selben Wi‑Fi annehmen
 Another computer	Anderer Computer
 Another remote connected to the screen	Eine andere Fernbedienung hat sich mit dem Bildschirm verbunden
@@ -275,6 +276,7 @@ Not connecting?	Verbindet nicht?
 Not now	Jetzt nicht
 Not recognized — tap Redo and record again	Nicht erkannt — tippen Sie auf „Wiederholen“ und nehmen Sie neu auf
 Not showing up?	Erscheint nicht?
+Not sure — it also sounds like another command	Nicht sicher — klingt auch wie ein anderer Befehl
 Nothing	Nichts
 Nothing (mode ③ only)	Nichts (nur Modus ③)
 Nothing found	Nichts gefunden
@@ -336,11 +338,13 @@ Recents	Letzte Apps
 Recognition error ({0})	Erkennungsfehler ({0})
 Recognition language	Erkennungssprache
 Recognized	Erkannt
+Recognized on the second try — the tab works the same way	Beim zweiten Mal erkannt — im Tab funktioniert es genauso
 Recognized, but too quiet — speak as loudly as when recording	Erkannt, aber zu leise — sprechen Sie so laut wie bei der Aufnahme
 Recognizer busy, try again	Spracherkennung belegt, bitte erneut versuchen
 Record gestures	Gesten aufzeichnen
 Record your voice	Eigene Stimme aufnehmen
 Record your voice again — commands will ignore background sounds better	Nehmen Sie Ihre Stimme neu auf — dann reagieren Befehle nicht mehr auf Umgebungsgeräusche
+Record your voice again — the remote will fit it to noise and recognize it better	Nehmen Sie Ihre Stimme neu auf — die Fernbedienung passt sie an Lärm an und erkennt sie besser
 Redo	Wiederholen
 Refresh	Neu laden
 Remote	Fernbedienung
@@ -473,6 +477,7 @@ This phone's Back = Back on the screen	„Zurück“ dieses Smartphones = „Zur
 This phone's name: {0}	Name dieses Smartphones: {0}
 This phone's volume keys change the screen's volume	Die Lautstärketasten dieses Smartphones regeln die Lautstärke des Bildschirms
 This voice was recorded before strict mode — tap Redo and record again so background sounds don't trigger the command	Diese Stimme wurde vor dem strengen Modus aufgenommen — tippen Sie auf „Wiederholen“ und nehmen Sie sie neu auf, damit Umgebungsgeräusche den Befehl nicht auslösen
+This voice was recorded by an older version — tap Redo and record again: the remote will fit it to noise and distance and recognize it better	Diese Stimme wurde mit einer älteren Version aufgenommen — tippen Sie auf „Wiederholen“ und nehmen Sie sie neu auf: Die Fernbedienung passt sie an Lärm und Abstand an und erkennt sie besser
 Three fingers down ↓	Drei Finger nach unten ↓
 Three fingers left ←	Drei Finger nach links ←
 Three fingers right →	Drei Finger nach rechts →

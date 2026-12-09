@@ -27,6 +27,7 @@ Allow finding devices	Cihaz aramaya izin ver
 Allowed remotes	İzin verilen kumandalar
 Allowed touchpads	İzin verilen dokunmatik yüzeyler
 Almost ready…	Neredeyse hazır…
+Almost — say it again	Neredeyse — bir daha söyleyin
 Also accept the pad on the same Wi‑Fi	Aynı Wi‑Fi ağındaki dokunmatik yüzeyi de kabul et
 Another computer	Başka bir bilgisayar
 Another remote connected to the screen	Ekrana başka bir kumanda bağlandı
@@ -275,6 +276,7 @@ Not connecting?	Bağlanmıyor mu?
 Not now	Şimdi değil
 Not recognized — tap Redo and record again	Tanınmadı — Yeniden yap'a dokunun ve tekrar kaydedin
 Not showing up?	Görünmüyor mu?
+Not sure — it also sounds like another command	Emin değilim — başka bir komuta da benziyor
 Nothing	Hiçbiri
 Nothing (mode ③ only)	Hiçbiri (yalnızca ③ modu)
 Nothing found	Hiçbir şey bulunamadı
@@ -336,11 +338,13 @@ Recents	Son uygulamalar
 Recognition error ({0})	Tanıma hatası ({0})
 Recognition language	Tanıma dili
 Recognized	Tanındı
+Recognized on the second try — the tab works the same way	İkinci denemede tanındı — sekmede de aynı şekilde çalışır
 Recognized, but too quiet — speak as loudly as when recording	Tanındı ama çok sessiz — kayıttaki kadar yüksek sesle konuşun
 Recognizer busy, try again	Tanıma hizmeti meşgul, tekrar deneyin
 Record gestures	Hareketleri kaydet
 Record your voice	Sesinizi kaydedin
 Record your voice again — commands will ignore background sounds better	Sesinizi yeniden kaydedin — komutlar çevre seslerini daha iyi yok sayar
+Record your voice again — the remote will fit it to noise and recognize it better	Sesinizi yeniden kaydedin — kumanda onu gürültüye uyarlar ve daha iyi tanır
 Redo	Yeniden yap
 Refresh	Yenile
 Remote	Kumanda
@@ -473,6 +477,7 @@ This phone's Back = Back on the screen	Bu telefonun Geri tuşu = ekrandaki Geri
 This phone's name: {0}	Bu telefonun adı: {0}
 This phone's volume keys change the screen's volume	Bu telefonun ses tuşları ekranın ses düzeyini değiştirir
 This voice was recorded before strict mode — tap Redo and record again so background sounds don't trigger the command	Bu ses katı moddan önce kaydedildi — “Yeniden yap”a dokunup yeniden kaydedin ki çevre sesleri komutu tetiklemesin
+This voice was recorded by an older version — tap Redo and record again: the remote will fit it to noise and distance and recognize it better	Bu ses eski bir sürümle kaydedildi — “Yeniden yap”a dokunup yeniden kaydedin: kumanda onu gürültüye ve mesafeye uyarlar ve daha iyi tanır
 Three fingers down ↓	Üç parmak aşağı ↓
 Three fingers left ←	Üç parmak sola ←
 Three fingers right →	Üç parmak sağa →

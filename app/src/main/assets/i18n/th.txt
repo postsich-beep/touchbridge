@@ -27,6 +27,7 @@ Allow finding devices	อนุญาตให้ค้นหาอุปกร�
 Allowed remotes	รีโมตที่อนุญาต
 Allowed touchpads	ทัชแพดที่อนุญาต
 Almost ready…	ใกล้เสร็จแล้ว…
+Almost — say it again	เกือบแล้ว — พูดอีกครั้ง
 Also accept the pad on the same Wi‑Fi	รับทัชแพดที่อยู่ใน Wi‑Fi เดียวกันด้วย
 Another computer	คอมพิวเตอร์เครื่องอื่น
 Another remote connected to the screen	รีโมตอื่นเชื่อมต่อกับหน้าจอแล้ว
@@ -275,6 +276,7 @@ Not connecting?	เชื่อมต่อไม่ได้?
 Not now	ไว้ทีหลัง
 Not recognized — tap Redo and record again	จดจำไม่ได้ — แตะ ทำซ้ำ แล้วบันทึกใหม่
 Not showing up?	ไม่ปรากฏ?
+Not sure — it also sounds like another command	ไม่แน่ใจ — คล้ายคำสั่งอื่นด้วย
 Nothing	ไม่มี
 Nothing (mode ③ only)	ไม่มี (เฉพาะโหมด ③)
 Nothing found	ไม่พบรายการ
@@ -336,11 +338,13 @@ Recents	แอปล่าสุด
 Recognition error ({0})	ข้อผิดพลาดในการจดจำเสียง ({0})
 Recognition language	ภาษาที่ใช้จดจำเสียง
 Recognized	จดจำได้
+Recognized on the second try — the tab works the same way	จดจำได้ในครั้งที่สอง — ในแท็บก็ทำงานแบบเดียวกัน
 Recognized, but too quiet — speak as loudly as when recording	จดจำได้ แต่เบาเกินไป — พูดดังเท่าตอนบันทึก
 Recognizer busy, try again	ระบบจดจำเสียงไม่ว่าง ลองอีกครั้ง
 Record gestures	บันทึกท่าทางสัมผัส
 Record your voice	บันทึกเสียงของคุณ
 Record your voice again — commands will ignore background sounds better	บันทึกเสียงใหม่ — คำสั่งจะเพิกเฉยต่อเสียงรอบข้างได้ดีขึ้น
+Record your voice again — the remote will fit it to noise and recognize it better	บันทึกเสียงใหม่ — รีโมตจะปรับให้เข้ากับเสียงรบกวนและจดจำได้ดีขึ้น
 Redo	ทำซ้ำ
 Refresh	รีเฟรช
 Remote	รีโมต
@@ -473,6 +477,7 @@ This phone's Back = Back on the screen	ปุ่มกลับของโท�
 This phone's name: {0}	ชื่อโทรศัพท์นี้: {0}
 This phone's volume keys change the screen's volume	ปุ่มปรับเสียงของโทรศัพท์นี้จะปรับเสียงของหน้าจอ
 This voice was recorded before strict mode — tap Redo and record again so background sounds don't trigger the command	เสียงนี้บันทึกไว้ก่อนโหมดเข้มงวด — แตะ “ทำซ้ำ” แล้วบันทึกใหม่ เพื่อไม่ให้เสียงรอบข้างสั่งคำสั่ง
+This voice was recorded by an older version — tap Redo and record again: the remote will fit it to noise and distance and recognize it better	เสียงนี้บันทึกด้วยเวอร์ชันเก่า — แตะ “ทำซ้ำ” แล้วบันทึกใหม่ รีโมตจะปรับให้เข้ากับเสียงรบกวนและระยะห่าง และจดจำได้ดีขึ้น
 Three fingers down ↓	สามนิ้วลง ↓
 Three fingers left ←	สามนิ้วซ้าย ←
 Three fingers right →	สามนิ้วขวา →

@@ -22,7 +22,9 @@ import ua.touchbridge.core.Prefs
 import ua.touchbridge.core.tr
 import ua.touchbridge.core.trf
 import ua.touchbridge.voice.Matcher
+import ua.touchbridge.voice.Augment
 import ua.touchbridge.voice.Mfcc
+import ua.touchbridge.voice.OwnVoice
 import ua.touchbridge.voice.Pitch
 import ua.touchbridge.voice.Sensitivity
 import ua.touchbridge.voice.StdWords
@@ -72,12 +74,17 @@ class VoiceStore(ctx: Context, private val prefs: Prefs) {
      * mic — каким микрофоном записано (MicReader.kind): другим микрофоном образцы узнаются хуже;
      * db — громкость голоса при записи (VoiceGate.level), NaN — неизвестна.
      */
-    fun setSamples(id: String, s: List<Array<FloatArray>>, mic: String, db: Float) {
+    fun setSamples(id: String, s: List<Array<FloatArray>>, mic: String, db: Float, aug: List<Array<FloatArray>> = emptyList()) {
         cache[id] = s
+        augCache[id] = aug
         try {
-            if (s.isEmpty()) { file(id).delete(); micFile(id).delete(); lvlFile(id).delete() }
+            // записали заново — выученное в работе больше не про этот голос
+            learnFile(id).delete(); learnLvlFile(id).delete()
+            if (s.isEmpty()) { file(id).delete(); micFile(id).delete(); lvlFile(id).delete(); augFile(id).delete(); verFile(id).delete() }
             else {
                 dir.mkdirs(); file(id).writeBytes(VoiceCmds.encode(s))
+                verFile(id).writeText("2")
+                if (aug.isNotEmpty()) augFile(id).writeBytes(VoiceCmds.encode(aug)) else augFile(id).delete()
                 if (mic.isNotEmpty()) micFile(id).writeText(mic) else micFile(id).delete()
                 if (!db.isNaN()) lvlFile(id).writeText(String.format(java.util.Locale.US, "%.1f", db)) else lvlFile(id).delete()
             }
@@ -86,12 +93,44 @@ class VoiceStore(ctx: Context, private val prefs: Prefs) {
 
     private fun micFile(id: String) = File(dir, "$id.mic")
     private fun lvlFile(id: String) = File(dir, "$id.lvl")
+    private fun augFile(id: String) = File(dir, "$id.aug")
+    /** Метка: образцы записаны этой версией (с громкостью и примеркой) — не просить записать заново. */
+    private fun verFile(id: String) = File(dir, "$id.v2")
+    private fun learnFile(id: String) = File(dir, "$id.learn")
+    private fun learnLvlFile(id: String) = File(dir, "$id.learn.lvl")
+    private val augCache = HashMap<String, List<Array<FloatArray>>>()
+
+    /** Копии образцов в шуме и «в комнате» (Augment), сделанные при записи. */
+    fun augOf(id: String): List<Array<FloatArray>> = augCache.getOrPut(id) {
+        val f = augFile(id)
+        if (!f.exists()) emptyList() else VoiceCmds.decode(try { f.readBytes() } catch (_: Exception) { ByteArray(0) }) ?: emptyList()
+    }
+
+    /** Выученное в работе (OwnVoice): признаки и громкость. */
+    fun learnedOf(id: String): List<OwnVoice.Learned> = try {
+        val f = learnFile(id)
+        val fs = if (!f.exists()) null else VoiceCmds.decode(f.readBytes())
+        if (fs.isNullOrEmpty()) emptyList() else {
+            val dbs = learnLvlFile(id).takeIf { it.exists() }?.readText()?.split(',')?.map { it.trim().toFloatOrNull() ?: Float.NaN } ?: emptyList()
+            fs.mapIndexed { i, x -> OwnVoice.Learned(x, dbs.getOrElse(i) { Float.NaN }) }
+        }
+    } catch (_: Exception) { emptyList() }
+
+    /** Сохранить выученное (вызывается с потока микрофона: только файлы). */
+    fun setLearned(id: String, l: List<OwnVoice.Learned>) {
+        try {
+            if (l.isEmpty()) { learnFile(id).delete(); learnLvlFile(id).delete(); return }
+            dir.mkdirs()
+            learnFile(id).writeBytes(VoiceCmds.encode(l.map { it.f }))
+            learnLvlFile(id).writeText(l.joinToString(",") { String.format(java.util.Locale.US, "%.1f", it.db) })
+        } catch (_: Exception) {}
+    }
 
     /** Громкость голоса при записи образцов команды, дБ (NaN — образцы записаны до 08.12 или без неё). */
     fun levelOf(id: String): Float = try { lvlFile(id).takeIf { it.exists() }?.readText()?.trim()?.toFloatOrNull() ?: Float.NaN } catch (_: Exception) { Float.NaN }
 
-    /** Голос записан, но до строгого режима (нет громкости) — лучше записать заново. */
-    fun oldSamples(id: String): Boolean = samples(id).isNotEmpty() && levelOf(id).isNaN()
+    /** Голос записан прежней версией (без громкости и примерки к шуму, нет метки .v2) — лучше записать заново. */
+    fun oldSamples(id: String): Boolean = samples(id).isNotEmpty() && !verFile(id).exists()
 
     /** Каким микрофоном записаны образцы команды (пусто — неизвестно). */
     fun micOf(id: String): String = try { micFile(id).takeIf { it.exists() }?.readText()?.trim() ?: "" } catch (_: Exception) { "" }
@@ -99,7 +138,7 @@ class VoiceStore(ctx: Context, private val prefs: Prefs) {
     /** Записан ли голос хоть для одной команды — тогда слушает своё распознавание (только записанные слова). */
     fun hasSamples(): Boolean = cmds.any { samples(it.id).isNotEmpty() }
 
-    fun templates(): List<Template> = cmds.mapNotNull { c -> samples(c.id).takeIf { it.isNotEmpty() }?.let { Template(c.id, it, levelOf(c.id)) } }
+    fun templates(): List<Template> = cmds.mapNotNull { c -> samples(c.id).takeIf { it.isNotEmpty() }?.let { Template(c.id, it, levelOf(c.id), augOf(c.id)) } }
 
     companion object {
         /** Слово стандартной команды на языке приложения (у StdWords — все 17 языков). */
@@ -215,12 +254,17 @@ class VoiceEngine(private val ctx: Context, private val prefs: Prefs, val store:
 
     // ---- свои образцы
     private var mic: MicReader? = null
-    private var vad = Vad()
-    private var thetaScale = 1f
-    private var levelTol = 12f
+    /**
+     * Всё, чем слушает один запуск своего голоса: поток микрофона прошлого запуска (если не успел остановиться)
+     * не трогает Vad, Mfcc и OwnVoice нового.
+     */
+    private class OwnSession(val vad: Vad) {
+        val mfcc = Mfcc()
+        @Volatile var own: OwnVoice? = null
+    }
+    /** Решение по словам своего голоса (создаётся при запуске, живёт на потоке микрофона). */
     /** Команды, чьи образцы записаны другим микрофоном: их громкость не сравнивается (у микрофонов она разная). */
     @Volatile private var otherMic: Set<String> = emptySet()
-    private val mfcc = Mfcc()
     /** Каким микрофоном слушаем (своё распознавание) — для строки «Слушаю (гарнитура)». */
     val micKind: String get() = mic?.kind ?: if (MicReader.headsetInput(ctx) != null) MicReader.MIC_HEADSET else ""
     @Volatile private var templates: List<Template> = emptyList()
@@ -276,10 +320,8 @@ class VoiceEngine(private val ctx: Context, private val prefs: Prefs, val store:
         val ts = store.templates()
         templates = ts
         // MicReader сам выберет микрофон гарнитуры, если она вставлена: он тише — слово выделяется чувствительнее
-        vad = Sensitivity.vad(prefs.voiceSens, headset = MicReader.headsetInput(ctx) != null)
-        thetaScale = Sensitivity.theta(prefs.voiceSens, ts.size)
-        levelTol = Sensitivity.levelTol(prefs.voiceSens)
-        val m = MicReader(ctx, { buf, n -> onPcm(buf, n) }, { main.post { if (running) { stop(); cb.onVoiceState(STATE_ERROR, micError()) } } })
+        val ses = OwnSession(Sensitivity.vad(prefs.voiceSens, headset = MicReader.headsetInput(ctx) != null))
+        val m = MicReader(ctx, { buf, n -> onPcm(ses, buf, n) }, { main.post { if (running) { stop(); cb.onVoiceState(STATE_ERROR, micError()) } } })
         mic = m
         if (!m.start()) {
             mic = null
@@ -289,21 +331,26 @@ class VoiceEngine(private val ctx: Context, private val prefs: Prefs, val store:
         }
         // образцы записаны другим микрофоном (телефона, а сейчас гарнитура, или наоборот) — узнаются хуже
         otherMic = if (m.kind.isEmpty()) emptySet() else ts.filter { store.micOf(it.id).let { k -> k.isNotEmpty() && k != m.kind } }.map { it.id }.toSet()
-        Events.log("voice", "own", "cmds" to ts.size, "sens" to prefs.voiceSens, "theta" to thetaScale, "old" to ts.count { it.db.isNaN() })
+        val learned = ts.associate { it.id to store.learnedOf(it.id) }
+        ses.own = OwnVoice(ts, prefs.voiceSens, otherMic, learned)
+        val old = ts.count { store.oldSamples(it.id) }
+        Events.log("voice", "own", "cmds" to ts.size, "sens" to prefs.voiceSens, "old" to old, "learned" to learned.values.sumOf { it.size },
+            "aug" to ts.sumOf { it.learned.size })
         when {
             otherMic.isNotEmpty() -> cb.onVoiceState(STATE_WARN, tr("Образцы записаны другим микрофоном — запишите заново этим",
                 "Зразки записано іншим мікрофоном — запишіть заново цим", "Samples were recorded with another mic — record them again with this one"))
-            ts.any { it.db.isNaN() } -> cb.onVoiceState(STATE_WARN, tr("Запишите голос заново — команды станут строже к посторонним звукам",
-                "Запишіть голос заново — команди стануть суворішими до сторонніх звуків", "Record your voice again — commands will ignore background sounds better"))
+            old > 0 -> cb.onVoiceState(STATE_WARN, tr("Запишите голос заново — пульт примерит его к шуму и будет узнавать лучше",
+                "Запишіть голос заново — пульт приміряє його до шуму й упізнаватиме краще", "Record your voice again — the remote will fit it to noise and recognize it better"))
             else -> cb.onVoiceState(STATE_LISTEN, tr("Слушаю", "Слухаю", "Listening"))
         }
     }
 
     /** Поток микрофона. */
-    private fun onPcm(buf: ShortArray, n: Int) {
+    private fun onPcm(ses: OwnSession, buf: ShortArray, n: Int) {
+        val vad = ses.vad
         val d = deafReq
         if (d > 0) { deafReq = 0; vad.deaf(d) }
-        vad.feed(buf, n) { w -> onWord(w) }
+        vad.feed(buf, n) { w -> onWord(ses, w) }
         val now = SystemClock.uptimeMillis()
         if (now - levelAt >= 60) {
             levelAt = now
@@ -312,28 +359,24 @@ class VoiceEngine(private val ctx: Context, private val prefs: Prefs, val store:
         }
     }
 
-    private fun onWord(w: Vad.Word) {
-        // сначала — голос ли это вообще (стук, щелчок, лязг — не сравниваются и не «недослышаны»)
+    /** Поток микрофона: решение — OwnVoice (голос ли, похоже ли, «почти» + повтор, учится в работе). */
+    private fun onWord(ses: OwnSession, w: Vad.Word) {
+        val o = ses.own ?: return
+        val mfcc = ses.mfcc
         val (a, b) = mfcc.trim(w.pcm)
         val p = Pitch.analyze(w.pcm, a, b)
-        if (!VoiceGate.voice(p)) {
-            main.post { if (running) Events.log("voice", "miss", "why" to "NOT_VOICE", "ms" to w.ms, "p" to p.toString()) }
-            return
-        }
-        val f = mfcc.features(w.pcm, noise = w.noise)
-        val hit = Matcher.match(f, templates, thetaScale)
-        val t = hit.id?.let { id -> templates.firstOrNull { it.id == id } }
-        val gate = if (t == null) VoiceGate.Why.OK
-            else VoiceGate.check(p, if (t.id in otherMic) Float.NaN else t.db, levelTol)
+        val f = if (VoiceGate.voice(p)) mfcc.features(w.pcm, noise = w.noise) else emptyArray()
+        val r = o.hear(f, p, SystemClock.uptimeMillis())
         main.post {
             if (!running) return@post
-            if (hit.id != null && gate == VoiceGate.Why.OK) fire(hit.id, "own") else {
-                // тихо — далёкий голос (не хозяин у телефона): молча, без «не расслышал»
-                Events.log("voice", "miss", "why" to (if (hit.id != null) gate.name else hit.why.name), "ms" to w.ms, "p" to p.toString(),
-                    "lvl" to (t?.db?.toInt() ?: ""))
-                if (hit.id == null) cb.onVoiceMiss(null)
-            }
+            val id = r.id
+            if (id != null) { fire(id, if (r.why == OwnVoice.Why.REPEAT) "own_repeat" else "own"); return@post }
+            Events.log("voice", "miss", "why" to r.why.name, "ms" to w.ms, "p" to p.toString(), "hit" to (r.hit?.toString() ?: ""))
+            // «почти» и «не похоже» — показать «?», пусть повторит; стук, далёкий голос — молча
+            if (r.why == OwnVoice.Why.NEAR || r.why == OwnVoice.Why.FAR || r.why == OwnVoice.Why.CLOSE_SECOND) cb.onVoiceMiss(null)
         }
+        // выученное — в файлы после команды (несколько килобайт), чтобы пульт помнил и после перезапуска
+        for (id in r.learnedIds) store.setLearned(id, o.learned(id))
     }
 
     private fun micError() = tr("Микрофон занят или недоступен", "Мікрофон зайнятий або недоступний", "The microphone is busy or unavailable")

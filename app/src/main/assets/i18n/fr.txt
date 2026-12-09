@@ -27,6 +27,7 @@ Allow finding devices	Autoriser la recherche d'appareils
 Allowed remotes	Télécommandes autorisées
 Allowed touchpads	Pavés tactiles autorisés
 Almost ready…	Presque prêt…
+Almost — say it again	Presque — redites-le
 Also accept the pad on the same Wi‑Fi	Accepter aussi le pavé tactile sur le même réseau Wi‑Fi
 Another computer	Un autre ordinateur
 Another remote connected to the screen	Une autre télécommande s'est connectée à l'écran
@@ -275,6 +276,7 @@ Not connecting?	Pas de connexion ?
 Not now	Pas maintenant
 Not recognized — tap Redo and record again	Non reconnu — appuyez sur Rétablir et réenregistrez
 Not showing up?	Il n'apparaît pas ?
+Not sure — it also sounds like another command	Pas sûr — cela ressemble aussi à une autre commande
 Nothing	Rien
 Nothing (mode ③ only)	Rien (mode ③ uniquement)
 Nothing found	Aucun résultat
@@ -336,11 +338,13 @@ Recents	Récents
 Recognition error ({0})	Erreur de reconnaissance ({0})
 Recognition language	Langue de reconnaissance
 Recognized	Reconnu
+Recognized on the second try — the tab works the same way	Reconnu au deuxième essai — l'onglet fonctionne de la même façon
 Recognized, but too quiet — speak as loudly as when recording	Reconnu, mais trop bas — parlez aussi fort que lors de l'enregistrement
 Recognizer busy, try again	Reconnaissance vocale occupée, réessayez
 Record gestures	Enregistrer les gestes
 Record your voice	Enregistrer votre voix
 Record your voice again — commands will ignore background sounds better	Réenregistrez votre voix — les commandes ignoreront mieux les bruits ambiants
+Record your voice again — the remote will fit it to noise and recognize it better	Réenregistrez votre voix — la télécommande l'adaptera au bruit et la reconnaîtra mieux
 Redo	Rétablir
 Refresh	Actualiser
 Remote	Télécommande
@@ -473,6 +477,7 @@ This phone's Back = Back on the screen	Retour sur ce téléphone = Retour sur l'
 This phone's name: {0}	Nom de ce téléphone : {0}
 This phone's volume keys change the screen's volume	Les touches de volume de ce téléphone règlent le volume de l'écran
 This voice was recorded before strict mode — tap Redo and record again so background sounds don't trigger the command	Cette voix a été enregistrée avant le mode strict — touchez « Rétablir » et réenregistrez-la pour que les bruits ambiants ne déclenchent pas la commande
+This voice was recorded by an older version — tap Redo and record again: the remote will fit it to noise and distance and recognize it better	Cette voix a été enregistrée par une ancienne version — touchez « Rétablir » et réenregistrez-la : la télécommande l'adaptera au bruit et à la distance et la reconnaîtra mieux
 Three fingers down ↓	Trois doigts vers le bas ↓
 Three fingers left ←	Trois doigts vers la gauche ←
 Three fingers right →	Trois doigts vers la droite →

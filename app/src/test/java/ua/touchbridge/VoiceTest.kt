@@ -10,6 +10,8 @@ import ua.touchbridge.voice.Dtw
 import ua.touchbridge.pad.HeadsetKeys
 import ua.touchbridge.voice.Matcher
 import ua.touchbridge.voice.Mfcc
+import ua.touchbridge.voice.OwnVoice
+import ua.touchbridge.voice.Augment
 import ua.touchbridge.voice.Pitch
 import ua.touchbridge.voice.Sensitivity
 import ua.touchbridge.voice.StdWords
@@ -448,6 +450,91 @@ class VoiceTest {
         val custom = listOf("c1" to "лайк поставь")
         assertTrue(StdWords.parse("Лайк поставь", custom).clean)
         assertFalse(StdWords.parse("лайк поставь ему", custom).clean)
+    }
+
+    // ------------------------------------------------------------------ свой голос: повтор, учёба, примерка (09.12)
+
+    /** Последовательность кадров: base + шум размера amp (своё зерно). */
+    private fun seq(base: FloatArray, amp: Float, seed: Long, frames: Int = 30): Array<FloatArray> {
+        val r = Rnd(seed)
+        return Array(frames) { FloatArray(base.size) { i -> base[i] + (r.gauss() * amp).toFloat() } }
+    }
+
+    private val voiceP = Pitch.Info(12, 14, 120f, -20f)
+
+    @Test fun repeatOfNearWordConfirmsAndLearns() {
+        val r = Rnd(3)
+        val base = FloatArray(Mfcc.DIM) { (r.gauss() * 8).toFloat() }
+        val other = FloatArray(Mfcc.DIM) { i -> base[i] + (r.gauss() * 60).toFloat() }
+        val ts = listOf(Template("down", (1..3).map { seq(base, 2f, it.toLong()) }, -20f), Template("up", (1..3).map { seq(other, 2f, 10L + it) }, -20f))
+        // найти слово «почти»: чуть дальше порога
+        var amp = 0f
+        var nearAmp = -1f
+        while (amp < 40f && nearAmp < 0) {
+            val o = OwnVoice(ts)
+            if (o.hear(seq(base, amp, 100), voiceP, 0).why == OwnVoice.Why.NEAR) nearAmp = amp
+            amp += 0.25f
+        }
+        assertTrue("нет «почти»", nearAmp > 0)
+        val o = OwnVoice(ts)
+        val w1 = seq(base, nearAmp, 100)
+        // повтор того же слова — похож на первый раз
+        val rr = Rnd(7)
+        val w2 = Array(w1.size) { k -> FloatArray(w1[k].size) { i -> w1[k][i] + (rr.gauss() * 1.5).toFloat() } }
+        assertEquals(OwnVoice.Why.NEAR, o.hear(w1, voiceP, 1000).why)
+        // повтор через 2 с — команда, оба повтора выучены
+        val rep = o.hear(w2, voiceP, 3000)
+        assertEquals(OwnVoice.Why.REPEAT, rep.why)
+        assertEquals("down", rep.id)
+        // выучен один повтор — последний
+        assertEquals(setOf("down"), rep.learnedIds)
+        assertEquals(1, o.learned("down").size)
+        // «почти» и повтор через 5 с — не подтверждение
+        val o2 = OwnVoice(ts)
+        assertEquals(OwnVoice.Why.NEAR, o2.hear(w1, voiceP, 0).why)
+        assertEquals(null, o2.hear(w2, voiceP, 5000).id)
+        // выученное помнится в новом экземпляре
+        val o3 = OwnVoice(ts, learned = mapOf("down" to o.learned("down")))
+        assertEquals(1, o3.learned("down").size)
+    }
+
+    @Test fun ownVoiceFiltersNoiseAndFarVoice() {
+        val r = Rnd(4)
+        val base = FloatArray(Mfcc.DIM) { (r.gauss() * 8).toFloat() }
+        val ts = listOf(Template("down", (1..3).map { seq(base, 2f, it.toLong()) }, -20f))
+        val o = OwnVoice(ts)
+        val w = seq(base, 2f, 50)
+        assertEquals("down", o.hear(w, voiceP, 0).id)
+        assertEquals(OwnVoice.Why.NOT_VOICE, o.hear(w, Pitch.Info(0, 14, 0f, -20f), 0).why)
+        assertEquals(OwnVoice.Why.QUIET, o.hear(w, Pitch.Info(12, 14, 120f, -40f), 0).why)
+        // уверенно узнанное — выучено, но не больше MAX_LEARN
+        repeat(10) { o.hear(seq(base, 2f, 60L + it), voiceP, 10_000L * it) }
+        assertEquals(OwnVoice.MAX_LEARN, o.learned("down").size)
+        // далёкие команды не опускают громкость хозяина ниже записанной больше чем на 6 дБ
+        val far = OwnVoice(ts)
+        repeat(10) { far.hear(seq(base, 2f, 80L + it), Pitch.Info(12, 14, 120f, -31f), 10_000L * it) }
+        assertEquals(-26f, far.levelOf("down"), 0.01f)
+        // слово, похожее только на выученное, а не на записанное, — не учится
+        val o5 = OwnVoice(ts, learned = mapOf("down" to listOf(OwnVoice.Learned(seq(base, 30f, 999), -20f))))
+        val drift = o5.hear(seq(base, 30f, 999), voiceP, 0)
+        assertEquals("down", drift.id)
+        assertTrue(drift.learnedIds.isEmpty())
+    }
+
+    @Test fun samplesAreFittedToNoise() {
+        val w = words(stream(word("aiu"), noise = 30.0, seed = 9)).single()
+        val mf = Mfcc()
+        val aug = Augment.features(mf, w.pcm, 1) { Sensitivity.vad(Sensitivity.NORMAL, false) }
+        assertEquals(3, aug.size)
+        // копии — те же слова, но другие: не дальше «того же слова» от образца
+        val clean = mf.features(w.pcm, noise = w.noise)
+        for (x in aug) {
+            assertTrue(x.isNotEmpty())
+            val d = Dtw.distance(x, clean)
+            assertTrue("$d", d > 0f && d < Matcher.SAMPLE_FAR)
+        }
+        // одинаковые копии при одинаковом зерне
+        assertEquals(Augment.pink(100, 5).toList(), Augment.pink(100, 5).toList())
     }
 
     /** voice/ — чистая логика: без Android, чтобы проверять тестами. */

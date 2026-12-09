@@ -27,6 +27,7 @@ Allow finding devices	Zezwól na wyszukiwanie urządzeń
 Allowed remotes	Dozwolone piloty
 Allowed touchpads	Dozwolone touchpady
 Almost ready…	Prawie gotowe…
+Almost — say it again	Prawie — powiedz to jeszcze raz
 Also accept the pad on the same Wi‑Fi	Akceptuj touchpad także w tej samej sieci Wi‑Fi
 Another computer	Inny komputer
 Another remote connected to the screen	Inny pilot połączył się z ekranem
@@ -275,6 +276,7 @@ Not connecting?	Nie łączy się?
 Not now	Nie teraz
 Not recognized — tap Redo and record again	Nie rozpoznano — dotknij Ponów i nagraj od nowa
 Not showing up?	Nie pojawia się?
+Not sure — it also sounds like another command	Nie jestem pewien — brzmi też jak inne polecenie
 Nothing	Nic
 Nothing (mode ③ only)	Nic (tylko tryb ③)
 Nothing found	Nic nie znaleziono
@@ -336,11 +338,13 @@ Recents	Ostatnie
 Recognition error ({0})	Błąd rozpoznawania ({0})
 Recognition language	Język rozpoznawania
 Recognized	Rozpoznano
+Recognized on the second try — the tab works the same way	Rozpoznano za drugim razem — w karcie działa tak samo
 Recognized, but too quiet — speak as loudly as when recording	Rozpoznano, ale za cicho — mów tak głośno jak przy nagrywaniu
 Recognizer busy, try again	Rozpoznawanie zajęte, spróbuj ponownie
 Record gestures	Nagrywaj gesty
 Record your voice	Nagraj swój głos
 Record your voice again — commands will ignore background sounds better	Nagraj głos ponownie — polecenia lepiej zignorują dźwięki otoczenia
+Record your voice again — the remote will fit it to noise and recognize it better	Nagraj głos ponownie — pilot dopasuje go do hałasu i lepiej go rozpozna
 Redo	Ponów
 Refresh	Odśwież
 Remote	Pilot
@@ -473,6 +477,7 @@ This phone's Back = Back on the screen	Wstecz na tym telefonie = Wstecz na ekran
 This phone's name: {0}	Nazwa tego telefonu: {0}
 This phone's volume keys change the screen's volume	Przyciski głośności tego telefonu zmieniają głośność ekranu
 This voice was recorded before strict mode — tap Redo and record again so background sounds don't trigger the command	Ten głos nagrano przed trybem ścisłym — dotknij „Ponów” i nagraj go ponownie, aby dźwięki otoczenia nie uruchamiały polecenia
+This voice was recorded by an older version — tap Redo and record again: the remote will fit it to noise and distance and recognize it better	Ten głos nagrano w starszej wersji — dotknij „Ponów” i nagraj go ponownie: pilot dopasuje go do hałasu i odległości i lepiej go rozpozna
 Three fingers down ↓	Trzy palce w dół ↓
 Three fingers left ←	Trzy palce w lewo ←
 Three fingers right →	Trzy palce w prawo →
