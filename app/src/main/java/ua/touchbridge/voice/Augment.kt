@@ -19,6 +19,8 @@ object Augment {
     val SNRS = doubleArrayOf(12.0, 6.0)
     /** «В комнате» — с таким шумом. */
     const val ROOM_SNR = 12.0
+    /** Копия короче этой доли образца — обрывок. */
+    private const val MIN_PART = 0.6
     /** Шум до и после слова: Vad меряет шум первые 200 мс и заканчивает слово тишиной. */
     private const val PAD_MS = 450
 
@@ -59,6 +61,8 @@ object Augment {
             i += k
         }
         val w = best ?: return null
+        // шум разбил слово — обрывок не образец (совпадал бы с короткими словами)
+        if (w.pcm.size < pcm.size * MIN_PART) return null
         return mfcc.features(w.pcm, noise = w.noise).takeIf { it.isNotEmpty() }
     }
 

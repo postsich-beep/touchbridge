@@ -486,15 +486,16 @@ class VoiceTest {
         val rep = o.hear(w2, voiceP, 3000)
         assertEquals(OwnVoice.Why.REPEAT, rep.why)
         assertEquals("down", rep.id)
+        // выучен один повтор — последний
         assertEquals(setOf("down"), rep.learnedIds)
-        assertEquals(2, o.learned("down").size)
+        assertEquals(1, o.learned("down").size)
         // «почти» и повтор через 5 с — не подтверждение
         val o2 = OwnVoice(ts)
         assertEquals(OwnVoice.Why.NEAR, o2.hear(w1, voiceP, 0).why)
         assertEquals(null, o2.hear(w2, voiceP, 5000).id)
         // выученное помнится в новом экземпляре
         val o3 = OwnVoice(ts, learned = mapOf("down" to o.learned("down")))
-        assertEquals(2, o3.learned("down").size)
+        assertEquals(1, o3.learned("down").size)
     }
 
     @Test fun ownVoiceFiltersNoiseAndFarVoice() {
@@ -509,6 +510,15 @@ class VoiceTest {
         // уверенно узнанное — выучено, но не больше MAX_LEARN
         repeat(10) { o.hear(seq(base, 2f, 60L + it), voiceP, 10_000L * it) }
         assertEquals(OwnVoice.MAX_LEARN, o.learned("down").size)
+        // далёкие команды не опускают громкость хозяина ниже записанной больше чем на 6 дБ
+        val far = OwnVoice(ts)
+        repeat(10) { far.hear(seq(base, 2f, 80L + it), Pitch.Info(12, 14, 120f, -31f), 10_000L * it) }
+        assertEquals(-26f, far.levelOf("down"), 0.01f)
+        // слово, похожее только на выученное, а не на записанное, — не учится
+        val o5 = OwnVoice(ts, learned = mapOf("down" to listOf(OwnVoice.Learned(seq(base, 30f, 999), -20f))))
+        val drift = o5.hear(seq(base, 30f, 999), voiceP, 0)
+        assertEquals("down", drift.id)
+        assertTrue(drift.learnedIds.isEmpty())
     }
 
     @Test fun samplesAreFittedToNoise() {

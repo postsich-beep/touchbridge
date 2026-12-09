@@ -71,7 +71,7 @@ class VoiceCmdsPanel(
     /** Образцы менялись в этом окне (иначе «Готово» не трогает записанное и выученное в работе). */
     private var dirty = false
     /** Проверка — как во вкладке: с примеркой к шуму, «почти» и повтором (без учёбы). */
-    private var testOwn: OwnVoice? = null
+    @Volatile private var testOwn: OwnVoice? = null
     private var editId: String? = null
     private var word = ""
     private var actId = ""
@@ -183,10 +183,17 @@ class VoiceCmdsPanel(
     // ------------------------------------------------------------------ одна команда
 
     @SuppressLint("SetTextI18n")
-    private fun edit(id: String) {
+    /** reload = false — вернуться к окну команды, не трогая несохранённое (слово, действие, новые образцы). */
+    private fun edit(id: String, reload: Boolean = true) {
         stopMic()
         val c = store.cmd(id) ?: return showList()
         editId = id
+        if (reload) load(id, c)
+        stage = IDLE
+        renderEdit(id, c)
+    }
+
+    private fun load(id: String, c: VoiceCmd) {
         word = c.word
         actId = c.act
         pending.clear()
@@ -199,7 +206,9 @@ class VoiceCmdsPanel(
         testOwn = null
         // «Готово» без новой записи — микрофон и громкость прежних образцов остаются
         recMic = store.micOf(id)
-        stage = IDLE
+    }
+
+    private fun renderEdit(id: String, c: VoiceCmd) {
         col.removeAllViews()
         head(if (c.word.isNotEmpty()) "«${c.word}»" else tr("Своя команда", "Своя команда", "Custom command")) { leave() }
 
@@ -279,12 +288,13 @@ class VoiceCmdsPanel(
         stopMic()
         val id = editId ?: return
         col.removeAllViews()
-        head(tr("Что сделать на экране", "Що зробити на екрані", "What to do on the screen")) { saveFields(); edit(id) }
+        head(tr("Что сделать на экране", "Що зробити на екрані", "What to do on the screen")) { saveFields(); edit(id, reload = false) }
         for (a in Act.values().filter { it.where == Where.SCREEN }) {
             col.add(Ui.row(act, a.icon, a.title, null, if (a.id == actId) Ui.icon(act, "check", 20f, C.ACCENT) else null) {
                 actId = a.id
                 saveFields()
-                edit(id)
+                // записанные, но ещё не сохранённые образцы не терять
+                edit(id, reload = false)
             }, 2f)
         }
     }
@@ -343,6 +353,7 @@ class VoiceCmdsPanel(
         if (!isOpen || editId == null) return
         if (mic != null) { stopMic(); say(""); return }
         stage = if (pending.size >= 3) TEST else REC
+        if (stage == TEST) ensureTest()
         startMic()
         say(if (stage == TEST) tr("Скажите ещё раз — проверка", "Скажіть ще раз — перевірка", "Say it once more — test")
             else tr("Говорите…", "Говоріть…", "Speak…"))
@@ -360,9 +371,13 @@ class VoiceCmdsPanel(
                 val p = Pitch.analyze(w.pcm, a, b)
                 val f = mfcc.features(w.pcm, noise = w.noise)
                 // запись образца: сразу примерить его к шуму и расстоянию (тот же Vad, что во вкладке)
-                val aug = if (stage == REC && VoiceGate.voice(p)) Augment.features(mfcc, w.pcm, augSeed++) { Sensitivity.vad(prefs.voiceSens, headsetNow) }
+                val st = stage
+                val aug = if (st == REC && VoiceGate.voice(p)) Augment.features(mfcc, w.pcm, augSeed++) { Sensitivity.vad(prefs.voiceSens, headsetNow) }
                     else emptyList()
-                main.post { if (mic != null) heard(f, p, aug) }
+                // проверка — сравнение со всеми командами (до сотен сравнений): здесь, не в окне
+                val o = testOwn
+                val r = if (st == TEST && o != null) o.hear(f, p, android.os.SystemClock.uptimeMillis()) else null
+                main.post { if (mic != null) heard(f, p, aug, r) }
             }
         }, { main.post { stopMic(); say(tr("Микрофон занят или недоступен", "Мікрофон зайнятий або недоступний", "The microphone is busy or unavailable"), C.BAD) } })
         if (!r.start()) { say(tr("Микрофон занят или недоступен", "Мікрофон зайнятий або недоступний", "The microphone is busy or unavailable"), C.BAD); return }
@@ -388,7 +403,16 @@ class VoiceCmdsPanel(
     @Volatile private var headsetNow = false
     private var augSeed = 1
 
-    private fun heard(f: Array<FloatArray>, p: Pitch.Info, aug: List<Array<FloatArray>>) {
+    /** Проверка — как во вкладке (OwnVoice без учёбы), по образцам, которые сейчас в окне. */
+    private fun ensureTest(): OwnVoice {
+        testOwn?.let { return it }
+        val id = editId ?: ""
+        val db = if (pendingDb.size == pending.size) VoiceGate.level(pendingDb) else Float.NaN
+        return OwnVoice(others() + Template(id, ArrayList(pending), db, ArrayList(pendingAug)), prefs.voiceSens,
+            tune = OwnVoice.Tune(learn = false)).also { testOwn = it }
+    }
+
+    private fun heard(f: Array<FloatArray>, p: Pitch.Info, aug: List<Array<FloatArray>>, tested: OwnVoice.Result?) {
         val id = editId ?: return
         if (f.isEmpty()) return
         // стук, щелчок, шипение — не образец и не проверка
@@ -415,18 +439,14 @@ class VoiceCmdsPanel(
                 deafReq = 150
                 if (pending.size < 3) { say(tr("Говорите…", "Говоріть…", "Speak…")); return }
                 stage = TEST
+                ensureTest()
                 val clash = Matcher.clash(Template(id, ArrayList(pending)), others())
                 val w = clash?.let { store.cmd(it)?.word }
                 if (w != null) say(trf("Похоже на «{0}» — лучше другое слово", "Схоже на «{0}» — краще інше слово", "Sounds like “{0}” — better pick another word", w), C.WARN)
                 else say(tr("Скажите ещё раз — проверка", "Скажіть ще раз — перевірка", "Say it once more — test"))
             }
             TEST -> {
-                val o = testOwn ?: run {
-                    val db = if (pendingDb.size == pending.size) VoiceGate.level(pendingDb) else Float.NaN
-                    OwnVoice(others() + Template(id, ArrayList(pending), db, ArrayList(pendingAug)), prefs.voiceSens,
-                        tune = OwnVoice.Tune(learn = false)).also { testOwn = it }
-                }
-                val r = o.hear(f, p, android.os.SystemClock.uptimeMillis())
+                val r = tested ?: ensureTest().hear(f, p, android.os.SystemClock.uptimeMillis())
                 val got = r.id
                 when {
                     got == id && r.why == OwnVoice.Why.REPEAT -> { vibrate(15); say("✓ " + tr("Узнал со второго раза — так будет и во вкладке",

@@ -14,8 +14,10 @@ class Template(
     val db: Float = Float.NaN,
     /** Выученные в работе (OwnVoice): сравниваются вместе с образцами, но порог не расширяют. */
     val learned: List<Array<FloatArray>> = emptyList(),
+    /** Порог, если уже посчитан по тем же образцам (не считать заново). */
+    theta0: Float = Float.NaN,
 ) {
-    val theta: Float = Matcher.theta(samples)
+    val theta: Float = if (theta0.isNaN()) Matcher.theta(samples) else theta0
     /** Все, с чем сравнивается слово. */
     val all: List<Array<FloatArray>> get() = if (learned.isEmpty()) samples else samples + learned
 }
@@ -127,7 +129,8 @@ object Matcher {
         for (o in others) {
             if (o.id == t.id || o.samples.isEmpty()) continue
             var d = Dtw.FAR
-            for (s in t.samples) d = min(d, score(s, o))
+            val base = Template(o.id, o.samples, theta0 = o.theta)
+            for (s in t.samples) d = min(d, score(s, base))
             val lim = CLASH * o.theta
             if (d < lim && d < bestD) { bestD = d; bestId = o.id }
         }
