@@ -19,14 +19,13 @@ INCLUS
 • Un ordinateur.
 • La télécommande pour un second téléphone.
 
-TOO-TOUCH PRO : ACHAT UNIQUE
-Pro s'achète une fois et reste à vous, sans abonnement. Un achat vaut pour tous vos appareils avec le même compte Google.
+TOO-TOUCH PRO : GRATUIT POUR L'INSTANT
+Pour l'instant, toutes les fonctions Pro sont gratuites pour tous : pas d'achat, pas d'essai, rien à résilier.
 • Gestes à trois et quatre doigts : vue des fenêtres, bureaux, changement d'application, comme sur votre système. Pincer pour zoomer, glisser à trois doigts.
 • Défilement fluide avec inertie.
 • Clavier et saisie vocale : tapez ou dictez sur le téléphone, le texte apparaît sur l'ordinateur. Dispositions : anglais, allemand, français, russe, ukrainien. Raccourcis : copier, coller, annuler, onglets, capture d'écran, verrouillage.
 • Plusieurs ordinateurs : PC, portable et TV restent associés, passez de l'un à l'autre.
 • Réglages fins : vitesse du pointeur et du défilement, profils de gestes macOS, Windows, Linux et TV, une action à vous pour chaque geste.
-Essayez d'abord : à la première ouverture, toutes les fonctions Pro sont actives 10 jours. Rien à résilier. Ensuite, l'inclus reste et Pro s'achète quand vous voulez.
 
 TÉLÉCOMMANDE POUR UN SECOND TÉLÉPHONE OU UNE TABLETTE
 Posez un téléphone ou une tablette sur un support et commandez-le depuis le canapé avec un autre téléphone.
@@ -37,7 +36,7 @@ Posez un téléphone ou une tablette sur un support et commandez-le depuis le ca
 CONFIDENTIALITÉ
 • Pas de compte, pas de serveur, pas de publicité, pas d'analyse.
 • Vos appareils communiquent directement en Bluetooth ou via votre Wi-Fi. La liaison entre téléphones est chiffrée, l'association demande un code.
-• Ce que vous tapez et faites n'est jamais envoyé sur Internet ni au développeur. Les achats passent par Google Play.
+• Ce que vous tapez et faites n'est jamais envoyé sur Internet ni au développeur.
 
 À PROPOS DU SERVICE D'ACCESSIBILITÉ
 Too-Touch utilise l'API du service d'accessibilité d'Android uniquement sur l'appareil commandé (rôle « Écran ») pour effectuer les touchers, balayages, défilements, saisies de texte et actions système que vous envoyez depuis votre télécommande. Il lit aussi le champ de texte dans lequel vous tapez (jamais les mots de passe), la liste des applications installées quand vous l'ouvrez sur la télécommande et, un instant, le texte visible pour confirmer qu'une vidéo a défilé. Ces données ne vont qu'à votre propre télécommande associée, chiffrées, et ne sont ni conservées ni envoyées ailleurs. Le service n'agit jamais de lui-même. L'application l'explique en détail et demande votre consentement avant d'activer le service. Le trackpad pour ordinateur n'utilise pas le service d'accessibilité.
@@ -51,6 +50,6 @@ Too-Touch fonctionne avec toutes les applications et n'est affilié à aucune d'
 ### WHATS_NEW (≤500)
 Too-Touch arrive sur Google Play :
 • Touchpad et souris Bluetooth pour ordinateur ou TV, rien à installer sur l'ordinateur
-• Too-Touch Pro en achat unique : gestes à plusieurs doigts, clavier et saisie vocale, plusieurs ordinateurs. Les 10 premiers jours, toutes les fonctions Pro sont actives
+• Too-Touch Pro : gestes à plusieurs doigts, clavier et saisie vocale, plusieurs ordinateurs. Gratuit pour tous pour l'instant
 • Télécommande pour un second téléphone ou une tablette
 • 18 langues

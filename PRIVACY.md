@@ -1,6 +1,6 @@
 # Too-Touch — Privacy Policy
 
-**Last updated: December 6, 2026**
+**Last updated: December 12, 2026**
 
 This privacy policy explains how the Too-Touch app for Android ("Too-Touch", "the app") handles your information. Too-Touch is developed by an independent developer in Ukraine ("we", "us"), the same developer named on the app's Google Play page. If you have any question about privacy, open an issue at https://github.com/postsich-beep/touchbridge/issues.
 
@@ -9,6 +9,7 @@ This privacy policy explains how the Too-Touch app for Android ("Too-Touch", "th
 - **We do not collect any personal data.** Too-Touch has no servers, no user accounts, no analytics, no advertising and no crash-reporting code.
 - Your two devices talk **directly to each other** over Bluetooth or your local Wi-Fi network. The connection is **end-to-end encrypted**, and only your two paired devices hold the keys.
 - Nothing the app reads on your devices is sent to us or to anyone else.
+- *Until Pro sales start (planned for April 2027),* all Pro features are free for everyone in the Google Play version too: there is no purchase and no trial, and the app keeps no trial record. The trial and purchase sections below apply once sales start.
 - *Google Play version only:* to give the free Pro trial only once, the app keeps the trial dates in your own Google backup on your device and in your Google account. We cannot see them (see "Free Pro trial and backup" below).
 
 ## How Too-Touch works

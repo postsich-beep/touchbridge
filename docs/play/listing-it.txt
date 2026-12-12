@@ -19,14 +19,13 @@ INCLUSO
 • Un computer.
 • Il telecomando per un secondo telefono (vedi sotto).
 
-TOO-TOUCH PRO: ACQUISTO UNICO
-Pro si compra una volta e resta tuo. Nessun abbonamento. Un acquisto vale su tutti i tuoi dispositivi con lo stesso account Google.
+TOO-TOUCH PRO: GRATIS PER ORA
+Per ora tutte le funzioni Pro sono gratuite per tutti: nessun acquisto, nessuna prova, niente da disdire.
 • Gesti con tre e quattro dita: panoramica delle finestre, desktop, cambio app, come funzionano nel tuo sistema. Pizzico per lo zoom, trascinamento con tre dita.
 • Scorrimento fluido con inerzia.
 • Tastiera e dettatura: scrivi o detta sul telefono e il testo compare sul computer. Layout: inglese, tedesco, francese, russo, ucraino. Scorciatoie: copia, incolla, annulla, schede, screenshot, blocco.
 • Più computer: PC, portatile e TV restano associati e passi dall'uno all'altro.
 • Impostazioni fini: velocità del puntatore e dello scorrimento, profili dei gesti per macOS, Windows, Linux e TV, la tua azione per ogni gesto.
-Prima prova: alla prima apertura tutte le funzioni Pro sono attive per 10 giorni. Non c'è niente da disdire. Poi resta tutto ciò che è incluso e puoi comprare Pro quando vuoi.
 
 TELECOMANDO PER UN SECONDO TELEFONO O TABLET
 Metti un telefono o un tablet su un supporto e controllalo dal divano con un altro telefono.
@@ -38,7 +37,7 @@ Metti un telefono o un tablet su un supporto e controllalo dal divano con un alt
 PRIVACY
 • Nessun account, nessun server, nessuna pubblicità, nessuna analisi.
 • I dispositivi comunicano direttamente via Bluetooth o tramite la tua rete Wi-Fi. Il collegamento tra telefoni è cifrato e l'associazione richiede un codice.
-• Ciò che scrivi e fai non viene mai inviato su internet né allo sviluppatore. Gli acquisti sono gestiti da Google Play.
+• Ciò che scrivi e fai non viene mai inviato su internet né allo sviluppatore.
 
 INFORMAZIONI SUL SERVIZIO DI ACCESSIBILITÀ
 Too-Touch usa l'API del servizio di accessibilità di Android solo sul dispositivo controllato (ruolo «Schermo») per eseguire tocchi, scorrimenti, inserimento di testo e azioni di sistema che invii dal telecomando. Legge anche il campo di testo in cui scrivi (mai le password), l'elenco delle app installate quando lo apri sul telecomando e, per un istante, il testo visibile per confermare che un video è passato. Questi dati vanno solo al tuo telecomando associato, cifrati, e non vengono salvati né inviati altrove. Il servizio non agisce mai da solo. L'app lo spiega in dettaglio e chiede il tuo consenso prima di attivare il servizio. Il trackpad per il computer non usa il servizio di accessibilità.
@@ -52,6 +51,6 @@ Too-Touch funziona con qualsiasi app e non è affiliato a nessuna di esse.
 ### WHATS_NEW (≤500)
 Too-Touch è ora su Google Play:
 • Touchpad e mouse Bluetooth per computer o TV, niente da installare sul computer
-• Too-Touch Pro, acquisto unico: gesti con più dita, tastiera e dettatura, più computer. Per i primi 10 giorni tutte le funzioni Pro sono attive
+• Too-Touch Pro: gesti con più dita, tastiera e dettatura, più computer. Gratis per tutti, per ora
 • Telecomando per un secondo telefono o tablet
 • 18 lingue

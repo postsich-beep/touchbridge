@@ -19,14 +19,13 @@ SUDAH TERMASUK
 • Satu komputer.
 • Remote untuk ponsel kedua (lihat di bawah).
 
-TOO-TOUCH PRO: PEMBELIAN SEKALI
-Pro dibeli sekali dan menjadi milik Anda. Tanpa langganan. Satu pembelian berlaku di semua perangkat Anda dengan akun Google yang sama.
+TOO-TOUCH PRO: GRATIS UNTUK SAAT INI
+Untuk saat ini semua fitur Pro gratis untuk semua orang: tanpa pembelian, tanpa masa uji coba, tidak ada yang perlu dibatalkan.
 • Gestur tiga dan empat jari: ikhtisar jendela, desktop, berpindah aplikasi, sesuai cara kerja sistem Anda. Cubit untuk zoom, seret dengan tiga jari.
 • Gulir mulus dengan inersia.
 • Keyboard dan ketik dengan suara: ketik atau dikte di ponsel, teks muncul di komputer. Tata letak: Inggris, Jerman, Prancis, Rusia, Ukraina. Pintasan: salin, tempel, urungkan, tab, tangkapan layar, kunci.
 • Beberapa komputer: PC, laptop, dan TV tetap tersanding, beralih di antara keduanya kapan saja.
 • Pengaturan detail: kecepatan kursor dan gulir, profil gestur untuk macOS, Windows, Linux, dan TV, tindakan sendiri untuk setiap gestur.
-Coba dulu: saat pertama kali membuka Too-Touch, semua fitur Pro aktif selama 10 hari. Tidak ada yang perlu dibatalkan. Setelah itu semua yang sudah termasuk tetap ada, dan Pro bisa dibeli kapan saja.
 
 REMOTE UNTUK PONSEL ATAU TABLET KEDUA
 Letakkan ponsel atau tablet di dudukan dan kendalikan dari sofa dengan ponsel lain.
@@ -38,7 +37,7 @@ Letakkan ponsel atau tablet di dudukan dan kendalikan dari sofa dengan ponsel la
 PRIVASI
 • Tanpa akun, tanpa server, tanpa iklan, tanpa analitik.
 • Perangkat Anda berkomunikasi langsung lewat Bluetooth atau jaringan Wi-Fi Anda sendiri. Koneksi antar ponsel dienkripsi dan penyandingan memerlukan kode.
-• Apa yang Anda ketik dan lakukan tidak pernah dikirim ke internet atau ke developer. Pembelian ditangani oleh Google Play.
+• Apa yang Anda ketik dan lakukan tidak pernah dikirim ke internet atau ke developer.
 
 TENTANG LAYANAN AKSESIBILITAS
 Too-Touch menggunakan API Layanan Aksesibilitas Android hanya di perangkat yang dikendalikan (peran "Layar") untuk menjalankan ketukan, usapan, guliran, input teks, dan tindakan sistem yang Anda kirim dari remote. Layanan ini juga membaca kolom teks tempat Anda mengetik (tidak pernah kata sandi), daftar aplikasi terpasang saat Anda membukanya di remote, dan sesaat teks yang terlihat untuk memastikan video sudah berganti. Data ini hanya dikirim ke remote Anda sendiri yang tersanding, terenkripsi, dan tidak disimpan atau dikirim ke mana pun. Layanan tidak pernah bertindak sendiri. Aplikasi menjelaskan hal ini secara lengkap dan meminta persetujuan Anda sebelum layanan diaktifkan. Trackpad untuk komputer tidak menggunakan Layanan Aksesibilitas.
@@ -52,6 +51,6 @@ Too-Touch bekerja dengan aplikasi apa pun dan tidak berafiliasi dengan aplikasi 
 ### WHATS_NEW (≤500)
 Too-Touch kini ada di Google Play:
 • Touchpad dan mouse Bluetooth untuk komputer atau TV, tanpa memasang apa pun di komputer
-• Too-Touch Pro, pembelian sekali: gestur beberapa jari, keyboard dan ketik dengan suara, beberapa komputer. Selama 10 hari pertama semua fitur Pro aktif
+• Too-Touch Pro: gestur beberapa jari, keyboard dan ketik dengan suara, beberapa komputer. Gratis untuk semua orang untuk saat ini
 • Remote untuk ponsel atau tablet kedua
 • 18 bahasa

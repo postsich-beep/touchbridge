@@ -2,6 +2,7 @@ package ua.touchbridge.store
 
 import android.app.Activity
 import android.content.Context
+import ua.touchbridge.BuildConfig
 import com.android.billingclient.api.AcknowledgePurchaseParams
 import com.android.billingclient.api.BillingClient
 import com.android.billingclient.api.BillingClientStateListener
@@ -18,9 +19,14 @@ import com.android.billingclient.api.QueryPurchasesParams
  * Товары → Разовые продукты; вариант покупки «Buy», не аренда). Покупку подтверждаем (acknowledge), иначе Play
  * вернёт деньги через 3 дня. Проверка — на телефоне через Play: сервера у приложения нет, данные покупки никуда
  * не уходят. Купленный Pro после переустановки возвращает queryPurchasesAsync (тот же аккаунт Google).
+ *
+ * Пока продажа выключена (tbProSales=false в gradle.properties, решение 12.12.2026 — до апреля 2027), сборка ведёт
+ * себя как github: FREE = true, Pro включён всем, к Play Billing не подключаемся, пробный не начинается. Когда продажу
+ * включат, пробные 10 дней начнутся у каждого с первого запуска обновлённой версии.
  */
 object Store {
-    const val FREE = false
+    /** Pro бесплатен для всех: продажа выключена флагом сборки tbProSales. */
+    val FREE: Boolean = !BuildConfig.PRO_SALES
     const val PRODUCT = "touchbridge_pro"
 
     private var client: BillingClient? = null
@@ -33,7 +39,7 @@ object Store {
 
     fun start(ctx: Context) {
         app = ctx
-        if (client != null) return
+        if (FREE || client != null) return
         val c = try {
             BillingClient.newBuilder(ctx)
                 .setListener { r, list -> onPurchases(r, list) }
@@ -56,6 +62,7 @@ object Store {
     fun trialClouds(ctx: Context): List<TrialCloud> = listOf(BlockStoreTrial(ctx))
 
     fun refresh(ctx: Context) {
+        if (FREE) return
         val c = client ?: run { start(ctx); return }
         if (!c.isReady) return
         if (details == null) loadDetails()
@@ -102,6 +109,7 @@ object Store {
             ?: d.oneTimePurchaseOfferDetails
 
     fun buy(a: Activity): Boolean {
+        if (FREE) return false
         val c = client ?: return false
         val d = details ?: run { loadDetails(); return false }
         val pp = BillingFlowParams.ProductDetailsParams.newBuilder().setProductDetails(d)

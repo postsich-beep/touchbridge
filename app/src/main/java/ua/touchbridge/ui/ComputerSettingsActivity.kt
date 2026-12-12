@@ -54,7 +54,8 @@ class ComputerSettingsActivity : Base() {
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK))
         }.apply { status(tr("Телефон — тачпад и клавиатура по Bluetooth", "Телефон — тачпад і клавіатура через Bluetooth", "Your phone as a Bluetooth trackpad and keyboard")) }.view)
 
-        col.add(ProGate.statusRow(this), 12f)
+        // Pro бесплатен для всех (сборка github и play, пока продажа выключена) — строку «Too-Touch Pro» не показываем
+        if (!ua.touchbridge.store.Store.FREE) col.add(ProGate.statusRow(this), 12f)
 
         col.add(choice(tr("Компьютер", "Комп'ютер", "Computer"), (listOf("auto") + Computer.OSES).map { it to osName(it) }, prefs.compOs) { prefs.compOs = it }, 8f)
         // способ подключения (1.3): сменили — экран компьютера перезапустит связь новым способом, когда вернёмся

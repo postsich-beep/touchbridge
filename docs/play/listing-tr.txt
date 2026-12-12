@@ -19,14 +19,13 @@ DAHİL OLANLAR
 • Bir bilgisayar.
 • İkinci bir telefon için kumanda (aşağıda).
 
-TOO-TOUCH PRO: TEK SEFERLİK SATIN ALMA
-Pro'yu bir kez satın alırsınız ve sizde kalır. Abonelik yok. Tek satın alma, aynı Google hesabıyla kullandığınız tüm cihazlarınızda geçerlidir.
+TOO-TOUCH PRO: ŞİMDİLİK ÜCRETSİZ
+Şimdilik tüm Pro özellikleri herkes için ücretsiz: satın alma yok, deneme süresi yok, iptal edilecek bir şey yok.
 • Üç ve dört parmak hareketleri: pencere genel görünümü, masaüstleri, uygulama değiştirme; sisteminizde nasıl çalışıyorsa öyle. Kıstırarak yakınlaştırma, üç parmakla sürükleme.
 • Ataletli akıcı kaydırma.
 • Klavye ve sesle yazma: telefonda yazın veya dikte edin, metin bilgisayarda görünsün. Düzenler: İngilizce, Almanca, Fransızca, Rusça, Ukraynaca. Kısayollar: kopyala, yapıştır, geri al, sekmeler, ekran görüntüsü, kilitle.
 • Birden fazla bilgisayar: PC, dizüstü ve TV eşli kalır, aralarında geçiş yaparsınız.
 • İnce ayarlar: imleç ve kaydırma hızı, macOS, Windows, Linux ve TV için hareket profilleri, her hareket için kendi eyleminiz.
-Önce deneyin: Too-Touch'ı ilk açtığınızda tüm Pro özellikleri 10 gün boyunca açıktır. İptal edilecek bir şey yoktur. Sonrasında dahil olan her şey kalır, Pro'yu istediğiniz zaman satın alabilirsiniz.
 
 İKİNCİ TELEFON VEYA TABLET İÇİN KUMANDA
 Bir telefonu veya tableti standa koyun ve kanepeden başka bir telefonla kontrol edin.
@@ -38,7 +37,7 @@ Bir telefonu veya tableti standa koyun ve kanepeden başka bir telefonla kontrol
 GİZLİLİK
 • Hesap yok, sunucu yok, reklam yok, analiz yok.
 • Cihazlarınız doğrudan Bluetooth ile veya kendi Wi-Fi ağınız üzerinden konuşur. Telefonlar arasındaki bağlantı şifrelidir ve eşleştirme için kod gerekir.
-• Yazdıklarınız ve yaptıklarınız asla internete veya geliştiriciye gönderilmez. Satın almaları Google Play yürütür.
+• Yazdıklarınız ve yaptıklarınız asla internete veya geliştiriciye gönderilmez.
 
 ERİŞİLEBİLİRLİK HİZMETİ HAKKINDA
 Too-Touch, Android Erişilebilirlik Hizmeti API'sini yalnızca kontrol edilen cihazda ("Ekran" rolü) kullanır; kumandanızdan gönderdiğiniz dokunmaları, kaydırmaları, metin girişini ve sistem eylemlerini gerçekleştirmek için. Ayrıca yazdığınız metin alanını (asla şifreleri değil), kumandada açtığınızda yüklü uygulamaların listesini ve bir videonun geçtiğini doğrulamak için kısa bir an görünen metni okur. Bu veriler yalnızca şifreli olarak kendi eşleştirilmiş kumandanıza gider; hiçbir yerde saklanmaz ve başka yere gönderilmez. Hizmet asla kendiliğinden hareket etmez. Uygulama bunu ayrıntılı olarak açıklar ve hizmet açılmadan önce onayınızı ister. Bilgisayar için izleme paneli erişilebilirlik hizmetini kullanmaz.
@@ -52,6 +51,6 @@ Too-Touch her uygulamayla çalışır ve hiçbiriyle bağlantılı değildir.
 ### WHATS_NEW (≤500)
 Too-Touch artık Google Play'de:
 • Bilgisayar veya TV için Bluetooth touchpad ve fare, bilgisayara kurulum yok
-• Too-Touch Pro, tek seferlik satın alma: çok parmaklı hareketler, klavye ve sesle yazma, birden fazla bilgisayar. İlk 10 gün tüm Pro özellikleri açık
+• Too-Touch Pro: çok parmaklı hareketler, klavye ve sesle yazma, birden fazla bilgisayar. Şimdilik herkese ücretsiz
 • İkinci bir telefon veya tablet için kumanda
 • 18 dil

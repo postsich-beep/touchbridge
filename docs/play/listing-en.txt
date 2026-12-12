@@ -19,14 +19,13 @@ INCLUDED
 • One computer.
 • The remote for a second phone (see below).
 
-TOO-TOUCH PRO: ONE-TIME PURCHASE
-You buy Pro once and keep it. No subscription. One purchase works on all your devices with the same Google account.
+TOO-TOUCH PRO: FREE FOR NOW
+For now all Pro features are free for everyone: no purchase, no trial, nothing to cancel.
 • Three- and four-finger gestures: window overview, desktops, switching apps, the way they work on your system. Pinch to zoom, three-finger drag.
 • Smooth momentum scrolling.
 • Keyboard and voice typing: type or dictate on the phone and the text appears on the computer. Layouts: English, German, French, Russian, Ukrainian. Shortcuts: copy, paste, undo, tabs, screenshot, lock.
 • Several computers: keep a PC, a laptop and a TV paired and switch between them.
 • Fine settings: pointer speed and scrolling, gesture profiles for macOS, Windows, Linux and TV, your own action for every gesture.
-Try everything first: when you open Too-Touch for the first time, all Pro features are on for 10 days. There is nothing to cancel. After that the included features stay, and you can buy Pro whenever you like.
 
 REMOTE FOR A SECOND PHONE OR TABLET
 Put a phone or tablet on a stand and control it from the sofa with another phone. An old phone from a drawer makes a good remote.
@@ -38,7 +37,7 @@ Put a phone or tablet on a stand and control it from the sofa with another phone
 PRIVACY
 • No accounts, no servers, no ads, no analytics.
 • Your devices talk directly over Bluetooth or your own Wi-Fi network. The link between phones is encrypted, and pairing needs a code.
-• What you type and do is never sent to the internet or to the developer. Purchases are handled by Google Play.
+• What you type and do is never sent to the internet or to the developer.
 
 ABOUT THE ACCESSIBILITY SERVICE
 Too-Touch uses the Android Accessibility Service API only on the controlled device (Screen role) to perform the taps, swipes, scrolling, text input and system actions that you send from your remote. It also reads the text field you are typing in (never passwords), the list of installed apps when you open it on the remote, and visible text for a moment to confirm that a video was flipped. This data goes only to your own paired remote, encrypted, and is not stored or sent anywhere else. The service never acts on its own. The app explains this in full and asks for your consent before the service is turned on. The computer trackpad does not use the Accessibility Service.
@@ -52,6 +51,6 @@ Too-Touch works with any app and is not affiliated with any of them.
 ### WHATS_NEW (≤500)
 Too-Touch is now on Google Play:
 • Bluetooth touchpad and mouse for a computer or TV, nothing to install on the computer
-• Too-Touch Pro, a one-time purchase: multi-finger gestures, keyboard and voice typing, several computers. All Pro features are on for the first 10 days
+• Too-Touch Pro: multi-finger gestures, keyboard and voice typing, several computers. Free for everyone for now
 • Remote for a second phone or tablet
 • 18 languages

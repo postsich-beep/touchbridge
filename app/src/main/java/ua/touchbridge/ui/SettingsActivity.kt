@@ -56,7 +56,8 @@ class SettingsActivity : Base() {
         restoreY = 0
         col = Ui.column(this)
         col.add(Ui.title(this, tr("Настройки", "Налаштування", "Settings")))
-        col.add(ProGate.statusRow(this), 12f)
+        // Pro бесплатен для всех (сборка github и play, пока продажа выключена) — строку «Too-Touch Pro» не показываем
+        if (!ua.touchbridge.store.Store.FREE) col.add(ProGate.statusRow(this), 12f)
 
         // сначала — то, чем этот телефон занят сейчас
         val blocks: List<() -> Unit> = when (prefs.role) {

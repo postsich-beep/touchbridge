@@ -19,14 +19,13 @@ CÓ SẴN
 • Một máy tính.
 • Điều khiển cho điện thoại thứ hai (xem bên dưới).
 
-TOO-TOUCH PRO: MUA MỘT LẦN
-Bạn mua Pro một lần và dùng mãi. Không đăng ký thuê bao. Một lần mua dùng được trên mọi thiết bị của bạn có cùng tài khoản Google.
+TOO-TOUCH PRO: HIỆN MIỄN PHÍ
+Hiện tại mọi tính năng Pro đều miễn phí cho tất cả mọi người: không cần mua, không có thời gian dùng thử, không cần hủy gì cả.
 • Cử chỉ ba và bốn ngón: tổng quan cửa sổ, màn hình nền, chuyển ứng dụng, đúng như cách hệ thống của bạn hoạt động. Chụm để thu phóng, kéo bằng ba ngón.
 • Cuộn mượt có quán tính.
 • Bàn phím và nhập bằng giọng nói: gõ hoặc đọc trên điện thoại, chữ hiện ra trên máy tính. Bố cục: tiếng Anh, Đức, Pháp, Nga, Ukraina. Phím tắt: sao chép, dán, hoàn tác, thẻ, chụp màn hình, khóa.
 • Nhiều máy tính: PC, laptop và TV luôn được ghép nối, bạn chuyển qua lại giữa chúng.
 • Cài đặt chi tiết: tốc độ con trỏ và cuộn, hồ sơ cử chỉ cho macOS, Windows, Linux và TV, hành động riêng cho từng cử chỉ.
-Dùng thử trước: lần đầu mở Too-Touch, mọi tính năng Pro được bật trong 10 ngày. Không cần hủy gì cả. Sau đó mọi thứ có sẵn vẫn giữ nguyên, và bạn có thể mua Pro bất cứ lúc nào.
 
 ĐIỀU KHIỂN CHO ĐIỆN THOẠI HOẶC MÁY TÍNH BẢNG THỨ HAI
 Đặt điện thoại hoặc máy tính bảng lên giá đỡ và điều khiển từ ghế sofa bằng một điện thoại khác. Điện thoại cũ trong ngăn kéo là một chiếc điều khiển tốt.
@@ -38,7 +37,7 @@ Dùng thử trước: lần đầu mở Too-Touch, mọi tính năng Pro đượ
 QUYỀN RIÊNG TƯ
 • Không tài khoản, không máy chủ, không quảng cáo, không phân tích.
 • Thiết bị của bạn kết nối trực tiếp qua Bluetooth hoặc mạng Wi-Fi của chính bạn. Kết nối giữa các điện thoại được mã hóa và việc ghép nối cần mã.
-• Những gì bạn gõ và thao tác không bao giờ được gửi lên internet hay cho nhà phát triển. Việc mua hàng do Google Play xử lý.
+• Những gì bạn gõ và thao tác không bao giờ được gửi lên internet hay cho nhà phát triển.
 
 VỀ DỊCH VỤ HỖ TRỢ TIẾP CẬN
 Too-Touch chỉ dùng API Dịch vụ hỗ trợ tiếp cận của Android trên thiết bị được điều khiển (vai trò "Màn hình") để thực hiện các thao tác chạm, vuốt, cuộn, nhập văn bản và thao tác hệ thống mà bạn gửi từ điều khiển. Dịch vụ cũng đọc ô văn bản bạn đang gõ (không bao giờ đọc mật khẩu), danh sách ứng dụng đã cài khi bạn mở nó trên điều khiển, và trong giây lát đọc văn bản hiển thị để xác nhận video đã được lật. Dữ liệu này chỉ được gửi tới điều khiển đã ghép nối của chính bạn, được mã hóa, không được lưu hay gửi đi đâu khác. Dịch vụ không bao giờ tự hành động. Ứng dụng giải thích đầy đủ điều này và xin sự đồng ý của bạn trước khi bật dịch vụ. Bàn di chuột cho máy tính không dùng Dịch vụ hỗ trợ tiếp cận.
@@ -52,6 +51,6 @@ Too-Touch hoạt động với mọi ứng dụng và không liên kết với �
 ### WHATS_NEW (≤500)
 Too-Touch đã có trên Google Play:
 • Touchpad và chuột Bluetooth cho máy tính hoặc TV, không cần cài gì trên máy tính
-• Too-Touch Pro, mua một lần: cử chỉ nhiều ngón, bàn phím và nhập bằng giọng nói, nhiều máy tính. 10 ngày đầu mọi tính năng Pro đều được bật
+• Too-Touch Pro: cử chỉ nhiều ngón, bàn phím và nhập bằng giọng nói, nhiều máy tính. Hiện miễn phí cho tất cả mọi người
 • Điều khiển cho điện thoại hoặc máy tính bảng thứ hai
 • 18 ngôn ngữ

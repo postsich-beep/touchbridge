@@ -19,14 +19,13 @@ INCLUÍDO
 • Um computador.
 • O controle remoto para um segundo celular (veja abaixo).
 
-TOO-TOUCH PRO: COMPRA ÚNICA
-O Pro é comprado uma vez e fica com você. Sem assinatura. Uma compra vale em todos os seus dispositivos com a mesma conta Google.
+TOO-TOUCH PRO: GRÁTIS POR ENQUANTO
+Por enquanto todos os recursos Pro são grátis para todos: sem compra, sem teste, nada para cancelar.
 • Gestos com três e quatro dedos: visão geral das janelas, áreas de trabalho, troca de apps, do jeito que funcionam no seu sistema. Pinça para zoom, arrastar com três dedos.
 • Rolagem suave com inércia.
 • Teclado e digitação por voz: digite ou dite no celular e o texto aparece no computador. Layouts: inglês, alemão, francês, russo, ucraniano. Atalhos: copiar, colar, desfazer, abas, captura de tela, bloquear.
 • Vários computadores: PC, notebook e TV ficam pareados e você alterna entre eles.
 • Ajustes finos: velocidade do cursor e da rolagem, perfis de gestos para macOS, Windows, Linux e TV, sua própria ação para cada gesto.
-Experimente antes: na primeira vez que você abre o Too-Touch, todos os recursos Pro ficam ativos por 10 dias. Não há nada para cancelar. Depois, tudo o que está incluído continua, e você pode comprar o Pro quando quiser.
 
 CONTROLE REMOTO PARA UM SEGUNDO CELULAR OU TABLET
 Coloque um celular ou tablet em um suporte e controle-o do sofá com outro celular.
@@ -38,7 +37,7 @@ Coloque um celular ou tablet em um suporte e controle-o do sofá com outro celul
 PRIVACIDADE
 • Sem contas, sem servidores, sem anúncios, sem análises.
 • Seus dispositivos se comunicam diretamente por Bluetooth ou pela sua própria rede Wi-Fi. A conexão entre celulares é criptografada e o pareamento exige um código.
-• O que você digita e faz nunca é enviado para a internet nem para o desenvolvedor. As compras são processadas pelo Google Play.
+• O que você digita e faz nunca é enviado para a internet nem para o desenvolvedor.
 
 SOBRE O SERVIÇO DE ACESSIBILIDADE
 O Too-Touch usa a API do serviço de acessibilidade do Android somente no dispositivo controlado (função «Tela») para executar os toques, deslizes, rolagens, digitação de texto e ações do sistema que você envia do controle remoto. Ele também lê o campo de texto em que você digita (nunca senhas), a lista de apps instalados quando você a abre no controle e, por um instante, o texto visível para confirmar que o vídeo passou. Esses dados vão somente para o seu próprio controle pareado, criptografados, e não são guardados nem enviados para outro lugar. O serviço nunca age sozinho. O app explica isso em detalhes e pede seu consentimento antes de o serviço ser ativado. O trackpad para o computador não usa o serviço de acessibilidade.
@@ -52,6 +51,6 @@ O Too-Touch funciona com qualquer app e não é afiliado a nenhum deles.
 ### WHATS_NEW (≤500)
 O Too-Touch chegou ao Google Play:
 • Touchpad e mouse Bluetooth para computador ou TV, sem instalar nada no computador
-• Too-Touch Pro, compra única: gestos com vários dedos, teclado e digitação por voz, vários computadores. Nos primeiros 10 dias todos os recursos Pro ficam ativos
+• Too-Touch Pro: gestos com vários dedos, teclado e digitação por voz, vários computadores. Grátis para todos por enquanto
 • Controle remoto para um segundo celular ou tablet
 • 18 idiomas
