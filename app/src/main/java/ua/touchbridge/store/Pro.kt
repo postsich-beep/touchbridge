@@ -41,7 +41,7 @@ object Pro {
         endSeen = true
         if (trialEndedUnseen) { trialEndedUnseen = false; changed() }
     }
-    /** Цена из Play в валюте покупателя («$0.99», «41,99 ₴»); null — ещё не знаем. */
+    /** Цена из Play в валюте покупателя («$1.99», «84,99 ₴»); null — ещё не знаем. */
     @Volatile var price: String? = null
         internal set
 
